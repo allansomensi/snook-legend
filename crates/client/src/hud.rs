@@ -765,7 +765,10 @@ impl Hud {
                     }
                 }
             }
-            if let Some(z) = self.zoom_bar(ui) {
+            // (A touch screen pinches to zoom: no slim bar to aim a finger at.)
+            if !crate::touch::enabled()
+                && let Some(z) = self.zoom_bar(ui)
+            {
                 action = HudAction::Zoom(z);
             }
         }

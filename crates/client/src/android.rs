@@ -9,16 +9,24 @@
 //! one pending (it would end the process at the next JNI call).
 
 use std::ffi::CString;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use macroquad::miniquad::native::android::{ACTIVITY, attach_jni_env, ndk_sys};
 
 static KEYBOARD: AtomicBool = AtomicBool::new(false);
+static KEYBOARD_HEIGHT: AtomicU32 = AtomicU32::new(0);
 static FOREGROUND: AtomicBool = AtomicBool::new(true);
 
-/// The activity: the on-screen keyboard came up (`true`) or went away.
-pub fn keyboard_shown(shown: bool) {
+/// The activity: the on-screen keyboard came up (`true`), covering `height`
+/// pixels of the game from the bottom, or went away.
+pub fn keyboard_shown(shown: bool, height: u32) {
     KEYBOARD.store(shown, Ordering::Relaxed);
+    KEYBOARD_HEIGHT.store(if shown { height } else { 0 }, Ordering::Relaxed);
+}
+
+/// How many pixels of the game the on-screen keyboard covers (0 when away).
+pub(crate) fn keyboard_height() -> u32 {
+    KEYBOARD_HEIGHT.load(Ordering::Relaxed)
 }
 
 /// The on-screen keyboard is up (as the activity last said).

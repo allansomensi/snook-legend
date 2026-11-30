@@ -17,15 +17,17 @@ pub extern "C" fn quad_main() {
     snook_legend_client::run();
 }
 
-/// `MainActivity.nativeKeyboardShown(boolean)`: the on-screen keyboard came
-/// up or went away (the player can hide it at any time).
+/// `MainActivity.nativeKeyboardShown(boolean, int)`: the on-screen keyboard
+/// came up, covering `height` pixels of the game from the bottom, or went
+/// away (the player can hide it at any time).
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_app_snooklegend_MainActivity_nativeKeyboardShown(
     _env: *mut c_void,
     _class: *mut c_void,
     shown: u8,
+    height: i32,
 ) {
-    snook_legend_client::android::keyboard_shown(shown != 0);
+    snook_legend_client::android::keyboard_shown(shown != 0, height.max(0) as u32);
 }
 
 /// `MainActivity.nativeForeground(boolean)`: the game is on the screen, or

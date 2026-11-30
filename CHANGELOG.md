@@ -14,13 +14,15 @@ same protocol: no change to the server.
   by CI on every push and, signed, on every version (docs/ANDROID.md).
 - **Touch**: the first finger is the mouse, so every screen works as with
   one; two fingers turn the table and pinch to zoom (in the shop's showroom
-  too), and a pinch over a button never presses it. The interface is as
+  too), a pinch over a button never presses it, and a long press shows a
+  button's tip (a tap shows none; no zoom bar: pinching zooms). The
+  interface is as
   large as the screens allow, nothing stays highlighted where the last tap
   was, and the texts say "tap" for "click" in every language.
 - **The on-screen keyboard** comes up for a text field and types accents,
   emoji, Chinese, Japanese and Korean (correcting a word as the keyboard
-  composes it); the game shrinks to fit above it without making the
-  letters smaller.
+  composes it); the interface slides up just enough to keep the field
+  being typed in above it.
 - **As an Android app**: full screen with the camera cutout kept clear,
   the screen kept on during a game, Back as Esc (on the main menu it steps
   out to the home screen, so there is no Quit), notifications for

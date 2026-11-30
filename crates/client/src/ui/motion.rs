@@ -186,8 +186,9 @@ pub(super) fn reset_xf() {
 /// take that well mid-frame, see `push_model`).
 pub(super) fn apply_camera() {
     let (w, h) = (super::vw(), super::vh());
+    // (Slid up over the on-screen keyboard, on a touch screen.)
     let cam = Camera2D {
-        target: vec2(w / 2.0, h / 2.0),
+        target: vec2(w / 2.0, h / 2.0 + super::keyboard_pan()),
         zoom: vec2(2.0 / w, 2.0 / h),
         ..Default::default()
     };

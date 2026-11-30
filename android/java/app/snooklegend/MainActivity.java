@@ -45,8 +45,9 @@ public final class MainActivity extends Activity {
         System.loadLibrary("snooklegend");
     }
 
-    /** The on-screen keyboard came up or went away (crates/android). */
-    static native void nativeKeyboardShown(boolean shown);
+    /** The on-screen keyboard came up (covering `height` pixels of the game's
+     *  surface, from its bottom) or went away (crates/android). */
+    static native void nativeKeyboardShown(boolean shown, int height);
 
     /** The game is on the screen, or went to the background (crates/android). */
     static native void nativeForeground(boolean foreground);
@@ -59,6 +60,7 @@ public final class MainActivity extends Activity {
     private GameSurface surface;
     private boolean fullscreen;
     private boolean keyboardShown;
+    private int keyboardHeight;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -146,10 +148,11 @@ public final class MainActivity extends Activity {
     }
 
     /** SafeAreaLayout: the keyboard's state, told to the game when it changes. */
-    void keyboardShown(boolean shown) {
-        if (shown != keyboardShown) {
+    void keyboardShown(boolean shown, int height) {
+        if (shown != keyboardShown || height != keyboardHeight) {
             keyboardShown = shown;
-            nativeKeyboardShown(shown);
+            keyboardHeight = height;
+            nativeKeyboardShown(shown, height);
         }
     }
 

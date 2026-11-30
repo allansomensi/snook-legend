@@ -395,13 +395,21 @@ pub fn vh() -> f32 {
 
 /// Works out the interface scale for this frame. `preference` is the
 /// player's setting (1.0 = automatic size).
+/// How long a finger stays down before a touch screen shows the tip of what
+/// it is on (seconds).
+const LONG_PRESS: f64 = 0.4;
+
 /// The fewest interface units the window is ever tall (see [`update_scale`]).
 const MIN_UI_HEIGHT: f32 = 560.0;
 
-/// The on-screen keyboard is up: the interface keeps its size meanwhile (the
-/// screen left above the keyboard is short; shrinking everything to fit it
-/// would make the field being typed in tiny).
-static KEYBOARD_UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// How far the interface is slid up (interface units) to keep the field
+/// being typed in above the on-screen keyboard (a touch screen; 0 else).
+static KEYBOARD_PAN: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// How far the interface is slid up above the on-screen keyboard.
+pub fn keyboard_pan() -> f32 {
+    f32::from_bits(KEYBOARD_PAN.load(std::sync::atomic::Ordering::Relaxed))
+}
 
 pub fn update_scale(preference: f32) {
     let (sw, sh) = (screen_width().max(1.0), screen_height().max(1.0));
@@ -409,9 +417,6 @@ pub fn update_scale(preference: f32) {
     // tall (a phone is small and held at arm's length), not sized for 720.
     // A tablet is wide enough to show them at the desktop's size.
     if crate::touch::enabled() {
-        if KEYBOARD_UP.load(std::sync::atomic::Ordering::Relaxed) {
-            return;
-        }
         let auto = (sw / 1180.0).min(sh / MIN_UI_HEIGHT);
         let scale = (auto * preference.clamp(0.7, 1.5)).min(sh / MIN_UI_HEIGHT).max(0.42);
         UI_SCALE.store(scale.to_bits(), std::sync::atomic::Ordering::Relaxed);
@@ -461,6 +466,12 @@ pub struct Ui {
     /// The press under way became a two-finger gesture (a touch screen):
     /// letting go of it clicks nothing.
     gesture_press: bool,
+    /// Where the text field with the focus was drawn this frame (on the
+    /// screen, in interface units): kept above the on-screen keyboard.
+    focus_rect: Option<Rect>,
+    /// When the latest press began (a touch screen shows a tip on a long
+    /// press only).
+    press_time: f64,
     /// Where the latest press of the button started.
     press_at: Vec2,
     /// The widget whose drag ended this frame.
@@ -544,6 +555,8 @@ impl Ui {
             keyboard: Default::default(),
             field_tapped: false,
             gesture_press: false,
+            focus_rect: None,
+            press_time: 0.0,
             press_at: Vec2::new(-1.0e6, -1.0e6),
             released_active: None,
             scroll_grab: 0.0,
@@ -602,7 +615,7 @@ impl Ui {
         self.mouse = if no_finger || POINTER_PARKED.load(std::sync::atomic::Ordering::Relaxed) {
             Vec2::splat(-1.0e4)
         } else {
-            Vec2::from(mouse_position()) / ui_scale()
+            Vec2::from(mouse_position()) / ui_scale() + vec2(0.0, keyboard_pan())
         };
         self.pressed = is_mouse_button_pressed(MouseButton::Left);
         self.released = is_mouse_button_released(MouseButton::Left);
@@ -627,6 +640,7 @@ impl Ui {
         }
         if self.pressed {
             self.press_at = self.mouse;
+            self.press_time = get_time();
         }
         self.prev_blocks = std::mem::take(&mut self.blocks);
         let over_ui = self.prev_blocks.iter().any(|r| r.contains(self.mouse));
@@ -672,7 +686,22 @@ impl Ui {
                 self.anchor = None;
                 self.cursor_owner = None;
             }
-            KEYBOARD_UP.store(self.keyboard.up(), std::sync::atomic::Ordering::Relaxed);
+            // The interface slides up just enough for the field being typed
+            // in to sit above the keyboard (never so far that its top goes
+            // off the screen), and back down when the keyboard goes.
+            let rect = std::mem::take(&mut self.focus_rect).filter(|_| self.focus.is_some());
+            let covered = self.keyboard.covers() / ui_scale();
+            let target = match rect {
+                Some(r) if covered > 0.0 => {
+                    let room_bottom = screen_height() / ui_scale() - covered;
+                    (r.y + r.h + 16.0 - room_bottom).min(r.y - 16.0).max(0.0)
+                }
+                _ => 0.0,
+            };
+            let pan = keyboard_pan();
+            let pan = pan + (target - pan) * (1.0 - (-get_frame_time().min(0.1) * 14.0).exp());
+            let pan = if (pan - target).abs() < 0.5 { target } else { pan };
+            KEYBOARD_PAN.store(pan.to_bits(), std::sync::atomic::Ordering::Relaxed);
         }
         if self.focus.is_none() {
             self.cursor_owner = None;
@@ -1407,6 +1436,9 @@ impl Ui {
     pub fn text_area(&mut self, id: u64, r: Rect, value: &mut String, max_len: usize) -> bool {
         self.block(r);
         self.fields.push(id);
+        if self.focus == Some(id) {
+            self.focus_rect = Some(motion::xf().rect(r));
+        }
         self.focus_item(r, Some(id));
         self.text_cursor(r);
         if self.focus == Some(id) && self.cursor_owner != Some(id) {
@@ -1675,6 +1707,9 @@ impl Ui {
     ) -> bool {
         self.block(r);
         self.fields.push(id);
+        if self.focus == Some(id) {
+            self.focus_rect = Some(motion::xf().rect(r));
+        }
         self.focus_item(r, Some(id));
         self.text_cursor(r);
         let mut submitted = false;
@@ -2758,6 +2793,10 @@ impl Ui {
     /// drawn at the end of the frame, on top of the whole interface; only the
     /// last one asked for in a frame is shown.
     pub fn tooltip(&self, text: &str, anchor: Rect) {
+        // A touch screen: the tip of a long press (a tap shows none).
+        if crate::touch::enabled() && (!self.down || get_time() - self.press_time < LONG_PRESS) {
+            return;
+        }
         let text = text.to_string();
         // Where it is on screen: hints are drawn when nothing moves.
         let anchor = motion::xf().rect(anchor);

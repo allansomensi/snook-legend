@@ -2005,11 +2005,14 @@ impl ShopScreen {
                 .to_string(),
             t("Nothing that wins games: VIP only changes the look").to_string(),
             // The Store build sells a month at a time; elsewhere it is a
-            // subscription.
+            // subscription. The Android app sells none (whoever is VIP there
+            // got it in another version, which tells how it renews).
             if crate::channel::real_money_purchases() {
                 t("Cancel whenever you want: VIP lasts until the end of the paid month")
-            } else {
+            } else if crate::channel::STORE {
                 t("A month at a time: nothing renews by itself")
+            } else {
+                ""
             }
             .to_string(),
         ];

@@ -459,7 +459,10 @@ impl SettingsScreen {
                     Control::Wide(24.0),
                 ) {
                     let value = format!("{:.0}%", size * 100.0);
-                    let (v, released) = slider(ui, 73, c, size, 0.7, 1.5, &value);
+                    // A touch screen's interface is as large as the screens
+                    // fit already: it can only be made smaller.
+                    let largest = if crate::touch::enabled() { 1.0 } else { 1.5 };
+                    let (v, released) = slider(ui, 73, c, size.min(largest), 0.7, largest, &value);
                     // Applied when the slider is let go, so it doesn't move
                     // under the pointer.
                     if released {

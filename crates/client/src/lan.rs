@@ -93,9 +93,11 @@ impl LanScreen {
 
         let w = WIDTH.min(sw - 20.0);
         let inner = w - 2.0 * PAD;
-        // The note at the bottom: what went wrong, or the firewall tip.
+        // The note at the bottom: what went wrong, or the firewall tip (a
+        // computer's: a phone asks nothing).
         let (note, note_color) = match &self.error {
             Some(e) => (e.as_str(), ALERT),
+            None if crate::channel::ANDROID => ("", MUTED),
             None => {
                 (t("The first time, allow Snook Legend through the firewall when asked."), MUTED)
             }

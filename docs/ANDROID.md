@@ -21,16 +21,20 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
 
 - **Toque.** O primeiro dedo é o mouse: toda tela funciona como no
   desktop. **Dois dedos** giram a mesa (como o botão direito) e **pinça**
-  dá zoom; no showroom da loja, um dedo gira e a pinça dá zoom. Uma pinça
-  sobre um botão não o aperta.
+  dá zoom (a barra fina de zoom do desktop não aparece); no showroom da
+  loja, um dedo gira e a pinça dá zoom. Uma pinça sobre um botão não o
+  aperta, e um **toque longo** mostra a dica do que está sob o dedo (um
+  toque normal não mostra nenhuma).
 - **A interface fica do maior tamanho que as telas permitem** (560
   unidades de altura em vez de 720), e nada fica destacado onde foi o
   último toque. Os textos dizem "toque" em vez de "clique", "dispositivo"
   em vez de "computador", sem as teclas (`TOUCH_TEXTS` em
   `crates/client/src/i18n.rs`, traduzidos nas 27 línguas).
 - **Teclado na tela** ao tocar num campo de texto. Ele digita acentos,
-  emoji, japonês, chinês e coreano, e corrige o que compõe. Enquanto está
-  aberto, o jogo encolhe para caber acima dele, sem diminuir as letras.
+  emoji, japonês, chinês e coreano, e corrige o que compõe. Ele cobre a
+  parte de baixo da tela, e a interface desliza para cima só o necessário
+  para o campo em que se digita ficar à vista logo acima dele (o login, o
+  chat), voltando ao lugar quando ele some.
   Guardado pelo jogador (Voltar), o campo solta o foco; um toque nele traz
   o teclado de volta.
 - **Voltar** faz o que o Esc faz: fecha diálogos e volta telas. No menu
@@ -137,7 +141,9 @@ SNOOK_LEGEND_TOUCH=1 cargo run -p snook-legend -- --window 2400x1080
 ```
 
 O `tools/screens.py` fotografa todas as telas assim (exporte
-`SNOOK_LEGEND_TOUCH=1` e use `--sizes 2400x1080,1280x720`).
+`SNOOK_LEGEND_TOUCH=1` e use `--sizes 2400x1080,1280x720`). Com
+`SNOOK_LEGEND_KEYBOARD_HEIGHT=540`, um campo com foco faz de conta que um
+teclado de 540 pixels cobre a tela, para ver a interface deslizar.
 
 **O ícone** é desenhado pelo jogo (`crates/client/src/icon.rs`), em
 camadas: o pano até as bordas e a bola dentro da zona segura, para que o

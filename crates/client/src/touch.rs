@@ -7,7 +7,8 @@
 //! - The interface is as large as the screens allow ([`crate::ui::update_scale`]),
 //!   nothing stays highlighted where the last tap was, and the texts say
 //!   "tap" for "click" (`crate::i18n`).
-//! - A text field brings up the on-screen keyboard ([`Keyboard`]).
+//! - A text field brings up the on-screen keyboard ([`Keyboard`]), and the
+//!   interface slides up to keep the field in sight above it.
 //! - What only a desktop has is left out: the keys, full screen, Quit.
 //!
 //! A development build on a desktop turns it on with `SNOOK_LEGEND_TOUCH=1`
@@ -66,10 +67,22 @@ impl Keyboard {
         false
     }
 
-    /// The keyboard is up, or was asked for and is on its way: the
-    /// interface keeps its size meanwhile (see [`crate::ui::update_scale`]).
-    pub fn up(&self) -> bool {
-        self.asked || self.up_now()
+    /// How many pixels of the screen the keyboard covers, from the bottom
+    /// (0 when it is away): the interface slides up by as much as the
+    /// field being typed in needs (see `crate::ui`). A development build
+    /// on a desktop plays a keyboard of `SNOOK_LEGEND_KEYBOARD_HEIGHT`
+    /// pixels while a field has the focus.
+    pub fn covers(&self) -> f32 {
+        #[cfg(target_os = "android")]
+        return crate::android::keyboard_height() as f32;
+        #[cfg(not(target_os = "android"))]
+        if self.asked {
+            crate::dev::var("SNOOK_LEGEND_KEYBOARD_HEIGHT")
+                .and_then(|h| h.parse().ok())
+                .unwrap_or(0.0)
+        } else {
+            0.0
+        }
     }
 
     fn up_now(&self) -> bool {

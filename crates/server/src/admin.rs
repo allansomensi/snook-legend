@@ -626,6 +626,13 @@ async fn user_detail(
     );
     let sent: Vec<Value> = sent?.iter().map(moderation::notification_json).collect();
     let online = server.with(|l| l.is_online(&u.username));
+    // What their game last said it runs on (as they signed in).
+    let client = server.store.last_client(u.id).await?.map(|(c, at)| {
+        json!({
+            "platform": c.platform.code(), "channel": c.channel.code(),
+            "version": c.version, "arch": c.arch, "at": at,
+        })
+    });
     let presence = server
         .with(|l| l.player(&u.username).map(|p| json!({ "status": p.status, "rules": p.rules })));
     let history: Vec<Value> = history?
@@ -673,6 +680,7 @@ async fn user_detail(
         "notes": notes,
         "moderation": moderation,
         "presence": presence,
+        "client": client,
         "computer": computer,
         "renames": renames?,
         "notifications": sent,

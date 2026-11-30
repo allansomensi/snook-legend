@@ -126,6 +126,12 @@ pub fn init() {
     exe();
 }
 
+/// A developer's copy: a development build, or a release build run from a
+/// Cargo target folder (never installed by a player).
+pub fn development_copy() -> bool {
+    development_build() || in_cargo_target()
+}
+
 /// A development build (`cargo run`): release builds started from a Cargo
 /// target folder are caught by [`in_cargo_target`].
 fn development_build() -> bool {

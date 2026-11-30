@@ -331,7 +331,11 @@ async fn main() {
             let Ok((mut ws, _)) = connect_async(&url).await else { return };
             let send = |m: ClientMsg| Message::text(m.to_json());
             let _ = ws
-                .send(send(ClientMsg::Hello { version: PROTOCOL_VERSION, rules: Rules::Brazilian }))
+                .send(send(ClientMsg::Hello {
+                    version: PROTOCOL_VERSION,
+                    rules: Rules::Brazilian,
+                    client: Default::default(),
+                }))
                 .await;
             let _ = ws
                 .send(send(ClientMsg::Login { username: name.clone(), password: PASSWORD.into() }))

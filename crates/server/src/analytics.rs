@@ -257,6 +257,46 @@ pub async fn players_map(server: &Server) -> StoreResult<Value> {
     Ok(json!({ "countries": list, "online": online.values().sum::<usize>() }))
 }
 
+/// Players by the platform their game runs on and how it was installed:
+/// online now, and the accounts whose game signed in during the last 7 and
+/// 30 days and ever (since 0.13.2, whose games say it; an older game
+/// counts as unknown). Rows: `platform`, `channel` (see
+/// [`snook_legend_proto::Platform::code`], [`snook_legend_proto::Channel::code`]),
+/// `online`, `days_7`, `days_30`, `ever`.
+pub async fn platforms(server: &Server) -> StoreResult<Value> {
+    let t = now();
+    let week = server.store.platforms(t - 7 * 86_400).await?;
+    let month = server.store.platforms(t - 30 * 86_400).await?;
+    let ever = server.store.platforms(0).await?;
+    let online = server.with(|l| l.online_platforms());
+    // (platform, channel) -> [online, 7 days, 30 days, ever]
+    let mut rows: BTreeMap<(String, String), [i64; 4]> = BTreeMap::new();
+    for ((p, c), n) in &online {
+        rows.entry((p.code().into(), c.code().into())).or_default()[0] += *n as i64;
+    }
+    for (k, list) in [(1, &week), (2, &month), (3, &ever)] {
+        for r in list {
+            rows.entry((r.platform.clone(), r.channel.clone())).or_default()[k] += r.players;
+        }
+    }
+    let mut list: Vec<Value> = rows
+        .into_iter()
+        .map(|((platform, channel), [online, d7, d30, ever])| {
+            json!({
+                "platform": platform, "channel": channel, "online": online,
+                "days_7": d7, "days_30": d30, "ever": ever,
+            })
+        })
+        .collect();
+    list.sort_by_key(|v| {
+        (
+            std::cmp::Reverse(v["days_30"].as_i64().unwrap_or(0)),
+            std::cmp::Reverse(v["ever"].as_i64().unwrap_or(0)),
+        )
+    });
+    Ok(json!({ "rows": list, "online": online.values().sum::<usize>() }))
+}
+
 /// Players online by weekday and hour over the last `weeks`, in the time
 /// zone `offset` minutes from UTC: the average and the most at once.
 /// Weekdays: 0 = Sunday.

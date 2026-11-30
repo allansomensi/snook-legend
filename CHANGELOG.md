@@ -3,8 +3,11 @@
 ## Not released yet
 
 The game on Android, from Google Play: the same game, made for touch
-screens. Phones and computers play together, with the same accounts. The
-same protocol: no change to the server.
+screens. Phones and computers play together, with the same accounts. And
+the staff portal shows what the players play on. The same protocol (the
+game says what it runs on in a field older servers leave aside): games of
+0.13.x play on with a server of this version and this version with theirs.
+Migration 0039.
 
 ### Android
 - **The Android app** (Android 8.0 or later; phones, tablets and
@@ -53,6 +56,20 @@ same protocol: no change to the server.
 - **An adaptive icon**: the cloth to the edges and the ball inside the safe
   zone, so no launcher's shape cuts the emblem; a themed icon for Android
   13 and a notification icon, all drawn by the game's own emblem code.
+
+### The staff portal
+- **What the players play on**: the game says, when it connects, its
+  platform (Windows, macOS, Linux, Android) and how it was installed (the
+  Microsoft Store, the `.msi` installer, a direct download — the portable
+  `.zip`, the `.tar.xz` or the one-line installer —, Flathub, Google Play,
+  an APK installed by hand, or a build of the source code), with its
+  version and processor. *Analytics → Platforms* counts the players on
+  each, online now and whose game came in over the last 7 and 30 days and
+  ever; a player's page says what they play on, and *Live* lists it for
+  every player online. Games before this version count as unknown until
+  they are updated.
+- The server keeps each account's latest platform and channel (migration
+  0039); `GET /admin/api/analytics/platforms` (docs/ADMIN-API.md).
 
 ### Under the hood
 - **The client is a library** (`snook_legend_client`) started by the

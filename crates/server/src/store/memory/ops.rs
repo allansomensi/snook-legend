@@ -7,8 +7,8 @@ use snook_legend_proto::shop::{VIP_GIFT, VIP_MONTH_SECS};
 
 use super::super::{
     AuctionRow, BidOutcome, CoinDay, CountryRow, Export, HourRow, ItemSales, MaintenanceRow,
-    NewAuction, NewPromotion, OfficialRecord, PromotionRow, SettingRow, StoreResult, StreakClaim,
-    SupporterRow, VipMember, day_of, hour_of, streak_coins,
+    NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow, SettingRow, StoreResult,
+    StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
 };
 use super::MemoryStore;
 
@@ -536,6 +536,42 @@ impl MemoryStore {
             }
         }
         Ok(by.into_values().collect())
+    }
+
+    pub fn record_client(
+        &self,
+        user_id: i64,
+        client: &snook_legend_proto::ClientInfo,
+        at: i64,
+    ) -> StoreResult<()> {
+        self.lock().clients.insert(user_id, (client.clone(), at));
+        Ok(())
+    }
+
+    pub fn last_client(
+        &self,
+        user_id: i64,
+    ) -> StoreResult<Option<(snook_legend_proto::ClientInfo, i64)>> {
+        Ok(self.lock().clients.get(&user_id).cloned())
+    }
+
+    pub fn platforms(&self, since: i64) -> StoreResult<Vec<PlatformRow>> {
+        let s = self.lock();
+        let mut by: BTreeMap<(&str, &str), i64> = BTreeMap::new();
+        for (id, (client, at)) in &s.clients {
+            let live = s.users.get(id).is_some_and(|u| u.deleted_at.is_none());
+            if live && *at >= since {
+                *by.entry((client.platform.code(), client.channel.code())).or_default() += 1;
+            }
+        }
+        Ok(by
+            .into_iter()
+            .map(|((platform, channel), players)| PlatformRow {
+                platform: platform.into(),
+                channel: channel.into(),
+                players,
+            })
+            .collect())
     }
 
     pub fn hour_samples(&self, from: i64) -> StoreResult<Vec<HourRow>> {

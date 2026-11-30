@@ -42,6 +42,49 @@ pub const fn store_sales() -> bool {
     STORE && STORE_PURCHASES
 }
 
+/// What this game runs on and how it was installed, for its hello: the
+/// staff's portal counts the players of each (never shown to players).
+pub fn client_info() -> snook_legend_proto::ClientInfo {
+    use crate::update::How;
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    let platform = if cfg!(target_os = "android") {
+        Platform::Android
+    } else if cfg!(windows) {
+        Platform::Windows
+    } else if cfg!(target_os = "macos") {
+        Platform::Macos
+    } else if cfg!(target_os = "linux") {
+        Platform::Linux
+    } else {
+        Platform::Unknown
+    };
+    let channel = if ANDROID {
+        // Who installed the app (the activity asks Android): Google Play's
+        // store, or anyone else (an .apk installed by hand).
+        match std::env::var("SNOOK_LEGEND_INSTALLER").as_deref() {
+            Ok("com.android.vending") => Channel::GooglePlay,
+            _ => Channel::Apk,
+        }
+    } else if crate::update::development_copy() {
+        Channel::Development
+    } else {
+        match crate::update::how() {
+            How::Store => Channel::MicrosoftStore,
+            How::Flatpak => Channel::Flatpak,
+            How::Installer => Channel::Msi,
+            How::Replace => Channel::Archive,
+            How::GooglePlay => Channel::GooglePlay,
+            How::Page => Channel::Unknown,
+        }
+    };
+    ClientInfo {
+        platform,
+        channel,
+        version: env!("CARGO_PKG_VERSION").into(),
+        arch: std::env::consts::ARCH.into(),
+    }
+}
+
 /// The game's application ID: the Flatpak's name on Flathub, its desktop
 /// file and its MetaInfo (`flatpak/` in the repository).
 pub const APP_ID: &str = "app.snooklegend.SnookLegend";

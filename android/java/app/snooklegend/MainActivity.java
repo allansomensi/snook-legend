@@ -77,6 +77,9 @@ public final class MainActivity extends Activity {
         // follows the player's "display size" setting too): the game makes
         // its text and buttons as large in millimetres as theirs.
         setEnv("SNOOK_LEGEND_DPI", Integer.toString(getResources().getDisplayMetrics().densityDpi));
+        // Who installed the app: Google Play's store, or someone else (an
+        // .apk by hand). The game tells the server (the staff's counts).
+        setEnv("SNOOK_LEGEND_INSTALLER", installer());
         // A match runs for minutes without a touch (the opponent's turn).
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 28) {
@@ -97,6 +100,19 @@ public final class MainActivity extends Activity {
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         }
         QuadNative.activityOnCreate(this);
+    }
+
+    /** The package that installed this app ("com.android.vending": Google Play), or "". */
+    @SuppressWarnings("deprecation")
+    private String installer() {
+        try {
+            String name = Build.VERSION.SDK_INT >= 30
+                ? getPackageManager().getInstallSourceInfo(getPackageName()).getInstallingPackageName()
+                : getPackageManager().getInstallerPackageName(getPackageName());
+            return name == null ? "" : name;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private static void setEnv(String name, String value) {

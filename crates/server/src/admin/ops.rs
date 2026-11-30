@@ -37,6 +37,7 @@ pub fn router() -> Router<Arc<Server>> {
         .route("/admin/api/analytics/coins", get(coins))
         .route("/admin/api/analytics/sellers", get(sellers))
         .route("/admin/api/analytics/countries", get(countries))
+        .route("/admin/api/analytics/platforms", get(platforms))
         .route("/admin/api/analytics/hours", get(hours))
         .route("/admin/api/analytics/vip", get(vip))
         .route("/admin/api/export/{kind}", get(export))
@@ -603,6 +604,11 @@ async fn sellers(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiRe
 async fn countries(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
     Ok(Json(analytics::players_map(&server).await?))
+}
+
+async fn platforms(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
+    staff(&server, &headers).await?;
+    Ok(Json(analytics::platforms(&server).await?))
 }
 
 #[derive(Deserialize)]

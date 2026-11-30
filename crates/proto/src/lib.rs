@@ -1309,16 +1309,146 @@ impl ReportReason {
     }
 }
 
+/// What a player's game runs on and how it was installed, as it says in its
+/// hello: the staff's portal counts the players of each (who plays on a
+/// phone, on Windows, from the Microsoft Store…). Never shown to players.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClientInfo {
+    pub platform: Platform,
+    pub channel: Channel,
+    /// The game's version ("0.13.2").
+    #[serde(default)]
+    pub version: String,
+    /// The processor ("x86_64", "aarch64").
+    #[serde(default)]
+    pub arch: String,
+}
+
+impl ClientInfo {
+    /// The longest version and processor kept (characters).
+    pub const MAX_TEXT: usize = 32;
+
+    /// As a server keeps it: the version and the processor printable and at
+    /// most [`Self::MAX_TEXT`] characters (a game says what it likes).
+    pub fn tidied(mut self) -> ClientInfo {
+        let tidy = |t: &str| -> String {
+            t.chars().filter(|c| !c.is_control()).take(Self::MAX_TEXT).collect()
+        };
+        self.version = tidy(&self.version);
+        self.arch = tidy(&self.arch);
+        self
+    }
+}
+
+/// The operating system a game runs on.
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum Platform {
+    Windows,
+    Macos,
+    Linux,
+    Android,
+    /// Not said (a game before 0.13.2), or one this server doesn't know.
+    #[default]
+    #[serde(other)]
+    Unknown,
+}
+
+/// How a game was installed (and so, how it is updated).
+#[derive(
+    Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum Channel {
+    /// The Microsoft Store (Windows).
+    MicrosoftStore,
+    /// The .msi installer from the website or GitHub (Windows).
+    Msi,
+    /// An archive or a one-line installer from the website or GitHub: the
+    /// portable .zip on Windows, the .tar.xz and the shell installer on
+    /// macOS and Linux (they update themselves).
+    Archive,
+    /// Flathub (Linux).
+    Flatpak,
+    /// Google Play (Android).
+    GooglePlay,
+    /// An Android app installed by hand, not from Google Play.
+    Apk,
+    /// A build of the source (a developer's).
+    Development,
+    /// Not said, or one this server doesn't know.
+    #[default]
+    #[serde(other)]
+    Unknown,
+}
+
+impl Platform {
+    pub const ALL: [Platform; 5] =
+        [Platform::Windows, Platform::Macos, Platform::Linux, Platform::Android, Platform::Unknown];
+
+    /// Its name in the protocol and the database ("windows").
+    pub fn code(self) -> &'static str {
+        match self {
+            Platform::Windows => "windows",
+            Platform::Macos => "macos",
+            Platform::Linux => "linux",
+            Platform::Android => "android",
+            Platform::Unknown => "unknown",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Platform {
+        Platform::ALL.into_iter().find(|p| p.code() == code).unwrap_or(Platform::Unknown)
+    }
+}
+
+impl Channel {
+    pub const ALL: [Channel; 8] = [
+        Channel::MicrosoftStore,
+        Channel::Msi,
+        Channel::Archive,
+        Channel::Flatpak,
+        Channel::GooglePlay,
+        Channel::Apk,
+        Channel::Development,
+        Channel::Unknown,
+    ];
+
+    /// Its name in the protocol and the database ("microsoft_store").
+    pub fn code(self) -> &'static str {
+        match self {
+            Channel::MicrosoftStore => "microsoft_store",
+            Channel::Msi => "msi",
+            Channel::Archive => "archive",
+            Channel::Flatpak => "flatpak",
+            Channel::GooglePlay => "google_play",
+            Channel::Apk => "apk",
+            Channel::Development => "development",
+            Channel::Unknown => "unknown",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Channel {
+        Channel::ALL.into_iter().find(|c| c.code() == code).unwrap_or(Channel::Unknown)
+    }
+}
+
 /// Messages from the client.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ClientMsg {
     /// Must be the first message. `rules`: the rules the player plays (see
     /// [`ClientMsg::SetRules`]), so the lounge shows them from the start.
+    /// `client`: what the game runs on and how it was installed (0.13.2;
+    /// older games send none, and a server before it ignores it).
     Hello {
         version: u32,
         #[serde(default)]
         rules: Rules,
+        #[serde(default)]
+        client: ClientInfo,
     },
     Register {
         username: String,
@@ -2689,6 +2819,53 @@ pub struct LanBeacon {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The hello's client: a game before 0.13.2 sends none (unknown), a
+    /// newer one names it, and a platform or channel this server doesn't
+    /// know yet is read as unknown instead of refusing the hello.
+    #[test]
+    fn hellos_say_what_the_game_runs_on() {
+        let old: ClientMsg =
+            serde_json::from_str(r#"{"type":"hello","version":27,"rules":"brazilian"}"#).unwrap();
+        let ClientMsg::Hello { client, .. } = old else { panic!() };
+        assert_eq!(client, ClientInfo::default());
+        let new = ClientMsg::Hello {
+            version: PROTOCOL_VERSION,
+            rules: Rules::Official,
+            client: ClientInfo {
+                platform: Platform::Android,
+                channel: Channel::GooglePlay,
+                version: "0.13.2".into(),
+                arch: "aarch64".into(),
+            },
+        };
+        let text = serde_json::to_string(&new).unwrap();
+        assert!(
+            text.contains(r#""platform":"android""#) && text.contains(r#""channel":"google_play""#)
+        );
+        assert_eq!(serde_json::from_str::<ClientMsg>(&text).unwrap(), new);
+        let future: ClientMsg = serde_json::from_str(
+            r#"{"type":"hello","version":27,"client":{"platform":"ios","channel":"app_store"}}"#,
+        )
+        .unwrap();
+        let ClientMsg::Hello { client, .. } = future else { panic!() };
+        assert_eq!((client.platform, client.channel), (Platform::Unknown, Channel::Unknown));
+        for p in Platform::ALL {
+            assert_eq!(Platform::from_code(p.code()), p);
+        }
+        for c in Channel::ALL {
+            assert_eq!(Channel::from_code(c.code()), c);
+        }
+        // What a game says is kept short and printable.
+        let said = ClientInfo {
+            version: "0.13.2\n\u{7}".into(),
+            arch: "x".repeat(500),
+            ..ClientInfo::default()
+        };
+        let kept = said.tidied();
+        assert_eq!(kept.version, "0.13.2");
+        assert_eq!(kept.arch.len(), ClientInfo::MAX_TEXT);
+    }
 
     /// The Microsoft Store messages: a server from before them (no
     /// `store_packs`) is understood, and their JSON is what the server reads.

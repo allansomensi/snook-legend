@@ -44,7 +44,8 @@ impl Client {
     async fn connect_as(url: &str, version: u32) -> Client {
         let (ws, _) = connect_async(url).await.unwrap();
         let mut c = Client { ws };
-        c.send(ClientMsg::Hello { version, rules: Rules::Brazilian }).await;
+        c.send(ClientMsg::Hello { version, rules: Rules::Brazilian, client: Default::default() })
+            .await;
         c
     }
 
@@ -333,7 +334,8 @@ async fn old_games_are_not_sent_messages() {
     tokio::time::sleep(Duration::from_millis(200)).await;
     let (ws, _) = connect_async(&url).await.unwrap();
     let mut old = Client { ws };
-    old.send(ClientMsg::Hello { version: 24, rules: Rules::Brazilian }).await;
+    old.send(ClientMsg::Hello { version: 24, rules: Rules::Brazilian, client: Default::default() })
+        .await;
     old.send(ClientMsg::Resume { token: bob_token }).await;
     old.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
     ana.send(ClientMsg::DmSend { to: "bob".into(), text: "there?".into() }).await;

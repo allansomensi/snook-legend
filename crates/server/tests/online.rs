@@ -119,7 +119,8 @@ impl Client {
     /// A game of protocol `version`.
     async fn connect_as(url: &str, version: u32) -> Client {
         let mut c = Client { ws: Ws::connect(url).await };
-        c.send(ClientMsg::Hello { version, rules: Rules::Brazilian }).await;
+        c.send(ClientMsg::Hello { version, rules: Rules::Brazilian, client: Default::default() })
+            .await;
         c
     }
 
@@ -747,7 +748,8 @@ async fn login_errors_and_validation() {
         [(snook_legend_proto::OLDEST_PROTOCOL_VERSION, true), (13, false), (10, false)]
     {
         let mut old = Client { ws: Ws::connect(&url).await };
-        old.send(ClientMsg::Hello { version, rules: Rules::Brazilian }).await;
+        old.send(ClientMsg::Hello { version, rules: Rules::Brazilian, client: Default::default() })
+            .await;
         old.send(ClientMsg::Resume { token: token.clone() }).await;
         let m = old
             .expect("answer", |m| {
@@ -801,7 +803,9 @@ async fn login_errors_and_validation() {
     // that is behind (updating the game wouldn't help).
     for (version, says) in [(0, "out of date"), (PROTOCOL_VERSION + 1, "being updated")] {
         let mut other = Client { ws: Ws::connect(&url).await };
-        other.send(ClientMsg::Hello { version, rules: Rules::Brazilian }).await;
+        other
+            .send(ClientMsg::Hello { version, rules: Rules::Brazilian, client: Default::default() })
+            .await;
         let ServerMsg::AuthError { reason } =
             other.expect("version", |m| matches!(m, ServerMsg::AuthError { .. })).await
         else {

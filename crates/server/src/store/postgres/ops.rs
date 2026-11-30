@@ -9,8 +9,8 @@ use sqlx::{Row, query};
 
 use super::super::{
     AuctionRow, BidOutcome, CoinDay, CountryRow, Export, HourRow, ItemSales, MS_CURRENCY,
-    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PromotionRow, SettingRow,
-    StoreResult, StreakClaim, SupporterRow, VipMember, sold_item, streak_coins,
+    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
+    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item, streak_coins,
 };
 use super::PgStore;
 
@@ -781,6 +781,70 @@ impl PgStore {
                 country: r.get("country"),
                 players: r.get("players"),
                 new_players: r.get("new_players"),
+            })
+            .collect())
+    }
+
+    pub async fn record_client(
+        &self,
+        user_id: i64,
+        client: &snook_legend_proto::ClientInfo,
+        at: i64,
+    ) -> StoreResult<()> {
+        query(
+            "UPDATE users SET last_platform = $1, last_channel = $2, last_client_version = $3,
+                    last_client_arch = $4, last_client_at = $5
+             WHERE id = $6",
+        )
+        .bind(client.platform.code())
+        .bind(client.channel.code())
+        .bind(&client.version)
+        .bind(&client.arch)
+        .bind(at)
+        .bind(user_id)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
+    pub async fn last_client(
+        &self,
+        user_id: i64,
+    ) -> StoreResult<Option<(snook_legend_proto::ClientInfo, i64)>> {
+        let row = query(
+            "SELECT last_platform, last_channel, last_client_version, last_client_arch,
+                    last_client_at
+             FROM users WHERE id = $1 AND last_client_at > 0",
+        )
+        .bind(user_id)
+        .fetch_optional(&self.pool)
+        .await?;
+        Ok(row.map(|r| {
+            let client = snook_legend_proto::ClientInfo {
+                platform: snook_legend_proto::Platform::from_code(r.get("last_platform")),
+                channel: snook_legend_proto::Channel::from_code(r.get("last_channel")),
+                version: r.get("last_client_version"),
+                arch: r.get("last_client_arch"),
+            };
+            (client, r.get("last_client_at"))
+        }))
+    }
+
+    pub async fn platforms(&self, since: i64) -> StoreResult<Vec<PlatformRow>> {
+        let rows = query(
+            "SELECT last_platform, last_channel, COUNT(*) AS players FROM users
+             WHERE deleted_at IS NULL AND last_client_at > 0 AND last_client_at >= $1
+             GROUP BY last_platform, last_channel ORDER BY last_platform, last_channel",
+        )
+        .bind(since)
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(rows
+            .iter()
+            .map(|r| PlatformRow {
+                platform: r.get("last_platform"),
+                channel: r.get("last_channel"),
+                players: r.get("players"),
             })
             .collect())
     }

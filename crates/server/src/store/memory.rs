@@ -50,6 +50,8 @@ struct Inner {
     next_staff_note: i64,
     users: BTreeMap<i64, User>,
     next_user: i64,
+    /// What each player's game last said it runs on, and when.
+    clients: HashMap<i64, (snook_legend_proto::ClientInfo, i64)>,
     /// token hash -> (user, kind, created, expires)
     sessions: HashMap<String, (i64, SessionKind, i64, i64)>,
     /// Account security (see `store/security.rs`): confirmed recovery

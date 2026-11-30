@@ -288,6 +288,9 @@ pub struct Session {
     /// [`EIGHT_CALL_PROTOCOL`] can't call the 8 under the official rules,
     /// and the 8 counts as called in the pocket it goes into.
     pub protocol: u32,
+    /// What the player's game runs on and how it was installed (its
+    /// hello): for the staff's portal only.
+    pub client: snook_legend_proto::ClientInfo,
 }
 
 impl Session {
@@ -634,6 +637,8 @@ pub struct LiveSnapshot {
     pub rooms: Vec<LiveRoom>,
     pub tables: usize,
     pub tournaments: Vec<TournamentInfo>,
+    /// What each player's game runs on (by name; the staff's only).
+    pub clients: BTreeMap<String, snook_legend_proto::ClientInfo>,
 }
 
 impl Lounge {
@@ -878,6 +883,7 @@ impl Lounge {
                 pastime: Default::default(),
                 friends: HashSet::new(),
                 protocol: PROTOCOL_VERSION,
+                client: Default::default(),
             },
         );
         let players: Vec<PlayerInfo> = self.sessions.keys().filter_map(|k| self.info(k)).collect();
@@ -1477,6 +1483,11 @@ impl Lounge {
             rooms,
             tables: self.tables.len(),
             tournaments: self.tournaments.values().map(|t| self.tournament_info(t)).collect(),
+            clients: self
+                .sessions
+                .values()
+                .map(|s| (s.user.username.clone(), s.client.clone()))
+                .collect(),
         }
     }
 
@@ -1978,6 +1989,24 @@ impl Lounge {
             s.protocol = protocol;
         }
         self.doubles_hello(&key(name));
+    }
+
+    /// What `name`'s game said it runs on (its hello).
+    pub fn set_client(&mut self, name: &str, client: snook_legend_proto::ClientInfo) {
+        if let Some(s) = self.sessions.get_mut(&key(name)) {
+            s.client = client;
+        }
+    }
+
+    /// Players online (with an account) by platform and channel.
+    pub fn online_platforms(
+        &self,
+    ) -> BTreeMap<(snook_legend_proto::Platform, snook_legend_proto::Channel), usize> {
+        let mut counts = BTreeMap::new();
+        for s in self.sessions.values().filter(|s| !s.guest) {
+            *counts.entry((s.client.platform, s.client.channel)).or_default() += 1;
+        }
+        counts
     }
 
     /// Sets what others see of `name`'s shop items (and tells everyone).

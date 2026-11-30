@@ -678,6 +678,7 @@ async fn memory_store() {
     match_social(&Store::memory()).await;
     ops_and_modes(&Store::memory()).await;
     account_security(&Store::memory()).await;
+    clients(&Store::memory()).await;
 }
 
 #[tokio::test]
@@ -705,6 +706,44 @@ async fn postgres_store() {
     match_social(&Store::postgres(&url, 3).await.unwrap()).await;
     ops_and_modes(&Store::postgres(&url, 3).await.unwrap()).await;
     account_security(&Store::postgres(&url, 3).await.unwrap()).await;
+    clients(&Store::postgres(&url, 3).await.unwrap()).await;
+}
+
+/// What each player's game last ran on (0.13.2, migration 0039): kept per
+/// account, the latest sign-in winning, and counted by platform and
+/// channel over a span.
+async fn clients(store: &Store) {
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    let a = store.create_user(&new_user("cli_a")).await.unwrap().unwrap();
+    let b = store.create_user(&new_user("cli_b")).await.unwrap().unwrap();
+    assert_eq!(store.last_client(a.id).await.unwrap(), None, "nothing said yet");
+    let phone = ClientInfo {
+        platform: Platform::Android,
+        channel: Channel::GooglePlay,
+        version: "0.13.2".into(),
+        arch: "aarch64".into(),
+    };
+    let pc =
+        ClientInfo { platform: Platform::Windows, channel: Channel::Msi, ..Default::default() };
+    store.record_client(a.id, &pc, 1_000).await.unwrap();
+    store.record_client(a.id, &phone, 5_000).await.unwrap();
+    store.record_client(b.id, &pc, 2_000).await.unwrap();
+    assert_eq!(store.last_client(a.id).await.unwrap(), Some((phone, 5_000)));
+    let counts = |rows: Vec<snook_legend_server::store::PlatformRow>| {
+        let mut v: Vec<(String, String, i64)> =
+            rows.into_iter().map(|r| (r.platform, r.channel, r.players)).collect();
+        v.sort();
+        v
+    };
+    assert_eq!(
+        counts(store.platforms(0).await.unwrap()),
+        vec![("android".into(), "google_play".into(), 1), ("windows".into(), "msi".into(), 1)]
+    );
+    assert_eq!(
+        counts(store.platforms(3_000).await.unwrap()),
+        vec![("android".into(), "google_play".into(), 1)],
+        "only those signed in since"
+    );
 }
 
 /// Confirmed recovery e-mails, one-time links, two-step verification with

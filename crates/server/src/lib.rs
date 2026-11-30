@@ -1466,6 +1466,8 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
     let mut rules = Rules::default();
     // The protocol of the player's game (its hello).
     let mut protocol = PROTOCOL_VERSION;
+    // What the game said it runs on (its hello), for the staff's portal.
+    let mut client = snook_legend_proto::ClientInfo::default();
     let mut user: Option<(User, bool)> = None;
     let mut failures = 0;
     let mut token_in_use: Option<String> = None;
@@ -1514,12 +1516,13 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
         };
         if !hello {
             match msg {
-                ClientMsg::Hello { version: v, rules: r }
+                ClientMsg::Hello { version: v, rules: r, client: c }
                     if (OLDEST_PROTOCOL_VERSION..=PROTOCOL_VERSION).contains(&v) =>
                 {
                     hello = true;
                     rules = r;
                     protocol = v;
+                    client = c.tidied();
                 }
                 // A game newer than the server: the server hasn't been
                 // updated yet (updating the game can't help).
@@ -1583,6 +1586,7 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
                                 blocked,
                             );
                             l.set_protocol(&row.username, protocol);
+                            l.set_client(&row.username, client.clone());
                         });
                         if !guest && let Ok(records) = server.store.doubles_records(row.id).await {
                             server.with(|l| l.set_doubles_records(&row.username, records));
@@ -1591,6 +1595,7 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
                             token_in_use = Some(token);
                             send(age_msg(&row));
                             let _ = server.store.touch(row.id, now()).await;
+                            let _ = server.store.record_client(row.id, &client, now()).await;
                             let s = server.clone();
                             let r = row.clone();
                             tokio::spawn(async move {

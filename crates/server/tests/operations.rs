@@ -88,7 +88,12 @@ impl Client {
     async fn login(url: &str, name: &str) -> Client {
         let (ws, _) = connect_async(url).await.unwrap();
         let mut c = Client { ws };
-        c.send(ClientMsg::Hello { version: PROTOCOL_VERSION, rules: Rules::Brazilian }).await;
+        c.send(ClientMsg::Hello {
+            version: PROTOCOL_VERSION,
+            rules: Rules::Brazilian,
+            client: Default::default(),
+        })
+        .await;
         c.send(ClientMsg::Login { username: name.into(), password: PASSWORD.into() }).await;
         c.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
         c
@@ -634,6 +639,63 @@ async fn the_analytics_and_exports_read_the_economy() {
     let path = format!("/admin/api/export/ledger.csv?to={}", i64::MIN);
     let (code, _, csv) = raw(&s.host, "GET", &path, &boss, "").await;
     assert_eq!(code, 400, "{csv}");
+}
+
+/// The staff's portal counts players by what their game runs on and how it
+/// was installed (the hello's client): online now and over the last days,
+/// and shows a player's own.
+#[tokio::test]
+async fn the_portal_counts_players_by_platform_and_channel() {
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    let s = start().await;
+    let moderator = token(&s.host, "mod").await;
+    user(&s.server, "ana", Role::Player).await;
+    user(&s.server, "bob", Role::Player).await;
+    let hello = |platform, channel| ClientMsg::Hello {
+        version: PROTOCOL_VERSION,
+        rules: Rules::Brazilian,
+        client: ClientInfo { platform, channel, version: "0.13.2".into(), arch: "aarch64".into() },
+    };
+    let mut ana = {
+        let (ws, _) = connect_async(&s.url).await.unwrap();
+        let mut c = Client { ws };
+        c.send(hello(Platform::Android, Channel::GooglePlay)).await;
+        c.send(ClientMsg::Login { username: "ana".into(), password: PASSWORD.into() }).await;
+        c.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
+        c
+    };
+    // Bob signs in from a game before 0.13.2 (no client said): unknown.
+    let _bob = Client::login(&s.url, "bob").await;
+    let (code, v) = request(&s.host, "GET", "/admin/api/analytics/platforms", &moderator, "").await;
+    assert_eq!(code, 200, "{v}");
+    let row = |platform: &str, channel: &str| {
+        v["rows"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["platform"] == platform && r["channel"] == channel)
+            .cloned()
+            .unwrap_or_else(|| panic!("no {platform}/{channel} in {v}"))
+    };
+    let android = row("android", "google_play");
+    assert_eq!(
+        (android["online"].clone(), android["days_7"].clone(), android["ever"].clone()),
+        (json!(1), json!(1), json!(1))
+    );
+    assert_eq!(row("unknown", "unknown")["online"], 1);
+    assert_eq!(v["online"], 2);
+    // A player's page says what their game last ran on.
+    let (code, v) = request(&s.host, "GET", "/admin/api/users/ana", &moderator, "").await;
+    assert_eq!(code, 200);
+    assert_eq!(
+        (
+            v["client"]["platform"].clone(),
+            v["client"]["channel"].clone(),
+            v["client"]["version"].clone()
+        ),
+        (json!("android"), json!("google_play"), json!("0.13.2"))
+    );
+    ana.send(ClientMsg::Logout).await;
 }
 
 #[tokio::test]

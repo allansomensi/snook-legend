@@ -191,6 +191,16 @@ pub struct CountryRow {
     pub new_players: i64,
 }
 
+/// Accounts whose game last ran on one platform, installed one way.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct PlatformRow {
+    /// [`snook_legend_proto::Platform::code`].
+    pub platform: String,
+    /// [`snook_legend_proto::Channel::code`].
+    pub channel: String,
+    pub players: i64,
+}
+
 /// A VIP member, now or lately.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct VipMember {
@@ -484,6 +494,28 @@ impl Store {
     /// Players per country (not deleted), and those new since `since`.
     pub async fn countries(&self, since: i64) -> StoreResult<Vec<CountryRow>> {
         dispatch!(self, s => s.countries(since))
+    }
+    /// What a player's game said it runs on as they signed in, at `at`.
+    pub async fn record_client(
+        &self,
+        user_id: i64,
+        client: &snook_legend_proto::ClientInfo,
+        at: i64,
+    ) -> StoreResult<()> {
+        dispatch!(self, s => s.record_client(user_id, client, at))
+    }
+    /// What a player's game last said it runs on, and when (`None`: never
+    /// since 0.13.2).
+    pub async fn last_client(
+        &self,
+        user_id: i64,
+    ) -> StoreResult<Option<(snook_legend_proto::ClientInfo, i64)>> {
+        dispatch!(self, s => s.last_client(user_id))
+    }
+    /// Accounts (not deleted) by the platform and channel of their game
+    /// when they last signed in, among those signed in since `since`.
+    pub async fn platforms(&self, since: i64) -> StoreResult<Vec<PlatformRow>> {
+        dispatch!(self, s => s.platforms(since))
     }
     /// Who was online hour by hour since hour `from`, oldest first.
     pub async fn hour_samples(&self, from: i64) -> StoreResult<Vec<HourRow>> {

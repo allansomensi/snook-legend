@@ -25,6 +25,29 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   loja, um dedo gira e a pinça dá zoom. Uma pinça sobre um botão não o
   aperta, e um **toque longo** mostra a dica do que está sob o dedo (um
   toque normal não mostra nenhuma).
+- **Jogabilidade sem desvantagem para o mouse.** O dedo é menos exato
+  que o mouse e esconde o que está embaixo dele; o jogo compensa, para
+  que celular e computador joguem de igual para igual:
+  - **Dois dedos nunca mexem na mira**: girar a mesa ou dar zoom desfaz o
+    que o primeiro dedo começou (a mira e a bola na mão voltam para onde
+    estavam), e soltar não vale como toque. Cada gesto é uma coisa só:
+    a pinça só dá zoom, arrastar com dois dedos só gira (uma pinça na
+    vista de cima não a troca pela 3D).
+  - **Toque vs. arraste** com a folga de um dedo (10 unidades, não 4
+    pixels), e **um toque numa bola mira na bola mais perto do dedo**; o
+    taco se pega com a margem de um dedo.
+  - **O dedo que sai da tela** rola um pouco: se ele estava parado, a
+    mira de logo antes é a que fica.
+  - **Efeito, elevação e força**: arrastar move o ponto da tacada, o taco
+    ou a força pelo movimento do dedo, de onde estavam e mais devagar (o
+    dedo não esconde nada e acerta tão fino quanto o mouse e a sua roda);
+    um toque sem arrastar põe onde se tocou, como um clique.
+  - **As setas da mira fina** giram um passo por toque e, seguradas,
+    giram continuamente: devagar no começo (como Shift no teclado),
+    depois cada vez mais rápido (como segurar A/D).
+  - **Bola na mão**: a branca acompanha o movimento do dedo, de onde
+    estava, em vez de pular para baixo dele: arraste de qualquer ponto da
+    mesa e veja a bola o tempo todo.
 - **A interface fica do maior tamanho que as telas permitem** (560
   unidades de altura em vez de 720), e nada fica destacado onde foi o
   último toque. Os textos dizem "toque" em vez de "clique", "dispositivo"

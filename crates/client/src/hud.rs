@@ -63,6 +63,13 @@ pub struct Hud {
     pub aim_sensitivity: f32,
     /// Last pointer x while dragging the fine-aim strip.
     fine_last: Option<f32>,
+    /// A touch screen: since when a fine-aim arrow is held down.
+    arrow_held: Option<f64>,
+    /// A touch screen: where the elevation's picture was pressed, and the
+    /// elevation then.
+    elevation_from: Option<(Vec2, f64)>,
+    /// A touch screen: where the power bar was pressed, and the power then.
+    power_from: Option<(Vec2, f32)>,
     /// The power bar is being dragged.
     stroking: bool,
     /// The cue-setting panel that is open above the bottom bar.
@@ -193,6 +200,9 @@ impl Default for Hud {
             top_only: false,
             aim_sensitivity: 1.0,
             fine_last: None,
+            arrow_held: None,
+            elevation_from: None,
+            power_from: None,
             stroking: false,
             popover: None,
             power_key: None,
@@ -3221,7 +3231,7 @@ impl Hud {
             ui.panel(r);
             match pop {
                 Pop::Spin => self.spin_panel(ui, m, r),
-                Pop::Elevation => elevation_panel(ui, m, r),
+                Pop::Elevation => elevation_panel(ui, m, r, &mut self.elevation_from),
             }
             ui.pop_fx(fx);
             // A press anywhere else closes it (the setting stays; the press
@@ -3237,8 +3247,29 @@ impl Hud {
     fn stroke(&mut self, ui: &mut Ui, m: &mut Match, track: Rect) {
         let hit = Rect::new(track.x - 10.0, track.y - 14.0, track.w + 20.0, track.h + 28.0);
         let drag = ui.drag_area(90, hit);
-        if let crate::ui::Drag::Held(p) | crate::ui::Drag::Released(p) = drag {
-            let power = ((p.x - track.x) / track.w).clamp(0.0, 1.0);
+        let pointed = |p: Vec2| ((p.x - track.x) / track.w).clamp(0.0, 1.0);
+        let power = match drag {
+            // A touch screen: a drag moves the power by half the finger's
+            // movement, from where it was (the fingertip hides the knob and
+            // is less exact than a mouse: as fine as the mouse's wheel); a
+            // tap sets it where the bar was tapped, as a click does.
+            crate::ui::Drag::Held(p) if crate::touch::enabled() => {
+                let (start, power) = *self.power_from.get_or_insert((p, m.aim.power));
+                Some((power + (p.x - start.x) / track.w * 0.5).clamp(0.0, 1.0))
+            }
+            crate::ui::Drag::Released(p) if crate::touch::enabled() => {
+                match self.power_from.take() {
+                    Some((start, _)) if start.distance(p) >= 6.0 => None,
+                    _ => Some(pointed(p)),
+                }
+            }
+            crate::ui::Drag::Held(p) | crate::ui::Drag::Released(p) => Some(pointed(p)),
+            _ => {
+                self.power_from = None;
+                None
+            }
+        };
+        if let Some(power) = power {
             m.aim.power = power;
             m.aim.charging = power > 0.02;
         }
@@ -3288,8 +3319,9 @@ impl Hud {
     }
 
     /// Fine aim, built into the bar: the arrows turn the cue by one tiny
-    /// step per click (holding doesn't repeat); the dial in between can be
-    /// dragged for slightly bigger moves.
+    /// step per click (holding doesn't repeat, but on a touch screen, which
+    /// has no keys to hold); the dial in between can be dragged for slightly
+    /// bigger moves.
     fn fine_aim_inline(&mut self, ui: &mut Ui, m: &mut Match, r: Rect, enabled: bool) {
         crate::ui::rrect(r, 8.0, Color::new(0.12, 0.08, 0.05, 1.0));
         crate::ui::rrect_lines(r, 8.0, 1.2, crate::ui::BORDER);
@@ -3306,6 +3338,29 @@ impl Hud {
         }
         if ui.button(right, "▶", enabled) {
             m.aim.yaw -= step;
+        }
+        // A touch screen has no keys to hold (A and D, and Shift for the
+        // finest): an arrow held down keeps turning the cue as they do,
+        // slowly at first (as with Shift), then faster the longer it's held.
+        let held = if !(enabled && crate::touch::enabled()) {
+            0.0
+        } else if ui.holding(left) {
+            1.0
+        } else if ui.holding(right) {
+            -1.0
+        } else {
+            0.0
+        };
+        if held == 0.0 {
+            self.arrow_held = None;
+        } else {
+            let since = *self.arrow_held.get_or_insert_with(get_time);
+            let h = get_time() - since;
+            // (A tap is one step: holding starts after 0.3 s.)
+            if h > 0.3 {
+                let rate = if h < 1.1 { 0.012 } else { 0.03 + 0.9 * (h - 1.1).clamp(0.0, 1.0) };
+                m.aim.yaw += held * rate * get_frame_time() as f64;
+            }
         }
         let dial = Rect::new(left.x + aw + 4.0, row.y, row.w - 2.0 * aw - 8.0, row.h);
         let drag = if enabled { ui.drag_area(82, dial) } else { crate::ui::Drag::Idle };
@@ -3358,7 +3413,7 @@ impl Hud {
 /// the cue behind it, with a curved arrow around the ball. Dragging (the
 /// cue, or anywhere in the picture) raises or lowers the cue; the wheel
 /// nudges it. No numbers: the player judges by eye.
-fn elevation_panel(ui: &mut Ui, m: &mut Match, r: Rect) {
+fn elevation_panel(ui: &mut Ui, m: &mut Match, r: Rect, from: &mut Option<(Vec2, f64)>) {
     let max = m.game.params().max_elevation as f32;
     ui.text(t("Elevation"), r.x + 12.0, r.y + 8.0, 14.0, GOLD, true);
     let keys = [keys::short(Action::ElevationUp), keys::short(Action::ElevationDown)]
@@ -3380,14 +3435,33 @@ fn elevation_panel(ui: &mut Ui, m: &mut Match, r: Rect) {
     let floor = scene.y + scene.h - 10.0;
     let ball = vec2(scene.x + scene.w - 46.0, floor - ball_r);
     let drag = ui.drag_area(2, scene);
-    if let crate::ui::Drag::Held(p) | crate::ui::Drag::Released(p) = drag {
-        // The cue points from the pointer to the ball: the pointer above
-        // the ball's centre (screen y grows downwards) raises the butt.
+    // The cue points from the pointer to the ball: the pointer above the
+    // ball's centre (screen y grows downwards) raises the butt.
+    let pointed = |p: Vec2| {
         let d = ball - p;
         let a = if d.x <= 1.0 { max } else { (d.y / d.x).atan().max(0.0) };
         // Below the cloth line, or the pointer in front of the ball: level.
         let a = if p.y > ball.y && d.x > 0.0 { 0.0 } else { a };
-        m.aim.elevation = (a.clamp(0.0, max)) as f64;
+        a.clamp(0.0, max) as f64
+    };
+    match drag {
+        // A touch screen: a drag raises or lowers the cue by how far the
+        // finger moves (a fifth of a degree per unit), from where it was,
+        // as finely as a mouse points; a tap points it as a click does.
+        crate::ui::Drag::Held(p) if crate::touch::enabled() => {
+            let (start, elevation) = *from.get_or_insert((p, m.aim.elevation));
+            let up = (start.y - p.y) as f64 * 0.2f64.to_radians();
+            m.aim.elevation = (elevation + up).clamp(0.0, max as f64);
+        }
+        crate::ui::Drag::Released(p) if crate::touch::enabled() => {
+            if from.take().is_none_or(|(start, _)| start.distance(p) < 6.0) {
+                m.aim.elevation = pointed(p);
+            }
+        }
+        crate::ui::Drag::Held(p) | crate::ui::Drag::Released(p) => {
+            m.aim.elevation = pointed(p);
+        }
+        _ => *from = None,
     }
     let hot = !matches!(drag, crate::ui::Drag::Idle);
     if matches!(drag, crate::ui::Drag::Hover) {

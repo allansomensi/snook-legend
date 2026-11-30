@@ -19,6 +19,16 @@ same protocol: no change to the server.
   interface is as
   large as the screens allow, nothing stays highlighted where the last tap
   was, and the texts say "tap" for "click" in every language.
+- **No disadvantage against a mouse**: two fingers never move the aim
+  (turning the table or zooming undoes what the first finger began, and
+  lifting them is no tap; a pinch only zooms, a two-finger drag only
+  turns); a tap is told from a drag with a fingertip's slack, aims at the
+  ball nearest the finger, and the cue is taken within a finger's reach;
+  the aim held still before a finger lifts off stays; spin, elevation and
+  power follow the finger's movement, finely, from where they were (a tap
+  still sets them where it lands); a fine-aim arrow held keeps turning,
+  slowly then faster, as A and D do; and the ball in hand follows the
+  finger's movement instead of hiding under it.
 - **The on-screen keyboard** comes up for a text field and types accents,
   emoji, Chinese, Japanese and Korean (correcting a word as the keyboard
   composes it); the interface slides up just enough to keep the field

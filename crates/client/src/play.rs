@@ -65,8 +65,32 @@ pub struct Controls {
     /// The turn the input is about (a new one, also from one person to the
     /// next at the same computer, starts with nothing held).
     turn: u32,
-    /// Two fingers on a touch screen: they turn the table and zoom.
+    /// Two fingers on a touch screen: they turn the table or zoom.
     fingers: crate::touch::TwoFingers,
+    /// What the two fingers on the screen are doing, once it is clear.
+    gesture: Gesture,
+    /// A touch screen: the aim during the drag under way, with when (a
+    /// finger lifted off moves a little: the aim from just before counts).
+    aim_trail: std::collections::VecDeque<(f64, f64)>,
+    /// A touch screen: where the finger and the cue ball were when the
+    /// ball in hand was taken (it then follows the finger's movement, not
+    /// its place, so the finger never hides it).
+    place_from: Option<(DVec2, DVec2)>,
+}
+
+/// What two fingers on a touch screen do: undecided until they have moved
+/// enough to tell a drag (the table turns) from a pinch (the camera zooms).
+/// Then that alone, until they lift: a pinch never turns the table round
+/// (or takes it out of the top view) by the little its middle moves.
+#[derive(Default, Clone, Copy, PartialEq)]
+enum Gesture {
+    #[default]
+    None,
+    /// How far their middle moved (interface units) and how much their
+    /// spread changed (log), so far.
+    Undecided(f32, f32),
+    Turn,
+    Zoom,
 }
 
 impl Controls {
@@ -144,15 +168,57 @@ fn pointer_on_cue(m: &Match, scene: &Scene, cam: &SceneCamera, mouse: Vec2) -> O
             let ab = p - a;
             let s = ((mouse - a).dot(ab) / ab.length_squared().max(1e-6)).clamp(0.0, 1.0);
             // The stick's half thickness (6 mm at the tip to 14 mm at the
-            // butt) on the screen, plus a margin for the fingers.
+            // butt) on the screen, plus a margin for the pointer (a
+            // fingertip's on a touch screen).
             let half = (0.006 + 0.008 * t) * scale / at.distance(cam.eye).max(0.05);
-            if mouse.distance(a + ab * s) < 14.0 + half {
+            if mouse.distance(a + ab * s) < grab_margin() + half {
                 return Some(from.lerp(at, s).y);
             }
         }
         prev = Some((p, at));
     }
     None
+}
+
+/// How far from a thing the pointer may be and still take it (pixels): a
+/// fingertip is much less exact than a mouse.
+fn grab_margin() -> f32 {
+    if crate::touch::enabled() { 22.0 * crate::ui::ui_scale() } else { 14.0 }
+}
+
+/// How far the pointer moves, pressed, before a click becomes a drag
+/// (pixels): a fingertip rolls a little even in a tap.
+fn tap_slop() -> f32 {
+    if crate::touch::enabled() { 10.0 * crate::ui::ui_scale() } else { 4.0 }
+}
+
+/// A touch screen: the table point a tap at `mouse` means, the centre of
+/// the ball nearest the fingertip (on the screen) when one is within its
+/// reach; the point under it otherwise.
+fn finger_target(
+    m: &Match,
+    cam: &SceneCamera,
+    radius: f32,
+    mouse: Vec2,
+    under: Option<DVec2>,
+) -> Option<DVec2> {
+    if !crate::touch::enabled() {
+        return under;
+    }
+    let reach = grab_margin();
+    m.game
+        .balls()
+        .iter()
+        .filter(|b| b.in_play() && b.id != BallId::CUE)
+        .filter_map(|b| {
+            let c = b.xy();
+            let p = cam.project(surface(c, radius))?;
+            let d = p.distance(mouse);
+            (d < reach).then_some((c, d))
+        })
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(c, _)| c)
+        .or(under)
 }
 
 /// Point on the table (in table coordinates) under the screen point
@@ -189,14 +255,34 @@ impl Controls {
         // desktop's pixels: a phone has more of them to the inch.
         if let Some(g) = self.fingers.update() {
             let moved = g.moved / crate::ui::ui_scale().max(0.1);
-            if moved.length_squared() > 0.0 {
-                rig.tv_paused = true;
-                self.orbit(rig, moved);
+            if let Gesture::None | Gesture::Undecided(..) = self.gesture {
+                let (far, spread) = match self.gesture {
+                    Gesture::Undecided(f, s) => (f, s),
+                    _ => (0.0, 0.0),
+                };
+                let (far, spread) = (far + moved.length(), spread + g.spread.ln());
+                // A drag of 14 units, or the fingers 6% closer or further.
+                self.gesture = if spread.abs() > 0.06 {
+                    Gesture::Zoom
+                } else if far > 14.0 {
+                    Gesture::Turn
+                } else {
+                    Gesture::Undecided(far, spread)
+                };
             }
-            if (g.spread - 1.0).abs() > 0.002 {
-                rig.tv_paused = true;
-                rig.zoom(1.0 / g.spread, None);
+            match self.gesture {
+                Gesture::Turn if moved.length_squared() > 0.0 => {
+                    rig.tv_paused = true;
+                    self.orbit(rig, moved);
+                }
+                Gesture::Zoom if (g.spread - 1.0).abs() > 0.0005 => {
+                    rig.tv_paused = true;
+                    rig.zoom(1.0 / g.spread, None);
+                }
+                _ => {}
             }
+        } else if crate::touch::fingers() < 2 {
+            self.gesture = Gesture::None;
         }
         // Only the right button turns the table (going 3D from the top view);
         // the left button is for aiming and never moves the camera.
@@ -274,6 +360,41 @@ impl Controls {
                 rig.zoom(step, toward);
             }
         }
+    }
+
+    /// A touch screen: notes the aim of the drag under way, with when.
+    fn trail_aim(&mut self, yaw: f64) {
+        if !crate::touch::enabled() {
+            return;
+        }
+        let now = get_time();
+        self.aim_trail.push_back((now, yaw));
+        while self.aim_trail.front().is_some_and(|(t, _)| now - t > 0.4) {
+            self.aim_trail.pop_front();
+        }
+    }
+
+    /// The aim a fingertip held still on before lifting off, when only the
+    /// lift-off moved it (a fingertip rolls as it leaves the glass). A
+    /// finger that was still turning the cue keeps what it did.
+    fn settled_aim(&self, now_yaw: f64) -> Option<f64> {
+        /// The lift-off: the last this-long before the release.
+        const LIFT: f64 = 0.07;
+        /// Held still: this long before the lift-off…
+        const STILL: f64 = 0.15;
+        /// …turning less than this (radians, about 0.06°)…
+        const STEADY: f64 = 0.001;
+        /// …and then the lift-off moved it less than this (about 0.7°;
+        /// more was a turn the player meant).
+        const NUDGE: f64 = 0.012;
+        let turn = |a: f64, b: f64| {
+            (a - b + std::f64::consts::PI).rem_euclid(std::f64::consts::TAU) - std::f64::consts::PI
+        };
+        let now = get_time();
+        let at = |ago: f64| self.aim_trail.iter().rev().find(|(t, _)| now - t >= ago).map(|e| e.1);
+        let (before, earlier) = (at(LIFT)?, at(LIFT + STILL)?);
+        let nudge = turn(now_yaw, before).abs();
+        (turn(before, earlier).abs() < STEADY && nudge > 1e-9 && nudge < NUDGE).then_some(before)
     }
 
     fn orbit(&self, rig: &mut CameraRig, delta: Vec2) {
@@ -378,6 +499,8 @@ impl Controls {
         if is_mouse_button_pressed(MouseButton::Left) && pointer_free {
             self.drag = 0.0;
             self.yaw_before = m.aim.yaw;
+            self.aim_trail.clear();
+            self.place_from = pointer.map(|p| (p, cue));
             let on_cue_ball = pointer.is_some_and(|p| p.distance(cue) < radius as f64 * 1.8);
             self.mode =
                 if m.game.ball_in_hand().is_some() && (m.is_placing_cue_ball() || on_cue_ball) {
@@ -411,10 +534,32 @@ impl Controls {
         if down {
             self.drag += delta.length();
         }
+        // A touch screen: a press that became a two-finger gesture (turning
+        // the table, zooming) undoes what its first finger did and does
+        // nothing more, not even when it lifts: the aim and a ball in hand
+        // stay exactly where they were before the fingers came down.
+        if crate::touch::enabled() && down && crate::touch::fingers() >= 2 {
+            match self.mode {
+                DragMode::None => {}
+                DragMode::Place => {
+                    if let Some((_, ball)) = self.place_from {
+                        place_near(m, ball);
+                    }
+                }
+                _ => m.aim.yaw = self.yaw_before,
+            }
+            self.mode = DragMode::None;
+        }
         match self.mode {
             DragMode::Place if down => {
                 rig.hold = true;
-                if let Some(p) = pointer {
+                // A touch screen: the ball follows the finger's movement
+                // (wherever it was put down), so the finger never hides it.
+                let to = match (crate::touch::enabled(), self.place_from, pointer) {
+                    (true, Some((finger, ball)), Some(p)) => Some(ball + (p - finger)),
+                    (_, _, p) => p,
+                };
+                if let Some(p) = to {
                     place_near(m, p);
                 }
             }
@@ -423,10 +568,11 @@ impl Controls {
                 rig.hold = true;
                 if let Some(p) = pointer
                     && p.distance(cue) > radius as f64 * 1.5
-                    && self.drag > 3.0
+                    && self.drag > tap_slop() - 1.0
                 {
                     let d = p - cue;
                     m.aim.yaw = d.y.atan2(d.x);
+                    self.trail_aim(m.aim.yaw);
                 }
             }
             DragMode::Cue if down => {
@@ -439,6 +585,7 @@ impl Controls {
                 {
                     let d = cue - p;
                     m.aim.yaw = d.y.atan2(d.x) + turn;
+                    self.trail_aim(m.aim.yaw);
                 }
             }
             DragMode::Fine if down => {
@@ -447,26 +594,37 @@ impl Controls {
             _ => {}
         }
         if is_mouse_button_released(MouseButton::Left) {
+            let tap = self.drag < tap_slop();
+            // A tap on a touch screen means the ball nearest the fingertip.
+            let tapped = finger_target(m, cam, radius, mouse, pointer);
             match self.mode {
                 DragMode::Place => m.set_placing(false),
-                DragMode::Point | DragMode::Fine if self.drag < 4.0 && pointer_free => {
+                DragMode::Point | DragMode::Fine if tap && pointer_free => {
                     m.aim.yaw = self.yaw_before;
-                    click(m, scene, pointer);
+                    click(m, scene, tapped);
                 }
                 // A click on the stick is a click on the ball or the pocket
                 // lying under it (on bare cloth it does nothing: the aim
                 // isn't turned around by a touch of the cue).
                 DragMode::Cue
-                    if self.drag < 4.0
+                    if tap
                         && pointer_free
-                        && pointer.is_some_and(|p| on_ball_or_pocket(m, scene, p)) =>
+                        && tapped.is_some_and(|p| on_ball_or_pocket(m, scene, p)) =>
                 {
                     m.aim.yaw = self.yaw_before;
-                    click(m, scene, pointer);
+                    click(m, scene, tapped);
+                }
+                // A touch screen: a fingertip rolls as it lifts off; the aim
+                // it held still on, just before, is the one that stays.
+                DragMode::Point | DragMode::Cue if crate::touch::enabled() => {
+                    if let Some(yaw) = self.settled_aim(m.aim.yaw) {
+                        m.aim.yaw = yaw;
+                    }
                 }
                 _ => {}
             }
             self.mode = DragMode::None;
+            self.place_from = None;
         }
         if m.is_placing_cue_ball() {
             // A controller's left stick moves the ball as the camera sees

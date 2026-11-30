@@ -93,6 +93,14 @@ impl Keyboard {
     }
 }
 
+/// How many fingers are on the screen.
+pub fn fingers() -> usize {
+    touches()
+        .iter()
+        .filter(|t| !matches!(t.phase, TouchPhase::Ended | TouchPhase::Cancelled))
+        .count()
+}
+
 /// Two fingers on the screen, followed from frame to frame.
 #[derive(Default)]
 pub struct TwoFingers {

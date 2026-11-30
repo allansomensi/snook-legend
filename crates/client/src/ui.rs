@@ -472,6 +472,9 @@ pub struct Ui {
     /// When the latest press began (a touch screen shows a tip on a long
     /// press only).
     press_time: f64,
+    /// A touch screen: where the spin ball was pressed, and the point of
+    /// contact then.
+    spin_from: (Vec2, (f32, f32)),
     /// Where the latest press of the button started.
     press_at: Vec2,
     /// The widget whose drag ended this frame.
@@ -557,6 +560,7 @@ impl Ui {
             gesture_press: false,
             focus_rect: None,
             press_time: 0.0,
+            spin_from: (Vec2::ZERO, (0.0, 0.0)),
             press_at: Vec2::new(-1.0e6, -1.0e6),
             released_active: None,
             scroll_grab: 0.0,
@@ -1409,6 +1413,11 @@ impl Ui {
 
     pub fn mouse(&self) -> Vec2 {
         self.mouse
+    }
+
+    /// A press that began on `r` is still held on it.
+    pub fn holding(&self, r: Rect) -> bool {
+        self.down && r.contains(self.press_at) && r.contains(self.mouse)
     }
 
     /// Single-line text input. Returns true when Enter is pressed.
@@ -3080,15 +3089,35 @@ impl Ui {
     pub fn spin_ball(&mut self, id: u64, center: Vec2, radius: f32, tip: &mut (f32, f32)) {
         let r = Rect::new(center.x - radius, center.y - radius, radius * 2.0, radius * 2.0);
         self.block(r);
+        let at = |p: Vec2| {
+            let d = (p - center) / radius;
+            let d = if d.length() > 1.0 { d.normalize() } else { d };
+            (d.x, -d.y)
+        };
+        let touch = crate::touch::enabled();
         if self.pressed && center.distance(self.mouse) <= radius {
             self.active = Some(id);
+            self.spin_from = (self.mouse, *tip);
         }
         if self.active == Some(id) {
-            let mut d = (self.mouse - center) / radius;
-            if d.length() > 1.0 {
-                d = d.normalize();
+            if touch {
+                // A touch screen: the point follows the finger's movement at
+                // half its speed, from where it was, never jumping under the
+                // fingertip (which would hide it, and is less exact than a
+                // mouse): as fine a choice as with a mouse.
+                let (pressed, from) = self.spin_from;
+                let d = vec2(from.0, -from.1) + (self.mouse - pressed) / radius * 0.5;
+                let d = if d.length() > 1.0 { d.normalize() } else { d };
+                *tip = (d.x, -d.y);
+            } else {
+                *tip = at(self.mouse);
             }
-            *tip = (d.x, -d.y);
+        } else if touch
+            && self.released_active == Some(id)
+            && self.mouse.distance(self.spin_from.0) < 6.0
+        {
+            // A tap: the point goes where the ball was tapped.
+            *tip = at(self.spin_from.0);
         }
         draw_circle(center.x, center.y, radius, Color::new(0.96, 0.94, 0.88, 1.0));
         draw_circle_lines(center.x, center.y, radius, 2.0, Color::new(0.5, 0.42, 0.33, 1.0));

@@ -654,7 +654,7 @@ async fn the_portal_counts_players_by_platform_and_channel() {
     let hello = |platform, channel| ClientMsg::Hello {
         version: PROTOCOL_VERSION,
         rules: Rules::Brazilian,
-        client: ClientInfo { platform, channel, version: "0.13.2".into(), arch: "aarch64".into() },
+        client: ClientInfo { platform, channel, version: "0.14.0".into(), arch: "aarch64".into() },
     };
     let mut ana = {
         let (ws, _) = connect_async(&s.url).await.unwrap();
@@ -664,7 +664,7 @@ async fn the_portal_counts_players_by_platform_and_channel() {
         c.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
         c
     };
-    // Bob signs in from a game before 0.13.2 (no client said): unknown.
+    // Bob signs in from a game before 0.14.0 (no client said): unknown.
     let _bob = Client::login(&s.url, "bob").await;
     let (code, v) = request(&s.host, "GET", "/admin/api/analytics/platforms", &moderator, "").await;
     assert_eq!(code, 200, "{v}");
@@ -693,7 +693,7 @@ async fn the_portal_counts_players_by_platform_and_channel() {
             v["client"]["channel"].clone(),
             v["client"]["version"].clone()
         ),
-        (json!("android"), json!("google_play"), json!("0.13.2"))
+        (json!("android"), json!("google_play"), json!("0.14.0"))
     );
     ana.send(ClientMsg::Logout).await;
 }

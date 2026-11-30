@@ -709,7 +709,7 @@ async fn postgres_store() {
     clients(&Store::postgres(&url, 3).await.unwrap()).await;
 }
 
-/// What each player's game last ran on (0.13.2, migration 0039): kept per
+/// What each player's game last ran on (0.14.0, migration 0039): kept per
 /// account, the latest sign-in winning, and counted by platform and
 /// channel over a span.
 async fn clients(store: &Store) {
@@ -720,7 +720,7 @@ async fn clients(store: &Store) {
     let phone = ClientInfo {
         platform: Platform::Android,
         channel: Channel::GooglePlay,
-        version: "0.13.2".into(),
+        version: "0.14.0".into(),
         arch: "aarch64".into(),
     };
     let pc =

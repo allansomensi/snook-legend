@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.0
+
+### Snook Legend auf Android
+Das Spiel läuft jetzt auf Android-Handys und -Tablets, gemacht für Touch: Ziele mit einem Finger, dreh und zoome den Tisch mit zwei. Bald bei Google Play.
+
+### Ein Konto auf jedem Bildschirm
+Melde dich auf dem Handy mit dem Konto an, mit dem du hier spielst: dieselbe Wertung, dieselben Münzen, Gegenstände und Freunde, und Partien gegen Spieler am Computer.
+
 ## 0.13.1
 
 ### Die Reaktionen, die du kennst

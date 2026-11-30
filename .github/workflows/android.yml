@@ -5,7 +5,9 @@
 # - A version's tag (started by publish.yml, or pushed by hand), or a run
 #   by hand with "release": every processor's, signed with the upload key:
 #   the .aab for Google Play and an .apk to install by hand, kept as the
-#   run's artifacts. Once the repository variable GOOGLE_PLAY_TRACK is set
+#   run's artifacts (on a tag, before the upload key is in the secrets,
+#   signed with a debug key instead, with a warning). Once the repository
+#   variable GOOGLE_PLAY_TRACK is set
 #   (internal, alpha, beta or production) and the service account's key is
 #   in the secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON, the bundle goes to that
 #   track on Google Play too.
@@ -42,6 +44,7 @@ jobs:
     env:
       RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.release == true }}
       PLAY_KEY_SET: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON != '' }}
+      UPLOAD_KEY_SET: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -70,11 +73,18 @@ jobs:
           SNOOK_LEGEND_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           SNOOK_LEGEND_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           SNOOK_LEGEND_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # A version's tag, not a run by hand asking for a release.
+          ON_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && inputs.release != true }}
         run: |
-          if [[ "$RELEASE" == true ]]; then
-            python3 tools/android.py --require-upload-key --out dist-android
-          else
+          if [[ "$RELEASE" != true ]]; then
             python3 tools/android.py --abi arm64-v8a --out dist-android
+          elif [[ -z "$SNOOK_LEGEND_ANDROID_KEYSTORE_BASE64" && "$ON_TAG" == true ]]; then
+            # A version published before Google Play is set up: its files
+            # anyway, to install by hand (a run by hand still asks for the key).
+            echo "::warning::No upload key yet (the secret ANDROID_KEYSTORE_BASE64, docs/ANDROID.md step 2): signed with a debug key, to install by hand; Google Play refuses these."
+            python3 tools/android.py --out dist-android
+          else
+            python3 tools/android.py --require-upload-key --out dist-android
           fi
       - uses: actions/upload-artifact@v7
         with:
@@ -83,7 +93,7 @@ jobs:
           if-no-files-found: error
       - name: Send to Google Play
         if: >-
-          env.RELEASE == 'true' && env.PLAY_KEY_SET == 'true' &&
+          env.RELEASE == 'true' && env.PLAY_KEY_SET == 'true' && env.UPLOAD_KEY_SET == 'true' &&
           (inputs.upload || (startsWith(github.ref, 'refs/tags/v') && vars.GOOGLE_PLAY_TRACK != ''))
         uses: r0adkll/upload-google-play@v1
         with:

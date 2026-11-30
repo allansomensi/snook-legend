@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.0
+
+### Snook Legend Androidon
+A játék már Android telefonokon és táblagépeken is fut, érintésre tervezve: célozz egy ujjal, forgasd és nagyítsd az asztalt kettővel. Hamarosan a Google Playen.
+
+### Egy fiók minden képernyőn
+Jelentkezz be a telefonon azzal a fiókkal, amellyel itt játszol: ugyanaz a pontszám, ugyanazok az érmék, tárgyak és barátok, és meccsek a számítógépnél ülő játékosok ellen.
+
 ## 0.13.1
 
 ### A megszokott reakciók

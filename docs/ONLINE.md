@@ -20,7 +20,7 @@
    told to update) and the rules the player plays, `brazilian` or
    `official` (`set_rules { rules }` changes them later). "Play now", tables
    and invitations follow them, and the lounge shows who plays which.
-   Since 0.13.2 it also says what the game runs on, `client { platform,
+   Since 0.14.0 it also says what the game runs on, `client { platform,
    channel, version, arch }` (the staff portal counts the players on each;
    an older game leaves it out, an older server leaves it aside).
 2. `register { username, password, country }`, `login`, `resume { token }`

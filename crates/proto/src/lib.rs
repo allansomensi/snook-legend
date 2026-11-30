@@ -1316,7 +1316,7 @@ impl ReportReason {
 pub struct ClientInfo {
     pub platform: Platform,
     pub channel: Channel,
-    /// The game's version ("0.13.2").
+    /// The game's version ("0.14.0").
     #[serde(default)]
     pub version: String,
     /// The processor ("x86_64", "aarch64").
@@ -1350,7 +1350,7 @@ pub enum Platform {
     Macos,
     Linux,
     Android,
-    /// Not said (a game before 0.13.2), or one this server doesn't know.
+    /// Not said (a game before 0.14.0), or one this server doesn't know.
     #[default]
     #[serde(other)]
     Unknown,
@@ -1441,7 +1441,7 @@ impl Channel {
 pub enum ClientMsg {
     /// Must be the first message. `rules`: the rules the player plays (see
     /// [`ClientMsg::SetRules`]), so the lounge shows them from the start.
-    /// `client`: what the game runs on and how it was installed (0.13.2;
+    /// `client`: what the game runs on and how it was installed (0.14.0;
     /// older games send none, and a server before it ignores it).
     Hello {
         version: u32,
@@ -2820,7 +2820,7 @@ pub struct LanBeacon {
 mod tests {
     use super::*;
 
-    /// The hello's client: a game before 0.13.2 sends none (unknown), a
+    /// The hello's client: a game before 0.14.0 sends none (unknown), a
     /// newer one names it, and a platform or channel this server doesn't
     /// know yet is read as unknown instead of refusing the hello.
     #[test]
@@ -2835,7 +2835,7 @@ mod tests {
             client: ClientInfo {
                 platform: Platform::Android,
                 channel: Channel::GooglePlay,
-                version: "0.13.2".into(),
+                version: "0.14.0".into(),
                 arch: "aarch64".into(),
             },
         };
@@ -2858,12 +2858,12 @@ mod tests {
         }
         // What a game says is kept short and printable.
         let said = ClientInfo {
-            version: "0.13.2\n\u{7}".into(),
+            version: "0.14.0\n\u{7}".into(),
             arch: "x".repeat(500),
             ..ClientInfo::default()
         };
         let kept = said.tidied();
-        assert_eq!(kept.version, "0.13.2");
+        assert_eq!(kept.version, "0.14.0");
         assert_eq!(kept.arch.len(), ClientInfo::MAX_TEXT);
     }
 

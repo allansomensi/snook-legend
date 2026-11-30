@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.0
+
+### Snook Legend pe Android
+Jocul rulează acum pe telefoane și tablete Android, făcut pentru atingere: țintește cu un deget, rotește și apropie masa cu două. În curând pe Google Play.
+
+### Un singur cont pe toate ecranele
+Conectează-te pe telefon cu contul cu care joci aici: același rating, aceleași monede, obiecte și prieteni, și meciuri cu jucătorii de la calculator.
+
 ## 0.13.1
 
 ### Reacțiile pe care le știi

@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.0
+
+### Snook Legend på Android
+Spelet fungerar nu på Android-telefoner och surfplattor, gjort för pekskärm: sikta med ett finger, vrid och zooma bordet med två. Snart på Google Play.
+
+### Ett konto på alla skärmar
+Logga in på telefonen med kontot du spelar med här: samma rating, mynt, föremål och vänner, och matcher mot spelare vid en dator.
+
 ## 0.13.1
 
 ### Reaktionerna du känner

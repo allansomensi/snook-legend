@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.0
+
+### Snook Legend di Android
+Gim ini kini berjalan di ponsel dan tablet Android, dibuat untuk layar sentuh: bidik dengan satu jari, putar dan perbesar meja dengan dua jari. Segera hadir di Google Play.
+
+### Satu akun di setiap layar
+Masuk di ponsel dengan akun yang kamu pakai bermain di sini: rating, koin, item, dan teman yang sama, serta pertandingan melawan pemain di komputer.
+
 ## 0.13.1
 
 ### Reaksi yang kamu kenal

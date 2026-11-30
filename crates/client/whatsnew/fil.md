@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.0
+
+### Snook Legend sa Android
+Tumatakbo na ang laro sa mga Android phone at tablet, ginawa para sa touch: umasinta gamit ang isang daliri, iikot at i-zoom ang mesa gamit ang dalawa. Malapit na sa Google Play.
+
+### Iisang account sa bawat screen
+Mag-sign in sa phone gamit ang account na nilalaro mo rito: parehong rating, parehong coins, items at kaibigan, at mga laban sa mga naglalaro sa computer.
+
 ## 0.13.1
 
 ### Ang mga reaksyong kilala mo

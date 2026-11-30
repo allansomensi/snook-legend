@@ -320,7 +320,7 @@ the last 1–52 weeks (sampled every minute, by the hour):
 `{"weeks": 4, "utc_offset_minutes": -180, "cells": [{"weekday": 6, "hour": 21, "avg": 41.5, "max": 63, "samples": 4}]}`
 (168 cells).
 
-`GET /admin/api/analytics/platforms` — staff (0.13.2). Players by platform
+`GET /admin/api/analytics/platforms` — staff (0.14.0). Players by platform
 and by how the game was installed: online now (signed-in players, not
 guests), and the accounts whose game last came in over the last 7 and 30
 days and ever (each account counts once, for the game it played last):
@@ -334,8 +334,8 @@ Platforms: `windows`, `macos`, `linux`, `android`, `unknown`. Channels:
 `microsoft_store`, `msi`, `archive` (the portable `.zip`, the `.tar.xz`,
 the one-line installer), `flatpak`, `google_play`, `apk` (installed by
 hand), `development` (a build of the source code), `unknown`. Games before
-0.13.2 do not say: they count as `unknown`/`unknown` online, and an
-account is counted under its platform once it signs in with 0.13.2 or
+0.14.0 do not say: they count as `unknown`/`unknown` online, and an
+account is counted under its platform once it signs in with 0.14.0 or
 later. `GET /admin/api/users/{name}` has the latest as `client`
 (`{platform, channel, version, arch, at}`, null before then), and
 `GET /admin/api/live` has `clients` (each online player's, by name).

@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.0
+
+### Snook Legend sur Android
+Le jeu fonctionne désormais sur les téléphones et tablettes Android, pensé pour le tactile : visez d'un doigt, tournez et zoomez sur la table avec deux. Bientôt sur Google Play.
+
+### Un seul compte sur tous les écrans
+Connectez-vous sur votre téléphone avec le compte que vous utilisez ici : le même classement, les mêmes pièces, objets et amis, et des parties contre les joueurs sur ordinateur.
+
 ## 0.13.1
 
 ### Les réactions que vous connaissez

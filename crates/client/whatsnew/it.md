@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.0
+
+### Snook Legend su Android
+Il gioco ora funziona su telefoni e tablet Android, pensato per il tocco: mira con un dito, ruota e ingrandisci il tavolo con due. Presto su Google Play.
+
+### Un account su ogni schermo
+Accedi dal telefono con l'account con cui giochi qui: lo stesso punteggio, le stesse monete, oggetti e amici, e partite contro chi gioca al computer.
+
 ## 0.13.1
 
 ### Le reazioni di sempre

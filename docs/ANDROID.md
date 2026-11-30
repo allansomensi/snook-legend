@@ -305,7 +305,10 @@ você os envia pelo Console.
 ## Lançar uma versão
 
 Nada muda no processo de sempre ([RELEASING.md](RELEASING.md)): quando o
-`publish.yml` cria a tag, ele também inicia o workflow **Android** nela. O
+`publish.yml` cria a tag, ele também inicia o workflow **Android** nela.
+Enquanto a chave de upload não estiver nos secrets (passo 2), a tag ainda
+gera os arquivos, assinados com uma chave de depuração (para instalar à
+mão; a Play os recusa), com um aviso na execução. O
 número da versão na Play (`versionCode`) vem da versão do `Cargo.toml`:
 `0.13.1` é `130199`, `0.14.0-beta.2` é `140002` (uma pré-versão vem antes
 da sua versão). Ele sempre cresce, como a Play exige.

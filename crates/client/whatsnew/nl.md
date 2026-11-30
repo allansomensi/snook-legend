@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.0
+
+### Snook Legend op Android
+De game draait nu op Android-telefoons en -tablets, gemaakt voor aanraken: richt met één vinger, draai en zoom de tafel met twee. Binnenkort op Google Play.
+
+### Eén account op elk scherm
+Log op je telefoon in met het account waarmee je hier speelt: dezelfde rating, munten, items en vrienden, en potjes tegen spelers op een computer.
+
 ## 0.13.1
 
 ### De reacties die je kent

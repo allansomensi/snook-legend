@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.0
+
+### Snook Legend 登陆 Android
+游戏现已支持 Android 手机和平板，专为触屏打造：一根手指瞄准，两根手指旋转和缩放球台。即将登陆 Google Play。
+
+### 一个账号，所有屏幕
+在手机上用你在这里玩的账号登录：同样的积分、金币、物品和好友，还能与电脑上的玩家对战。
+
 ## 0.13.1
 
 ### 熟悉的表情

@@ -505,7 +505,7 @@ impl Store {
         dispatch!(self, s => s.record_client(user_id, client, at))
     }
     /// What a player's game last said it runs on, and when (`None`: never
-    /// since 0.13.2).
+    /// since 0.14.0).
     pub async fn last_client(
         &self,
         user_id: i64,

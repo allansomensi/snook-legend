@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.0
+
+### Snook Legend trên Android
+Trò chơi giờ chạy trên điện thoại và máy tính bảng Android, được làm cho cảm ứng: ngắm bằng một ngón tay, xoay và phóng to bàn bằng hai ngón. Sắp có trên Google Play.
+
+### Một tài khoản trên mọi màn hình
+Đăng nhập trên điện thoại bằng tài khoản bạn chơi ở đây: cùng điểm xếp hạng, cùng xu, vật phẩm và bạn bè, và đấu với người chơi trên máy tính.
+
 ## 0.13.1
 
 ### Biểu cảm quen thuộc

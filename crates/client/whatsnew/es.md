@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.0
+
+### Snook Legend en Android
+El juego ya funciona en móviles y tabletas Android, hecho para el tacto: apunta con un dedo, gira y acerca la mesa con dos. Pronto en Google Play.
+
+### Una cuenta en todas las pantallas
+Inicia sesión en el móvil con la cuenta con la que juegas aquí: el mismo rating, las mismas monedas, objetos y amigos, y partidas contra quienes están en el ordenador.
+
 ## 0.13.1
 
 ### Las reacciones de siempre

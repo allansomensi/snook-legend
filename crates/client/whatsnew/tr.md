@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.0
+
+### Snook Legend Android'de
+Oyun artık Android telefon ve tabletlerde çalışıyor, dokunmatik için tasarlandı: tek parmakla nişan al, iki parmakla masayı döndür ve yakınlaştır. Yakında Google Play'de.
+
+### Her ekranda tek hesap
+Telefonunda burada oynadığın hesapla giriş yap: aynı puan, aynı jetonlar, eşyalar ve arkadaşlar, ve bilgisayardaki oyunculara karşı maçlar.
+
 ## 0.13.1
 
 ### Bildiğin tepkiler

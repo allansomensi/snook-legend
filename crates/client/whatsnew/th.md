@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.0
+
+### Snook Legend บน Android
+เกมเล่นได้แล้วบนมือถือและแท็บเล็ต Android ออกแบบมาเพื่อการสัมผัส: เล็งด้วยนิ้วเดียว หมุนและซูมโต๊ะด้วยสองนิ้ว เร็ว ๆ นี้บน Google Play
+
+### บัญชีเดียวในทุกหน้าจอ
+ลงชื่อเข้าใช้บนมือถือด้วยบัญชีที่คุณเล่นที่นี่: เรตติ้ง เหรียญ ไอเทม และเพื่อนชุดเดิม และแข่งกับผู้เล่นบนคอมพิวเตอร์ได้
+
 ## 0.13.1
 
 ### รีแอ็กชัน​แบบ​ที่​คุ้นเคย

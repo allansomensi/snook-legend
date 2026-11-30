@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.0
+
+### Snook Legend na Androidu
+Hra teď běží na telefonech a tabletech s Androidem, uzpůsobená pro dotyk: miř jedním prstem, otáčej a přibližuj stůl dvěma. Brzy na Google Play.
+
+### Jeden účet na každé obrazovce
+Přihlas se v telefonu účtem, se kterým hraješ tady: stejný rating, mince, předměty i přátelé a zápasy proti hráčům u počítače.
+
 ## 0.13.1
 
 ### Reakce, jak je znáš

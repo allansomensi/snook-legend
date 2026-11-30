@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.0" date="2026-11-30" type="stable">
+      <description>
+        <ul>
+          <li><em>Snook Legend on Android.</em> The game now runs on Android phones and tablets, made for touch: aim with one finger, turn and zoom the table with two. Coming soon to Google Play.</li>
+          <li xml:lang="pt_BR"><em>Snook Legend no Android.</em> O jogo agora roda em celulares e tablets Android, feito para o toque: mire com um dedo, gire e aproxime a mesa com dois. Em breve no Google Play.</li>
+          <li xml:lang="es"><em>Snook Legend en Android.</em> El juego ya funciona en móviles y tabletas Android, hecho para el tacto: apunta con un dedo, gira y acerca la mesa con dos. Pronto en Google Play.</li>
+          <li><em>One account on every screen.</em> Sign in on your phone with the account you play with here: the same rating, coins, items and friends, and games against players on a computer.</li>
+          <li xml:lang="pt_BR"><em>Uma conta em todas as telas.</em> Entre no celular com a conta com que você joga aqui: o mesmo rating, as mesmas moedas, itens e amigos, e partidas contra quem está no computador.</li>
+          <li xml:lang="es"><em>Una cuenta en todas las pantallas.</em> Inicia sesión en el móvil con la cuenta con la que juegas aquí: el mismo rating, las mismas monedas, objetos y amigos, y partidas contra quienes están en el ordenador.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.0</url>
+    </release>
     <release version="0.13.1" date="2026-11-28" type="stable">
       <description>
         <ul>
@@ -378,22 +391,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.1</url>
     </release>
     <release version="0.11.0" date="2026-11-23" type="stable">
-      <description>
-        <ul>
-          <li><em>Ruby medals and 26 new reactions.</em> The hardest achievements now give a ruby medal. 14 new reactions come with achievements, and 12 more are in the shop, in the new Reactions category.</li>
-          <li xml:lang="pt_BR"><em>Medalhas de rubi e 26 reações novas.</em> As conquistas mais difíceis agora dão uma medalha de rubi. 14 reações novas vêm com conquistas, e mais 12 estão na loja, na nova categoria Reações.</li>
-          <li xml:lang="es"><em>Medallas de rubí y 26 reacciones nuevas.</em> Los logros más difíciles ahora dan una medalla de rubí. 14 reacciones nuevas llegan con logros, y otras 12 están en la tienda, en la nueva categoría Reacciones.</li>
-          <li><em>A clearer profile.</em> Click your flag to change your country, click an opponent's name to open their profile, and see your level as a lit step on the ladder of levels.</li>
-          <li xml:lang="pt_BR"><em>Um perfil mais claro.</em> Clique na sua bandeira para trocar de país, no nome de um adversário para abrir o perfil dele, e veja o seu nível como um degrau aceso na escada de níveis.</li>
-          <li xml:lang="es"><em>Un perfil más claro.</em> Haz clic en tu bandera para cambiar de país, en el nombre de un rival para abrir su perfil, y ve tu nivel como un peldaño encendido en la escalera de niveles.</li>
-          <li><em>Daily challenge and daily games.</em> On the daily challenge, a tie in balls goes to the quickest attempt, and the table shows each player's time. Challenging someone to a daily game lets you choose the rules first.</li>
-          <li xml:lang="pt_BR"><em>Desafio do dia e partidas diárias.</em> No desafio do dia, o empate em bolas fica com a tentativa mais rápida, e a classificação mostra o tempo de cada jogador. Ao desafiar alguém para uma partida diária, você escolhe a regra antes.</li>
-          <li xml:lang="es"><em>Desafío del día y partidas diarias.</em> En el desafío del día, el empate en bolas es para el intento más rápido, y la clasificación muestra el tiempo de cada jugador. Al retar a alguien a una partida diaria, eliges antes las reglas.</li>
-          <li><em>Quieter, clearer menu.</em> Settings → Sound can turn off the interface's clicks. The quit button is now an open door with its name.</li>
-          <li xml:lang="pt_BR"><em>Menu mais silencioso e claro.</em> Em Configurações → Som dá para desligar os cliques da interface. O botão de sair agora é uma porta aberta, com o nome.</li>
-          <li xml:lang="es"><em>Un menú más silencioso y claro.</em> En Ajustes → Sonido puedes apagar los clics de la interfaz. El botón de salir ahora es una puerta abierta, con su nombre.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.0</url>
     </release>
     <release version="0.10.3" date="2026-11-23" type="stable">

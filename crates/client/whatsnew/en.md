@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.0
+
+### Snook Legend on Android
+The game now runs on Android phones and tablets, made for touch: aim with one finger, turn and zoom the table with two. Coming soon to Google Play.
+
+### One account on every screen
+Sign in on your phone with the account you play with here: the same rating, coins, items and friends, and games against players on a computer.
+
 ## 0.13.1
 
 ### The reactions you know

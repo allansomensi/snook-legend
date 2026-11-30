@@ -259,7 +259,7 @@ pub async fn players_map(server: &Server) -> StoreResult<Value> {
 
 /// Players by the platform their game runs on and how it was installed:
 /// online now, and the accounts whose game signed in during the last 7 and
-/// 30 days and ever (since 0.13.2, whose games say it; an older game
+/// 30 days and ever (since 0.14.0, whose games say it; an older game
 /// counts as unknown). Rows: `platform`, `channel` (see
 /// [`snook_legend_proto::Platform::code`], [`snook_legend_proto::Channel::code`]),
 /// `online`, `days_7`, `days_30`, `ever`.

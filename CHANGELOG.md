@@ -1,8 +1,8 @@
 # Changelog
 
-## Not released yet
+## 0.14.0 (protocol 27)
 
-The game on Android, from Google Play: the same game, made for touch
+The game on Android, for Google Play: the same game, made for touch
 screens. Phones and computers play together, with the same accounts. And
 the staff portal shows what the players play on. The same protocol (the
 game says what it runs on in a field older servers leave aside): games of

@@ -375,9 +375,37 @@ pub fn park_pointer() {
     POINTER_PARKED.store(true, std::sync::atomic::Ordering::Relaxed);
 }
 
-/// Width of the screen in interface units.
+/// The height most dense pages need, at the least, to lay themselves out
+/// in (interface units; see [`Ui::page`]): their lists and panes scroll.
+pub const PAGE_HEIGHT: f32 = 440.0;
+
+/// The page being drawn is short: only a phone's (a desktop's is 720 units
+/// or more). Its denser parts tighten up (a profile's header, the lounge's
+/// controls) so its lists and panes keep their room.
+pub fn short_page() -> bool {
+    vh() < 600.0
+}
+
+thread_local! {
+    /// How much larger the page being drawn is (see [`Ui::page`]).
+    static ZOOM: std::cell::Cell<f32> = const { std::cell::Cell::new(1.0) };
+}
+
+fn zoom() -> f32 {
+    ZOOM.with(std::cell::Cell::get)
+}
+
+/// Screen pixels in an interface unit where things are drawn now: the
+/// interface's scale, times a larger page's (see [`Ui::page`]). Text and
+/// icons are rasterized at it, so they stay sharp.
+pub fn raster_scale() -> f32 {
+    ui_scale() * zoom()
+}
+
+/// Width of the screen in interface units (of the page being drawn: a
+/// larger page has fewer, see [`Ui::page`]).
 pub fn vw() -> f32 {
-    screen_width() / ui_scale()
+    screen_width() / raster_scale()
 }
 
 /// `v` kept between `lo` and `hi`, `lo` winning when there is less room
@@ -388,9 +416,9 @@ pub fn clamp_soft(v: f32, lo: f32, hi: f32) -> f32 {
     v.min(hi).max(lo)
 }
 
-/// Height of the screen in interface units.
+/// Height of the screen in interface units (of the page being drawn).
 pub fn vh() -> f32 {
-    screen_height() / ui_scale()
+    screen_height() / raster_scale()
 }
 
 /// Works out the interface scale for this frame. `preference` is the
@@ -475,6 +503,10 @@ pub struct Ui {
     /// A touch screen: where the spin ball was pressed, and the point of
     /// contact then.
     spin_from: (Vec2, (f32, f32)),
+    /// What can be touched this frame, on the screen (see [`Ui::hit`]), and
+    /// last frame's (a fingertip goes to the nearest of them).
+    targets: std::cell::RefCell<Vec<Rect>>,
+    last_targets: Vec<Rect>,
     /// Where the latest press of the button started.
     press_at: Vec2,
     /// The widget whose drag ended this frame.
@@ -561,6 +593,8 @@ impl Ui {
             focus_rect: None,
             press_time: 0.0,
             spin_from: (Vec2::ZERO, (0.0, 0.0)),
+            targets: Default::default(),
+            last_targets: Vec::new(),
             press_at: Vec2::new(-1.0e6, -1.0e6),
             released_active: None,
             scroll_grab: 0.0,
@@ -613,6 +647,7 @@ impl Ui {
         self.overlays.get_mut().clear();
         self.panels.get_mut().clear();
         ESC_SEEN.store(false, std::sync::atomic::Ordering::Relaxed);
+        self.last_targets = std::mem::take(self.targets.get_mut());
         // A touch screen: with no finger on it there is no pointer, so
         // nothing stays highlighted (or shows its tip) where the last tap was.
         let no_finger = cfg!(target_os = "android") && touches().is_empty();
@@ -847,7 +882,7 @@ impl Ui {
         let font = other.as_ref().unwrap_or(self.main_font(size, bold));
         // Fonts are rasterised at the real pixel size, so text stays sharp at
         // any interface scale.
-        let k = ui_scale();
+        let k = raster_scale();
         measure_text(text, Some(font), (size * k).round().max(1.0) as u16, 1.0 / k).width
     }
 
@@ -904,8 +939,8 @@ impl Ui {
             y + size * 0.8,
             TextParams {
                 font: Some(font),
-                font_size: (size * ui_scale()).round().max(1.0) as u16,
-                font_scale: 1.0 / ui_scale(),
+                font_size: (size * raster_scale()).round().max(1.0) as u16,
+                font_scale: 1.0 / raster_scale(),
                 font_scale_aspect: aspect,
                 color: crate::paint::fade(color),
                 ..Default::default()
@@ -1085,8 +1120,9 @@ impl Ui {
             self.draw_chars(text, None, x, y, size, color, bold);
             return;
         }
-        let x = (x * ui_scale()).round() / ui_scale();
-        let baseline = ((y + size * 0.8) * ui_scale()).round() / ui_scale();
+        let k = raster_scale();
+        let x = (x * k).round() / k;
+        let baseline = ((y + size * 0.8) * k).round() / k;
         let mut x = x;
         for run in &crate::fonts::layout(text, bold).runs {
             match run {
@@ -1126,14 +1162,15 @@ impl Ui {
     ) {
         let other = self.chars_font(face, bold);
         let font = other.as_ref().unwrap_or(self.main_font(size, bold));
+        let k = raster_scale();
         draw_text_ex(
             text,
-            (x * ui_scale()).round() / ui_scale(),
-            ((y + size * 0.8) * ui_scale()).round() / ui_scale(),
+            (x * k).round() / k,
+            ((y + size * 0.8) * k).round() / k,
             TextParams {
                 font: Some(font),
-                font_size: (size * ui_scale()).round().max(1.0) as u16,
-                font_scale: 1.0 / ui_scale(),
+                font_size: (size * k).round().max(1.0) as u16,
+                font_scale: 1.0 / k,
                 color: crate::paint::fade(color),
                 ..Default::default()
             },
@@ -1257,7 +1294,7 @@ impl Ui {
 
     pub fn button(&mut self, r: Rect, label: &str, enabled: bool) -> bool {
         self.block(r);
-        let hover = enabled && r.contains(self.mouse);
+        let hover = enabled && self.hit(r, self.mouse);
         let (a, p) = self.hover_press(r, hover, self.held(r));
         let body = press_rect(r, p);
         if !enabled {
@@ -1285,13 +1322,13 @@ impl Ui {
     /// The button is held down on `r`: pressed there and the pointer still
     /// on it (a press that began elsewhere and slid over it is not).
     pub fn held(&self, r: Rect) -> bool {
-        self.down && r.contains(self.press_at) && r.contains(self.mouse)
+        self.down && self.hit(r, self.press_at) && self.hit(r, self.mouse)
     }
 
     /// A button styled as the main call to action.
     pub fn primary_button(&mut self, r: Rect, label: &str) -> bool {
         self.block(r);
-        let hover = r.contains(self.mouse);
+        let hover = self.hit(r, self.mouse);
         let (a, p) = self.hover_press(r, hover, self.held(r));
         let body = press_rect(r, p);
         let lit = mix(GREEN, Color::new(0.18, 0.58, 0.33, 1.0), a);
@@ -1316,7 +1353,7 @@ impl Ui {
     pub fn checkbox(&mut self, x: f32, y: f32, label: &str, value: &mut bool) -> bool {
         let r = Rect::new(x, y, 20.0 + self.text_size(label, 15.0, false).x + 10.0, 20.0);
         self.block(r);
-        let hover = r.contains(self.mouse);
+        let hover = self.hit(r, self.mouse);
         let lit = self.hover_anim(r, hover);
         let b = Rect::new(x, y, 18.0, 18.0);
         rrect(b, 5.0, Color::new(0.06, 0.04, 0.03, 1.0));
@@ -1339,7 +1376,7 @@ impl Ui {
     pub fn radio(&mut self, x: f32, y: f32, label: &str, selected: bool) -> bool {
         let r = Rect::new(x, y, 24.0 + self.text_size(label, 15.0, false).x, 20.0);
         self.block(r);
-        let hover = r.contains(self.mouse);
+        let hover = self.hit(r, self.mouse);
         let lit = self.hover_anim(r, hover);
         draw_circle(x + 9.0, y + 9.0, 8.0, Color::new(0.06, 0.04, 0.03, 1.0));
         draw_circle_lines(x + 9.0, y + 9.0, 8.0, 1.5, mix(HAIRLINE, GOLD, lit));
@@ -1355,7 +1392,7 @@ impl Ui {
     /// Horizontal slider for `value` in `[min, max]`.
     pub fn slider(&mut self, id: u64, r: Rect, value: &mut f32, min: f32, max: f32) -> bool {
         self.block(r);
-        if r.contains(self.mouse) && self.pressed {
+        if self.hit(r, self.mouse) && self.pressed {
             self.active = Some(id);
         }
         let mut changed = false;
@@ -1378,14 +1415,14 @@ impl Ui {
     /// A press-and-drag area: returns what the pointer is doing with it.
     pub fn drag_area(&mut self, id: u64, r: Rect) -> Drag {
         self.block(r);
-        if self.pressed && r.contains(self.mouse) {
+        if self.pressed && self.hit(r, self.mouse) {
             self.active = Some(id);
         }
         if self.active == Some(id) {
             Drag::Held(self.mouse)
         } else if self.released_active == Some(id) {
             Drag::Released(self.mouse)
-        } else if r.contains(self.mouse) {
+        } else if self.hit(r, self.mouse) {
             Drag::Hover
         } else {
             Drag::Idle
@@ -1417,7 +1454,7 @@ impl Ui {
 
     /// A press that began on `r` is still held on it.
     pub fn holding(&self, r: Rect) -> bool {
-        self.down && r.contains(self.press_at) && r.contains(self.mouse)
+        self.down && self.hit(r, self.press_at) && self.hit(r, self.mouse)
     }
 
     /// Single-line text input. Returns true when Enter is pressed.
@@ -1505,7 +1542,7 @@ impl Ui {
             ui.nearest_in(&chars, lines[line], ui.mouse.x - r.x - AREA_PAD_X)
         };
         if self.pressed {
-            if r.contains(self.mouse) {
+            if self.hit(r, self.mouse) {
                 self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
@@ -1773,7 +1810,7 @@ impl Ui {
         };
         // Focus changes after typing is handled, so nothing typed is lost.
         if self.pressed {
-            if r.contains(self.mouse) {
+            if self.hit(r, self.mouse) {
                 self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
@@ -2022,7 +2059,7 @@ impl Ui {
     /// returns true when clicked.
     pub fn toggle(&mut self, r: Rect, on: bool) -> bool {
         self.block(r);
-        let hover = r.contains(self.mouse);
+        let hover = self.hit(r, self.mouse);
         let (a, p) = self.hover_press(r, hover, self.held(r));
         let sel =
             self.anim(motion::rect_key(motion::id("on"), r), on as u8 as f32, motion::HOVER_RATE);
@@ -2072,7 +2109,7 @@ impl Ui {
         selected: bool,
     ) -> bool {
         self.block(r);
-        let hover = r.contains(self.mouse);
+        let hover = self.hit(r, self.mouse);
         let a = self.hover_anim(r, hover && !selected);
         let sel = self.anim(motion::rect_key(motion::id("tab-on"), r), selected as u8 as f32, 22.0);
         let idle = mix(Color::new(0.12, 0.08, 0.05, 1.0), Color::new(0.25, 0.16, 0.09, 1.0), a);
@@ -2511,7 +2548,7 @@ impl Ui {
         // Laid out from the bottom up: the newest against the field, the
         // whole moved down by how far up it is shown (rows cut by the
         // edges are clipped there).
-        let k = ui_scale();
+        let k = raster_scale();
         let mut bottom = inner.y + inner.h + (shown * k).round() / k;
         let mut placed: Vec<(usize, f32)> = Vec::new();
         for i in (0..rows.len()).rev() {
@@ -2757,7 +2794,7 @@ impl Ui {
         subtle: bool,
     ) -> bool {
         self.block(r);
-        let hover = enabled && r.contains(self.mouse);
+        let hover = enabled && self.hit(r, self.mouse);
         let (a, p) = self.hover_press(r, hover, self.held(r));
         let body = press_rect(r, p);
         let rest = if subtle {
@@ -2788,7 +2825,7 @@ impl Ui {
         let size = r.h * 0.52 * (1.0 - 0.06 * p);
         crate::icons::draw(icon, vec2(r.x + r.w / 2.0, r.y + r.h / 2.0 + p * 0.5), size, color);
         // Also when it can't be used now: what it is, all the same.
-        if (r.contains(self.mouse) || self.focused(r)) && !tip.is_empty() {
+        if (self.hit(r, self.mouse) || self.focused(r)) && !tip.is_empty() {
             self.tooltip(tip, r);
         }
         let clicked = enabled && self.activated(r, hover);
@@ -2990,7 +3027,7 @@ impl Ui {
     pub fn activated(&self, r: Rect, hover: bool) -> bool {
         let by_key = self.focus_item(r, None);
         self.clickable(r);
-        by_key || (hover && self.released && r.contains(self.press_at))
+        by_key || (hover && self.released && self.hit(r, self.press_at))
     }
 
     /// Over a text field, the pointer is the text cursor.
@@ -3032,7 +3069,63 @@ impl Ui {
     }
 
     pub fn hovering(&self, r: Rect) -> bool {
-        r.contains(self.mouse)
+        self.hit(r, self.mouse)
+    }
+
+    /// Whether `p` (the pointer, or where the press began) is on `r`. On a
+    /// touch screen a fingertip also takes a small target from around it:
+    /// `r` grown to a finger's size (about 7 mm, never more than 16 units
+    /// on a side), unless another target is nearer the finger (last
+    /// frame's, on the screen). The game looks no different; it only
+    /// answers a finger as a phone's own apps do.
+    fn hit(&self, r: Rect, p: Vec2) -> bool {
+        if !crate::touch::enabled() {
+            return r.contains(p);
+        }
+        let screen = motion::xf().rect(r);
+        self.targets.borrow_mut().push(screen);
+        if r.contains(p) {
+            return true;
+        }
+        let finger = crate::touch::finger_units();
+        let pad = |side: f32| ((finger - side) / 2.0).clamp(0.0, 16.0);
+        let (px, py) = (pad(r.w), pad(r.h));
+        let grown = Rect::new(r.x - px, r.y - py, r.w + 2.0 * px, r.h + 2.0 * py);
+        if !grown.contains(p) {
+            return false;
+        }
+        let at = motion::xf().point(p);
+        if !motion::clip_contains(at) {
+            return false;
+        }
+        let ours = rect_distance(screen, at);
+        let same = |t: &Rect| {
+            (t.x - screen.x).abs() < 1.5
+                && (t.y - screen.y).abs() < 1.5
+                && (t.w - screen.w).abs() < 1.5
+                && (t.h - screen.h).abs() < 1.5
+        };
+        !self.last_targets.iter().any(|t| !same(t) && rect_distance(*t, at) < ours)
+    }
+
+    /// A dense page (the lounge, the shop, a profile…), drawn by `f`: on a
+    /// phone it is laid out on a smaller screen and drawn larger, so its
+    /// text and buttons are as large as a phone's own apps make theirs
+    /// ([`crate::touch::page_zoom`]), never so much that it has less than
+    /// `height` units to lay itself out in; everywhere else, as it is. The
+    /// page's code needs nothing of its own: [`vw`] and [`vh`] give it the
+    /// smaller screen, and the pointer, the clips and the fields follow.
+    pub fn page<R>(&mut self, height: f32, f: impl FnOnce(&mut Ui) -> R) -> R {
+        let z = crate::touch::page_zoom(height);
+        if (z - 1.0).abs() < 1.0e-3 {
+            return f(self);
+        }
+        let fx = self.push_fx(Vec2::ZERO, z, Vec2::ZERO, 1.0);
+        let outer = ZOOM.with(|c| c.replace(c.get() * z));
+        let out = f(self);
+        ZOOM.with(|c| c.set(outer));
+        self.pop_fx(fx);
+        out
     }
 
     /// A row of joined toggle buttons; returns the index clicked.
@@ -3054,7 +3147,7 @@ impl Ui {
         let mut clicked = None;
         for (i, label) in options.iter().enumerate() {
             let cell = cell(i);
-            let hover = cell.contains(self.mouse);
+            let hover = self.hit(cell, self.mouse);
             let a = self.hover_anim(cell, hover && i != selected);
             if a > 0.01 {
                 rrect(inset(cell), BUTTON_RADIUS - 2.5, Color::new(1.0, 0.9, 0.75, 0.06 * a));
@@ -3363,6 +3456,13 @@ fn stop_at(stops: &[usize], i: usize) -> usize {
 /// `cursor`, a whole emoji at a time, while it fits in `max_len`
 /// characters. Returns where the caret goes: after it, never inside an
 /// emoji (a flag's second letter makes one with the first).
+/// How far `p` is from `r` (0 inside it).
+fn rect_distance(r: Rect, p: Vec2) -> f32 {
+    let dx = (r.x - p.x).max(p.x - (r.x + r.w)).max(0.0);
+    let dy = (r.y - p.y).max(p.y - (r.y + r.h)).max(0.0);
+    (dx * dx + dy * dy).sqrt()
+}
+
 /// Backspace (U+0008) or Delete (U+007F), as Android's keyboard types them.
 fn is_erase(c: char) -> bool {
     matches!(c, '\u{8}' | '\u{7f}')
@@ -3519,6 +3619,17 @@ pub fn break_points(text: &str) -> Vec<(&str, bool)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A fingertip goes to the nearest target: 0 inside one, else how far
+    /// out (straight off a side, or to a corner).
+    #[test]
+    fn distance_to_a_target() {
+        let r = Rect::new(10.0, 10.0, 20.0, 10.0);
+        assert_eq!(rect_distance(r, vec2(15.0, 15.0)), 0.0);
+        assert_eq!(rect_distance(r, vec2(35.0, 15.0)), 5.0);
+        assert_eq!(rect_distance(r, vec2(15.0, 4.0)), 6.0);
+        assert_eq!(rect_distance(r, vec2(33.0, 24.0)), 5.0);
+    }
 
     fn chars(s: &str) -> Vec<char> {
         s.chars().collect()

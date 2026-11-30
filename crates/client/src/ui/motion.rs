@@ -227,6 +227,12 @@ pub fn push_clip(r: Rect) {
     });
 }
 
+/// Whether `p` (on the screen) is inside the clip in force, if any: a
+/// fingertip never takes what is cut off.
+pub fn clip_contains(p: Vec2) -> bool {
+    CLIPS.with(|c| c.borrow().last().is_none_or(|r| r.contains(p)))
+}
+
 /// Ends the clip of the last [`push_clip`] (the one before it holds again).
 pub fn pop_clip() {
     CLIPS.with(|c| {

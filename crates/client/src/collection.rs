@@ -379,6 +379,9 @@ pub struct CollectionScreen {
     missing: bool,
     /// Where the grid of cards is scrolled to.
     grid: crate::ui::Scroll,
+    /// The column of categories, when it is taller than the window (a
+    /// phone's larger page).
+    side_scroll: crate::ui::Scroll,
     /// An item to bring into view (back from the showroom).
     focus: Option<String>,
 }
@@ -391,6 +394,7 @@ impl Default for CollectionScreen {
             sort: Sort::Rarity,
             missing: false,
             grid: Default::default(),
+            side_scroll: Default::default(),
             focus: None,
         }
     }
@@ -429,7 +433,11 @@ impl CollectionScreen {
         let rows = Category::ALL.len() as f32 + 2.5;
         let pitch = ((side.h - 12.0) / rows).clamp(31.0, 40.0);
         let row_h = pitch - 4.0;
-        let mut y = side.y;
+        // Shorter still (a phone's larger page): the column scrolls.
+        let side_h = rows * pitch + 12.0;
+        let side_view =
+            (side_h > side.h + 0.5).then(|| ui.scroll_begin(side, &mut self.side_scroll, side_h));
+        let mut y = side.y - side_view.as_ref().map_or(0.0, |v| v.offset);
         let (mut had_all, mut total_all) = (0, 0);
         for c in Category::ALL {
             let list = entries(c);
@@ -460,6 +468,9 @@ impl CollectionScreen {
         ui.text(&line, side.x + 14.0, y + 10.0, size, CREAM, true);
         rrect(bar, 2.5, Color::new(1.0, 1.0, 1.0, 0.08));
         rrect(Rect::new(bar.x, bar.y, bar.w * share, bar.h), 2.5, GOLD);
+        if let Some(view) = side_view {
+            ui.scroll_end(view, &mut self.side_scroll);
+        }
 
         let bx = side.x + side.w + 20.0;
         let mut body = Rect::new(bx, area.y, area.x + area.w - bx, area.h);

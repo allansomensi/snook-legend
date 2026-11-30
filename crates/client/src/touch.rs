@@ -10,10 +10,14 @@
 //! - A text field brings up the on-screen keyboard ([`Keyboard`]), and the
 //!   interface slides up to keep the field in sight above it.
 //! - What only a desktop has is left out: the keys, full screen, Quit.
+//! - Sizes follow the screen's density, in millimetres ([`px_per_mm`]):
+//!   every button takes a fingertip's touch around it
+//!   ([`crate::ui::Ui::hovering`]), and the dense pages (the lounge, the
+//!   shop…) are drawn larger on a phone ([`page_zoom`]).
 //!
 //! A development build on a desktop turns it on with `SNOOK_LEGEND_TOUCH=1`
-//! (with `--window 2400x1080`, a phone's screen), to see the phone's
-//! interface without one.
+//! (with `--window 2400x1080`, a phone's screen, and `SNOOK_LEGEND_DPI=420`,
+//! its density), to see the phone's interface without one.
 
 use std::sync::OnceLock;
 
@@ -23,6 +27,55 @@ use macroquad::prelude::*;
 pub fn enabled() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
     *ON.get_or_init(|| cfg!(target_os = "android") || crate::dev::flag("SNOOK_LEGEND_TOUCH"))
+}
+
+/// The screen's density (dots per inch), where the game knows it: Android
+/// tells it (the density its own apps are sized by, which follows the
+/// player's "display size" setting); a development build may say it with
+/// `SNOOK_LEGEND_DPI`. `None` on a desktop.
+pub fn dpi() -> Option<f32> {
+    static DPI: OnceLock<Option<f32>> = OnceLock::new();
+    *DPI.get_or_init(|| {
+        let set = if cfg!(target_os = "android") {
+            std::env::var("SNOOK_LEGEND_DPI").ok()
+        } else {
+            crate::dev::var("SNOOK_LEGEND_DPI")
+        };
+        set.and_then(|v| v.parse::<f32>().ok()).filter(|d| (60.0..2000.0).contains(d))
+    })
+}
+
+/// Screen pixels in a millimetre (see [`dpi`]).
+pub fn px_per_mm() -> Option<f32> {
+    dpi().map(|d| d / 25.4)
+}
+
+/// How many interface units (where things are drawn now) a fingertip's
+/// target takes: 7 mm, about what Android asks of a touch target (48 dp).
+/// Without the density, a phone's: 0.12 mm a unit.
+pub fn finger_units() -> f32 {
+    const TARGET_MM: f32 = 7.0;
+    match px_per_mm() {
+        Some(k) => TARGET_MM * k / crate::ui::raster_scale(),
+        None => TARGET_MM / 0.12,
+    }
+}
+
+/// How much larger a dense page (the lounge, the shop, a profile, the
+/// ranking, the inbox, the settings) is drawn on this screen: enough for
+/// its body text (14 units) to stand 2.1 mm tall, as a phone's own apps
+/// print theirs, as long as the page keeps the `height` it needs to lay
+/// itself out in (interface units). 1 on a desktop, a tablet and wherever
+/// the density is unknown.
+pub fn page_zoom(height: f32) -> f32 {
+    /// One interface unit of a page, on the screen.
+    const UNIT_MM: f32 = 0.15;
+    let Some(k) = px_per_mm().filter(|_| enabled()) else { return 1.0 };
+    let scale = crate::ui::ui_scale();
+    let unit_mm = scale / k;
+    let want = (UNIT_MM / unit_mm).clamp(1.0, 1.35);
+    let fits = screen_height() / scale / height;
+    want.min(fits).max(1.0)
 }
 
 /// The on-screen keyboard: up while a text field has the focus, and the

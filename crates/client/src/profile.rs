@@ -52,6 +52,10 @@ enum Pane {
 #[derive(Default)]
 pub struct ProfileScreen {
     pub name: String,
+    /// Where the content starts under the header this frame
+    /// ([`BODY_TOP`], or [`BODY_TOP_SHORT`] in a short page; set as the
+    /// page is drawn).
+    body_top: f32,
     history_first: crate::ui::Scroll,
     report: Option<crate::report::ReportDialog>,
     confirm_block: bool,
@@ -616,6 +620,12 @@ fn delete_dialog(ui: &mut Ui, online: &mut Online, form: &mut AccountForm) -> bo
 
 /// Where the content starts under the header (from the panel's top).
 const BODY_TOP: f32 = 290.0;
+/// The same in a short page (a phone's): without the row of numbers, which
+/// the Numbers pane has too, so the panes keep their room.
+const BODY_TOP_SHORT: f32 = 206.0;
+/// The height a profile needs, at the least (see [`crate::ui::Ui::page`]):
+/// its panes (a chart, the games) keep about 200 units under the header.
+pub const PAGE_HEIGHT: f32 = 480.0;
 /// The body's height for the shot analysis (at least).
 const ANALYSIS_H: f32 = 352.0;
 /// The body's height: the summary on the left, a pane on the right.
@@ -901,6 +911,7 @@ impl ProfileScreen {
     pub fn draw(&mut self, ui: &mut Ui, online: &mut Online) -> ProfileAction {
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
+        self.body_top = if crate::ui::short_page() { BODY_TOP_SHORT } else { BODY_TOP };
         ui.screen_dim(0.5);
         let w = (sw - 40.0).min(960.0);
         let half = (w - 2.0 * PAD - 24.0) / 2.0;
@@ -940,7 +951,7 @@ impl ProfileScreen {
                 _ => BODY_H - TABS_H,
             }
             .max(BODY_H - TABS_H);
-        let h = if loaded.is_some() { BODY_TOP + body_h + PAD } else { 240.0 };
+        let h = if loaded.is_some() { self.body_top + body_h + PAD } else { 240.0 };
         // A pane taller or shorter than the last: the panel grows or
         // shrinks to it instead of jumping.
         let h = ui.glide(motion::id("profile-height"), h.min(sh - 40.0), 16.0);
@@ -1009,7 +1020,8 @@ impl ProfileScreen {
             crate::opponents::draw_ghost(&p.player.username, vec2(b.x + 26.0, mid), 11.0);
             ui.text(label, b.x + 44.0, text_y(mid, 14.0), 14.0, CREAM, true);
         }
-        let body = Rect::new(r.x + PAD, r.y + BODY_TOP, r.w - 2.0 * PAD, r.h - BODY_TOP - PAD);
+        let body =
+            Rect::new(r.x + PAD, r.y + self.body_top, r.w - 2.0 * PAD, r.h - self.body_top - PAD);
         // Under the tabs: a summary on the left (the level, the next
         // prizes, the medals and reactions won so far) and the pane on the
         // right, or a pane over the whole width.
@@ -1158,6 +1170,9 @@ impl ProfileScreen {
         ui.text(&rating, x, c.y + 36.0, 32.0, tier_color(tier), true);
         let rw = ui.text_size(&rating, 32.0, true).x;
         ui.text(t(tier.name()), x + rw + 10.0, c.y + 50.0, 14.0, MUTED, false);
+        // What is on the right of the league's name keeps clear of it (a
+        // narrow card: a phone's larger page).
+        let league_end = x + rw + 10.0 + ui.text_size(t(tier.name()), 14.0, false).x;
         // The record, on the right.
         let right = c.x + c.w - 16.0;
         let record = if standing.games == 0 {
@@ -1204,14 +1219,16 @@ impl ProfileScreen {
                     "{n} points to {tier}",
                     &[("n", &(next.min_rating() - standing.rating)), ("tier", &t(next.name()))],
                 );
-                let tw_ = ui.text_size(&to, 12.0, false).x;
-                ui.text(&to, right - tw_, c.y + 54.0, 12.0, MUTED, false);
+                let (to, size) = ui.fitted(&to, 12.0, right - league_end - 12.0, false);
+                let tw_ = ui.text_size(&to, size, false).x;
+                ui.text(&to, right - tw_, c.y + 54.0 + (12.0 - size) * 0.8, size, MUTED, false);
             }
             None => {
                 rrect(bar, 2.0, tier_color(tier));
-                let top = t("Top tier");
-                let tw_ = ui.text_size(top, 12.0, false).x;
-                ui.text(top, right - tw_, c.y + 54.0, 12.0, tier_color(tier), false);
+                let (top, size) = ui.fitted(t("Top tier"), 12.0, right - league_end - 12.0, false);
+                let tw_ = ui.text_size(&top, size, false).x;
+                let y = c.y + 54.0 + (12.0 - size) * 0.8;
+                ui.text(&top, right - tw_, y, size, tier_color(tier), false);
             }
         }
         if hover {
@@ -1385,6 +1402,8 @@ impl ProfileScreen {
         ];
         let gap = 12.0;
         let cw = (r.w - 2.0 * PAD - 5.0 * gap) / 6.0;
+        // (A short page leaves them to the Numbers pane.)
+        let cards = if self.body_top < BODY_TOP { &cards[..0] } else { &cards[..] };
         for (k, (n, label)) in cards.iter().enumerate() {
             let c = Rect::new(r.x + PAD + k as f32 * (cw + gap), r.y + 204.0, cw, 58.0);
             rrect(c, 8.0, Color::new(1.0, 1.0, 1.0, 0.04));
@@ -1394,7 +1413,7 @@ impl ProfileScreen {
         }
 
         // A line between the header and the tabs.
-        let line_y = r.y + BODY_TOP - 14.0;
+        let line_y = r.y + self.body_top - 14.0;
         draw_line(r.x + PAD, line_y, r.x + r.w - PAD, line_y, 1.0, BORDER);
 
         // The actions: a row of icons at the top right, under the ghost's

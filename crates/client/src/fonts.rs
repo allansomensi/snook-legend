@@ -458,7 +458,7 @@ pub fn layout(text: &str, bold: bool) -> Rc<Layout> {
 /// The pixel size macroquad rasterises text of `size` (interface units)
 /// at, and how many interface units one of those pixels is.
 fn pixels(size: f32) -> (u16, f32) {
-    let k = crate::ui::ui_scale();
+    let k = crate::ui::raster_scale();
     let dpi = macroquad::miniquad::window::dpi_scale();
     let font_size = (size * k).round().max(1.0);
     let px = (font_size * dpi).ceil().max(1.0);

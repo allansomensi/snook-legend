@@ -29,6 +29,17 @@ same protocol: no change to the server.
   still sets them where it lands); a fine-aim arrow held keeps turning,
   slowly then faster, as A and D do; and the ball in hand follows the
   finger's movement instead of hiding under it.
+- **Sizes in millimetres**: the activity gives the game the screen's
+  density (which follows the phone's display size setting). Every button,
+  tab, switch, field and slider takes a fingertip's touch around it, about
+  7 mm, the nearest target winning, without looking any different; and the
+  dense pages (the lounge, the shop and the collection, a profile, the
+  ranking, the inbox, the settings) are laid out on a smaller screen and
+  drawn larger on a phone, their text as large as the phone's own apps
+  print theirs and still sharp, with short pages tightening up (a
+  profile's numbers left to their pane, the rated switch beside "Play
+  now", the shop's and the collection's columns scrolling). The desktop
+  looks as before.
 - **The on-screen keyboard** comes up for a text field and types accents,
   emoji, Chinese, Japanese and Korean (correcting a word as the keyboard
   composes it); the interface slides up just enough to keep the field

@@ -73,6 +73,10 @@ public final class MainActivity extends Activity {
         if (!locales.isEmpty()) {
             setEnv("SNOOK_LEGEND_LOCALE", locales.get(0).toLanguageTag());
         }
+        // The screen's density, as Android sizes its own apps by it (it
+        // follows the player's "display size" setting too): the game makes
+        // its text and buttons as large in millimetres as theirs.
+        setEnv("SNOOK_LEGEND_DPI", Integer.toString(getResources().getDisplayMetrics().densityDpi));
         // A match runs for minutes without a touch (the opponent's turn).
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 28) {

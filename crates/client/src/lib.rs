@@ -1437,7 +1437,10 @@ async fn game() {
         });
         if settings_open {
             let before = config.clone();
-            let action = settings_screen.draw(&mut ui, &mut config, current.is_some());
+            // (The dense pages are drawn larger on a phone: see Ui::page.)
+            let action = ui.page(ui::PAGE_HEIGHT, |ui| {
+                settings_screen.draw(ui, &mut config, current.is_some())
+            });
             if config.quality != before.quality || config.focused_scene != before.focused_scene {
                 // The old scene's materials may still be referenced by draw calls
                 // queued this frame: drop it after the frame is shown.
@@ -1959,7 +1962,9 @@ async fn game() {
                             }
                             SetupAction::None => {}
                         },
-                        Screen::Online => match online.draw(&mut ui, &mut config) {
+                        Screen::Online => match ui
+                            .page(ui::PAGE_HEIGHT, |ui| online.draw(ui, &mut config))
+                        {
                             OnlineAction::Leave => next = Some(Screen::Menu),
                             OnlineAction::Profile(name) => {
                                 profile.open(&name, &mut online);
@@ -2066,7 +2071,9 @@ async fn game() {
                             },
                             None => next = Some(Screen::Lan),
                         },
-                        Screen::Ranking => match ranking.draw(&mut ui, &mut online) {
+                        Screen::Ranking => match ui
+                            .page(ui::PAGE_HEIGHT, |ui| ranking.draw(ui, &mut online))
+                        {
                             RankingAction::Back => {
                                 next =
                                     Some(if back_to_lounge { Screen::Online } else { Screen::Menu })
@@ -2095,43 +2102,45 @@ async fn game() {
                                 }
                             }
                         }
-                        Screen::Shop => match shop.draw(&mut ui, &mut online) {
-                            shop::ShopAction::Back => {
-                                next = Some(if came_from.take() == Some(CameFrom::Inbox) {
-                                    Screen::Inbox
-                                } else if back_to_lounge && online.signed_in() {
-                                    Screen::Online
-                                } else {
-                                    Screen::Menu
-                                })
+                        Screen::Shop => {
+                            match ui.page(ui::PAGE_HEIGHT, |ui| shop.draw(ui, &mut online)) {
+                                shop::ShopAction::Back => {
+                                    next = Some(if came_from.take() == Some(CameFrom::Inbox) {
+                                        Screen::Inbox
+                                    } else if back_to_lounge && online.signed_in() {
+                                        Screen::Online
+                                    } else {
+                                        Screen::Menu
+                                    })
+                                }
+                                shop::ShopAction::Preview(code) => {
+                                    showroom = showroom::Showroom::open(code, &scene.table);
+                                }
+                                shop::ShopAction::SignIn => {
+                                    online.connect();
+                                    next = Some(Screen::Online);
+                                }
+                                shop::ShopAction::ShowHall => {
+                                    // As in the settings: the room around the table.
+                                    config.focused_scene = false;
+                                    config.save();
+                                    let table = scene.table.clone();
+                                    retired.push(std::mem::replace(
+                                        &mut scene,
+                                        Scene::new(
+                                            table,
+                                            config.quality,
+                                            config.focused_scene,
+                                            &scene::Looks::of(&config.cloth, &config.balls)
+                                                .themed(&config.table, &config.hall),
+                                        ),
+                                    ));
+                                }
+                                shop::ShopAction::None => {}
                             }
-                            shop::ShopAction::Preview(code) => {
-                                showroom = showroom::Showroom::open(code, &scene.table);
-                            }
-                            shop::ShopAction::SignIn => {
-                                online.connect();
-                                next = Some(Screen::Online);
-                            }
-                            shop::ShopAction::ShowHall => {
-                                // As in the settings: the room around the table.
-                                config.focused_scene = false;
-                                config.save();
-                                let table = scene.table.clone();
-                                retired.push(std::mem::replace(
-                                    &mut scene,
-                                    Scene::new(
-                                        table,
-                                        config.quality,
-                                        config.focused_scene,
-                                        &scene::Looks::of(&config.cloth, &config.balls)
-                                            .themed(&config.table, &config.hall),
-                                    ),
-                                ));
-                            }
-                            shop::ShopAction::None => {}
-                        },
+                        }
                         Screen::Inbox => {
-                            let a = inbox.draw(&mut ui, &mut online);
+                            let a = ui.page(ui::PAGE_HEIGHT, |ui| inbox.draw(ui, &mut online));
                             // Out of the inbox: its conversation closes (it
                             // would open again over the lounge).
                             if a != inbox::InboxAction::None {
@@ -2193,7 +2202,9 @@ async fn game() {
                                 }
                             }
                         }
-                        Screen::Profile => match profile.draw(&mut ui, &mut online) {
+                        Screen::Profile => match ui
+                            .page(profile::PAGE_HEIGHT, |ui| profile.draw(ui, &mut online))
+                        {
                             ProfileAction::Back => {
                                 next = Some(match came_from.take() {
                                     Some(CameFrom::Ranking) => Screen::Ranking,

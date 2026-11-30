@@ -48,6 +48,36 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   - **Bola na mão**: a branca acompanha o movimento do dedo, de onde
     estava, em vez de pular para baixo dele: arraste de qualquer ponto da
     mesa e veja a bola o tempo todo.
+- **Tamanhos em milímetros.** A activity passa ao jogo a densidade da
+  tela (a mesma pela qual o Android dimensiona os próprios apps, que segue
+  o "tamanho da exibição" que o jogador escolhe), e o jogo a usa em duas
+  coisas, sem mudar nada do desktop:
+  - **Alvos de toque do tamanho de um dedo** (`Ui::hit` em
+    `crates/client/src/ui.rs`): todo botão, aba, seletor, campo e controle
+    deslizante aceita o toque numa área de cerca de 7 mm ao redor dele
+    (o Android pede 48 dp), sem mudar o desenho; quando duas áreas se
+    sobrepõem, vence o alvo mais perto do dedo, e nada fora de uma lista
+    rolada é tocado.
+  - **As páginas densas maiores no celular** (`Ui::page`): o salão, a
+    loja e a coleção, o perfil, o ranking, a caixa de entrada e as
+    configurações são diagramados numa tela menor e desenhados maiores,
+    até o texto ficar com cerca de 2,1 mm (como nos apps do próprio
+    celular), sem que a página fique com menos altura do que precisa
+    (`ui::PAGE_HEIGHT`, 440 unidades; o perfil, 480). O texto é gerado no
+    tamanho real da tela, então fica nítido. Num tablet ou num celular
+    grande a página fica como está.
+  - **Páginas baixas se ajustam** (`ui::short_page`, só no celular): o
+    perfil deixa a fileira de números para a aba Números, o salão põe
+    "Valendo rating / Amistoso" ao lado de "Jogar agora", e as colunas da
+    loja e da coleção rolam quando não cabem.
+
+  **Para quem mantém o jogo:** uma tela nova e densa é desenhada dentro de
+  `ui.page(ui::PAGE_HEIGHT, |ui| …)` (veja `lib.rs`) e só precisa de
+  listas que rolem; para ver como ela fica num celular:
+
+  ```bash
+  SNOOK_LEGEND_TOUCH=1 SNOOK_LEGEND_DPI=420 python3 tools/screens.py --out /tmp/phone --langs pt-BR --sizes 2400x1080,1280x720 --only <tela>
+  ```
 - **A interface fica do maior tamanho que as telas permitem** (560
   unidades de altura em vez de 720), e nada fica destacado onde foi o
   último toque. Os textos dizem "toque" em vez de "clique", "dispositivo"

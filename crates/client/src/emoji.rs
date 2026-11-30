@@ -329,7 +329,7 @@ fn atlas() -> Option<Texture2D> {
 pub fn draw(cell: u16, x: f32, y: f32, size: f32, alpha: f32) {
     let Some(tex) = atlas() else { return };
     // Whole pixels, so it stays as sharp as it can be.
-    let k = crate::ui::ui_scale();
+    let k = crate::ui::raster_scale();
     let px = |v: f32| (v * k).round() / k;
     let side = (size * SIDE * k).round().max(1.0) / k;
     let left = px(x + (advance(size) - side) / 2.0);

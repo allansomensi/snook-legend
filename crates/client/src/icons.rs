@@ -156,7 +156,7 @@ fn draw_style(icon: Icon, c: Vec2, s: f32, color: Color, filled: bool) {
 }
 
 fn draw_glyph(ch: char, c: Vec2, s: f32, color: Color) {
-    let k = crate::ui::ui_scale();
+    let k = crate::ui::raster_scale();
     // Whole pixels: the glyph's square on the pixel grid.
     let px = (s * SCALE * k).round().max(1.0);
     let em = px / k;

@@ -4899,7 +4899,17 @@ impl Online {
     }
 
     fn draw_players(&mut self, ui: &mut Ui, area: Rect) -> Option<OnlineAction> {
-        self.draw_play_now(ui, Rect::new(area.x, area.y, area.w, 44.0));
+        // A short page (a phone's): the rated switch beside "Play now", so
+        // the list keeps its room.
+        let beside = crate::ui::short_page().then(|| {
+            let w = (area.w * 0.4).min(240.0);
+            Rect::new(area.x + area.w - w, area.y + 6.0, w, 32.0)
+        });
+        let play_w = beside.map_or(area.w, |b| area.w - b.w - 10.0);
+        self.draw_play_now(ui, Rect::new(area.x, area.y, play_w, 44.0));
+        if let Some(b) = beside {
+            self.rated_toggle(ui, b);
+        }
         let mut y = area.y + 44.0 + 12.0;
         let mut action = None;
         // Nobody yet after half a minute: a game against the computer while
@@ -4925,8 +4935,10 @@ impl Online {
             }
             y += 36.0 + 12.0;
         }
-        self.rated_toggle(ui, Rect::new(area.x, y, area.w.min(280.0), 32.0));
-        y += 32.0 + 12.0;
+        if beside.is_none() {
+            self.rated_toggle(ui, Rect::new(area.x, y, area.w.min(280.0), 32.0));
+            y += 32.0 + 12.0;
+        }
         y += self.draw_seek_bar(ui, Rect::new(area.x, y, area.w, 40.0));
         let me = self.me.as_ref().map(|m| m.username.clone()).unwrap_or_default();
         let mut players: Vec<PlayerInfo> =

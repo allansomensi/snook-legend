@@ -140,6 +140,8 @@ pub struct Showroom {
     /// A drag going on: panning (not turning), the last pointer position
     /// (pixels), and whether it has moved enough to be a drag.
     drag: Option<(bool, Vec2, bool)>,
+    /// Two fingers on a touch screen (pinching zooms).
+    fingers: crate::touch::TwoFingers,
     press_at: Vec2,
     last_click: Option<(Vec2, f64)>,
     opened: f64,
@@ -218,6 +220,7 @@ impl Showroom {
             ball_turn: 0.0,
             hide_ui: false,
             drag: None,
+            fingers: Default::default(),
             press_at: Vec2::ZERO,
             last_click: None,
             opened: now(),
@@ -865,6 +868,14 @@ impl Showroom {
                 self.touch_zoom();
                 self.zoom_by(if wheel > 0.0 { 0.86 } else { 1.0 / 0.86 }, Some(mouse_px));
             }
+        }
+        // A touch screen: two fingers pinch to zoom towards the point between
+        // them (the first finger alone turns, as the left button does).
+        if let Some(g) = self.fingers.update()
+            && (g.spread - 1.0).abs() > 0.002
+        {
+            self.touch_zoom();
+            self.zoom_by(1.0 / g.spread, Some(g.middle));
         }
         if ui.wants_keyboard {
             return;

@@ -2642,3 +2642,41 @@ First-person view	Tampilan orang pertama
 Low behind the cue, as if you were holding it.	Rendah di belakang stik, seolah kamu memegangnya.
 Broadcast camera in your games	Kamera siaran di permainanmu
 While the balls roll, the camera cuts between angles like on TV.	Saat bola bergulir, kamera berpindah sudut seperti di TV.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Perbarui di Google Play
+Google Play keeps the game up to date.	Google Play menjaga game tetap terbaru.
+Tap the arrows, or drag the dial between them	Ketuk panah, atau seret roda di antaranya
+Pinch to zoom	Cubit untuk zoom
+Two fingers: drag to turn, pinch to zoom	Dua jari: seret untuk memutar, cubit untuk zoom
+The Menu button, or Back	Tombol Menu, atau Kembali
+Fine aim: tap the arrows, or drag here	Bidikan halus: ketuk panah, atau seret di sini
+Tap again to block	Ketuk lagi untuk memblokir
+Host a game on this device	Buat game di perangkat ini
+Take turns on this device	Bergantian di perangkat ini
+Tap a ball or a spot	Ketuk bola atau titik
+Tap to chat	Ketuk untuk chat
+For old or very slow devices.	Untuk perangkat lama atau sangat lambat.
+Tap again to reset every setting	Ketuk lagi untuk mengatur ulang semua pengaturan
+Call a pocket for the 8-ball first: tap a pocket.	Pilih dulu lubang untuk bola 8: ketuk sebuah lubang.
+{name} is on the 8: tap a pocket to call it	{name} di bola 8: ketuk lubang untuk memilihnya
+Drag the cue · tap a spot	Seret stik · ketuk sebuah titik
+Tap again to delete	Ketuk lagi untuk menghapus
+Pause	Jeda
+Tap again to clear	Ketuk lagi untuk membersihkan
+Tap again to confirm	Ketuk lagi untuk konfirmasi
+Tap to copy	Ketuk untuk menyalin
+Tap again to close the game: {n} will be disconnected	Ketuk lagi untuk menutup game: {n} akan terputus
+Drag on the table to aim, or tap a ball	Seret di meja untuk membidik, atau ketuk bola
+Go back to cancel	Kembali untuk batal
+Back to the shop	Kembali ke toko
+Turn	Putar
+Stop turning	Berhenti memutar
+Drag to turn · pinch to zoom · double-tap to look closer	Seret untuk memutar · cubit untuk zoom · ketuk dua kali untuk melihat lebih dekat
+Drag to turn · pinch to zoom · tap a ball to look at it	Seret untuk memutar · cubit untuk zoom · ketuk bola untuk melihatnya
+Tap a pocket on the table to call it; tap it again to follow your aim.	Ketuk lubang di meja untuk memilihnya; ketuk lagi untuk mengikuti bidikanmu.
+The rules of this game: tap to read them	Aturan game ini: ketuk untuk membacanya
+The rules of your games: tap to switch	Aturan game kamu: ketuk untuk mengganti
+What changes between the rules: tap to read them	Perbedaan antaraturan: ketuk untuk membacanya
+A safety: nothing called. Tap again to call the pocket you aim at.	Safety: tidak ada lubang dipilih. Ketuk lagi untuk memilih lubang yang kamu bidik.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Safety tidak memilih lubang: bola apa pun yang masuk tetap di dalam, dan giliran berpindah. Untuk memilih lubang lain, ketuk lubang itu di meja.
+offline: tap to connect	offline: ketuk untuk terhubung

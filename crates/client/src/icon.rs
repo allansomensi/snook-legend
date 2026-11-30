@@ -78,26 +78,54 @@ const FACE: [f32; 3] = [0.40, -0.36, 0.84];
 /// The number circle's radius on the ball (as a share of the ball's).
 const DISC: f32 = 0.47;
 
-/// The colour of the emblem at `(x, y)` (-1..1, y down), with alpha.
-fn shade(x: f32, y: f32, px: f32) -> Rgba {
-    let mut c = Rgba([0.0; 4]);
-    let d = rounded_square(x, y, TILE, CORNER);
-    if d > px {
-        return c;
-    }
-    // The cloth: a pool of light around the ball, darker to the edges.
+/// A part of the emblem, drawn on its own: Android's adaptive icon is a
+/// background and a foreground that the launcher cuts to its own shape, so
+/// neither may carry the tile's rounded corners or brass edge.
+// The game draws the whole emblem; the exporters (tests) draw the parts.
+#[cfg_attr(not(test), allow(dead_code))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Layer {
+    /// The whole emblem: the tile, its brass edge and the ball.
+    Emblem,
+    /// The cloth with the ball's shadow, to every edge.
+    Cloth,
+    /// The ball alone, transparent around it.
+    Ball,
+    /// The ball as a white silhouette with the "8" in it (themed icons,
+    /// the notification icon).
+    Silhouette,
+}
+
+/// The cloth at `(x, y)`: a pool of light around the ball, darker to the
+/// edges, and the ball's soft shadow down and to the right.
+fn cloth(x: f32, y: f32) -> Rgba {
     let lit = len(x + 0.15, y + 0.25) / 1.35;
-    let mut cloth = CLOTH_LIGHT.mix(CLOTH_DARK, smoothstep(0.05, 1.0, lit));
-    // The ball's soft shadow, down and to the right.
+    let cloth = CLOTH_LIGHT.mix(CLOTH_DARK, smoothstep(0.05, 1.0, lit));
     let (bx, by, br) = BALL;
     let s = len((x - bx - 0.16) / 1.1, (y - by - 0.20) / 0.85) / br;
-    cloth = cloth.scale(1.0 - 0.6 * (1.0 - smoothstep(0.55, 1.15, s)));
-    c = c.over(cloth, smoothstep(px, -px, d));
-    // A thin brass edge.
-    let brass = BRASS_LIGHT.mix(BRASS_DARK, (y + x * 0.5 + 1.0) / 2.0);
-    let edge = smoothstep(px, -px, d) * smoothstep(-0.05 - px, -0.05 + px, d);
-    c = c.over(brass, edge);
+    cloth.scale(1.0 - 0.6 * (1.0 - smoothstep(0.55, 1.15, s)))
+}
+
+/// The colour of `layer` at `(x, y)` (-1..1, y down), with alpha.
+fn shade_layer(x: f32, y: f32, px: f32, layer: Layer) -> Rgba {
+    let mut c = Rgba([0.0; 4]);
+    match layer {
+        Layer::Emblem => {
+            let d = rounded_square(x, y, TILE, CORNER);
+            if d > px {
+                return c;
+            }
+            c = c.over(cloth(x, y), smoothstep(px, -px, d));
+            // A thin brass edge.
+            let brass = BRASS_LIGHT.mix(BRASS_DARK, (y + x * 0.5 + 1.0) / 2.0);
+            let edge = smoothstep(px, -px, d) * smoothstep(-0.05 - px, -0.05 + px, d);
+            c = c.over(brass, edge);
+        }
+        Layer::Cloth => return cloth(x, y),
+        Layer::Ball | Layer::Silhouette => {}
+    }
     // The ball.
+    let (bx, by, br) = BALL;
     let (u, v) = ((x - bx) / br, (y - by) / br);
     let r = (u * u + v * v).sqrt();
     let inside = smoothstep(1.0 + px / br, 1.0 - px / br, r);
@@ -116,8 +144,14 @@ fn shade(x: f32, y: f32, px: f32) -> Rgba {
     let (lu, lv) = (dot(n, t1) / DISC, dot(n, t2) / DISC);
     let dpx = px / br / DISC * 1.6;
     let disc = if on_face > 0.0 { smoothstep(1.0 + dpx, 1.0 - dpx, len(lu, lv)) } else { 0.0 };
+    let digit = eight(lu, -lv, dpx);
+    if layer == Layer::Silhouette {
+        // The ball, the number circle cut out of it and the "8" left in.
+        let solid = (1.0 - disc) + digit * disc;
+        return Rgba([1.0, 1.0, 1.0, inside * solid]);
+    }
     let mut base = BLACK.over(IVORY, disc);
-    base = base.over(INK, eight(lu, -lv, dpx) * disc);
+    base = base.over(INK, digit * disc);
     // Light: a soft key from the upper left, the cloth's green bounce from
     // below, a clear highlight and a window-like glint.
     let mut col = base.scale(0.22 + 0.85 * diffuse);
@@ -159,9 +193,28 @@ fn norm(a: [f32; 3]) -> [f32; 3] {
 
 /// The emblem as `size`×`size` RGBA pixels (straight alpha).
 pub fn render(size: usize) -> Vec<u8> {
+    render_layer(size, Layer::Emblem, 1.0)
+}
+
+/// The adaptive icon's layers: Android shows the middle 72 of their 108 dp
+/// (cut to the launcher's shape) and keeps a circle of 66 dp safe; the ball
+/// is drawn a little smaller than on the emblem, inside that circle.
+#[cfg(test)]
+pub const ADAPTIVE_ZOOM: f32 = 1.41;
+/// Google Play's icon: the cloth to the edges of the square (Play rounds
+/// its corners), the ball as large as on the emblem.
+#[cfg(test)]
+pub const STORE_ICON_ZOOM: f32 = TILE;
+/// The notification icon: the silhouette almost filling its 24 dp.
+#[cfg(test)]
+pub const NOTIFICATION_ZOOM: f32 = 0.75;
+
+/// `layer` as `size`×`size` RGBA pixels (straight alpha), the picture's
+/// -1..1 spanning `zoom` times the emblem's (more than 1 draws it smaller).
+pub fn render_layer(size: usize, layer: Layer, zoom: f32) -> Vec<u8> {
     let ss = if size <= 64 { 5 } else { 3 };
     let mut out = vec![0u8; size * size * 4];
-    let px = 2.0 / size as f32 * 0.5;
+    let px = 2.0 / size as f32 * 0.5 * zoom;
     for y in 0..size {
         for x in 0..size {
             let mut acc = [0f32; 4];
@@ -169,7 +222,7 @@ pub fn render(size: usize) -> Vec<u8> {
                 for sx in 0..ss {
                     let fx = (x as f32 + (sx as f32 + 0.5) / ss as f32) / size as f32 * 2.0 - 1.0;
                     let fy = (y as f32 + (sy as f32 + 0.5) / ss as f32) / size as f32 * 2.0 - 1.0;
-                    let c = shade(fx, fy, px).0;
+                    let c = shade_layer(fx * zoom, fy * zoom, px, layer).0;
                     // Premultiplied while averaging.
                     for k in 0..3 {
                         acc[k] += c[k] * c[3];
@@ -230,6 +283,82 @@ pub(crate) mod tests {
         assert_eq!(px[3], 0, "corner is transparent");
         let mid = (16 * 32 + 16) * 4;
         assert_eq!(px[mid + 3], 255);
+    }
+
+    /// The adaptive icon's ball stays inside the circle of 66 dp that every
+    /// launcher shape keeps (of the layer's 108), and its cloth covers the
+    /// whole layer: no shape cuts the emblem or shows through.
+    #[test]
+    fn adaptive_icon_fits_every_launcher_shape() {
+        use super::{ADAPTIVE_ZOOM, Layer, render_layer};
+        let size = 108;
+        let ball = render_layer(size, Layer::Ball, ADAPTIVE_ZOOM);
+        let safe = 33.0 / 54.0;
+        for y in 0..size {
+            for x in 0..size {
+                let (u, v) = (
+                    (x as f32 + 0.5) / size as f32 * 2.0 - 1.0,
+                    (y as f32 + 0.5) / size as f32 * 2.0 - 1.0,
+                );
+                if ball[(y * size + x) * 4 + 3] > 0 {
+                    assert!((u * u + v * v).sqrt() < safe, "ball outside the safe zone at {x},{y}");
+                }
+            }
+        }
+        let cloth = render_layer(size, Layer::Cloth, ADAPTIVE_ZOOM);
+        assert!(cloth.chunks(4).all(|p| p[3] == 255), "the cloth covers the whole layer");
+    }
+
+    /// Encodes RGBA pixels as a PNG file.
+    fn write_png(path: &std::path::Path, w: usize, h: usize, rgba: &[u8]) {
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let mut bytes = Vec::new();
+        {
+            let mut enc = png::Encoder::new(&mut bytes, w as u32, h as u32);
+            enc.set_color(png::ColorType::Rgba);
+            enc.set_depth(png::BitDepth::Eight);
+            enc.set_compression(png::Compression::Best);
+            enc.write_header().unwrap().write_image_data(rgba).unwrap();
+        }
+        std::fs::write(path, bytes).unwrap();
+    }
+
+    /// Writes the Android app's icons into `android/res/` (the adaptive
+    /// icon's three layers and the notification icon, at every density) and
+    /// Google Play's 512×512 icon into `store-art/play/`:
+    /// `cargo test --release -p snook-legend export_android_icons -- --ignored`.
+    #[test]
+    #[ignore]
+    fn export_android_icons() {
+        use super::{ADAPTIVE_ZOOM, Layer, NOTIFICATION_ZOOM, STORE_ICON_ZOOM, render_layer};
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let res = root.join("android/res");
+        for (density, k) in
+            [("mdpi", 1.0), ("hdpi", 1.5), ("xhdpi", 2.0), ("xxhdpi", 3.0), ("xxxhdpi", 4.0)]
+        {
+            let size = (108.0 * k) as usize;
+            for (file, layer) in [
+                ("ic_launcher_background.png", Layer::Cloth),
+                ("ic_launcher_foreground.png", Layer::Ball),
+                ("ic_launcher_monochrome.png", Layer::Silhouette),
+            ] {
+                let path = res.join(format!("mipmap-{density}")).join(file);
+                write_png(&path, size, size, &render_layer(size, layer, ADAPTIVE_ZOOM));
+            }
+            let size = (24.0 * k) as usize;
+            let path = res.join(format!("drawable-{density}/ic_notification.png"));
+            write_png(&path, size, size, &render_layer(size, Layer::Silhouette, NOTIFICATION_ZOOM));
+        }
+        // Google Play: a full square, the ball on the cloth.
+        let mut icon = render_layer(512, Layer::Cloth, STORE_ICON_ZOOM);
+        let ball = render_layer(512, Layer::Ball, STORE_ICON_ZOOM);
+        for (d, s) in icon.chunks_mut(4).zip(ball.chunks(4)) {
+            let a = s[3] as f32 / 255.0;
+            for k in 0..3 {
+                d[k] = (d[k] as f32 + (s[k] as f32 - d[k] as f32) * a).round() as u8;
+            }
+        }
+        write_png(&root.join("store-art/play/icon-512.png"), 512, 512, &icon);
     }
 
     /// Writes the emblem as PNG files and a Windows .ico into

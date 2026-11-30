@@ -2,7 +2,7 @@
 
 # Snook Legend
 
-A lightweight 3D eight-ball pool game for the desktop, written in Rust. It plays
+A lightweight 3D eight-ball pool game for the desktop and Android, written in Rust. It plays
 eight-ball under **two rules**, chosen in the game: a **regional Brazilian rule**
 (bar rules with penalty balls) and the **official rules** of the World
 Pool-Billiard Association (WPA), each with its own rating and ranking.
@@ -46,7 +46,11 @@ Or get the latest version from the
   ```
 
 On Linux the game needs the usual desktop libraries (ALSA, X11, OpenGL),
-which every desktop installation has. How releases are made is described in
+which every desktop installation has.
+
+**Android** (8.0 or later): the same game, made for touch screens, from
+Google Play; phones and computers play together, with the same accounts.
+How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases are made is described in
 [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Features
@@ -287,6 +291,12 @@ build time:
 SNOOK_LEGEND_SERVER=wss://snooklegend.example.com/ws cargo build --release -p snook-legend
 ```
 
+The Android app (an `.aab` for Google Play and an `.apk`) is built with
+`python3 tools/android.py`, which needs the Android SDK and NDK; see
+[docs/ANDROID.md](docs/ANDROID.md). A development build shows the phone's
+interface on the desktop with `SNOOK_LEGEND_TOUCH=1` (and
+`--window 2400x1080`).
+
 Putting the server on the internet is described in [docs/DEPLOY.md](docs/DEPLOY.md)
 (step by step for Render + Neon, in Portuguese: [docs/DEPLOY.pt-BR.md](docs/DEPLOY.pt-BR.md),
 including the Stripe setup for the shop in section 9).
@@ -331,13 +341,18 @@ crates/
             friends, spectators, authoritative matches, ratings,
             achievements, wallets and Stripe payments, the staff panel
             (Axum; PostgreSQL, or in memory for LAN games and tests)
-  client/   snook-legend: the desktop client built on macroquad (3D scene with a
-            custom lighting shader, input, HUD, sound, online and LAN screens);
-            assets/icon/ holds the emblem's files (made by src/icon.rs) and
-            wix/ the Windows installer
+  client/   snook-legend: the game itself, built on macroquad (3D scene with a
+            custom lighting shader, input, HUD, sound, online and LAN screens):
+            a library that the desktop executable (src/main.rs) and the
+            Android app both start; assets/icon/ holds the emblem's files
+            (made by src/icon.rs) and wix/ the Windows installer
+  android/  snook-legend-android: the library the Android app loads
+android/    the Android app around it: the activity (Java), the manifest, the
+            adaptive icon (docs/ANDROID.md)
 vendor/
   miniquad/ miniquad with two platform fixes (see vendor/README.md)
-tools/      gen_countries.py, gen_reactions.py, gen_emoji.py, gen_avatars.py:
+tools/      android.py: packs the Android app (.aab, .apk);
+            gen_countries.py, gen_reactions.py, gen_emoji.py, gen_avatars.py:
             regenerate the country list, the flag atlas, the reaction atlas,
             the emoji atlas (emoji in chat and other text) and the profile
             pictures' atlas (drawn as SVG, rasterised with Playwright's Chromium)
@@ -359,8 +374,9 @@ client.
 5. ~~Friends, private tables, tournaments, achievements, profiles, LAN, staff panel~~
 6. ~~Spectating friends, Play now, reactions, the shop and VIP~~
 7. ~~Installers and packages for every platform (MSI, shell, PowerShell; dist)~~
-8. Store releases: ~~Microsoft Store~~; Steam, itch.io and signed installers
-   for the other downloads
+8. Store releases: ~~Microsoft Store~~, ~~the Android app (Google Play)~~;
+   Steam, itch.io and signed installers for the other downloads; purchases
+   through Google Play
 9. Replays of whole matches
 
 ## License

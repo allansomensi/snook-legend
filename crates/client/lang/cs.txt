@@ -2642,3 +2642,41 @@ First-person view	Pohled z první osoby
 Low behind the cue, as if you were holding it.	Nízko za tágem, jako bys ho držel.
 Broadcast camera in your games	Přenosová kamera ve tvých hrách
 While the balls roll, the camera cuts between angles like on TV.	Když se koule kutálejí, kamera střídá záběry jako v televizi.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Aktualizovat v Google Play
+Google Play keeps the game up to date.	O aktualizace hry se stará Google Play.
+Tap the arrows, or drag the dial between them	Klepej na šipky, nebo táhni kolečko mezi nimi
+Pinch to zoom	Přibližuj roztažením prstů
+Two fingers: drag to turn, pinch to zoom	Dva prsty: tažením otáčíš, roztažením přibližuješ
+The Menu button, or Back	Tlačítko Menu nebo Zpět
+Fine aim: tap the arrows, or drag here	Jemné míření: klepej na šipky, nebo táhni tady
+Tap again to block	Klepni znovu pro zablokování
+Host a game on this device	Založit hru na tomto zařízení
+Take turns on this device	Střídejte se na tomto zařízení
+Tap a ball or a spot	Klepni na kouli nebo na místo
+Tap to chat	Klepni pro chat
+For old or very slow devices.	Pro stará nebo hodně pomalá zařízení.
+Tap again to reset every setting	Klepni znovu a obnovíš všechna nastavení
+Call a pocket for the 8-ball first: tap a pocket.	Nejdřív ohlas díru pro osmičku: klepni na díru.
+{name} is on the 8: tap a pocket to call it	{name} hraje na osmičku: klepnutím na díru ji ohlásíš
+Drag the cue · tap a spot	Táhni tágo · klepni na místo
+Tap again to delete	Klepni znovu pro smazání
+Pause	Pauza
+Tap again to clear	Klepni znovu pro vyčištění
+Tap again to confirm	Klepni znovu pro potvrzení
+Tap to copy	Klepni pro zkopírování
+Tap again to close the game: {n} will be disconnected	Klepni znovu a hra se zavře: odpojí se hráči ({n})
+Drag on the table to aim, or tap a ball	Miř tažením po stole, nebo klepni na kouli
+Go back to cancel	Pro zrušení se vrať zpět
+Back to the shop	Zpět do obchodu
+Turn	Otáčet
+Stop turning	Zastavit otáčení
+Drag to turn · pinch to zoom · double-tap to look closer	Tažením otáčíš · roztažením prstů přibližuješ · dvojitým klepnutím se podíváš zblízka
+Drag to turn · pinch to zoom · tap a ball to look at it	Tažením otáčíš · roztažením prstů přibližuješ · klepnutím na kouli si ji prohlédneš
+Tap a pocket on the table to call it; tap it again to follow your aim.	Klepnutím na díru na stole ji ohlásíš; dalším klepnutím se vrátíš k díře podle míření.
+The rules of this game: tap to read them	Pravidla této hry: klepnutím si je přečteš
+The rules of your games: tap to switch	Pravidla tvých her: klepnutím je změníš
+What changes between the rules: tap to read them	Co se mezi pravidly mění: klepnutím si je přečteš
+A safety: nothing called. Tap again to call the pocket you aim at.	Safety: nic ohlášeno. Dalším klepnutím ohlásíš díru, na kterou míříš.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Safety nic nehlásí: co spadne, zůstane v díře, a tah přechází na soupeře. Jinou díru ohlásíš klepnutím na ni na stole.
+offline: tap to connect	offline: klepni pro připojení

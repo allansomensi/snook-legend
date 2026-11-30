@@ -2642,3 +2642,41 @@ First-person view	Vedere la persoana întâi
 Low behind the cue, as if you were holding it.	Jos, în spatele tacului, ca și cum l-ai ține.
 Broadcast camera in your games	Cameră de transmisie în partidele tale
 While the balls roll, the camera cuts between angles like on TV.	Cât timp bilele se rostogolesc, camera schimbă unghiurile ca la TV.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Actualizează în Google Play
+Google Play keeps the game up to date.	Google Play ține jocul la zi.
+Tap the arrows, or drag the dial between them	Atinge săgețile sau trage rotița dintre ele
+Pinch to zoom	Ciupește pentru zoom
+Two fingers: drag to turn, pinch to zoom	Două degete: trage ca să rotești, ciupește pentru zoom
+The Menu button, or Back	Butonul Meniu sau Înapoi
+Fine aim: tap the arrows, or drag here	Țintire fină: atinge săgețile sau trage aici
+Tap again to block	Atinge din nou ca să blochezi
+Host a game on this device	Găzduiește o partidă pe acest dispozitiv
+Take turns on this device	Jucați pe rând pe acest dispozitiv
+Tap a ball or a spot	Atinge o bilă sau un punct
+Tap to chat	Atinge ca să scrii
+For old or very slow devices.	Pentru dispozitive vechi sau foarte lente.
+Tap again to reset every setting	Atinge din nou ca să resetezi toate setările
+Call a pocket for the 8-ball first: tap a pocket.	Mai întâi anunță un buzunar pentru bila 8: atinge un buzunar.
+{name} is on the 8: tap a pocket to call it	{name} e la bila 8: atinge un buzunar ca să-l anunți
+Drag the cue · tap a spot	Trage tacul · atinge un punct
+Tap again to delete	Atinge din nou ca să ștergi
+Pause	Pauză
+Tap again to clear	Atinge din nou ca să golești
+Tap again to confirm	Atinge din nou ca să confirmi
+Tap to copy	Atinge ca să copiezi
+Tap again to close the game: {n} will be disconnected	Atinge din nou ca să închizi partida: se vor deconecta jucători ({n})
+Drag on the table to aim, or tap a ball	Trage pe masă ca să țintești sau atinge o bilă
+Go back to cancel	Mergi înapoi ca să anulezi
+Back to the shop	Înapoi la magazin
+Turn	Rotește
+Stop turning	Oprește rotirea
+Drag to turn · pinch to zoom · double-tap to look closer	Trage ca să rotești · ciupește pentru zoom · atinge de două ori ca să privești de aproape
+Drag to turn · pinch to zoom · tap a ball to look at it	Trage ca să rotești · ciupește pentru zoom · atinge o bilă ca s-o vezi
+Tap a pocket on the table to call it; tap it again to follow your aim.	Atinge un buzunar de pe masă ca să-l anunți; atinge-l din nou ca să urmeze țintirea ta.
+The rules of this game: tap to read them	Regulile acestei partide: atinge ca să le citești
+The rules of your games: tap to switch	Regulile partidelor tale: atinge ca să le schimbi
+What changes between the rules: tap to read them	Ce se schimbă între reguli: atinge ca să le citești
+A safety: nothing called. Tap again to call the pocket you aim at.	Siguranță: nimic anunțat. Atinge din nou ca să anunți buzunarul spre care țintești.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	O lovitură de siguranță nu anunță nimic: ce intră rămâne în buzunar, iar tura trece la adversar. Ca să anunți alt buzunar, atinge-l pe masă.
+offline: tap to connect	offline: atinge pentru a te conecta

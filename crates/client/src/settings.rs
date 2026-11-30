@@ -263,12 +263,16 @@ impl SettingsScreen {
         ui.text(t("Settings"), x + 38.0, r.y + 20.0, 24.0, GOLD, true);
 
         // Tabs.
-        let tabs = [
+        // A touch screen has no keys to change: no Controls tab.
+        let tabs: Vec<_> = [
             (Tab::Graphics, Icon::Monitor, t("Graphics")),
             (Tab::Game, Icon::Sliders, t("Game")),
             (Tab::Controls, Icon::Mouse, t("Controls")),
             (Tab::Sound, Icon::Speaker, t("Sound")),
-        ];
+        ]
+        .into_iter()
+        .filter(|(tab, _, _)| *tab != Tab::Controls || !crate::touch::enabled())
+        .collect();
         let tab_w = (inner - 8.0 * (tabs.len() - 1) as f32) / tabs.len() as f32;
         for (k, (tab, icon, label)) in tabs.into_iter().enumerate() {
             let tr = Rect::new(x + k as f32 * (tab_w + 8.0), r.y + 60.0, tab_w, 34.0);
@@ -437,12 +441,15 @@ impl SettingsScreen {
                 }
 
                 rows.heading(ui, t("Display"), None);
-                let hint = match config.keys.short(Action::Fullscreen) {
-                    "" => String::new(),
-                    key => tw("Also with {key}.", &[("key", &key)]),
-                };
-                if switch_row(rows, ui, t("Full screen"), &hint, &mut config.fullscreen) {
-                    set_fullscreen(config.fullscreen);
+                // (A phone's game is always full screen.)
+                if !crate::touch::enabled() {
+                    let hint = match config.keys.short(Action::Fullscreen) {
+                        "" => String::new(),
+                        key => tw("Also with {key}.", &[("key", &key)]),
+                    };
+                    if switch_row(rows, ui, t("Full screen"), &hint, &mut config.fullscreen) {
+                        set_fullscreen(config.fullscreen);
+                    }
                 }
                 let size = self.pending_size.unwrap_or(config.ui_size);
                 if let Some((_, c)) = rows.row(
@@ -669,12 +676,16 @@ impl SettingsScreen {
                         }
                     }
                 }
-                if let Some((_, c)) = rows.row(
-                    ui,
-                    t("Mouse aim sensitivity"),
-                    t("How fast the cue turns with the mouse."),
-                    Control::Wide(24.0),
-                ) {
+                // (Fine aim with the mouse: Shift and a drag, which a touch
+                // screen hasn't.)
+                if !crate::touch::enabled()
+                    && let Some((_, c)) = rows.row(
+                        ui,
+                        t("Mouse aim sensitivity"),
+                        t("How fast the cue turns with the mouse."),
+                        Control::Wide(24.0),
+                    )
+                {
                     let value = format!("{:.1}×", config.aim_sensitivity);
                     let (v, _) = slider(ui, 72, c, config.aim_sensitivity, 0.3, 2.5, &value);
                     config.aim_sensitivity = v;

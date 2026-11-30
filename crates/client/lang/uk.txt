@@ -2642,3 +2642,41 @@ First-person view	Вид від першої особи
 Low behind the cue, as if you were holding it.	Низько за києм, ніби ти його тримаєш.
 Broadcast camera in your games	Камера трансляції у твоїх партіях
 While the balls roll, the camera cuts between angles like on TV.	Поки кулі котяться, камера перемикає ракурси, як на ТБ.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Оновити в Google Play
+Google Play keeps the game up to date.	Google Play оновлює гру автоматично.
+Tap the arrows, or drag the dial between them	Торкайтеся стрілок або тягніть коліщатко між ними
+Pinch to zoom	Масштаб — двома пальцями
+Two fingers: drag to turn, pinch to zoom	Два пальці: тягніть — обертати, зводьте й розводьте — масштаб
+The Menu button, or Back	Кнопка «Меню» або «Назад»
+Fine aim: tap the arrows, or drag here	Точне прицілювання: торкайтеся стрілок або тягніть тут
+Tap again to block	Торкніться ще раз, щоб заблокувати
+Host a game on this device	Створити гру на цьому пристрої
+Take turns on this device	Грайте по черзі на цьому пристрої
+Tap a ball or a spot	Торкніться кулі або точки
+Tap to chat	Торкніться, щоб писати в чат
+For old or very slow devices.	Для старих або дуже повільних пристроїв.
+Tap again to reset every setting	Торкніться ще раз, щоб скинути всі налаштування
+Call a pocket for the 8-ball first: tap a pocket.	Спершу замовте лузу для вісімки: торкніться лузи.
+{name} is on the 8: tap a pocket to call it	{name} на вісімці: торкніться лузи, щоб замовити її
+Drag the cue · tap a spot	Тягніть кий · торкніться точки
+Tap again to delete	Торкніться ще раз, щоб видалити
+Pause	Пауза
+Tap again to clear	Торкніться ще раз, щоб очистити
+Tap again to confirm	Торкніться ще раз, щоб підтвердити
+Tap to copy	Торкніться, щоб скопіювати
+Tap again to close the game: {n} will be disconnected	Торкніться ще раз, щоб закрити гру: {n} буде від’єднано
+Drag on the table to aim, or tap a ball	Тягніть по столу, щоб прицілитися, або торкніться кулі
+Go back to cancel	«Назад» — скасувати
+Back to the shop	Назад до крамниці
+Turn	Обертати
+Stop turning	Зупинити обертання
+Drag to turn · pinch to zoom · double-tap to look closer	Тягніть, щоб обертати · два пальці — масштаб · подвійний дотик — роздивитися ближче
+Drag to turn · pinch to zoom · tap a ball to look at it	Тягніть, щоб обертати · два пальці — масштаб · торкніться кулі, щоб роздивитися її
+Tap a pocket on the table to call it; tap it again to follow your aim.	Торкніться лузи на столі, щоб замовити її; торкніться ще раз, щоб луза знову йшла за прицілом.
+The rules of this game: tap to read them	Правила цієї партії: торкніться, щоб прочитати
+The rules of your games: tap to switch	Правила ваших партій: торкніться, щоб змінити
+What changes between the rules: tap to read them	Що змінюється між правилами: торкніться, щоб прочитати
+A safety: nothing called. Tap again to call the pocket you aim at.	Відіграш: нічого не замовлено. Торкніться ще раз, щоб замовити лузу, у яку цілитеся.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Відіграш нічого не замовляє: усе, що зайде, лишається в лузах, а хід переходить до суперника. Щоб замовити іншу лузу, торкніться її на столі.
+offline: tap to connect	не в мережі: торкніться, щоб під’єднатися

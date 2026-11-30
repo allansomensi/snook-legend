@@ -2642,3 +2642,41 @@ First-person view	Ego-Perspektive
 Low behind the cue, as if you were holding it.	Tief hinter dem Queue, als hieltest du es.
 Broadcast camera in your games	Übertragungskamera in deinen Spielen
 While the balls roll, the camera cuts between angles like on TV.	Während die Kugeln rollen, schneidet die Kamera zwischen Winkeln wie im Fernsehen.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Bei Google Play aktualisieren
+Google Play keeps the game up to date.	Google Play hält das Spiel aktuell.
+Tap the arrows, or drag the dial between them	Tipp auf die Pfeile oder zieh am Rädchen dazwischen
+Pinch to zoom	Mit zwei Fingern zoomen
+Two fingers: drag to turn, pinch to zoom	Zwei Finger: ziehen zum Drehen, auf- und zuziehen zum Zoomen
+The Menu button, or Back	Der Menü-Knopf oder Zurück
+Fine aim: tap the arrows, or drag here	Feinzielen: Tipp auf die Pfeile oder zieh hier
+Tap again to block	Zum Blockieren erneut tippen
+Host a game on this device	Auf diesem Gerät eine Partie eröffnen
+Take turns on this device	Abwechselnd an diesem Gerät
+Tap a ball or a spot	Tipp auf eine Kugel oder einen Punkt
+Tap to chat	Tippen zum Chatten
+For old or very slow devices.	Für alte oder sehr langsame Geräte.
+Tap again to reset every setting	Erneut tippen, um alle Einstellungen zurückzusetzen
+Call a pocket for the 8-ball first: tap a pocket.	Sag zuerst eine Tasche für die 8 an: Tipp auf eine Tasche.
+{name} is on the 8: tap a pocket to call it	{name} spielt auf die 8: Tipp auf eine Tasche, um sie anzusagen
+Drag the cue · tap a spot	Queue ziehen · Punkt antippen
+Tap again to delete	Zum Löschen erneut tippen
+Pause	Pause
+Tap again to clear	Zum Leeren erneut tippen
+Tap again to confirm	Zum Bestätigen erneut tippen
+Tap to copy	Zum Kopieren tippen
+Tap again to close the game: {n} will be disconnected	Erneut tippen, um die Partie zu schließen: {n} werden getrennt
+Drag on the table to aim, or tap a ball	Zum Zielen auf dem Tisch ziehen oder eine Kugel antippen
+Go back to cancel	Zurück zum Abbrechen
+Back to the shop	Zurück zum Shop
+Turn	Drehen
+Stop turning	Drehen stoppen
+Drag to turn · pinch to zoom · double-tap to look closer	Ziehen zum Drehen · mit zwei Fingern zoomen · Doppeltippen für die Nahansicht
+Drag to turn · pinch to zoom · tap a ball to look at it	Ziehen zum Drehen · mit zwei Fingern zoomen · Kugel antippen, um sie anzusehen
+Tap a pocket on the table to call it; tap it again to follow your aim.	Tipp auf eine Tasche am Tisch, um sie anzusagen; tipp erneut, um wieder deinem Zielen zu folgen.
+The rules of this game: tap to read them	Die Regeln dieser Partie: Zum Lesen tippen
+The rules of your games: tap to switch	Die Regeln deiner Partien: Zum Wechseln tippen
+What changes between the rules: tap to read them	Was sich zwischen den Regelwerken ändert: Zum Lesen tippen
+A safety: nothing called. Tap again to call the pocket you aim at.	Safety: nichts angesagt. Tipp erneut, um die Tasche anzusagen, auf die du zielst.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Ein Safety sagt nichts an: Was fällt, bleibt drin, und der Gegner ist am Zug. Um eine andere Tasche anzusagen, tipp sie am Tisch an.
+offline: tap to connect	offline: zum Verbinden tippen

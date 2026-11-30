@@ -1,5 +1,6 @@
 """Pictures for the Microsoft Store listing ("Store logos"): a 9:16 poster, a
-1:1 box art and the 1:1 tile icons, from the game's emblem and font.
+1:1 box art and the 1:1 tile icons, from the game's emblem and font; and
+Google Play's feature graphic (store-art/play/, docs/ANDROID.md).
 
     python3 tools/store_art.py
 
@@ -122,6 +123,12 @@ def main():
         scene_crop(1080, 1080, focus_x=0.35).convert("RGB").save(
             OUT / "xbox-promo-square-1080x1080.png", optimize=True
         )
+        # Google Play: the feature graphic (1024 x 500), the title in the
+        # top half (Play may lay its buttons over the bottom of it).
+        (OUT / "play").mkdir(exist_ok=True)
+        feature = darken_top(scene_crop(1024, 500))
+        title(feature, NAME, 42, 1024 * 0.62, 88)
+        feature.convert("RGB").save(OUT / "play" / "feature-graphic.png", optimize=True)
     print("written to", OUT)
 
 

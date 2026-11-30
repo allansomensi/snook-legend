@@ -2642,3 +2642,41 @@ First-person view	Eerstepersoonsbeeld
 Low behind the cue, as if you were holding it.	Laag achter de keu, alsof je hem vasthoudt.
 Broadcast camera in your games	Uitzendcamera in je eigen potjes
 While the balls roll, the camera cuts between angles like on TV.	Terwijl de ballen rollen, wisselt de camera van hoek zoals op tv.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Bijwerken via Google Play
+Google Play keeps the game up to date.	Google Play houdt het spel up-to-date.
+Tap the arrows, or drag the dial between them	Tik op de pijlen of sleep het wieltje ertussen
+Pinch to zoom	Knijp om te zoomen
+Two fingers: drag to turn, pinch to zoom	Twee vingers: sleep om te draaien, knijp om te zoomen
+The Menu button, or Back	De knop Menu of Terug
+Fine aim: tap the arrows, or drag here	Fijn richten: tik op de pijlen of sleep hier
+Tap again to block	Tik nogmaals om te blokkeren
+Host a game on this device	Een partij hosten op dit apparaat
+Take turns on this device	Om de beurt op dit apparaat
+Tap a ball or a spot	Tik op een bal of een punt
+Tap to chat	Tik om te chatten
+For old or very slow devices.	Voor oude of heel trage apparaten.
+Tap again to reset every setting	Tik nogmaals om alle instellingen te resetten
+Call a pocket for the 8-ball first: tap a pocket.	Geef eerst een pocket aan voor de 8-bal: tik op een pocket.
+{name} is on the 8: tap a pocket to call it	{name} speelt op de 8: tik op een pocket om die aan te geven
+Drag the cue · tap a spot	Sleep de keu · tik op een punt
+Tap again to delete	Tik nogmaals om te verwijderen
+Pause	Pauze
+Tap again to clear	Tik nogmaals om te wissen
+Tap again to confirm	Tik nogmaals om te bevestigen
+Tap to copy	Tik om te kopiëren
+Tap again to close the game: {n} will be disconnected	Tik nogmaals om de partij te sluiten: de verbinding wordt verbroken voor {n} speler(s)
+Drag on the table to aim, or tap a ball	Sleep op de tafel om te richten, of tik op een bal
+Go back to cancel	Ga terug om te annuleren
+Back to the shop	Terug naar de winkel
+Turn	Draaien
+Stop turning	Stoppen met draaien
+Drag to turn · pinch to zoom · double-tap to look closer	Sleep om te draaien · knijp om te zoomen · dubbeltik om dichterbij te kijken
+Drag to turn · pinch to zoom · tap a ball to look at it	Sleep om te draaien · knijp om te zoomen · tik op een bal om hem te bekijken
+Tap a pocket on the table to call it; tap it again to follow your aim.	Tik op een pocket op de tafel om die aan te geven; tik er nog eens op om je richting te volgen.
+The rules of this game: tap to read them	De regels van deze partij: tik om ze te lezen
+The rules of your games: tap to switch	De regels van je partijen: tik om te wisselen
+What changes between the rules: tap to read them	Wat er verschilt tussen de regels: tik om ze te lezen
+A safety: nothing called. Tap again to call the pocket you aim at.	Een safety: niets aangegeven. Tik nogmaals om de pocket aan te geven waarop je richt.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Een safety geeft niets aan: wat erin gaat, blijft erin, en de beurt gaat over. Tik op een andere pocket op de tafel om die aan te geven.
+offline: tap to connect	offline: tik om te verbinden

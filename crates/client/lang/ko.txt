@@ -2642,3 +2642,41 @@ First-person view	1인칭 시점
 Low behind the cue, as if you were holding it.	큐 뒤 낮은 곳에서, 직접 잡은 것처럼.
 Broadcast camera in your games	내 게임에서 중계 카메라
 While the balls roll, the camera cuts between angles like on TV.	공이 구르는 동안 TV처럼 카메라가 각도를 바꿔요.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Google Play에서 업데이트
+Google Play keeps the game up to date.	Google Play에서 게임을 최신 상태로 유지해요.
+Tap the arrows, or drag the dial between them	화살표를 탭하거나 사이의 다이얼을 드래그하세요
+Pinch to zoom	핀치로 확대
+Two fingers: drag to turn, pinch to zoom	두 손가락: 드래그로 회전, 핀치로 확대
+The Menu button, or Back	메뉴 버튼 또는 뒤로
+Fine aim: tap the arrows, or drag here	미세 조준: 화살표를 탭하거나 여기를 드래그하세요
+Tap again to block	한 번 더 탭하면 차단돼요
+Host a game on this device	이 기기에서 게임 열기
+Take turns on this device	이 기기에서 번갈아 플레이
+Tap a ball or a spot	공이나 지점을 탭하세요
+Tap to chat	탭해서 채팅
+For old or very slow devices.	오래되었거나 매우 느린 기기용.
+Tap again to reset every setting	한 번 더 탭하면 모든 설정이 초기화돼요
+Call a pocket for the 8-ball first: tap a pocket.	먼저 8번 공을 넣을 포켓을 지정하세요. 포켓을 탭하면 돼요.
+{name} is on the 8: tap a pocket to call it	{name} 님 8번 공 차례: 포켓을 탭해 지정하세요
+Drag the cue · tap a spot	큐 드래그 · 지점 탭
+Tap again to delete	한 번 더 탭하면 삭제돼요
+Pause	일시 정지
+Tap again to clear	한 번 더 탭하면 지워져요
+Tap again to confirm	한 번 더 탭하면 확정돼요
+Tap to copy	탭해서 복사
+Tap again to close the game: {n} will be disconnected	한 번 더 탭하면 게임을 닫아요. {n}명의 연결이 끊겨요
+Drag on the table to aim, or tap a ball	테이블을 드래그해서 조준하거나 공을 탭하세요
+Go back to cancel	뒤로 가기로 취소
+Back to the shop	상점으로 돌아가기
+Turn	회전
+Stop turning	회전 정지
+Drag to turn · pinch to zoom · double-tap to look closer	드래그로 회전 · 핀치로 확대 · 두 번 탭해서 자세히 보기
+Drag to turn · pinch to zoom · tap a ball to look at it	드래그로 회전 · 핀치로 확대 · 공을 탭해서 보기
+Tap a pocket on the table to call it; tap it again to follow your aim.	테이블의 포켓을 탭하면 지정돼요. 다시 탭하면 조준을 따라가요.
+The rules of this game: tap to read them	이 게임의 규칙: 탭해서 읽기
+The rules of your games: tap to switch	내 게임 규칙: 탭해서 변경
+What changes between the rules: tap to read them	규칙별 차이: 탭해서 읽기
+A safety: nothing called. Tap again to call the pocket you aim at.	세이프티: 지정 없음. 다시 탭하면 조준한 포켓을 지정해요.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	세이프티는 아무것도 지정하지 않아요. 들어간 공은 그대로 두고 차례가 넘어가요. 다른 포켓을 지정하려면 테이블에서 탭하세요.
+offline: tap to connect	오프라인: 탭해서 연결

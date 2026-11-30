@@ -73,6 +73,8 @@ pub enum How {
     /// A Flatpak: the software center (or `flatpak update`) brings new
     /// versions from Flathub.
     Flatpak,
+    /// The Android app: Google Play updates it.
+    GooglePlay,
     /// Installed with the .msi: download the new one and run it.
     Installer,
     /// A portable copy (or the one-line installers): replace the executable.
@@ -87,6 +89,9 @@ pub fn how() -> How {
 }
 
 fn find_how() -> How {
+    if crate::channel::ANDROID {
+        return How::GooglePlay;
+    }
     if crate::channel::STORE {
         return How::Store;
     }
@@ -157,7 +162,7 @@ fn cargo_target_dir(dir: &Path) -> bool {
 /// Flathub through the software center): no "Update automatically", no
 /// checks of its own.
 pub fn managed() -> bool {
-    matches!(how(), How::Store | How::Flatpak)
+    matches!(how(), How::Store | How::Flatpak | How::GooglePlay)
 }
 
 /// This copy may look for updates on its own (worked out once).
@@ -337,6 +342,10 @@ pub fn start() -> bool {
             crate::util::open_url(crate::channel::FLATHUB_PAGE);
             false
         }
+        How::GooglePlay => {
+            crate::util::open_store_page();
+            false
+        }
         _ if state().pending.is_some() => restart(),
         How::Installer | How::Replace if allowed() => {
             if !busy() {
@@ -363,6 +372,7 @@ pub fn button_label() -> String {
     match (how(), status()) {
         (How::Store, _) => t("Update in the Microsoft Store").into(),
         (How::Flatpak, _) => t("Update from Flathub").into(),
+        (How::GooglePlay, _) => t("Update on Google Play").into(),
         (_, Status::Ready { .. }) => t("Restart now").into(),
         (_, Status::Downloading { done, total, .. }) => {
             tw("Downloading… {p}%", &[("p", &percent(done, total))])
@@ -388,6 +398,9 @@ pub fn describe(status: &Status) -> (String, bool) {
             (t("The Microsoft Store keeps the game up to date.").into(), false)
         }
         _ if how() == How::Flatpak => (t("Flathub keeps the game up to date.").into(), false),
+        _ if how() == How::GooglePlay => {
+            (t("Google Play keeps the game up to date.").into(), false)
+        }
         _ if !allowed() => (t("Development build: no automatic updates.").into(), false),
         Status::Idle => (String::new(), false),
         Status::Checking => (t("Looking for a new version…").into(), false),
@@ -560,7 +573,9 @@ fn run(
         How::Replace => {
             format!("snook-legend-{TARGET}.{}", if cfg!(windows) { "zip" } else { "tar.xz" })
         }
-        How::Store | How::Flatpak | How::Page => return Ok(Outcome::Available(version)),
+        How::Store | How::Flatpak | How::GooglePlay | How::Page => {
+            return Ok(Outcome::Available(version));
+        }
     };
     let Some(asset) = release.assets.iter().find(|a| a.name == wanted) else {
         return Ok(Outcome::Available(version));

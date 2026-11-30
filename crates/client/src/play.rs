@@ -65,6 +65,8 @@ pub struct Controls {
     /// The turn the input is about (a new one, also from one person to the
     /// next at the same computer, starts with nothing held).
     turn: u32,
+    /// Two fingers on a touch screen: they turn the table and zoom.
+    fingers: crate::touch::TwoFingers,
 }
 
 impl Controls {
@@ -182,6 +184,20 @@ impl Controls {
     ) {
         let mouse: Vec2 = mouse_position().into();
         let delta = mouse - self.last_mouse;
+        // A touch screen: two fingers dragged together turn the table (as
+        // the right button does), pinched or spread they zoom. Moved in the
+        // desktop's pixels: a phone has more of them to the inch.
+        if let Some(g) = self.fingers.update() {
+            let moved = g.moved / crate::ui::ui_scale().max(0.1);
+            if moved.length_squared() > 0.0 {
+                rig.tv_paused = true;
+                self.orbit(rig, moved);
+            }
+            if (g.spread - 1.0).abs() > 0.002 {
+                rig.tv_paused = true;
+                rig.zoom(1.0 / g.spread, None);
+            }
+        }
         // Only the right button turns the table (going 3D from the top view);
         // the left button is for aiming and never moves the camera.
         if is_mouse_button_pressed(MouseButton::Right) && !ui_hovered {

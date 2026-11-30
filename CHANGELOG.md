@@ -1,5 +1,42 @@
 # Changelog
 
+## Not released yet
+
+The game on Android, from Google Play: the same game, made for touch
+screens. Phones and computers play together, with the same accounts. The
+same protocol: no change to the server.
+
+### Android
+- **The Android app** (Android 8.0 or later; phones, tablets and
+  Chromebooks): the same code as the desktop game, built as the library
+  an Android activity loads (`crates/android`, `android/`), packed by
+  `tools/android.py` as an `.aab` for Google Play and an `.apk`, and built
+  by CI on every push and, signed, on every version (docs/ANDROID.md).
+- **Touch**: the first finger is the mouse, so every screen works as with
+  one; two fingers turn the table and pinch to zoom (in the shop's showroom
+  too), and a pinch over a button never presses it. The interface is as
+  large as the screens allow, nothing stays highlighted where the last tap
+  was, and the texts say "tap" for "click" in every language.
+- **The on-screen keyboard** comes up for a text field and types accents,
+  emoji, Chinese, Japanese and Korean (correcting a word as the keyboard
+  composes it); the game shrinks to fit above it without making the
+  letters smaller.
+- **As an Android app**: full screen with the camera cutout kept clear,
+  the screen kept on during a game, Back as Esc (on the main menu it steps
+  out to the home screen, so there is no Quit), notifications for
+  invitations and daily games while the game is in the background, updates
+  from Google Play, and nothing sold for real money yet (Google Play
+  Billing is to come; what was bought elsewhere stays).
+- **An adaptive icon**: the cloth to the edges and the ball inside the safe
+  zone, so no launcher's shape cuts the emblem; a themed icon for Android
+  13 and a notification icon, all drawn by the game's own emblem code.
+
+### Under the hood
+- **The client is a library** (`snook_legend_client`) started by the
+  desktop executable and by the Android library.
+- **miniquad's Android backend**: one finger as the mouse, quitting ends the
+  process, a 24-bit depth buffer (then 16, then without multisampling).
+
 ## 0.13.1 (protocol 27)
 
 The reactions as they were before 0.13.0, and a sharper Ultra. The same

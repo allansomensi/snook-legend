@@ -2642,3 +2642,41 @@ First-person view	Vue à la première personne
 Low behind the cue, as if you were holding it.	Basse, derrière la queue, comme si tu la tenais.
 Broadcast camera in your games	Caméra de retransmission dans tes parties
 While the balls roll, the camera cuts between angles like on TV.	Pendant que les billes roulent, la caméra change d'angle comme à la télé.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Mettre à jour sur Google Play
+Google Play keeps the game up to date.	Google Play maintient le jeu à jour.
+Tap the arrows, or drag the dial between them	Touchez les flèches ou faites glisser la molette entre elles
+Pinch to zoom	Pincez pour zoomer
+Two fingers: drag to turn, pinch to zoom	Deux doigts : glissez pour tourner, pincez pour zoomer
+The Menu button, or Back	Le bouton Menu ou Retour
+Fine aim: tap the arrows, or drag here	Visée fine : touchez les flèches ou faites glisser ici
+Tap again to block	Touchez à nouveau pour bloquer
+Host a game on this device	Héberger une partie sur cet appareil
+Take turns on this device	Jouez à tour de rôle sur cet appareil
+Tap a ball or a spot	Touchez une bille ou un point
+Tap to chat	Touchez pour discuter
+For old or very slow devices.	Pour les appareils anciens ou très lents.
+Tap again to reset every setting	Touchez à nouveau pour réinitialiser tous les paramètres
+Call a pocket for the 8-ball first: tap a pocket.	Annoncez d'abord une poche pour la 8 : touchez une poche.
+{name} is on the 8: tap a pocket to call it	{name} est sur la 8 : touchez une poche pour l'annoncer
+Drag the cue · tap a spot	Faites glisser la queue · touchez un point
+Tap again to delete	Touchez à nouveau pour supprimer
+Pause	Pause
+Tap again to clear	Touchez à nouveau pour vider
+Tap again to confirm	Touchez à nouveau pour confirmer
+Tap to copy	Touchez pour copier
+Tap again to close the game: {n} will be disconnected	Touchez à nouveau pour fermer la partie : {n} seront déconnectés
+Drag on the table to aim, or tap a ball	Faites glisser sur la table pour viser, ou touchez une bille
+Go back to cancel	Revenez en arrière pour annuler
+Back to the shop	Retour à la boutique
+Turn	Tourner
+Stop turning	Arrêter de tourner
+Drag to turn · pinch to zoom · double-tap to look closer	Glissez pour tourner · pincez pour zoomer · touchez deux fois pour voir de près
+Drag to turn · pinch to zoom · tap a ball to look at it	Glissez pour tourner · pincez pour zoomer · touchez une bille pour la voir
+Tap a pocket on the table to call it; tap it again to follow your aim.	Touchez une poche de la table pour l'annoncer ; touchez-la à nouveau pour suivre votre visée.
+The rules of this game: tap to read them	Les règles de cette partie : touchez pour les lire
+The rules of your games: tap to switch	Les règles de vos parties : touchez pour en changer
+What changes between the rules: tap to read them	Ce qui change entre les règles : touchez pour les lire
+A safety: nothing called. Tap again to call the pocket you aim at.	Une sécurité : rien n'est annoncé. Touchez à nouveau pour annoncer la poche visée.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Une sécurité n'annonce rien : ce qui rentre reste empoché, et le tour passe. Pour annoncer une autre poche, touchez-la sur la table.
+offline: tap to connect	hors ligne : touchez pour vous connecter

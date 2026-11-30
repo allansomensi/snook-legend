@@ -2642,3 +2642,41 @@ First-person view	Visuale in prima persona
 Low behind the cue, as if you were holding it.	Bassa, dietro la stecca, come se la tenessi tu.
 Broadcast camera in your games	Telecamera da diretta nelle tue partite
 While the balls roll, the camera cuts between angles like on TV.	Mentre le bilie rotolano, la telecamera cambia inquadratura come in TV.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Aggiorna su Google Play
+Google Play keeps the game up to date.	Google Play mantiene il gioco aggiornato.
+Tap the arrows, or drag the dial between them	Tocca le frecce o trascina la rotella in mezzo
+Pinch to zoom	Pizzica per lo zoom
+Two fingers: drag to turn, pinch to zoom	Due dita: trascina per ruotare, pizzica per lo zoom
+The Menu button, or Back	Il pulsante Menu o Indietro
+Fine aim: tap the arrows, or drag here	Mira fine: tocca le frecce o trascina qui
+Tap again to block	Tocca di nuovo per bloccare
+Host a game on this device	Ospita una partita su questo dispositivo
+Take turns on this device	Giocate a turno su questo dispositivo
+Tap a ball or a spot	Tocca una palla o un punto
+Tap to chat	Tocca per scrivere
+For old or very slow devices.	Per dispositivi vecchi o molto lenti.
+Tap again to reset every setting	Tocca di nuovo per ripristinare tutte le impostazioni
+Call a pocket for the 8-ball first: tap a pocket.	Prima chiama una buca per la palla 8: tocca una buca.
+{name} is on the 8: tap a pocket to call it	{name} è sulla 8: tocca una buca per chiamarla
+Drag the cue · tap a spot	Trascina la stecca · tocca un punto
+Tap again to delete	Tocca di nuovo per eliminare
+Pause	Pausa
+Tap again to clear	Tocca di nuovo per svuotare
+Tap again to confirm	Tocca di nuovo per confermare
+Tap to copy	Tocca per copiare
+Tap again to close the game: {n} will be disconnected	Tocca di nuovo per chiudere la partita: i giocatori connessi ({n}) verranno disconnessi
+Drag on the table to aim, or tap a ball	Trascina sul tavolo per mirare o tocca una palla
+Go back to cancel	Torna indietro per annullare
+Back to the shop	Torna al negozio
+Turn	Ruota
+Stop turning	Ferma la rotazione
+Drag to turn · pinch to zoom · double-tap to look closer	Trascina per ruotare · pizzica per lo zoom · tocca due volte per guardare da vicino
+Drag to turn · pinch to zoom · tap a ball to look at it	Trascina per ruotare · pizzica per lo zoom · tocca una palla per guardarla
+Tap a pocket on the table to call it; tap it again to follow your aim.	Tocca una buca sul tavolo per chiamarla; toccala di nuovo per seguire la tua mira.
+The rules of this game: tap to read them	Le regole di questa partita: tocca per leggerle
+The rules of your games: tap to switch	Le regole delle tue partite: tocca per cambiarle
+What changes between the rules: tap to read them	Cosa cambia tra i due regolamenti: tocca per leggerli
+A safety: nothing called. Tap again to call the pocket you aim at.	Difesa: nessuna chiamata. Tocca di nuovo per chiamare la buca a cui miri.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Una difesa non chiama nulla: ciò che entra resta in buca e il turno passa. Per chiamare un'altra buca, toccala sul tavolo.
+offline: tap to connect	offline: tocca per connetterti

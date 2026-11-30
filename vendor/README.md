@@ -1,6 +1,6 @@
 # Vendored crates
 
-`miniquad/` is miniquad 0.4.11 with seven small fixes and two hooks, marked "Snook Legend patch" in the
+`miniquad/` is miniquad 0.4.11 with nine small fixes and two hooks, marked "Snook Legend patch" in the
 source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
 
 - `src/graphics/gl.rs`: stream buffers are re-specified ("orphaned") on every
@@ -41,3 +41,14 @@ source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
 - `src/native/gl.rs`: `glCopyTexSubImage2D` is loaded with the other
   OpenGL functions. The game copies each open dialog from the screen with
   it, so a dialog that closes can fade out (`crates/client/src/ui/ghost.rs`).
+- `src/native/android.rs` (the Android app, see `docs/ANDROID.md`): the
+  first finger down is the mouse's left button, and a second finger
+  freezes the mouse where it is (the game turns macroquad's own emulation
+  off, which presses the button for every finger), so a two-finger
+  gesture never drags what the first finger held; `window::order_quit` ends
+  the loop as on the other platforms; and when the loop ends the process
+  ends with it, so the next start runs the game in a fresh process.
+- `src/native/egl.rs` (Android, and Linux without GLX): a 24-bit depth
+  buffer first (16 bits made the far walls of a 3D hall flicker through each
+  other), then 16 bits, then either without multisampling, so no GPU fails
+  to open the window for want of the exact format asked for.

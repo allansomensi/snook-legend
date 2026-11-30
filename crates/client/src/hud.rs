@@ -1242,8 +1242,14 @@ impl Hud {
             let _modal = ui.modal_scope(crate::ui::motion::id("match-help"), 0.5);
             // A controller in use: its buttons; else the keys and the mouse.
             let pad = crate::gamepad::connected() && crate::gamepad::active();
-            let lines =
-                if pad { pad_controls_list(self.top_only) } else { controls_list(self.top_only) };
+            let touch = crate::touch::enabled();
+            let lines = if touch {
+                touch_controls_list(self.top_only)
+            } else if pad {
+                pad_controls_list(self.top_only)
+            } else {
+                controls_list(self.top_only)
+            };
             const ROW: f32 = 26.0;
             const PAD: f32 = 24.0;
             let label_w =
@@ -1271,7 +1277,9 @@ impl Hud {
                 let room = r.x + r.w - PAD - x;
                 ui.text(&ui.ellipsize(b, room, 14.0), x, yy + 5.0, 14.0, MUTED, false);
             }
-            let note = if pad {
+            let note = if touch {
+                ""
+            } else if pad {
                 t("The keyboard and the mouse work as well.")
             } else {
                 t("Keys can be changed in Settings → Controls.")
@@ -2359,6 +2367,27 @@ pub(crate) fn pad_controls_list(top_only: bool) -> Vec<(&'static str, String)> {
                 &[("start", &b(Button::Start)), ("back", &b(Button::Back))],
             ),
         ),
+    ]
+}
+
+/// The list of controls on a touch screen: what fingers do.
+fn touch_controls_list(top_only: bool) -> Vec<(&'static str, String)> {
+    vec![
+        (t("Aim"), t("Drag on the table to aim, or click a ball").to_string()),
+        (t("Fine aim"), t("Tap the arrows, or drag the dial between them").to_string()),
+        (t("Shoot"), t("Set the power, then press the green button").to_string()),
+        (t("Spin"), t("Spin ball").to_string()),
+        (t("Elevation"), t("Drag the cue: jump & massé").to_string()),
+        (t("Ball in hand"), t("Drag the cue ball").to_string()),
+        (
+            t("Camera"),
+            if top_only {
+                t("Pinch to zoom").to_string()
+            } else {
+                t("Two fingers: drag to turn, pinch to zoom").to_string()
+            },
+        ),
+        (t("Menu / help"), t("The Menu button, or Back").to_string()),
     ]
 }
 

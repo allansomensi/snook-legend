@@ -2181,6 +2181,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "snook-legend-android"
+version = "0.13.1"
+dependencies = [
+ "snook-legend",
+]
+
+[[package]]
 name = "snook_legend_core"
 version = "0.13.1"
 dependencies = [

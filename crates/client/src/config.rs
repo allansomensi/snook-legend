@@ -478,6 +478,12 @@ fn copy_missing(from: &std::path::Path, to: &std::path::Path) -> std::io::Result
 /// The folder (named after the game) and the one of its earlier name,
 /// before 0.4.0. The earlier name stays here only to find that folder.
 fn folders() -> Option<(PathBuf, PathBuf)> {
+    if cfg!(target_os = "android") {
+        // The app's private folder (the activity passes it): no earlier
+        // name to look for.
+        let base = PathBuf::from(std::env::var_os("SNOOK_LEGEND_DATA_DIR")?);
+        return Some((base.clone(), base.join("snookered")));
+    }
     if cfg!(windows) {
         let base = PathBuf::from(std::env::var_os("APPDATA")?);
         Some((base.join("Snook Legend"), base.join("Snookered")))

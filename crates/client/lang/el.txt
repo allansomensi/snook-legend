@@ -2642,3 +2642,41 @@ First-person view	Προβολή πρώτου προσώπου
 Low behind the cue, as if you were holding it.	Χαμηλά πίσω από τη στέκα, σαν να την κρατάς.
 Broadcast camera in your games	Κάμερα μετάδοσης στα παιχνίδια σου
 While the balls roll, the camera cuts between angles like on TV.	Όσο κυλούν οι μπάλες, η κάμερα αλλάζει γωνίες όπως στην τηλεόραση.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Ενημέρωση στο Google Play
+Google Play keeps the game up to date.	Το Google Play κρατά το παιχνίδι ενημερωμένο.
+Tap the arrows, or drag the dial between them	Πάτα τα βέλη ή σύρε τη ροδέλα ανάμεσά τους
+Pinch to zoom	Τσίμπημα για ζουμ
+Two fingers: drag to turn, pinch to zoom	Δύο δάχτυλα: σύρσιμο για περιστροφή, τσίμπημα για ζουμ
+The Menu button, or Back	Το κουμπί Μενού ή το Πίσω
+Fine aim: tap the arrows, or drag here	Λεπτή σκόπευση: πάτα τα βέλη ή σύρε εδώ
+Tap again to block	Πάτησε ξανά για αποκλεισμό
+Host a game on this device	Φιλοξένησε παρτίδα σε αυτή τη συσκευή
+Take turns on this device	Παίξτε εναλλάξ σε αυτή τη συσκευή
+Tap a ball or a spot	Πάτησε σε μπάλα ή σημείο
+Tap to chat	Πάτησε για συνομιλία
+For old or very slow devices.	Για παλιές ή πολύ αργές συσκευές.
+Tap again to reset every setting	Πάτησε ξανά για επαναφορά όλων των ρυθμίσεων
+Call a pocket for the 8-ball first: tap a pocket.	Δήλωσε πρώτα τρύπα για την μπάλα 8: πάτησε μια τρύπα.
+{name} is on the 8: tap a pocket to call it	Ο/Η {name} είναι στην 8: πάτησε μια τρύπα για να τη δηλώσεις
+Drag the cue · tap a spot	Σύρε τη στέκα · πάτησε σε σημείο
+Tap again to delete	Πάτησε ξανά για διαγραφή
+Pause	Παύση
+Tap again to clear	Πάτησε ξανά για καθαρισμό
+Tap again to confirm	Πάτησε ξανά για επιβεβαίωση
+Tap to copy	Πάτησε για αντιγραφή
+Tap again to close the game: {n} will be disconnected	Πάτησε ξανά για να κλείσεις την παρτίδα: θα αποσυνδεθούν {n}
+Drag on the table to aim, or tap a ball	Σύρε στο τραπέζι για να σημαδέψεις ή πάτησε μια μπάλα
+Go back to cancel	Πίσω για ακύρωση
+Back to the shop	Πίσω στο κατάστημα
+Turn	Περιστροφή
+Stop turning	Διακοπή περιστροφής
+Drag to turn · pinch to zoom · double-tap to look closer	Σύρε για περιστροφή · τσίμπημα για ζουμ · διπλό πάτημα για να δεις από κοντά
+Drag to turn · pinch to zoom · tap a ball to look at it	Σύρε για περιστροφή · τσίμπημα για ζουμ · πάτησε μια μπάλα για να τη δεις
+Tap a pocket on the table to call it; tap it again to follow your aim.	Πάτησε μια τρύπα στο τραπέζι για να τη δηλώσεις· πάτησε ξανά για να ακολουθεί τη σκόπευσή σου.
+The rules of this game: tap to read them	Οι κανόνες αυτής της παρτίδας: πάτησε για να τους διαβάσεις
+The rules of your games: tap to switch	Οι κανόνες των παρτίδων σου: πάτησε για αλλαγή
+What changes between the rules: tap to read them	Τι αλλάζει μεταξύ των κανόνων: πάτησε για να τους διαβάσεις
+A safety: nothing called. Tap again to call the pocket you aim at.	Άμυνα: δεν δηλώθηκε τίποτα. Πάτησε ξανά για να δηλώσεις την τρύπα που σημαδεύεις.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Η άμυνα δεν δηλώνει τίποτα: ό,τι μπει μένει μέσα και η σειρά περνά στον αντίπαλο. Για να δηλώσεις άλλη τρύπα, πάτησέ την στο τραπέζι.
+offline: tap to connect	εκτός σύνδεσης: πάτα για σύνδεση

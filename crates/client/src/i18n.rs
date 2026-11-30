@@ -188,7 +188,7 @@ impl Lang {
 
     /// The language of the operating system, if we have a translation for it.
     pub fn system() -> Lang {
-        sys_locale::get_locale().and_then(|l| Lang::parse(&l)).unwrap_or(Lang::English)
+        crate::util::system_locale().and_then(|l| Lang::parse(&l)).unwrap_or(Lang::English)
     }
 
     /// The languages with a translation file (all but English).
@@ -327,7 +327,81 @@ pub fn has_translation(lang: Lang, en: &str) -> bool {
 
 /// Translates an interface text (returns it unchanged when there is no translation).
 pub fn t(en: &str) -> &str {
+    let en = if crate::touch::enabled() { on_touch(en) } else { en };
     translate(lang(), en).unwrap_or(en)
+}
+
+/// On a touch screen these texts say what a finger does (a tap, two
+/// fingers, Back) instead of the mouse and the keys: the text as written in
+/// the code, and the one shown in its place (translated like any other).
+const TOUCH_TEXTS: &[(&str, &str)] = &[
+    ("Fine aim: click the arrows, or drag here", "Fine aim: tap the arrows, or drag here"),
+    ("Cancel (Esc)", "Cancel"),
+    ("Click again to block", "Tap again to block"),
+    ("Host a game on this computer", "Host a game on this device"),
+    ("Take turns on this computer", "Take turns on this device"),
+    ("Click a ball or a spot", "Tap a ball or a spot"),
+    ("Click to chat, Enter to send", "Tap to chat"),
+    ("For old or very slow computers.", "For old or very slow devices."),
+    ("Click again to reset every setting", "Tap again to reset every setting"),
+    (
+        "Call a pocket for the 8-ball first: click a pocket.",
+        "Call a pocket for the 8-ball first: tap a pocket.",
+    ),
+    (
+        "{name} is on the 8: click a pocket to call it",
+        "{name} is on the 8: tap a pocket to call it",
+    ),
+    ("Drag the cue · click a spot", "Drag the cue · tap a spot"),
+    ("Click again to delete", "Tap again to delete"),
+    ("Play (Space)", "Play"),
+    ("Pause (Space)", "Pause"),
+    ("Click again to clear", "Tap again to clear"),
+    ("Click again to confirm", "Tap again to confirm"),
+    ("Click to copy", "Tap to copy"),
+    (
+        "Click again to close the game: {n} will be disconnected",
+        "Tap again to close the game: {n} will be disconnected",
+    ),
+    ("Drag on the table to aim, or click a ball", "Drag on the table to aim, or tap a ball"),
+    ("Esc to cancel", "Go back to cancel"),
+    ("Back to the shop (Esc)", "Back to the shop"),
+    ("Turn (Space)", "Turn"),
+    ("Stop turning (Space)", "Stop turning"),
+    (
+        "Drag with the right button to turn · wheel to zoom · double-click to look closer",
+        "Drag to turn · pinch to zoom · double-tap to look closer",
+    ),
+    (
+        "Drag with the right button to turn · wheel to zoom · click a ball to look at it",
+        "Drag to turn · pinch to zoom · tap a ball to look at it",
+    ),
+    (
+        "Click a pocket on the table to call it; click it again to follow your aim.",
+        "Tap a pocket on the table to call it; tap it again to follow your aim.",
+    ),
+    ("The rules of this game: click to read them", "The rules of this game: tap to read them"),
+    ("The rules of your games: click to switch", "The rules of your games: tap to switch"),
+    (
+        "What changes between the rules: click to read them",
+        "What changes between the rules: tap to read them",
+    ),
+    (
+        "A safety: nothing called. Click again to call the pocket you aim at.",
+        "A safety: nothing called. Tap again to call the pocket you aim at.",
+    ),
+    (
+        "A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, click it on the table.",
+        "A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.",
+    ),
+    ("offline: click to connect", "offline: tap to connect"),
+];
+
+/// `en` as a touch screen says it (see [`TOUCH_TEXTS`]).
+fn on_touch(en: &str) -> &str {
+    static TOUCH: std::sync::OnceLock<HashMap<&'static str, &'static str>> =
+        std::sync::OnceLock::new();
+    TOUCH.get_or_init(|| TOUCH_TEXTS.iter().copied().collect()).get(en).copied().unwrap_or(en)
 }
 
 /// Translates a text with `{name}` placeholders and fills them in.
@@ -895,6 +969,22 @@ mod tests {
             for d in snook_legend_proto::drills::DRILLS {
                 assert!(translate(lang, d.name).is_some(), "{lang:?}: {}", d.name);
                 assert!(translate(lang, d.description).is_some(), "{lang:?}: {}", d.description);
+            }
+        }
+    }
+
+    /// A touch screen's texts: each in place of one the code has, with the
+    /// same placeholders, and both translated everywhere.
+    #[test]
+    fn touch_texts_are_translated_everywhere() {
+        let pt = table(Lang::Portuguese).unwrap();
+        for (desktop, touch) in TOUCH_TEXTS {
+            assert!(pt.contains_key(desktop), "not a text of the game: {desktop}");
+            assert_ne!(desktop, touch);
+            let holes = |s: &str| s.matches('{').count();
+            assert_eq!(holes(desktop), holes(touch), "{touch}");
+            for lang in Lang::translated() {
+                assert!(translate(lang, touch).is_some(), "{lang:?}: {touch}");
             }
         }
     }

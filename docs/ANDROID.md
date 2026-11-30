@@ -1,0 +1,275 @@
+# Android (Google Play)
+
+O jogo vai para o Android como um app de verdade, feito **do mesmo código**
+das outras versões: a física, as regras, a IA, o online, as telas e as
+traduções são os mesmos do desktop (`crates/client`). O que é só do Android
+é pouco e fica isolado:
+
+| Arquivo | O que é |
+|---|---|
+| `crates/android/` | a biblioteca que o app carrega (`libsnooklegend.so`): só dá ao Java os nomes que ele chama e inicia o jogo (`snook_legend_client::run`) |
+| `crates/client/src/android.rs` | o que o jogo pede à activity (abrir um link, a página na Play, ir para o fundo, notificar) e o que ela conta ao jogo (o teclado, o app em primeiro plano) |
+| `crates/client/src/touch.rs` | a tela de toque: o teclado na tela, os gestos de dois dedos, o que muda na interface |
+| `android/java/app/snooklegend/` | a activity (Java): a superfície do jogo, o teclado (com acentos, emoji e composição de CJK), a área segura do notch, Voltar, tela sempre acesa, notificações |
+| `android/AndroidManifest.xml`, `android/res/` | o manifesto, o tema, o nome e o ícone adaptativo |
+| `vendor/miniquad/` | o backend Android do miniquad, com as correções do jogo (veja `vendor/README.md`) |
+| `tools/android.py` | monta o app: o `.aab` para a Play e o `.apk` para instalar à mão |
+| `.github/workflows/android.yml` | confere o build a cada push; numa tag de versão, gera tudo assinado e envia à Play |
+| `store-art/play/` | o ícone da Play (512×512); a arte de destaque e as capturas (veja [A página na Play](#a-página-na-play)) |
+
+## O que muda no celular
+
+- **Toque.** O primeiro dedo é o mouse: toda tela funciona como no
+  desktop. **Dois dedos** giram a mesa (como o botão direito) e **pinça**
+  dá zoom; no showroom da loja, um dedo gira e a pinça dá zoom. Uma pinça
+  sobre um botão não o aperta.
+- **A interface fica do maior tamanho que as telas permitem** (560
+  unidades de altura em vez de 720), e nada fica destacado onde foi o
+  último toque. Os textos dizem "toque" em vez de "clique", "dispositivo"
+  em vez de "computador", sem as teclas (`TOUCH_TEXTS` em
+  `crates/client/src/i18n.rs`, traduzidos nas 27 línguas).
+- **Teclado na tela** ao tocar num campo de texto. Ele digita acentos,
+  emoji, japonês, chinês e coreano, e corrige o que compõe. Enquanto está
+  aberto, o jogo encolhe para caber acima dele, sem diminuir as letras.
+  Guardado pelo jogador (Voltar), o campo solta o foco; um toque nele traz
+  o teclado de volta.
+- **Voltar** faz o que o Esc faz: fecha diálogos e volta telas. No menu
+  principal, com nada aberto, leva o jogo para o fundo, como os outros apps
+  fazem. Por isso **não há o botão Sair** no celular.
+- **Só o que o celular tem**: sem a aba Controles (teclas), sem "Tela
+  cheia" (é sempre) e sem a sensibilidade da mira do mouse nas
+  configurações; a ajuda de controles da partida (Menu → controles)
+  descreve os toques.
+- **Tela cheia de verdade**: as barras do sistema somem (um deslize as
+  mostra por um instante), e o jogo fica fora do recorte da câmera. A tela
+  não apaga durante a partida.
+- **Notificações**: com o jogo no fundo, convites, "Jogar agora" que achou
+  alguém e a vez numa partida diária viram notificações do Android (um
+  toque abre o jogo). A permissão (Android 13+) é pedida uma vez, quando o
+  jogador entra com uma conta.
+- **Atualizações pela Play**: o jogo nunca se substitui sozinho. Quando o
+  servidor recusa uma versão antiga, o botão abre a página do jogo na Play.
+- **Sem compras com dinheiro real nesta versão.** A política da Play pede
+  que jogos vendam itens digitais pelo Google Play Billing, que esta versão
+  ainda não tem. Como a versão da Microsoft Store sem os add-ons, a aba
+  Moedas explica que as moedas vêm de jogar, a aba VIP só aparece para quem
+  já é VIP, e o pacote de boas-vindas e o VIP de presente não aparecem.
+  Moedas, itens e VIP comprados em outra versão continuam valendo na mesma
+  conta (`channel::app_store` em `crates/client/src/channel.rs`).
+- **Gráficos**: na primeira vez o jogo mede o desempenho e escolhe a
+  qualidade, como no desktop; antisserrilhado no máximo 4×. A tela de 90 ou
+  120 Hz é pedida a 60 quadros (economiza bateria).
+- **Áudio** pausa com o app no fundo; o online continua conectado enquanto
+  o Android deixar (a reconexão de sempre cuida do resto).
+
+**Identidade na Play:** `app.snooklegend` (`APPLICATION_ID` em
+`tools/android.py`). Depois do primeiro envio à Play ela **nunca mais muda**;
+até lá, é só trocar a constante. Android 8.0 (API 26) ou mais novo; o app
+mira a API 36, o que a Play exige de apps novos desde 31/08/2026. Três
+processadores: `arm64-v8a` (quase todos os celulares), `armeabi-v7a`
+(celulares antigos e Android Go) e `x86_64` (Chromebooks e emuladores); a
+Play entrega a cada aparelho só o seu. As bibliotecas de 64 bits saem
+alinhadas para páginas de 16 KB, que a Play exige das atualizações a partir
+de 2027.
+
+## Montar o app
+
+Precisa de:
+
+- Rust com os alvos do Android:
+
+  ```bash
+  rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+  ```
+
+- o Android SDK (`ANDROID_HOME`) com `platforms;android-36` e
+  `build-tools;36.0.0`, e o NDK r27 ou mais novo (`ANDROID_NDK_HOME`, ou o
+  mais novo em `$ANDROID_HOME/ndk`):
+
+  ```bash
+  sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+  ```
+
+- um JDK 17 ou mais novo. O `bundletool` é baixado sozinho na primeira vez
+  (e conferido pelo SHA-256).
+
+Então:
+
+```bash
+python3 tools/android.py
+```
+
+gera em `target/android/` o `snook-legend-<versão>.aab` (para a Play) e o
+`snook-legend-<versão>.apk` (os três processadores, para instalar à mão).
+Para testar mais rápido, só o processador do seu celular:
+
+```bash
+python3 tools/android.py --abi arm64-v8a --apk
+```
+
+Sem a chave de upload, ele assina com uma chave de depuração (criada uma
+vez em `target/android/debug.keystore`) e põe `-debug-key` no nome: serve
+para instalar à mão, a Play recusa. Para conferir o código que só o Android
+compila:
+
+```bash
+python3 tools/android.py --clippy --abi arm64-v8a
+```
+
+Para instalar num celular com a depuração USB ligada:
+
+```bash
+adb install -r target/android/snook-legend-0.13.1-debug-key.apk
+```
+
+e para ver o que o jogo escreve (e um erro, se fechar sozinho):
+
+```bash
+adb logcat -s SnookLegend SAPP
+```
+
+**Ver a interface do celular sem um celular:** um build de desenvolvimento
+liga o modo toque com `SNOOK_LEGEND_TOUCH=1`; com `--window 2400x1080` ele
+fica do tamanho de um celular comum:
+
+```bash
+SNOOK_LEGEND_TOUCH=1 cargo run -p snook-legend -- --window 2400x1080
+```
+
+O `tools/screens.py` fotografa todas as telas assim (exporte
+`SNOOK_LEGEND_TOUCH=1` e use `--sizes 2400x1080,1280x720`).
+
+**O ícone** é desenhado pelo jogo (`crates/client/src/icon.rs`), em
+camadas: o pano até as bordas e a bola dentro da zona segura, para que o
+formato de cada launcher (círculo, squircle, quadrado arredondado) nunca
+corte o emblema; mais a silhueta para os ícones temáticos do Android 13 e
+o ícone das notificações. Para refazer os arquivos de `android/res/` e o
+ícone da Play:
+
+```bash
+cargo test --release -p snook-legend export_android_icons -- --ignored
+```
+
+## Uma vez só: preparar a Play
+
+### 1. A conta e o app
+
+1. Crie a conta de desenvolvedor no [Play Console](https://play.google.com/console)
+   (taxa única de US$ 25). Uma conta **pessoal** criada depois de
+   13/11/2023 precisa de um **teste fechado com pelo menos 12 testadores
+   por 14 dias seguidos** antes de publicar em produção (veja o passo 5).
+   Uma conta de **organização** (com CNPJ e número D-U-N-S) não precisa.
+2. **Criar app**: nome "Snook Legend", idioma padrão Português (Brasil),
+   **Jogo**, **Gratuito**. Marque as declarações.
+
+### 2. A chave de upload e o Play App Signing
+
+A Play assina o app que chega aos jogadores com a chave dela (Play App
+Signing). Você assina o que envia com a sua **chave de upload**. Crie-a uma
+vez e **guarde o arquivo e as senhas num lugar seguro** (sem ela não dá para
+enviar versões novas; perdida, a Play pode trocá-la, mas demora):
+
+```bash
+keytool -genkeypair -v -keystore snook-legend-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+No GitHub (**Settings → Secrets and variables → Actions → Secrets**), crie:
+
+| Secret | Valor |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | o arquivo em base64: `base64 -w0 snook-legend-upload.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | a senha do keystore |
+| `ANDROID_KEY_ALIAS` | `upload` |
+| `ANDROID_KEY_PASSWORD` | a senha da chave (se for a mesma, repita) |
+
+Para montar assinado no seu computador, as mesmas quatro como variáveis de
+ambiente `SNOOK_LEGEND_ANDROID_KEYSTORE` (o caminho do arquivo) ou
+`SNOOK_LEGEND_ANDROID_KEYSTORE_BASE64`, `SNOOK_LEGEND_ANDROID_KEYSTORE_PASSWORD`,
+`SNOOK_LEGEND_ANDROID_KEY_ALIAS` e `SNOOK_LEGEND_ANDROID_KEY_PASSWORD`.
+
+### 3. O primeiro envio é à mão
+
+A API da Play só aceita versões depois que o app recebeu um `.aab` pelo
+Console. Rode o workflow **Android** à mão (Actions → Android → Run
+workflow, na tag da versão, com **release** marcado), baixe o artefato e,
+no Play Console, **Testar e lançar → Teste interno → Criar versão**:
+envie o `.aab`. Aceite o Play App Signing quando ele perguntar.
+
+### 4. O conteúdo do app (Play Console → Política → Conteúdo do app)
+
+- **Política de privacidade**: `https://snooklegend.app/pt/privacidade/`.
+- **Anúncios**: não tem.
+- **Acesso ao app**: tudo funciona sem conta (contra o computador, dois
+  jogadores, rede local); o online pede uma conta, que qualquer um cria no
+  próprio jogo. Se a revisão pedir, dê uma conta de teste.
+- **Classificação de conteúdo** (questionário IARC): jogo de sinuca, sem
+  violência, sem apostas com dinheiro (as moedas não valem dinheiro e não
+  saem do jogo); **interação entre usuários: sim** (chat, mensagens
+  privadas, com denúncia e bloqueio); compras no app: **não** nesta versão.
+- **Público-alvo**: 13 anos ou mais é o mais simples (com menores de 13, a
+  Play aplica a política de Famílias). O chat já segue a Lei 15.211/2025
+  (desligado até o jogador dizer a idade).
+- **Segurança dos dados**: preencha conforme a política de privacidade. Em
+  resumo, o que o servidor do jogo guarda: o nome de usuário e o e-mail de
+  recuperação (opcional) da conta, as partidas, a classificação, as
+  mensagens do chat e privadas, as denúncias, e o endereço IP (segurança e
+  limites de uso); tudo **criptografado em trânsito** (wss/https), nada
+  vendido nem compartilhado para publicidade, e o jogador pode pedir a
+  exclusão da conta pelo contato da política. O app não coleta localização,
+  contatos, fotos nem identificadores de publicidade.
+- **App de notícias, saúde, governamental, financeiro**: não.
+
+### 5. O teste fechado (conta pessoal)
+
+**Testar e lançar → Teste fechado → Criar faixa**, adicione os testadores
+(uma lista de e-mails ou um Grupo do Google) e publique uma versão nela. Os
+12 testadores precisam **aceitar o convite e manter o app instalado por 14
+dias seguidos**. Sua comunidade (Discord, grupos, amigos) é o melhor lugar
+para achá-los, e o teste já serve de divulgação. Depois, **Painel →
+Solicitar acesso à produção**.
+
+### 6. Envios automáticos (opcional, depois do primeiro)
+
+Para que cada versão publicada (`publish.yml`) vá sozinha para a Play:
+
+1. No Google Cloud, crie uma **conta de serviço** e uma chave JSON para ela;
+   no Play Console, **Usuários e permissões → Convidar usuário**: o e-mail
+   da conta de serviço, com permissão para lançar versões do app.
+2. No GitHub, o secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` com o conteúdo do
+   JSON, e a variável `GOOGLE_PLAY_TRACK` com a faixa: `internal`, `alpha`
+   (teste fechado), `beta` (teste aberto) ou `production`.
+
+A partir daí, cada tag `v*` gera o `.aab` assinado e o envia a essa faixa.
+Sem a variável, o workflow só gera os arquivos (artefatos da execução), e
+você os envia pelo Console.
+
+## Lançar uma versão
+
+Nada muda no processo de sempre ([RELEASING.md](RELEASING.md)): quando o
+`publish.yml` cria a tag, ele também inicia o workflow **Android** nela. O
+número da versão na Play (`versionCode`) vem da versão do `Cargo.toml`:
+`0.13.1` é `130199`, `0.14.0-beta.2` é `140002` (uma pré-versão vem antes
+da sua versão). Ele sempre cresce, como a Play exige.
+
+As **novidades** de cada versão na Play você escreve no Console ao lançar
+(pode copiar de `crates/client/whatsnew/`).
+
+## A página na Play
+
+- **Ícone**: `store-art/play/icon-512.png` (512×512, a Play arredonda os
+  cantos).
+- **Arte de destaque** (1024×500): `store-art/play/feature-graphic.png`.
+- **Capturas de tela**: `store-art/play/screenshots/<língua>/` (1920×1080,
+  tiradas do jogo no modo toque).
+- **Textos**: `store-listing/play/<língua>.md` (título até 30 caracteres,
+  descrição curta até 80, descrição completa até 4000).
+- **Categoria**: Jogos → Esportes. **Tags**: sinuca, bilhar, multijogador.
+
+## Próximos passos
+
+- **Compras pela Play (Google Play Billing)**: moedas e VIP vendidos pela
+  Play, como na Microsoft Store (`msstore.rs` é o modelo): a biblioteca de
+  Billing na activity, os produtos no Play Console e o servidor conferindo
+  cada compra com a API da Play antes de creditar.
+- **iOS**: o miniquad também roda no iPhone; o mesmo caminho (uma
+  biblioteca, um projeto Xcode pequeno) com um Mac e a conta da Apple.

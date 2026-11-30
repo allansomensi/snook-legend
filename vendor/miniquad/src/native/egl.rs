@@ -191,7 +191,7 @@ pub unsafe fn create_egl_context(
         EGL_GREEN_SIZE, 8,
         EGL_BLUE_SIZE, 8,
         EGL_ALPHA_SIZE, alpha_size,
-        EGL_DEPTH_SIZE, 16,
+        EGL_DEPTH_SIZE, 24,
         EGL_STENCIL_SIZE, 0,
         EGL_SAMPLES, sample_count as u32,
         EGL_NONE,
@@ -206,6 +206,27 @@ pub unsafe fn create_egl_context(
         32,
         &mut cfg_count as *mut _ as *mut _,
     );
+    // Snook Legend patch: a 24-bit depth buffer first (16 bits make the
+    // far walls of a 3D room flicker through each other), then 16 bits, then
+    // either without multisampling: a GPU that has none of them never fails
+    // to open the window.
+    let mut want_depth = 24;
+    for (depth, samples) in [(16, sample_count as u32), (24, 0), (16, 0)] {
+        if cfg_count > 0 {
+            break;
+        }
+        let mut attributes = cfg_attributes;
+        attributes[11] = depth;
+        attributes[15] = samples;
+        want_depth = depth as i32;
+        (egl.eglChooseConfig)(
+            display,
+            attributes.as_ptr() as _,
+            available_cfgs.as_ptr() as _,
+            32,
+            &mut cfg_count as *mut _ as *mut _,
+        );
+    }
     assert!(cfg_count > 0);
     assert!(cfg_count <= 32);
 
@@ -227,7 +248,7 @@ pub unsafe fn create_egl_context(
             && g == 8
             && b == 8
             && (alpha_size == 0 || a == alpha_size as _)
-            && d == 16
+            && d == want_depth
         {
             exact_cfg_found = true;
             config = *c;

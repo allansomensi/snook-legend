@@ -2642,3 +2642,41 @@ First-person view	منظور الشخص الأول
 Low behind the cue, as if you were holding it.	منخفض خلف العصا، كأنك تمسكها.
 Broadcast camera in your games	كاميرا البث في مبارياتك
 While the balls roll, the camera cuts between angles like on TV.	بينما تتدحرج الكرات، تنتقل الكاميرا بين الزوايا كما في التلفاز.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	التحديث من Google Play
+Google Play keeps the game up to date.	يتولى Google Play تحديث اللعبة.
+Tap the arrows, or drag the dial between them	انقر الأسهم أو اسحب العجلة التي بينها
+Pinch to zoom	استخدم إصبعين للتكبير
+Two fingers: drag to turn, pinch to zoom	إصبعان: اسحب للتدوير، وقرّبهما أو باعدهما للتكبير
+The Menu button, or Back	زر القائمة أو رجوع
+Fine aim: tap the arrows, or drag here	تصويب دقيق: انقر الأسهم أو اسحب هنا
+Tap again to block	انقر مرة أخرى للحظر
+Host a game on this device	استضف مباراة على هذا الجهاز
+Take turns on this device	العب بالتناوب على هذا الجهاز
+Tap a ball or a spot	انقر على كرة أو نقطة
+Tap to chat	انقر للدردشة
+For old or very slow devices.	للأجهزة القديمة أو البطيئة جدا.
+Tap again to reset every setting	انقر مرة أخرى لإعادة ضبط كل الإعدادات
+Call a pocket for the 8-ball first: tap a pocket.	أعلن أولا جيبا للكرة 8: انقر على جيب.
+{name} is on the 8: tap a pocket to call it	{name} على الكرة 8: انقر على جيب لإعلانه
+Drag the cue · tap a spot	اسحب العصا · انقر على نقطة
+Tap again to delete	انقر مرة أخرى للحذف
+Pause	إيقاف مؤقت
+Tap again to clear	انقر مرة أخرى للمسح
+Tap again to confirm	انقر مرة أخرى للتأكيد
+Tap to copy	انقر للنسخ
+Tap again to close the game: {n} will be disconnected	انقر مرة أخرى لإغلاق المباراة: سينقطع اتصال {n} من اللاعبين
+Drag on the table to aim, or tap a ball	اسحب على الطاولة للتصويب، أو انقر على كرة
+Go back to cancel	ارجع للإلغاء
+Back to the shop	العودة إلى المتجر
+Turn	تدوير
+Stop turning	إيقاف التدوير
+Drag to turn · pinch to zoom · double-tap to look closer	اسحب للتدوير · إصبعان للتكبير · انقر مرتين للنظر عن قرب
+Drag to turn · pinch to zoom · tap a ball to look at it	اسحب للتدوير · إصبعان للتكبير · انقر على كرة لمعاينتها
+Tap a pocket on the table to call it; tap it again to follow your aim.	انقر على جيب في الطاولة لإعلانه؛ وانقر عليه مرة أخرى ليتبع تصويبك.
+The rules of this game: tap to read them	قواعد هذه المباراة: انقر لقراءتها
+The rules of your games: tap to switch	قواعد مبارياتك: انقر للتبديل
+What changes between the rules: tap to read them	ما الذي يختلف بين القواعد: انقر لقراءتها
+A safety: nothing called. Tap again to call the pocket you aim at.	ضربة دفاعية: لا شيء معلن. انقر مرة أخرى لإعلان الجيب الذي تصوب نحوه.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	الضربة الدفاعية لا تعلن شيئا: كل ما يدخل يبقى في الجيب، وينتقل الدور. لإعلان جيب آخر، انقر عليه في الطاولة.
+offline: tap to connect	غير متصل: انقر للاتصال

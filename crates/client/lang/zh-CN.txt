@@ -2642,3 +2642,41 @@ First-person view	第一人称视角
 Low behind the cue, as if you were holding it.	低在球杆后方，就像你握着它一样。
 Broadcast camera in your games	你的对局中使用转播镜头
 While the balls roll, the camera cuts between angles like on TV.	球滚动时，镜头会像电视转播一样切换角度。
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	在Google Play中更新
+Google Play keeps the game up to date.	Google Play会自动更新本游戏。
+Tap the arrows, or drag the dial between them	点按箭头，或拖动中间的拨轮
+Pinch to zoom	双指缩放
+Two fingers: drag to turn, pinch to zoom	双指：拖动旋转，捏合缩放
+The Menu button, or Back	“菜单”按钮或“返回”
+Fine aim: tap the arrows, or drag here	微调瞄准：点按箭头或在此拖动
+Tap again to block	再次点按以屏蔽
+Host a game on this device	在这台设备上创建对局
+Take turns on this device	在这台设备上轮流击球
+Tap a ball or a spot	点按一颗球或一个位置
+Tap to chat	点按聊天
+For old or very slow devices.	适合老旧或性能很低的设备。
+Tap again to reset every setting	再次点按以重置所有设置
+Call a pocket for the 8-ball first: tap a pocket.	请先为8号球指定球袋：点按一个球袋。
+{name} is on the 8: tap a pocket to call it	{name}打8号球：点按球袋进行指定
+Drag the cue · tap a spot	拖动球杆 · 点按某个位置
+Tap again to delete	再次点按以删除
+Pause	暂停
+Tap again to clear	再次点按以清空
+Tap again to confirm	再次点按以确认
+Tap to copy	点按复制
+Tap again to close the game: {n} will be disconnected	再次点按以关闭对局：{n}名玩家将断开连接
+Drag on the table to aim, or tap a ball	在球台上拖动瞄准，或点按一颗球
+Go back to cancel	返回即可取消
+Back to the shop	返回商店
+Turn	旋转
+Stop turning	停止旋转
+Drag to turn · pinch to zoom · double-tap to look closer	拖动旋转 · 双指缩放 · 点按两次近看
+Drag to turn · pinch to zoom · tap a ball to look at it	拖动旋转 · 双指缩放 · 点按球可近看
+Tap a pocket on the table to call it; tap it again to follow your aim.	点按球台上的球袋进行指定；再次点按则改为跟随瞄准方向。
+The rules of this game: tap to read them	本局规则：点按查看
+The rules of your games: tap to switch	你的对局规则：点按切换
+What changes between the rules: tap to read them	规则之间的区别：点按查看
+A safety: nothing called. Tap again to call the pocket you aim at.	防守：未指定球袋。再次点按可指定瞄准的球袋。
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	防守不指定球袋：打进的球不再拿出，球权交给对手。如需指定其他球袋，请在球台上点按该球袋。
+offline: tap to connect	离线：点按连接

@@ -1406,6 +1406,13 @@ impl Online {
                 let guest = player.guest;
                 // What the hello said.
                 self.rules_sent = Some(player.rules);
+                // Android: signed in to an account, ask (once) to show
+                // notifications, for invitations and daily games while the
+                // game is in the background.
+                #[cfg(target_os = "android")]
+                if !guest && !self.lan {
+                    crate::android::ask_notification_permission();
+                }
                 self.me = Some(player);
                 if !account_picture.is_empty() && !self.lan {
                     crate::avatars::set_mine(&account_picture);

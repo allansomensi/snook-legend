@@ -2642,3 +2642,41 @@ First-person view	फ़र्स्ट-पर्सन व्यू
 Low behind the cue, as if you were holding it.	क्यू के पीछे नीचे, जैसे आप उसे पकड़े हों।
 Broadcast camera in your games	अपने गेम में ब्रॉडकास्ट कैमरा
 While the balls roll, the camera cuts between angles like on TV.	गेंदें लुढ़कते समय कैमरा टीवी की तरह कोण बदलता है।
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Google Play पर अपडेट करें
+Google Play keeps the game up to date.	Google Play गेम को अप-टू-डेट रखता है।
+Tap the arrows, or drag the dial between them	तीरों पर टैप करें या उनके बीच का डायल खींचें
+Pinch to zoom	ज़ूम के लिए पिंच करें
+Two fingers: drag to turn, pinch to zoom	दो उंगलियाँ: घुमाने के लिए खींचें, ज़ूम के लिए पिंच करें
+The Menu button, or Back	मेन्यू बटन या वापस
+Fine aim: tap the arrows, or drag here	बारीक निशाना: तीरों पर टैप करें या यहाँ खींचें
+Tap again to block	ब्लॉक करने के लिए फिर टैप करें
+Host a game on this device	इस डिवाइस पर गेम होस्ट करें
+Take turns on this device	इस डिवाइस पर बारी-बारी से खेलें
+Tap a ball or a spot	किसी बॉल या जगह पर टैप करें
+Tap to chat	चैट के लिए टैप करें
+For old or very slow devices.	पुराने या बहुत धीमे डिवाइस के लिए।
+Tap again to reset every setting	सभी सेटिंग्स रीसेट करने के लिए फिर टैप करें
+Call a pocket for the 8-ball first: tap a pocket.	पहले 8 बॉल के लिए पॉकेट कॉल करें: किसी पॉकेट पर टैप करें।
+{name} is on the 8: tap a pocket to call it	{name} 8 बॉल पर: कॉल करने के लिए किसी पॉकेट पर टैप करें
+Drag the cue · tap a spot	क्यू खींचें · किसी जगह पर टैप करें
+Tap again to delete	डिलीट करने के लिए फिर टैप करें
+Pause	रोकें
+Tap again to clear	साफ़ करने के लिए फिर टैप करें
+Tap again to confirm	पुष्टि के लिए फिर टैप करें
+Tap to copy	कॉपी करने के लिए टैप करें
+Tap again to close the game: {n} will be disconnected	गेम बंद करने के लिए फिर टैप करें: {n} डिस्कनेक्ट हो जाएँगे
+Drag on the table to aim, or tap a ball	निशाना लगाने के लिए टेबल पर खींचें, या किसी बॉल पर टैप करें
+Go back to cancel	रद्द करने के लिए वापस जाएँ
+Back to the shop	शॉप पर वापस
+Turn	घुमाएँ
+Stop turning	घुमाना रोकें
+Drag to turn · pinch to zoom · double-tap to look closer	घुमाने के लिए खींचें · ज़ूम के लिए पिंच करें · पास से देखने के लिए डबल-टैप
+Drag to turn · pinch to zoom · tap a ball to look at it	घुमाने के लिए खींचें · ज़ूम के लिए पिंच करें · किसी बॉल को देखने के लिए उस पर टैप करें
+Tap a pocket on the table to call it; tap it again to follow your aim.	किसी पॉकेट को कॉल करने के लिए टेबल पर उस पर टैप करें; फिर से टैप करें, तो कॉल आपके निशाने के साथ बदलेगी।
+The rules of this game: tap to read them	इस गेम के नियम: पढ़ने के लिए टैप करें
+The rules of your games: tap to switch	आपके गेम के नियम: बदलने के लिए टैप करें
+What changes between the rules: tap to read them	नियमों में क्या फ़र्क़ है: पढ़ने के लिए टैप करें
+A safety: nothing called. Tap again to call the pocket you aim at.	सेफ़्टी: कुछ कॉल नहीं किया। निशाने वाले पॉकेट को कॉल करने के लिए फिर टैप करें।
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	सेफ़्टी में कुछ कॉल नहीं होता: जो भी पॉकेट में जाए, वहीं रहता है, और बारी बदल जाती है। कोई और पॉकेट कॉल करने के लिए टेबल पर उस पर टैप करें।
+offline: tap to connect	ऑफ़लाइन: जुड़ने के लिए टैप करें

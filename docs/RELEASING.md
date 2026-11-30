@@ -34,7 +34,11 @@ powershell -ExecutionPolicy Bypass -c "irm https://github.com/allansomensi/snook
 
 The Microsoft Store gets its own package (MSIX) from the same tag, sent to
 the Store with "What's new" in every language of its listing once the
-repository variable `MSSTORE_APP_ID` is set; see [MSSTORE.md](MSSTORE.md). The Flatpak's desktop file and MetaInfo (for
+repository variable `MSSTORE_APP_ID` is set; see [MSSTORE.md](MSSTORE.md).
+The Android app is built from the same tag too (`android.yml`, started by
+`publish.yml`): the `.aab` and `.apk`, signed with the upload key, kept as
+the run's artifacts, and the bundle sent to Google Play's track once the
+repository variable `GOOGLE_PLAY_TRACK` is set; see [ANDROID.md](ANDROID.md). The Flatpak's desktop file and MetaInfo (for
 Flathub) are in `flatpak/`; see [flatpak/README.md](../flatpak/README.md).
 
 ## Publishing a version

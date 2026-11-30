@@ -2642,3 +2642,41 @@ First-person view	Vista na primeira pessoa
 Low behind the cue, as if you were holding it.	Baixa, atrás do taco, como se o segurasses.
 Broadcast camera in your games	Câmara de transmissão nos teus jogos
 While the balls roll, the camera cuts between angles like on TV.	Enquanto as bolas rolam, a câmara corta entre ângulos como na TV.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Atualizar no Google Play
+Google Play keeps the game up to date.	O Google Play mantém o jogo atualizado.
+Tap the arrows, or drag the dial between them	Toca nas setas ou arrasta a roda entre elas
+Pinch to zoom	Dois dedos para fazer zoom
+Two fingers: drag to turn, pinch to zoom	Dois dedos: arrasta para rodar, afasta ou junta para fazer zoom
+The Menu button, or Back	O botão Menu ou Voltar
+Fine aim: tap the arrows, or drag here	Mira fina: toca nas setas ou arrasta aqui
+Tap again to block	Toca outra vez para bloquear
+Host a game on this device	Criar uma partida neste dispositivo
+Take turns on this device	Joguem à vez neste dispositivo
+Tap a ball or a spot	Toca numa bola ou num ponto
+Tap to chat	Toca para conversar
+For old or very slow devices.	Para dispositivos antigos ou muito lentos.
+Tap again to reset every setting	Toca outra vez para repor todas as definições
+Call a pocket for the 8-ball first: tap a pocket.	Primeiro canta um buraco para a bola 8: toca num buraco.
+{name} is on the 8: tap a pocket to call it	{name} está na bola 8: toca num buraco para o cantar
+Drag the cue · tap a spot	Arrasta o taco · toca num ponto
+Tap again to delete	Toca outra vez para eliminar
+Pause	Pausa
+Tap again to clear	Toca outra vez para limpar
+Tap again to confirm	Toca outra vez para confirmar
+Tap to copy	Toca para copiar
+Tap again to close the game: {n} will be disconnected	Toca outra vez para fechar a partida: {n} jogador(es) vão ser desligados
+Drag on the table to aim, or tap a ball	Arrasta na mesa para apontar ou toca numa bola
+Go back to cancel	Volta atrás para cancelar
+Back to the shop	Voltar à loja
+Turn	Rodar
+Stop turning	Parar de rodar
+Drag to turn · pinch to zoom · double-tap to look closer	Arrasta para rodar · dois dedos para fazer zoom · toca duas vezes para ver de perto
+Drag to turn · pinch to zoom · tap a ball to look at it	Arrasta para rodar · dois dedos para fazer zoom · toca numa bola para a veres
+Tap a pocket on the table to call it; tap it again to follow your aim.	Toca num buraco da mesa para o cantar; toca outra vez para seguir a tua mira.
+The rules of this game: tap to read them	As regras desta partida: toca para as leres
+The rules of your games: tap to switch	As regras das tuas partidas: toca para mudar
+What changes between the rules: tap to read them	O que muda entre as regras: toca para as leres
+A safety: nothing called. Tap again to call the pocket you aim at.	Defesa: nada cantado. Toca outra vez para cantar o buraco para onde apontas.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Uma defesa não canta nada: o que entrar não volta à mesa, e a vez passa. Para cantar outro buraco, toca nele na mesa.
+offline: tap to connect	offline: toca para ligar

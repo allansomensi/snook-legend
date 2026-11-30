@@ -2642,3 +2642,41 @@ First-person view	Belső nézet
 Low behind the cue, as if you were holding it.	Alacsonyan a dákó mögött, mintha te fognád.
 Broadcast camera in your games	Közvetítéskamera a saját játszmáidban
 While the balls roll, the camera cuts between angles like on TV.	Amíg a golyók gurulnak, a kamera úgy vált a nézőpontok között, mint a tévében.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Frissítés a Google Playen
+Google Play keeps the game up to date.	A játékot a Google Play tartja naprakészen.
+Tap the arrows, or drag the dial between them	Koppints a nyilakra, vagy húzd a köztük lévő tárcsát
+Pinch to zoom	Csippents a nagyításhoz
+Two fingers: drag to turn, pinch to zoom	Két ujj: húzd a forgatáshoz, csippents a nagyításhoz
+The Menu button, or Back	A Menü gomb vagy a Vissza
+Fine aim: tap the arrows, or drag here	Finom célzás: koppints a nyilakra, vagy húzd itt
+Tap again to block	Koppints újra a letiltáshoz
+Host a game on this device	Játszma indítása ezen az eszközön
+Take turns on this device	Felváltva ezen az eszközön
+Tap a ball or a spot	Koppints egy golyóra vagy egy pontra
+Tap to chat	Koppints a csevegéshez
+For old or very slow devices.	Régi vagy nagyon lassú eszközökhöz.
+Tap again to reset every setting	Koppints újra az összes beállítás visszaállításához
+Call a pocket for the 8-ball first: tap a pocket.	Előbb mondj be egy lyukat a 8-as golyóhoz: koppints egy lyukra.
+{name} is on the 8: tap a pocket to call it	{name} a 8-asra jön: koppints egy lyukra a bemondáshoz
+Drag the cue · tap a spot	Húzd a dákót · koppints egy pontra
+Tap again to delete	Koppints újra a törléshez
+Pause	Szünet
+Tap again to clear	Koppints újra a törléshez
+Tap again to confirm	Koppints újra a megerősítéshez
+Tap to copy	Koppints a másoláshoz
+Tap again to close the game: {n} will be disconnected	Koppints újra a játszma bezárásához: {n} játékos kapcsolata megszakad
+Drag on the table to aim, or tap a ball	Húzz az asztalon a célzáshoz, vagy koppints egy golyóra
+Go back to cancel	Vissza: mégse
+Back to the shop	Vissza a boltba
+Turn	Forgatás
+Stop turning	Forgatás leállítása
+Drag to turn · pinch to zoom · double-tap to look closer	Húzd a forgatáshoz · csippentés: nagyítás · dupla koppintás: közelebbről
+Drag to turn · pinch to zoom · tap a ball to look at it	Húzd a forgatáshoz · csippentés: nagyítás · koppints egy golyóra a megnézéséhez
+Tap a pocket on the table to call it; tap it again to follow your aim.	Koppints egy lyukra az asztalon a bemondáshoz; koppints rá újra, hogy a célzásodat kövesse.
+The rules of this game: tap to read them	A játszma szabályai: koppints az elolvasásukhoz
+The rules of your games: tap to switch	A játszmáid szabályai: koppints a váltáshoz
+What changes between the rules: tap to read them	Mi a különbség a szabályok között: koppints az elolvasásukhoz
+A safety: nothing called. Tap again to call the pocket you aim at.	Biztonsági lökés: nincs bemondás. Koppints újra, hogy bemondd a lyukat, amelyre célzol.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	A biztonsági lökés nem mond be semmit: ami beesik, bent marad, és a kör átszáll az ellenfélre. Másik lyuk bemondásához koppints rá az asztalon.
+offline: tap to connect	offline: koppints a csatlakozáshoz

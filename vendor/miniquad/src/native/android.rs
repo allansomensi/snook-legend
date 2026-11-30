@@ -1,5 +1,5 @@
 use crate::{
-    event::{EventHandler, KeyCode, KeyMods, TouchPhase},
+    event::{EventHandler, KeyCode, KeyMods, MouseButton, TouchPhase},
     native::{
         egl::{self, LibEgl},
         NativeDisplayData,
@@ -138,6 +138,12 @@ struct MainThreadState {
     fullscreen: bool,
     update_requested: bool,
     keymods: KeyMods,
+    /// Snook Legend patch: the finger that acts as the mouse (the first one
+    /// down), whether a second finger joined it (the mouse then stays where
+    /// it was), and where the mouse is.
+    mouse_finger: Option<u64>,
+    fingers_joined: bool,
+    mouse_at: (f32, f32),
 }
 
 impl MainThreadState {
@@ -203,6 +209,7 @@ impl MainThreadState {
                 y,
             } => {
                 self.event_handler.touch_event(phase, touch_id, x, y);
+                self.finger_as_mouse(phase, touch_id, x, y);
             }
             Message::Character { character } => {
                 if let Some(character) = char::from_u32(character) {
@@ -247,6 +254,36 @@ impl MainThreadState {
                 self.event_handler.quit_requested_event()
             }
             Message::Request(req) => self.process_request(req),
+        }
+    }
+
+    /// Snook Legend patch: the first finger down is the mouse's left button
+    /// (macroquad's own emulation, which takes every finger, is turned off
+    /// by the game). A second finger freezes the mouse where it is, so a
+    /// two-finger gesture (read from the touches) never drags what the first
+    /// finger held.
+    fn finger_as_mouse(&mut self, phase: TouchPhase, id: u64, x: f32, y: f32) {
+        match phase {
+            TouchPhase::Started if self.mouse_finger.is_none() => {
+                self.mouse_finger = Some(id);
+                self.fingers_joined = false;
+                self.mouse_at = (x, y);
+                self.event_handler.mouse_motion_event(x, y);
+                self.event_handler
+                    .mouse_button_down_event(MouseButton::Left, x, y);
+            }
+            TouchPhase::Started => self.fingers_joined = true,
+            TouchPhase::Moved if self.mouse_finger == Some(id) && !self.fingers_joined => {
+                self.mouse_at = (x, y);
+                self.event_handler.mouse_motion_event(x, y);
+            }
+            TouchPhase::Ended | TouchPhase::Cancelled if self.mouse_finger == Some(id) => {
+                self.mouse_finger = None;
+                let (x, y) = self.mouse_at;
+                self.event_handler
+                    .mouse_button_up_event(MouseButton::Left, x, y);
+            }
+            _ => {}
         }
     }
 
@@ -478,6 +515,9 @@ where
                 alt: false,
                 logo: false,
             },
+            mouse_finger: None,
+            fingers_joined: false,
+            mouse_at: (0.0, 0.0),
         };
 
         let rx_timeout = conf
@@ -508,6 +548,10 @@ where
             if !conf.platform.blocking_event_loop || s.update_requested {
                 s.frame();
             }
+            // Snook Legend patch: `window::order_quit` ends the loop here too.
+            if crate::native_display().lock().unwrap().quit_ordered {
+                s.quit = true;
+            }
 
             thread::yield_now();
         }
@@ -521,6 +565,10 @@ where
         (s.libegl.eglDestroySurface)(s.egl_display, s.surface);
         (s.libegl.eglDestroyContext)(s.egl_display, s.egl_context);
         (s.libegl.eglTerminate)(s.egl_display);
+        // Snook Legend patch: the activity is gone (or the game quit): end
+        // the process, so the next start begins afresh instead of running
+        // the game a second time in a process that already ran it.
+        std::process::exit(0);
     });
 }
 

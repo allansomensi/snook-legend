@@ -2642,3 +2642,41 @@ First-person view	มุมมองบุคคลที่หนึ่ง
 Low behind the cue, as if you were holding it.	ต่ำอยู่หลังคิว เหมือนคุณกำลังถือมันอยู่
 Broadcast camera in your games	กล้องถ่ายทอดในเกมของคุณ
 While the balls roll, the camera cuts between angles like on TV.	ขณะลูกกลิ้ง กล้องจะตัดสลับมุมเหมือนในทีวี
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	อัปเดตใน Google Play
+Google Play keeps the game up to date.	Google Play จะ​อัปเดต​เกม​ให้​เป็น​เวอร์ชัน​ล่าสุด​เสมอ
+Tap the arrows, or drag the dial between them	แตะ​ลูกศร หรือ​ลาก​ล้อ​หมุน​ตรง​กลาง
+Pinch to zoom	บีบ​นิ้ว​เพื่อ​ซูม
+Two fingers: drag to turn, pinch to zoom	สอง​นิ้ว: ลาก​เพื่อ​หมุน บีบ​นิ้ว​เพื่อ​ซูม
+The Menu button, or Back	ปุ่ม​เมนู หรือ​กลับ
+Fine aim: tap the arrows, or drag here	เล็ง​ละเอียด: แตะ​ลูกศร หรือ​ลาก​ตรงนี้
+Tap again to block	แตะ​อีกครั้ง​เพื่อ​บล็อก
+Host a game on this device	สร้าง​เกม​บน​อุปกรณ์​เครื่อง​นี้
+Take turns on this device	ผลัดกัน​เล่น​บน​อุปกรณ์​เครื่อง​นี้
+Tap a ball or a spot	แตะ​ที่​ลูก​หรือ​จุด
+Tap to chat	แตะ​เพื่อ​แชท
+For old or very slow devices.	สำหรับ​อุปกรณ์​รุ่นเก่า​หรือ​ช้า​มาก
+Tap again to reset every setting	แตะ​อีกครั้ง​เพื่อ​รีเซ็ต​การ​ตั้งค่า​ทั้งหมด
+Call a pocket for the 8-ball first: tap a pocket.	ขาน​หลุม​สำหรับ​ลูก 8 ก่อน: แตะ​ที่​หลุม
+{name} is on the 8: tap a pocket to call it	{name} เหลือ​ลูก 8: แตะ​ที่​หลุม​เพื่อ​ขาน
+Drag the cue · tap a spot	ลาก​ไม้คิว · แตะ​ที่​จุด
+Tap again to delete	แตะ​อีกครั้ง​เพื่อ​ลบ
+Pause	หยุดชั่วคราว
+Tap again to clear	แตะ​อีกครั้ง​เพื่อ​ล้าง
+Tap again to confirm	แตะ​อีกครั้ง​เพื่อ​ยืนยัน
+Tap to copy	แตะ​เพื่อ​คัดลอก
+Tap again to close the game: {n} will be disconnected	แตะ​อีกครั้ง​เพื่อ​ปิด​เกม: {n} จะ​ถูก​ตัด​การ​เชื่อมต่อ
+Drag on the table to aim, or tap a ball	ลาก​บน​โต๊ะ​เพื่อ​เล็ง หรือ​แตะ​ที่​ลูก
+Go back to cancel	ย้อน​กลับ​เพื่อ​ยกเลิก
+Back to the shop	กลับ​ไป​ที่​ร้านค้า
+Turn	หมุน
+Stop turning	หยุดหมุน
+Drag to turn · pinch to zoom · double-tap to look closer	ลาก​เพื่อ​หมุน · บีบ​นิ้ว​เพื่อ​ซูม · แตะ​สองครั้ง​เพื่อ​ดู​ใกล้ๆ
+Drag to turn · pinch to zoom · tap a ball to look at it	ลาก​เพื่อ​หมุน · บีบ​นิ้ว​เพื่อ​ซูม · แตะ​ที่​ลูก​เพื่อ​ดู​ลูก​นั้น
+Tap a pocket on the table to call it; tap it again to follow your aim.	แตะ​หลุม​บน​โต๊ะ​เพื่อ​ขาน แตะ​อีกครั้ง​เพื่อให้​ขาน​ตาม​แนว​เล็ง
+The rules of this game: tap to read them	กติกา​ของ​เกม​นี้: แตะ​เพื่อ​อ่าน
+The rules of your games: tap to switch	กติกา​ของ​เกม​คุณ: แตะ​เพื่อ​เปลี่ยน
+What changes between the rules: tap to read them	สิ่ง​ที่​ต่างกัน​ระหว่าง​กติกา: แตะ​เพื่อ​อ่าน
+A safety: nothing called. Tap again to call the pocket you aim at.	ลูก​เซฟ: ไม่​ได้​ขาน​อะไร แตะ​อีกครั้ง​เพื่อ​ขาน​หลุม​ที่​คุณ​เล็ง​อยู่
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	ลูก​เซฟ​ไม่​ขาน​หลุม: ลูก​ที่​ลง​จะ​อยู่​ใน​หลุม และ​เปลี่ยน​ตา หาก​ต้อง​การขาน​หลุม​อื่น ให้​แตะ​หลุม​นั้น​บน​โต๊ะ
+offline: tap to connect	ออฟไลน์: แตะ​เพื่อ​เชื่อมต่อ

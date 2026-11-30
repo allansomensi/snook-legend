@@ -17,10 +17,24 @@ pub const STORE: bool = cfg!(feature = "store");
 /// (see docs/MSSTORE.md); the server needs no change.
 pub const STORE_PURCHASES: bool = cfg!(feature = "store-purchases");
 
+/// The Android app, from Google Play (`docs/ANDROID.md`): Google Play
+/// updates it, and its policy asks games to sell digital items through
+/// Google Play Billing, which this version doesn't have yet. So, like the
+/// Store build without its add-ons, it sells nothing for real money: coins
+/// come from playing, and what was bought in another version stays.
+pub const ANDROID: bool = cfg!(target_os = "android");
+
+/// Distributed by a store whose rules keep the game's own payment pages out
+/// (the Microsoft Store, Google Play).
+pub const fn app_store() -> bool {
+    STORE || ANDROID
+}
+
 /// Coin packs and VIP may be bought through the game's own payment pages
-/// (Stripe); the Store build buys coin packs in the Store instead.
+/// (Stripe); the Store build buys coin packs in the Store instead, and the
+/// Android app buys nothing.
 pub const fn real_money_purchases() -> bool {
-    !STORE
+    !app_store()
 }
 
 /// The Store build offers its add-ons for sale (see [`STORE_PURCHASES`]).

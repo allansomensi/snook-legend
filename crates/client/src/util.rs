@@ -27,6 +27,25 @@ pub fn open_store_updates() -> bool {
     open_default("ms-windows-store://downloadsandupdates")
 }
 
+/// The game's page on Google Play (the Android app's updates).
+pub fn open_store_page() {
+    #[cfg(target_os = "android")]
+    crate::android::open_store_page();
+}
+
+/// The language and country the system (or, on Android, this app) is set
+/// to, as a tag like "pt-BR".
+pub fn system_locale() -> Option<String> {
+    // The activity passes the app's own language (Android 13 lets each app
+    // have one), which the system's properties don't know.
+    if cfg!(target_os = "android")
+        && let Some(tag) = std::env::var("SNOOK_LEGEND_LOCALE").ok().filter(|t| !t.is_empty())
+    {
+        return Some(tag);
+    }
+    sys_locale::get_locale()
+}
+
 /// Windows: ShellExecuteW, which hands the whole address to the browser
 /// without a shell. `explorer <url>` drops everything after `#`, and
 /// Stripe's checkout pages need that part ("This link is incomplete").
@@ -64,7 +83,14 @@ fn open_default(url: &str) -> bool {
     r as isize > 32
 }
 
-#[cfg(not(windows))]
+/// Android: the activity opens it (an Intent).
+#[cfg(target_os = "android")]
+fn open_default(url: &str) -> bool {
+    crate::android::open_url(url);
+    true
+}
+
+#[cfg(not(any(windows, target_os = "android")))]
 fn open_default(url: &str) -> bool {
     use std::process::Command;
     let program = if cfg!(target_os = "macos") { "open" } else { "xdg-open" };

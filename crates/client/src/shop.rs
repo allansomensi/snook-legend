@@ -1010,9 +1010,9 @@ impl ShopScreen {
         }
         draw_line(side.x + 12.0, y - 1.0, side.x + side.w - 12.0, y - 1.0, 1.0, BORDER);
         y += 4.0;
-        // The Store build that sells nothing keeps VIP's page for those who
+        // A store's build that sells nothing keeps VIP's page for those who
         // are VIP (bought before): to others it would show what can't be had.
-        let vip_page = !crate::channel::STORE
+        let vip_page = !crate::channel::app_store()
             || crate::channel::store_sales()
             || online.wallet.as_ref().is_some_and(|w| w.is_vip());
         for (tab, label, icon) in

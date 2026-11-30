@@ -325,11 +325,34 @@ pub fn back_button(on: bool) {
     BACK_BUTTON.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
+/// Something asked for Esc this frame, and it was pressed (see
+/// [`esc_unanswered`]).
+static ESC_SEEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Esc (or Back) was pressed this frame and nothing asked whether it was:
+/// no dialog or screen took it (Android's Back on the main menu then steps
+/// out to the home screen). Asks after everything was drawn.
+#[cfg(target_os = "android")]
+pub fn esc_unanswered() -> bool {
+    (is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::Back))
+        && !ESC_SEEN.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 /// Esc was pressed this frame, or the mouse's back button (where it acts:
-/// see [`back_button`]). Every Back, Cancel and Close that answers Esc
-/// answers this.
+/// see [`back_button`]), or Android's Back. Every Back, Cancel and Close
+/// that answers Esc answers this.
 pub fn esc_pressed() -> bool {
+    let pressed = esc_or_back();
+    if pressed {
+        ESC_SEEN.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+    pressed
+}
+
+fn esc_or_back() -> bool {
     key_pressed(KeyCode::Escape)
+        // Android's Back (the gesture, or the button).
+        || is_key_pressed(KeyCode::Back)
         // A controller's B (and Start) step back on the screens (at the
         // table, the game has them).
         || (focus::pad_menus()
@@ -375,8 +398,25 @@ pub fn vh() -> f32 {
 /// The fewest interface units the window is ever tall (see [`update_scale`]).
 const MIN_UI_HEIGHT: f32 = 560.0;
 
+/// The on-screen keyboard is up: the interface keeps its size meanwhile (the
+/// screen left above the keyboard is short; shrinking everything to fit it
+/// would make the field being typed in tiny).
+static KEYBOARD_UP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub fn update_scale(preference: f32) {
     let (sw, sh) = (screen_width().max(1.0), screen_height().max(1.0));
+    // A touch screen: as large as the screens allow, MIN_UI_HEIGHT units
+    // tall (a phone is small and held at arm's length), not sized for 720.
+    // A tablet is wide enough to show them at the desktop's size.
+    if crate::touch::enabled() {
+        if KEYBOARD_UP.load(std::sync::atomic::Ordering::Relaxed) {
+            return;
+        }
+        let auto = (sw / 1180.0).min(sh / MIN_UI_HEIGHT);
+        let scale = (auto * preference.clamp(0.7, 1.5)).min(sh / MIN_UI_HEIGHT).max(0.42);
+        UI_SCALE.store(scale.to_bits(), std::sync::atomic::Ordering::Relaxed);
+        return;
+    }
     // The layout is designed for about 1180×720 interface units.
     // Small windows scale everything down rather than let it overflow.
     let auto = (sw / 1180.0).min(sh / 720.0).clamp(0.45, 2.6);
@@ -413,6 +453,14 @@ pub struct Ui {
     down: bool,
     /// The widget being dragged (sliders, the spin ball).
     active: Option<u64>,
+    /// The on-screen keyboard (a touch screen).
+    keyboard: crate::touch::Keyboard,
+    /// A text field was pressed this frame (on a touch screen, a tap on the
+    /// focused field brings back a keyboard put away).
+    field_tapped: bool,
+    /// The press under way became a two-finger gesture (a touch screen):
+    /// letting go of it clicks nothing.
+    gesture_press: bool,
     /// Where the latest press of the button started.
     press_at: Vec2,
     /// The widget whose drag ended this frame.
@@ -493,6 +541,9 @@ impl Ui {
             released: false,
             down: false,
             active: None,
+            keyboard: Default::default(),
+            field_tapped: false,
+            gesture_press: false,
             press_at: Vec2::new(-1.0e6, -1.0e6),
             released_active: None,
             scroll_grab: 0.0,
@@ -544,7 +595,11 @@ impl Ui {
         self.last_scroll_views = std::mem::replace(&mut self.scroll_views, 0);
         self.overlays.get_mut().clear();
         self.panels.get_mut().clear();
-        self.mouse = if POINTER_PARKED.load(std::sync::atomic::Ordering::Relaxed) {
+        ESC_SEEN.store(false, std::sync::atomic::Ordering::Relaxed);
+        // A touch screen: with no finger on it there is no pointer, so
+        // nothing stays highlighted (or shows its tip) where the last tap was.
+        let no_finger = cfg!(target_os = "android") && touches().is_empty();
+        self.mouse = if no_finger || POINTER_PARKED.load(std::sync::atomic::Ordering::Relaxed) {
             Vec2::splat(-1.0e4)
         } else {
             Vec2::from(mouse_position()) / ui_scale()
@@ -556,6 +611,19 @@ impl Ui {
             (self.mouse, self.pressed, self.released, self.down) =
                 (i.mouse, i.pressed, i.released, i.down);
             self.wheel += i.wheel;
+        }
+        // A touch screen: a press that became a two-finger gesture (a pinch
+        // over a button, a list) clicks nothing when it ends.
+        if crate::touch::enabled() {
+            if self.down && touches().len() >= 2 {
+                self.gesture_press = true;
+            }
+            if self.released && std::mem::take(&mut self.gesture_press) {
+                self.released = false;
+            }
+            if !self.down {
+                self.gesture_press = false;
+            }
         }
         if self.pressed {
             self.press_at = self.mouse;
@@ -594,6 +662,18 @@ impl Ui {
             self.cursor_owner = None;
         }
         self.wants_keyboard = self.focus.is_some();
+        // The on-screen keyboard follows the text fields' focus; put away by
+        // the player, the field lets go (a tap on it brings it back).
+        if crate::touch::enabled() {
+            let field = self.focus.filter(|f| self.prev_fields.contains(f));
+            let tapped = std::mem::take(&mut self.field_tapped);
+            if self.keyboard.update(field, tapped) {
+                self.focus = None;
+                self.anchor = None;
+                self.cursor_owner = None;
+            }
+            KEYBOARD_UP.store(self.keyboard.up(), std::sync::atomic::Ordering::Relaxed);
+        }
         if self.focus.is_none() {
             self.cursor_owner = None;
         }
@@ -1385,6 +1465,7 @@ impl Ui {
         };
         if self.pressed {
             if r.contains(self.mouse) {
+                self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
                     self.focus = Some(id);
@@ -1649,6 +1730,7 @@ impl Ui {
         // Focus changes after typing is handled, so nothing typed is lost.
         if self.pressed {
             if r.contains(self.mouse) {
+                self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
                     self.focus = Some(id);
@@ -1748,9 +1830,39 @@ impl Ui {
         let mut changed = false;
         let mut typed: Vec<char> = Vec::new();
         while let Some(c) = get_char_pressed() {
-            if !c.is_control() && !ctrl {
+            if (!c.is_control() || is_erase(c)) && !ctrl {
                 typed.push(c);
             }
+        }
+        // Android's on-screen keyboard erases with U+0008 and U+007F, in
+        // order with what it types (it corrects a word as it composes it):
+        // played back one by one.
+        if typed.iter().any(|c| is_erase(*c)) {
+            let mut cursor = self.cursor;
+            if let Some((a, b)) = self.selection() {
+                chars.drain(a..b);
+                cursor = a;
+                self.anchor = None;
+            }
+            for c in std::mem::take(&mut typed) {
+                let stops = caret_stops(&chars, masked);
+                match c {
+                    '\u{8}' if cursor > 0 => {
+                        let from = stop_before(&stops, cursor);
+                        chars.drain(from..cursor);
+                        cursor = from;
+                    }
+                    '\u{7f}' if cursor < chars.len() => {
+                        let to = stop_after(&stops, cursor);
+                        chars.drain(cursor..to);
+                    }
+                    '\u{8}' | '\u{7f}' => {}
+                    c => cursor = insert_typed(&mut chars, cursor, &[c], max_len, masked),
+                }
+            }
+            stops = caret_stops(&chars, masked);
+            self.cursor = stop_at(&stops, cursor);
+            changed = true;
         }
         if ctrl
             && is_key_pressed(KeyCode::V)
@@ -3183,6 +3295,11 @@ fn stop_at(stops: &[usize], i: usize) -> usize {
 /// `cursor`, a whole emoji at a time, while it fits in `max_len`
 /// characters. Returns where the caret goes: after it, never inside an
 /// emoji (a flag's second letter makes one with the first).
+/// Backspace (U+0008) or Delete (U+007F), as Android's keyboard types them.
+fn is_erase(c: char) -> bool {
+    matches!(c, '\u{8}' | '\u{7f}')
+}
+
 fn insert_typed(
     chars: &mut Vec<char>,
     cursor: usize,

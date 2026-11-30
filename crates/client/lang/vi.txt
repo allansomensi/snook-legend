@@ -2642,3 +2642,41 @@ First-person view	Góc nhìn thứ nhất
 Low behind the cue, as if you were holding it.	Thấp sau cơ, như thể bạn đang cầm nó.
 Broadcast camera in your games	Camera truyền hình trong ván của bạn
 While the balls roll, the camera cuts between angles like on TV.	Khi bi lăn, camera chuyển góc như trên TV.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Cập nhật trên Google Play
+Google Play keeps the game up to date.	Google Play giữ cho game luôn được cập nhật.
+Tap the arrows, or drag the dial between them	Nhấn các mũi tên hoặc kéo con lăn ở giữa
+Pinch to zoom	Chụm hai ngón tay để thu phóng
+Two fingers: drag to turn, pinch to zoom	Hai ngón tay: kéo để xoay, chụm để thu phóng
+The Menu button, or Back	Nút Menu hoặc Quay lại
+Fine aim: tap the arrows, or drag here	Ngắm tinh: nhấn các mũi tên hoặc kéo tại đây
+Tap again to block	Nhấn lần nữa để chặn
+Host a game on this device	Tạo ván trên thiết bị này
+Take turns on this device	Thay phiên nhau trên thiết bị này
+Tap a ball or a spot	Nhấn vào một bi hoặc một điểm
+Tap to chat	Nhấn để chat
+For old or very slow devices.	Cho thiết bị cũ hoặc rất chậm.
+Tap again to reset every setting	Nhấn lần nữa để đặt lại mọi cài đặt
+Call a pocket for the 8-ball first: tap a pocket.	Hãy chỉ định lỗ cho bi số 8 trước: nhấn vào một lỗ.
+{name} is on the 8: tap a pocket to call it	{name} chỉ còn bi số 8: nhấn vào một lỗ để chỉ định
+Drag the cue · tap a spot	Kéo cơ · nhấn vào một điểm
+Tap again to delete	Nhấn lần nữa để xóa
+Pause	Tạm dừng
+Tap again to clear	Nhấn lần nữa để xóa sạch
+Tap again to confirm	Nhấn lần nữa để xác nhận
+Tap to copy	Nhấn để sao chép
+Tap again to close the game: {n} will be disconnected	Nhấn lần nữa để đóng ván: {n} người sẽ bị ngắt kết nối
+Drag on the table to aim, or tap a ball	Kéo trên bàn để ngắm, hoặc nhấn vào một bi
+Go back to cancel	Quay lại để hủy
+Back to the shop	Về cửa hàng
+Turn	Xoay
+Stop turning	Dừng xoay
+Drag to turn · pinch to zoom · double-tap to look closer	Kéo để xoay · chụm hai ngón để thu phóng · nhấn đúp để xem gần hơn
+Drag to turn · pinch to zoom · tap a ball to look at it	Kéo để xoay · chụm hai ngón để thu phóng · nhấn vào một bi để xem
+Tap a pocket on the table to call it; tap it again to follow your aim.	Nhấn vào một lỗ trên bàn để chỉ định; nhấn lại để theo hướng ngắm của bạn.
+The rules of this game: tap to read them	Luật của ván này: nhấn để đọc
+The rules of your games: tap to switch	Luật của các ván: nhấn để đổi
+What changes between the rules: tap to read them	Những điểm khác nhau giữa hai luật: nhấn để đọc
+A safety: nothing called. Tap again to call the pocket you aim at.	Đánh an toàn: không chỉ định gì. Nhấn lại để chỉ định lỗ bạn đang ngắm.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Đánh an toàn thì không chỉ định gì: bi nào vào lỗ thì nằm luôn dưới lỗ, và lượt chuyển sang đối thủ. Để chỉ định lỗ khác, hãy nhấn vào lỗ đó trên bàn.
+offline: tap to connect	ngoại tuyến: nhấn để kết nối

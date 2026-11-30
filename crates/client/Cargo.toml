@@ -16,6 +16,12 @@ path-guid = "09226FE3-7CEA-4013-B441-D824AE8816C5"
 license = false
 eula = false
 
+# The game is the library; the desktop executable (src/main.rs) and the
+# Android library (crates/android) only start it.
+[lib]
+name = "snook_legend_client"
+path = "src/lib.rs"
+
 [features]
 # The Microsoft Store build (see docs/MSSTORE.md): coin packs are bought
 # through the Store itself (Store policy for games), never through the

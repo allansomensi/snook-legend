@@ -2642,3 +2642,41 @@ First-person view	一人称視点
 Low behind the cue, as if you were holding it.	キューの後ろ、低い位置から。自分で構えているように。
 Broadcast camera in your games	自分の試合で中継カメラ
 While the balls roll, the camera cuts between angles like on TV.	球が転がる間、テレビ中継のようにカメラが切り替わります。
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Google Playでアップデート
+Google Play keeps the game up to date.	ゲームはGoogle Playで最新の状態に保たれます。
+Tap the arrows, or drag the dial between them	矢印をタップするか、間のダイヤルをドラッグ
+Pinch to zoom	ピンチでズーム
+Two fingers: drag to turn, pinch to zoom	2本指：ドラッグで回転、ピンチでズーム
+The Menu button, or Back	「メニュー」ボタンか「戻る」
+Fine aim: tap the arrows, or drag here	照準の微調整：矢印をタップするか、ここをドラッグ
+Tap again to block	もう一度タップでブロック
+Host a game on this device	この端末でゲームをホスト
+Take turns on this device	この端末で交代でプレイ
+Tap a ball or a spot	ボールか地点をタップ
+Tap to chat	タップで入力
+For old or very slow devices.	古い端末やとても遅い端末向け。
+Tap again to reset every setting	もう一度タップすると、すべての設定をリセットします
+Call a pocket for the 8-ball first: tap a pocket.	先に8番ボールのポケットをコールしてください：ポケットをタップします。
+{name} is on the 8: tap a pocket to call it	{name}は8番狙い：ポケットをタップしてコール
+Drag the cue · tap a spot	キューをドラッグ · 地点をタップ
+Tap again to delete	もう一度タップで削除
+Pause	一時停止
+Tap again to clear	もう一度タップで消去
+Tap again to confirm	もう一度タップで確定
+Tap to copy	タップでコピー
+Tap again to close the game: {n} will be disconnected	もう一度タップでゲームを閉じます：{n}人が切断されます
+Drag on the table to aim, or tap a ball	テーブルをドラッグして狙うか、ボールをタップ
+Go back to cancel	「戻る」でキャンセル
+Back to the shop	ショップに戻る
+Turn	回転
+Stop turning	回転を止める
+Drag to turn · pinch to zoom · double-tap to look closer	ドラッグで回転 · ピンチでズーム · ダブルタップで近くから見る
+Drag to turn · pinch to zoom · tap a ball to look at it	ドラッグで回転 · ピンチでズーム · ボールをタップで近くから見る
+Tap a pocket on the table to call it; tap it again to follow your aim.	テーブルのポケットをタップしてコールします。もう一度タップすると、狙いに合わせたコールに戻ります。
+The rules of this game: tap to read them	このゲームのルール：タップで表示
+The rules of your games: tap to switch	ゲームのルール：タップで切り替え
+What changes between the rules: tap to read them	ルールの違い：タップで表示
+A safety: nothing called. Tap again to call the pocket you aim at.	セーフティ：コールなし。もう一度タップすると、狙っているポケットをコールします。
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	セーフティでは何もコールしません：入った球はそのままで、相手の番になります。別のポケットをコールするには、テーブル上でタップしてください。
+offline: tap to connect	オフライン：タップで接続

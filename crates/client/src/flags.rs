@@ -268,7 +268,7 @@ pub fn spanish(code: &str) -> Option<&'static str> {
 
 /// The country of the operating system's locale ("pt-BR" → "BR").
 pub fn system_country() -> String {
-    sys_locale::get_locale()
+    crate::util::system_locale()
         .and_then(|l| {
             l.split(['-', '_'])
                 .nth(1)

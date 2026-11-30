@@ -2642,3 +2642,41 @@ First-person view	Förstapersonsvy
 Low behind the cue, as if you were holding it.	Lågt bakom kön, som om du höll den.
 Broadcast camera in your games	Sändningskamera i dina matcher
 While the balls roll, the camera cuts between angles like on TV.	Medan bollarna rullar klipper kameran mellan vinklar som på tv.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Uppdatera i Google Play
+Google Play keeps the game up to date.	Google Play håller spelet uppdaterat.
+Tap the arrows, or drag the dial between them	Tryck på pilarna eller dra i hjulet mellan dem
+Pinch to zoom	Nyp för att zooma
+Two fingers: drag to turn, pinch to zoom	Två fingrar: dra för att vrida, nyp för att zooma
+The Menu button, or Back	Knappen Meny eller Tillbaka
+Fine aim: tap the arrows, or drag here	Finsikte: tryck på pilarna eller dra här
+Tap again to block	Tryck igen för att blockera
+Host a game on this device	Skapa ett parti på den här enheten
+Take turns on this device	Turas om på den här enheten
+Tap a ball or a spot	Tryck på en boll eller en punkt
+Tap to chat	Tryck för att chatta
+For old or very slow devices.	För gamla eller mycket långsamma enheter.
+Tap again to reset every setting	Tryck igen för att återställa alla inställningar
+Call a pocket for the 8-ball first: tap a pocket.	Anmäl först ett hål för 8-bollen: tryck på ett hål.
+{name} is on the 8: tap a pocket to call it	{name} är på 8-bollen: tryck på ett hål för att anmäla det
+Drag the cue · tap a spot	Dra kön · tryck på en punkt
+Tap again to delete	Tryck igen för att radera
+Pause	Pausa
+Tap again to clear	Tryck igen för att rensa
+Tap again to confirm	Tryck igen för att bekräfta
+Tap to copy	Tryck för att kopiera
+Tap again to close the game: {n} will be disconnected	Tryck igen för att stänga partiet: {n} kopplas bort
+Drag on the table to aim, or tap a ball	Dra på bordet för att sikta, eller tryck på en boll
+Go back to cancel	Gå tillbaka för att avbryta
+Back to the shop	Tillbaka till butiken
+Turn	Vrid
+Stop turning	Sluta vrida
+Drag to turn · pinch to zoom · double-tap to look closer	Dra för att vrida · nyp för att zooma · dubbeltryck för att titta närmare
+Drag to turn · pinch to zoom · tap a ball to look at it	Dra för att vrida · nyp för att zooma · tryck på en boll för att titta på den
+Tap a pocket on the table to call it; tap it again to follow your aim.	Tryck på ett hål på bordet för att anmäla det; tryck igen för att följa ditt sikte.
+The rules of this game: tap to read them	Reglerna för det här partiet: tryck för att läsa dem
+The rules of your games: tap to switch	Reglerna för dina partier: tryck för att byta
+What changes between the rules: tap to read them	Vad som skiljer reglerna: tryck för att läsa dem
+A safety: nothing called. Tap again to call the pocket you aim at.	En safety: inget anmält. Tryck igen för att anmäla hålet du siktar på.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	En safety anmäler inget: det som går i stannar nere, och turen går över. Tryck på ett annat hål på bordet för att anmäla det.
+offline: tap to connect	offline: tryck för att ansluta

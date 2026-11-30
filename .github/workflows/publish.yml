@@ -7,6 +7,7 @@
 #
 # - Release (release.yml): every platform built, the GitHub Release;
 # - Microsoft Store (msstore.yml): the MSIX, sent to the Store;
+# - Android (android.yml): the app bundle, sent to Google Play;
 # - Server image (server-image.yml): the image, and the deploy on Render.
 #
 # A tag pushed by a workflow starts no workflow itself (GitHub keeps a
@@ -150,6 +151,8 @@ jobs:
           start server-image.yml --ref "$TAG"
           # (Sent to the Store once its variable MSSTORE_APP_ID is set.)
           start msstore.yml --ref "$TAG" -f submit=true
+          # (Sent to Google Play once its variable GOOGLE_PLAY_TRACK is set.)
+          start android.yml --ref "$TAG"
 
       - name: Summary
         if: steps.what.outputs.go == 'true'
@@ -165,5 +168,6 @@ jobs:
             echo
             echo "- [Release](https://github.com/$GITHUB_REPOSITORY/actions/workflows/release.yml) → [the GitHub Release](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG)"
             echo "- [Microsoft Store](https://github.com/$GITHUB_REPOSITORY/actions/workflows/msstore.yml)"
+            echo "- [Android](https://github.com/$GITHUB_REPOSITORY/actions/workflows/android.yml) (Google Play)"
             echo "- [Server image](https://github.com/$GITHUB_REPOSITORY/actions/workflows/server-image.yml) (and its deploy)"
           } >> "$GITHUB_STEP_SUMMARY"

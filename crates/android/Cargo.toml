@@ -1,0 +1,24 @@
+[package]
+name = "snook-legend-android"
+description = "Snook Legend on Android: the game as the library the Android app loads"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# Packed into the Android app by tools/android.py, never by dist.
+[package.metadata.dist]
+dist = false
+
+[lib]
+# The app's activity loads `libsnooklegend.so` (android/java/…/MainActivity.java).
+name = "snooklegend"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+# Elsewhere this crate is empty: the desktop builds never compile the game twice.
+[target.'cfg(target_os = "android")'.dependencies]
+snook-legend = { path = "../client" }

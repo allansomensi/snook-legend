@@ -1,0 +1,112 @@
+//! The Android app around the game (`android/` in the repository).
+//!
+//! What the game asks of the app's activity through JNI (open a link, the
+//! game's page on Google Play, step back to the home screen, show a
+//! notification), and what the activity tells the game: `crates/android`
+//! receives its calls and forwards them here.
+//!
+//! The activity's methods catch their own exceptions; a call never leaves
+//! one pending (it would end the process at the next JNI call).
+
+use std::ffi::CString;
+use std::sync::atomic::{AtomicBool, Ordering};
+
+use macroquad::miniquad::native::android::{ACTIVITY, attach_jni_env, ndk_sys};
+
+static KEYBOARD: AtomicBool = AtomicBool::new(false);
+static FOREGROUND: AtomicBool = AtomicBool::new(true);
+
+/// The activity: the on-screen keyboard came up (`true`) or went away.
+pub fn keyboard_shown(shown: bool) {
+    KEYBOARD.store(shown, Ordering::Relaxed);
+}
+
+/// The on-screen keyboard is up (as the activity last said).
+pub(crate) fn keyboard_visible() -> bool {
+    KEYBOARD.load(Ordering::Relaxed)
+}
+
+/// The activity: the game is on the screen (`true`) or in the background.
+pub fn foreground(on: bool) {
+    FOREGROUND.store(on, Ordering::Relaxed);
+}
+
+/// The game is on the screen.
+pub(crate) fn in_foreground() -> bool {
+    FOREGROUND.load(Ordering::Relaxed)
+}
+
+/// Opens `url` in the browser (or the app that takes it).
+pub(crate) fn open_url(url: &str) {
+    call_with_strings("openUrl", &[url]);
+}
+
+/// Opens the game's page on Google Play (to update it).
+pub(crate) fn open_store_page() {
+    call_with_strings("openStorePage", &[]);
+}
+
+/// Steps back to the home screen, the game kept as it is (Back on the main
+/// menu, as other apps do).
+pub(crate) fn move_to_back() {
+    call_with_strings("moveToBack", &[]);
+}
+
+/// A notification (the game is in the background): an invitation, the
+/// opponent's move in a daily game…
+pub(crate) fn notify(title: &str, text: &str) {
+    call_with_strings("notify", &[title, text]);
+}
+
+/// Asks, once, for permission to show notifications (Android 13 and later
+/// ask the player; the activity does nothing when it was asked already).
+pub(crate) fn ask_notification_permission() {
+    call_with_strings("askNotificationPermission", &[]);
+}
+
+/// Calls `void method(String…)` on the activity with up to two strings.
+fn call_with_strings(method: &str, args: &[&str]) {
+    let Ok(strings) = args.iter().map(|s| CString::new(*s)).collect::<Result<Vec<_>, _>>() else {
+        return;
+    };
+    // SAFETY: `ACTIVITY` is the global reference miniquad made to the
+    // activity before the game started, never released while it runs;
+    // `attach_jni_env` gives this thread's JNI environment (attaching it
+    // when needed). Each local reference made here is deleted before
+    // returning, and a pending exception is cleared.
+    unsafe {
+        let activity = ACTIVITY;
+        if activity.is_null() {
+            return;
+        }
+        let env = attach_jni_env();
+        let new_string = (**env).NewStringUTF.unwrap();
+        let jstrings: Vec<ndk_sys::jobject> =
+            strings.iter().map(|s| new_string(env, s.as_ptr())).collect();
+        match jstrings.as_slice() {
+            [] => macroquad::miniquad::call_void_method!(env, activity, method, "()V"),
+            [a] => macroquad::miniquad::call_void_method!(
+                env,
+                activity,
+                method,
+                "(Ljava/lang/String;)V",
+                *a
+            ),
+            [a, b] => macroquad::miniquad::call_void_method!(
+                env,
+                activity,
+                method,
+                "(Ljava/lang/String;Ljava/lang/String;)V",
+                *a,
+                *b
+            ),
+            _ => {}
+        }
+        if (**env).ExceptionCheck.unwrap()(env) != 0 {
+            (**env).ExceptionClear.unwrap()(env);
+        }
+        for s in jstrings {
+            (**env).DeleteLocalRef.unwrap()(env, s);
+        }
+    }
+}

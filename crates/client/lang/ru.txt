@@ -2642,3 +2642,41 @@ First-person view	Вид от первого лица
 Low behind the cue, as if you were holding it.	Низко за кием, будто вы его держите.
 Broadcast camera in your games	Камера трансляции в ваших партиях
 While the balls roll, the camera cuts between angles like on TV.	Пока шары катятся, камера переключает ракурсы, как на ТВ.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Обновить в Google Play
+Google Play keeps the game up to date.	Игру обновляет Google Play.
+Tap the arrows, or drag the dial between them	Нажимайте стрелки или тяните колёсико между ними
+Pinch to zoom	Зум — двумя пальцами
+Two fingers: drag to turn, pinch to zoom	Два пальца: тяните — вращать, сводите и разводите — зум
+The Menu button, or Back	Кнопка «Меню» или «Назад»
+Fine aim: tap the arrows, or drag here	Точный прицел: нажимайте стрелки или тяните здесь
+Tap again to block	Нажмите ещё раз, чтобы заблокировать
+Host a game on this device	Создать партию на этом устройстве
+Take turns on this device	По очереди на этом устройстве
+Tap a ball or a spot	Нажмите на шар или точку
+Tap to chat	Нажмите, чтобы писать в чат
+For old or very slow devices.	Для старых или очень медленных устройств.
+Tap again to reset every setting	Нажмите ещё раз, чтобы сбросить все настройки
+Call a pocket for the 8-ball first: tap a pocket.	Сначала закажите лузу для восьмёрки: нажмите на лузу.
+{name} is on the 8: tap a pocket to call it	{name} на восьмёрке: нажмите на лузу, чтобы заказать её
+Drag the cue · tap a spot	Тяните кий · нажмите на точку
+Tap again to delete	Нажмите ещё раз, чтобы удалить
+Pause	Пауза
+Tap again to clear	Нажмите ещё раз, чтобы очистить
+Tap again to confirm	Нажмите ещё раз для подтверждения
+Tap to copy	Нажмите, чтобы скопировать
+Tap again to close the game: {n} will be disconnected	Нажмите ещё раз, чтобы закрыть партию: отключатся игроки ({n})
+Drag on the table to aim, or tap a ball	Тяните по столу, чтобы прицелиться, или нажмите на шар
+Go back to cancel	«Назад» — отмена
+Back to the shop	Назад в магазин
+Turn	Вращать
+Stop turning	Остановить вращение
+Drag to turn · pinch to zoom · double-tap to look closer	Перетаскивание — вращать · два пальца — зум · двойное касание — рассмотреть ближе
+Drag to turn · pinch to zoom · tap a ball to look at it	Перетаскивание — вращать · два пальца — зум · нажмите на шар, чтобы рассмотреть его
+Tap a pocket on the table to call it; tap it again to follow your aim.	Нажмите на лузу на столе, чтобы заказать её; нажмите ещё раз, чтобы вернуть заказ по прицелу.
+The rules of this game: tap to read them	Правила этой партии: нажмите, чтобы прочитать
+The rules of your games: tap to switch	Правила ваших партий: нажмите, чтобы сменить
+What changes between the rules: tap to read them	Чем отличаются правила: нажмите, чтобы прочитать
+A safety: nothing called. Tap again to call the pocket you aim at.	Отыгрыш: ничего не заказано. Нажмите ещё раз, чтобы заказать лузу по прицелу.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Отыгрыш ничего не заказывает: всё забитое остаётся в лузах, а ход переходит к сопернику. Чтобы заказать другую лузу, нажмите на неё на столе.
+offline: tap to connect	не в сети: нажмите, чтобы подключиться

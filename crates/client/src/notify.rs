@@ -6,7 +6,9 @@
 //! On Windows the game asks the system whether its window is the one in
 //! front: behind another window or minimised, it notifies at once.
 //! Elsewhere it can't see that, so it notifies when nobody has touched it
-//! for a while (the player is somewhere else).
+//! for a while (the player is somewhere else). On Android the activity says
+//! whether the game is on the screen: in the background it notifies at once
+//! (tapping the notification opens the game), on the screen never.
 
 use std::time::{Duration, Instant};
 
@@ -51,6 +53,11 @@ impl Notifier {
     /// Shows `text` from the system if the player seems to be away: the
     /// game's window isn't in front (Windows), or nobody touched it lately.
     pub fn tell(&mut self, text: &str) {
+        // A phone shows the game or not at all: on the screen, the player
+        // sees it already.
+        if cfg!(target_os = "android") && in_front() == Some(true) {
+            return;
+        }
         let behind = in_front() == Some(false);
         if !behind && self.last_input.elapsed() < AWAY_AFTER {
             return;
@@ -72,7 +79,12 @@ fn in_front() -> Option<bool> {
     windows::in_front()
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "android")]
+fn in_front() -> Option<bool> {
+    Some(crate::android::in_foreground())
+}
+
+#[cfg(not(any(windows, target_os = "android")))]
 fn in_front() -> Option<bool> {
     None
 }
@@ -122,7 +134,9 @@ fn send(text: &str) {
         windows::flash();
         windows::toast(&text);
     }
-    #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
+    #[cfg(target_os = "android")]
+    crate::android::notify(snook_legend_proto::GAME_NAME, &text);
+    #[cfg(not(any(target_os = "linux", target_os = "macos", windows, target_os = "android")))]
     let _ = text;
 }
 

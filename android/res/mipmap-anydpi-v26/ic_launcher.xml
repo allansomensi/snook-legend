@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The adaptive icon: the launcher cuts it to its own shape (circle, squircle,
+  rounded square…), so the cloth goes to every edge and the ball stays in the
+  safe zone. The pictures are drawn by crates/client/src/icon.rs (the test
+  export_android_icons, see docs/ANDROID.md).
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
+</adaptive-icon>

@@ -2642,3 +2642,41 @@ First-person view	ফার্স্ট-পারসন ভিউ
 Low behind the cue, as if you were holding it.	কিউয়ের পেছনে নিচু, যেন আপনি এটি ধরে আছেন।
 Broadcast camera in your games	আপনার খেলায় সম্প্রচার ক্যামেরা
 While the balls roll, the camera cuts between angles like on TV.	বল গড়ানোর সময় ক্যামেরা টিভির মতো কোণ বদলায়।
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Google Play-এ আপডেট করুন
+Google Play keeps the game up to date.	Google Play গেমটি হালনাগাদ রাখে।
+Tap the arrows, or drag the dial between them	তীরে ট্যাপ করুন বা মাঝের ডায়ালটি টানুন
+Pinch to zoom	জুম করতে পিঞ্চ করুন
+Two fingers: drag to turn, pinch to zoom	দুই আঙুল: ঘোরাতে টানুন, জুম করতে পিঞ্চ করুন
+The Menu button, or Back	মেনু বোতাম বা ফিরে যান
+Fine aim: tap the arrows, or drag here	সূক্ষ্ম নিশানা: তীরে ট্যাপ করুন বা এখানে টানুন
+Tap again to block	ব্লক করতে আবার ট্যাপ করুন
+Host a game on this device	এই ডিভাইসে একটি গেম হোস্ট করুন
+Take turns on this device	এই ডিভাইসে পালা করে খেলুন
+Tap a ball or a spot	একটি বল বা একটি জায়গায় ট্যাপ করুন
+Tap to chat	চ্যাট করতে ট্যাপ করুন
+For old or very slow devices.	পুরোনো বা খুব ধীর ডিভাইসের জন্য।
+Tap again to reset every setting	সব সেটিং রিসেট করতে আবার ট্যাপ করুন
+Call a pocket for the 8-ball first: tap a pocket.	আগে 8 নম্বর বলের জন্য একটি পকেট ঘোষণা করুন: একটি পকেটে ট্যাপ করুন।
+{name} is on the 8: tap a pocket to call it	{name} 8 নম্বর বলে: ঘোষণা করতে একটি পকেটে ট্যাপ করুন
+Drag the cue · tap a spot	কিউ টানুন · একটি জায়গায় ট্যাপ করুন
+Tap again to delete	মুছতে আবার ট্যাপ করুন
+Pause	থামান
+Tap again to clear	পরিষ্কার করতে আবার ট্যাপ করুন
+Tap again to confirm	নিশ্চিত করতে আবার ট্যাপ করুন
+Tap to copy	কপি করতে ট্যাপ করুন
+Tap again to close the game: {n} will be disconnected	গেমটি বন্ধ করতে আবার ট্যাপ করুন: {n} জনের সংযোগ বিচ্ছিন্ন হবে
+Drag on the table to aim, or tap a ball	নিশানা করতে টেবিলে টানুন, বা একটি বলে ট্যাপ করুন
+Go back to cancel	বাতিল করতে ফিরে যান
+Back to the shop	শপে ফিরুন
+Turn	ঘোরান
+Stop turning	ঘোরানো থামান
+Drag to turn · pinch to zoom · double-tap to look closer	ঘোরাতে টানুন · জুম করতে পিঞ্চ করুন · কাছ থেকে দেখতে ডাবল-ট্যাপ
+Drag to turn · pinch to zoom · tap a ball to look at it	ঘোরাতে টানুন · জুম করতে পিঞ্চ করুন · দেখতে কোনো বলে ট্যাপ করুন
+Tap a pocket on the table to call it; tap it again to follow your aim.	ঘোষণা করতে টেবিলের একটি পকেটে ট্যাপ করুন; আপনার নিশানা অনুসরণ করতে আবার ট্যাপ করুন।
+The rules of this game: tap to read them	এই গেমের নিয়ম: পড়তে ট্যাপ করুন
+The rules of your games: tap to switch	আপনার গেমের নিয়ম: বদলাতে ট্যাপ করুন
+What changes between the rules: tap to read them	দুই নিয়মে কী কী আলাদা: পড়তে ট্যাপ করুন
+A safety: nothing called. Tap again to call the pocket you aim at.	সেফটি: কিছুই ঘোষণা করা হয়নি। নিশানার পকেট ঘোষণা করতে আবার ট্যাপ করুন।
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	সেফটিতে কিছুই ঘোষণা হয় না: যা পকেটে যায় তা সেখানেই থাকে, আর পালা বদলে যায়। অন্য পকেট ঘোষণা করতে টেবিলে সেটিতে ট্যাপ করুন।
+offline: tap to connect	অফলাইন: সংযোগ করতে ট্যাপ করুন

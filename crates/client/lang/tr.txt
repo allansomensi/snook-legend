@@ -2642,3 +2642,41 @@ First-person view	Birinci şahıs görünümü
 Low behind the cue, as if you were holding it.	Istakanın arkasında, alçakta, sanki sen tutuyormuşsun gibi.
 Broadcast camera in your games	Oyunlarında yayın kamerası
 While the balls roll, the camera cuts between angles like on TV.	Toplar yuvarlanırken kamera televizyondaki gibi açılar arasında geçiş yapar.
+# The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.
+Update on Google Play	Google Play'den güncelle
+Google Play keeps the game up to date.	Oyunu Google Play güncel tutar.
+Tap the arrows, or drag the dial between them	Oklara dokun ya da aradaki çarkı sürükle
+Pinch to zoom	Yakınlaştırmak için iki parmakla sıkıştır
+Two fingers: drag to turn, pinch to zoom	İki parmak: döndürmek için sürükle, yakınlaştırmak için sıkıştır
+The Menu button, or Back	Menü düğmesi ya da Geri
+Fine aim: tap the arrows, or drag here	Hassas nişan: oklara dokun ya da burada sürükle
+Tap again to block	Engellemek için tekrar dokun
+Host a game on this device	Bu cihazda oyun kur
+Take turns on this device	Bu cihazda sırayla oynayın
+Tap a ball or a spot	Bir topa veya bir noktaya dokun
+Tap to chat	Sohbet için dokun
+For old or very slow devices.	Eski veya çok yavaş cihazlar için.
+Tap again to reset every setting	Tüm ayarları sıfırlamak için tekrar dokun
+Call a pocket for the 8-ball first: tap a pocket.	Önce 8 numaralı top için bir cep söyle: bir cebe dokun.
+{name} is on the 8: tap a pocket to call it	{name} 8'e kaldı: söylemek için bir cebe dokun
+Drag the cue · tap a spot	İstekayı sürükle · bir noktaya dokun
+Tap again to delete	Silmek için tekrar dokun
+Pause	Duraklat
+Tap again to clear	Temizlemek için tekrar dokun
+Tap again to confirm	Onaylamak için tekrar dokun
+Tap to copy	Kopyalamak için dokun
+Tap again to close the game: {n} will be disconnected	Oyunu kapatmak için tekrar dokun: {n} kişinin bağlantısı kesilecek
+Drag on the table to aim, or tap a ball	Nişan almak için masada sürükle ya da bir topa dokun
+Go back to cancel	İptal için geri git
+Back to the shop	Mağazaya dön
+Turn	Döndür
+Stop turning	Döndürmeyi durdur
+Drag to turn · pinch to zoom · double-tap to look closer	Döndürmek için sürükle · yakınlaştırmak için sıkıştır · yakından bakmak için iki kez dokun
+Drag to turn · pinch to zoom · tap a ball to look at it	Döndürmek için sürükle · yakınlaştırmak için sıkıştır · bakmak için bir topa dokun
+Tap a pocket on the table to call it; tap it again to follow your aim.	Söylemek için masadaki bir cebe dokun; nişanını takip etmesi için tekrar dokun.
+The rules of this game: tap to read them	Bu oyunun kuralları: okumak için dokun
+The rules of your games: tap to switch	Oyunlarının kuralları: değiştirmek için dokun
+What changes between the rules: tap to read them	Kurallar arasında neler değişiyor: okumak için dokun
+A safety: nothing called. Tap again to call the pocket you aim at.	Savunma: cep söylenmedi. Nişan aldığın cebi söylemek için tekrar dokun.
+A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Savunma vuruşunda cep söylenmez: giren top içeride kalır ve sıra rakibe geçer. Başka bir cep söylemek için masada ona dokun.
+offline: tap to connect	çevrimdışı: bağlanmak için dokun

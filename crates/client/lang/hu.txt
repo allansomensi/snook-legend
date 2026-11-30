@@ -103,6 +103,7 @@ just now	épp most
 yesterday	tegnap
 {n} days ago	{n} napja
 Game history	A játszma története
+History	Előzmények
 Nothing yet.	Még semmi.
 Fine aim: click the arrows, or drag here	Finom célzás: kattints a nyilakra, vagy húzd itt
 {n} watching	{n} néző
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Két falszélről a sarokba. �
 Fifteen in a row	Tizenöt egymás után
 Fifteen different pots, one after another: a miss ends the session.	Tizenöt különböző elrakás egymás után: egy kihagyás véget vet a menetnek.
 Take back the shot (Z)	Lökés visszavonása (Z)
+Take back the shot	Lökés visszavonása
 Shot taken back.	Lökés visszavonva.
 Solids	Teli
 Stripes	Csíkos

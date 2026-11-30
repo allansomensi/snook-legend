@@ -103,6 +103,7 @@ just now	à l'instant
 yesterday	hier
 {n} days ago	il y a {n} jours
 Game history	Historique de la partie
+History	Historique
 Nothing yet.	Rien pour l'instant.
 Fine aim: click the arrows, or drag here	Visée fine : cliquez sur les flèches ou faites glisser ici
 {n} watching	Spectateurs : {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Par deux bandes, dans le coin.
 Fifteen in a row	Quinze d'affilée
 Fifteen different pots, one after another: a miss ends the session.	Quinze coups différents, l'un après l'autre : un raté met fin à la session.
 Take back the shot (Z)	Annuler le coup (Z)
+Take back the shot	Annuler le coup
 Shot taken back.	Coup annulé.
 Solids	Pleines
 Stripes	Rayées

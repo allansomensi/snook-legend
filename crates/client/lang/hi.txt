@@ -103,6 +103,7 @@ just now	अभी-अभी
 yesterday	कल
 {n} days ago	{n} दिन पहले
 Game history	गेम का इतिहास
+History	इतिहास
 Nothing yet.	अभी कुछ नहीं।
 Fine aim: click the arrows, or drag here	बारीक निशाना: तीरों पर क्लिक करें या यहाँ खींचें
 {n} watching	{n} देख रहे हैं
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	दो कुशन से ल
 Fifteen in a row	लगातार पंद्रह
 Fifteen different pots, one after another: a miss ends the session.	पंद्रह अलग-अलग पॉट, एक के बाद एक: एक मिस और सेशन ख़त्म।
 Take back the shot (Z)	शॉट वापस लें (Z)
+Take back the shot	शॉट वापस लें
 Shot taken back.	शॉट वापस लिया गया।
 Solids	सॉलिड
 Stripes	स्ट्राइप

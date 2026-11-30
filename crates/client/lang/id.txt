@@ -103,6 +103,7 @@ just now	baru saja
 yesterday	kemarin
 {n} days ago	{n} hari lalu
 Game history	Riwayat game
+History	Riwayat
 Nothing yet.	Belum ada apa-apa.
 Fine aim: click the arrows, or drag here	Bidikan halus: klik panah, atau seret di sini
 {n} watching	{n} menonton
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Lewat dua bantalan lalu masuk 
 Fifteen in a row	Lima belas beruntun
 Fifteen different pots, one after another: a miss ends the session.	Lima belas bola berbeda, satu demi satu: sekali meleset, sesi berakhir.
 Take back the shot (Z)	Batalkan pukulan (Z)
+Take back the shot	Batalkan pukulan
 Shot taken back.	Pukulan dibatalkan.
 Solids	Polos
 Stripes	Belang

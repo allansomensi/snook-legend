@@ -103,6 +103,7 @@ just now	poco fa
 yesterday	ieri
 {n} days ago	{n} giorni fa
 Game history	Cronologia della partita
+History	Cronologia
 Nothing yet.	Ancora niente.
 Fine aim: click the arrows, or drag here	Mira fine: clicca le frecce o trascina qui
 {n} watching	Spettatori: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	A due sponde nella buca d'ango
 Fifteen in a row	Quindici di fila
 Fifteen different pots, one after another: a miss ends the session.	Quindici imbucate diverse, una dopo l'altra: un errore chiude la sessione.
 Take back the shot (Z)	Annulla il tiro (Z)
+Take back the shot	Annulla il tiro
 Shot taken back.	Tiro annullato.
 Solids	Piene
 Stripes	Rigate

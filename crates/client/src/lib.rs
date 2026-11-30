@@ -1216,7 +1216,7 @@ async fn game() {
         if let Some(p) = post.as_mut().filter(|_| post_on) {
             let samples = crate::dev::var("SNOOK_LEGEND_POST_SAMPLES")
                 .and_then(|v| v.parse().ok())
-                .unwrap_or(config.msaa.clamp(1, 8));
+                .unwrap_or(config.msaa.clamp(1, 8).min(post::max_samples()));
             p.begin(background, samples);
         }
         // The lamp over the table hides from a camera above it (the

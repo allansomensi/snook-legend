@@ -482,9 +482,10 @@ pub fn pressed_anywhere(action: Action, typing: bool) -> bool {
             .any(|k| !(typing && types_text(k)) && is_key_pressed(k))
 }
 
-/// The action's main key in use ("" when it has none).
+/// The action's main key in use ("" when it has none, and on a touch
+/// screen: the texts that name keys leave them out there).
 pub fn short(action: Action) -> &'static str {
-    current().short(action)
+    if crate::touch::enabled() { "" } else { current().short(action) }
 }
 
 /// A tooltip with the action's key after it: "Watch the last shot again (R)"

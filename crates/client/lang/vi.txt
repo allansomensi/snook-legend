@@ -103,6 +103,7 @@ just now	vừa xong
 yesterday	hôm qua
 {n} days ago	{n} ngày trước
 Game history	Diễn biến ván
+History	Diễn biến
 Nothing yet.	Chưa có gì.
 Fine aim: click the arrows, or drag here	Ngắm tinh: bấm các mũi tên hoặc kéo tại đây
 {n} watching	{n} người xem
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Dội hai băng rồi vào l�
 Fifteen in a row	Mười lăm cú liên tiếp
 Fifteen different pots, one after another: a miss ends the session.	Mười lăm cú ăn bi khác nhau, liên tiếp: đánh trượt là kết thúc lượt tập.
 Take back the shot (Z)	Hoàn tác cú đánh (Z)
+Take back the shot	Hoàn tác cú đánh
 Shot taken back.	Đã hoàn tác cú đánh.
 Solids	Bi trơn
 Stripes	Bi sọc

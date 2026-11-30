@@ -103,6 +103,7 @@ just now	zojuist
 yesterday	gisteren
 {n} days ago	{n} dagen geleden
 Game history	Partijverloop
+History	Verloop
 Nothing yet.	Nog niets.
 Fine aim: click the arrows, or drag here	Fijn richten: klik op de pijlen of sleep hier
 {n} watching	{n} kijken mee
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Via twee banden in de hoek. Vi
 Fifteen in a row	Vijftien op rij
 Fifteen different pots, one after another: a miss ends the session.	Vijftien verschillende ballen, de een na de ander: een misser beëindigt de sessie.
 Take back the shot (Z)	Stoot terugnemen (Z)
+Take back the shot	Stoot terugnemen
 Shot taken back.	Stoot teruggenomen.
 Solids	Hele
 Stripes	Halve

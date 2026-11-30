@@ -103,6 +103,7 @@ just now	たった今
 yesterday	昨日
 {n} days ago	{n}日前
 Game history	ゲーム履歴
+History	履歴
 Nothing yet.	まだ何もありません。
 Fine aim: click the arrows, or drag here	照準の微調整：矢印をクリックするか、ここをドラッグ
 {n} watching	{n}人が観戦中
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	ツークッションでコー
 Fifteen in a row	15連続
 Fifteen different pots, one after another: a miss ends the session.	15種類のショットを連続で：1回ミスすると終了です。
 Take back the shot (Z)	ショットを取り消す（Z）
+Take back the shot	ショットを取り消す
 Shot taken back.	ショットを取り消しました。
 Solids	ソリッド
 Stripes	ストライプ

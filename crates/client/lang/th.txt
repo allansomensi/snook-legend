@@ -103,6 +103,7 @@ just now	เมื่อสักครู่
 yesterday	เมื่อวาน
 {n} days ago	{n} วันที่แล้ว
 Game history	ประวัติเกม
+History	ประวัติ
 Nothing yet.	ยัง​ไม่​มี​อะไร
 Fine aim: click the arrows, or drag here	เล็ง​ละเอียด: คลิก​ลูกศร หรือ​ลาก​ตรงนี้
 {n} watching	{n} คน​กำลัง​ดู
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	ชิ่ง​สอง​ข
 Fifteen in a row	สิบห้าลูกติด
 Fifteen different pots, one after another: a miss ends the session.	แทงลง​สิบห้า​ลูก​ต่างกัน​ติดต่อกัน: พลาด​เมื่อไหร่​ก็​จบ​รอบ
 Take back the shot (Z)	ย้อนช็อต (Z)
+Take back the shot	ย้อนช็อต
 Shot taken back.	ย้อน​ช็อต​แล้ว
 Solids	ลูกทึบ
 Stripes	ลูกลาย

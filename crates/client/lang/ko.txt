@@ -103,6 +103,7 @@ just now	방금
 yesterday	어제
 {n} days ago	{n}일 전
 Game history	게임 기록
+History	기록
 Nothing yet.	아직 없어요.
 Fine aim: click the arrows, or drag here	미세 조준: 화살표를 클릭하거나 여기를 드래그하세요
 {n} watching	{n}명 관전 중
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	투 쿠션으로 코너 포켓
 Fifteen in a row	15연속
 Fifteen different pots, one after another: a miss ends the session.	서로 다른 샷 15개를 연달아 성공하세요. 한 번이라도 실패하면 세션이 끝나요.
 Take back the shot (Z)	샷 되돌리기 (Z)
+Take back the shot	샷 되돌리기
 Shot taken back.	샷을 되돌렸어요.
 Solids	솔리드
 Stripes	스트라이프

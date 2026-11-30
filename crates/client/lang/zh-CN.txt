@@ -103,6 +103,7 @@ just now	刚刚
 yesterday	昨天
 {n} days ago	{n}天前
 Game history	本局记录
+History	记录
 Nothing yet.	暂无记录。
 Fine aim: click the arrows, or drag here	微调瞄准：点击箭头或在此拖动
 {n} watching	{n}人观战
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	吃两库后打进角袋。共
 Fifteen in a row	十五连进
 Fifteen different pots, one after another: a miss ends the session.	连续十五个不同的进球练习：一次失误即结束训练。
 Take back the shot (Z)	撤销这一杆（Z）
+Take back the shot	撤销这一杆
 Shot taken back.	已撤销这一杆。
 Solids	全色球
 Stripes	花色球

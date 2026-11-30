@@ -103,6 +103,7 @@ just now	μόλις τώρα
 yesterday	χθες
 {n} days ago	πριν από {n} ημ.
 Game history	Ιστορικό παρτίδας
+History	Ιστορικό
 Nothing yet.	Τίποτα ακόμα.
 Fine aim: click the arrows, or drag here	Λεπτή σκόπευση: πάτα τα βέλη ή σύρε εδώ
 {n} watching	Θεατές: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Από δύο μπάντες �
 Fifteen in a row	Δεκαπέντε στη σειρά
 Fifteen different pots, one after another: a miss ends the session.	Δεκαπέντε διαφορετικά χτυπήματα, το ένα μετά το άλλο: μια αστοχία τερματίζει τη συνεδρία.
 Take back the shot (Z)	Αναίρεση χτυπήματος (Z)
+Take back the shot	Αναίρεση χτυπήματος
 Shot taken back.	Το χτύπημα αναιρέθηκε.
 Solids	Γεμάτες
 Stripes	Ριγέ

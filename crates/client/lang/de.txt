@@ -103,6 +103,7 @@ just now	gerade eben
 yesterday	gestern
 {n} days ago	vor {n} Tagen
 Game history	Spielverlauf
+History	Verlauf
 Nothing yet.	Noch nichts.
 Fine aim: click the arrows, or drag here	Feinzielen: Klick auf die Pfeile oder zieh hier
 {n} watching	{n} schauen zu
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Über zwei Banden in die Ecke.
 Fifteen in a row	Fünfzehn in Folge
 Fifteen different pots, one after another: a miss ends the session.	Fünfzehn verschiedene Kugeln nacheinander: Ein Fehlstoß beendet den Durchgang.
 Take back the shot (Z)	Stoß zurücknehmen (Z)
+Take back the shot	Stoß zurücknehmen
 Shot taken back.	Stoß zurückgenommen.
 Solids	Volle
 Stripes	Halbe

@@ -103,6 +103,7 @@ just now	az önce
 yesterday	dün
 {n} days ago	{n} gün önce
 Game history	Oyun geçmişi
+History	Geçmiş
 Nothing yet.	Henüz bir şey yok.
 Fine aim: click the arrows, or drag here	Hassas nişan: oklara tıkla ya da burada sürükle
 {n} watching	{n} izleyici
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	İki banttan köşe cebe. Beş
 Fifteen in a row	Üst üste on beş
 Fifteen different pots, one after another: a miss ends the session.	Art arda on beş farklı vuruş: bir top kaçarsa seans biter.
 Take back the shot (Z)	Vuruşu geri al (Z)
+Take back the shot	Vuruşu geri al
 Shot taken back.	Vuruş geri alındı.
 Solids	Düzler
 Stripes	Çizgililer

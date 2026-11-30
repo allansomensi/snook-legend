@@ -103,6 +103,7 @@ just now	للتو
 yesterday	أمس
 {n} days ago	منذ {n} يوم
 Game history	سجل المباراة
+History	السجل
 Nothing yet.	لا شيء بعد.
 Fine aim: click the arrows, or drag here	تصويب دقيق: انقر الأسهم أو اسحب هنا
 {n} watching	{n} يشاهدون
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	عبر حافتين إلى ج�
 Fifteen in a row	خمس عشرة متتالية
 Fifteen different pots, one after another: a miss ends the session.	خمس عشرة ضربة إدخال مختلفة، واحدة تلو الأخرى: الإخفاق ينهي الجلسة.
 Take back the shot (Z)	التراجع عن الضربة (Z)
+Take back the shot	التراجع عن الضربة
 Shot taken back.	تم التراجع عن الضربة.
 Solids	الكرات الصلبة
 Stripes	الكرات المخططة

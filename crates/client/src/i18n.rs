@@ -336,6 +336,7 @@ pub fn t(en: &str) -> &str {
 /// the code, and the one shown in its place (translated like any other).
 const TOUCH_TEXTS: &[(&str, &str)] = &[
     ("Fine aim: click the arrows, or drag here", "Fine aim: tap the arrows, or drag here"),
+    ("Take back the shot (Z)", "Take back the shot"),
     ("Cancel (Esc)", "Cancel"),
     ("Click again to block", "Tap again to block"),
     ("Host a game on this computer", "Host a game on this device"),

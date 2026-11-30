@@ -297,7 +297,9 @@ fn draw_call(ui: &mut Ui, m: &mut Match) -> f32 {
     let sw = crate::ui::vw();
     let label = t("Safety");
     let bw = ui.text_size(label, 13.0, true).x + 26.0;
-    let b = Rect::new(sw - 14.0 - bw, 12.0, bw, 30.0);
+    // (On a phone at the right of the score, short of the column.)
+    let right = if columns() { sw - COLUMN_W - 10.0 } else { sw - 14.0 };
+    let b = Rect::new(right - bw, 12.0, bw, 30.0);
     let declared = m.call_locked && m.called_pocket.is_none();
     let pressed = if declared { ui.primary_button(b, label) } else { ui.button(b, label, true) };
     if pressed {
@@ -499,6 +501,7 @@ fn status_line(m: &Match) -> Option<String> {
 
 impl Hud {
     pub fn draw(&mut self, ui: &mut Ui, m: &mut Match) -> HudAction {
+        COLUMNS.with(|c| c.set(columns_layout(m)));
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
         let mut action = HudAction::None;
@@ -566,11 +569,25 @@ impl Hud {
         // Top bar: menu and camera on the left, the players in the middle.
         // All of it is the interface's: a click on it (between its buttons,
         // on the names) never aims the cue under it.
-        draw_bar(Rect::new(0.0, 0.0, sw, top_bar()), true);
-        ui.block(Rect::new(0.0, 0.0, sw, top_bar()));
+        // On a phone the score alone, centred between the columns (they
+        // hold the buttons), with whose turn it is under it.
+        let phone = columns();
+        let top = if phone {
+            Rect::new(COLUMN_W, 0.0, sw - 2.0 * COLUMN_W, top_bar())
+        } else {
+            Rect::new(0.0, 0.0, sw, top_bar())
+        };
+        draw_bar(top, true);
+        ui.block(top);
+        // The phone's columns, under everything drawn in them (see
+        // draw_cue_controls).
+        if phone {
+            draw_column(Rect::new(0.0, 0.0, COLUMN_W, crate::ui::vh()), true);
+            draw_column(Rect::new(sw - COLUMN_W, 0.0, COLUMN_W, crate::ui::vh()), false);
+        }
         // The score panel centred, but never under the buttons on the left:
-        // the camera, the replay and the history.
-        let icons = 3.0;
+        // the camera and the replay.
+        let icons = 2.0;
         // The rules of the game, in a badge after the buttons (not in a
         // drill or the daily challenge, which set their own tables).
         let badge = (m.drill.is_none() && m.daily.is_none()).then(|| {
@@ -584,6 +601,7 @@ impl Hud {
             + icons * TOP_BUTTON.step()
             + 30.0
             + badge_w;
+        let buttons_w = if phone { COLUMN_W + 8.0 } else { buttons_w };
         let board =
             crate::scoreboard::Board::layout(sw, buttons_w, 4.0, crate::correspondence::is_corr(m));
         let now = get_time();
@@ -591,7 +609,7 @@ impl Hud {
         crate::scoreboard::draw(ui, m, &self.made, &board, now);
         // The shot clock, where it reads at a glance; the last seconds of
         // this player's turn over the table.
-        crate::scoreboard::clock_tag(ui, m, &board);
+        let clock = crate::scoreboard::clock_tag(ui, m, &board);
         crate::scoreboard::clock_warning(ui, m, &board);
         // Doubles: the four players, and who holds the cue.
         crate::online::doubles::draw_lineup(ui, m, top_bar());
@@ -600,7 +618,15 @@ impl Hud {
         if m.free_play && m.last_shot.is_some() && matches!(m.phase, Phase::Turn { .. }) {
             let label = t("Take back the shot (Z)");
             let bw = ui.text_size(label, 13.0, true).x + 24.0;
-            let b = Rect::new(12.0, top_bar() + 8.0, bw, 30.0);
+            // On a phone in the left column, under the menu.
+            let b = if phone {
+                Rect::new(12.0, PHONE_SLOT_Y, COLUMN_W - 24.0, 30.0)
+            } else {
+                Rect::new(table_left(), top_bar() + 8.0, bw, 30.0)
+            };
+            let label =
+                if phone { ui.fitted(label, 13.0, b.w - 12.0, true).0 } else { label.to_string() };
+            let label = label.as_str();
             let key = !ui.wants_keyboard && is_key_pressed(KeyCode::Z);
             if (ui.button(b, label, true) || key) && m.take_back() {
                 m.notify(t("Shot taken back."), false);
@@ -631,7 +657,10 @@ impl Hud {
         draw_reactions(m, [x0 + 34.0, x0 + total - 34.0], eye);
         // Online: rated or casual, always in view (under the top bar, left).
         if m.is_online() && m.replay.is_none() {
-            crate::table_social::rated_badge(ui, m, 12.0, top_bar() + 8.0);
+            // (On a phone in the left column, under the menu.)
+            let (x, y) =
+                if phone { (8.0, PHONE_SLOT_Y + 4.0) } else { (table_left(), top_bar() + 8.0) };
+            crate::table_social::rated_badge(ui, m, x, y);
         }
         // Whose turn it is and what they are on: in the top bar, beside the
         // score panel. Nothing lies over the table (a line across the top
@@ -639,9 +668,29 @@ impl Hud {
         // The official rules: the safety button at the end of the bar.
         let call_w = if m.is_spectating() { 0.0 } else { draw_call(ui, m) };
         if let Some(status) = status_line(m).filter(|_| m.replay.is_none()) {
-            let watched = m.online.as_ref().is_some_and(|o| o.spectators > 0 || o.spectator);
-            let left = x0 + total + if watched { 72.0 } else { 18.0 };
-            draw_status(ui, &status, left, sw - 14.0 - call_w - left);
+            if phone {
+                // One line under the score (what it means under the rules
+                // is in the history).
+                let head = status
+                    .strip_suffix(')')
+                    .and_then(|s| s.rsplit_once(" ("))
+                    .map_or(status.as_str(), |(head, _)| head);
+                // Centred in the room the shot clock (under a card) leaves.
+                let (mut from, mut to) = (top.x + 12.0, top.x + top.w - 12.0);
+                if let Some(tag) = clock {
+                    if tag.x + tag.w / 2.0 < sw / 2.0 {
+                        from = from.max(tag.x + tag.w + 10.0);
+                    } else {
+                        to = to.min(tag.x - 10.0);
+                    }
+                }
+                let line = ui.ellipsize(head, to - from, 12.0);
+                ui.text_centered(&line, (from + to) / 2.0, TOP_BAR - 2.0, 12.0, CREAM, false);
+            } else {
+                let watched = m.online.as_ref().is_some_and(|o| o.spectators > 0 || o.spectator);
+                let left = x0 + total + if watched { 72.0 } else { 18.0 };
+                draw_status(ui, &status, left, sw - 14.0 - call_w - left);
+            }
         }
         ui.zoom_end(bars);
         let sw = sw_screen;
@@ -708,9 +757,19 @@ impl Hud {
             // The pro observer's numbers: the last shot, the balls left.
             self.observer.draw_panel(ui, m, top_bar() + 8.0);
         } else {
-            self.draw_bottom_bar(ui, m);
-            // A correspondence game: its replay, or the turn sent.
-            let bar = Rect::new(0.0, sh - bottom_bar(), sw, bottom_bar());
+            self.draw_cue_controls(ui, m);
+            // A correspondence game: its replay, or the turn sent (on a
+            // phone, over the bottom of the table, between the columns).
+            let bar = if columns() {
+                Rect::new(
+                    COLUMN_W + 8.0,
+                    sh - BOTTOM_BAR - 8.0,
+                    sw - 2.0 * COLUMN_W - 16.0,
+                    BOTTOM_BAR,
+                )
+            } else {
+                Rect::new(0.0, sh - bottom_bar(), sw, bottom_bar())
+            };
             if let crate::correspondence::BarAction::Back =
                 crate::correspondence::draw_bar(ui, m, bar)
             {
@@ -729,7 +788,18 @@ impl Hud {
             let label = if m.is_spectating() { t("Leave") } else { t("Menu") };
             let w = ui.text_size(t("Menu"), 13.0, true).x + 22.0;
             let (by, bh) = (TOP_BUTTON.y(), TOP_BUTTON.h());
-            if ui.button(Rect::new(10.0, by, w, bh), label, true) {
+            // On a phone the menu tops the left column, the camera and the
+            // replay the right one (the score has the top to itself).
+            let phone = columns();
+            let menu = if phone {
+                Rect::new(12.0, 10.0, COLUMN_W - 24.0, bh)
+            } else {
+                Rect::new(10.0, by, w, bh)
+            };
+            let icon_w = if phone { (COLUMN_W - 24.0 - 8.0) / 2.0 } else { bh };
+            let (by, mut x) =
+                if phone { (10.0, sw - COLUMN_W + 12.0) } else { (by, 10.0 + w + 8.0) };
+            if ui.button(menu, label, true) {
                 // A spectator has nothing to pause: the menu just leaves.
                 if m.is_spectating() {
                     action = HudAction::Lounge;
@@ -737,17 +807,16 @@ impl Hud {
                     self.paused = true;
                 }
             }
-            let mut x = 10.0 + w + 8.0;
             let tip = keys::tip(t("Reset the camera: top view, no zoom"), Action::ResetCamera);
             if ui.icon_button(
-                Rect::new(x, by, bh, bh),
+                Rect::new(x, by, icon_w, bh),
                 Icon::CameraReset,
                 &tip,
                 !self.camera_default,
             ) {
                 action = HudAction::ResetCamera;
             }
-            x += TOP_BUTTON.step();
+            x += icon_w + if phone { 8.0 } else { 6.0 };
             let can_replay = m.last_shot.is_some() && !m.shot_in_progress();
             let tip = if m.replay.is_some() {
                 keys::tip(t("Stop the replay"), Action::Replay)
@@ -755,7 +824,7 @@ impl Hud {
                 keys::tip(t("Watch the last shot again"), Action::Replay)
             };
             if ui.icon_button(
-                Rect::new(x, by, bh, bh),
+                Rect::new(x, by, icon_w, bh),
                 Icon::Replay,
                 &tip,
                 can_replay || m.replay.is_some(),
@@ -766,17 +835,8 @@ impl Hud {
                     m.start_replay();
                 }
             }
-            // The game's history, out of the way up here (online it takes
-            // the chat's place while it is open).
-            x += TOP_BUTTON.step();
-            let tip = if self.history_open { t("Hide the history") } else { t("Game history") };
-            let r = Rect::new(x, by, bh, bh);
-            self.history_toggle = r;
-            if ui.icon_button_ex(r, Icon::List, tip, true, self.history_open) {
-                self.history_open = !self.history_open;
-                self.chat_scroll = 0;
-            }
-            if let Some((rules, online, _)) = badge {
+            // (On a phone the rules are in the menu.)
+            if let Some((rules, online, _)) = badge.filter(|_| !phone) {
                 x += TOP_BUTTON.step() + 6.0;
                 let r = crate::rulesui::badge(ui, x, by, bh, rules, online);
                 if ui.hovering(r) {
@@ -821,7 +881,7 @@ impl Hud {
             // Larger on a phone, as the bars (as wide a share of the screen).
             let zoom = ui.zoom_begin(bar_zoom());
             let corr = crate::correspondence::is_corr(m);
-            if m.is_online() && !corr && !self.history_open {
+            if m.is_online() && !corr {
                 self.draw_chat(ui, m);
             } else {
                 self.draw_history(ui, m);
@@ -1483,7 +1543,7 @@ impl Hud {
 /// The chat (online) or the game history (offline): smaller on small
 /// windows, so it never hides much of the table.
 fn chat_w() -> f32 {
-    (crate::ui::vw() * 0.3).clamp(240.0, 360.0)
+    ((crate::ui::vw() - 2.0 * side_w()) * 0.3).clamp(240.0, 360.0)
 }
 
 fn chat_h() -> f32 {
@@ -1606,7 +1666,27 @@ impl Hud {
             // widest of the three.
             let label = t("Chat");
             let label_w = ui.text_size(label, 13.0, true).x;
-            let button = Rect::new(12.0, sh - bottom_bar() - 40.0, 40.0 + label_w + 12.0, 32.0);
+            // On a phone in its dock (the bubble alone), the reactions and
+            // the quick phrases beside it; else under the table's left.
+            let dock = dock();
+            let (button, rb, qb) = match dock {
+                Some(d) => {
+                    let s = (d.h * 0.78).min(34.0);
+                    let b = Rect::new(d.x, d.y, d.w - 2.0 * (s + 6.0), d.h);
+                    let rb = Rect::new(b.x + b.w + 6.0, d.y + (d.h - s) / 2.0, s, s);
+                    (b, rb, Rect::new(rb.x + s + 6.0, rb.y, s, s))
+                }
+                None => {
+                    let b = Rect::new(
+                        table_left(),
+                        sh - bottom_bar() - 40.0,
+                        40.0 + label_w + 12.0,
+                        32.0,
+                    );
+                    let rb = Rect::new(b.x + b.w + 6.0, b.y, 32.0, 32.0);
+                    (b, rb, Rect::new(rb.x + rb.w + 6.0, b.y, 32.0, 32.0))
+                }
+            };
             ui.block(button);
             let hover = ui.hovering(button);
             // (Watching: the spectators' lines count too.)
@@ -1621,23 +1701,28 @@ impl Hud {
                     Color::new(0.07, 0.045, 0.03, 0.85)
                 },
             );
-            if hover || unread {
+            if hover || unread || dock.is_some() {
                 crate::ui::rrect_lines(button, 7.0, 1.2, if hover { GOLD } else { BORDER });
             }
             let ink = if unread || hover { GOLD } else { CREAM };
-            crate::online::chat_glyph(
-                vec2(button.x + 20.0, button.y + button.h / 2.0 - 1.0),
-                17.0,
-                ink,
-            );
-            ui.text(
-                label,
-                button.x + 36.0,
-                crate::ranking::text_y(button.y + button.h / 2.0, 13.0),
-                13.0,
-                ink,
-                true,
-            );
+            if dock.is_some() {
+                let c = vec2(button.x + button.w / 2.0, button.y + button.h / 2.0 - 1.0);
+                crate::online::chat_glyph(c, 20.0, ink);
+            } else {
+                crate::online::chat_glyph(
+                    vec2(button.x + 20.0, button.y + button.h / 2.0 - 1.0),
+                    17.0,
+                    ink,
+                );
+                ui.text(
+                    label,
+                    button.x + 36.0,
+                    crate::ranking::text_y(button.y + button.h / 2.0, 13.0),
+                    13.0,
+                    ink,
+                    true,
+                );
+            }
             if ui.activated(button, hover) {
                 self.chat_open = true;
                 if over.is_some() {
@@ -1681,7 +1766,12 @@ impl Hud {
                     line.text.clone()
                 };
                 let w = who_w + ui.text_size(&text, 13.0, false).x + 20.0;
-                let r = Rect::new(button.x, button.y - 34.0, w, 26.0);
+                // Above the button, or on a phone beside its column (over
+                // the table).
+                let r = match dock {
+                    Some(d) => Rect::new(d.x - 24.0 - w, d.y + (d.h - 26.0) / 2.0, w, 26.0),
+                    None => Rect::new(button.x, button.y - 34.0, w, 26.0),
+                };
                 let held = ui.hovering(r);
                 if held {
                     // Read at leisure: it waits, fully shown.
@@ -1726,9 +1816,7 @@ impl Hud {
                     self.result_hidden = over;
                 }
             }
-            let rb = Rect::new(button.x + button.w + 6.0, button.y, 32.0, 32.0);
             self.reaction_button(ui, m, rb, true);
-            let qb = Rect::new(rb.x + rb.w + 6.0, button.y, 32.0, 32.0);
             self.quick_phrases(ui, m, qb);
             return;
         }
@@ -1743,8 +1831,12 @@ impl Hud {
         let height = |h: f32| {
             if h > 0.0 { crate::ui::clamp_soft(h, CHAT_MIN_H, chat_max_h()) } else { chat_h() }
         };
-        let mut r =
-            Rect::new(12.0, bottom - height(self.chat_height), chat_w(), height(self.chat_height));
+        let mut r = Rect::new(
+            chat_x(),
+            bottom - height(self.chat_height),
+            chat_w(),
+            height(self.chat_height),
+        );
         // The top edge, left of the header's tools: dragged up for a taller
         // chat (more of the talk in view), down for a shorter one. Kept for
         // the next games.
@@ -1793,17 +1885,16 @@ impl Hud {
                 self.spectator_tab = k == 0;
             }
         } else {
-            // Muted: said in the title (nothing new comes).
-            let title = if self.opponent_muted[0] { t("Chat (muted)") } else { t("Chat") };
-            let (title, title_size) = ui.fitted(title, 13.0, r.w - 150.0, true);
-            ui.text(
-                &title,
-                r.x + 10.0,
-                crate::ranking::text_y(head_mid, title_size),
-                title_size,
-                if self.opponent_muted[0] { MUTED } else { GOLD },
-                true,
-            );
+            // The chat and the game's history, on two tabs. Muted: said on
+            // the chat's (nothing new comes).
+            let chat = if self.opponent_muted[0] { t("Chat (muted)") } else { t("Chat") };
+            let labels = [chat, t("History")];
+            let w = (r.w - 6.0 - 4.0 * 28.0 - 10.0).clamp(120.0, 240.0);
+            let tabs = Rect::new(r.x + 6.0, head_mid - 12.0, w, 24.0);
+            if let Some(k) = ui.segmented(tabs, &labels, self.history_open as usize) {
+                self.history_open = k == 1;
+                self.chat_scroll = 0;
+            }
         }
         // The header's tools, right to left: hide, reactions, quick
         // phrases, muting the opponent.
@@ -1823,6 +1914,15 @@ impl Hud {
                 self.mute_request = Some(next);
                 self.opponent_muted = next;
             }
+        }
+        // The history's tab: what happened so far, nothing to write.
+        if !watching && self.history_open {
+            let log = Rect::new(r.x + 6.0, r.y + 34.0, r.w - 12.0, r.h - 40.0);
+            self.history_log(ui, m, log);
+            if !list_open && !self.mute_open && ui.pressed_outside(&[r, grip, mute]) {
+                self.chat_open = false;
+            }
+            return;
         }
         let Some(o) = m.online.as_mut() else { return };
         crate::paint::draw_line(
@@ -2085,25 +2185,63 @@ impl Hud {
     fn draw_history(&mut self, ui: &mut Ui, m: &mut Match) {
         // Above the replay's controls when they would be in the way.
         let bar = video_bar_around(ui, m);
-        let bottom = if m.video.is_some() && bar.x < 12.0 + chat_w() + 8.0 {
+        let bottom = if m.video.is_some() && bar.x < table_left() + chat_w() + 8.0 {
             bar.y - 4.0
         } else {
             crate::ui::vh() - bottom_bar()
         };
-        // Opened from its icon in the top bar.
+        // Folded: its button where the chat's is (no one to chat with: a
+        // game offline, a daily game), on a phone in the dock.
         if !self.history_open {
+            let label = t("History");
+            let label_w = ui.text_size(label, 13.0, true).x;
+            let b = dock().unwrap_or_else(|| {
+                Rect::new(table_left(), bottom - 40.0, 40.0 + label_w + 12.0, 32.0)
+            });
+            self.history_toggle = b;
+            ui.block(b);
+            let hover = ui.hovering(b);
+            crate::ui::rrect(
+                b,
+                7.0,
+                if hover {
+                    Color::new(0.38, 0.25, 0.12, 0.95)
+                } else {
+                    Color::new(0.07, 0.045, 0.03, 0.85)
+                },
+            );
+            if hover || dock().is_some() {
+                crate::ui::rrect_lines(b, 7.0, 1.2, if hover { GOLD } else { BORDER });
+            }
+            let ink = if hover { GOLD } else { CREAM };
+            let size = ui.fit(13.0, label, b.w - 46.0);
+            let w = 22.0 + ui.text_size(label, size, true).x;
+            let x = b.x + (b.w - w) / 2.0;
+            let cy = b.y + b.h / 2.0;
+            crate::icons::draw(Icon::List, vec2(x + 8.0, cy), 16.0, ink);
+            ui.text(label, x + 22.0, crate::ranking::text_y(cy, size), size, ink, true);
+            if ui.activated(b, hover) {
+                self.history_open = true;
+                self.chat_scroll = 0;
+            }
             return;
         }
-        let r = Rect::new(12.0, bottom - chat_h() - 8.0, chat_w(), chat_h());
+        let r = Rect::new(chat_x(), bottom - chat_h() - 8.0, chat_w(), chat_h());
         ui.panel(r);
         ui.text(t("Game history"), r.x + 10.0, r.y + 7.0, 14.0, GOLD, true);
         let hide = Rect::new(r.x + r.w - 30.0, r.y + 4.0, 24.0, 24.0);
-        // Hidden by its button, its icon, or a press anywhere else.
+        // Hidden by its button, or a press anywhere else.
         if ui.icon_button_ex(hide, Icon::Minus, t("Hide"), true, true)
             || ui.pressed_outside(&[r, self.history_toggle])
         {
             self.history_open = false;
         }
+        let log = Rect::new(r.x + 6.0, r.y + 28.0, r.w - 12.0, r.h - 34.0);
+        self.history_log(ui, m, log);
+    }
+
+    /// What happened in the game so far (the history), in `log`.
+    fn history_log(&mut self, ui: &mut Ui, m: &Match, log: Rect) {
         let lines: Vec<FeedLine> = m
             .log
             .iter()
@@ -2114,7 +2252,6 @@ impl Hud {
                 ..Default::default()
             })
             .collect();
-        let log = Rect::new(r.x + 6.0, r.y + 28.0, r.w - 12.0, r.h - 34.0);
         if lines.is_empty() {
             ui.text(t("Nothing yet."), log.x + 6.0, log.y + 6.0, 13.0, MUTED, false);
         } else {
@@ -3118,12 +3255,28 @@ impl Hud {
         ui.button(Rect::new(sw - w - 14.0, cy - 18.0, w, 36.0), t("Stop watching"), true)
     }
 
-    fn draw_bottom_bar(&mut self, ui: &mut Ui, m: &mut Match) {
+    /// The cue's controls: the elevation and the spin (each opens its
+    /// panel), the fine aim, the power and the shot. In a bar at the
+    /// bottom, or on a phone in a column at each side of the table (see
+    /// [`columns_layout`]). Drawn in the bars' units (see [`bar_zoom`]).
+    fn draw_cue_controls(&mut self, ui: &mut Ui, m: &mut Match) {
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
-        let bar = Rect::new(0.0, sh - bottom_bar(), sw, bottom_bar());
-        draw_bar(bar, false);
-        ui.block(bar);
+        let side = columns();
+        let (bar, cols) = if side {
+            // From the top of the screen (the score is between them).
+            let left = Rect::new(0.0, 0.0, COLUMN_W, sh);
+            let right = Rect::new(sw - COLUMN_W, 0.0, COLUMN_W, sh);
+            // (Their ground is drawn with the top bar, under the rest.)
+            ui.block(left);
+            ui.block(right);
+            (Rect::new(0.0, sh, sw, 0.0), Some((left, right)))
+        } else {
+            let bar = Rect::new(0.0, sh - BOTTOM_BAR, sw, BOTTOM_BAR);
+            draw_bar(bar, false);
+            ui.block(bar);
+            (bar, None)
+        };
         // The game is over (the result panel has the way on), or no one here
         // holds a cue (a recorded game, the computer against itself): no
         // cue to set up.
@@ -3134,16 +3287,68 @@ impl Hud {
         }
         let my_turn = m.is_human_turn() && !self.paused;
 
-        // Cue settings on the left, the power bar in the middle and the shoot
-        // button on the right: the bar reads evenly from edge to edge.
         let gap = 8.0;
-        let bh = bar.h - 18.0;
-        let shoot = Rect::new(sw - 10.0 - bh * 1.15, bar.y + 9.0, bh * 1.15, bh);
-        // Narrow windows shrink the buttons before anything overlaps.
-        let bw = (sw * 0.075).clamp(62.0, 84.0);
         let pops = [Pop::Elevation, Pop::Spin];
-        let bx0 = 10.0;
-        let mut anchors = [0.0f32; 2];
+        let (toggles, fine, track, shoot) = if let Some((left, right)) = cols {
+            // The phone, as the thumbs play a shot. The left one sets it up:
+            // the fine aim at its foot, where the thumb rests (a wheel rolled
+            // sideways, the cue turning with it, its two arrows over it),
+            // and the power bar over them (up for more: no gesture of the
+            // one is the other's). The right one decides: the spin and the
+            // elevation where it reaches, the shot at its foot, the chat's
+            // dock between them. The fine aim and the shot are on opposite
+            // sides: no slip of a thumb takes a shot.
+            let pad = 12.0;
+            let inner = left.w - 2.0 * pad;
+            let fine_h = 36.0 + 6.0 + 46.0;
+            let fine = Rect::new(left.x + pad, left.y + left.h - pad - fine_h, inner, fine_h);
+            let tw = 44.0;
+            let track_top = PHONE_SLOT_Y + 30.0 + 16.0;
+            let track = Rect::new(
+                left.x + (left.w - tw) / 2.0,
+                track_top,
+                tw,
+                (fine.y - 22.0 - track_top).max(80.0),
+            );
+            let shoot = Rect::new(right.x + pad, right.y + right.h - pad - SHOOT_H, inner, SHOOT_H);
+            // The spin and the elevation side by side, halfway between the
+            // camera's buttons and the dock.
+            let (bw, bh) = ((inner - gap) / 2.0, 62.0);
+            let dock_y = shoot.y - 14.0 - DOCK_H;
+            let ty = 48.0 + ((dock_y - 14.0 - 48.0 - bh) / 2.0).max(8.0);
+            let toggles = [
+                Rect::new(right.x + pad + bw + gap, ty, bw, bh),
+                Rect::new(right.x + pad, ty, bw, bh),
+            ];
+            (toggles, fine, track, shoot)
+        } else {
+            // Cue settings on the left, the power bar in the middle and the
+            // shoot button on the right: the bar reads evenly from edge to
+            // edge.
+            let bh = bar.h - 18.0;
+            let shoot = Rect::new(sw - 10.0 - bh * 1.15, bar.y + 9.0, bh * 1.15, bh);
+            // Narrow windows shrink the buttons before anything overlaps.
+            let bw = (sw * 0.075).clamp(62.0, 84.0);
+            let bx0 = 10.0;
+            let toggles = [
+                Rect::new(bx0, bar.y + 9.0, bw, bh),
+                Rect::new(bx0 + bw + gap, bar.y + 9.0, bw, bh),
+            ];
+            // Fine aim right on the bar: one click on an arrow, one tiny step.
+            let fw = (sw * 0.17).clamp(150.0, 210.0);
+            let fine = Rect::new(bx0 + 2.0 * (bw + gap), bar.y + 9.0, fw, bh);
+            let left_end = fine.x + fine.w + gap;
+            // The power bar, centred in the space between.
+            let room = (shoot.x - 24.0) - (left_end + 24.0);
+            // Shorter than the room there is: a long bar made a small change
+            // of pace a long drag.
+            let tw = (room * 0.78).clamp(120.0, 400.0);
+            let px0 = left_end + 24.0 + (room - tw) / 2.0;
+            // Thicker for a finger, its knob too.
+            let th = if crate::touch::enabled() { 26.0 } else { 18.0 };
+            let track = Rect::new(px0, bar.y + (bar.h - th) / 2.0, tw, th);
+            (toggles, fine, track, shoot)
+        };
         // Not this player's turn: the cue settings stay in view, dimmed and
         // quiet, so nothing jumps when the turn comes back.
         let opacity = crate::paint::opacity();
@@ -3151,35 +3356,23 @@ impl Hud {
             crate::paint::set_opacity(opacity * 0.45);
             ui.suspend_input()
         });
-        let mut toggles = [Rect::new(0.0, 0.0, 0.0, 0.0); 2];
         for (k, pop) in pops.into_iter().enumerate() {
-            let r = Rect::new(bx0 + k as f32 * (bw + gap), bar.y + 9.0, bw, bh);
-            toggles[k] = r;
-            anchors[k] = r.x + r.w / 2.0;
+            let r = toggles[k];
             let open = self.popover == Some(pop);
             if ui.toggle(r, open) {
                 self.popover = if open { None } else { Some(pop) };
             }
             draw_pop_icon(ui, m, pop, r);
         }
-        // Fine aim right on the bar: one click on an arrow, one tiny step.
-        let fw = (sw * 0.17).clamp(150.0, 210.0);
-        let fine = Rect::new(bx0 + pops.len() as f32 * (bw + gap), bar.y + 9.0, fw, bh);
-        self.fine_aim_inline(ui, m, fine, my_turn);
+        if side {
+            self.fine_aim_phone(ui, m, fine, my_turn);
+        } else {
+            self.fine_aim_inline(ui, m, fine, my_turn);
+        }
         if let Some(saved) = idle {
             ui.resume_input(saved);
             crate::paint::set_opacity(opacity);
         }
-        let left_end = fine.x + fine.w + gap;
-        // The power bar, centred in the space between.
-        let room = (shoot.x - 24.0) - (left_end + 24.0);
-        // Shorter than the room there is: a long bar made a small change
-        // of pace a long drag.
-        let tw = (room * 0.78).clamp(120.0, 400.0);
-        let px0 = left_end + 24.0 + (room - tw) / 2.0;
-        // Thicker for a finger, its knob too.
-        let th = if crate::touch::enabled() { 26.0 } else { 18.0 };
-        let track = Rect::new(px0, bar.y + (bar.h - th) / 2.0, tw, th);
 
         // Every turn (a clock run out or a choice passes one too).
         let key = (m.games_played, m.game.shots_taken(), m.turns_begun);
@@ -3212,7 +3405,7 @@ impl Hud {
             draw_power_track(track, if m.aim.charging { m.aim.power } else { 0.0 }, false, false);
         }
         // Charging with the keyboard: what letting go does, and the way out.
-        if can_shoot && m.aim.charging && keys::down(Action::Shoot) {
+        if !side && can_shoot && m.aim.charging && keys::down(Action::Shoot) {
             let key = keys::current().short(Action::Shoot);
             let hint = crate::i18n::tw("Let go of {key} to shoot · Esc cancels", &[("key", &key)]);
             let w = ui.text_size(&hint, 13.0, false).x + 20.0;
@@ -3225,7 +3418,7 @@ impl Hud {
             let time = get_time() as f32;
             coach_mark(
                 ui,
-                vec2(sw / 2.0, bar.y - 70.0),
+                vec2(sw / 2.0, bar.y.min(sh) - 70.0),
                 t("Drag on the table to aim, or click a ball"),
                 None,
                 time,
@@ -3269,11 +3462,20 @@ impl Hud {
                 Pop::Elevation => 0,
                 Pop::Spin => 1,
             };
-            let x = crate::ui::clamp_soft(anchors[k] - w / 2.0, 10.0, sw - w - 10.0);
-            let r = Rect::new(x, bar.y - h - 8.0, w, h);
-            // Grows out of its button in the bar.
+            let b = toggles[k];
+            // Beside its button, over the table (the phone), or above it.
+            let (r, from) = if let Some((_, right)) = cols {
+                let x = right.x - 8.0 - w;
+                let y =
+                    crate::ui::clamp_soft(b.y + b.h / 2.0 - h / 2.0, top_bar() + 4.0, sh - h - 8.0);
+                (Rect::new(x, y, w, h), vec2(right.x, b.y + b.h / 2.0))
+            } else {
+                let x = crate::ui::clamp_soft(b.x + b.w / 2.0 - w / 2.0, 10.0, sw - w - 10.0);
+                (Rect::new(x, bar.y - h - 8.0, w, h), vec2(b.x + b.w / 2.0, bar.y))
+            };
+            // Grows out of its button.
             let key = crate::ui::motion::mix(crate::ui::motion::id("hud-pop"), k as u64);
-            let fx = ui.popover_in(key, vec2(anchors[k], bar.y));
+            let fx = ui.popover_in(key, from);
             ui.panel(r);
             match pop {
                 Pop::Spin => self.spin_panel(ui, m, r),
@@ -3291,17 +3493,31 @@ impl Hud {
     /// The power bar: drag (or click) to set the power. Shooting is a separate
     /// button, so the player can set everything up first.
     fn stroke(&mut self, ui: &mut Ui, m: &mut Match, track: Rect) {
-        let hit = Rect::new(track.x - 10.0, track.y - 14.0, track.w + 20.0, track.h + 28.0);
+        // Upright in the phone's column: empty at the bottom, full at the top.
+        let upright = track.h > track.w;
+        let hit = if upright {
+            Rect::new(track.x - 24.0, track.y - 12.0, track.w + 48.0, track.h + 24.0)
+        } else {
+            Rect::new(track.x - 10.0, track.y - 14.0, track.w + 20.0, track.h + 28.0)
+        };
         let drag = ui.drag_area(90, hit);
-        let pointed = |p: Vec2| ((p.x - track.x) / track.w).clamp(0.0, 1.0);
+        let pointed = |p: Vec2| {
+            if upright {
+                ((track.y + track.h - p.y) / track.h).clamp(0.0, 1.0)
+            } else {
+                ((p.x - track.x) / track.w).clamp(0.0, 1.0)
+            }
+        };
         let power = match drag {
-            // A touch screen: a drag moves the power by half the finger's
-            // movement, from where it was (the fingertip hides the knob and
-            // is less exact than a mouse: as fine as the mouse's wheel); a
-            // tap sets it where the bar was tapped, as a click does.
+            // A touch screen: a drag moves the power as far as the finger
+            // moves along the bar, from where it was (the fingertip hides
+            // the knob: no jump to where it lands); a tap sets it where the
+            // bar was tapped, as a click does.
             crate::ui::Drag::Held(p) if crate::touch::enabled() => {
                 let (start, power) = *self.power_from.get_or_insert((p, m.aim.power));
-                Some((power + (p.x - start.x) / track.w * 0.5).clamp(0.0, 1.0))
+                let moved =
+                    if upright { (start.y - p.y) / track.h } else { (p.x - start.x) / track.w };
+                Some((power + moved).clamp(0.0, 1.0))
             }
             crate::ui::Drag::Released(p) if crate::touch::enabled() => {
                 match self.power_from.take() {
@@ -3330,7 +3546,7 @@ impl Hud {
             }
         }
         draw_power_track(track, m.aim.power, hot, true);
-        if hot && !matches!(drag, crate::ui::Drag::Held(_)) {
+        if hot && !upright && !matches!(drag, crate::ui::Drag::Held(_)) {
             ui.overlay(move |ui| {
                 let hint = t("Drag to set the power");
                 let w = ui.text_size(hint, 13.0, false).x + 20.0;
@@ -3368,31 +3584,23 @@ impl Hud {
     /// step per click (holding doesn't repeat, but on a touch screen, which
     /// has no keys to hold); the dial in between can be dragged for slightly
     /// bigger moves.
-    fn fine_aim_inline(&mut self, ui: &mut Ui, m: &mut Match, r: Rect, enabled: bool) {
-        crate::ui::rrect(r, 8.0, Color::new(0.12, 0.08, 0.05, 1.0));
-        crate::ui::rrect_lines(r, 8.0, 1.2, crate::ui::BORDER);
-        let label = t("Fine aim");
-        let size = ui.fit(12.0, label, r.w - 16.0);
-        ui.text_centered(label, r.x + r.w / 2.0, r.y + r.h - size - 6.0, size, CREAM, true);
-        let row = Rect::new(r.x + 6.0, r.y + 6.0, r.w - 12.0, (r.h - size - 16.0).max(24.0));
-        let aw = row.h.min(34.0);
-        let step = 0.05f64.to_radians() * self.aim_sensitivity as f64;
-        let left = Rect::new(row.x, row.y, aw, row.h);
-        let right = Rect::new(row.x + row.w - aw, row.y, aw, row.h);
-        if ui.button(left, "◀", enabled) {
-            m.aim.yaw += step;
-        }
-        if ui.button(right, "▶", enabled) {
-            m.aim.yaw -= step;
-        }
-        // A touch screen has no keys to hold (A and D, and Shift for the
-        // finest): an arrow held down keeps turning the cue as they do,
-        // slowly at first (as with Shift), then faster the longer it's held.
+    /// A touch screen has no keys to hold (A and D, and Shift for the
+    /// finest): a fine-aim arrow held down keeps turning the cue as they
+    /// do, slowly at first (as with Shift), then faster the longer it's
+    /// held. `turn_more` turns as ◀ (and ▲) does.
+    fn arrows_held(
+        &mut self,
+        ui: &Ui,
+        m: &mut Match,
+        turn_more: Rect,
+        turn_less: Rect,
+        enabled: bool,
+    ) {
         let held = if !(enabled && crate::touch::enabled()) {
             0.0
-        } else if ui.holding(left) {
+        } else if ui.holding(turn_more) {
             1.0
-        } else if ui.holding(right) {
+        } else if ui.holding(turn_less) {
             -1.0
         } else {
             0.0
@@ -3408,7 +3616,43 @@ impl Hud {
                 m.aim.yaw += held * rate * get_frame_time() as f64;
             }
         }
-        let dial = Rect::new(left.x + aw + 4.0, row.y, row.w - 2.0 * aw - 8.0, row.h);
+    }
+
+    /// The fine aim at the foot of the phone's left column: a wide wheel
+    /// the thumb rolls sideways (the cue turns with it, as with the
+    /// desktop's strip), and over it an arrow each way (a tap, one tiny
+    /// step; held, they keep turning).
+    fn fine_aim_phone(&mut self, ui: &mut Ui, m: &mut Match, r: Rect, enabled: bool) {
+        let aw = (r.w - 6.0) / 2.0;
+        let left = Rect::new(r.x, r.y, aw, 36.0);
+        let right = Rect::new(r.x + aw + 6.0, r.y, aw, 36.0);
+        let step = 0.05f64.to_radians() * self.aim_sensitivity as f64;
+        if ui.button(left, "", enabled) {
+            m.aim.yaw += step;
+        }
+        if ui.button(right, "", enabled) {
+            m.aim.yaw -= step;
+        }
+        let ink = if enabled { CREAM } else { Color::new(CREAM.r, CREAM.g, CREAM.b, 0.35) };
+        for (b, sign) in [(left, -1.0f32), (right, 1.0)] {
+            let c = vec2(b.x + b.w / 2.0, b.y + b.h / 2.0);
+            let (w, h) = (b.h * 0.2, b.h * 0.24);
+            draw_triangle(
+                vec2(c.x + sign * w, c.y),
+                vec2(c.x - sign * w, c.y - h),
+                vec2(c.x - sign * w, c.y + h),
+                ink,
+            );
+        }
+        self.arrows_held(ui, m, left, right, enabled);
+        let wheel = Rect::new(r.x, r.y + 36.0 + 6.0, r.w, r.h - 36.0 - 6.0);
+        self.fine_wheel(ui, m, wheel, enabled);
+        m.aim.yaw = m.aim.yaw.rem_euclid(std::f64::consts::TAU);
+    }
+
+    /// The fine aim's wheel: dragged sideways, the cue turns (its ridges
+    /// roll by). True while the pointer is on it.
+    fn fine_wheel(&mut self, ui: &mut Ui, m: &mut Match, dial: Rect, enabled: bool) -> bool {
         let drag = if enabled { ui.drag_area(82, dial) } else { crate::ui::Drag::Idle };
         match drag {
             crate::ui::Drag::Held(p) => {
@@ -3448,7 +3692,29 @@ impl Hud {
         );
         let hot = matches!(drag, crate::ui::Drag::Held(_) | crate::ui::Drag::Hover);
         crate::ui::rrect_lines(dial, 6.0, 1.2, if hot { GOLD } else { crate::ui::BORDER });
-        if hot {
+        hot
+    }
+
+    fn fine_aim_inline(&mut self, ui: &mut Ui, m: &mut Match, r: Rect, enabled: bool) {
+        crate::ui::rrect(r, 8.0, Color::new(0.12, 0.08, 0.05, 1.0));
+        crate::ui::rrect_lines(r, 8.0, 1.2, crate::ui::BORDER);
+        let label = t("Fine aim");
+        let size = ui.fit(12.0, label, r.w - 16.0);
+        ui.text_centered(label, r.x + r.w / 2.0, r.y + r.h - size - 6.0, size, CREAM, true);
+        let row = Rect::new(r.x + 6.0, r.y + 6.0, r.w - 12.0, (r.h - size - 16.0).max(24.0));
+        let aw = row.h.min(34.0);
+        let step = 0.05f64.to_radians() * self.aim_sensitivity as f64;
+        let left = Rect::new(row.x, row.y, aw, row.h);
+        let right = Rect::new(row.x + row.w - aw, row.y, aw, row.h);
+        if ui.button(left, "◀", enabled) {
+            m.aim.yaw += step;
+        }
+        if ui.button(right, "▶", enabled) {
+            m.aim.yaw -= step;
+        }
+        self.arrows_held(ui, m, left, right, enabled);
+        let dial = Rect::new(left.x + aw + 4.0, row.y, row.w - 2.0 * aw - 8.0, row.h);
+        if self.fine_wheel(ui, m, dial, enabled) {
             ui.tooltip(t("Fine aim: click the arrows, or drag here"), r);
         }
         m.aim.yaw = m.aim.yaw.rem_euclid(std::f64::consts::TAU);
@@ -3606,7 +3872,15 @@ enum Pop {
 
 /// A small picture on each cue-setting button showing the current value.
 fn draw_pop_icon(ui: &mut Ui, m: &Match, pop: Pop, r: Rect) {
-    let c = vec2(r.x + r.w / 2.0, r.y + r.h / 2.0 - 7.0);
+    // A wide button (the phone's column): the picture at the left, a little
+    // smaller, its name beside it.
+    let wide = r.w > r.h * 1.6;
+    let c = if wide {
+        vec2(r.x + 26.0, r.y + r.h / 2.0)
+    } else {
+        vec2(r.x + r.w / 2.0, r.y + r.h / 2.0 - 7.0)
+    };
+    let fx = ui.push_fx(Vec2::ZERO, if wide { 0.72 } else { 1.0 }, c, 1.0);
     let label = match pop {
         Pop::Spin => {
             let rad = 15.0;
@@ -3634,11 +3908,21 @@ fn draw_pop_icon(ui: &mut Ui, m: &Match, pop: Pop, r: Rect) {
             t("Elevation")
         }
     };
-    let size = ui.fit(12.0, label, r.w - 8.0);
-    ui.text_centered(label, r.x + r.w / 2.0, r.y + r.h - size - 6.0, size, CREAM, true);
+    ui.pop_fx(fx);
+    if wide {
+        let x = r.x + 46.0;
+        let size = ui.fit(13.0, label, r.x + r.w - 6.0 - x);
+        ui.text(label, x, crate::ranking::text_y(r.y + r.h / 2.0, size), size, CREAM, true);
+    } else {
+        let size = ui.fit(12.0, label, r.w - 8.0);
+        ui.text_centered(label, r.x + r.w / 2.0, r.y + r.h - size - 6.0, size, CREAM, true);
+    }
 }
 
 fn draw_power_track(track: Rect, p: f32, hot: bool, enabled: bool) {
+    if track.h > track.w {
+        return draw_power_column(track, p, hot, enabled);
+    }
     let radius = track.h / 2.0;
     crate::ui::rrect(track, radius, Color::new(0.04, 0.03, 0.02, 1.0));
     // Ramp from green to red underneath, faint; bright where filled. Fine
@@ -3698,6 +3982,71 @@ fn draw_power_track(track: Rect, p: f32, hot: bool, enabled: bool) {
     // No number: the player judges the power by eye.
 }
 
+/// The power bar upright (the phone's left column): the ramp from green at
+/// the bottom to red at the top, filled up to the power, and the knob.
+fn draw_power_column(track: Rect, p: f32, hot: bool, enabled: bool) {
+    let radius = track.w / 2.0;
+    crate::ui::rrect(track, radius, Color::new(0.04, 0.03, 0.02, 1.0));
+    let inner = Rect::new(track.x + 6.0, track.y + 5.0, track.w - 12.0, track.h - 10.0);
+    let round = inner.w / 2.0;
+    // Fine slices: the round ends without steps.
+    let slices = (inner.h * 2.0).ceil().max(1.0) as usize;
+    for k in 0..slices {
+        // From the bottom up.
+        let t0 = k as f32 / slices as f32;
+        let t1 = (k + 1) as f32 / slices as f32;
+        let mid = (t0 + t1) / 2.0;
+        let color = if mid < 0.5 {
+            Color::new(0.25 + 1.3 * mid, 0.85, 0.3, 1.0)
+        } else {
+            Color::new(0.95, 0.85 - 1.2 * (mid - 0.5), 0.25, 1.0)
+        };
+        let a = if t0 < p {
+            1.0
+        } else if enabled {
+            0.22
+        } else {
+            0.1
+        };
+        let top = if t0 < p { t1.min(p.max(t0)) } else { t1 };
+        let y1 = inner.y + inner.h - t0 * inner.h;
+        let y0 = inner.y + inner.h - top * inner.h;
+        let from_end = (mid * inner.h).min((1.0 - mid) * inner.h);
+        let half = if from_end < round {
+            (round * round - (round - from_end) * (round - from_end)).max(0.0).sqrt()
+        } else {
+            round
+        };
+        draw_rectangle(
+            inner.x + round - half,
+            y0,
+            2.0 * half,
+            (y1 - y0).max(0.0),
+            Color::new(color.r, color.g, color.b, a),
+        );
+    }
+    crate::ui::rrect_lines(track, radius, 1.2, if hot { GOLD } else { crate::ui::BORDER });
+    let kx = track.x + track.w / 2.0;
+    let ky = track.y + track.h - 4.0 - p * (track.h - 8.0);
+    let kr = track.w * 0.42;
+    draw_circle(kx, ky + 1.5, kr + 1.0, Color::new(0.0, 0.0, 0.0, 0.35));
+    draw_circle(
+        kx,
+        ky,
+        kr,
+        if enabled { Color::new(0.93, 0.92, 0.88, 1.0) } else { Color::new(0.5, 0.48, 0.45, 1.0) },
+    );
+    draw_circle(kx - kr * 0.3, ky - kr * 0.3, kr / 3.0, Color::new(1.0, 1.0, 1.0, 0.7));
+}
+
+/// One of the phone's columns at the sides of the table (see
+/// [`columns_layout`]): the bar's ground, its edge on the table's side.
+fn draw_column(r: Rect, left: bool) {
+    draw_rectangle(r.x, r.y, r.w, r.h, Color::new(0.045, 0.03, 0.02, 0.94));
+    let edge = if left { r.x + r.w - 1.0 } else { r.x };
+    draw_line(edge, r.y, edge, r.y + r.h, 1.5, Color::new(0.45, 0.31, 0.16, 0.9));
+}
+
 /// A full-width bar at the top or bottom of the screen.
 fn draw_bar(r: Rect, top: bool) {
     draw_rectangle(r.x, r.y, r.w, r.h, Color::new(0.045, 0.03, 0.02, 0.94));
@@ -3729,14 +4078,49 @@ impl TopButton {
     }
 }
 
+/// How wide each column of the phone's layout is (see [`columns_layout`]),
+/// in the bars' units.
+const COLUMN_W: f32 = 140.0;
+
+thread_local! {
+    /// The phone's layout is the one drawn this frame (see
+    /// [`columns_layout`]; set by [`Hud::draw`]).
+    static COLUMNS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// The table on a phone held sideways: the cue's controls in a column at
+/// each side of the table, where the thumbs are (the elevation, the spin
+/// and the power on the left, the fine aim and the shot on the right),
+/// and the table between them as large as the screen lets it be. Only
+/// with a cue to set up: a spectator and a recorded game keep the bar at
+/// the bottom.
+pub fn columns_layout(m: &Match) -> bool {
+    crate::touch::enabled()
+        && screen_width() >= 1.7 * screen_height()
+        && !m.is_spectating()
+        && m.video.is_none()
+}
+
+/// The phone's layout is the one being drawn (see [`columns_layout`]).
+fn columns() -> bool {
+    COLUMNS.with(std::cell::Cell::get)
+}
+
 /// How much larger the bars at the table are drawn (the score and the
-/// menu's buttons above, the cue's settings, the power and the shot
-/// below): on a phone, as large as a fingertip needs (an interface unit of
-/// about 0.2 mm: their buttons 6 to 12 mm), as long as the table keeps
-/// about two thirds of the screen's height and the top bar 800 units of
-/// width for the score and its buttons. 1 on a desktop, and wherever the
-/// screen's density is unknown.
+/// menu's buttons above, the cue's settings, the power and the shot below
+/// or at the sides): on a phone, as large as a fingertip needs (an
+/// interface unit of about 0.2 mm: their buttons 6 to 12 mm), as long as
+/// the table keeps most of the screen (two thirds of its height under the
+/// bars; between the columns, almost two thirds of its width, the top bar
+/// a fifth of its height) and the top bar 800 units of width for the
+/// score and its buttons. 1 on a desktop, and wherever the screen's
+/// density is unknown.
 fn bar_zoom() -> f32 {
+    bar_zoom_for(columns())
+}
+
+/// [`bar_zoom`] with the phone's columns or without.
+fn bar_zoom_for(columns: bool) -> f32 {
     const UNIT_MM: f32 = 0.2;
     let Some(k) = crate::touch::px_per_mm().filter(|_| crate::touch::enabled()) else {
         return 1.0;
@@ -3744,9 +4128,13 @@ fn bar_zoom() -> f32 {
     let scale = crate::ui::ui_scale().max(0.01);
     let (w, h) = (screen_width() / scale, screen_height() / scale);
     let want = UNIT_MM * k / scale;
-    let tall = 0.35 * h / (TOP_BAR + BOTTOM_BAR);
     let wide = w / 800.0;
-    want.min(tall).min(wide).clamp(1.0, 1.6)
+    let fits = if columns {
+        (0.18 * h / TOP_BAR).min(0.36 * w / (2.0 * COLUMN_W))
+    } else {
+        0.35 * h / (TOP_BAR + BOTTOM_BAR)
+    };
+    want.min(wide).min(fits).clamp(1.0, 1.6)
 }
 
 /// How much larger a panel `h` units tall that opens over the table (the
@@ -3759,19 +4147,74 @@ fn panel_zoom(h: f32) -> f32 {
 /// The top bar's height, in the units things are drawn in now: as designed
 /// inside the bars (see [`Ui::zoom_begin`]), larger around them on a phone.
 fn top_bar() -> f32 {
-    TOP_BAR * bar_zoom() / crate::ui::zoom()
+    let h = if columns() { TOP_BAR + STATUS_H } else { TOP_BAR };
+    h * bar_zoom() / crate::ui::zoom()
 }
 
-/// The bottom bar's height (see [`top_bar`]).
+/// The line under the phone's score: whose turn it is (see
+/// [`columns_layout`]).
+const STATUS_H: f32 = 16.0;
+
+/// Where the phone's left column has room under the menu (the rated
+/// badge online, the shot taken back in free practice): in the bars' units.
+const PHONE_SLOT_Y: f32 = 54.0;
+
+/// The bottom bar's height (see [`top_bar`]): none in the phone's layout.
 fn bottom_bar() -> f32 {
-    BOTTOM_BAR * bar_zoom() / crate::ui::zoom()
+    if columns() { 0.0 } else { BOTTOM_BAR * bar_zoom() / crate::ui::zoom() }
 }
 
-/// The bars' heights on the screen (pixels): the table is framed between
-/// them (see `crate::camera`).
-pub fn bars_px() -> (f32, f32) {
-    let k = crate::ui::ui_scale() * bar_zoom();
-    (TOP_BAR * k, BOTTOM_BAR * k)
+/// How wide each of the phone's columns is (see [`top_bar`]): none
+/// elsewhere.
+fn side_w() -> f32 {
+    if columns() { COLUMN_W * bar_zoom() / crate::ui::zoom() } else { 0.0 }
+}
+
+/// How tall the phone's dock is (see [`dock`]), in the bars' units.
+const DOCK_H: f32 = 40.0;
+
+/// The phone's dock in the right column, between the fine aim and the
+/// shot: the chat's button with the reactions and the quick phrases, or
+/// the history's (see [`columns_layout`]). None elsewhere. In the units
+/// things are drawn in now.
+fn dock() -> Option<Rect> {
+    columns().then(|| {
+        let k = bar_zoom() / crate::ui::zoom();
+        Rect::new(
+            crate::ui::vw() - (COLUMN_W - 12.0) * k,
+            crate::ui::vh() - (12.0 + SHOOT_H + 14.0 + DOCK_H) * k,
+            (COLUMN_W - 24.0) * k,
+            DOCK_H * k,
+        )
+    })
+}
+
+/// How tall the phone's shot button is (the foot of the right column).
+const SHOOT_H: f32 = 76.0;
+
+/// Where the chat (or the history) opens: by the dock it opens from on a
+/// phone, at the right of the table; else at the table's left.
+fn chat_x() -> f32 {
+    if columns() { crate::ui::vw() - side_w() - 12.0 - chat_w() } else { table_left() }
+}
+
+/// Where what lies at the left of the table goes (the rated badge, the
+/// chat, the history): past the phone's left column.
+fn table_left() -> f32 {
+    side_w() + 12.0
+}
+
+/// What the bars and the columns take of the screen (pixels: the top bar,
+/// the bottom bar, each column): the table is framed in the rest (see
+/// `crate::camera`).
+pub fn frame_px(m: &Match) -> (f32, f32, f32) {
+    let columns = columns_layout(m);
+    let k = crate::ui::ui_scale() * bar_zoom_for(columns);
+    if columns {
+        ((TOP_BAR + STATUS_H) * k, 0.0, COLUMN_W * k)
+    } else {
+        (TOP_BAR * k, BOTTOM_BAR * k, 0.0)
+    }
 }
 /// Where the power bar starts on the break.
 const BREAK_POWER: f32 = 0.9;
@@ -3841,7 +4284,9 @@ fn shoot_button(ui: &mut Ui, r: Rect, enabled: bool) -> bool {
         Color::new(1.0, 1.0, 1.0, 0.85 * a),
     );
     // Pressed on the button too: a power drag let go over it is no shot.
-    let clicked = enabled && ui.activated(r, hover);
+    // On a touch screen only a press on the button itself, let go on it:
+    // a near miss (a finger on the way to something else) never shoots.
+    let clicked = enabled && ui.activated(r, hover) && (!crate::touch::enabled() || ui.began_on(r));
     if hover {
         ui.overlay(move |ui| {
             let label = t("Shoot!");

@@ -103,6 +103,7 @@ just now	právě teď
 yesterday	včera
 {n} days ago	před {n} dny
 Game history	Průběh hry
+History	Průběh
 Nothing yet.	Zatím nic.
 Fine aim: click the arrows, or drag here	Jemné míření: klikej na šipky, nebo táhni tady
 {n} watching	Diváci: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Přes dva mantinely do rohu. P
 Fifteen in a row	Patnáct v řadě
 Fifteen different pots, one after another: a miss ends the session.	Patnáct různých koulí, jedna po druhé: chyba sérii ukončí.
 Take back the shot (Z)	Vrátit šťouch (Z)
+Take back the shot	Vrátit šťouch
 Shot taken back.	Šťouch vrácen.
 Solids	Plné
 Stripes	Půlené

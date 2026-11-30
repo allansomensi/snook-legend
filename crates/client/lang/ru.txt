@@ -103,6 +103,7 @@ just now	только что
 yesterday	вчера
 {n} days ago	{n} дн. назад
 Game history	История партии
+History	История
 Nothing yet.	Пока ничего.
 Fine aim: click the arrows, or drag here	Точный прицел: нажимайте стрелки или тяните здесь
 {n} watching	Зрители: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	От двух бортов в 
 Fifteen in a row	Пятнадцать подряд
 Fifteen different pots, one after another: a miss ends the session.	Пятнадцать разных ударов один за другим: промах завершает сессию.
 Take back the shot (Z)	Отменить удар (Z)
+Take back the shot	Отменить удар
 Shot taken back.	Удар отменён.
 Solids	Сплошные
 Stripes	Полосатые

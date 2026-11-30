@@ -103,6 +103,7 @@ just now	przed chwilą
 yesterday	wczoraj
 {n} days ago	{n} dni temu
 Game history	Historia partii
+History	Historia
 Nothing yet.	Na razie nic.
 Fine aim: click the arrows, or drag here	Precyzyjne celowanie: klikaj strzałki lub przeciągnij tutaj
 {n} watching	Oglądający: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Od dwóch band do narożnej ł
 Fifteen in a row	Piętnaście z rzędu
 Fifteen different pots, one after another: a miss ends the session.	Piętnaście różnych wbić, jedno po drugim: pudło kończy sesję.
 Take back the shot (Z)	Cofnij uderzenie (Z)
+Take back the shot	Cofnij uderzenie
 Shot taken back.	Uderzenie cofnięte.
 Solids	Pełne
 Stripes	Połówki

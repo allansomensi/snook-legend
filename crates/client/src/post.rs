@@ -107,6 +107,21 @@ fn material(fragment: &str, uniforms: Vec<UniformDesc>, textures: Vec<String>) -
     .ok()
 }
 
+/// The most samples the graphics card takes in a picture of its own (asked
+/// once): a phone's often take 4, and asking for 8 left Ultra's scene
+/// black there. 1 where it can't say (no multisampled pictures at all).
+pub fn max_samples() -> i32 {
+    static MAX: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
+    *MAX.get_or_init(|| {
+        /// GL_MAX_SAMPLES (OpenGL 3, OpenGL ES 3).
+        const MAX_SAMPLES: u32 = 0x8D57;
+        let mut v: miniquad::gl::GLint = 0;
+        // SAFETY: a query of the context the game draws with, on its thread.
+        unsafe { miniquad::gl::glGetIntegerv(MAX_SAMPLES, &mut v) };
+        v.max(1)
+    })
+}
+
 fn target(w: u32, h: u32, samples: i32, depth: bool) -> RenderTarget {
     let rt =
         render_target_ex(w.max(1), h.max(1), RenderTargetParams { sample_count: samples, depth });

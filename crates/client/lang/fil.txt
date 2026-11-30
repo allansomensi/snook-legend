@@ -103,6 +103,7 @@ just now	kanina lang
 yesterday	kahapon
 {n} days ago	{n} araw ang nakalipas
 Game history	History ng laro
+History	History
 Nothing yet.	Wala pa.
 Fine aim: click the arrows, or drag here	Pinong asinta: i-click ang mga arrow, o mag-drag dito
 {n} watching	{n} nanonood
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Sa dalawang cushion at papasok
 Fifteen in a row	Labinlimang sunod-sunod
 Fifteen different pots, one after another: a miss ends the session.	Labinlimang magkakaibang tira, sunod-sunod: tapos ang session sa isang mintis.
 Take back the shot (Z)	Bawiin ang tira (Z)
+Take back the shot	Bawiin ang tira
 Shot taken back.	Binawi ang tira.
 Solids	Solids
 Stripes	Stripes

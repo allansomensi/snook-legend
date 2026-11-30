@@ -103,6 +103,7 @@ just now	щойно
 yesterday	вчора
 {n} days ago	{n} дн. тому
 Game history	Історія партії
+History	Історія
 Nothing yet.	Поки нічого.
 Fine aim: click the arrows, or drag here	Точне прицілювання: клацайте стрілки або тягніть тут
 {n} watching	Глядачі: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Від двох бортів �
 Fifteen in a row	П’ятнадцять поспіль
 Fifteen different pots, one after another: a miss ends the session.	П’ятнадцять різних ударів поспіль: промах завершує сесію.
 Take back the shot (Z)	Скасувати удар (Z)
+Take back the shot	Скасувати удар
 Shot taken back.	Удар скасовано.
 Solids	Суцільні
 Stripes	Смугасті

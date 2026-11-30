@@ -103,6 +103,7 @@ just now	hace un momento
 yesterday	ayer
 {n} days ago	hace {n} días
 Game history	Historial de la partida
+History	Historial
 Nothing yet.	Nada todavía.
 Fine aim: click the arrows, or drag here	Puntería fina: pulsa las flechas o arrastra aquí
 {n} watching	{n} viendo
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	A dos bandas hasta la tronera 
 Fifteen in a row	Quince seguidas
 Fifteen different pots, one after another: a miss ends the session.	Quince tiros distintos, uno tras otro: un fallo termina la sesión.
 Take back the shot (Z)	Deshacer el tiro (Z)
+Take back the shot	Deshacer el tiro
 Shot taken back.	Tiro deshecho.
 Solids	Lisas
 Stripes	Rayadas

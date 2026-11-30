@@ -103,6 +103,7 @@ just now	এইমাত্র
 yesterday	গতকাল
 {n} days ago	{n} দিন আগে
 Game history	গেমের ইতিহাস
+History	ইতিহাস
 Nothing yet.	এখনও কিছু নেই।
 Fine aim: click the arrows, or drag here	সূক্ষ্ম নিশানা: তীরে ক্লিক করুন বা এখানে টানুন
 {n} watching	{n} জন দেখছেন
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	দুই কুশনে ল�
 Fifteen in a row	টানা পনেরো
 Fifteen different pots, one after another: a miss ends the session.	একের পর এক পনেরোটি ভিন্ন শট: একটি মিসেই সেশন শেষ।
 Take back the shot (Z)	শট ফিরিয়ে নিন (Z)
+Take back the shot	শট ফিরিয়ে নিন
 Shot taken back.	শট ফিরিয়ে নেওয়া হয়েছে।
 Solids	সলিড
 Stripes	স্ট্রাইপ

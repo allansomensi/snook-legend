@@ -492,14 +492,15 @@ impl CameraRig {
                         // The space between the top and bottom bars of the HUD.
                         let (sw, sh) = (screen_width().max(1.0), screen_height().max(1.0));
                         let k = crate::ui::ui_scale();
-                        let (top_px, bottom_px) = crate::hud::bars_px();
+                        let (top_px, bottom_px, columns_px) = crate::hud::frame_px(m);
                         let free = (sh - top_px - bottom_px).max(100.0) / sh;
                         let tan = (TOP_FOV / 2.0).tan();
                         let aspect = sw / sh;
                         let fit = (table_half().y + 0.03) / (tan * free);
                         // Room at each side for the zoom bar (it sat on
-                        // the rail in a narrow window).
-                        let side_px = 44.0 * k;
+                        // the rail in a narrow window), or the phone's
+                        // columns of controls.
+                        let side_px = (44.0 * k).max(columns_px);
                         let free_w = ((sw - 2.0 * side_px) / sw).max(0.5);
                         let fit = fit.max((table_half().x + 0.02) / (tan * aspect * free_w));
                         let zoom = (self.distance / FIXED_DISTANCE).clamp(0.25, 1.3);

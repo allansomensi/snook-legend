@@ -103,6 +103,7 @@ just now	agora há pouco
 yesterday	ontem
 {n} days ago	há {n} dias
 Game history	Histórico da partida
+History	Histórico
 Nothing yet.	Nada ainda.
 Fine aim: click the arrows, or drag here	Mira fina: clique nas setas ou arraste aqui
 {n} watching	{n} assistindo
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Com duas tabelas até a caçap
 Fifteen in a row	Quinze seguidas
 Fifteen different pots, one after another: a miss ends the session.	Quinze bolas diferentes, uma após a outra: um erro encerra a sessão.
 Take back the shot (Z)	Desfazer a tacada (Z)
+Take back the shot	Desfazer a tacada
 Shot taken back.	Tacada desfeita.
 Solids	Lisas
 Stripes	Listradas

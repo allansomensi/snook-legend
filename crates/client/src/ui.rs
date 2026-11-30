@@ -3043,6 +3043,13 @@ impl Ui {
         by_key || (hover && self.released && self.hit(r, self.press_at))
     }
 
+    /// The press being let go of began on `r` itself, not on the
+    /// fingertip's margin around it (see [`Ui::hit`]): what must never be
+    /// pressed by a near miss (the shot) asks it too.
+    pub fn began_on(&self, r: Rect) -> bool {
+        r.contains(self.press_at)
+    }
+
     /// Over a text field, the pointer is the text cursor.
     fn text_cursor(&self, r: Rect) {
         if r.contains(self.mouse) && self.active.is_none() {

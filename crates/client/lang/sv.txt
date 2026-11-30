@@ -103,6 +103,7 @@ just now	nyss
 yesterday	i går
 {n} days ago	för {n} dagar sedan
 Game history	Partihistorik
+History	Historik
 Nothing yet.	Inget än.
 Fine aim: click the arrows, or drag here	Finsikte: klicka på pilarna eller dra här
 {n} watching	{n} tittar
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Via två vallar och i hörnet.
 Fifteen in a row	Femton i rad
 Fifteen different pots, one after another: a miss ends the session.	Femton olika stötar, den ena efter den andra: en miss avslutar omgången.
 Take back the shot (Z)	Ångra stöten (Z)
+Take back the shot	Ångra stöten
 Shot taken back.	Stöten ångrad.
 Solids	Hela
 Stripes	Halva

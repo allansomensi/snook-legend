@@ -361,10 +361,10 @@ fn clock_ring(ui: &Ui, m: &Match, face: Vec2) {
 
 /// The shot clock where it reads at a glance: the seconds left in a tag
 /// hanging under the player's box (red and larger for the last ten).
-pub fn clock_tag(ui: &Ui, m: &Match, board: &Board) {
-    let Some((left, total)) = running_clock(m) else { return };
+pub fn clock_tag(ui: &Ui, m: &Match, board: &Board) -> Option<Rect> {
+    let (left, total) = running_clock(m)?;
     if matches!(m.phase, Phase::GameOver) {
-        return;
+        return None;
     }
     let seat = m.game.current_player().min(1);
     let r = board.avatars[seat];
@@ -395,6 +395,7 @@ pub fn clock_tag(ui: &Ui, m: &Match, board: &Board) {
     let tc = if urgent { CREAM } else { color };
     crate::icons::draw(Icon::Clock, vec2(tag.x + 13.0, tag.y + h / 2.0), size, tc);
     ui.text(&text, tag.x + 23.0, crate::ranking::text_y(tag.y + h / 2.0, size), size, tc, true);
+    Some(tag)
 }
 
 /// The last ten seconds of this player's own turn: a red glow beating

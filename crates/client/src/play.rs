@@ -277,7 +277,11 @@ impl Controls {
                 }
                 Gesture::Zoom if (g.spread - 1.0).abs() > 0.0005 => {
                     rig.tv_paused = true;
-                    rig.zoom(1.0 / g.spread, None);
+                    // Towards the point between the fingers, as the wheel
+                    // zooms towards the pointer.
+                    let toward =
+                        pointer_at_height(cam, g.middle, TABLE_HEIGHT).map(|p| surface(p, 0.0));
+                    rig.zoom(1.0 / g.spread, toward);
                 }
                 _ => {}
             }

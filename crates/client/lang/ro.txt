@@ -103,6 +103,7 @@ just now	adineauri
 yesterday	ieri
 {n} days ago	acum {n} zile
 Game history	Istoricul partidei
+History	Istoric
 Nothing yet.	Nimic deocamdată.
 Fine aim: click the arrows, or drag here	Țintire fină: apasă săgețile sau trage aici
 {n} watching	Spectatori: {n}
@@ -1547,6 +1548,7 @@ Off two cushions and into the corner. Five tries.	Din două mante în buzunarul 
 Fifteen in a row	Cincisprezece la rând
 Fifteen different pots, one after another: a miss ends the session.	Cincisprezece lovituri diferite, una după alta: o ratare încheie sesiunea.
 Take back the shot (Z)	Anulează lovitura (Z)
+Take back the shot	Anulează lovitura
 Shot taken back.	Lovitură anulată.
 Solids	Pline
 Stripes	Dungate

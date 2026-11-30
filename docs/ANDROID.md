@@ -266,7 +266,13 @@ As **novidades** de cada versão na Play você escreve no Console ao lançar
   cantos).
 - **Arte de destaque** (1024×500): `store-art/play/feature-graphic.png`.
 - **Capturas de tela**: `store-art/play/screenshots/<língua>/` (1920×1080,
-  tiradas do jogo no modo toque).
+  em português, inglês e espanhol; para outra língua, use as em inglês).
+  Tiradas do jogo no modo toque, contra o servidor de exemplo do
+  `tools/screens.py`:
+
+  ```bash
+  SNOOK_LEGEND_TOUCH=1 python3 tools/screens.py --out /tmp/play --langs pt-BR,en,es --sizes 1920x1080 --only match-3d,match-8ball,setup-free,lounge-players,profile-rating,ranking
+  ```
 - **Textos**: `store-listing/play/<língua>.md` (título até 30 caracteres,
   descrição curta até 80, descrição completa até 4000).
 - **Categoria**: Jogos → Esportes. **Tags**: sinuca, bilhar, multijogador.

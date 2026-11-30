@@ -271,8 +271,10 @@ envie o `.aab`. Aceite o Play App Signing quando ele perguntar.
 - **Segurança dos dados**: preencha conforme a política de privacidade. Em
   resumo, o que o servidor do jogo guarda: o nome de usuário e o e-mail de
   recuperação (opcional) da conta, as partidas, a classificação, as
-  mensagens do chat e privadas, as denúncias, e o endereço IP (segurança e
-  limites de uso); tudo **criptografado em trânsito** (wss/https), nada
+  mensagens do chat e privadas, as denúncias, o endereço IP (segurança e
+  limites de uso) e o aparelho em que o jogo roda (sistema, loja de onde
+  veio, versão e processador, para as estatísticas da equipe; nenhum
+  identificador do aparelho); tudo **criptografado em trânsito** (wss/https), nada
   vendido nem compartilhado para publicidade, e o jogador pode pedir a
   exclusão da conta pelo contato da política. O app não coleta localização,
   contatos, fotos nem identificadores de publicidade.

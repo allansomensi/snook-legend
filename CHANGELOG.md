@@ -1,5 +1,33 @@
 # Changelog
 
+## Not released yet
+
+Larger at the table on a phone, and a profile's numbers that no longer
+run into one another. The same protocol: no change to the server.
+
+### Phones
+- **The table's bars, larger**: on a phone the score and the menu's
+  buttons above, and the cue's settings, the power bar and the shot below,
+  are drawn as large as a fingertip needs (by the screen's density: an
+  interface unit of about 0.2 mm, its buttons 6 to 12 mm), as long as the
+  table keeps about two thirds of the screen's height; the table is framed
+  between them. The panels that open over the table go with them as far
+  as they fit: the elevation and the spin, the menu, the list of controls,
+  the replay's controls and the chat.
+- **For a finger**: the top bar's buttons taller (38 units, not 30) and
+  the power bar thicker, its knob larger, on a touch screen.
+- **A profile's Numbers** on a short screen: the six numbers three in a
+  row, never squeezed (their text ran into one another under the cue's
+  card), and the pane scrolls when it is taller than the room.
+
+### Fixed
+- **The score's rails**: a rail shorter than eight balls (a narrow window)
+  drew its places past its ends, under the players' cards; its balls are
+  smaller now and stay on it.
+- **Online, in a narrow window**, the rules' badge ran into the first
+  player's card: the history's button was left out when the score made
+  room for the buttons.
+
 ## 0.14.0 (protocol 27)
 
 The game on Android, for Google Play: the same game, made for touch

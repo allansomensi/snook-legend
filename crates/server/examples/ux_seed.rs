@@ -106,6 +106,11 @@ async fn main() {
     // Ana: coins, VIP, XP, a status, an avatar.
     store.credit(ana, 12_450, "staff", None, t0).await.unwrap();
     store.set_vip(ana, t0 + 86_400 * 21, true).await.unwrap();
+    // Her cue's record (the profile's Numbers, its cue card).
+    let cue = snook_legend_proto::shop::Category::Cue.default_item();
+    for g in 0..24u32 {
+        store.add_cue_game(ana, cue, g % 3 != 1, 4 + g % 4).await.unwrap();
+    }
     store.add_xp(ana, 18_400).await.unwrap();
     store.set_status_message(ana, "Training for the cup 🎱").await.unwrap();
     // Shot analyses (the profile's Analysis, VIP): Ana's with her weeks,
@@ -210,7 +215,18 @@ async fn main() {
             break_win: false,
             ended_at: t0 - (36 - g as i64) * 7_200,
             replay: None,
-            stats: Default::default(),
+            // Her numbers (the profile's Numbers).
+            stats: [
+                snook_legend_core::stats::ShotStats {
+                    shots: 20 + g % 17,
+                    potting_shots: 7 + g % 5,
+                    balls: 8 + g % 6,
+                    fouls: g % 3,
+                    best_run: 2 + g % 6,
+                    ..Default::default()
+                },
+                Default::default(),
+            ],
             abandoned: None,
             room: None,
             counts: true,

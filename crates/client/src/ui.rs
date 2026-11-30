@@ -386,12 +386,25 @@ pub fn short_page() -> bool {
     vh() < 600.0
 }
 
+/// What [`Ui::zoom_begin`] changed, to put back with [`Ui::zoom_end`].
+#[must_use = "give it back to Ui::zoom_end"]
+pub struct Zoom(Option<(motion::Fx, f32)>);
+
 thread_local! {
     /// How much larger the page being drawn is (see [`Ui::page`]).
     static ZOOM: std::cell::Cell<f32> = const { std::cell::Cell::new(1.0) };
 }
 
-fn zoom() -> f32 {
+/// Where `p` (in the units things are drawn in now) is on the screen, in
+/// interface units: where what [`Ui::overlay`] draws after everything
+/// goes for it.
+pub fn on_screen(p: Vec2) -> Vec2 {
+    motion::xf().point(p)
+}
+
+/// How much larger what is being drawn now is (see [`Ui::zoom_begin`]):
+/// 1 but on a phone's dense pages and its bars at the table.
+pub fn zoom() -> f32 {
     ZOOM.with(std::cell::Cell::get)
 }
 
@@ -3116,16 +3129,32 @@ impl Ui {
     /// page's code needs nothing of its own: [`vw`] and [`vh`] give it the
     /// smaller screen, and the pointer, the clips and the fields follow.
     pub fn page<R>(&mut self, height: f32, f: impl FnOnce(&mut Ui) -> R) -> R {
-        let z = crate::touch::page_zoom(height);
+        let zoom = self.zoom_begin(crate::touch::page_zoom(height));
+        let out = f(self);
+        self.zoom_end(zoom);
+        out
+    }
+
+    /// What follows is drawn `z` times larger, from the top left corner,
+    /// until [`Ui::zoom_end`]: laid out on a screen as much smaller ([`vw`]
+    /// and [`vh`]), its text rasterized sharp, the pointer, the clips and
+    /// the fields following (the bars at the table on a phone, see
+    /// `crate::hud`; a dense page, see [`Ui::page`]).
+    pub fn zoom_begin(&mut self, z: f32) -> Zoom {
         if (z - 1.0).abs() < 1.0e-3 {
-            return f(self);
+            return Zoom(None);
         }
         let fx = self.push_fx(Vec2::ZERO, z, Vec2::ZERO, 1.0);
         let outer = ZOOM.with(|c| c.replace(c.get() * z));
-        let out = f(self);
-        ZOOM.with(|c| c.set(outer));
-        self.pop_fx(fx);
-        out
+        Zoom(Some((fx, outer)))
+    }
+
+    /// Ends what [`Ui::zoom_begin`] began.
+    pub fn zoom_end(&mut self, zoom: Zoom) {
+        if let Some((fx, outer)) = zoom.0 {
+            ZOOM.with(|c| c.set(outer));
+            self.pop_fx(fx);
+        }
     }
 
     /// A row of joined toggle buttons; returns the index clicked.

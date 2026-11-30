@@ -352,7 +352,7 @@ fn draw_status(ui: &Ui, status: &str, x: f32, width: f32) {
         None => wrapped(head, 14.0, CREAM, false, 2),
     }
     let height: f32 = lines.iter().map(|l| l.1 + 4.0).sum::<f32>() - 4.0;
-    let mut y = (TOP_BAR - height) / 2.0 - 1.0;
+    let mut y = (top_bar() - height) / 2.0 - 1.0;
     for (line, size, color, bold) in &lines {
         ui.text(line, x, y, *size, *color, *bold);
         y += size + 4.0;
@@ -559,24 +559,31 @@ impl Hud {
                 m.start_replay();
             }
         }
+        // The bars are drawn larger on a phone (see bar_zoom), laid out on
+        // a screen as much narrower.
+        let bars = ui.zoom_begin(bar_zoom());
+        let (sw_screen, sw) = (sw, crate::ui::vw());
         // Top bar: menu and camera on the left, the players in the middle.
         // All of it is the interface's: a click on it (between its buttons,
         // on the names) never aims the cue under it.
-        draw_bar(Rect::new(0.0, 0.0, sw, TOP_BAR), true);
-        ui.block(Rect::new(0.0, 0.0, sw, TOP_BAR));
-        // The score panel centred, but never under the buttons on the left.
-        // (Three icons offline and in daily games: the history's too.)
-        let icons = if !m.is_online() || crate::correspondence::is_corr(m) { 3.0 } else { 2.0 };
+        draw_bar(Rect::new(0.0, 0.0, sw, top_bar()), true);
+        ui.block(Rect::new(0.0, 0.0, sw, top_bar()));
+        // The score panel centred, but never under the buttons on the left:
+        // the camera, the replay and the history.
+        let icons = 3.0;
         // The rules of the game, in a badge after the buttons (not in a
         // drill or the daily challenge, which set their own tables).
         let badge = (m.drill.is_none() && m.daily.is_none()).then(|| {
             let rules = m.game.rules();
             let online = self.rule_players.map(|p| *p.get(rules));
-            (rules, online, crate::rulesui::badge_w(ui, 30.0, rules, online))
+            (rules, online, crate::rulesui::badge_w(ui, TOP_BUTTON.h(), rules, online))
         });
         let badge_w = badge.map_or(0.0, |(_, _, w)| w + 12.0);
-        let buttons_w =
-            ui.text_size(t("Menu"), 13.0, true).x + 22.0 + icons * 36.0 + 30.0 + badge_w;
+        let buttons_w = ui.text_size(t("Menu"), 13.0, true).x
+            + 22.0
+            + icons * TOP_BUTTON.step()
+            + 30.0
+            + badge_w;
         let board =
             crate::scoreboard::Board::layout(sw, buttons_w, 4.0, crate::correspondence::is_corr(m));
         let now = get_time();
@@ -587,13 +594,13 @@ impl Hud {
         crate::scoreboard::clock_tag(ui, m, &board);
         crate::scoreboard::clock_warning(ui, m, &board);
         // Doubles: the four players, and who holds the cue.
-        crate::online::doubles::draw_lineup(ui, m, TOP_BAR);
+        crate::online::doubles::draw_lineup(ui, m, top_bar());
         let (x0, total) = (board.all.x, board.all.w);
         // Free practice: take the last shot back (button, or Z).
         if m.free_play && m.last_shot.is_some() && matches!(m.phase, Phase::Turn { .. }) {
             let label = t("Take back the shot (Z)");
             let bw = ui.text_size(label, 13.0, true).x + 24.0;
-            let b = Rect::new(12.0, TOP_BAR + 8.0, bw, 30.0);
+            let b = Rect::new(12.0, top_bar() + 8.0, bw, 30.0);
             let key = !ui.wants_keyboard && is_key_pressed(KeyCode::Z);
             if (ui.button(b, label, true) || key) && m.take_back() {
                 m.notify(t("Shot taken back."), false);
@@ -602,11 +609,12 @@ impl Hud {
         // What the computer opponent says: a bubble under its card.
         if let Some((text, age)) = m.banter.clone() {
             let a = board.avatars[1];
-            let anchor = vec2(a.x + a.w / 2.0, TOP_BAR - 4.0);
+            // (Where it is on the screen: drawn over everything, after.)
+            let anchor = crate::ui::on_screen(vec2(a.x + a.w / 2.0, top_bar() - 4.0));
             ui.overlay(move |ui| draw_banter(ui, &text, age, anchor));
         }
         // How many are watching: an eye and the number, by the cards.
-        let eye = vec2(x0 + total + 22.0, TOP_BAR / 2.0);
+        let eye = vec2(x0 + total + 22.0, top_bar() / 2.0);
         if let Some(o) = &m.online
             && (o.spectators > 0 || o.spectator)
         {
@@ -623,9 +631,8 @@ impl Hud {
         draw_reactions(m, [x0 + 34.0, x0 + total - 34.0], eye);
         // Online: rated or casual, always in view (under the top bar, left).
         if m.is_online() && m.replay.is_none() {
-            crate::table_social::rated_badge(ui, m, 12.0, TOP_BAR + 8.0);
+            crate::table_social::rated_badge(ui, m, 12.0, top_bar() + 8.0);
         }
-        let mut y = TOP_BAR + 8.0;
         // Whose turn it is and what they are on: in the top bar, beside the
         // score panel. Nothing lies over the table (a line across the top
         // rail hid the side pocket from above).
@@ -636,6 +643,9 @@ impl Hud {
             let left = x0 + total + if watched { 72.0 } else { 18.0 };
             draw_status(ui, &status, left, sw - 14.0 - call_w - left);
         }
+        ui.zoom_end(bars);
+        let sw = sw_screen;
+        let mut y = top_bar() + 8.0;
         // Only important messages float on the table; everything is in the log.
         for n in m.notices.iter().filter(|n| n.important) {
             let alpha = n.ttl.min(1.0);
@@ -685,6 +695,9 @@ impl Hud {
         // The opponent lost their connection: the time they have left.
         crate::table_social::reconnection(ui, m);
 
+        // The bottom bar, larger on a phone too.
+        let bars = ui.zoom_begin(bar_zoom());
+        let (screen, sw, sh) = ((sw, sh), crate::ui::vw(), crate::ui::vh());
         // Cue panel (spin, elevation, fine aim) and the power stroke bar:
         // everything can be played with the mouse alone.
         if m.is_spectating() {
@@ -693,11 +706,11 @@ impl Hud {
             }
             self.draw_shot_assessment(ui, m);
             // The pro observer's numbers: the last shot, the balls left.
-            self.observer.draw_panel(ui, m, TOP_BAR + 8.0);
+            self.observer.draw_panel(ui, m, top_bar() + 8.0);
         } else {
             self.draw_bottom_bar(ui, m);
             // A correspondence game: its replay, or the turn sent.
-            let bar = Rect::new(0.0, sh - BOTTOM_BAR, sw, BOTTOM_BAR);
+            let bar = Rect::new(0.0, sh - bottom_bar(), sw, bottom_bar());
             if let crate::correspondence::BarAction::Back =
                 crate::correspondence::draw_bar(ui, m, bar)
             {
@@ -706,12 +719,17 @@ impl Hud {
         }
         // A recorded game's controls, in the bottom bar (over it: drawn after).
         draw_video_bar(ui, m);
+        ui.zoom_end(bars);
+        let (sw, sh) = screen;
 
         // Menu, the overhead view and the replay, in the top bar.
+        let bars = ui.zoom_begin(bar_zoom());
+        let (screen, sw) = (sw, crate::ui::vw());
         if !self.paused {
             let label = if m.is_spectating() { t("Leave") } else { t("Menu") };
             let w = ui.text_size(t("Menu"), 13.0, true).x + 22.0;
-            if ui.button(Rect::new(10.0, 12.0, w, 30.0), label, true) {
+            let (by, bh) = (TOP_BUTTON.y(), TOP_BUTTON.h());
+            if ui.button(Rect::new(10.0, by, w, bh), label, true) {
                 // A spectator has nothing to pause: the menu just leaves.
                 if m.is_spectating() {
                     action = HudAction::Lounge;
@@ -722,14 +740,14 @@ impl Hud {
             let mut x = 10.0 + w + 8.0;
             let tip = keys::tip(t("Reset the camera: top view, no zoom"), Action::ResetCamera);
             if ui.icon_button(
-                Rect::new(x, 12.0, 30.0, 30.0),
+                Rect::new(x, by, bh, bh),
                 Icon::CameraReset,
                 &tip,
                 !self.camera_default,
             ) {
                 action = HudAction::ResetCamera;
             }
-            x += 36.0;
+            x += TOP_BUTTON.step();
             let can_replay = m.last_shot.is_some() && !m.shot_in_progress();
             let tip = if m.replay.is_some() {
                 keys::tip(t("Stop the replay"), Action::Replay)
@@ -737,7 +755,7 @@ impl Hud {
                 keys::tip(t("Watch the last shot again"), Action::Replay)
             };
             if ui.icon_button(
-                Rect::new(x, 12.0, 30.0, 30.0),
+                Rect::new(x, by, bh, bh),
                 Icon::Replay,
                 &tip,
                 can_replay || m.replay.is_some(),
@@ -750,17 +768,17 @@ impl Hud {
             }
             // The game's history, out of the way up here (online it takes
             // the chat's place while it is open).
-            x += 36.0;
+            x += TOP_BUTTON.step();
             let tip = if self.history_open { t("Hide the history") } else { t("Game history") };
-            let r = Rect::new(x, 12.0, 30.0, 30.0);
+            let r = Rect::new(x, by, bh, bh);
             self.history_toggle = r;
             if ui.icon_button_ex(r, Icon::List, tip, true, self.history_open) {
                 self.history_open = !self.history_open;
                 self.chat_scroll = 0;
             }
             if let Some((rules, online, _)) = badge {
-                x += 36.0 + 6.0;
-                let r = crate::rulesui::badge(ui, x, 12.0, 30.0, rules, online);
+                x += TOP_BUTTON.step() + 6.0;
+                let r = crate::rulesui::badge(ui, x, by, bh, rules, online);
                 if ui.hovering(r) {
                     let mut tip = crate::i18n::rules_name(rules).to_string();
                     if let Some(n) = online {
@@ -785,12 +803,14 @@ impl Hud {
         if m.replay.is_some() {
             let label = t("REPLAY");
             let w = ui.text_size(label, 14.0, true).x + 40.0;
-            let r = Rect::new((sw - w) / 2.0, TOP_BAR + 8.0, w, 26.0);
+            let r = Rect::new((sw - w) / 2.0, top_bar() + 8.0, w, 26.0);
             let pulse = 0.6 + 0.4 * (get_time() as f32 * 3.0).sin();
             crate::ui::rrect(r, 13.0, Color::new(0.0, 0.0, 0.0, 0.7));
             draw_circle(r.x + 14.0, r.y + 13.0, 4.5, Color::new(0.95, 0.3, 0.25, pulse));
             ui.text(label, r.x + 26.0, r.y + 6.0, 14.0, CREAM, true);
         }
+        ui.zoom_end(bars);
+        let sw = screen;
         // The elevation and spin panels open in the same corner: while one
         // is open, the chat (or history) steps aside.
         if self.popover.is_none() {
@@ -798,12 +818,15 @@ impl Hud {
             // it); an administrator watching also gets the players' (only
             // they are sent it), read only.
             // A correspondence game has no one to chat with: its history.
+            // Larger on a phone, as the bars (as wide a share of the screen).
+            let zoom = ui.zoom_begin(bar_zoom());
             let corr = crate::correspondence::is_corr(m);
             if m.is_online() && !corr && !self.history_open {
                 self.draw_chat(ui, m);
             } else {
                 self.draw_history(ui, m);
             }
+            ui.zoom_end(zoom);
         }
 
         // A drill session is over.
@@ -1271,6 +1294,10 @@ impl Hud {
                 lines.iter().map(|(_, b)| ui.text_size(b, 14.0, false).x).fold(0.0, f32::max);
             let w = crate::ui::clamp_soft(label_w + value_w + 2.0 * PAD + 40.0, 320.0, sw - 20.0);
             let h = PAD + 30.0 + 12.0 + lines.len() as f32 * ROW + 12.0 + 20.0 + 16.0 + 38.0 + PAD;
+            // Larger on a phone, as far as it fits.
+            let zoom = ui.zoom_begin(panel_zoom(h));
+            let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
+            let w = w.min(sw - 20.0);
             let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
             ui.panel(r);
             ui.text_centered(t("Controls"), sw / 2.0, r.y + PAD - 2.0, 22.0, GOLD, true);
@@ -1304,6 +1331,7 @@ impl Hud {
             if ui.button(back, t("Back"), true) || ui.dismissed(r) {
                 self.show_help = false;
             }
+            ui.zoom_end(zoom);
         }
 
         // Pause menu (online the match keeps running behind it).
@@ -1328,6 +1356,9 @@ impl Hud {
             let reportable = self.reportable(m);
             let rows = if reportable.is_some() { 5.0 } else { 4.0 };
             let h = PAD + header + rows * (BH + GAP) + 10.0 + leave_h + PAD;
+            // Larger on a phone, as far as it fits.
+            let zoom = ui.zoom_begin(panel_zoom(h));
+            let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
             ui.panel(r);
             ui.text_centered(
@@ -1443,6 +1474,7 @@ impl Hud {
                 self.paused = false;
                 self.confirm_leave = false;
             }
+            ui.zoom_end(zoom);
         }
         action
     }
@@ -1455,7 +1487,7 @@ fn chat_w() -> f32 {
 }
 
 fn chat_h() -> f32 {
-    ((crate::ui::vh() - TOP_BAR - BOTTOM_BAR) * 0.42).clamp(140.0, 250.0)
+    ((crate::ui::vh() - top_bar() - bottom_bar()) * 0.42).clamp(140.0, 250.0)
 }
 
 /// The shortest the chat is dragged to.
@@ -1463,11 +1495,13 @@ const CHAT_MIN_H: f32 = 140.0;
 
 /// The tallest the chat is dragged to: up to the top bar.
 fn chat_max_h() -> f32 {
-    crate::ui::vh() - TOP_BAR - BOTTOM_BAR - 16.0
+    crate::ui::vh() - top_bar() - bottom_bar() - 16.0
 }
 
 /// The highest a list opened from a button goes: under the top bar.
-const POPOVER_TOP: f32 = TOP_BAR + 4.0;
+fn popover_top() -> f32 {
+    top_bar() + 4.0
+}
 
 /// Where a list `w` × `h` opens from button `b`: above it when it fits
 /// (under the top bar), else below it, else on the side with more room.
@@ -1475,10 +1509,10 @@ const POPOVER_TOP: f32 = TOP_BAR + 4.0;
 /// opens a list is never taken as a click on it).
 fn popover_rect(b: Rect, w: f32, h: f32) -> Rect {
     let (vw, vh) = (crate::ui::vw(), crate::ui::vh());
-    let above = b.y - 6.0 - POPOVER_TOP;
+    let above = b.y - 6.0 - popover_top();
     let below = vh - 8.0 - (b.y + b.h + 6.0);
     let y = if h <= above || (h > below && above >= below) {
-        crate::ui::clamp_soft(b.y - h - 6.0, POPOVER_TOP, vh)
+        crate::ui::clamp_soft(b.y - h - 6.0, popover_top(), vh)
     } else {
         b.y + b.h + 6.0
     };
@@ -1489,7 +1523,7 @@ fn popover_rect(b: Rect, w: f32, h: f32) -> Rect {
 /// The room a list opened from button `b` has, above or below it (see
 /// [`popover_rect`]).
 fn popover_room(b: Rect) -> f32 {
-    let above = b.y - 6.0 - POPOVER_TOP;
+    let above = b.y - 6.0 - popover_top();
     let below = crate::ui::vh() - 8.0 - (b.y + b.h + 6.0);
     above.max(below)
 }
@@ -1572,7 +1606,7 @@ impl Hud {
             // widest of the three.
             let label = t("Chat");
             let label_w = ui.text_size(label, 13.0, true).x;
-            let button = Rect::new(12.0, sh - BOTTOM_BAR - 40.0, 40.0 + label_w + 12.0, 32.0);
+            let button = Rect::new(12.0, sh - bottom_bar() - 40.0, 40.0 + label_w + 12.0, 32.0);
             ui.block(button);
             let hover = ui.hovering(button);
             // (Watching: the spectators' lines count too.)
@@ -1705,7 +1739,7 @@ impl Hud {
         let list_open = self.quick_open || self.reactions_open || self.emoji.open;
         // As tall as the player made it (its top edge is dragged), or the
         // size that fits the window.
-        let bottom = sh - BOTTOM_BAR - 8.0;
+        let bottom = sh - bottom_bar() - 8.0;
         let height = |h: f32| {
             if h > 0.0 { crate::ui::clamp_soft(h, CHAT_MIN_H, chat_max_h()) } else { chat_h() }
         };
@@ -1951,7 +1985,7 @@ impl Hud {
         let rematch_w = rematch.map_or(0.0, |r| bw(r.0) + 8.0);
         let title_w = ui.text_size(&title, 16.0, true).x;
         let w = (16.0 + title_w + 16.0 + show_w + back_w + rematch_w + 16.0).min(sw - 16.0);
-        let r = Rect::new((sw - w) / 2.0, TOP_BAR + 8.0, w, H + 12.0);
+        let r = Rect::new((sw - w) / 2.0, top_bar() + 8.0, w, H + 12.0);
         ui.panel(r);
         crate::ui::rrect_lines(r, 8.0, 1.5, if won || offered { GOLD } else { BORDER });
         let mid = r.y + r.h / 2.0;
@@ -2050,11 +2084,11 @@ impl Hud {
     /// it while it is open (the chat keeps to what the players say).
     fn draw_history(&mut self, ui: &mut Ui, m: &mut Match) {
         // Above the replay's controls when they would be in the way.
-        let bar = video_bar_rect(m);
+        let bar = video_bar_around(ui, m);
         let bottom = if m.video.is_some() && bar.x < 12.0 + chat_w() + 8.0 {
             bar.y - 4.0
         } else {
-            crate::ui::vh() - BOTTOM_BAR
+            crate::ui::vh() - bottom_bar()
         };
         // Opened from its icon in the top bar.
         if !self.history_open {
@@ -2261,7 +2295,7 @@ impl Hud {
         if n == 0 {
             return;
         }
-        let bar = Rect::new(x0, TOP_BAR - 4.0, total, 4.0);
+        let bar = Rect::new(x0, top_bar() - 4.0, total, 4.0);
         let k = support[0] as f32 / n as f32;
         draw_rectangle(bar.x, bar.y, bar.w * k, bar.h, SEAT_COLORS[0]);
         draw_rectangle(bar.x + bar.w * k, bar.y, bar.w * (1.0 - k), bar.h, SEAT_COLORS[1]);
@@ -2318,16 +2352,26 @@ fn media_button(ui: &mut Ui, r: Rect, kind: Media, tip: &str) -> bool {
     clicked
 }
 
-/// Where the replay's controls go.
+/// Where the replay's controls are, in the units things are drawn in now
+/// (they are drawn with the bottom bar: larger on a phone).
+fn video_bar_around(ui: &mut Ui, m: &Match) -> Rect {
+    let z = bar_zoom() / crate::ui::zoom();
+    let zoom = ui.zoom_begin(z);
+    let r = video_bar_rect(m);
+    ui.zoom_end(zoom);
+    Rect::new(r.x * z, r.y * z, r.w * z, r.h * z)
+}
+
+/// Where the replay's controls go (in the bottom bar's units).
 fn video_bar_rect(m: &Match) -> Rect {
     let sw = crate::ui::vw();
     let w = (sw - 24.0).min(680.0);
     // In the bottom bar (no cue to set up while a recorded game plays), not
     // over the table; above it when the spectator's bar has it.
     let y = if m.is_spectating() {
-        crate::ui::vh() - BOTTOM_BAR - 64.0
+        crate::ui::vh() - bottom_bar() - 64.0
     } else {
-        crate::ui::vh() - BOTTOM_BAR + (BOTTOM_BAR - 52.0) / 2.0
+        crate::ui::vh() - bottom_bar() + (bottom_bar() - 52.0) / 2.0
     };
     Rect::new((sw - w) / 2.0, y, w, 52.0)
 }
@@ -2789,7 +2833,7 @@ fn draw_reactions(m: &mut Match, xs: [f32; 2], eye: Vec2) {
             let alpha = 0.75 * (t / 0.2).min(1.0) * ((REACTION_TIME - t) / 0.8).clamp(0.0, 1.0);
             let at = vec2(
                 eye.x + 4.0 + crowd as f32 * 20.0,
-                TOP_BAR + 14.0 + 18.0 * (t / REACTION_TIME),
+                top_bar() + 14.0 + 18.0 * (t / REACTION_TIME),
             );
             crate::reactions::draw(code, at, 18.0, alpha);
             crowd += 1;
@@ -2801,7 +2845,7 @@ fn draw_reactions(m: &mut Match, xs: [f32; 2], eye: Vec2) {
             1.0
         };
         let alpha = (t / 0.12).min(1.0) * ((REACTION_TIME - t) / 0.7).clamp(0.0, 1.0);
-        let y = TOP_BAR + 30.0 + 14.0 * (t / REACTION_TIME).sqrt();
+        let y = top_bar() + 30.0 + 14.0 * (t / REACTION_TIME).sqrt();
         let size = 38.0 * pop;
         macroquad::shapes::draw_circle(
             xs[*seat],
@@ -3047,7 +3091,7 @@ impl Hud {
     fn draw_spectator_bar(&mut self, ui: &mut Ui, m: &mut Match) -> bool {
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
-        let bar = Rect::new(0.0, sh - BOTTOM_BAR, sw, BOTTOM_BAR);
+        let bar = Rect::new(0.0, sh - bottom_bar(), sw, bottom_bar());
         draw_bar(bar, false);
         ui.block(bar);
         let Some(o) = m.online.as_ref() else { return false };
@@ -3077,7 +3121,7 @@ impl Hud {
     fn draw_bottom_bar(&mut self, ui: &mut Ui, m: &mut Match) {
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
-        let bar = Rect::new(0.0, sh - BOTTOM_BAR, sw, BOTTOM_BAR);
+        let bar = Rect::new(0.0, sh - bottom_bar(), sw, bottom_bar());
         draw_bar(bar, false);
         ui.block(bar);
         // The game is over (the result panel has the way on), or no one here
@@ -3133,7 +3177,9 @@ impl Hud {
         // of pace a long drag.
         let tw = (room * 0.78).clamp(120.0, 400.0);
         let px0 = left_end + 24.0 + (room - tw) / 2.0;
-        let track = Rect::new(px0, bar.y + bar.h / 2.0 - 9.0, tw, 18.0);
+        // Thicker for a finger, its knob too.
+        let th = if crate::touch::enabled() { 26.0 } else { 18.0 };
+        let track = Rect::new(px0, bar.y + (bar.h - th) / 2.0, tw, th);
 
         // Every turn (a clock run out or a choice passes one too).
         let key = (m.games_played, m.game.shots_taken(), m.turns_begun);
@@ -3593,7 +3639,8 @@ fn draw_pop_icon(ui: &mut Ui, m: &Match, pop: Pop, r: Rect) {
 }
 
 fn draw_power_track(track: Rect, p: f32, hot: bool, enabled: bool) {
-    crate::ui::rrect(track, 9.0, Color::new(0.04, 0.03, 0.02, 1.0));
+    let radius = track.h / 2.0;
+    crate::ui::rrect(track, radius, Color::new(0.04, 0.03, 0.02, 1.0));
     // Ramp from green to red underneath, faint; bright where filled. Fine
     // slices, so the colours run into each other without steps, and the
     // strip's ends are round like the track it lies in.
@@ -3634,18 +3681,20 @@ fn draw_power_track(track: Rect, p: f32, hot: bool, enabled: bool) {
         );
     }
     // The outline goes under the knob.
-    crate::ui::rrect_lines(track, 9.0, 1.2, if hot { GOLD } else { crate::ui::BORDER });
+    crate::ui::rrect_lines(track, radius, 1.2, if hot { GOLD } else { crate::ui::BORDER });
     // The knob.
     let kx = track.x + 4.0 + p * (track.w - 8.0);
     let ky = track.y + track.h / 2.0;
-    draw_circle(kx, ky + 1.5, 13.0, Color::new(0.0, 0.0, 0.0, 0.35));
+    // As large as the track is thick (12 on the desktop's).
+    let kr = track.h * 2.0 / 3.0;
+    draw_circle(kx, ky + 1.5, kr + 1.0, Color::new(0.0, 0.0, 0.0, 0.35));
     draw_circle(
         kx,
         ky,
-        12.0,
+        kr,
         if enabled { Color::new(0.93, 0.92, 0.88, 1.0) } else { Color::new(0.5, 0.48, 0.45, 1.0) },
     );
-    draw_circle(kx - 3.5, ky - 3.5, 4.0, Color::new(1.0, 1.0, 1.0, 0.7));
+    draw_circle(kx - kr * 0.3, ky - kr * 0.3, kr / 3.0, Color::new(1.0, 1.0, 1.0, 0.7));
     // No number: the player judges the power by eye.
 }
 
@@ -3658,6 +3707,72 @@ fn draw_bar(r: Rect, top: bool) {
 
 const TOP_BAR: f32 = crate::scoreboard::AVATAR + 8.0;
 const BOTTOM_BAR: f32 = 78.0;
+
+/// The buttons at the left of the top bar (Menu, the camera, the replay,
+/// the history, the rules' badge): taller on a touch screen, for a finger.
+struct TopButton;
+
+const TOP_BUTTON: TopButton = TopButton;
+
+impl TopButton {
+    fn h(&self) -> f32 {
+        if crate::touch::enabled() { 38.0 } else { 30.0 }
+    }
+
+    fn y(&self) -> f32 {
+        if crate::touch::enabled() { 8.0 } else { 12.0 }
+    }
+
+    /// From one icon button to the next.
+    fn step(&self) -> f32 {
+        self.h() + 6.0
+    }
+}
+
+/// How much larger the bars at the table are drawn (the score and the
+/// menu's buttons above, the cue's settings, the power and the shot
+/// below): on a phone, as large as a fingertip needs (an interface unit of
+/// about 0.2 mm: their buttons 6 to 12 mm), as long as the table keeps
+/// about two thirds of the screen's height and the top bar 800 units of
+/// width for the score and its buttons. 1 on a desktop, and wherever the
+/// screen's density is unknown.
+fn bar_zoom() -> f32 {
+    const UNIT_MM: f32 = 0.2;
+    let Some(k) = crate::touch::px_per_mm().filter(|_| crate::touch::enabled()) else {
+        return 1.0;
+    };
+    let scale = crate::ui::ui_scale().max(0.01);
+    let (w, h) = (screen_width() / scale, screen_height() / scale);
+    let want = UNIT_MM * k / scale;
+    let tall = 0.35 * h / (TOP_BAR + BOTTOM_BAR);
+    let wide = w / 800.0;
+    want.min(tall).min(wide).clamp(1.0, 1.6)
+}
+
+/// How much larger a panel `h` units tall that opens over the table (the
+/// menu, the list of controls) is drawn: as the bars, as long as it fits
+/// the screen's height.
+fn panel_zoom(h: f32) -> f32 {
+    bar_zoom().min((crate::ui::vh() - 16.0) / h).max(1.0)
+}
+
+/// The top bar's height, in the units things are drawn in now: as designed
+/// inside the bars (see [`Ui::zoom_begin`]), larger around them on a phone.
+fn top_bar() -> f32 {
+    TOP_BAR * bar_zoom() / crate::ui::zoom()
+}
+
+/// The bottom bar's height (see [`top_bar`]).
+fn bottom_bar() -> f32 {
+    BOTTOM_BAR * bar_zoom() / crate::ui::zoom()
+}
+
+/// The bars' heights on the screen (pixels): the table is framed between
+/// them (see `crate::camera`).
+pub fn bars_px() -> (f32, f32) {
+    let k = crate::ui::ui_scale() * bar_zoom();
+    (TOP_BAR * k, BOTTOM_BAR * k)
+}
 /// Where the power bar starts on the break.
 const BREAK_POWER: f32 = 0.9;
 /// Where it starts on every other turn.
@@ -3817,7 +3932,7 @@ impl Hud {
         let h = if details.is_empty() { 34.0 } else { 52.0 };
         // Rises a few pixels as it fades in.
         let lift = (1.0 - alpha) * 6.0;
-        let r = Rect::new((sw - w) / 2.0, sh - BOTTOM_BAR - h - 10.0 + lift, w, h);
+        let r = Rect::new((sw - w) / 2.0, sh - bottom_bar() - h - 10.0 + lift, w, h);
         crate::ui::rrect(r, 8.0, Color::new(0.05, 0.06, 0.05, 0.82));
         // The text dims while a new answer is worked out; the panel stays.
         let b = self.assess_bright;

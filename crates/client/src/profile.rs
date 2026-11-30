@@ -73,6 +73,9 @@ pub struct ProfileScreen {
     gifts_first: crate::ui::Scroll,
     /// The first trophy row shown.
     trophies_first: crate::ui::Scroll,
+    /// How far the Numbers pane is scrolled (where it is taller than the
+    /// room: a phone).
+    numbers_scroll: crate::ui::Scroll,
     /// The trophy group opened to show each one (kind, tournament's name).
     trophies_open: Option<(snook_legend_proto::TrophyKind, String)>,
     /// The achievement or reaction looked at closely (a card over the
@@ -884,6 +887,7 @@ impl ProfileScreen {
         }
         self.gifts_first.reset();
         self.trophies_first.reset();
+        self.numbers_scroll.reset();
         self.trophies_open = None;
         // Development aid (screenshots): SNOOK_LEGEND_DETAIL=achievement:<code>
         // or reaction:<code> opens that card.
@@ -1085,7 +1089,7 @@ impl ProfileScreen {
         match self.pane {
             Pane::Games => self.history(ui, online, &p, content),
             Pane::Rating => rating_chart(ui, &p, self.rules, content),
-            Pane::Numbers => numbers(ui, &p, content),
+            Pane::Numbers => numbers(ui, &p, content, &mut self.numbers_scroll),
             Pane::Trophies => self.trophies(ui, &p, content),
             // (Only one's own: nothing of anyone else's.)
             Pane::Analysis | Pane::Gifts if !own => {}
@@ -2471,7 +2475,13 @@ fn rating_chart(ui: &mut Ui, p: &Profile, rules: Rules, area: Rect) {
 }
 
 /// Lifetime numbers from the games with statistics, and games left unfinished.
-fn numbers(ui: &mut Ui, p: &Profile, area: Rect) {
+/// The shortest a card of the numbers is: its number over its label.
+const NUMBER_CARD_MIN_H: f32 = 62.0;
+
+/// The career's numbers and the cue in use. Where the room is short (a
+/// phone), the cards go three in a row, and the pane scrolls rather than
+/// let them squeeze into one another.
+fn numbers(ui: &mut Ui, p: &Profile, area: Rect, scroll: &mut crate::ui::Scroll) {
     let c = &p.career;
     if c.games == 0 && p.abandon_rate == 0 {
         if p.cue_wins.is_empty() && p.cue_stats.is_empty() {
@@ -2491,15 +2501,28 @@ fn numbers(ui: &mut Ui, p: &Profile, area: Rect) {
         (c.games.to_string(), t("games counted")),
         (format!("{}%", p.abandon_rate), t("games left unfinished")),
     ];
-    let (cols, gap) = (2, 12.0);
-    let cw = (area.w - gap) / cols as f32;
+    let gap = 12.0;
     // Room under the numbers for the cue and its level.
     let cue_h = if p.cue_wins.is_empty() && p.cue_stats.is_empty() { 0.0 } else { CUE_CARD_H };
-    let ch = ((area.h - 2.0 * gap - cue_h - if cue_h > 0.0 { gap } else { 0.0 }) / 3.0).min(72.0);
+    let cue_room = if cue_h > 0.0 { cue_h + gap } else { 0.0 };
+    let height = |rows: usize, ch: f32| rows as f32 * ch + (rows - 1) as f32 * gap + cue_room;
+    // Two in a row; three where two would squeeze them and three fit.
+    let cols = if height(3, NUMBER_CARD_MIN_H) > area.h && area.w >= 3.0 * 120.0 + 2.0 * gap {
+        3
+    } else {
+        2
+    };
+    let rows = cards.len().div_ceil(cols);
+    let fit = (area.h - cue_room - (rows - 1) as f32 * gap) / rows as f32;
+    let ch = fit.clamp(NUMBER_CARD_MIN_H, 72.0);
+    let view = ui.scroll_begin(area, scroll, height(rows, ch));
+    let top = view.top();
+    let w = area.w - if view.scrolls() { 12.0 } else { 0.0 };
+    let cw = (w - (cols - 1) as f32 * gap) / cols as f32;
     for (k, (n, label)) in cards.iter().enumerate() {
         let r = Rect::new(
             area.x + (k % cols) as f32 * (cw + gap),
-            area.y + (k / cols) as f32 * (ch + gap),
+            top + (k / cols) as f32 * (ch + gap),
             cw,
             ch,
         );
@@ -2511,9 +2534,10 @@ fn numbers(ui: &mut Ui, p: &Profile, area: Rect) {
         ui.text_centered(label, r.x + r.w / 2.0, mid + 8.0, size, MUTED, false);
     }
     if cue_h > 0.0 {
-        let r = Rect::new(area.x, area.y + 3.0 * (ch + gap), area.w, cue_h);
+        let r = Rect::new(area.x, top + rows as f32 * (ch + gap), w, cue_h);
         cue_card(ui, p, r);
     }
+    ui.scroll_end(view, scroll);
 }
 
 /// Height of [`cue_card`].

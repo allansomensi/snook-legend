@@ -239,13 +239,15 @@ fn rail(ui: &mut Ui, m: &Match, made: &Made, seat: usize, r: Rect, active: bool,
         Color::new(1.0, 1.0, 1.0, 0.07),
     );
     rrect_lines(r, r.h / 2.0, if active { 1.8 } else { 1.0 }, if active { GOLD } else { BORDER });
-    let size = BALL;
-    let step = STEP;
     let pad = PAD;
     let from_left = seat == 0;
     // A daily game's clock takes the far end.
     let daily = crate::correspondence::is_corr(m);
     let balls_w = r.w - if daily { DAILY_CLOCK } else { 0.0 };
+    // A rail shorter than eight balls (a narrow bar: a phone, a small
+    // window) has smaller balls, closer together: they never go past it.
+    let fit = ((balls_w - 2.0 * pad + 2.5) / (8.0 * STEP)).clamp(0.5, 1.0);
+    let (size, step) = (BALL * fit, STEP * fit);
     // Slot k's left edge.
     let slot = |k: usize| {
         if from_left {

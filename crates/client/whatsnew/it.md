@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.1
+
+### Fatto per i pollici su Android
+Sul telefono i comandi stanno ai lati di un tavolo più grande: la forza e la mira fine a sinistra, l'effetto e il tiro a destra, lontano da tutto il resto. Ogni schermata è adattata al telefono.
+
+### La cronologia nella chat
+La cronologia della partita ora è una scheda della chat, e un pulsante al suo posto quando non c'è nessuno con cui parlare: un pulsante in meno in alto.
+
 ## 0.14.0
 
 ### Snook Legend su Android

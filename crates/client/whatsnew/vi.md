@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.1
+
+### Làm cho ngón cái trên Android
+Trên điện thoại, các nút điều khiển nằm hai bên một bàn lớn hơn: lực và ngắm tinh bên trái, xoáy và cú đánh bên phải, xa mọi thứ khác. Mọi màn hình đều được chỉnh cho điện thoại.
+
+### Diễn biến trong khung chat
+Diễn biến ván giờ là một thẻ của khung chat, và là một nút thay chỗ khi không có ai để trò chuyện: bớt một nút ở trên.
+
 ## 0.14.0
 
 ### Snook Legend trên Android

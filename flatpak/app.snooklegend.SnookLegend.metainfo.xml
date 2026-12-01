@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.1" date="2026-12-01" type="stable">
+      <description>
+        <ul>
+          <li><em>Made for thumbs on Android.</em> On phones the controls sit at the sides of a larger table: the power and the fine aim on the left, the spin and the shot on the right, far from anything else. Every screen is sized for the phone.</li>
+          <li xml:lang="pt_BR"><em>Feito para os polegares no Android.</em> No celular os controles ficam nas laterais de uma mesa maior: a força e a mira fina à esquerda, o efeito e a tacada à direita, longe de todo o resto. Todas as telas foram ajustadas para o celular.</li>
+          <li xml:lang="es"><em>Hecho para los pulgares en Android.</em> En el móvil los controles están a los lados de una mesa más grande: la fuerza y la mira fina a la izquierda, el efecto y el tiro a la derecha, lejos de todo lo demás. Todas las pantallas se ajustaron al móvil.</li>
+          <li><em>The history in the chat.</em> The game's history is now a tab of the chat, and a button in its place when there's no one to chat with: one button fewer at the top.</li>
+          <li xml:lang="pt_BR"><em>O histórico no chat.</em> O histórico da partida agora é uma aba do chat, e um botão no lugar dele quando não há com quem conversar: um botão a menos lá em cima.</li>
+          <li xml:lang="es"><em>El historial en el chat.</em> El historial de la partida ahora es una pestaña del chat, y un botón en su lugar cuando no hay con quién hablar: un botón menos arriba.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.1</url>
+    </release>
     <release version="0.14.0" date="2026-11-30" type="stable">
       <description>
         <ul>
@@ -372,22 +385,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.2</url>
     </release>
     <release version="0.11.1" date="2026-11-24" type="stable">
-      <description>
-        <ul>
-          <li><em>Free as soon as the game ends.</em> When a game is over, both players show as free in the lounge at once, and can be invited while still looking at the result. Leaving as the last shot rolls no longer leaves you at the table.</li>
-          <li xml:lang="pt_BR"><em>Livre assim que a partida acaba.</em> Quando a partida termina, os dois jogadores aparecem livres no salão na hora, e podem ser convidados mesmo olhando o resultado. Sair enquanto a última tacada rola não deixa mais você preso à mesa.</li>
-          <li xml:lang="es"><em>Libre en cuanto acaba la partida.</em> Cuando la partida termina, los dos jugadores aparecen libres en el salón al instante, y se les puede invitar aunque sigan viendo el resultado. Salir mientras rueda el último tiro ya no te deja atrapado en la mesa.</li>
-          <li><em>A chat you can size.</em> Drag the top edge of the chat in a game to make it taller or shorter; it keeps that size. Every chat has a scroll bar you can drag.</li>
-          <li xml:lang="pt_BR"><em>Um chat do tamanho que você quiser.</em> Arraste a borda de cima do chat da partida para deixá-lo mais alto ou mais baixo; ele guarda o tamanho. Todos os chats têm uma barra de rolagem que dá para arrastar.</li>
-          <li xml:lang="es"><em>Un chat del tamaño que quieras.</em> Arrastra el borde superior del chat de la partida para hacerlo más alto o más bajo; guarda ese tamaño. Todos los chats tienen una barra de desplazamiento que se puede arrastrar.</li>
-          <li><em>Every language in the chat.</em> Many more Chinese characters (traditional ones too) and Japanese kanji show in the chat, and so do the scripts of India, Sri Lanka, Myanmar, Cambodia and Ethiopia.</li>
-          <li xml:lang="pt_BR"><em>Todas as línguas no chat.</em> Muito mais caracteres chineses (também os tradicionais) e kanji japoneses aparecem no chat, assim como as escritas da Índia, do Sri Lanka, de Mianmar, do Camboja e da Etiópia.</li>
-          <li xml:lang="es"><em>Todos los idiomas en el chat.</em> Muchos más caracteres chinos (también los tradicionales) y kanji japoneses se ven en el chat, igual que las escrituras de la India, Sri Lanka, Myanmar, Camboya y Etiopía.</li>
-          <li><em>Smaller fixes.</em> In a small window, opening the quick phrases no longer sends one. Reactions you have show how you got them. Under the official rules, the pocket your aim points at is no longer lit.</li>
-          <li xml:lang="pt_BR"><em>Correções menores.</em> Numa janela pequena, abrir as frases rápidas não envia mais uma delas. As reações que você tem mostram como você as ganhou. Na regra oficial, a caçapa para onde a mira aponta não fica mais acesa.</li>
-          <li xml:lang="es"><em>Correcciones menores.</em> En una ventana pequeña, abrir las frases rápidas ya no envía una. Las reacciones que tienes muestran cómo las conseguiste. En la regla oficial, la tronera a la que apunta tu mira ya no se ilumina.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.1</url>
     </release>
     <release version="0.11.0" date="2026-11-23" type="stable">

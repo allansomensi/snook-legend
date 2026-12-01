@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.1
+
+### Stworzone dla kciuków na Androidzie
+Na telefonie sterowanie jest po bokach większego stołu: siła i precyzyjne celowanie po lewej, podkręcenie i uderzenie po prawej, z dala od wszystkiego innego. Każdy ekran jest dopasowany do telefonu.
+
+### Historia w czacie
+Historia partii jest teraz kartą czatu, a przyciskiem na jego miejscu, gdy nie ma z kim rozmawiać: o jeden przycisk mniej na górze.
+
 ## 0.14.0
 
 ### Snook Legend na Androidzie

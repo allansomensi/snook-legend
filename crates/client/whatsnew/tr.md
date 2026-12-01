@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.1
+
+### Android'de başparmaklar için
+Telefonda kontroller daha büyük bir masanın iki yanında: güç ve ince nişan solda, efekt ve vuruş sağda, her şeyden uzakta. Her ekran telefona göre ayarlandı.
+
+### Sohbette geçmiş
+Maçın geçmişi artık sohbetin bir sekmesi; konuşacak kimse yokken de onun yerinde bir düğme: üstte bir düğme eksik.
+
 ## 0.14.0
 
 ### Snook Legend Android'de

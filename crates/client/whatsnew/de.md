@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.1
+
+### Für die Daumen gemacht auf Android
+Auf dem Handy liegen die Steuerelemente an den Seiten eines größeren Tisches: Stoßkraft und Feinzielen links, Effet und Stoß rechts, weit weg von allem anderen. Jeder Bildschirm ist fürs Handy angepasst.
+
+### Der Verlauf im Chat
+Der Spielverlauf ist jetzt ein Tab des Chats und ein Knopf an seiner Stelle, wenn niemand zum Chatten da ist: ein Knopf weniger oben.
+
 ## 0.14.0
 
 ### Snook Legend auf Android

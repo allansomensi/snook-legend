@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.1
+
+### Android पर अंगूठों के लिए बना
+फ़ोन पर कंट्रोल बड़ी टेबल के दोनों ओर हैं: ताकत और बारीक निशाना बाईं ओर, स्पिन और शॉट दाईं ओर, बाकी सब से दूर। हर स्क्रीन फ़ोन के हिसाब से बनाई गई है।
+
+### चैट में इतिहास
+गेम का इतिहास अब चैट का एक टैब है, और जब बात करने को कोई न हो तो उसकी जगह एक बटन: ऊपर एक बटन कम।
+
 ## 0.14.0
 
 ### Android पर Snook Legend

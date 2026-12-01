@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.1
+
+### Gjort för tummarna på Android
+På telefonen sitter kontrollerna på sidorna av ett större bord: kraften och finsiktet till vänster, effekten och stöten till höger, långt från allt annat. Varje skärm är anpassad för telefonen.
+
+### Historiken i chatten
+Partihistoriken är nu en flik i chatten, och en knapp i dess ställe när det inte finns någon att chatta med: en knapp mindre högst upp.
+
 ## 0.14.0
 
 ### Snook Legend på Android

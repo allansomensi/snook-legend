@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.1
+
+### Făcut pentru degetele mari pe Android
+Pe telefon, comenzile stau pe laturile unei mese mai mari: forța și ochirea fină în stânga, efectul și lovitura în dreapta, departe de orice altceva. Fiecare ecran e potrivit pentru telefon.
+
+### Istoricul în chat
+Istoricul partidei este acum o filă a chatului, și un buton în locul lui când nu ai cu cine vorbi: un buton mai puțin sus.
+
 ## 0.14.0
 
 ### Snook Legend pe Android

@@ -19,6 +19,25 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
 
 ## O que muda no celular
 
+- **A mesa feita para os polegares** (`hud::columns_layout`, no celular
+  deitado). O placar fica sozinho no alto, centralizado, com de quem é a
+  vez embaixo; os controles ficam numa coluna de cada lado da mesa, que é
+  enquadrada entre elas, maior:
+  - **Esquerda (o polegar que prepara)**: Menu; a barra de força em pé
+    (segue o dedo: o comprimento da barra vai de vazia a cheia) e, no pé,
+    onde o polegar descansa, a **mira fina**: uma roda que se arrasta
+    para os lados, com as setas ◀ ▶ em cima.
+  - **Direita (o polegar que decide)**: no alto o dock do chat (chat,
+    reações e frases prontas; offline, o Histórico) e a câmera e o
+    replay; depois o efeito e a elevação (os painéis abrem ao lado, sobre
+    a mesa); no pé, sozinha, a **tacada**.
+  - **Sem tacada sem querer**: a mira fina e a tacada ficam em lados
+    opostos, nada mais fica perto da tacada, e ela só dispara com um toque
+    que começa e termina nela (`Ui::began_on`), sem a margem de dedo dos
+    outros botões.
+  - Tudo em milímetros (`hud::bar_zoom`, cerca de 0,2 mm por unidade):
+    botões de 6 a 12 mm. O espectador e as partidas gravadas mantêm a
+    barra de baixo.
 - **Toque.** O primeiro dedo é o mouse: toda tela funciona como no
   desktop. **Dois dedos** giram a mesa (como o botão direito) e **pinça**
   dá zoom (a barra fina de zoom do desktop não aparece); no showroom da
@@ -58,18 +77,22 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
     (o Android pede 48 dp), sem mudar o desenho; quando duas áreas se
     sobrepõem, vence o alvo mais perto do dedo, e nada fora de uma lista
     rolada é tocado.
-  - **As páginas densas maiores no celular** (`Ui::page`): o salão, a
-    loja e a coleção, o perfil, o ranking, a caixa de entrada e as
-    configurações são diagramados numa tela menor e desenhados maiores,
-    até o texto ficar com cerca de 2,1 mm (como nos apps do próprio
-    celular), sem que a página fique com menos altura do que precisa
-    (`ui::PAGE_HEIGHT`, 440 unidades; o perfil, 480). O texto é gerado no
+  - **Todas as telas maiores no celular** (`Ui::page`): o menu, o salão,
+    contra o computador, dois jogadores, a rede local, a loja e a
+    coleção, o perfil, o ranking, a caixa de entrada, as configurações e
+    os diálogos sobre qualquer tela são diagramados numa tela menor e
+    desenhados maiores, até o texto ficar com cerca de 2,1 mm (como nos
+    apps do próprio celular), sem que a página fique com menos altura do
+    que precisa (`ui::PAGE_HEIGHT`, 440 unidades). O texto é gerado no
     tamanho real da tela, então fica nítido. Num tablet ou num celular
     grande a página fica como está.
-  - **Páginas baixas se ajustam** (`ui::short_page`, só no celular): o
-    perfil deixa a fileira de números para a aba Números, o salão põe
-    "Valendo rating / Amistoso" ao lado de "Jogar agora", e as colunas da
-    loja e da coleção rolam quando não cabem.
+  - **Páginas baixas se ajustam** (`ui::short_page`, só no celular):
+    formulários viram duas colunas (dois jogadores, rede local), listas
+    rolam com linhas do tamanho de um dedo (os rivais, o circuito, a
+    coleção), o perfil deixa o cabeçalho só com o nome (os cartões de
+    rating ficam na coluna do resumo) e as Conquistas alternam medalhas e
+    reações; diálogos mais altos que a tela (o cartão de uma medalha)
+    encolhem só o necessário para caber.
 
   **Para quem mantém o jogo:** uma tela nova e densa é desenhada dentro de
   `ui.page(ui::PAGE_HEIGHT, |ui| …)` (veja `lib.rs`) e só precisa de

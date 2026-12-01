@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.1
+
+### Dibuat untuk jempol di Android
+Di ponsel, kontrol ada di sisi meja yang lebih besar: tenaga dan bidikan halus di kiri, efek dan pukulan di kanan, jauh dari yang lain. Setiap layar disesuaikan untuk ponsel.
+
+### Riwayat di obrolan
+Riwayat permainan kini menjadi tab obrolan, dan tombol di tempatnya saat tidak ada yang diajak bicara: satu tombol lebih sedikit di atas.
+
 ## 0.14.0
 
 ### Snook Legend di Android

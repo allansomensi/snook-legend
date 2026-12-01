@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.1
+
+### Pensé pour les pouces sur Android
+Sur téléphone, les commandes sont sur les côtés d'une table plus grande : la puissance et la visée fine à gauche, l'effet et le coup à droite, loin de tout le reste. Tous les écrans sont adaptés au téléphone.
+
+### L'historique dans le chat
+L'historique de la partie est maintenant un onglet du chat, et un bouton à sa place quand il n'y a personne à qui parler : un bouton de moins en haut.
+
 ## 0.14.0
 
 ### Snook Legend sur Android

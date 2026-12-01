@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.1
+
+### Hüvelykujjra tervezve Androidon
+Telefonon a vezérlők egy nagyobb asztal két oldalán vannak: az erő és a finom célzás balra, a pörgetés és a lökés jobbra, távol minden mástól. Minden képernyő a telefonhoz igazodik.
+
+### Az előzmények a csevegésben
+A játszma előzményei most a csevegés egyik lapján vannak, és egy gombon a helyén, ha nincs kivel beszélni: eggyel kevesebb gomb fent.
+
 ## 0.14.0
 
 ### Snook Legend Androidon

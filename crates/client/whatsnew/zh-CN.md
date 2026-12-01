@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.1
+
+### 为拇指设计的 Android 版
+在手机上，操作按钮位于更大的球台两侧：左边是力度和微调瞄准，右边是旋转和击球，远离其他所有按钮。每个界面都为手机做了调整。
+
+### 记录移到聊天里
+本局记录现在是聊天的一个标签，没有人可聊时则是聊天位置上的一个按钮：顶部少了一个按钮。
+
 ## 0.14.0
 
 ### Snook Legend 登陆 Android

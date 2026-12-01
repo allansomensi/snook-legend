@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.1
+
+### Gawa para sa hinlalaki sa Android
+Sa phone, nasa gilid ng mas malaking mesa ang mga kontrol: ang lakas at pinong pag-asinta sa kaliwa, ang spin at ang tira sa kanan, malayo sa lahat ng iba pa. Inayos para sa phone ang bawat screen.
+
+### Ang history sa chat
+Tab na ng chat ang history ng laro, at isang button sa puwesto nito kapag walang makakausap: isang button na kulang sa itaas.
+
 ## 0.14.0
 
 ### Snook Legend sa Android

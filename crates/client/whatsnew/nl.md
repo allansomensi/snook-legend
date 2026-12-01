@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.1
+
+### Gemaakt voor duimen op Android
+Op de telefoon zitten de knoppen aan de zijkanten van een grotere tafel: de kracht en het fijn richten links, het effect en de stoot rechts, ver van al het andere. Elk scherm is aangepast aan de telefoon.
+
+### Het verloop in de chat
+Het verloop van de partij is nu een tabblad van de chat, en een knop op zijn plek als er niemand is om mee te chatten: een knop minder bovenaan.
+
 ## 0.14.0
 
 ### Snook Legend op Android

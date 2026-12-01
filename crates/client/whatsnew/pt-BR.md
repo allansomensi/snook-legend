@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.14.1
+
+### Feito para os polegares no Android
+No celular os controles ficam nas laterais de uma mesa maior: a força e a mira fina à esquerda, o efeito e a tacada à direita, longe de todo o resto. Todas as telas foram ajustadas para o celular.
+
+### O histórico no chat
+O histórico da partida agora é uma aba do chat, e um botão no lugar dele quando não há com quem conversar: um botão a menos lá em cima.
+
 ## 0.14.0
 
 ### Snook Legend no Android

@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.1
+
+### Made for thumbs on Android
+On phones the controls sit at the sides of a larger table: the power and the fine aim on the left, the spin and the shot on the right, far from anything else. Every screen is sized for the phone.
+
+### The history in the chat
+The game's history is now a tab of the chat, and a button in its place when there's no one to chat with: one button fewer at the top.
+
 ## 0.14.0
 
 ### Snook Legend on Android

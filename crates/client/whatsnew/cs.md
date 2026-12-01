@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.1
+
+### Pro palce na Androidu
+Na telefonu jsou ovládací prvky po stranách většího stolu: síla a jemné míření vlevo, falš a šťouch vpravo, daleko od všeho ostatního. Každá obrazovka je upravená pro telefon.
+
+### Průběh v chatu
+Průběh hry je teď kartou chatu a tlačítkem na jeho místě, když není s kým psát: o jedno tlačítko nahoře méně.
+
 ## 0.14.0
 
 ### Snook Legend na Androidu

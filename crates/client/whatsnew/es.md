@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.1
+
+### Hecho para los pulgares en Android
+En el móvil los controles están a los lados de una mesa más grande: la fuerza y la mira fina a la izquierda, el efecto y el tiro a la derecha, lejos de todo lo demás. Todas las pantallas se ajustaron al móvil.
+
+### El historial en el chat
+El historial de la partida ahora es una pestaña del chat, y un botón en su lugar cuando no hay con quién hablar: un botón menos arriba.
+
 ## 0.14.0
 
 ### Snook Legend en Android

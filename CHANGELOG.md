@@ -1,32 +1,65 @@
 # Changelog
 
-## Not released yet
+## 0.14.1 (protocol 27)
 
-Larger at the table on a phone, and a profile's numbers that no longer
-run into one another. The same protocol: no change to the server.
+The game on a phone, made for thumbs: the controls at the sides of a
+larger table, and every screen sized and laid out for a short screen held
+sideways. On every platform the game's history is a tab of the chat. The
+same protocol (27) and no migration: it plays on with a server of 0.14.0
+and 0.13.x.
 
-### Phones
-- **The table's bars, larger**: on a phone the score and the menu's
-  buttons above, and the cue's settings, the power bar and the shot below,
-  are drawn as large as a fingertip needs (by the screen's density: an
-  interface unit of about 0.2 mm, its buttons 6 to 12 mm), as long as the
-  table keeps about two thirds of the screen's height; the table is framed
-  between them. The panels that open over the table go with them as far
-  as they fit: the elevation and the spin, the menu, the list of controls,
-  the replay's controls and the chat.
-- **For a finger**: the top bar's buttons taller (38 units, not 30) and
-  the power bar thicker, its knob larger, on a touch screen.
-- **A profile's Numbers** on a short screen: the six numbers three in a
-  row, never squeezed (their text ran into one another under the cue's
-  card), and the pane scrolls when it is taller than the room.
+### Phones: the table
+- **Two columns of controls**: the score has the top to itself, centred
+  between them, with whose turn it is under it. The left column sets the
+  shot up: the menu, the power bar upright (it follows the finger, the
+  bar's length from empty to full) and at its foot the fine aim, a wheel
+  rolled sideways with its two arrows over it. The right column decides:
+  the chat's dock and the camera at the top, the spin and the elevation
+  (their panels open beside them, over the table), and the shot alone at
+  its foot. The table is framed between the columns, larger than before.
+- **No shot by mistake**: the fine aim and the shot are on opposite
+  sides, nothing else is near the shot, and it takes only a press begun
+  on it and let go on it (not a near miss).
+- **Sizes in millimetres**: the bars and their panels (the menu, the list
+  of controls, the replay's controls, the chat, the result) drawn by the
+  screen's density, as large as they fit.
+- **Two fingers zoom towards the point between them**, as the wheel
+  zooms towards the pointer (it zoomed into the middle of the table).
+- **Ultra shows the table**: it asked the graphics card for more samples
+  than a phone's takes (8) and drew black; now no more than the card
+  takes, and the settings offer 4x anti-aliasing at most on a phone.
+
+### Phones: every screen
+- **Laid out for a short screen held sideways**: against the computer
+  (the opponents' cards and the tour's rungs a finger's height, scrolling
+  from the rung to play; the tournament's buttons clear of the medals),
+  two players and the local network on two columns, the main menu fitting
+  its height, and the dialogs over every screen (what's new, the rules,
+  the staff's message, private messages, invitations, gifts) at the
+  phone's size.
+- **A profile**: the header keeps to the name and the rating cards head
+  the summary column, so the panes get the height; the Numbers three in a
+  row, scrolling; the Achievements switch between the medals and the
+  reactions, at a size to tap; the analysis leaves out the weeks where
+  they have no room.
+- The purchase dialog, the VIP page (it scrolls) and a medal's card fit
+  the screen; the opening screen is sized to the phone; the hints name no
+  keys on a touch screen.
+
+### Everywhere
+- **The history in the chat**: the game's history is a tab of the chat
+  (Chat | History) and, with no one to chat with (a game offline, a daily
+  game), a button where the chat's is. The top bar keeps the menu, the
+  camera, the replay and the rules.
 
 ### Fixed
 - **The score's rails**: a rail shorter than eight balls (a narrow window)
   drew its places past its ends, under the players' cards; its balls are
   smaller now and stay on it.
 - **Online, in a narrow window**, the rules' badge ran into the first
-  player's card: the history's button was left out when the score made
-  room for the buttons.
+  player's card.
+- **A profile's Numbers** on a short screen: the six numbers ran into one
+  another under the cue's card.
 
 ## 0.14.0 (protocol 27)
 

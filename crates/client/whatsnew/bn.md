@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.1
+
+### Android-এ বুড়ো আঙুলের জন্য তৈরি
+ফোনে কন্ট্রোলগুলো এখন বড় টেবিলের দুই পাশে: শক্তি আর সূক্ষ্ম নিশানা বাঁয়ে, স্পিন আর শট ডানে, বাকি সব থেকে দূরে। প্রতিটি স্ক্রিন ফোনের মাপে সাজানো।
+
+### চ্যাটে ইতিহাস
+খেলার ইতিহাস এখন চ্যাটের একটি ট্যাব, আর কথা বলার কেউ না থাকলে তার জায়গায় একটি বোতাম: ওপরে একটি বোতাম কম।
+
 ## 0.14.0
 
 ### Android-এ Snook Legend

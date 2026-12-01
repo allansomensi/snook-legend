@@ -19,6 +19,14 @@ Needs:
   - bundletool: downloaded into the Cargo target folder the first time and
     checked against its SHA-256
 
+Native debug symbols: the release library is built with its symbol table
+(the desktop's release profile strips it), and the copy packed into the app
+is stripped by the NDK's llvm-strip, so the app is as small as before. The
+symbol table (no DWARF) goes into the bundle's metadata
+(BUNDLE-METADATA/com.android.tools.build.debugsymbols/<abi>/libsnooklegend.so.sym),
+where Google Play finds it: crashes and ANRs in Play Console then show the
+game's functions instead of addresses. Both copies carry the same build ID.
+
 Signing: the upload key Google Play knows, from
   SNOOK_LEGEND_ANDROID_KEYSTORE (the file) or SNOOK_LEGEND_ANDROID_KEYSTORE_BASE64,
   SNOOK_LEGEND_ANDROID_KEYSTORE_PASSWORD, SNOOK_LEGEND_ANDROID_KEY_ALIAS and
@@ -196,17 +204,43 @@ def cargo_env(triple: str, ndk: Path) -> dict:
 
 
 def build_library(triple: str, ndk: Path, profile: str) -> Path:
-    """The game as libsnooklegend.so for one processor."""
+    """The game as libsnooklegend.so for one processor, with its symbol table
+    (strip_library makes the copy that goes into the app)."""
+    env = cargo_env(triple, ndk)
+    if profile == "release":
+        # The release profile strips everything (strip = true in Cargo.toml),
+        # for the desktop's executables; here the symbols are kept, for the
+        # bundle's debug symbols.
+        env["CARGO_PROFILE_RELEASE_STRIP"] = "none"
     run(
         ["cargo", "build", "--locked", "--profile", profile, "--target", triple,
          "-p", "snook-legend-android"],
-        cwd=ROOT, env=cargo_env(triple, ndk),
+        cwd=ROOT, env=env,
     )
     folder = "debug" if profile == "dev" else profile
     lib = cargo_target_dir() / triple / folder / "libsnooklegend.so"
     if not lib.exists():
         fail(f"cargo made no {lib}")
     return lib
+
+
+def strip_library(lib: Path, ndk: Path, work: Path, abi: str) -> tuple[Path, Path]:
+    """The library to pack into the app (every symbol stripped) and its
+    symbol table for Google Play (the debug info stripped: a symbol table,
+    as the Android Gradle plugin's SYMBOL_TABLE level makes). The build ID
+    ties the two together: without one Play couldn't match them."""
+    tools = ndk_bin(ndk)
+    folder = work / "native" / abi
+    folder.mkdir(parents=True)
+    packed = folder / "libsnooklegend.so"
+    symbols = folder / "libsnooklegend.so.sym"
+    run([tools / "llvm-strip", "--strip-all", "-o", packed, lib])
+    run([tools / "llvm-objcopy", "--strip-debug", lib, symbols])
+    notes = subprocess.run([tools / "llvm-readelf", "--notes", packed],
+                           check=True, capture_output=True, text=True).stdout
+    if "Build ID" not in notes:
+        fail(f"{lib} has no build ID: Google Play couldn't match its symbols")
+    return packed, symbols
 
 
 def build_dex(work: Path, platform: Path, build_tools: Path) -> Path:
@@ -293,14 +327,20 @@ class Key:
         self.alias, self.key_password, self.upload = alias, key_password, upload
 
 
-def build_bundle(tool: Path, work: Path, module: Path, key: Key, compressed_libraries: bool) -> Path:
-    """The app bundle, signed."""
+def build_bundle(tool: Path, work: Path, module: Path, key: Key, compressed_libraries: bool,
+                 symbols: dict[str, Path] | None = None) -> Path:
+    """The app bundle, signed; with each processor's debug symbols in its
+    metadata when given (Google Play's bundle)."""
     aab = work / f"{module.stem}.aab"
     config = work / f"{module.stem}-config.json"
     config.write_text(json.dumps({"optimizations": {"uncompressNativeLibraries": {
         "enabled": not compressed_libraries}}}))
+    metadata = [
+        f"--metadata-file=com.android.tools.build.debugsymbols/{abi}/{sym.name}:{sym}"
+        for abi, sym in (symbols or {}).items()
+    ]
     run(["java", "-jar", tool, "build-bundle", f"--modules={module}", f"--output={aab}",
-         f"--config={config}"])
+         f"--config={config}", *metadata])
     run(["jarsigner", "-keystore", key.keystore, "-storepass", key.store_password,
          "-keypass", key.key_password, "-sigalg", "SHA256withRSA", "-digestalg", "SHA-256",
          aab, key.alias], stdout=subprocess.DEVNULL)
@@ -368,16 +408,22 @@ def main() -> None:
     print(f"Snook Legend {version} (version code {version_code(version)}) for {', '.join(abis)}")
     print(f"SDK {sdk}, build-tools {build_tools.name}, NDK {ndk}")
 
-    libraries = {abi: build_library(ABIS[abi], ndk, "dev" if args.dev else "release") for abi in abis}
+    built = {abi: build_library(ABIS[abi], ndk, "dev" if args.dev else "release") for abi in abis}
     tool = bundletool(target)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
+        libraries, symbols = dict(built), {}
+        if not args.dev:
+            # The dev profile's library goes in as it is (unstripped, for a
+            # debugger), and no symbols: it never goes to Google Play.
+            for abi, lib in built.items():
+                libraries[abi], symbols[abi] = strip_library(lib, ndk, work, abi)
         key = signing_key(target, work, args.require_upload_key)
         dex = build_dex(work, platform, build_tools)
         name = f"snook-legend-{version}" + ("" if key.upload else "-debug-key")
         if want_aab:
             linked = link_resources(work, platform, build_tools, version, False)
-            aab = build_bundle(tool, work, module_zip(work, linked, dex, libraries), key, False)
+            aab = build_bundle(tool, work, module_zip(work, linked, dex, libraries), key, False, symbols)
             shutil.copy(aab, out / f"{name}.aab")
             print(f"bundle: {out / (name + '.aab')}")
         if want_apk:

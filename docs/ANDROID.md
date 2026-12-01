@@ -341,6 +341,16 @@ da sua versão). Ele sempre cresce, como a Play exige.
 As **novidades** de cada versão na Play você escreve no Console ao lançar
 (pode copiar de `crates/client/whatsnew/`).
 
+**Símbolos de depuração**: o `.aab` já leva os símbolos do código nativo
+(a tabela de símbolos de `libsnooklegend.so` de cada processador, em
+`BUNDLE-METADATA/com.android.tools.build.debugsymbols/`), e a Play os lê
+sozinha: as falhas e os ANRs no Play Console mostram as funções do jogo em
+vez de endereços. A biblioteca que vai dentro do app continua sem símbolos
+(do mesmo tamanho de antes); as duas cópias têm o mesmo build ID, que é
+como a Play as casa. Não há o que enviar à parte. O aviso **"Não há um
+arquivo de desofuscação"** pode ser ignorado sempre: ele é para código
+Java ofuscado com R8/ProGuard, e a activity do jogo não é ofuscada.
+
 ## A página na Play
 
 - **Ícone**: `store-art/play/icon-512.png` (512×512, a Play arredonda os

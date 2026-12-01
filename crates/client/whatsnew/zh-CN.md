@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.2
+
+### 用手指滚动
+在手机上，你的账号窗口可以用手指滚动，从文本框开始的拖动会滚动页面，而不是打开键盘。
+
+### 一切都适合手机
+击球分析能放进手机上的个人资料，窗口后面整个屏幕都会变暗，比赛介绍点按一下即可跳过。
+
 ## 0.14.1
 
 ### 为拇指设计的 Android 版

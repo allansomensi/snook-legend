@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.2
+
+### Skrolla med fingret
+På mobilen skrollar fönstret för ditt konto med fingret, och ett drag som börjar på ett textfält skrollar sidan i stället för att öppna tangentbordet.
+
+### Allt får plats på mobilen
+Stötanalysen får plats i profilen på mobilen, hela skärmen mörknar bakom fönster och partiets introduktion hoppar du över med ett tryck.
+
 ## 0.14.1
 
 ### Gjort för tummarna på Android

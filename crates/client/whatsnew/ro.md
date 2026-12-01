@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.2
+
+### Derulare cu degetul
+Pe telefon, fereastra contului tău se derulează cu degetul, iar o tragere care începe pe un câmp de text derulează pagina în loc să deschidă tastatura.
+
+### Totul încape pe telefon
+Analiza loviturilor încape în profil pe telefon, tot ecranul se întunecă în spatele ferestrelor, iar prezentarea partidei se sare cu o atingere.
+
 ## 0.14.1
 
 ### Făcut pentru degetele mari pe Android

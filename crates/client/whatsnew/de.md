@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.2
+
+### Mit dem Finger scrollen
+Auf dem Handy scrollt das Fenster deines Kontos mit dem Finger, und ein Wischen, das auf einem Textfeld beginnt, scrollt die Seite, statt die Tastatur zu öffnen.
+
+### Alles passt aufs Handy
+Die Stoßanalyse passt ins Profil auf dem Handy, hinter Fenstern wird der ganze Bildschirm abgedunkelt, und die Vorstellung der Partie überspringst du mit einem Tippen.
+
 ## 0.14.1
 
 ### Für die Daumen gemacht auf Android

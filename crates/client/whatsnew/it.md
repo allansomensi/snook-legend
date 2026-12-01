@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.2
+
+### Scorrere con il dito
+Sul telefono la finestra del tuo account scorre con il dito, e un trascinamento che parte da un campo di testo fa scorrere la pagina invece di aprire la tastiera.
+
+### Tutto entra nel telefono
+L'analisi dei tiri entra nel profilo sul telefono, tutto lo schermo si scurisce dietro le finestre e la presentazione della partita si salta con un tocco.
+
 ## 0.14.1
 
 ### Fatto per i pollici su Android

@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.2
+
+### Cuộn bằng ngón tay
+Trên điện thoại, cửa sổ tài khoản của bạn cuộn bằng ngón tay, và thao tác kéo bắt đầu trên ô văn bản sẽ cuộn trang thay vì mở bàn phím.
+
+### Mọi thứ vừa điện thoại
+Phân tích cú đánh vừa với hồ sơ trên điện thoại, toàn bộ màn hình tối đi phía sau các cửa sổ, và phần giới thiệu ván đấu có thể bỏ qua bằng một lần chạm.
+
 ## 0.14.1
 
 ### Làm cho ngón cái trên Android

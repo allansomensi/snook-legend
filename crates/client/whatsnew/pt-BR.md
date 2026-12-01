@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.14.2
+
+### Rolar com o dedo
+No celular, a janela da sua conta rola com o dedo, e um arrasto que começa num campo de texto rola a tela em vez de abrir o teclado.
+
+### Tudo cabe no celular
+A análise das tacadas cabe no perfil do celular, a tela escurece inteira atrás das janelas e a apresentação da partida se pula com um toque.
+
 ## 0.14.1
 
 ### Feito para os polegares no Android

@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Curto e sobre o que os
 # jogadores veem; todas as línguas têm as mesmas versões e o mesmo número de destaques.
 
+## 0.14.2
+
+### Deslizar com o dedo
+No telemóvel, a janela da tua conta desliza com o dedo, e arrastar a partir de um campo de texto desliza o ecrã em vez de abrir o teclado.
+
+### Tudo cabe no telemóvel
+A análise das jogadas cabe no perfil do telemóvel, o ecrã escurece por inteiro atrás das janelas e a apresentação da partida salta-se com um toque.
+
 ## 0.14.1
 
 ### Feito para os polegares no Android

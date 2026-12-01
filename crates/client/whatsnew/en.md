@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.2
+
+### Scrolling with a finger
+On a phone, your account's window scrolls with a finger, and a drag that begins on a text field scrolls the page instead of bringing up the keyboard.
+
+### Every screen fits the phone
+The shot analysis fits a phone's profile, the whole screen darkens behind a dialog, and a game's introduction is skipped with a tap.
+
 ## 0.14.1
 
 ### Made for thumbs on Android

@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.2
+
+### Parmakla kaydırma
+Telefonda hesabının penceresi parmakla kayar ve bir metin alanında başlayan sürükleme klavyeyi açmak yerine sayfayı kaydırır.
+
+### Her şey telefona sığıyor
+Vuruş analizi telefonda profile sığıyor, pencerelerin arkasında ekranın tamamı kararıyor ve maçın tanıtımını bir dokunuşla geçebiliyorsun.
+
 ## 0.14.1
 
 ### Android'de başparmaklar için

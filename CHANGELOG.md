@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.14.2 (protocol 27)
+
+Fixes for phones: a dialog taller than the screen scrolls with a finger,
+a drag that begins on a text field scrolls instead of bringing up the
+keyboard, the shot analysis's VIP page fits a phone's profile, and the
+dimming behind a dialog covers the whole screen. Google Play's bundle
+carries the game's debug symbols. The same protocol (27) and no
+migration: it plays on with a server of 0.14.x and 0.13.x.
+
+### Phones
+- **Your account scrolls with a finger**: taller than a phone's screen,
+  it scrolled only with a wheel; it is dragged now (a flick carries on
+  and slows down), as the lists are.
+- **Text fields take a tap**: on a touch screen a field takes the finger
+  when it lifts, not when it lands, so a drag that begins on a field
+  scrolls what it is in instead of bringing up the keyboard.
+- **The shot analysis's VIP page** fits a phone's profile: where the
+  card is short the paragraph goes (the points say the same) and the gaps
+  close up, so "Become VIP" stays in the card.
+- **"Tap to skip"** on a game's introduction (it said click).
+
+### Fixed
+- **The dimming behind a dialog** over a page zoomed up for a phone (the
+  staff's message, a gift, the profile picture, deleting the account)
+  covered only part of the screen.
+
+### Android
+- **Debug symbols in the bundle**: the library is built with its symbol
+  table, and the `.aab` carries it in its metadata, where Google Play
+  finds it: crashes and ANRs in Play Console name the game's functions.
+  The library in the app is stripped by the NDK's `llvm-strip` (as small
+  as before) and links with a build ID, which ties the two together.
+
+### Development
+- **Screenshots** (`tools/screens.py`): Ana's achievement card on signing
+  in stays off them, as her pinned message does
+  (`SNOOK_LEGEND_QUIET_INBOX`); Google Play's are taken at a phone's
+  density, with the phone's layout.
+
 ## 0.14.1 (protocol 27)
 
 The game on a phone, made for thumbs: the controls at the sides of a

@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.2
+
+### Scrollen met je vinger
+Op de telefoon scrolt het venster van jouw account met je vinger, en een veeg die op een tekstveld begint scrolt de pagina in plaats van het toetsenbord te openen.
+
+### Alles past op de telefoon
+De stootanalyse past in het profiel op de telefoon, het hele scherm wordt donker achter vensters en de introductie van de partij sla je over met een tik.
+
 ## 0.14.1
 
 ### Gemaakt voor duimen op Android

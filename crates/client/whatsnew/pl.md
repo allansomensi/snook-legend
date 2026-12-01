@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.2
+
+### Przewijanie palcem
+Na telefonie okno twojego konta przewija się palcem, a przeciągnięcie zaczęte na polu tekstowym przewija stronę zamiast otwierać klawiaturę.
+
+### Wszystko mieści się na telefonie
+Analiza uderzeń mieści się w profilu na telefonie, cały ekran ciemnieje za oknami, a wprowadzenie do partii pomijasz jednym dotknięciem.
+
 ## 0.14.1
 
 ### Stworzone dla kciuków na Androidzie

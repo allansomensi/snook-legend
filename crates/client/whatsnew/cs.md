@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.2
+
+### Posouvání prstem
+Na telefonu se okno tvého účtu posouvá prstem a tažení začaté na textovém poli posune stránku místo otevření klávesnice.
+
+### Všechno se vejde na telefon
+Analýza šťouchů se vejde do profilu na telefonu, za okny ztmavne celá obrazovka a úvod partie přeskočíš klepnutím.
+
 ## 0.14.1
 
 ### Pro palce na Androidu

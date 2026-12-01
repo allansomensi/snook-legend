@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.2
+
+### Pag-scroll gamit ang daliri
+Sa telepono, nag-i-scroll gamit ang daliri ang window ng account mo, at ang hilang nagsimula sa isang text field ay nag-i-scroll sa page sa halip na magbukas ng keyboard.
+
+### Kasya lahat sa telepono
+Kasya na sa profile sa telepono ang pagsusuri ng tira, dumidilim ang buong screen sa likod ng mga window, at nalalaktawan ang pagpapakilala ng laro sa isang tap.
+
 ## 0.14.1
 
 ### Gawa para sa hinlalaki sa Android

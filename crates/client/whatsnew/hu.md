@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.2
+
+### Görgetés az ujjaddal
+Telefonon a fiókod ablaka az ujjaddal görgethető, és a szövegmezőn kezdett húzás az oldalt görgeti a billentyűzet megnyitása helyett.
+
+### Minden elfér a telefonon
+A lökéselemzés elfér a profilban a telefonon, az ablakok mögött az egész képernyő elsötétül, és a játszma bemutatóját egy koppintással átugorhatod.
+
 ## 0.14.1
 
 ### Hüvelykujjra tervezve Androidon

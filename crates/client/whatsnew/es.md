@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.2
+
+### Desplazar con el dedo
+En el móvil, la ventana de tu cuenta se desplaza con el dedo, y un arrastre que empieza en un campo de texto desplaza la pantalla en lugar de abrir el teclado.
+
+### Todo cabe en el móvil
+El análisis de tiros cabe en el perfil del móvil, la pantalla entera se oscurece detrás de las ventanas y la presentación de la partida se salta con un toque.
+
 ## 0.14.1
 
 ### Hecho para los pulgares en Android

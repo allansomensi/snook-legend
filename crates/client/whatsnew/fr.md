@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.2
+
+### Défiler du doigt
+Sur téléphone, la fenêtre de votre compte défile du doigt, et un glissement qui commence sur un champ de texte fait défiler l'écran au lieu d'ouvrir le clavier.
+
+### Tout tient sur le téléphone
+L'analyse des coups tient dans le profil sur téléphone, tout l'écran s'assombrit derrière les fenêtres et la présentation de la partie se passe d'un toucher.
+
 ## 0.14.1
 
 ### Pensé pour les pouces sur Android

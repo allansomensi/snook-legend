@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.2
+
+### Gulir dengan jari
+Di ponsel, jendela akunmu bergulir dengan jari, dan seretan yang dimulai di kolom teks menggulir halaman alih-alih membuka keyboard.
+
+### Semua muat di ponsel
+Analisis pukulan muat di profil di ponsel, seluruh layar menggelap di balik jendela, dan perkenalan pertandingan bisa dilewati dengan sekali ketuk.
+
 ## 0.14.1
 
 ### Dibuat untuk jempol di Android

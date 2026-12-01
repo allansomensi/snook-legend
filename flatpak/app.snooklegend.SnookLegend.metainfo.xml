@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.2" date="2026-12-01" type="stable">
+      <description>
+        <ul>
+          <li><em>Scrolling with a finger.</em> On a phone, your account's window scrolls with a finger, and a drag that begins on a text field scrolls the page instead of bringing up the keyboard.</li>
+          <li xml:lang="pt_BR"><em>Rolar com o dedo.</em> No celular, a janela da sua conta rola com o dedo, e um arrasto que começa num campo de texto rola a tela em vez de abrir o teclado.</li>
+          <li xml:lang="es"><em>Desplazar con el dedo.</em> En el móvil, la ventana de tu cuenta se desplaza con el dedo, y un arrastre que empieza en un campo de texto desplaza la pantalla en lugar de abrir el teclado.</li>
+          <li><em>Every screen fits the phone.</em> The shot analysis fits a phone's profile, the whole screen darkens behind a dialog, and a game's introduction is skipped with a tap.</li>
+          <li xml:lang="pt_BR"><em>Tudo cabe no celular.</em> A análise das tacadas cabe no perfil do celular, a tela escurece inteira atrás das janelas e a apresentação da partida se pula com um toque.</li>
+          <li xml:lang="es"><em>Todo cabe en el móvil.</em> El análisis de tiros cabe en el perfil del móvil, la pantalla entera se oscurece detrás de las ventanas y la presentación de la partida se salta con un toque.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.2</url>
+    </release>
     <release version="0.14.1" date="2026-12-01" type="stable">
       <description>
         <ul>
@@ -372,16 +385,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.0</url>
     </release>
     <release version="0.11.2" date="2026-11-24" type="stable">
-      <description>
-        <ul>
-          <li><em>Official rules: any pocket counts.</em> Nothing is called any more: a ball of your group in any pocket keeps the table, and the 8 wins in any pocket. Games played before keep the rules they were played with.</li>
-          <li xml:lang="pt_BR"><em>Regra oficial: vale qualquer caçapa.</em> Não se canta mais nada: uma bola do seu grupo em qualquer caçapa mantém a vez, e a 8 vale em qualquer caçapa. As partidas jogadas antes continuam com a regra com que foram jogadas.</li>
-          <li xml:lang="es"><em>Regla oficial: vale cualquier tronera.</em> Ya no se canta nada: una bola de tu grupo en cualquier tronera mantiene el turno, y la 8 vale en cualquier tronera. Las partidas jugadas antes siguen con la regla con la que se jugaron.</li>
-          <li><em>Put the result away.</em> At the end of an online game, hide the result panel to see the table and use the chat; a bar at the top keeps the rematch and the way back to the lounge.</li>
-          <li xml:lang="pt_BR"><em>Esconda o resultado.</em> No fim de uma partida online, esconda o painel do resultado para ver a mesa e usar o chat; uma barra no topo mantém a revanche e a volta ao salão.</li>
-          <li xml:lang="es"><em>Oculta el resultado.</em> Al final de una partida online, oculta el panel del resultado para ver la mesa y usar el chat; una barra arriba mantiene la revancha y la vuelta al salón.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.2</url>
     </release>
     <release version="0.11.1" date="2026-11-24" type="stable">

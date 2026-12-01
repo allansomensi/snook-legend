@@ -197,9 +197,13 @@ def cargo_env(triple: str, ndk: Path) -> dict:
     env[f"CXX_{low}"] = str(clang) + "++"
     env[f"AR_{low}"] = str(tools / "llvm-ar")
     env["ANDROID_NDK_HOME"] = str(ndk)
+    # A build ID in the library: Google Play matches the bundle's debug
+    # symbols to the library by it (the NDK's clang doesn't add one when
+    # rustc drives the link).
+    flags = env.get(f"CARGO_TARGET_{up}_RUSTFLAGS", "") + " -C link-arg=-Wl,--build-id=sha1"
     if triple in PAGE_16K:
-        flags = env.get(f"CARGO_TARGET_{up}_RUSTFLAGS", "")
-        env[f"CARGO_TARGET_{up}_RUSTFLAGS"] = (flags + " -C link-arg=-Wl,-z,max-page-size=16384").strip()
+        flags += " -C link-arg=-Wl,-z,max-page-size=16384"
+    env[f"CARGO_TARGET_{up}_RUSTFLAGS"] = flags.strip()
     return env
 
 

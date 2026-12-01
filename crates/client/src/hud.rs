@@ -798,7 +798,7 @@ impl Hud {
             };
             let icon_w = if phone { (COLUMN_W - 24.0 - 8.0) / 2.0 } else { bh };
             let (by, mut x) =
-                if phone { (10.0, sw - COLUMN_W + 12.0) } else { (by, 10.0 + w + 8.0) };
+                if phone { (PHONE_ICONS_Y, sw - COLUMN_W + 12.0) } else { (by, 10.0 + w + 8.0) };
             if ui.button(menu, label, true) {
                 // A spectator has nothing to pause: the menu just leaves.
                 if m.is_spectating() {
@@ -997,6 +997,9 @@ impl Hud {
         } else if let (Phase::GameOver, Some(over), true, None) =
             (&m.phase, m.game.game_over(), m.is_online(), &m.replay)
         {
+            // Larger on a phone, as far as it fits the screen's height.
+            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + STATS_H + 24.0));
+            let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let o = m.online.as_ref().expect("online");
             let me = o.seat;
             let won = over.winner == me && !o.spectator;
@@ -1173,6 +1176,7 @@ impl Hud {
                     action = HudAction::Lounge;
                 }
             }
+            ui.zoom_end(zoom);
         } else if let (Phase::GameOver, Some(over), None) =
             (&m.phase, m.game.game_over(), &m.replay)
             && m.drill.is_none()
@@ -1181,6 +1185,9 @@ impl Hud {
             // one's Rematch dealt a plain game of 8-ball over it.)
             && m.time_attack.is_none()
         {
+            // Larger on a phone, as far as it fits the screen's height.
+            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + STATS_H + 24.0));
+            let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let all_computers = m.controllers.iter().all(|c| matches!(c, Controller::Computer(_)));
             let title = tw("{name} wins!", &[("name", &m.names[over.winner])]);
             // Wide enough for the title with a margin (long computer names).
@@ -1297,6 +1304,7 @@ impl Hud {
                     action = HudAction::MainMenu;
                 }
             }
+            ui.zoom_end(zoom);
         }
 
         // The two players face each other as the match starts (skippable).
@@ -1766,10 +1774,10 @@ impl Hud {
                     line.text.clone()
                 };
                 let w = who_w + ui.text_size(&text, 13.0, false).x + 20.0;
-                // Above the button, or on a phone beside its column (over
-                // the table).
+                // Above the button, or on a phone at the top of the table, by
+                // its column.
                 let r = match dock {
-                    Some(d) => Rect::new(d.x - 24.0 - w, d.y + (d.h - 26.0) / 2.0, w, 26.0),
+                    Some(_) => Rect::new(chat_x() + chat_w() - w, top_bar() + 8.0, w, 26.0),
                     None => Rect::new(button.x, button.y - 34.0, w, 26.0),
                 };
                 let held = ui.hovering(r);
@@ -1827,10 +1835,15 @@ impl Hud {
         let list_open = self.quick_open || self.reactions_open || self.emoji.open;
         // As tall as the player made it (its top edge is dragged), or the
         // size that fits the window.
-        let bottom = sh - bottom_bar() - 8.0;
         let height = |h: f32| {
             if h > 0.0 { crate::ui::clamp_soft(h, CHAT_MIN_H, chat_max_h()) } else { chat_h() }
         };
+        // On a phone it hangs from the top of the table, under its button
+        // (as tall as it fits: no edge to drag); elsewhere it stands on
+        // the bottom bar.
+        let phone = columns();
+        let bottom = if phone { top_bar() + 8.0 + chat_h() } else { sh - bottom_bar() - 8.0 };
+        let height = |h: f32| if phone { chat_h() } else { height(h) };
         let mut r = Rect::new(
             chat_x(),
             bottom - height(self.chat_height),
@@ -1841,7 +1854,7 @@ impl Hud {
         // chat (more of the talk in view), down for a shorter one. Kept for
         // the next games.
         let grip = Rect::new(r.x + 6.0, r.y - 5.0, r.w - 6.0 - 3.0 * 28.0 - 8.0, 10.0);
-        let drag = ui.drag_area(CHAT_RESIZE, grip);
+        let drag = if phone { crate::ui::Drag::Idle } else { ui.drag_area(CHAT_RESIZE, grip) };
         match drag {
             crate::ui::Drag::Held(p) => {
                 self.chat_resizing = true;
@@ -1864,7 +1877,9 @@ impl Hud {
         ui.glass_panel(r, self.chat_glass);
         // The grip: a short bar in the middle of the top edge.
         let grip_c = if on_grip { GOLD } else { Color::new(BORDER.r, BORDER.g, BORDER.b, 0.9) };
-        crate::ui::rrect(Rect::new(r.x + r.w / 2.0 - 16.0, r.y + 3.0, 32.0, 3.0), 1.5, grip_c);
+        if !phone {
+            crate::ui::rrect(Rect::new(r.x + r.w / 2.0 - 16.0, r.y + 3.0, 32.0, 3.0), 1.5, grip_c);
+        }
         if matches!(drag, crate::ui::Drag::Hover) && !self.chat_resizing {
             ui.tooltip(t("Drag to make the chat taller or shorter"), grip);
         }
@@ -2185,7 +2200,10 @@ impl Hud {
     fn draw_history(&mut self, ui: &mut Ui, m: &mut Match) {
         // Above the replay's controls when they would be in the way.
         let bar = video_bar_around(ui, m);
-        let bottom = if m.video.is_some() && bar.x < table_left() + chat_w() + 8.0 {
+        let bottom = if columns() {
+            // (A phone's: from the top of the table, under its button.)
+            top_bar() + 8.0 + chat_h() + 8.0
+        } else if m.video.is_some() && bar.x < table_left() + chat_w() + 8.0 {
             bar.y - 4.0
         } else {
             crate::ui::vh() - bottom_bar()
@@ -2734,6 +2752,8 @@ fn draw_video_bar(ui: &mut Ui, m: &mut Match) {
 const PREVIEW_TIME: f32 = 8.0;
 /// Height of the numbers panel under the game-over panel (and the gap).
 const STATS_H: f32 = 196.0;
+/// The result panel over the stats (the taller, a game online's).
+const RESULT_H: f32 = 220.0;
 
 /// The game in numbers, per player (potting success, balls made, best run,
 /// fouls, ball in hand), how the lead went back and forth, and where each
@@ -3295,9 +3315,10 @@ impl Hud {
             // sideways, the cue turning with it, its two arrows over it),
             // and the power bar over them (up for more: no gesture of the
             // one is the other's). The right one decides: the spin and the
-            // elevation where it reaches, the shot at its foot, the chat's
-            // dock between them. The fine aim and the shot are on opposite
-            // sides: no slip of a thumb takes a shot.
+            // elevation from the top (with the chat's dock and the camera),
+            // the shot alone at its foot. The fine aim and the shot are on
+            // opposite sides, and nothing else is near the shot: no slip of
+            // a thumb takes a shot.
             let pad = 12.0;
             let inner = left.w - 2.0 * pad;
             let fine_h = 36.0 + 6.0 + 46.0;
@@ -3311,11 +3332,11 @@ impl Hud {
                 (fine.y - 22.0 - track_top).max(80.0),
             );
             let shoot = Rect::new(right.x + pad, right.y + right.h - pad - SHOOT_H, inner, SHOOT_H);
-            // The spin and the elevation side by side, halfway between the
-            // camera's buttons and the dock.
-            let (bw, bh) = ((inner - gap) / 2.0, 62.0);
-            let dock_y = shoot.y - 14.0 - DOCK_H;
-            let ty = 48.0 + ((dock_y - 14.0 - 48.0 - bh) / 2.0).max(8.0);
+            // The spin and the elevation side by side under the camera's
+            // buttons: the shot alone at the foot, nothing near it to tap.
+            let bh = 62.0;
+            let bw = (inner - gap) / 2.0;
+            let ty = PHONE_ICONS_Y + TOP_BUTTON.h() + 16.0;
             let toggles = [
                 Rect::new(right.x + pad + bw + gap, ty, bw, bh),
                 Rect::new(right.x + pad, ty, bw, bh),
@@ -4171,23 +4192,27 @@ fn side_w() -> f32 {
 }
 
 /// How tall the phone's dock is (see [`dock`]), in the bars' units.
-const DOCK_H: f32 = 40.0;
+const DOCK_H: f32 = 38.0;
 
-/// The phone's dock in the right column, between the fine aim and the
-/// shot: the chat's button with the reactions and the quick phrases, or
-/// the history's (see [`columns_layout`]). None elsewhere. In the units
-/// things are drawn in now.
+/// The phone's dock at the top of the right column: the chat's button with
+/// the reactions and the quick phrases, or the history's (see
+/// [`columns_layout`]); far from the shot, at the column's foot. None
+/// elsewhere. In the units things are drawn in now.
 fn dock() -> Option<Rect> {
     columns().then(|| {
         let k = bar_zoom() / crate::ui::zoom();
         Rect::new(
             crate::ui::vw() - (COLUMN_W - 12.0) * k,
-            crate::ui::vh() - (12.0 + SHOOT_H + 14.0 + DOCK_H) * k,
+            10.0 * k,
             (COLUMN_W - 24.0) * k,
             DOCK_H * k,
         )
     })
 }
+
+/// Where the camera's and the replay's buttons are in the phone's right
+/// column: under the dock (in the bars' units).
+const PHONE_ICONS_Y: f32 = 10.0 + DOCK_H + 8.0;
 
 /// How tall the phone's shot button is (the foot of the right column).
 const SHOOT_H: f32 = 76.0;

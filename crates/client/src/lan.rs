@@ -91,8 +91,13 @@ impl LanScreen {
         }
         self.named = true;
 
-        let w = WIDTH.min(sw - 20.0);
-        let inner = w - 2.0 * PAD;
+        // A short screen held sideways (a phone): two columns, the name,
+        // hosting and the address on the left, the games found on the right
+        // (as tall as the panel).
+        let two = crate::ui::short_page();
+        let w = if two { (sw - 24.0).min(960.0) } else { WIDTH.min(sw - 20.0) };
+        let full = w - 2.0 * PAD;
+        let inner = if two { (full - 28.0) / 2.0 } else { full };
         // The note at the bottom: what went wrong, or the firewall tip (a
         // computer's: a phone asks nothing).
         let (note, note_color) = match &self.error {
@@ -109,17 +114,23 @@ impl LanScreen {
         });
         // Everything but the list, which gets what the window leaves (up to
         // a few rows, at least one).
+        let heading = if two { 0.0 } else { 28.0 + 15.0 + 12.0 }; // the games' (on the right)
         let fixed = HEADER_H
             + LABEL_H + CONTROL_H + 6.0 + HINT   // name and its rule
             + 20.0 + 44.0                        // host button
             + if hosting_line.is_some() { 26.0 } else { 0.0 }
-            + 28.0 + 15.0 + 12.0                 // games heading
+            + heading
             + 20.0 + LABEL_H + CONTROL_H         // by address
             + 12.0 + note_lines.len() as f32 * (HINT + 3.0)
             - 3.0
             + 26.0;
-        let list_h = (ROWS as f32 * ROW_H + 12.0).min(sh - 16.0 - fixed).max(ROW_H + 12.0);
-        let h = fixed + list_h;
+        let list_h = if two {
+            // The games down the right column, as tall as the left one.
+            (fixed - HEADER_H - 15.0 - 12.0 - 26.0).max(ROW_H + 12.0)
+        } else {
+            (ROWS as f32 * ROW_H + 12.0).min(sh - 16.0 - fixed).max(ROW_H + 12.0)
+        };
+        let h = if two { fixed } else { fixed + list_h };
         let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
         ui.panel(r);
         let mut action = LanAction::None;
@@ -169,9 +180,12 @@ impl LanScreen {
                 y += 26.0;
             }
         }
-        y += 44.0 + 28.0;
+        y += 44.0 + if two { 20.0 } else { 28.0 };
+        let left_y = y;
 
-        // Games found.
+        // Games found (on a phone, in the right column).
+        let (x, mut y, inner) =
+            if two { (x + inner + 28.0, r.y + HEADER_H, inner) } else { (x, y, inner) };
         ui.text(t("Games on your network"), x, y, 15.0, GOLD, true);
         let listening = self.discovery.listening();
         if listening {
@@ -240,6 +254,11 @@ impl LanScreen {
         }
         ui.scroll_end(view, &mut self.first);
         y = list.y + list.h + 20.0;
+        // (Two columns: the address back on the left, under hosting.)
+        let x = if two { r.x + PAD } else { x };
+        if two {
+            y = left_y;
+        }
 
         // By address.
         ui.text(t("Or join by address"), x, y, 13.0, MUTED, true);

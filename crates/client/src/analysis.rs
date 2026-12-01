@@ -232,10 +232,13 @@ fn side_column(ui: &mut Ui, a: &ShotAnalysis, s: &AdvancedStats, r: Rect) {
     let lines = 2.0 * 17.0;
     let league_top = r.y + r.h - 20.0 - lines;
     y += 8.0;
-    heading(ui, t("Week by week"), r.x, y, r.w);
-    let chart =
-        Rect::new(r.x + 30.0, y + 24.0, r.w - 30.0, (league_top - 22.0 - y - 24.0).max(30.0));
-    weeks(ui, s, chart);
+    // The weeks where they have room to read (a short screen, a phone's,
+    // leaves them out rather than squeeze them under the league's lines).
+    let chart_h = league_top - 22.0 - y - 24.0;
+    if chart_h >= 56.0 {
+        heading(ui, t("Week by week"), r.x, y, r.w);
+        weeks(ui, s, Rect::new(r.x + 30.0, y + 24.0, r.w - 30.0, chart_h));
+    }
     heading(ui, t("Against your league"), r.x, league_top, r.w);
     ahead_and_behind(ui, s, r.x, league_top + 20.0, r.w);
 }

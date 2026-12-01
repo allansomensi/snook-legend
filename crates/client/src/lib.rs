@@ -328,13 +328,21 @@ async fn game() {
     // Show something while the textures are generated.
     clear_background(Color::new(0.05, 0.035, 0.025, 1.0));
     {
-        let size = (screen_height() * 0.22).clamp(96.0, 220.0);
+        // A phone's screen is small and dense: the emblem a third of its
+        // height and the name in proportion (a desktop's, as they were).
+        let touch = touch::enabled();
+        let size = if touch {
+            screen_height() * 0.36
+        } else {
+            (screen_height() * 0.22).clamp(96.0, 220.0)
+        };
+        let title = if touch { size * 0.15 } else { 32.0 };
         icon::draw((screen_width() - size) / 2.0, screen_height() / 2.0 - size * 0.75, size);
         ui.text_centered(
             &snook_legend_proto::GAME_NAME.to_uppercase(),
             screen_width() / 2.0,
             screen_height() / 2.0 + size * 0.35,
-            32.0,
+            title,
             ui::GOLD,
             true,
         );
@@ -1711,7 +1719,9 @@ async fn game() {
                     );
                     match &mut screen {
                         Screen::Menu => {
-                            match menu.draw(&mut ui, &online, saved_balls, config.rules()) {
+                            match ui.page(ui::PAGE_HEIGHT, |ui| {
+                                menu.draw(ui, &online, saved_balls, config.rules())
+                            }) {
                                 action @ (MenuAction::VsComputer | MenuAction::TwoPlayers) => {
                                     // Signed in: the account's name, which can still be changed.
                                     if let Some(me) = online.me.as_ref().filter(|m| !m.guest) {
@@ -1831,15 +1841,17 @@ async fn game() {
                                 MenuAction::None => {}
                             }
                         }
-                        Screen::Versus(v) => match v.draw(
-                            &mut ui,
-                            &mut config,
-                            &mut online,
-                            &ladder_progress,
-                            &mut claimer,
-                            &mut cup,
-                            &medal_book,
-                        ) {
+                        Screen::Versus(v) => match ui.page(ui::PAGE_HEIGHT, |ui| {
+                            v.draw(
+                                ui,
+                                &mut config,
+                                &mut online,
+                                &ladder_progress,
+                                &mut claimer,
+                                &mut cup,
+                                &medal_book,
+                            )
+                        }) {
                             versus::VersusAction::Back => {
                                 config.save();
                                 next = Some(Screen::Menu);
@@ -1945,23 +1957,25 @@ async fn game() {
                             }
                             versus::VersusAction::None => {}
                         },
-                        Screen::Setup(setup) => match setup.draw(&mut ui, &mut config) {
-                            SetupAction::Back => {
-                                // The names and the clock chosen are kept.
-                                config.save();
-                                next = Some(Screen::Menu);
+                        Screen::Setup(setup) => {
+                            match ui.page(ui::PAGE_HEIGHT, |ui| setup.draw(ui, &mut config)) {
+                                SetupAction::Back => {
+                                    // The names and the clock chosen are kept.
+                                    config.save();
+                                    next = Some(Screen::Menu);
+                                }
+                                SetupAction::Start(settings) => {
+                                    config.save();
+                                    let mut m = Match::new(&settings, game::clock_seed());
+                                    alternate_break(&mut m, &mut config);
+                                    current = Some(m);
+                                    hud = Hud::new(config.show_help);
+                                    rig.reset();
+                                    next = Some(Screen::Menu);
+                                }
+                                SetupAction::None => {}
                             }
-                            SetupAction::Start(settings) => {
-                                config.save();
-                                let mut m = Match::new(&settings, game::clock_seed());
-                                alternate_break(&mut m, &mut config);
-                                current = Some(m);
-                                hud = Hud::new(config.show_help);
-                                rig.reset();
-                                next = Some(Screen::Menu);
-                            }
-                            SetupAction::None => {}
-                        },
+                        }
                         Screen::Online => match ui
                             .page(ui::PAGE_HEIGHT, |ui| online.draw(ui, &mut config))
                         {
@@ -2034,7 +2048,7 @@ async fn game() {
                             let ls = lan_screen.get_or_insert_with(LanScreen::new);
                             let hosting =
                                 lan.as_ref().and_then(|l| l.host.as_ref()).map(|h| h.port);
-                            match ls.draw(&mut ui, &mut config, hosting) {
+                            match ui.page(ui::PAGE_HEIGHT, |ui| ls.draw(ui, &mut config, hosting)) {
                                 LanAction::Back => next = Some(Screen::Menu),
                                 LanAction::Host(name) => {
                                     if let Some((host, url)) = ls.host(&name) {
@@ -2306,7 +2320,8 @@ async fn game() {
         }
         if let Some(saved) = news_saved {
             ui.resume_input(saved);
-            if whats_new.as_mut().is_some_and(|w| w.draw(&mut ui)) {
+            // (The dialogs over every screen are drawn larger on a phone too.)
+            if whats_new.as_mut().is_some_and(|w| ui.page(ui::PAGE_HEIGHT, |ui| w.draw(ui))) {
                 whats_new = None;
             }
         }
@@ -2323,7 +2338,7 @@ async fn game() {
         }
         if let Some(saved) = invite_saved {
             ui.resume_input(saved);
-            online.draw_invite_dialog(&mut ui);
+            ui.page(ui::PAGE_HEIGHT, |ui| online.draw_invite_dialog(ui));
         }
         if let Some(saved) = offer_saved {
             ui.resume_input(saved);
@@ -2393,7 +2408,7 @@ async fn game() {
             && waiting.is_none()
             && online.email_offer.is_none()
         {
-            online.draw_gift_dialog(&mut ui);
+            ui.page(ui::PAGE_HEIGHT, |ui| online.draw_gift_dialog(ui));
         }
         // A new game against the computer while one is saved: which one.
         if let Some(settings) = replace_save.clone()
@@ -2456,7 +2471,7 @@ async fn game() {
         }
         if let Some(saved) = dm_saved {
             ui.resume_input(saved);
-            if let Some(name) = online.draw_dms(&mut ui) {
+            if let Some(name) = ui.page(ui::PAGE_HEIGHT, |ui| online.draw_dms(ui)) {
                 profile.open(&name, &mut online);
                 came_from = None;
                 screen = Screen::Profile;
@@ -2484,7 +2499,7 @@ async fn game() {
         }
         // A warning from the staff, over everything else, until OK.
         if current.is_none() && !settings_open && waiting.is_none() {
-            online.draw_staff_warning(&mut ui);
+            ui.page(ui::PAGE_HEIGHT, |ui| online.draw_staff_warning(ui));
         }
         // Invitations: cards in the top right corner, like the system's
         // notifications, on any screen and over any game (an online one

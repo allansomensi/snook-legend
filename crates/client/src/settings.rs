@@ -36,6 +36,10 @@ enum Tab {
 
 const TABS: [Tab; 4] = [Tab::Graphics, Tab::Game, Tab::Controls, Tab::Sound];
 
+/// The most anti-aliasing the screen takes: a phone's 4× (its window
+/// finds no screen format with 8×).
+const MOST_SAMPLES: i32 = if crate::channel::ANDROID { 4 } else { 8 };
+
 /// The Controls tab's sections.
 const KEY_SECTIONS: [(&str, &[Action]); 4] = [
     (
@@ -414,7 +418,7 @@ impl SettingsScreen {
                         && Quality::ALL[i] != config.quality
                     {
                         config.quality = Quality::ALL[i];
-                        config.msaa = config.quality.default_msaa();
+                        config.msaa = config.quality.default_msaa().min(MOST_SAMPLES);
                     }
                 }
                 let restart = config.msaa != startup_msaa;
@@ -433,10 +437,14 @@ impl SettingsScreen {
                     true,
                     false,
                 ) {
-                    let levels = [1, 2, 4, 8];
-                    let sel = levels.iter().position(|n| *n == config.msaa).unwrap_or(0);
-                    if let Some(i) = ui.segmented(c, &[t("Off"), "2×", "4×", "8×"], sel) {
-                        config.msaa = levels[i];
+                    // (A phone's screen takes 4× at most.)
+                    let all = [(1, t("Off")), (2, "2×"), (4, "4×"), (8, "8×")];
+                    let levels: Vec<(i32, &str)> =
+                        all.into_iter().filter(|(n, _)| *n <= MOST_SAMPLES).collect();
+                    let labels: Vec<&str> = levels.iter().map(|(_, l)| *l).collect();
+                    let sel = levels.iter().position(|(n, _)| *n == config.msaa).unwrap_or(0);
+                    if let Some(i) = ui.segmented(c, &labels, sel) {
+                        config.msaa = levels[i].0;
                     }
                 }
 

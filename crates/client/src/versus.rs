@@ -85,6 +85,12 @@ pub struct Versus {
     cup_forfeit: bool,
     /// The week against the clock was asked for (the week asked).
     time_attack_asked: Option<i64>,
+    /// A short screen (a phone): how far the opponents' cards and the
+    /// tour's rungs are scrolled.
+    free_scroll: crate::ui::Scroll,
+    ladder_scroll: crate::ui::Scroll,
+    /// The tour's list was scrolled to the rung to play (once a visit).
+    ladder_placed: bool,
 }
 
 /// Text field ids.
@@ -116,6 +122,9 @@ impl Versus {
             saved_seed: crate::saved::load().map(|s| s.seed),
             cup_forfeit: false,
             time_attack_asked: None,
+            free_scroll: Default::default(),
+            ladder_scroll: Default::default(),
+            ladder_placed: false,
         }
     }
 
@@ -154,8 +163,10 @@ impl Versus {
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
         ui.screen_dim(0.5);
-        let w = (sw - 40.0).min(1000.0);
-        let h = (sh - 40.0).min(660.0);
+        // A phone's screen is the panel's, but a thin edge.
+        let margin = if crate::ui::short_page() { 12.0 } else { 40.0 };
+        let w = (sw - margin).min(1000.0);
+        let h = (sh - margin).min(660.0);
         let r = Rect::new((sw - w) / 2.0, (sh - h) / 2.0, w, h);
         ui.panel(r);
         let mut action = VersusAction::None;
@@ -275,16 +286,26 @@ impl Versus {
         let cols = if grid_w / 3.0 >= 165.0 { 3 } else { 2 };
         let count = PERSONALITIES.len() + 1;
         let rows = count.div_ceil(cols);
+        // On a short screen (a phone) the cards keep room for a name, a
+        // nickname and the strength under it, and the grid scrolls.
+        let least = if crate::ui::short_page() { 64.0 } else { 0.0 };
+        let card_h = ((body.h - (rows - 1) as f32 * 10.0) / rows as f32).clamp(least, 100.0);
+        let grid = Rect::new(body.x, body.y, grid_w, body.h);
+        let view =
+            ui.scroll_begin(grid, &mut self.free_scroll, rows as f32 * (card_h + 10.0) - 10.0);
+        let (top, grid_w) = (view.top(), grid_w - if view.scrolls() { 12.0 } else { 0.0 });
         let card_w = (grid_w - (cols - 1) as f32 * 10.0) / cols as f32;
-        let card_h = ((body.h - (rows - 1) as f32 * 10.0) / rows as f32).min(100.0);
         let mut tip: Option<(String, Rect)> = None;
         for k in 0..count {
             let cell = Rect::new(
                 body.x + (k % cols) as f32 * (card_w + 10.0),
-                body.y + (k / cols) as f32 * (card_h + 10.0),
+                top + (k / cols) as f32 * (card_h + 10.0),
                 card_w,
                 card_h,
             );
+            if !view.visible(cell.y, cell.h) {
+                continue;
+            }
             let pick = if k < PERSONALITIES.len() { Pick::Personality(k) } else { Pick::Ghost };
             let selected = self.pick == pick;
             let hover = ui.hovering(cell);
@@ -353,6 +374,8 @@ impl Versus {
             }
         }
 
+        ui.scroll_end(view, &mut self.free_scroll);
+        let grid_w = grid.w;
         // The details and the options on the right.
         let dx = body.x + grid_w + 24.0;
         let dw = body.x + body.w - dx;
@@ -655,14 +678,28 @@ impl Versus {
         let selected = self.rung.filter(|k| progress.unlocked(*k)).unwrap_or(progress.next());
         let list_w = (body.w * 0.55).floor();
         let gap = 6.0;
-        let row_h = ((body.h - (n - 1) as f32 * gap) / n as f32).min(50.0);
+        // On a short screen (a phone) each rung keeps a finger's height and
+        // the list scrolls, from the rung to play.
+        let least = if crate::ui::short_page() { 38.0 } else { 0.0 };
+        let row_h = ((body.h - (n - 1) as f32 * gap) / n as f32).clamp(least, 50.0);
         let list_h = n as f32 * row_h + (n - 1) as f32 * gap;
-        let top = body.y + (body.h - list_h) / 2.0;
+        let list = Rect::new(body.x, body.y, list_w, body.h);
+        let view = ui.scroll_begin(list, &mut self.ladder_scroll, list_h);
+        let top = if view.scrolls() { view.top() } else { body.y + (body.h - list_h) / 2.0 };
+        let list_w = list_w - if view.scrolls() { 12.0 } else { 0.0 };
+        if view.scrolls() && !self.ladder_placed {
+            self.ladder_placed = true;
+            let y = (n - 1 - selected as usize) as f32 * (row_h + gap);
+            self.ladder_scroll.jump_to((y - (body.h - row_h) / 2.0).max(0.0));
+        }
         let mut tip: Option<(String, Rect)> = None;
         // The last rung at the top: the ladder is climbed.
         for k in (0..n).rev() {
             let p = ladder::rung(k).expect("rung");
             let row = Rect::new(body.x, top + (n - 1 - k) as f32 * (row_h + gap), list_w, row_h);
+            if !view.visible(row.y, row.h) {
+                continue;
+            }
             let rung = k as u8;
             let unlocked = progress.unlocked(rung);
             let beaten = progress.is_beaten(rung);
@@ -752,9 +789,10 @@ impl Versus {
                 tip = Some((t("Win the previous stage to unlock this one.").to_string(), row));
             }
         }
+        ui.scroll_end(view, &mut self.ladder_scroll);
 
         // The selected opponent and the reward on the right.
-        let dx = body.x + list_w + 24.0;
+        let dx = body.x + list.w + 24.0;
         let dw = body.x + body.w - dx;
         draw_line(
             dx - 12.0,
@@ -764,9 +802,10 @@ impl Versus {
             1.0,
             Color::new(BORDER.r, BORDER.g, BORDER.b, 0.6),
         );
-        let reward_h = 150.0f32.min(body.h * 0.34);
+        // (A short screen keeps two lines of the reward's sentence.)
+        let reward_h = if crate::ui::short_page() { 122.0 } else { 150.0f32.min(body.h * 0.34) };
         let reward = Rect::new(dx, body.y + body.h - reward_h, dw, reward_h);
-        let play_r = Rect::new(dx, reward.y - 18.0 - 42.0, dw, 42.0);
+        let play_r = Rect::new(dx, reward.y - 14.0 - 42.0, dw, 42.0);
         let p = ladder::rung(selected as usize).expect("rung");
         let rung_line =
             tw("Stage {n} of {total}", &[("n", &(selected + 1)), ("total", &ladder::RUNGS.len())]);
@@ -1079,6 +1118,32 @@ impl Versus {
             }
         };
         match cup.as_ref() {
+            // A short screen (a phone): the buttons over the medals at the
+            // foot, and the two formats above them in the room left.
+            None if crate::ui::short_page() => {
+                let buttons_y = side.y + side.h - shelf_h - 12.0 - 88.0;
+                say(ui, t("Tournament"), 18.0, GOLD, true, &mut y);
+                y += 2.0;
+                let formats = [
+                    t("Knockout: sixteen players, four rounds. Lose a game and you are out."),
+                    t(
+                        "Arena: seven rounds for everyone. A win is 2 points, 3 from the third win in a row. The most points wins.",
+                    ),
+                ];
+                'formats: for text in formats {
+                    for l in ui.wrap(text, w, 13.0) {
+                        if y + 15.0 > buttons_y - 8.0 {
+                            break 'formats;
+                        }
+                        ui.text(&l, x, y, 13.0, CREAM, false);
+                        y += 17.0;
+                    }
+                    y += 4.0;
+                }
+                new_buttons(ui, buttons_y);
+                medal_shelf(ui, Rect::new(x, side.y + side.h - shelf_h, w, shelf_h), medals);
+                self.cup_field(ui, config, board);
+            }
             None => {
                 say(ui, t("Tournament"), 20.0, GOLD, true, &mut y);
                 y += 4.0;

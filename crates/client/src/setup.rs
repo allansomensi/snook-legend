@@ -40,8 +40,13 @@ impl Setup {
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
         ui.screen_dim(0.45);
-        let w = WIDTH.min(sw - 20.0);
+        // A short screen held sideways (a phone): two columns, the names
+        // and the rules on the left, the aiming guide and the shot clock on
+        // the right, so the whole form fits its height.
+        let two = crate::ui::short_page();
+        let w = if two { (sw - 24.0).min(940.0) } else { WIDTH.min(sw - 20.0) };
         let inner = w - 2.0 * PAD;
+        let col_w = if two { (inner - 28.0) / 2.0 } else { inner };
 
         // The hints under the choices, which set how tall the panel is.
         let guide_hint = match config.guide {
@@ -53,16 +58,17 @@ impl Setup {
             AimGuide::Off => t("No lines on the table: aim by eye, along the cue."),
         };
         let clock_hint = crate::i18n::clock_hint(config.rules());
-        let guide_lines = ui.wrap(guide_hint, inner, HINT);
-        let clock_lines = ui.wrap(clock_hint, inner, HINT);
+        let guide_lines = ui.wrap(guide_hint, col_w, HINT);
+        let clock_lines = ui.wrap(clock_hint, col_w, HINT);
         let field_h = |hint: &[String]| {
             LABEL_H
                 + CONTROL_H
                 + if hint.is_empty() { 0.0 } else { 6.0 + hint.len() as f32 * (HINT + 3.0) - 3.0 }
         };
         // Names, the rules, the aiming guide and the shot clock.
-        let body =
-            2.0 * field_h(&[]) + field_h(&guide_lines) + field_h(&clock_lines) + 3.0 * FIELD_GAP;
+        let left_h = 2.0 * field_h(&[]) + FIELD_GAP;
+        let right_h = field_h(&guide_lines) + field_h(&clock_lines) + FIELD_GAP;
+        let body = if two { left_h.max(right_h) } else { left_h + right_h + FIELD_GAP };
         let h = HEADER_H + body + FOOTER_H;
         let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
         ui.panel(r);
@@ -79,7 +85,7 @@ impl Setup {
         ui.text(&title, x + 84.0, r.y + 25.0, size, GOLD, true);
         let mut y = r.y + HEADER_H;
         let label = |ui: &Ui, text: &str, x: f32, y: f32| ui.text(text, x, y, 13.0, MUTED, true);
-        let hint = |ui: &Ui, lines: &[String], y: f32| {
+        let hint = |ui: &Ui, lines: &[String], x: f32, y: f32| {
             for (k, line) in lines.iter().enumerate() {
                 ui.text(line, x, y + 6.0 + k as f32 * (HINT + 3.0), HINT, MUTED, false);
             }
@@ -89,7 +95,7 @@ impl Setup {
         let mut enter = ui.enter() && ui.focus.is_none();
 
         // Names.
-        let half = (inner - 12.0) / 2.0;
+        let half = (col_w - 12.0) / 2.0;
         label(ui, t("Player 1"), x, y);
         let first = Rect::new(x, y + LABEL_H, half, CONTROL_H);
         enter |= ui.text_input(10, first, &mut config.player_name, 20);
@@ -106,21 +112,26 @@ impl Setup {
 
         // The rules (the same choice as on the main menu).
         label(ui, t("Rules"), x, y);
-        let rules_r = Rect::new(x, y + LABEL_H, inner, CONTROL_H);
+        let rules_r = Rect::new(x, y + LABEL_H, col_w, CONTROL_H);
         if let Some(rules) = crate::rulesui::switch(ui, rules_r, config.rules(), None) {
             config.set_rules(rules);
         }
         y += field_h(&[]) + FIELD_GAP;
+        // (Two columns: the rest on the right, from the top.)
+        let x = if two { x + col_w + 28.0 } else { x };
+        if two {
+            y = r.y + HEADER_H;
+        }
 
         // Aiming help.
         label(ui, t("Aiming guide"), x, y);
         // Every guide, "No guide" too (with it chosen, nothing was lit here).
         let guides: Vec<&str> = AimGuide::ALL.iter().map(|g| t(g.name())).collect();
         let sel = AimGuide::ALL.iter().position(|g| *g == config.guide).unwrap_or(1);
-        if let Some(i) = ui.segmented(Rect::new(x, y + LABEL_H, inner, CONTROL_H), &guides, sel) {
+        if let Some(i) = ui.segmented(Rect::new(x, y + LABEL_H, col_w, CONTROL_H), &guides, sel) {
             config.guide = AimGuide::ALL[i];
         }
-        hint(ui, &guide_lines, y + LABEL_H + CONTROL_H);
+        hint(ui, &guide_lines, x, y + LABEL_H + CONTROL_H);
         y += field_h(&guide_lines) + FIELD_GAP;
 
         // Shot clock.
@@ -131,14 +142,14 @@ impl Setup {
             60 => 2,
             _ => 0,
         };
-        if let Some(i) = ui.segmented(Rect::new(x, y + LABEL_H, inner, CONTROL_H), &clocks, sel) {
+        if let Some(i) = ui.segmented(Rect::new(x, y + LABEL_H, col_w, CONTROL_H), &clocks, sel) {
             config.shot_clock = [0, 30, 60][i];
         }
-        hint(ui, &clock_lines, y + LABEL_H + CONTROL_H);
+        hint(ui, &clock_lines, x, y + LABEL_H + CONTROL_H);
 
         // One clear call to action, the width of the form.
         let by = r.y + r.h - 24.0 - 44.0;
-        if ui.primary_button(Rect::new(x, by, inner, 44.0), t("Play")) || enter {
+        if ui.primary_button(Rect::new(r.x + PAD, by, inner, 44.0), t("Play")) || enter {
             action = SetupAction::Start(MatchSettings::from_config(MatchMode::HotSeat, config));
         }
         action

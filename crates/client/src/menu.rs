@@ -148,7 +148,7 @@ impl Metrics {
                 icon: 56.0,
                 switch_h: 46.0,
             }
-        } else {
+        } else if sh >= 500.0 {
             Metrics {
                 emblem: 72.0,
                 title: 50.0,
@@ -156,6 +156,18 @@ impl Metrics {
                 gap: 8.0,
                 icon: 48.0,
                 switch_h: 38.0,
+            }
+        } else {
+            // A phone's short page (see Ui::page): every row a little
+            // shorter, so the four ways to play and the row under them
+            // fit its height whole.
+            Metrics {
+                emblem: 50.0,
+                title: 36.0,
+                card_h: 48.0,
+                gap: 7.0,
+                icon: 42.0,
+                switch_h: 32.0,
             }
         }
     }
@@ -232,7 +244,9 @@ impl Menu {
         );
 
         let left = (sw * 0.06).clamp(24.0, 90.0);
-        let top = (sh * 0.09).clamp(20.0, 80.0);
+        // (A phone's short page starts close to the top: the row under the
+        // cards keeps its room.)
+        let top = if sh < 500.0 { 16.0 } else { (sh * 0.09).clamp(20.0, 80.0) };
         // The emblem, then the name (smaller if it would run under the
         // player card).
         crate::icon::draw(left - 4.0, top + 2.0, m.emblem);

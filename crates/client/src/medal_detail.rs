@@ -56,8 +56,12 @@ pub fn draw(ui: &mut Ui, detail: &mut Option<Detail>, p: &Profile, fresh: bool) 
         Detail::Achievement(k) => achievement_height(ui, p, &ACHIEVEMENTS[k.min(count - 1)], inner),
         Detail::Reaction(k) => reaction_height(ui, p, &REACTIONS[k.min(count - 1)], inner),
     };
-    let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
     ui.block(Rect::new(0.0, 0.0, sw, sh));
+    // Taller than the screen (a phone's, held sideways): the card a little
+    // smaller, whole.
+    let zoom = ui.zoom_begin(((sh - 16.0) / h).min(1.0));
+    let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
+    let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
     let mut go: Option<Option<Detail>> = None;
     let close_r = Rect::new(r.x + w - 12.0 - 32.0, r.y + 12.0, 32.0, 32.0);
     // Previous and next, at the panel's sides (and ← →).
@@ -102,6 +106,7 @@ pub fn draw(ui: &mut Ui, detail: &mut Option<Detail>, p: &Profile, fresh: bool) 
     {
         go = Some(None);
     }
+    ui.zoom_end(zoom);
     if let Some(g) = go {
         *detail = g;
     }

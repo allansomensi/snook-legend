@@ -83,6 +83,10 @@ pub struct ShopScreen {
     gift_pick: Option<&'static str>,
     /// The first friend shown in that list.
     gift_first: crate::ui::Scroll,
+    /// A short screen (a phone): how far the VIP page is scrolled, and how
+    /// tall it was last drawn.
+    vip_scroll: crate::ui::Scroll,
+    vip_h: f32,
     /// The purchase that just went through: (item, given to).
     done: Option<(&'static str, Option<String>)>,
     /// The dark stage is on (the hall doesn't show around the table).
@@ -107,6 +111,8 @@ impl Default for ShopScreen {
             confirm: None,
             gift_pick: None,
             gift_first: Default::default(),
+            vip_scroll: Default::default(),
+            vip_h: 0.0,
             done: None,
             dark_stage: false,
             gift_message: String::new(),
@@ -1110,7 +1116,19 @@ impl ShopScreen {
                 }
             }
             Tab::Coins => self.coins(ui, online, body),
-            Tab::Vip => self.vip(ui, online, body),
+            // (A short screen, a phone's, scrolls it: the button and the
+            // terms come under the perks.)
+            Tab::Vip if crate::ui::short_page() => {
+                let view = ui.scroll_begin(body, &mut self.vip_scroll, self.vip_h);
+                let w = body.w - if view.scrolls() { 12.0 } else { 0.0 };
+                let top = view.top();
+                let end = self.vip(ui, online, Rect::new(body.x, top, w, 4000.0));
+                self.vip_h = end - top;
+                ui.scroll_end(view, &mut self.vip_scroll);
+            }
+            Tab::Vip => {
+                self.vip(ui, online, body);
+            }
             Tab::Auctions => page(ui, body, Icon::Hourglass, t("Auctions"), |ui, area| {
                 online.auctions_page(ui, area)
             }),
@@ -1408,7 +1426,10 @@ impl ShopScreen {
         // The height follows what is shown: the title, the picture, the
         // name and category, the try-on button, the friend, the two lines
         // of coins, the note (or what is missing), an error, the buttons.
-        let mut h = 24.0 + 28.0 + 16.0 + 120.0 + 14.0 + 26.0 + 22.0;
+        // (A short screen, a phone's, has a lower picture: the buttons stay
+        // in sight.)
+        let pic_h = if crate::ui::short_page() { 64.0 } else { 120.0 };
+        let mut h = 24.0 + 28.0 + 16.0 + pic_h + 14.0 + 26.0 + 22.0;
         h += if try_on { 44.0 } else { 0.0 };
         // The friend's name and the message field.
         h += if gift { 28.0 + 46.0 } else { 0.0 };
@@ -1425,9 +1446,9 @@ impl ShopScreen {
         crate::icons::draw(icon, vec2(cx - tw_ / 2.0 - 4.0, r.y + 24.0 + 14.0), 22.0, GOLD);
         ui.text(title, cx - tw_ / 2.0 + 14.0, text_y(r.y + 24.0 + 14.0, 22.0), 22.0, GOLD, true);
         let mut y = r.y + 24.0 + 28.0 + 16.0;
-        let pic = Rect::new(r.x + 32.0, y, w - 64.0, 120.0);
+        let pic = Rect::new(r.x + 32.0, y, w - 64.0, pic_h);
         preview(ui, item, pic);
-        y += 120.0 + 14.0;
+        y += pic_h + 14.0;
         ui.text_centered(t(item.name), cx, y, 20.0, CREAM, true);
         y += 26.0;
         ui.text_centered(category_name(item.category), cx, y, 13.0, MUTED, false);
@@ -1990,7 +2011,8 @@ impl ShopScreen {
         y + lines.len() as f32 * 20.0 + 10.0
     }
 
-    fn vip(&mut self, ui: &mut Ui, online: &mut Online, area: Rect) {
+    /// The VIP page in `area`; where it ends.
+    fn vip(&mut self, ui: &mut Ui, online: &mut Online, area: Rect) -> f32 {
         let offers = online.offers.clone().unwrap_or_default();
         let wallet = online.wallet.clone().unwrap_or_default();
         let exclusives: Vec<String> =
@@ -2108,13 +2130,13 @@ impl ShopScreen {
             }
             y += 52.0;
         }
-        vip_terms(ui, Rect::new(area.x, y, area.w, area.y + area.h - y));
+        y + vip_terms(ui, Rect::new(area.x, y, area.w, area.y + area.h - y))
     }
 }
 
 /// What a member keeps and what they lose if VIP ends, said plainly beside
-/// the button that manages it.
-fn vip_terms(ui: &Ui, area: Rect) {
+/// the button that manages it; how tall it is (nothing where it can't fit).
+fn vip_terms(ui: &Ui, area: Rect) -> f32 {
     let keeps = [
         t("The items of the month you got"),
         t("Everything you bought, and your coins"),
@@ -2134,7 +2156,7 @@ fn vip_terms(ui: &Ui, area: Rect) {
     let rows = |w: &Vec<Vec<String>>| w.iter().map(|x| x.len()).sum::<usize>() as f32 * 17.0;
     let h = 26.0 + rows(&k).max(rows(&l)) + 8.0;
     if area.h < h {
-        return;
+        return 0.0;
     }
     let card = Rect::new(area.x, area.y, area.w, h);
     rrect(card, 8.0, Color::new(1.0, 1.0, 1.0, 0.03));
@@ -2158,6 +2180,7 @@ fn vip_terms(ui: &Ui, area: Rect) {
             }
         }
     }
+    h
 }
 
 /// Cards for coin packs (coins, bonus, price) in rows across `area`, with a

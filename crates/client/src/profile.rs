@@ -76,6 +76,10 @@ pub struct ProfileScreen {
     /// How far the Numbers pane is scrolled (where it is taller than the
     /// room: a phone).
     numbers_scroll: crate::ui::Scroll,
+    /// A phone's Achievements pane: the reactions shown instead of the
+    /// medals, and how far the grid is scrolled.
+    achievements_reactions: bool,
+    achievements_scroll: crate::ui::Scroll,
     /// The trophy group opened to show each one (kind, tournament's name).
     trophies_open: Option<(snook_legend_proto::TrophyKind, String)>,
     /// The achievement or reaction looked at closely (a card over the
@@ -623,12 +627,13 @@ fn delete_dialog(ui: &mut Ui, online: &mut Online, form: &mut AccountForm) -> bo
 
 /// Where the content starts under the header (from the panel's top).
 const BODY_TOP: f32 = 290.0;
-/// The same in a short page (a phone's): without the row of numbers, which
-/// the Numbers pane has too, so the panes keep their room.
-const BODY_TOP_SHORT: f32 = 206.0;
+/// The same in a short page (a phone's): the name and the line under it
+/// alone (the rating cards head the summary column, the row of numbers is
+/// the Numbers pane's), so the panes keep their room.
+const BODY_TOP_SHORT: f32 = 110.0;
 /// The height a profile needs, at the least (see [`crate::ui::Ui::page`]):
-/// its panes (a chart, the games) keep about 200 units under the header.
-pub const PAGE_HEIGHT: f32 = 480.0;
+/// its panes (a chart, the games) keep about 220 units under the header.
+pub const PAGE_HEIGHT: f32 = 440.0;
 /// The body's height for the shot analysis (at least).
 const ANALYSIS_H: f32 = 352.0;
 /// The body's height: the summary on the left, a pane on the right.
@@ -888,6 +893,7 @@ impl ProfileScreen {
         self.gifts_first.reset();
         self.trophies_first.reset();
         self.numbers_scroll.reset();
+        self.achievements_scroll.reset();
         self.trophies_open = None;
         // Development aid (screenshots): SNOOK_LEGEND_DETAIL=achievement:<code>
         // or reaction:<code> opens that card.
@@ -1336,8 +1342,10 @@ impl ProfileScreen {
         }
         // A rating card for each of the rules, under the name: the one shown
         // (its rank, league and chart) is lit; a click shows the other.
+        // (A short page, a phone's, has them in the summary column: the
+        // panes get the height they take here.)
         let rules = self.rules;
-        if !player.guest {
+        if !player.guest && self.body_top >= BODY_TOP {
             let gap = 12.0;
             let cw = (r.w - 2.0 * PAD - gap) / 2.0;
             for (k, rr) in Rules::ALL.into_iter().enumerate() {
@@ -1681,6 +1689,18 @@ impl ProfileScreen {
         // Each card only where it fits whole (a large interface in a small
         // window leaves room for fewer): the rest is in the panes.
         let bottom = area.y + area.h;
+        // A short page (a phone): the rating cards head the column, one
+        // over the other (the header keeps to the name).
+        if self.body_top < BODY_TOP && !player.guest {
+            let rules = self.rules;
+            for rr in Rules::ALL {
+                let c = Rect::new(area.x, y, area.w, 92.0);
+                if self.rating_card(ui, p, rr, rr == rules, c) {
+                    self.rules = rr;
+                }
+                y += c.h + 10.0;
+            }
+        }
         if !player.guest {
             // The level: its bar (one's own: the XP is known), and what the
             // next one with an item brings.
@@ -1821,6 +1841,12 @@ impl ProfileScreen {
     }
 
     fn achievements(&mut self, ui: &mut Ui, p: &Profile, area: Rect) {
+        // A short screen (a phone): the medals or the reactions, one at a
+        // time, at a size to tap, the grid scrolling; no longer everything
+        // at once, squeezed small.
+        if crate::ui::short_page() {
+            return self.achievements_paged(ui, p, area);
+        }
         let got =
             ACHIEVEMENTS.iter().filter(|a| p.achievements.iter().any(|(c, _)| c == a.code)).count();
         heading(
@@ -1955,6 +1981,97 @@ impl ProfileScreen {
         {
             ui.tooltip(&text, c);
         }
+    }
+
+    /// The Achievements pane on a short screen: a switch between the medals
+    /// and the reactions (each with how many are won), and the chosen grid,
+    /// scrolling, each cell large enough to tap (it opens the card).
+    fn achievements_paged(&mut self, ui: &mut Ui, p: &Profile, area: Rect) {
+        let codes: Vec<&str> = p.achievements.iter().map(|(c, _)| c.as_str()).collect();
+        let vip = p.player.vip;
+        let reactions = snook_legend_proto::REACTIONS;
+        let all_medals = crate::dev::flag("SNOOK_LEGEND_ALL_MEDALS");
+        let won = |code: &str| all_medals || codes.contains(&code);
+        let got = ACHIEVEMENTS.iter().filter(|a| won(a.code)).count();
+        let open = reactions.iter().filter(|r| r.available(&codes, &p.reactions, vip)).count();
+        let labels = [
+            tw("Achievements {n}/{total}", &[("n", &got), ("total", &ACHIEVEMENTS.len())]),
+            tw("Reactions {n}/{total}", &[("n", &open), ("total", &reactions.len())]),
+        ];
+        let labels: Vec<&str> = labels.iter().map(String::as_str).collect();
+        let seg = Rect::new(area.x, area.y + 2.0, area.w.min(440.0), 30.0);
+        if let Some(k) = ui.segmented(seg, &labels, self.achievements_reactions as usize) {
+            self.achievements_reactions = k == 1;
+            self.achievements_scroll.reset();
+        }
+        let grid =
+            Rect::new(area.x, seg.y + seg.h + 12.0, area.w, area.y + area.h - seg.y - seg.h - 12.0);
+        let (cell, gap, n) = if self.achievements_reactions {
+            (44.0, 8.0, reactions.len())
+        } else {
+            (MEDAL * 1.25, MEDAL_GAP * 1.5, ACHIEVEMENTS.len())
+        };
+        let cols = (((grid.w - 12.0 + gap) / (cell + gap)).floor() as usize).max(1);
+        let rows = n.div_ceil(cols);
+        let content = rows as f32 * (cell + gap) - gap;
+        let view = ui.scroll_begin(grid, &mut self.achievements_scroll, content);
+        let top = view.top();
+        let w = grid.w - if view.scrolls() { 12.0 } else { 0.0 };
+        // The grid centred in the room it has.
+        let x0 = grid.x + (w - (cols as f32 * (cell + gap) - gap)) / 2.0;
+        for k in 0..n {
+            let c = Rect::new(
+                x0 + (k % cols) as f32 * (cell + gap),
+                top + (k / cols) as f32 * (cell + gap),
+                cell,
+                cell,
+            );
+            if !view.visible(c.y, c.h) {
+                continue;
+            }
+            let hover = ui.hovering(c);
+            if self.achievements_reactions {
+                let r = &reactions[k];
+                let centre = vec2(c.x + c.w / 2.0, c.y + c.h / 2.0);
+                let lit = ui.hover_anim(c, hover);
+                rrect(c, 8.0, Color::new(1.0, 1.0, 1.0, 0.04 + 0.06 * lit));
+                let have = r.available(&codes, &p.reactions, vip);
+                if have {
+                    crate::reactions::draw(r.code, centre, cell * 0.62, crate::paint::alpha());
+                } else {
+                    crate::reactions::draw_locked(r.code, centre, cell * 0.56);
+                    crate::icons::draw(
+                        Icon::Lock,
+                        vec2(c.x + c.w - 8.0, c.y + c.h - 8.0),
+                        10.0,
+                        Color::new(MUTED.r, MUTED.g, MUTED.b, 0.8),
+                    );
+                }
+                if hover {
+                    let how = crate::reactions::how(r, have);
+                    if !how.is_empty() {
+                        ui.tooltip(&how, c);
+                    }
+                }
+                if ui.clicked(c) {
+                    self.detail = Some(crate::medal_detail::Detail::Reaction(k));
+                    self.detail_fresh = true;
+                }
+            } else {
+                let a = &ACHIEVEMENTS[k];
+                medal_cell(c, a.level, won(a.code), ui.hover_anim(c, hover));
+                if hover {
+                    let hidden = a.secret && !won(a.code);
+                    let title = if hidden { "???" } else { t(a.title) };
+                    ui.tooltip(title, c);
+                }
+                if ui.clicked(c) {
+                    self.detail = Some(crate::medal_detail::Detail::Achievement(k));
+                    self.detail_fresh = true;
+                }
+            }
+        }
+        ui.scroll_end(view, &mut self.achievements_scroll);
     }
 
     fn history(&mut self, ui: &mut Ui, online: &mut Online, p: &Profile, list: Rect) {

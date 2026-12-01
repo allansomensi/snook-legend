@@ -280,7 +280,9 @@ fn window_conf() -> macroquad::conf::Conf {
     }
 }
 
-/// Which full-screen page is open over the 3D table.
+/// Which full-screen page is open over the 3D table. (There is one, for
+/// the whole session: its largest page's size costs nothing.)
+#[allow(clippy::large_enum_variant)]
 enum Screen {
     Menu,
     Setup(Setup),

@@ -2667,6 +2667,7 @@ Pause	Pausa
 Tap again to clear	Toca otra vez para limpiar
 Tap again to confirm	Toca otra vez para confirmar
 Tap to copy	Toca para copiar
+Tap to skip	Toca para saltar
 Tap again to close the game: {n} will be disconnected	Toca de nuevo para cerrar la partida: se desconectarán {n}
 Drag on the table to aim, or tap a ball	Arrastra en la mesa para apuntar, o toca una bola
 Go back to cancel	Vuelve atrás para cancelar

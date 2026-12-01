@@ -2667,6 +2667,7 @@ Pause	Pauze
 Tap again to clear	Tik nogmaals om te wissen
 Tap again to confirm	Tik nogmaals om te bevestigen
 Tap to copy	Tik om te kopiëren
+Tap to skip	Tik om over te slaan
 Tap again to close the game: {n} will be disconnected	Tik nogmaals om de partij te sluiten: de verbinding wordt verbroken voor {n} speler(s)
 Drag on the table to aim, or tap a ball	Sleep op de tafel om te richten, of tik op een bal
 Go back to cancel	Ga terug om te annuleren

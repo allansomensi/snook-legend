@@ -2667,6 +2667,7 @@ Pause	I-pause
 Tap again to clear	I-tap ulit para linisin
 Tap again to confirm	I-tap ulit para kumpirmahin
 Tap to copy	I-tap para kopyahin
+Tap to skip	I-tap para laktawan
 Tap again to close the game: {n} will be disconnected	I-tap ulit para isara ang laro: madi-disconnect ang {n} manlalaro
 Drag on the table to aim, or tap a ball	I-drag sa mesa para umasinta, o i-tap ang isang bola
 Go back to cancel	Bumalik para kanselahin

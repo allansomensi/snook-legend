@@ -2667,6 +2667,7 @@ Pause	रोकें
 Tap again to clear	साफ़ करने के लिए फिर टैप करें
 Tap again to confirm	पुष्टि के लिए फिर टैप करें
 Tap to copy	कॉपी करने के लिए टैप करें
+Tap to skip	छोड़ने के लिए टैप करें
 Tap again to close the game: {n} will be disconnected	गेम बंद करने के लिए फिर टैप करें: {n} डिस्कनेक्ट हो जाएँगे
 Drag on the table to aim, or tap a ball	निशाना लगाने के लिए टेबल पर खींचें, या किसी बॉल पर टैप करें
 Go back to cancel	रद्द करने के लिए वापस जाएँ

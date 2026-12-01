@@ -112,7 +112,10 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   para o campo em que se digita ficar à vista logo acima dele (o login, o
   chat), voltando ao lugar quando ele some.
   Guardado pelo jogador (Voltar), o campo solta o foco; um toque nele traz
-  o teclado de volta.
+  o teclado de volta. O campo pega o dedo quando ele **levanta** (um
+  toque), não quando encosta: um arrasto que começa num campo rola a
+  janela ou a lista em que ele está, sem abrir o teclado
+  (`Ui::field_press`).
 - **Voltar** faz o que o Esc faz: fecha diálogos e volta telas. No menu
   principal, com nada aberto, leva o jogo para o fundo, como os outros apps
   fazem. Por isso **não há o botão Sair** no celular.
@@ -358,11 +361,12 @@ Java ofuscado com R8/ProGuard, e a activity do jogo não é ofuscada.
 - **Arte de destaque** (1024×500): `store-art/play/feature-graphic.png`.
 - **Capturas de tela**: `store-art/play/screenshots/<língua>/` (1920×1080,
   em português, inglês e espanhol; para outra língua, use as em inglês).
-  Tiradas do jogo no modo toque, contra o servidor de exemplo do
-  `tools/screens.py`:
+  Tiradas do jogo no modo toque, na densidade de um celular (o layout do
+  celular: os controles nas laterais da mesa), contra o servidor de
+  exemplo do `tools/screens.py`; a Play pede 16:9, por isso 1920×1080:
 
   ```bash
-  SNOOK_LEGEND_TOUCH=1 python3 tools/screens.py --out /tmp/play --langs pt-BR,en,es --sizes 1920x1080 --only match-3d,match-8ball,setup-free,lounge-players,profile-rating,ranking
+  SNOOK_LEGEND_TOUCH=1 SNOOK_LEGEND_DPI=420 python3 tools/screens.py --out /tmp/play --langs pt-BR,en,es --sizes 1920x1080 --only match-3d,match-8ball,setup-free,lounge-players,profile-rating,ranking
   ```
 - **Textos**: `store-listing/play/<língua>.md` (título até 30 caracteres,
   descrição curta até 80, descrição completa até 4000).

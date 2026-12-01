@@ -2667,6 +2667,7 @@ Pause	Пауза
 Tap again to clear	Торкніться ще раз, щоб очистити
 Tap again to confirm	Торкніться ще раз, щоб підтвердити
 Tap to copy	Торкніться, щоб скопіювати
+Tap to skip	Торкніться, щоб пропустити
 Tap again to close the game: {n} will be disconnected	Торкніться ще раз, щоб закрити гру: {n} буде від’єднано
 Drag on the table to aim, or tap a ball	Тягніть по столу, щоб прицілитися, або торкніться кулі
 Go back to cancel	«Назад» — скасувати

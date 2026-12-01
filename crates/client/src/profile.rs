@@ -124,7 +124,7 @@ struct AccountForm {
     /// The account's details were asked for.
     asked: bool,
     /// How far the dialog is scrolled up (when it is taller than the window).
-    scroll: f32,
+    scroll: crate::ui::Scroll,
     /// The field last scrolled into view (only a new one is).
     shown_field: Option<u64>,
 }
@@ -219,14 +219,13 @@ fn account_page(ui: &mut Ui, online: &mut Online, form: &mut AccountForm) -> Acc
     let head_h = 74.0;
     let foot_h = 16.0 + 40.0 + 22.0;
     let h = head_h + name_h + email_h + password_h + danger_h + 3.0 * gap + foot_h;
-    // Taller than the window (a large interface size): the dialog scrolls
-    // with the wheel, so every control stays in reach.
+    // Taller than the window (a phone, a large interface size): the dialog
+    // scrolls, dragged with a finger or the pointer, or with the wheel, so
+    // every control stays in reach.
     let room = sh - 20.0;
     let max_scroll = (h - room).max(0.0);
-    form.scroll += ui.take_wheel(None);
-    form.scroll = form.scroll.clamp(0.0, max_scroll);
-    // (Eased toward where the wheel or a field sends it.)
-    let shown = ui.glide(motion::id("account-scroll"), form.scroll, 16.0);
+    let column = Rect::new((sw - w) / 2.0, 0.0, w, sh);
+    let shown = ui.page_scroll(column, &mut form.scroll, h, room);
     let top = if max_scroll > 0.0 { 10.0 - shown } else { (sh - h) / 2.0 };
     let r = Rect::new((sw - w) / 2.0, top, w, h);
     ui.panel(r);
@@ -428,9 +427,9 @@ fn account_page(ui: &mut Ui, online: &mut Online, form: &mut AccountForm) -> Acc
         form.shown_field = focused.map(|(id, _)| id);
         if let Some((_, fy)) = focused {
             if fy + 34.0 > sh - 10.0 {
-                form.scroll += fy + 34.0 - (sh - 10.0);
+                form.scroll.scroll_to(shown + fy + 34.0 - (sh - 10.0));
             } else if fy < 10.0 {
-                form.scroll -= 10.0 - fy;
+                form.scroll.scroll_to(shown - (10.0 - fy));
             }
         }
     }

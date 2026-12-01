@@ -2667,6 +2667,7 @@ Pause	Pauza
 Tap again to clear	Dotknij ponownie, aby wyczyścić
 Tap again to confirm	Dotknij ponownie, aby potwierdzić
 Tap to copy	Dotknij, aby skopiować
+Tap to skip	Dotknij, aby pominąć
 Tap again to close the game: {n} will be disconnected	Dotknij ponownie, aby zamknąć grę (rozłączeni gracze: {n})
 Drag on the table to aim, or tap a ball	Przeciągnij po stole, aby celować, albo dotknij bili
 Go back to cancel	Wróć, aby anulować

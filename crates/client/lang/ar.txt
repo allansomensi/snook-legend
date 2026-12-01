@@ -2667,6 +2667,7 @@ Pause	إيقاف مؤقت
 Tap again to clear	انقر مرة أخرى للمسح
 Tap again to confirm	انقر مرة أخرى للتأكيد
 Tap to copy	انقر للنسخ
+Tap to skip	انقر للتخطّي
 Tap again to close the game: {n} will be disconnected	انقر مرة أخرى لإغلاق المباراة: سينقطع اتصال {n} من اللاعبين
 Drag on the table to aim, or tap a ball	اسحب على الطاولة للتصويب، أو انقر على كرة
 Go back to cancel	ارجع للإلغاء

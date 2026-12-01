@@ -295,6 +295,47 @@ impl Ui {
         if s.pos > max && s.grab.is_none() && s.rate == 0.0 {
             s.pos = max;
         }
+        self.drag_content(area, s, max, id);
+        let over = area.contains(self.mouse);
+        // Whole pixels: text stays crisp.
+        let k = super::ui_scale();
+        let offset = (s.pos * k).round() / k;
+        let scrolls = max > 0.0;
+        let clipped = scrolls || s.pos.abs() > 0.01;
+        if clipped {
+            motion::push_clip(area);
+        }
+        // The rows out of sight take no pointer (a drag under way goes on).
+        let saved = (!over && self.active.is_none()).then(|| {
+            let saved = (self.mouse, self.pressed, self.released);
+            self.mouse = vec2(-1.0e6, -1.0e6);
+            self.pressed = false;
+            self.released = false;
+            saved
+        });
+        let track = Rect::new(area.x + area.w - 5.0, area.y + 2.0, 5.0, area.h - 4.0);
+        let focus_from = self.focus_scroll_begin(offset);
+        ScrollView {
+            area,
+            offset,
+            content_h,
+            track,
+            fades: true,
+            bar: true,
+            row_h: 0.0,
+            rows: 0,
+            max,
+            id,
+            saved,
+            clipped,
+            focus_from,
+        }
+    }
+
+    /// A press on `area` that moves becomes a drag of the content (a flick
+    /// carries on and slows down; past an end it follows less and springs
+    /// back), and the content moves one frame toward where it is going.
+    fn drag_content(&mut self, area: Rect, s: &mut Scroll, max: f32, id: u64) {
         let dt = motion::dt();
         // A press on the content may become a drag of it.
         let over = area.contains(self.mouse);
@@ -350,39 +391,28 @@ impl Ui {
             }
         }
         s.step(dt);
-        // Whole pixels: text stays crisp.
+    }
+
+    /// A dialog taller than the window that scrolls as a whole (not clipped:
+    /// it moves under the window's edges), `content_h` tall in a window
+    /// `view_h` tall: dragged on `area` (the dialog's column; a finger on a
+    /// phone), the wheel anywhere. Returns how far it is scrolled (whole
+    /// pixels); the caller draws it that much higher, and its scroll bar.
+    pub fn page_scroll(&mut self, area: Rect, s: &mut Scroll, content_h: f32, view_h: f32) -> f32 {
+        let max = (content_h - view_h).max(0.0);
+        s.max = max;
+        s.view_h = view_h;
+        if s.pos > max && s.grab.is_none() && s.rate == 0.0 {
+            s.pos = max;
+        }
+        let units = self.take_wheel(None);
+        if units != 0.0 && max > 0.0 {
+            s.nudge(units);
+        }
+        let id = motion::rect_key(motion::id("page-scroll"), area);
+        self.drag_content(area, s, max, id);
         let k = super::ui_scale();
-        let offset = (s.pos * k).round() / k;
-        let scrolls = max > 0.0;
-        let clipped = scrolls || s.pos.abs() > 0.01;
-        if clipped {
-            motion::push_clip(area);
-        }
-        // The rows out of sight take no pointer (a drag under way goes on).
-        let saved = (!over && self.active.is_none()).then(|| {
-            let saved = (self.mouse, self.pressed, self.released);
-            self.mouse = vec2(-1.0e6, -1.0e6);
-            self.pressed = false;
-            self.released = false;
-            saved
-        });
-        let track = Rect::new(area.x + area.w - 5.0, area.y + 2.0, 5.0, area.h - 4.0);
-        let focus_from = self.focus_scroll_begin(offset);
-        ScrollView {
-            area,
-            offset,
-            content_h,
-            track,
-            fades: true,
-            bar: true,
-            row_h: 0.0,
-            rows: 0,
-            max,
-            id,
-            saved,
-            clipped,
-            focus_from,
-        }
+        (s.pos.clamp(-view_h, max + view_h) * k).round() / k
     }
 
     /// Ends a scrolled view: its clip, the fades at its edges, its scroll

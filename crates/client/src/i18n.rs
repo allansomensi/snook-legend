@@ -360,6 +360,7 @@ const TOUCH_TEXTS: &[(&str, &str)] = &[
     ("Click again to clear", "Tap again to clear"),
     ("Click again to confirm", "Tap again to confirm"),
     ("Click to copy", "Tap to copy"),
+    ("Click to skip", "Tap to skip"),
     (
         "Click again to close the game: {n} will be disconnected",
         "Tap again to close the game: {n} will be disconnected",

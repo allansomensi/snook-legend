@@ -311,6 +311,15 @@ impl Drop for Scope {
     }
 }
 
+/// The whole window's size where [`Ui::unmoved`] draws: a page zoomed up
+/// (a phone, see [`Ui::page`]) lays out on a smaller screen ([`super::vw`]),
+/// but there nothing is zoomed, and a dimming the page's size would cover
+/// only part of the window.
+fn whole_screen() -> (f32, f32) {
+    let z = super::zoom();
+    (super::vw() * z, super::vh() * z)
+}
+
 impl Ui {
     /// Forgets what was not drawn for a few frames (once a frame).
     pub(super) fn sweep_anims(&mut self) {
@@ -464,11 +473,12 @@ impl Ui {
         let a = alpha * ease_out(self.appear(id("screen-dim"), 0.16));
         self.unmoved(|_| {
             // Not faded with the page coming in: it is already there.
+            let (w, h) = whole_screen();
             macroquad::shapes::draw_rectangle(
                 0.0,
                 0.0,
-                super::vw(),
-                super::vh(),
+                w,
+                h,
                 Color::new(0.0, 0.0, 0.0, a * crate::paint::opacity()),
             );
         });
@@ -481,7 +491,7 @@ impl Ui {
         // (It lifts when the dialog closes: see `ghost`.)
         super::ghost::note_dim(key, a);
         self.unmoved(|ui| {
-            let (w, h) = (super::vw(), super::vh());
+            let (w, h) = whole_screen();
             crate::paint::draw_rectangle(0.0, 0.0, w, h, Color::new(0.0, 0.0, 0.0, a));
             ui.block(Rect::new(0.0, 0.0, w, h));
         });

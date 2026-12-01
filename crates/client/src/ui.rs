@@ -1471,6 +1471,24 @@ impl Ui {
     }
 
     /// Single-line text input. Returns true when Enter is pressed.
+    /// A text field takes the pointer when it is pressed; on a touch screen
+    /// when the finger lifts (a tap), so a drag that begins on a field
+    /// scrolls what it is in (a dialog, a list) instead of bringing up the
+    /// keyboard.
+    fn field_press(&self) -> bool {
+        if crate::touch::enabled() { self.released } else { self.pressed }
+    }
+
+    /// The press [`Ui::field_press`] saw is on `r` (a tap: begun and ended
+    /// there; a drag moves where it began far away).
+    fn field_hit(&self, r: Rect) -> bool {
+        if crate::touch::enabled() {
+            self.hit(r, self.press_at) && self.hit(r, self.mouse)
+        } else {
+            self.hit(r, self.mouse)
+        }
+    }
+
     pub fn text_input(&mut self, id: u64, r: Rect, value: &mut String, max_len: usize) -> bool {
         self.input(id, r, value, max_len, false)
     }
@@ -1554,8 +1572,8 @@ impl Ui {
             let line = (first_line + k).min(lines.len() - 1);
             ui.nearest_in(&chars, lines[line], ui.mouse.x - r.x - AREA_PAD_X)
         };
-        if self.pressed {
-            if self.hit(r, self.mouse) {
+        if self.field_press() {
+            if self.field_hit(r) {
                 self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
@@ -1587,7 +1605,11 @@ impl Ui {
                     }
                     self.cursor = at;
                     self.last_click = Some((id, now, at));
-                    self.active = Some(id);
+                    // (Dragging selects, with a mouse; a finger lifted
+                    // already.)
+                    if !crate::touch::enabled() {
+                        self.active = Some(id);
+                    }
                 }
             } else if self.focus == Some(id) {
                 self.focus = None;
@@ -1822,8 +1844,8 @@ impl Ui {
             best
         };
         // Focus changes after typing is handled, so nothing typed is lost.
-        if self.pressed {
-            if self.hit(r, self.mouse) {
+        if self.field_press() {
+            if self.field_hit(r) {
                 self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
@@ -1859,7 +1881,11 @@ impl Ui {
                     }
                     self.cursor = at;
                     self.last_click = Some((id, now, at));
-                    self.active = Some(id);
+                    // (Dragging selects, with a mouse; a finger lifted
+                    // already.)
+                    if !crate::touch::enabled() {
+                        self.active = Some(id);
+                    }
                 }
             } else if self.focus == Some(id) {
                 self.focus = None;

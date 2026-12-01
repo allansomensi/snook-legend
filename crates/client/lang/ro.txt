@@ -2667,6 +2667,7 @@ Pause	Pauză
 Tap again to clear	Atinge din nou ca să golești
 Tap again to confirm	Atinge din nou ca să confirmi
 Tap to copy	Atinge ca să copiezi
+Tap to skip	Atinge pentru a sări
 Tap again to close the game: {n} will be disconnected	Atinge din nou ca să închizi partida: se vor deconecta jucători ({n})
 Drag on the table to aim, or tap a ball	Trage pe masă ca să țintești sau atinge o bilă
 Go back to cancel	Mergi înapoi ca să anulezi

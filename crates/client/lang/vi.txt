@@ -2667,6 +2667,7 @@ Pause	Tạm dừng
 Tap again to clear	Nhấn lần nữa để xóa sạch
 Tap again to confirm	Nhấn lần nữa để xác nhận
 Tap to copy	Nhấn để sao chép
+Tap to skip	Nhấn để bỏ qua
 Tap again to close the game: {n} will be disconnected	Nhấn lần nữa để đóng ván: {n} người sẽ bị ngắt kết nối
 Drag on the table to aim, or tap a ball	Kéo trên bàn để ngắm, hoặc nhấn vào một bi
 Go back to cancel	Quay lại để hủy

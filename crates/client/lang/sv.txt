@@ -2667,6 +2667,7 @@ Pause	Pausa
 Tap again to clear	Tryck igen för att rensa
 Tap again to confirm	Tryck igen för att bekräfta
 Tap to copy	Tryck för att kopiera
+Tap to skip	Tryck för att hoppa över
 Tap again to close the game: {n} will be disconnected	Tryck igen för att stänga partiet: {n} kopplas bort
 Drag on the table to aim, or tap a ball	Dra på bordet för att sikta, eller tryck på en boll
 Go back to cancel	Gå tillbaka för att avbryta

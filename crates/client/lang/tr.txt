@@ -2667,6 +2667,7 @@ Pause	Duraklat
 Tap again to clear	Temizlemek için tekrar dokun
 Tap again to confirm	Onaylamak için tekrar dokun
 Tap to copy	Kopyalamak için dokun
+Tap to skip	Geçmek için dokun
 Tap again to close the game: {n} will be disconnected	Oyunu kapatmak için tekrar dokun: {n} kişinin bağlantısı kesilecek
 Drag on the table to aim, or tap a ball	Nişan almak için masada sürükle ya da bir topa dokun
 Go back to cancel	İptal için geri git

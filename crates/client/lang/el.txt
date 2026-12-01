@@ -2667,6 +2667,7 @@ Pause	Παύση
 Tap again to clear	Πάτησε ξανά για καθαρισμό
 Tap again to confirm	Πάτησε ξανά για επιβεβαίωση
 Tap to copy	Πάτησε για αντιγραφή
+Tap to skip	Πάτησε για παράλειψη
 Tap again to close the game: {n} will be disconnected	Πάτησε ξανά για να κλείσεις την παρτίδα: θα αποσυνδεθούν {n}
 Drag on the table to aim, or tap a ball	Σύρε στο τραπέζι για να σημαδέψεις ή πάτησε μια μπάλα
 Go back to cancel	Πίσω για ακύρωση

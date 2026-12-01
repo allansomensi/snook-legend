@@ -2667,6 +2667,7 @@ Pause	一時停止
 Tap again to clear	もう一度タップで消去
 Tap again to confirm	もう一度タップで確定
 Tap to copy	タップでコピー
+Tap to skip	タップでスキップ
 Tap again to close the game: {n} will be disconnected	もう一度タップでゲームを閉じます：{n}人が切断されます
 Drag on the table to aim, or tap a ball	テーブルをドラッグして狙うか、ボールをタップ
 Go back to cancel	「戻る」でキャンセル

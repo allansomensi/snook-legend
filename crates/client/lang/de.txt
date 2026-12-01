@@ -2667,6 +2667,7 @@ Pause	Pause
 Tap again to clear	Zum Leeren erneut tippen
 Tap again to confirm	Zum Bestätigen erneut tippen
 Tap to copy	Zum Kopieren tippen
+Tap to skip	Tippen zum Überspringen
 Tap again to close the game: {n} will be disconnected	Erneut tippen, um die Partie zu schließen: {n} werden getrennt
 Drag on the table to aim, or tap a ball	Zum Zielen auf dem Tisch ziehen oder eine Kugel antippen
 Go back to cancel	Zurück zum Abbrechen

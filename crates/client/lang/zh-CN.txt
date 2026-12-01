@@ -2667,6 +2667,7 @@ Pause	暂停
 Tap again to clear	再次点按以清空
 Tap again to confirm	再次点按以确认
 Tap to copy	点按复制
+Tap to skip	点按跳过
 Tap again to close the game: {n} will be disconnected	再次点按以关闭对局：{n}名玩家将断开连接
 Drag on the table to aim, or tap a ball	在球台上拖动瞄准，或点按一颗球
 Go back to cancel	返回即可取消

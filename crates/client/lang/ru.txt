@@ -2667,6 +2667,7 @@ Pause	Пауза
 Tap again to clear	Нажмите ещё раз, чтобы очистить
 Tap again to confirm	Нажмите ещё раз для подтверждения
 Tap to copy	Нажмите, чтобы скопировать
+Tap to skip	Нажмите, чтобы пропустить
 Tap again to close the game: {n} will be disconnected	Нажмите ещё раз, чтобы закрыть партию: отключатся игроки ({n})
 Drag on the table to aim, or tap a ball	Тяните по столу, чтобы прицелиться, или нажмите на шар
 Go back to cancel	«Назад» — отмена

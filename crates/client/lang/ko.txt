@@ -2667,6 +2667,7 @@ Pause	일시 정지
 Tap again to clear	한 번 더 탭하면 지워져요
 Tap again to confirm	한 번 더 탭하면 확정돼요
 Tap to copy	탭해서 복사
+Tap to skip	탭해서 건너뛰기
 Tap again to close the game: {n} will be disconnected	한 번 더 탭하면 게임을 닫아요. {n}명의 연결이 끊겨요
 Drag on the table to aim, or tap a ball	테이블을 드래그해서 조준하거나 공을 탭하세요
 Go back to cancel	뒤로 가기로 취소

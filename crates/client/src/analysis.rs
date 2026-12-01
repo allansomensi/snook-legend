@@ -342,9 +342,18 @@ fn pitch(ui: &mut Ui, area: Rect) -> bool {
         "See how you pot pocket by pocket and by cut angle, how you progress week after week, and how you compare with the players of your league.",
     );
     let lines = ui.wrap(text, w, 14.0);
+    // Where the card is short (a phone held sideways), the paragraph goes
+    // (the points say the same), then the gaps close up: the button stays
+    // in the card.
+    let room = card.h - 2.0 * pad;
+    let points_h = bullets.len() as f32 * 30.0;
+    let para_h = lines.len() as f32 * 19.0 + 18.0;
+    let show_para = 40.0 + 14.0 + para_h + points_h + 22.0 + 40.0 <= room;
+    let tight = !show_para && 40.0 + 14.0 + points_h + 22.0 + 40.0 > room;
+    let (after_title, before_button) = if tight { (4.0, 10.0) } else { (14.0, 22.0) };
     let block =
-        40.0 + 14.0 + lines.len() as f32 * 19.0 + 18.0 + bullets.len() as f32 * 30.0 + 22.0 + 40.0;
-    let mut y = card.y + ((card.h - block) / 2.0).max(pad);
+        40.0 + after_title + if show_para { para_h } else { 0.0 } + points_h + before_button + 40.0;
+    let mut y = card.y + ((card.h - block) / 2.0).max(if tight { 12.0 } else { pad });
     crate::icons::draw_filled(Icon::Crown, vec2(x + 14.0, y + 18.0), 24.0, GOLD);
     let (title, size) = ui.fitted(t("Shot analysis"), 22.0, w - 40.0, true);
     ui.text(&title, x + 38.0, crate::ranking::text_y(y + 18.0, size), size, GOLD, true);
@@ -356,12 +365,14 @@ fn pitch(ui: &mut Ui, area: Rect) -> bool {
         rrect(pill, 9.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.18));
         ui.text(vip, pill.x + 7.0, crate::ranking::text_y(pill.y + 9.0, 10.5), 10.5, GOLD, true);
     }
-    y += 40.0 + 14.0;
-    for line in &lines {
-        ui.text(line, x, y, 14.0, CREAM, false);
-        y += 19.0;
+    y += 40.0 + after_title;
+    if show_para {
+        for line in &lines {
+            ui.text(line, x, y, 14.0, CREAM, false);
+            y += 19.0;
+        }
+        y += 18.0;
     }
-    y += 18.0;
     for (icon, label) in bullets {
         let c = vec2(x + 13.0, y + 11.0);
         crate::paint::draw_circle(c.x, c.y, 13.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.12));
@@ -370,7 +381,7 @@ fn pitch(ui: &mut Ui, area: Rect) -> bool {
         ui.text(&label, x + 34.0, crate::ranking::text_y(c.y, 14.0), 14.0, CREAM, true);
         y += 30.0;
     }
-    y += 22.0;
+    y += before_button;
     let label = t("Become VIP");
     let bw = (ui.text_size(label, 15.0, true).x + 48.0).max(180.0).min(w);
     ui.primary_button(Rect::new(x, y, bw, 40.0), label)

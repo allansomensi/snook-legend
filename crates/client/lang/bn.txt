@@ -2667,6 +2667,7 @@ Pause	থামান
 Tap again to clear	পরিষ্কার করতে আবার ট্যাপ করুন
 Tap again to confirm	নিশ্চিত করতে আবার ট্যাপ করুন
 Tap to copy	কপি করতে ট্যাপ করুন
+Tap to skip	এড়িয়ে যেতে ট্যাপ করুন
 Tap again to close the game: {n} will be disconnected	গেমটি বন্ধ করতে আবার ট্যাপ করুন: {n} জনের সংযোগ বিচ্ছিন্ন হবে
 Drag on the table to aim, or tap a ball	নিশানা করতে টেবিলে টানুন, বা একটি বলে ট্যাপ করুন
 Go back to cancel	বাতিল করতে ফিরে যান

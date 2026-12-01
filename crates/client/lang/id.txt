@@ -2667,6 +2667,7 @@ Pause	Jeda
 Tap again to clear	Ketuk lagi untuk membersihkan
 Tap again to confirm	Ketuk lagi untuk konfirmasi
 Tap to copy	Ketuk untuk menyalin
+Tap to skip	Ketuk untuk melewati
 Tap again to close the game: {n} will be disconnected	Ketuk lagi untuk menutup game: {n} akan terputus
 Drag on the table to aim, or tap a ball	Seret di meja untuk membidik, atau ketuk bola
 Go back to cancel	Kembali untuk batal

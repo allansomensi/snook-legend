@@ -2667,6 +2667,7 @@ Pause	หยุดชั่วคราว
 Tap again to clear	แตะ​อีกครั้ง​เพื่อ​ล้าง
 Tap again to confirm	แตะ​อีกครั้ง​เพื่อ​ยืนยัน
 Tap to copy	แตะ​เพื่อ​คัดลอก
+Tap to skip	แตะเพื่อข้าม
 Tap again to close the game: {n} will be disconnected	แตะ​อีกครั้ง​เพื่อ​ปิด​เกม: {n} จะ​ถูก​ตัด​การ​เชื่อมต่อ
 Drag on the table to aim, or tap a ball	ลาก​บน​โต๊ะ​เพื่อ​เล็ง หรือ​แตะ​ที่​ลูก
 Go back to cancel	ย้อน​กลับ​เพื่อ​ยกเลิก

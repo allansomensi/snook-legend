@@ -1779,7 +1779,14 @@ impl Online {
             }
             ServerMsg::AchievementUnlocked { code } => {
                 // A card with the medal (a toast for one this game doesn't know).
-                if snook_legend_proto::ACHIEVEMENTS.iter().any(|a| a.code == code) {
+                // Development aid (screenshots): SNOOK_LEGEND_QUIET_INBOX keeps
+                // the card (Ana's achievement on signing in) off the screens it
+                // would cover, as it keeps her pinned message off them.
+                let quiet = crate::dev::flag("SNOOK_LEGEND_QUIET_INBOX");
+                let known = snook_legend_proto::ACHIEVEMENTS.iter().any(|a| a.code == code);
+                if quiet {
+                    // (Only what it unlocks, below.)
+                } else if known {
                     if self.achievement_cards.len() < 6 {
                         self.achievement_cards.push_back((code.clone(), 0.0));
                     }

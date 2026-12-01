@@ -2667,6 +2667,7 @@ Pause	Pauza
 Tap again to clear	Klepni znovu pro vyčištění
 Tap again to confirm	Klepni znovu pro potvrzení
 Tap to copy	Klepni pro zkopírování
+Tap to skip	Klepni pro přeskočení
 Tap again to close the game: {n} will be disconnected	Klepni znovu a hra se zavře: odpojí se hráči ({n})
 Drag on the table to aim, or tap a ball	Miř tažením po stole, nebo klepni na kouli
 Go back to cancel	Pro zrušení se vrať zpět

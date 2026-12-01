@@ -2667,6 +2667,7 @@ Pause	Pause
 Tap again to clear	Touchez à nouveau pour vider
 Tap again to confirm	Touchez à nouveau pour confirmer
 Tap to copy	Touchez pour copier
+Tap to skip	Touchez pour passer
 Tap again to close the game: {n} will be disconnected	Touchez à nouveau pour fermer la partie : {n} seront déconnectés
 Drag on the table to aim, or tap a ball	Faites glisser sur la table pour viser, ou touchez une bille
 Go back to cancel	Revenez en arrière pour annuler

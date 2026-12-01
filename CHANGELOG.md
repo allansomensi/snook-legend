@@ -32,6 +32,11 @@ migration: it plays on with a server of 0.14.x and 0.13.x.
   finds it: crashes and ANRs in Play Console name the game's functions.
   The library in the app is stripped by the NDK's `llvm-strip` (as small
   as before) and links with a build ID, which ties the two together.
+- **Under a camera cutout, Android 15's way**: from Android 11 the window
+  takes the cutout with `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS`; the short
+  edges' mode, which Android 15 deprecates (Play Console flagged it), is
+  kept for Android 9 and 10. The game stays clear of the cutout as before
+  (`SafeAreaLayout`).
 
 ### Development
 - **Screenshots** (`tools/screens.py`): Ana's achievement card on signing

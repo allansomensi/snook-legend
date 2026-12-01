@@ -82,11 +82,14 @@ public final class MainActivity extends Activity {
         setEnv("SNOOK_LEGEND_INSTALLER", installer());
         // A match runs for minutes without a touch (the opponent's turn).
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        if (Build.VERSION.SDK_INT >= 28) {
-            // Drawn under a camera cutout too; SafeAreaLayout keeps the game
-            // clear of it.
+        // Drawn under a camera cutout too; SafeAreaLayout keeps the game
+        // clear of it. From Android 11, "always" (Android 15 deprecates the
+        // short edges' mode, and treats it as this one anyway).
+        if (Build.VERSION.SDK_INT >= 30) {
             getWindow().getAttributes().layoutInDisplayCutoutMode =
-                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        } else if (Build.VERSION.SDK_INT >= 28) {
+            setCutoutShortEdges();
         }
         surface = new GameSurface(this);
         SafeAreaLayout layout = new SafeAreaLayout(this);
@@ -174,6 +177,14 @@ public final class MainActivity extends Activity {
             keyboardHeight = height;
             nativeKeyboardShown(shown, height);
         }
+    }
+
+    /** Android 9 and 10: under a cutout on the short edges (the long side
+     * held sideways has none). */
+    @SuppressWarnings("deprecation")
+    private void setCutoutShortEdges() {
+        getWindow().getAttributes().layoutInDisplayCutoutMode =
+            WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
     }
 
     @SuppressWarnings("deprecation")

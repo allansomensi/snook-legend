@@ -151,13 +151,15 @@ Num dia sem tempo, só os itens 1 e 2.
       copa de sábado. Portal → Eventos: moedas em dobro neste fim de semana.
 - [ ] Portal → Configurações: conferir o dia, a hora e o fuso da copa
       semanal, e pôr um prêmio da casa.
-- [ ] Criar as contas do jogo no TikTok (feito em 02/12: `@snooklegend`) e
-      no YouTube (canal de marca), com o mesmo nome, a mesma imagem e a
-      [bio](#bio). Registrar em
-      [MARKETING.md](MARKETING.md) e em `src/lib/site.ts` do site.
-- [ ] Publicar nas duas o trailer vertical em português, e no YouTube também
-      o horizontal: o endereço dele serve para a página do itch.io e para o
-      vídeo da listagem da Play.
+- [x] Criar as contas do jogo no TikTok (feito em 02/12: `@snooklegend`) e
+      no YouTube (feito em 02/12: `@snooklegend`), com o mesmo nome, a mesma
+      imagem e a [bio](#bio). Registradas em [MARKETING.md](MARKETING.md).
+- [ ] Pôr o TikTok e o YouTube em `src/lib/site.ts` do site.
+- [ ] Publicar nas duas o trailer vertical em português.
+- [x] No YouTube, o trailer horizontal: publicado em 02/12, em inglês, como o
+      trailer oficial (<https://www.youtube.com/watch?v=Sq6uW8HwoX4>).
+- [ ] Pôr esse endereço no vídeo da listagem da Play e na página do itch.io,
+      e enviar o arquivo do trailer no Partner Center (Microsoft Store).
 
 ### Dia 2, sexta, 04/12 (60 a 90 minutos): TabNews
 

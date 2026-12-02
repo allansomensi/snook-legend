@@ -80,3 +80,12 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   `snooklegend.app/android` abre em inglês.
 - Conta do jogo criada no TikTok: `@snooklegend`.
 - O dono decidiu não usar o Kwai: saiu do plano e dos textos dos posts.
+- Canal do jogo criado no YouTube: `@snooklegend`, com o ícone da Play como
+  foto, um banner feito de `store-art/hero-3840x2160.png` com a marca,
+  descrição em português e em inglês e os links do site, das lojas e das
+  redes. O dono não fez a verificação dos recursos avançados (pede documento
+  ou vídeo do rosto): os links das descrições ficam sem clique até o canal
+  ganhar histórico.
+- Trailer oficial em inglês publicado no canal
+  (<https://www.youtube.com/watch?v=Sq6uW8HwoX4>), sem tela final nem cards.
+  É o vídeo das lojas: o cartão final cita Windows, macOS, Linux e Android.

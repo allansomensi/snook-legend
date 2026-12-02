@@ -11,7 +11,9 @@ read [docs/MARKETING.md](docs/MARKETING.md), in Portuguese. It says where the
 game is published, the accounts it has (two were banned: don't use them or make
 new ones), the owner's rules (no face, none of his personal social networks,
 little money) and what was learned so far. The plan in progress is
-[docs/MARKETING-PLAN.md](docs/MARKETING-PLAN.md).
+[docs/MARKETING-PLAN.md](docs/MARKETING-PLAN.md), and the words of each of
+its posts, network by network, are in
+[docs/MARKETING-POSTS.md](docs/MARKETING-POSTS.md).
 
 After promotion work, add an entry to
 [docs/MARKETING-LOG.md](docs/MARKETING-LOG.md) and update the table of

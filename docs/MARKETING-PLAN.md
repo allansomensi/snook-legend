@@ -5,7 +5,8 @@ suficientes para pedir a produção o quanto antes, e uma rotina que traga
 jogadores novos todo dia e continue depois. As regras são as de
 [MARKETING.md](MARKETING.md): sem rosto, sem as redes pessoais do
 desenvolvedor, do zero e com até R$ 150. O que for feito vai para o
-[diário](MARKETING-LOG.md).
+[diário](MARKETING-LOG.md). O texto de cada post, rede por rede, está em
+[MARKETING-POSTS.md](MARKETING-POSTS.md).
 
 Os horários são de Brasília. Onde o plano e a prática divergirem, vale a
 prática: anote no diário o que mudou e por quê.
@@ -46,7 +47,9 @@ quem desistir. De onde eles vêm, pela ordem:
    próprio, e pode repetir a listagem a cada quatro dias; há também grupos
    de 16 desenvolvedores que abrem os apps uns dos outros por 16 dias.
 4. **De todo vídeo em português**, que termina com
-   `snooklegend.app/android`.
+   `snooklegend.app/pt/android`. O endereço curto, `snooklegend.app/android`,
+   abre a página em inglês para todo mundo: só a página inicial do site
+   escolhe a língua pelo navegador.
 
 Testador que só instala não basta: o Google recusa pedidos quando os
 testadores não usaram o app. A seção
@@ -134,12 +137,13 @@ Num dia sem tempo, só os itens 1 e 2.
 
 ### Hoje, quarta, 02/12 (30 minutos)
 
-- [ ] Grupo dos testadores: nas configurações do grupo, qualquer pessoa pode
-      entrar, sem aprovação. Pedido pendente é testador perdido.
+- [x] Grupo dos testadores: qualquer pessoa entra, sem aprovação (o dono
+      confirmou em 02/12 que já está assim).
 - [ ] Instalar o app Testers Community, testar três apps e listar o Snook
       Legend com os créditos.
-- [ ] Fixar no trailer do Instagram o comentário "Android:
-      snooklegend.app/android".
+- [ ] Fixar no trailer do Instagram o
+      [comentário fixado](MARKETING-POSTS.md#comentário-fixado), com
+      `snooklegend.app/pt/android`.
 
 ### Dia 1, quinta, 03/12 (75 a 90 minutos): quem já joga, e as contas que faltam
 
@@ -231,7 +235,7 @@ Num dia sem tempo, só os itens 1 e 2.
 
 - [ ] Gravar e editar os vídeos 8, 10, 11 e 12: no formato que mais rendeu,
       com uma variação e um experimento. Publicar o 8.
-- [ ] Opcional: cartaz A5 com QR para `snooklegend.app/android` em cinco
+- [ ] Opcional: cartaz A5 com QR para `snooklegend.app/pt/android` em cinco
       bares ou salões de sinuca da cidade, com a permissão do dono.
 - [ ] 20h: a copa. Jogar, gravar a tela, anotar as melhores jogadas e o
       pódio.
@@ -274,9 +278,9 @@ Num dia sem tempo, só os itens 1 e 2.
   mesa já na posição. Sem logo e sem abertura.
 - Uma ideia por vídeo. A resposta aparece na mesa, não num texto.
 - Cartela final de um segundo e meio: "Snook Legend · grátis · PC: Microsoft
-  Store · Android: snooklegend.app/android".
-- Legenda: uma frase, a pergunta, e de três a cinco marcações (`#sinuca`
-  `#sinuquinha` `#bilhar` `#jogodesinuca` `#sinucaonline`).
+  Store · Android: snooklegend.app/pt/android".
+- Legenda: uma frase, a pergunta, e de três a cinco marcações. As de cada
+  vídeo, em cada rede, estão em [MARKETING-POSTS.md](MARKETING-POSTS.md).
 - O endereço fica sempre escrito no vídeo. Em várias redes o link da legenda
   não pode ser tocado, e o do perfil pode exigir um mínimo de seguidores.
 - Música, só a da biblioteca de cada rede.
@@ -311,31 +315,38 @@ Num dia sem tempo, só os itens 1 e 2.
 ### Os doze roteiros
 
 Os vídeos 8, 10, 11 e 12 mudam conforme o que render nos sete primeiros;
-os temas abaixo são o ponto de partida.
+os temas abaixo são o ponto de partida. O texto de cada post e o que cada
+vídeo escreve na tela estão em
+[MARKETING-POSTS.md](MARKETING-POSTS.md#os-doze-vídeos).
 
 | Nº | Dia | A pergunta na tela | O que mostrar | A pergunta da legenda |
 |---|---|---|---|---|
 | 1 | 05/12 | "Bateu primeiro na bola do adversário. Quantas bolas ele ganha?" | A tacada, a falta, e as duas menores bolas do adversário saindo da mesa | "No seu bar também são duas?" |
-| 2 | 06/12 | "Você mata essa?" | A posição do desafio diário parada por dois segundos, depois a tacada que resolve | "Em quantas tacadas você faria?" |
+| 2 | 06/12 | "De tabela: você mata essa?" | A tacada do treino de tabela parada por dois segundos, depois a tacada | "De dez dessas, quantas você acerta?" |
 | 3 | 07/12 | "Massé num jogo de sinuca?" | A vista de lado com o taco levantado, e a branca fazendo a curva em volta de uma bola | "Você tem coragem de tentar numa mesa de verdade?" |
-| 4 | 08/12 | "A 8 caiu sozinha no estouro. Ganhou ou perdeu?" | O estouro, a 8 caindo, e o resultado na regra brasileira | "Aí onde você joga, vale?" |
+| 4 | 08/12 | "A 8 caiu sozinha na saída. Ganhou ou perdeu?" | A saída, a 8 caindo, e o resultado na regra brasileira | "Onde você joga, a 8 na saída vale o quê?" |
 | 5 | 09/12 | "Esse adversário aposta tudo em toda tacada" | O Tito tentando uma jogada difícil, com a fala dele na tela, e o que acontece | "Você joga como o Tito ou joga seguro?" |
-| 6 | 10/12 | "Sábado, 20h: copa no Snook Legend" | Mesas cheias, o ranking, o prêmio; o dia e a hora na tela o tempo todo | "Quem você chamaria para jogar?" |
+| 6 | 10/12 | "Sábado, 20h: Copa de Sábado" | Mesas cheias, o ranking, o prêmio; o dia e a hora na tela o tempo todo | "Quem você chamaria para jogar?" |
 | 7 | 11/12 | "Bola pulando por cima da outra. Vale?" | Um pulo por cima de uma bola que bloqueia, com a repetição da tacada | "No seu bar o pulo é permitido?" |
 | 8 | 12/12 | "Branca na caçapa. O que o adversário ganha?" | A branca caindo, e a menor bola do adversário saindo da mesa | "Aí é bola na mão ou bola a menos?" |
-| 9 | 13/12 | "As três melhores tacadas da copa" | As jogadas de sábado e o pódio, com os nomes de quem jogou | "Sábado que vem você entra?" |
+| 9 | 13/12 | "As três melhores tacadas da Copa de Sábado" | As jogadas de sábado e o pódio, com os nomes de quem jogou | "Sábado que vem você entra?" |
 | 10 | 14/12 | "A mesma falta, duas regras" | A mesma tacada duas vezes: na regra brasileira, bolas de penalidade; na oficial, bola na mão | "Qual das duas é mais justa?" |
-| 11 | 15/12 | "Fiz este jogo de sinuca sozinho" | Cortes rápidos: a mesa, o salão, o ranking, o celular e o computador lado a lado | "O que você colocaria nele?" |
-| 12 | 16/12 | "O desafio de hoje" | A posição do dia, a melhor solução, o ranking do dia | "Conseguiu em menos?" |
+| 11 | 15/12 | "Este jogo de sinuca foi feito por uma pessoa só" | Cortes rápidos: a mesa, o salão, o ranking, o celular e o computador lado a lado | "O que você colocaria nele?" |
+| 12 | 16/12 | "Desafio do dia: quantas bolas sem errar?" | Uma tentativa do desafio do dia, do começo até o erro, com a contagem das bolas e a classificação do dia | "Você passa disso?" |
 
 ## Textos prontos
 
-Pontos de partida: reescreva com as suas palavras antes de enviar.
+Pontos de partida: reescreva com as suas palavras antes de enviar. Aqui
+ficam as mensagens e os e-mails; os posts das redes estão em
+[MARKETING-POSTS.md](MARKETING-POSTS.md).
 
 ### Bio
 
+A de cada rede, no tamanho que cada uma aceita, está em
+[MARKETING-POSTS.md](MARKETING-POSTS.md#perfis). Em uma linha:
+
 - Português: "Sinuca 3D grátis, com a regra do bar. Computador e celular
-  jogam juntos. Android em teste: snooklegend.app/android"
+  jogam juntos. Android em teste: snooklegend.app/pt/android"
 - Inglês: "Free 3D eight-ball pool with real physics. PC and Android play
   together. snooklegend.app"
 
@@ -346,7 +357,7 @@ Pontos de partida: reescreva com as suas palavras antes de enviar.
 > até agora? Pode responder por aqui.
 >
 > Duas novidades. O jogo chegou ao Android, em teste, com a mesma conta:
-> snooklegend.app/android (cada testador ajuda a liberar o jogo na Play). E
+> snooklegend.app/pt/android (cada testador ajuda a liberar o jogo na Play). E
 > sábado, às 20h, tem a copa semanal no salão, com moedas em dobro no fim
 > de semana.
 >
@@ -378,9 +389,12 @@ Escreva com as suas palavras.
     em OpenGL 2.1;
   - o mesmo código no computador e no Android;
   - 27 idiomas, com árabe da direita para a esquerda;
-  - o que deu errado no caminho.
+  - o que deu errado no caminho;
+  - como o jogo foi feito, ferramentas de IA incluídas: o histórico do
+    repositório é público e mostra quem assina cada commit, então é melhor
+    que o texto conte isso antes de alguém perguntar.
 - **O pedido**, curto e no fim: a regra dos 12 testadores, o endereço
-  `snooklegend.app/android`, e a oferta de testar de volta o app de quem
+  `snooklegend.app/pt/android`, e a oferta de testar de volta o app de quem
   pedir.
 - **Links**: o repositório e o site.
 
@@ -452,7 +466,7 @@ O que costuma reprovar: testadores que não usaram o app, nenhum sinal de
 que o retorno virou atualização, e respostas pobres no formulário. Por isso:
 
 1. Passar de 12 com folga, e conferir o número todo dia.
-2. Dar motivo para abrir o jogo: a copa de sábado, o desafio diário, uma
+2. Dar motivo para abrir o jogo: a copa de sábado, o desafio do dia, uma
    versão nova por semana.
 3. Anotar cada retorno e cada mudança na tabela do teste, no
    [diário](MARKETING-LOG.md).
@@ -509,7 +523,7 @@ retorno deles chega só ao desenvolvedor.
       para saber de onde vem cada visita.
    4. "Tem gente procurando partida": um aviso, para quem quiser, quando
       alguém entra na fila e não há adversário.
-   5. O resultado do desafio diário em texto, pronto para colar no WhatsApp.
+   5. O resultado do desafio do dia em texto, pronto para colar no WhatsApp.
    6. Indique e ganhe, em moedas, usando o que o portal já mostra sobre
       contas do mesmo endereço.
 5. **As vitrines que faltam**: Flathub (escrito à mão), Game Jolt, winget,

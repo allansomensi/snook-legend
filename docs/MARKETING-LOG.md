@@ -73,3 +73,8 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   4 horas.
 - Documentação de marketing criada (`MARKETING.md`, este diário e o plano de
   03 a 16/12/2026).
+- O dono confirmou que o grupo dos testadores já aceita qualquer pessoa, sem
+  aprovação.
+- Textos dos posts do plano escritos (`MARKETING-POSTS.md`). Os posts em
+  português passam a usar `snooklegend.app/pt/android`, porque
+  `snooklegend.app/android` abre em inglês.

@@ -9,9 +9,10 @@ executar uma ação de marketing, pessoa ou assistente de IA, começa por aqui.
 | `docs/MARKETING.md` (este) | O estado: lojas, contas, site, materiais, regras e o que já se aprendeu | Editado no lugar; todo número leva a data |
 | [`docs/MARKETING-LOG.md`](MARKETING-LOG.md) | O diário: cada ação de divulgação e os números de cada semana | Só recebe entradas novas, no fim |
 | [`docs/MARKETING-PLAN.md`](MARKETING-PLAN.md) | O plano em andamento (03 a 16/12/2026) e o que vem depois dele | Trocado quando um plano novo começa; o antigo vira um resumo no diário |
+| [`docs/MARKETING-POSTS.md`](MARKETING-POSTS.md) | O texto de cada post do plano, rede por rede, as bios, o comentário fixado e as respostas prontas | Trocado junto com o plano; o que for publicado diferente do texto vai para o diário |
 
 Este repositório e o do site são públicos: **nada de senhas, tokens, e-mails
-de testadores ou dados de jogadores** em nenhum dos três arquivos.
+de testadores ou dados de jogadores** em nenhum desses arquivos.
 
 ## Resumo em 02/12/2026
 
@@ -69,7 +70,7 @@ O que ele oferece, pela ordem em que costuma interessar: a **regra brasileira
 de bar** ao lado da oficial (WPA), cada uma com rating e ranking; a física
 (efeito, puxada, seguida, massé, bola que pula); o online (salão com chat,
 "Jogar agora", torneios de 4, 8 ou 16, amigos, partidas diárias); os quinze
-adversários de computador com personalidade; o desafio diário e os 24
+adversários de computador com personalidade; o desafio do dia e os 24
 treinos; 27 idiomas; cerca de 20 MB, rodando em computador antigo; grátis e
 sem caixas de recompensa; código aberto (MIT). Os textos completos, em cada
 língua, estão em `store-listing/`.
@@ -87,7 +88,7 @@ Três públicos, três conversas:
 | Onde | Endereço | Situação | Números em 02/12/2026 | Observações |
 |---|---|---|---|---|
 | Microsoft Store (Windows) | <https://apps.microsoft.com/detail/9NZ15BNMZPTG> | Publicado em 27 línguas, classificação Livre | 6 dos cerca de 20 jogadores vieram daqui | As compras com dinheiro estão desligadas de propósito, para manter a classificação Livre ([MSSTORE.md](MSSTORE.md)). Os textos da página estão em `store-listing/` e vão pelo workflow ([STORE-LISTING.md](STORE-LISTING.md)) |
-| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
+| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
 | GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.2 em 01/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
 | itch.io | <https://allansomensi.itch.io/snook-legend> | Publicado | 4 downloads, 60 impressões | |
 | IndieDB | (endereço a preencher) | Publicado | | |
@@ -114,6 +115,9 @@ publicado pela Vercel a cada push em `main`), em inglês (`/`), português
   testador, instalar pela Play). Curto de propósito, para ser digitado onde
   o link não pode ser tocado. No celular Android, a página inicial mostra um
   aviso que leva para lá; **no computador nada aponta para o teste**.
+  `snooklegend.app/android` abre em inglês para todo mundo, porque só a
+  página inicial escolhe a língua pelo navegador: **em texto em português, o
+  endereço é `snooklegend.app/pt/android`**.
 - **Mostra que o jogo está vivo**: ranking mundial, perfis dos jogadores,
   torneios, cada um com um cartão de imagem para compartilhar (`…/card.png`).
 - **É achado na busca**: guia de regras ilustrado, calculadora de rating,

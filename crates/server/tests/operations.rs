@@ -437,6 +437,17 @@ async fn maintenance_is_announced_and_starts_once() {
     assert!(store.start_maintenance(id, now()).await.unwrap());
     assert!(!store.start_maintenance(id, now()).await.unwrap());
     assert!(!store.cancel_maintenance(id, now()).await.unwrap(), "started already");
+    // A stop that began before this server started is over; one that began
+    // since is under way.
+    let old = store.add_maintenance(now() - 86_400, 10, "", 1, now() - 90_000).await.unwrap();
+    assert!(store.start_maintenance(old, now() - 86_400).await.unwrap());
+    let (_, v) = request(&s.host, "GET", "/admin/api/maintenance", &boss, "").await;
+    let status = |id: i64| {
+        v["maintenance"].as_array().unwrap().iter().find(|m| m["id"] == id).unwrap()["status"]
+            .clone()
+    };
+    assert_eq!(status(old), "done", "{v}");
+    assert_eq!(status(id), "started", "{v}");
 }
 
 #[tokio::test]

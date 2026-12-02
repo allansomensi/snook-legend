@@ -18,6 +18,8 @@ the database (no migration).
   address): the other accounts made from a player's address on their page,
   and the players online from one address in the live view (a game between
   two of them stands out).
+- **A maintenance stop that is over says so** (`done`): it stayed
+  "started" for ever, and the portal went on announcing it.
 - **Players by country**, the country of their profile: besides the
   accounts, those made this week and those online, the ones seen in the last
   7 and 30 days and the platforms of each country's players.

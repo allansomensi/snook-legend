@@ -254,7 +254,9 @@ collection). Finished official tournaments are kept for the website
  "draining": false, "now": …}
 ```
 
-`status`: `scheduled`, `due`, `started`, `cancelled`.
+`status`: `scheduled`, `due`, `started` (the server is stopping for it),
+`done` (0.14.3: it began before this server started, so it is over),
+`cancelled`.
 
 `POST /admin/api/maintenance` — administrators. Body `{"at": …, "minutes": 20,
 "message": "…"}` (at least a minute ahead, within 90 days; one planned at a

@@ -6,7 +6,7 @@
 Snook Legend: Biliar 3D
 
 ## Short description
-Biliar 3D gratis dengan fisika nyata dan game Ranked online
+Biliar 3D dengan fisika nyata dan game Ranked online
 
 ## Description
 Snook Legend adalah game biliar bola 8 3D gratis untuk kamu yang suka bermain sungguhan: setiap pukulan mengikuti hukum fisika, bola menggelinding seperti bola sungguhan, dan lubang tengahnya terbuka, jadi keterampilan lebih menentukan daripada keberuntungan. Ini game yang sama dengan versi komputer: ponsel dan PC bermain bersama secara online, dengan akun dan peringkat yang sama.

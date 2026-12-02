@@ -6,7 +6,7 @@
 Snook Legend: Billar 3D
 
 ## Short description
-Billar 3D gratis con física real y partidas en línea con ranking mundial
+Billar 3D con física real y partidas en línea con ranking mundial
 
 ## Description
 Snook Legend es un juego de pool (bola 8) en 3D, gratis, hecho para quienes disfrutan jugar de verdad: cada tiro sigue las leyes de la física, las bolas ruedan como las de verdad y las troneras del medio son abiertas, para que la habilidad cuente más que la suerte. Es el mismo juego que en la computadora: teléfonos y PCs juegan juntos en línea, con las mismas cuentas y las mismas clasificaciones.

@@ -6,7 +6,7 @@
 Snook Legend: Biliardo 3D
 
 ## Short description
-Biliardo 3D gratis con fisica reale, partite online e classifica mondiale
+Biliardo 3D con fisica reale, partite online e classifica mondiale
 
 ## Description
 Snook Legend è un gioco gratuito di biliardo a palla 8 in 3D per chi ama giocare sul serio: ogni tiro segue le leggi della fisica, le palle rotolano come quelle vere e le buche centrali sono aperte, così l'abilità conta più della fortuna. È lo stesso gioco del computer: telefoni e PC giocano insieme online, con gli stessi account e le stesse classifiche.

@@ -6,7 +6,7 @@
 Snook Legend: 3D Bilardo
 
 ## Short description
-Gerçek fizikli ücretsiz 3D bilardo, çevrim içi puanlı oyunlarla
+Gerçek fizikli 3D bilardo, çevrim içi puanlı oyunlarla
 
 ## Description
 Snook Legend, gerçekten oynamayı sevenler için yapılmış ücretsiz, 3D bir 8 top bilardo oyunudur: her vuruş fizik yasalarına uyar, toplar gerçekleri gibi yuvarlanır ve orta cepler açıktır; böylece beceri şanstan daha çok önem taşır. Bilgisayardakiyle aynı oyundur: telefonlar ve bilgisayarlar aynı hesaplar ve aynı sıralamalarla çevrim içi birlikte oynar.

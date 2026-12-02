@@ -6,7 +6,7 @@
 Snook Legend: Bida 3D
 
 ## Short description
-Bi-a 3D miễn phí với vật lý thật và ván xếp hạng trực tuyến
+Bi-a 3D với vật lý thật và ván xếp hạng trực tuyến
 
 ## Description
 Snook Legend là game bi-a lỗ 8 bi 3D miễn phí dành cho những ai thích chơi thật sự: mỗi cú đánh đều tuân theo định luật vật lý, bi lăn như bi thật và lỗ giữa mở rộng, nên kỹ năng quan trọng hơn may mắn. Đây là cùng một game như trên máy tính: điện thoại và PC chơi cùng nhau trực tuyến, với cùng tài khoản và cùng bảng xếp hạng.

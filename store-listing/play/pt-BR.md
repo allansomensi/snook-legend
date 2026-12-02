@@ -6,7 +6,7 @@
 Snook Legend: Sinuca Online
 
 ## Short description
-Sinuca 3D grátis, online, na regra brasileira, a dos bares, com física real
+Sinuca 3D online, na regra brasileira, a dos bares, com física real
 
 ## Description
 Snook Legend é um jogo de sinuca (bola 8) em 3D, grátis, feito para quem gosta de jogar de verdade, na regra brasileira, a dos bares: cada tacada segue as leis da física, as bolas correm como as de verdade e as caçapas do meio são abertas, para a habilidade contar mais que a sorte. É o mesmo jogo do computador: celulares e PCs jogam juntos online, com as mesmas contas e os mesmos rankings.

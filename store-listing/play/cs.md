@@ -6,7 +6,7 @@
 Snook Legend: Kulečník 3D
 
 ## Short description
-Kulečník 3D zdarma se skutečnou fyzikou a hodnocenými hrami online
+Kulečník 3D se skutečnou fyzikou a hodnocenými hrami online
 
 ## Description
 Snook Legend je 3D kulečník (osmička) zdarma pro ty, kdo chtějí opravdu hrát: každý šťouch se řídí fyzikálními zákony, koule se kutálejí jako skutečné a prostřední díry jsou otevřené, takže dovednost znamená víc než štěstí. Je to stejná hra jako na počítači: telefony a počítače hrají online spolu, se stejnými účty a stejnými žebříčky.

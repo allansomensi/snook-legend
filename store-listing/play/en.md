@@ -6,7 +6,7 @@
 Snook Legend: 3D Pool
 
 ## Short description
-Free 3D eight-ball pool with real physics, online rankings and cross-play
+3D eight-ball pool with real physics, online tournaments and world rankings
 
 ## Description
 Snook Legend is a free 3D eight-ball pool game for people who like to really play: every shot follows the laws of physics, the balls roll like real ones and the side pockets are open, so skill counts for more than luck. It is the same game as on the computer: phones and PCs play together online, with the same accounts and the same rankings.

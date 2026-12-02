@@ -6,7 +6,7 @@
 Snook Legend: Biliárd 3D
 
 ## Short description
-Ingyenes 3D-s biliárd valódi fizikával és értékelt online játszmákkal
+3D-s biliárd valódi fizikával és értékelt online játszmákkal
 
 ## Description
 A Snook Legend egy ingyenes, 3D-s nyolcas golyós biliárdjáték azoknak, akik szeretnek igazán játszani: minden lökés a fizika törvényeit követi, a golyók úgy gurulnak, mint a valódiak, a középső lyukak pedig nyitottak, így a tudás többet számít a szerencsénél. Ugyanaz a játék, mint a számítógépen: telefonok és számítógépek együtt játszanak online, ugyanazokkal a fiókokkal és ugyanazokkal a ranglistákkal.

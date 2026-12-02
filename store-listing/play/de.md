@@ -6,7 +6,7 @@
 Snook Legend: Billard 3D
 
 ## Short description
-Kostenloses 3D-Poolbillard mit echter Physik, Online-Partien und Crossplay
+3D-Poolbillard mit echter Physik, Online-Partien und Crossplay
 
 ## Description
 Snook Legend ist ein kostenloses 3D-Poolbillard (8-Ball) für alle, die wirklich spielen wollen: Jeder Stoß folgt den Gesetzen der Physik, die Kugeln rollen wie echte, und die Mitteltaschen sind offen, damit Können mehr zählt als Glück. Es ist dasselbe Spiel wie am Computer: Smartphones und PCs spielen online zusammen, mit denselben Konten und denselben Ranglisten.

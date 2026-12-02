@@ -6,7 +6,7 @@
 Snook Legend: Bilard 3D
 
 ## Short description
-Darmowy bilard 3D z prawdziwą fizyką i partiami rankingowymi online
+Bilard 3D z prawdziwą fizyką i partiami rankingowymi online
 
 ## Description
 Snook Legend to darmowy bilard (ósemka) w 3D dla tych, którzy lubią naprawdę grać: każde uderzenie podlega prawom fizyki, bile toczą się jak prawdziwe, a środkowe łuzy są otwarte, więc umiejętności liczą się bardziej niż szczęście. To ta sama gra co na komputerze: telefony i komputery grają razem online, z tymi samymi kontami i tymi samymi rankingami.

@@ -6,7 +6,7 @@
 Snook Legend: Poolbiljart
 
 ## Short description
-Gratis 8-ball pool in 3D met echte natuurkunde en online partijen
+8-ball pool in 3D met echte natuurkunde en online partijen
 
 ## Description
 Snook Legend is een gratis 8-ball poolspel in 3D voor wie echt wil spelen: elke stoot volgt de wetten van de natuurkunde, de ballen rollen als echte ballen en de middenpockets zijn open, zodat vaardigheid meer telt dan geluk. Het is hetzelfde spel als op de computer: telefoons en pc's spelen samen online, met dezelfde accounts en dezelfde ranglijsten.

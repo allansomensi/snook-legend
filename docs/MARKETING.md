@@ -138,12 +138,12 @@ aparece no rodapé e nos dados estruturados.
 | Facebook | [facebook.com/snooklegend](https://www.facebook.com/snooklegend) | Português | Os mesmos 2 posts do Instagram, com menos alcance. Divulgado em todos os grupos de sinuca encontrados; a maioria dos posts ainda esperava a aprovação dos administradores |
 | Threads | [@snooklegend.app](https://www.threads.com/@snooklegend.app) | Português | Os mesmos posts do Facebook; poucas visualizações, nenhum seguidor |
 | TikTok | [@snooklegend](https://www.tiktok.com/@snooklegend) | Português | Conta criada em 02/12/2026; ainda sem posts registrados aqui |
+| YouTube | [@snooklegend](https://www.youtube.com/@snooklegend) | Português; o trailer oficial em inglês | Canal criado em 02/12/2026. Trailer oficial, em inglês: [youtube.com/watch?v=Sq6uW8HwoX4](https://www.youtube.com/watch?v=Sq6uW8HwoX4), o endereço para o vídeo da listagem da Play e da página do itch.io (na Microsoft Store o trailer entra como arquivo). Conta sem a verificação dos recursos avançados: os links das descrições não são clicáveis e não há miniatura própria |
 | Reddit | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 | Lemmy | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 
-Sem conta registrada aqui em 02/12/2026: YouTube, Discord, WhatsApp, Game
-Jolt, Mastodon. O plano de dezembro prevê criar o canal no YouTube; cada
-conta nova entra na tabela no dia em que for criada. **Kwai: o dono decidiu,
+Sem conta registrada aqui em 02/12/2026: Discord, WhatsApp, Game Jolt,
+Mastodon. Cada conta nova entra na tabela no dia em que for criada. **Kwai: o dono decidiu,
 em 02/12/2026, não usar.** Não crie conta lá nem proponha de novo.
 Antes de tratar qualquer outra conta como existente, confirme com o dono.
 

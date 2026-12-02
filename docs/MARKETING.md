@@ -137,12 +137,13 @@ aparece no rodapé e nos dados estruturados.
 | Instagram | [@snooklegend.app](https://www.instagram.com/snooklegend.app/) | Português | 2 Reels: um trecho curto de jogo (153 visualizações) e o trailer (260 visualizações nas primeiras 4 horas, em 02/12) |
 | Facebook | [facebook.com/snooklegend](https://www.facebook.com/snooklegend) | Português | Os mesmos 2 posts do Instagram, com menos alcance. Divulgado em todos os grupos de sinuca encontrados; a maioria dos posts ainda esperava a aprovação dos administradores |
 | Threads | [@snooklegend.app](https://www.threads.com/@snooklegend.app) | Português | Os mesmos posts do Facebook; poucas visualizações, nenhum seguidor |
+| TikTok | [@snooklegend](https://www.tiktok.com/@snooklegend) | Português | Conta criada em 02/12/2026; ainda sem posts registrados aqui |
 | Reddit | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 | Lemmy | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 
-Sem conta registrada aqui em 02/12/2026: TikTok, YouTube, Kwai, Discord,
-WhatsApp, Game Jolt, Mastodon. O plano de dezembro prevê criar TikTok,
-YouTube e Kwai; cada conta nova entra na tabela no dia em que for criada.
+Sem conta registrada aqui em 02/12/2026: YouTube, Kwai, Discord,
+WhatsApp, Game Jolt, Mastodon. O plano de dezembro prevê criar YouTube e
+Kwai; cada conta nova entra na tabela no dia em que for criada.
 Antes de tratar qualquer outra conta como existente, confirme com o dono.
 
 Dentro do próprio jogo há mais um canal, o do portal da equipe

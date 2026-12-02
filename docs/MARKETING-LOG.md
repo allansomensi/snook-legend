@@ -78,3 +78,4 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - Textos dos posts do plano escritos (`MARKETING-POSTS.md`). Os posts em
   português passam a usar `snooklegend.app/pt/android`, porque
   `snooklegend.app/android` abre em inglês.
+- Conta do jogo criada no TikTok: `@snooklegend`.

@@ -1,0 +1,82 @@
+# Diário da divulgação
+
+Cada ação de divulgação do Snook Legend e os números de cada semana, em
+ordem de data. O estado atual (lojas, contas, regras) está em
+[MARKETING.md](MARKETING.md); o plano em andamento, em
+[MARKETING-PLAN.md](MARKETING-PLAN.md).
+
+## Como registrar
+
+- **Uma ação**: uma linha no fim de "Entradas", sob o dia (`### AAAA-MM-DD`):
+  o que foi feito, onde, o endereço do post ou da página e, quando houver, o
+  resultado. Uma conta ou uma listagem nova também entra na tabela de
+  [MARKETING.md](MARKETING.md).
+- **Os números**: uma linha nova em "Números por data", uma vez por semana
+  (segunda-feira) e sempre que algo saltar. Nunca apague uma linha antiga: é
+  a comparação que mostra o que funcionou.
+- **O teste fechado da Play**: cada coisa que um testador disse, e o que
+  mudou no jogo por causa disso, vai para a tabela do teste. O Play Console
+  pergunta exatamente isso no pedido de acesso à produção.
+- Este repositório é público: testador e jogador entram sem nome e sem
+  e-mail ("testador 3", "um jogador pela Store").
+
+## Números por data
+
+Informados pelo dono, salvo quando a célula diz outra origem. Vazio é "não
+medido nesse dia".
+
+| Data | Jogadores (contas) | Jogaram nos últimos 7 dias (portal) | Testadores inscritos na Play | Microsoft Store | itch.io | Instagram | Outras redes | GitHub |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | cerca de 20 | | 4 | 6 dos jogadores vieram da Store | 4 downloads, 60 impressões | 2 Reels: 153 e 260 visualizações (o segundo nas primeiras 4 horas) | Bluesky: 2 seguidores. X e Threads: nenhum | 1 estrela (API do GitHub) |
+
+## Teste fechado da Play: o que os testadores disseram e o que mudou
+
+Aberto em 01/12/2026. O pedido de acesso à produção só pode ser feito no dia
+em que 12 testadores completarem 14 dias seguidos inscritos.
+
+| Data | Quem | O que disse, ou o que falhou | O que mudou no jogo (versão) |
+|---|---|---|---|
+| | | | |
+
+## Entradas
+
+### Antes de 2026-12-01 (datas exatas não anotadas)
+
+- Jogo publicado na Microsoft Store, em 27 línguas, com classificação Livre
+  (as compras com dinheiro ficaram desligadas para isso).
+- Jogo publicado no itch.io e no IndieDB, listado no AlternativeTo como
+  alternativa aos principais jogos de sinuca, e lançado no Product Hunt.
+- Site snooklegend.app no ar, em inglês, português e espanhol.
+- Contas criadas: Bluesky, X, Instagram, Facebook e Threads.
+- Post de lançamento no Bluesky e no X, em inglês.
+- Um Reel com um trecho curto de jogo no Instagram, repetido no Facebook e
+  no Threads, em português: 153 visualizações no Instagram.
+- Divulgação em todos os grupos de sinuca do Facebook encontrados. A maioria
+  dos posts ficou esperando a aprovação dos administradores.
+- Reddit e Lemmy: conta criada, um post de divulgação, conta banida por
+  denúncia de spam.
+- 26/11/2026: `tools/video.py` passa a gerar o vídeo promocional
+  (horizontal e quadrado; no mesmo dia, vertical e em pt-BR).
+
+### 2026-12-01
+
+- Teste fechado do Android aberto na Play, com 4 testadores.
+- Página `/android` no site, com os três passos para entrar no teste; o
+  aviso da página inicial para quem chega de um celular Android aponta para
+  ela.
+- Versão 0.14.2 publicada.
+
+### 2026-12-02
+
+- Trailer publicado no Bluesky e no X (inglês) e no Instagram, no Facebook e
+  no Threads (português). No Instagram, 260 visualizações nas primeiras
+  4 horas.
+- Documentação de marketing criada (`MARKETING.md`, este diário e o plano de
+  03 a 16/12/2026).
+- O dono confirmou que o grupo dos testadores já aceita qualquer pessoa, sem
+  aprovação.
+- Textos dos posts do plano escritos (`MARKETING-POSTS.md`). Os posts em
+  português passam a usar `snooklegend.app/pt/android`, porque
+  `snooklegend.app/android` abre em inglês.
+- Conta do jogo criada no TikTok: `@snooklegend`.
+- O dono decidiu não usar o Kwai: saiu do plano e dos textos dos posts.

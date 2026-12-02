@@ -375,6 +375,9 @@ async fn create_official(
 async fn list_maintenance(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
     let t = now();
+    // When this server started: a stop that began before it is over (the
+    // server it stopped is gone), one that began since is under way.
+    let booted = t - server.started.elapsed().as_secs() as i64;
     let list: Vec<Value> = server
         .store
         .maintenances(50)
@@ -383,6 +386,8 @@ async fn list_maintenance(State(server): State<Arc<Server>>, headers: HeaderMap)
         .map(|m| {
             let status = if m.cancelled_at.is_some() {
                 "cancelled"
+            } else if m.started_at.is_some_and(|s| s < booted) {
+                "done"
             } else if m.started_at.is_some() {
                 "started"
             } else if m.at <= t {

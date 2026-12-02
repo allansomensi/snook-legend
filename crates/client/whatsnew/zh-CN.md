@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.3
+
+### 聊天中的链接
+指向 snooklegend.app 的链接在所有聊天中都会高亮，点击即可打开，玩家页面会打开其个人资料。双方都已成年的好友可以在私信中互发其他网站的链接：打开之前，游戏会显示链接通向哪里。
+
+### 手机上的退出
+手机的主菜单现在有“退出”，可以关闭游戏。离开的玩家在个人资料中也会显示为离开。
+
 ## 0.14.2
 
 ### 用手指滚动

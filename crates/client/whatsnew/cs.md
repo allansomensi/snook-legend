@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.3
+
+### Odkazy v chatu
+Odkazy na snooklegend.app svítí ve všech chatech a otevřou se kliknutím, a stránka hráče otevře jeho profil. Přátelé, kteří jsou oba plnoletí, si v soukromých zprávách mohou posílat odkazy na jiné weby: hra před otevřením ukáže, kam odkaz vede.
+
+### Ukončit na telefonu
+Hlavní nabídka na telefonu má teď Ukončit, které hru zavře. A hráč, který je pryč, se tak ukazuje i na svém profilu.
+
 ## 0.14.2
 
 ### Posouvání prstem

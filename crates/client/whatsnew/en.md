@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.3
+
+### Links in the chat
+Links to snooklegend.app light up in every chat and open with a click, and a player's page opens their profile. Friends who are both adults can send each other links to other sites in private messages: the game shows where one leads before opening it.
+
+### Quit on phones
+The main menu on a phone now has Quit, which closes the game. And a player away from the game shows as away on their profile too.
+
 ## 0.14.2
 
 ### Scrolling with a finger

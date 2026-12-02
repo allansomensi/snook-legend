@@ -1,14 +1,14 @@
 # Changelog
 
-## Not released yet
+## 0.14.3 (protocol 27)
 
 Links in the chats, lit and opened with care. Fixes in the game: a player
 away in the lounge is away on their profile too, and a phone has Quit on
 the main menu. The staff portal, redrawn (on the website), with what the
 staff asked for: the addresses players connect from, for administrators,
 and more on the countries players come from. The same protocol (27: the
-new fields are left out for games that don't know them) and no change to
-the database (no migration).
+new fields are left out for games that don't know them, which show links
+as text) and no migration: it plays on with a server of 0.14.x and 0.13.x.
 
 ### Links in the chats
 - **The game's own site, anywhere**: a link to snooklegend.app in the

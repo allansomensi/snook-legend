@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.3
+
+### Linkek a chatben
+A snooklegend.app linkjei minden chatben kiemelve jelennek meg, és egy kattintással megnyílnak; egy játékos oldala a profilját nyitja meg. A nagykorú barátok privát üzenetben más oldalakra mutató linkeket is küldhetnek egymásnak: a játék megnyitás előtt megmutatja, hová vezet a link.
+
+### Kilépés telefonon
+A telefonos főmenüben most már van Kilépés, ami bezárja a játékot. A távol lévő játékos pedig a profilján is távol lévőként látszik.
+
 ## 0.14.2
 
 ### Görgetés az ujjaddal

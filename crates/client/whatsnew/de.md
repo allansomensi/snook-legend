@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.3
+
+### Links im Chat
+Links zu snooklegend.app leuchten in jedem Chat auf und öffnen sich mit einem Klick, und die Seite eines Spielers öffnet sein Profil. Freunde, die beide volljährig sind, können sich in privaten Nachrichten Links zu anderen Seiten schicken: Das Spiel zeigt, wohin ein Link führt, bevor es ihn öffnet.
+
+### Beenden auf dem Handy
+Das Hauptmenü auf dem Handy hat jetzt Beenden, das das Spiel schließt. Und ein abwesender Spieler wird auch in seinem Profil als abwesend angezeigt.
+
 ## 0.14.2
 
 ### Mit dem Finger scrollen

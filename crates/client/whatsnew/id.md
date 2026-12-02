@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.3
+
+### Tautan di chat
+Tautan ke snooklegend.app menyala di setiap chat dan terbuka dengan sekali klik, dan halaman pemain membuka profilnya. Teman yang sama-sama sudah dewasa bisa saling mengirim tautan ke situs lain di pesan pribadi: game menunjukkan ke mana tautan itu mengarah sebelum membukanya.
+
+### Keluar di ponsel
+Menu utama di ponsel kini punya Keluar, yang menutup game. Dan pemain yang sedang tidak di tempat juga tampil begitu di profilnya.
+
 ## 0.14.2
 
 ### Gulir dengan jari

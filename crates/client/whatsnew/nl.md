@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.3
+
+### Links in de chat
+Links naar snooklegend.app lichten op in elke chat en openen met een klik, en de pagina van een speler opent zijn profiel. Vrienden die allebei volwassen zijn, kunnen elkaar in privéberichten links naar andere sites sturen: het spel laat zien waar een link heen gaat voordat het hem opent.
+
+### Afsluiten op de telefoon
+Het hoofdmenu op een telefoon heeft nu Afsluiten, dat het spel sluit. En een afwezige speler staat ook op zijn profiel als afwezig.
+
 ## 0.14.2
 
 ### Scrollen met je vinger

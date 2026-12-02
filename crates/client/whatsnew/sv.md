@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.3
+
+### Länkar i chatten
+Länkar till snooklegend.app lyser i alla chattar och öppnas med ett klick, och en spelares sida öppnar hens profil. Vänner som båda är vuxna kan skicka länkar till andra webbplatser i privata meddelanden: spelet visar vart en länk leder innan den öppnas.
+
+### Avsluta på mobilen
+Huvudmenyn på mobilen har nu Avsluta, som stänger spelet. Och en spelare som är borta visas som borta på sin profil också.
+
 ## 0.14.2
 
 ### Skrolla med fingret

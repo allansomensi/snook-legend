@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.3
+
+### Liên kết trong chat
+Liên kết đến snooklegend.app sáng lên trong mọi khung chat và mở bằng một cú nhấp, còn trang của người chơi mở hồ sơ của họ. Những người bạn đều đã đủ tuổi trưởng thành có thể gửi cho nhau liên kết đến trang khác trong tin nhắn riêng: trò chơi cho biết liên kết dẫn đến đâu trước khi mở.
+
+### Thoát trên điện thoại
+Menu chính trên điện thoại giờ có Thoát để đóng trò chơi. Và người chơi vắng mặt cũng hiện là vắng mặt trên hồ sơ của họ.
+
 ## 0.14.2
 
 ### Cuộn bằng ngón tay

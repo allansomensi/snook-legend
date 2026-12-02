@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.3
+
+### Sohbette bağlantılar
+snooklegend.app bağlantıları her sohbette vurgulanır ve tek tıkla açılır; bir oyuncunun sayfası onun profilini açar. İkisi de reşit olan arkadaşlar özel mesajlarda başka sitelere bağlantı gönderebilir: oyun, bir bağlantıyı açmadan önce nereye gittiğini gösterir.
+
+### Telefonda Çık
+Telefondaki ana menüde artık oyunu kapatan Çık var. Ayrıca uzakta olan bir oyuncu profilinde de uzakta görünür.
+
 ## 0.14.2
 
 ### Parmakla kaydırma

@@ -89,3 +89,8 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - Trailer oficial em inglês publicado no canal
   (<https://www.youtube.com/watch?v=Sq6uW8HwoX4>), sem tela final nem cards.
   É o vídeo das lojas: o cartão final cita Windows, macOS, Linux e Android.
+- Versão 0.14.3 publicada: links nos chats (o site do jogo em todos; outros
+  sites só nas mensagens privadas entre amigos maiores de idade, com uma
+  pergunta antes de abrir), Sair no menu principal do celular (veio de um
+  testador que não achava como sair) e a bolinha de ausente também no
+  perfil.

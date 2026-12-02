@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.3
+
+### Linki na czacie
+Linki do snooklegend.app świecą we wszystkich czatach i otwierają się jednym kliknięciem, a strona gracza otwiera jego profil. Znajomi, którzy są pełnoletni, mogą wysyłać sobie w prywatnych wiadomościach linki do innych stron: gra pokazuje, dokąd prowadzi link, zanim go otworzy.
+
+### Zakończ na telefonie
+Menu główne na telefonie ma teraz przycisk Zakończ, który zamyka grę. A nieobecny gracz jest oznaczony jako nieobecny także na swoim profilu.
+
 ## 0.14.2
 
 ### Przewijanie palcem

@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.3
+
+### Des liens dans le chat
+Les liens vers snooklegend.app s'allument dans tous les chats et s'ouvrent d'un clic, et la page d'un joueur ouvre son profil. Des amis tous deux majeurs peuvent s'envoyer des liens vers d'autres sites en messages privés : le jeu montre où mène un lien avant de l'ouvrir.
+
+### Quitter sur téléphone
+Le menu principal sur téléphone a maintenant Quitter, qui ferme le jeu. Et un joueur absent apparaît aussi absent sur son profil.
+
 ## 0.14.2
 
 ### Défiler du doigt

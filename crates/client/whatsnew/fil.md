@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.3
+
+### Mga link sa chat
+Umiilaw sa bawat chat ang mga link sa snooklegend.app at bumubukas sa isang click, at binubuksan ng pahina ng isang manlalaro ang profile niya. Ang magkaibigang parehong nasa hustong gulang ay puwedeng magpadala ng mga link sa ibang site sa mga pribadong mensahe: ipinapakita ng laro kung saan papunta ang link bago ito buksan.
+
+### Lumabas sa phone
+May Lumabas na ngayon sa main menu ng phone, na nagsasara ng laro. At ang manlalarong wala muna ay ganoon din ang lumalabas sa profile niya.
+
 ## 0.14.2
 
 ### Pag-scroll gamit ang daliri

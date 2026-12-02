@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.3" date="2026-12-02" type="stable">
+      <description>
+        <ul>
+          <li><em>Links in the chat.</em> Links to snooklegend.app light up in every chat and open with a click, and a player's page opens their profile. Friends who are both adults can send each other links to other sites in private messages: the game shows where one leads before opening it.</li>
+          <li xml:lang="pt_BR"><em>Links no chat.</em> Links para snooklegend.app acendem em todos os chats e abrem com um clique, e a página de um jogador abre o perfil dele. Amigos que são maiores de idade podem trocar links de outros sites nas mensagens privadas: o jogo mostra para onde o link leva antes de abrir.</li>
+          <li xml:lang="es"><em>Enlaces en el chat.</em> Los enlaces a snooklegend.app se iluminan en todos los chats y se abren con un clic, y la página de un jugador abre su perfil. Los amigos que son ambos mayores de edad pueden enviarse enlaces a otros sitios en los mensajes privados: el juego muestra adónde lleva uno antes de abrirlo.</li>
+          <li><em>Quit on phones.</em> The main menu on a phone now has Quit, which closes the game. And a player away from the game shows as away on their profile too.</li>
+          <li xml:lang="pt_BR"><em>Sair no celular.</em> O menu principal no celular agora tem Sair, que fecha o jogo. E um jogador ausente aparece como ausente também no perfil.</li>
+          <li xml:lang="es"><em>Salir en el móvil.</em> El menú principal en el móvil ahora tiene Salir, que cierra el juego. Y un jugador ausente aparece como ausente también en su perfil.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.3</url>
+    </release>
     <release version="0.14.2" date="2026-12-01" type="stable">
       <description>
         <ul>
@@ -354,34 +367,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.1</url>
     </release>
     <release version="0.12.0" date="2026-11-25" type="stable">
-      <description>
-        <ul>
-          <li><em>Doubles and against the clock.</em> Play 2 against 2 with a friend (partners take turns at the table), with a doubles ranking for each rules. Or clear the table against the clock and climb the week's ranking.</li>
-          <li xml:lang="pt_BR"><em>Duplas e contra o relógio.</em> Jogue 2 contra 2 com um amigo (os parceiros se revezam na mesa), com ranking de duplas para cada regra. Ou limpe a mesa contra o relógio e suba no ranking da semana.</li>
-          <li xml:lang="es"><em>Dobles y contrarreloj.</em> Juega 2 contra 2 con un amigo (los compañeros se turnan en la mesa), con un ranking de dobles para cada regla. O limpia la mesa contrarreloj y sube en el ranking de la semana.</li>
-          <li><em>Official rules: call the 8.</em> The group's balls still count in any pocket, but the 8 must be called: click the pocket before the shot. The 8 in another pocket loses.</li>
-          <li xml:lang="pt_BR"><em>Regra oficial: cante a 8.</em> As bolas do grupo continuam valendo em qualquer caçapa, mas a 8 precisa ser cantada: clique na caçapa antes de tacar. A 8 em outra caçapa perde.</li>
-          <li xml:lang="es"><em>Regla oficial: canta la 8.</em> Las bolas de tu grupo siguen valiendo en cualquier tronera, pero la 8 hay que cantarla: haz clic en la tronera antes del tiro. La 8 en otra tronera pierde.</li>
-          <li><em>Your collection.</em> Every item you have, with its rarity and how and when you got it. Dozens of new cues, tables, ball sets, cloths, frames, effects and 49 new reactions, some animated, some only won in events and tournaments.</li>
-          <li xml:lang="pt_BR"><em>Sua coleção.</em> Todos os seus itens, com a raridade e como e quando você ganhou cada um. Dezenas de tacos, mesas, bolas, panos, molduras e efeitos novos, e 49 reações novas, algumas animadas, algumas só de eventos e torneios.</li>
-          <li xml:lang="es"><em>Tu colección.</em> Todos tus objetos, con su rareza y cómo y cuándo los conseguiste. Decenas de tacos, mesas, juegos de bolas, paños, marcos y efectos nuevos y 49 reacciones nuevas, algunas animadas, otras solo se ganan en eventos y torneos.</li>
-          <li><em>Inbox.</em> Messages from the staff, prizes, tournaments and achievements stay in your inbox until you read them, with a button to act on each one.</li>
-          <li xml:lang="pt_BR"><em>Caixa de entrada.</em> Mensagens da equipe, prêmios, torneios e conquistas ficam na sua caixa de entrada até você ler, com um botão para agir em cada uma.</li>
-          <li xml:lang="es"><em>Buzón.</em> Los mensajes del equipo, premios, torneos y logros se quedan en tu buzón hasta que los leas, con un botón para actuar en cada uno.</li>
-          <li><em>Friends.</em> Messages between friends, what each friend is doing (with a button to watch), a friends' ranking and your settings on every computer.</li>
-          <li xml:lang="pt_BR"><em>Amigos.</em> Mensagens entre amigos, o que cada amigo está fazendo (com botão para assistir), um ranking de amigos e suas configurações em qualquer computador.</li>
-          <li xml:lang="es"><em>Amigos.</em> Mensajes entre amigos, qué está haciendo cada amigo (con un botón para mirar), un ranking de amigos y tus ajustes en cada ordenador.</li>
-          <li><em>At the table.</em> An intro with what is at stake in rated games, a clear rated badge, a big countdown when the opponent drops, a chat for spectators and an observer mode. Mute the chat or reactions of one opponent, and it is remembered.</li>
-          <li xml:lang="pt_BR"><em>Na mesa.</em> Uma abertura com o que está em jogo nas partidas ranqueadas, um selo claro de ranqueada, uma contagem grande quando o adversário cai, um chat para espectadores e um modo observador. Silencie o chat ou as reações de um adversário, e isso fica lembrado.</li>
-          <li xml:lang="es"><em>En la mesa.</em> Una introducción con lo que se juega en las partidas puntuables, una insignia clara de partida puntuable, una cuenta atrás grande cuando el rival se desconecta, un chat para espectadores y un modo observador. Silencia el chat o las reacciones de un rival y se recuerda.</li>
-          <li><em>Tournaments, auctions and sales.</em> Official tournaments with a live prize pool, a weekly auction of rare items, sales in the shop and a bonus for playing on days in a row.</li>
-          <li xml:lang="pt_BR"><em>Torneios, leilões e promoções.</em> Torneios oficiais com prêmio ao vivo, um leilão semanal de itens raros, promoções na loja e um bônus por jogar dias seguidos.</li>
-          <li xml:lang="es"><em>Torneos, subastas y ofertas.</em> Torneos oficiales con un bote de premios en vivo, una subasta semanal de objetos raros, ofertas en la tienda y una bonificación por jugar días seguidos.</li>
-          <li><em>For VIP.</em> An item of the month to keep for good, an aim colour, a victory animation of its own and advanced statistics.</li>
-          <li xml:lang="pt_BR"><em>Para VIP.</em> Um item do mês para guardar para sempre, cor da mira, uma animação de vitória exclusiva e estatísticas avançadas.</li>
-          <li xml:lang="es"><em>Para VIP.</em> Un objeto del mes para quedártelo para siempre, un color de mira, una animación de victoria propia y estadísticas avanzadas.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.0</url>
     </release>
     <release version="0.11.2" date="2026-11-24" type="stable">

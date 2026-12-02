@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Curto e sobre o que os
 # jogadores veem; todas as línguas têm as mesmas versões e o mesmo número de destaques.
 
+## 0.14.3
+
+### Links no chat
+Os links para snooklegend.app acendem em todos os chats e abrem com um clique, e a página de um jogador abre o perfil dele. Amigos que são ambos maiores de idade podem trocar links de outros sites nas mensagens privadas: o jogo mostra para onde o link leva antes de o abrir.
+
+### Sair no telemóvel
+O menu principal no telemóvel tem agora Sair, que fecha o jogo. E um jogador ausente aparece como ausente também no perfil.
+
 ## 0.14.2
 
 ### Deslizar com o dedo

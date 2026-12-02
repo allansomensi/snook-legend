@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.3
+
+### Linkuri în chat
+Linkurile către snooklegend.app se aprind în toate chaturile și se deschid cu un clic, iar pagina unui jucător îi deschide profilul. Prietenii care sunt amândoi majori își pot trimite linkuri către alte site-uri în mesajele private: jocul arată unde duce un link înainte să-l deschidă.
+
+### Ieșire pe telefon
+Meniul principal de pe telefon are acum Ieșire, care închide jocul. Iar un jucător absent apare absent și pe profilul lui.
+
 ## 0.14.2
 
 ### Derulare cu degetul

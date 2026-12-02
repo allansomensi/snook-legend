@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.3
+
+### Link nella chat
+I link a snooklegend.app si illuminano in tutte le chat e si aprono con un clic, e la pagina di un giocatore apre il suo profilo. Gli amici entrambi maggiorenni possono scambiarsi link ad altri siti nei messaggi privati: il gioco mostra dove porta un link prima di aprirlo.
+
+### Esci sul telefono
+Il menu principale sul telefono ora ha Esci, che chiude il gioco. E un giocatore assente risulta assente anche sul suo profilo.
+
 ## 0.14.2
 
 ### Scorrere con il dito

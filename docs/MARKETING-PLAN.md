@@ -154,7 +154,7 @@ Num dia sem tempo, só os itens 1 e 2.
 - [x] Criar as contas do jogo no TikTok (feito em 02/12: `@snooklegend`) e
       no YouTube (feito em 02/12: `@snooklegend`), com o mesmo nome, a mesma
       imagem e a [bio](#bio). Registradas em [MARKETING.md](MARKETING.md).
-- [ ] Pôr o TikTok e o YouTube em `src/lib/site.ts` do site.
+- [x] Pôr o TikTok e o YouTube em `src/lib/site.ts` do site (PR aberto em 02/12).
 - [ ] Publicar nas duas o trailer vertical em português.
 - [x] No YouTube, o trailer horizontal: publicado em 02/12, em inglês, como o
       trailer oficial (<https://www.youtube.com/watch?v=Sq6uW8HwoX4>).

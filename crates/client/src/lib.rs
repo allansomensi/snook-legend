@@ -1839,6 +1839,15 @@ async fn game() {
                                         break;
                                     }
                                 }
+                                // Android: the activity ends, and its end
+                                // ends this loop (a loop that ended first
+                                // would leave the game in the recent apps).
+                                #[cfg(target_os = "android")]
+                                MenuAction::Quit => {
+                                    config.save();
+                                    android::quit();
+                                }
+                                #[cfg(not(target_os = "android"))]
                                 MenuAction::Quit => break,
                                 MenuAction::None => {}
                             }

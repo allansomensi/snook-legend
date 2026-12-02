@@ -307,6 +307,12 @@ public final class MainActivity extends Activity {
         runOnUiThread(() -> moveTaskToBack(true));
     }
 
+    /** The menu's Quit: the activity ends and leaves the recent apps; its
+     * end ends the game's loop and the process (vendor/miniquad). */
+    public void quit() {
+        runOnUiThread(this::finishAndRemoveTask);
+    }
+
     public void askNotificationPermission() {
         if (Build.VERSION.SDK_INT < 33) {
             return;

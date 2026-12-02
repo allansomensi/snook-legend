@@ -1,8 +1,8 @@
 //! The Android app around the game (`android/` in the repository).
 //!
 //! What the game asks of the app's activity through JNI (open a link, the
-//! game's page on Google Play, step back to the home screen, show a
-//! notification), and what the activity tells the game: `crates/android`
+//! game's page on Google Play, step back to the home screen, close the game,
+//! show a notification), and what the activity tells the game: `crates/android`
 //! receives its calls and forwards them here.
 //!
 //! The activity's methods catch their own exceptions; a call never leaves
@@ -58,6 +58,12 @@ pub(crate) fn open_store_page() {
 /// menu, as other apps do).
 pub(crate) fn move_to_back() {
     call_with_strings("moveToBack", &[]);
+}
+
+/// Closes the game (the menu's Quit): the activity ends and leaves the
+/// recent apps, which ends the game's loop and its process.
+pub(crate) fn quit() {
+    call_with_strings("quit", &[]);
 }
 
 /// A notification (the game is in the background): an invitation, the

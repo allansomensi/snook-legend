@@ -2,10 +2,30 @@
 
 ## Not released yet
 
-The staff portal, redrawn (on the website), with what the staff asked
-for: the addresses players connect from, for administrators, and more on
-the countries players come from. No change to the game, the protocol or
-the database (no migration).
+Fixes in the game: a player away in the lounge is away on their profile
+too, and a phone has Quit on the main menu. The staff portal, redrawn (on
+the website), with what the staff asked for: the addresses players
+connect from, for administrators, and more on the countries players come
+from. The same protocol (27) and no change to the database (no
+migration).
+
+### Fixed
+- **Away on the profile too**: a player the lounge showed away (the
+  yellow dot) had a green dot on their profile, which knew only that they
+  were online. The profile's dot is the lounge's now, with its colours
+  (yellow away, orange playing, blue at a table, red in focus mode, violet
+  playing the computer) and, on hover, what it means; it follows them
+  while the profile is open. So is the dot in the messages (a
+  conversation, the inbox's friends), whose line says "away" or "playing"
+  where it said "online".
+
+### Phones
+- **Quit on the main menu**: the game fills the screen with the system's
+  bars hidden, and a phone had no Quit (Back on the menu steps out to the
+  home screen, but players didn't find a way out). It has one now, at the
+  end of the row at the bottom, as a desktop does: it closes the game and
+  takes it out of the recent apps. Back on the menu still leaves the game
+  in the background, as it was.
 
 ### Staff portal
 - **Addresses (IP), for administrators**: a player's page shows the

@@ -496,16 +496,13 @@ impl Menu {
         let dh = m.icon;
         let gap = 8.0;
         // Quitting says so too (an icon alone read as "turn off"), unless
-        // the others' names need its room. A phone has no Quit: Back on this
-        // menu steps out to the home screen, and the system closes apps.
-        let quitting = !crate::touch::enabled();
-        let quit_named = if quitting {
-            (ui.text_size(t("Quit"), 12.0, true).x + 22.0).max(dh * 0.8).round()
-        } else {
-            0.0
-        };
-        let quit_icon = if quitting { (dh * 0.8).round() } else { 0.0 };
-        let quit_gap = if quitting { 14.0 } else { 0.0 };
+        // the others' names need its room. A phone has it too: the game
+        // fills the screen, the system's bars hidden, and players looked
+        // for a way out (Back on this menu still steps out to the home
+        // screen, the game kept as it is).
+        let quit_named = (ui.text_size(t("Quit"), 12.0, true).x + 22.0).max(dh * 0.8).round();
+        let quit_icon = (dh * 0.8).round();
+        let quit_gap = 14.0;
         let room_for = |quit_w: f32| w - quit_w - quit_gap - gap * (dock.len() - 1) as f32;
         // Each as wide as its name (at least square). The names are what
         // makes the row clear, so they go last: first smaller, then with
@@ -597,16 +594,14 @@ impl Menu {
         }
         // Quitting: plain, apart from the rest.
         let q = Rect::new(left + w - quit_w, by, quit_w, dh);
-        let hover = quitting && ui.hovering(q);
-        if quitting {
-            ui.block(q);
-            if hover {
-                rrect(q, 10.0, Color::new(1.0, 1.0, 1.0, 0.05));
-            }
-            rrect_lines(q, 10.0, 1.0, Color::new(1.0, 1.0, 1.0, if hover { 0.14 } else { 0.07 }));
+        let hover = ui.hovering(q);
+        ui.block(q);
+        if hover {
+            rrect(q, 10.0, Color::new(1.0, 1.0, 1.0, 0.05));
         }
+        rrect_lines(q, 10.0, 1.0, Color::new(1.0, 1.0, 1.0, if hover { 0.14 } else { 0.07 }));
         let quit_color = if hover { Color::new(0.95, 0.55, 0.45, 1.0) } else { MUTED };
-        if quitting && quit_label {
+        if quit_label {
             crate::icons::draw(
                 Icon::DoorOpen,
                 vec2(q.x + q.w / 2.0, q.y + dh * 0.38),
@@ -614,7 +609,7 @@ impl Menu {
                 quit_color,
             );
             ui.text_centered(t("Quit"), q.x + q.w / 2.0, q.y + dh * 0.64, label, quit_color, true);
-        } else if quitting {
+        } else {
             crate::icons::draw(
                 Icon::DoorOpen,
                 vec2(q.x + q.w / 2.0, q.y + dh / 2.0),

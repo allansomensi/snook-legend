@@ -9,7 +9,9 @@
 //!   "tap" for "click" (`crate::i18n`).
 //! - A text field brings up the on-screen keyboard ([`Keyboard`]), and the
 //!   interface slides up to keep the field in sight above it.
-//! - What only a desktop has is left out: the keys, full screen, Quit.
+//! - What only a desktop has is left out: the keys, full screen. (Quit
+//!   stays: the game hides the system's bars, so the menu's is the way out
+//!   in sight; it closes the app.)
 //! - Sizes follow the screen's density, in millimetres ([`px_per_mm`]):
 //!   every button takes a fingertip's touch around it
 //!   ([`crate::ui::Ui::hovering`]), and the dense pages (the lounge, the

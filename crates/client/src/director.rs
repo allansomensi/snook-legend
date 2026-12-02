@@ -238,6 +238,6 @@ fn halton(mut i: u32, base: u32) -> f32 {
 fn lens_point(k: u32, n: u32, turn: u32) -> (f32, f32) {
     const GOLDEN: f32 = 2.399_963_2;
     let r = ((k as f32 + 0.5) / n as f32).sqrt();
-    let a = k as f32 * GOLDEN + turn as f32 * 1.047_197_5 * GOLDEN;
+    let a = k as f32 * GOLDEN + turn as f32 * std::f32::consts::FRAC_PI_3 * GOLDEN;
     (r * a.cos(), r * a.sin())
 }

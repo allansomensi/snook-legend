@@ -77,7 +77,7 @@ const tracks = { a: document.getElementById('va'), b: document.getElementById('v
 const VX = {
   open_hall: 0.45, open_cue: 0.36, build_draw: 1.0, build_strike: 0.55, break_impact: 0.36, break_wide: 0.62,
   draw: 0.38, masse_cue: 0.74, jump: 0.36, long_pot: 0.66, c_pot_loft: 0.6, c_masse_low: 0.45, c_strike: 0.34,
-  c_bank_rail: 0.62, final_roll: 0.42, final_drop: 0.7,
+  c_bank_rail: 0.62, final_roll: 0.52, final_drop: 0.53,
 };
 // …and the shots from straight above are turned a quarter instead: the
 // table is as tall as the picture.
@@ -432,7 +432,7 @@ clip('open_glide', 2.6, 5.2, { from: 0.25 });
 clip('open_top', 5.2, 7.0, { from: 0.5, zoom: [1.06, 1.1] });
 clip('open_cue', 7.0, 8.0, { from: 0.1 });
 tag(W.tag1, 0.9, 3.1, 800);
-tag(W.tag2, 3.3, 5.15, 800);
+tag(W.tag2, 3.3, 5.15, 800, 1040);
 tag(W.tag3, 5.3, 6.95, 800, 1010);
 
 // 8–11.75: the stroke coming, faster and faster.

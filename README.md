@@ -303,6 +303,8 @@ including the Stripe setup for the shop in section 9).
 The staff panel is described in [docs/ADMIN.md](docs/ADMIN.md), the protocol in
 [docs/ONLINE.md](docs/ONLINE.md), and the reviews behind this release in
 [docs/SECURITY.md](docs/SECURITY.md) and [docs/UX.md](docs/UX.md).
+Where the game is published and promoted, the accounts it has and what was
+done so far (in Portuguese): [docs/MARKETING.md](docs/MARKETING.md).
 
 Useful flags (for development):
 

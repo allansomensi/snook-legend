@@ -2414,13 +2414,18 @@ impl Online {
         action
     }
 
+    /// `name` as the lounge shows them now, if they are there.
+    pub fn in_lounge(&self, name: &str) -> Option<&PlayerInfo> {
+        self.players.iter().find(|p| p.username.eq_ignore_ascii_case(name))
+    }
+
     /// What the game knows of `name` for their conversation: as they are
     /// now, whether they are online (a friend's or a player in the lounge
     /// live, else as their conversation last said), when they were last.
     pub fn peer(&self, name: &str) -> crate::dm::Peer {
         let friend =
             self.friends.friends.iter().find(|f| f.player.username.eq_ignore_ascii_case(name));
-        let lounge = self.players.iter().find(|p| p.username.eq_ignore_ascii_case(name));
+        let lounge = self.in_lounge(name);
         let thread = self.dms.threads().iter().find(|t| t.with.eq_ignore_ascii_case(name));
         let snapshot = self.dms.snapshot(name);
         let player = friend
@@ -4802,15 +4807,7 @@ impl Online {
     }
 
     fn status_dot(p: &PlayerInfo, x: f32, y: f32) {
-        let color = match p.status {
-            PlayerStatus::Playing => Color::new(0.9, 0.6, 0.2, 1.0),
-            PlayerStatus::Waiting => Color::new(0.45, 0.7, 1.0, 1.0),
-            PlayerStatus::Available if p.focus => Color::new(0.85, 0.45, 0.45, 1.0),
-            PlayerStatus::Available if p.away => Color::new(0.85, 0.75, 0.3, 1.0),
-            PlayerStatus::Available if p.vs_computer => Color::new(0.75, 0.55, 0.95, 1.0),
-            PlayerStatus::Available => Color::new(0.35, 0.85, 0.45, 1.0),
-        };
-        draw_circle(x, y, 4.5, color);
+        draw_circle(x, y, 4.5, status_color(p));
     }
 
     /// "Play now": one click to be paired with someone of a similar rating.
@@ -5999,6 +5996,34 @@ pub fn dm_button(ui: &mut Ui, r: Rect, unread: u32) -> bool {
         ui.tooltip(t("Messages"), r);
     }
     ui.activated(r, hover)
+}
+
+/// The colour of an online player's dot, the same everywhere (the lounge,
+/// friends, a profile, a conversation): green when free for a game, yellow
+/// when away, orange playing, blue at a table, red in focus mode and violet
+/// playing the computer.
+pub fn status_color(p: &PlayerInfo) -> Color {
+    match p.status {
+        PlayerStatus::Playing => Color::new(0.9, 0.6, 0.2, 1.0),
+        PlayerStatus::Waiting => Color::new(0.45, 0.7, 1.0, 1.0),
+        PlayerStatus::Available if p.focus => Color::new(0.85, 0.45, 0.45, 1.0),
+        PlayerStatus::Available if p.away => Color::new(0.85, 0.75, 0.3, 1.0),
+        PlayerStatus::Available if p.vs_computer => Color::new(0.75, 0.55, 0.95, 1.0),
+        PlayerStatus::Available => Color::new(0.35, 0.85, 0.45, 1.0),
+    }
+}
+
+/// What an online player's dot means, in a word or two ("away", "playing"),
+/// for its tooltip.
+pub fn status_word(p: &PlayerInfo) -> &'static str {
+    match p.status {
+        PlayerStatus::Playing => t("playing"),
+        PlayerStatus::Waiting => t("at a table"),
+        PlayerStatus::Available if p.focus => t("in focus mode"),
+        PlayerStatus::Available if p.away => t("away"),
+        PlayerStatus::Available if p.vs_computer => t("playing the computer"),
+        PlayerStatus::Available => t("online"),
+    }
 }
 
 /// "seen 5 min ago", "seen yesterday"… (friends only).

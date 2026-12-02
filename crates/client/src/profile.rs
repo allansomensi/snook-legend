@@ -1312,6 +1312,12 @@ impl ProfileScreen {
         let name_w = ui.text_size(&player.username, 30.0, true).x;
         let crown_w = if player.vip { 30.0 } else { 0.0 };
         let dot_w = if p.online { 18.0 } else { 0.0 };
+        // The dot as the lounge shows it (yellow when away, orange playing…):
+        // the lounge's word while they are there (it follows them while the
+        // profile is open), else the profile's.
+        let presence = online.in_lounge(&player.username).unwrap_or(player);
+        let (dot_color, dot_word) =
+            (crate::online::status_color(presence), crate::online::status_word(presence));
         if let Some(snook_legend_proto::shop::Look::Frame { a, b, shine }) = framed {
             // The frame from the shop, around the flag, the name, the crown
             // and the online dot.
@@ -1337,7 +1343,11 @@ impl ProfileScreen {
             after += crown_w;
         }
         if p.online {
-            draw_circle(after + 9.0, mid, 5.0, Color::new(0.35, 0.85, 0.45, 1.0));
+            draw_circle(after + 9.0, mid, 5.0, dot_color);
+            let hit = Rect::new(after, mid - 9.0, 18.0, 18.0);
+            if ui.hovering(hit) {
+                ui.tooltip(dot_word, hit);
+            }
         }
         // A rating card for each of the rules, under the name: the one shown
         // (its rank, league and chart) is lit; a click shows the other.

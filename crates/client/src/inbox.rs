@@ -469,13 +469,15 @@ impl InboxScreen {
                 let pic = vec2(row.x + 10.0 + 18.0, mid);
                 crate::avatars::draw(&f.player.avatar, pic, 18.0);
                 if f.online {
-                    crate::dm::presence_dot(pic + vec2(13.0, 13.0));
+                    let color = crate::online::status_color(&f.player);
+                    crate::dm::presence_dot(pic + vec2(13.0, 13.0), color);
                 }
                 let nx = pic.x + 18.0 + 12.0;
                 let room = row.w - (nx - row.x) - 12.0;
                 ui.player_name(&f.player, nx, mid - 17.0, 14.5, room);
                 let (sub, color) = if f.online {
-                    (t("online").to_string(), crate::dm::ONLINE)
+                    let p = &f.player;
+                    (crate::online::status_word(p).to_string(), crate::online::status_color(p))
                 } else if f.last_seen > 0 {
                     (crate::localtime::last_seen(f.last_seen, now), MUTED)
                 } else {
@@ -570,7 +572,7 @@ impl InboxScreen {
             let avatar = peer.player.as_ref().map_or("", |p| p.avatar.as_str());
             crate::avatars::draw(avatar, pic, pic_r);
             if peer.online == Some(true) {
-                crate::dm::presence_dot(pic + vec2(pic_r * 0.72, pic_r * 0.72));
+                crate::dm::presence_dot(pic + vec2(pic_r * 0.72, pic_r * 0.72), peer.dot_color());
             }
             let x = pic.x + pic_r + 12.0;
             // The time on the right (gold with something unread), the count under it.

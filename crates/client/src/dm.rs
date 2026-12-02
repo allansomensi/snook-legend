@@ -137,6 +137,18 @@ pub struct Peer {
     pub can_invite: bool,
 }
 
+impl Peer {
+    /// Their online dot's colour, as in the lounge (yellow when away…).
+    pub fn dot_color(&self) -> Color {
+        self.player.as_ref().map_or(ONLINE, crate::online::status_color)
+    }
+
+    /// What the dot says, in a word ("online", "away", "playing"…).
+    pub fn dot_word(&self) -> &'static str {
+        self.player.as_ref().map_or(t("online"), crate::online::status_word)
+    }
+}
+
 /// What the reader asked for from a conversation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DmAction {
@@ -555,7 +567,7 @@ impl Dms {
         let avatar = peer.player.as_ref().map_or("", |p| p.avatar.as_str());
         crate::avatars::draw(avatar, pic, pic_r);
         if peer.online == Some(true) {
-            presence_dot(pic + vec2(pic_r * 0.72, pic_r * 0.72));
+            presence_dot(pic + vec2(pic_r * 0.72, pic_r * 0.72), peer.dot_color());
         }
         let x = pic.x + pic_r + 12.0;
         let name_w = right - 8.0 - x;
@@ -564,7 +576,7 @@ impl Dms {
             Some((t("typing…").to_string(), GOLD))
         } else {
             match peer.online {
-                Some(true) => Some((t("online").to_string(), ONLINE)),
+                Some(true) => Some((peer.dot_word().to_string(), peer.dot_color())),
                 _ if peer.last_seen > 0 => {
                     Some((crate::localtime::last_seen(peer.last_seen, now()), MUTED))
                 }
@@ -1107,10 +1119,11 @@ fn failed_mark(r: Rect) {
     draw_circle(c.x, c.y + 4.3, 1.2, DARK);
 }
 
-/// The green dot of someone online, ringed by the panel's colour.
-pub fn presence_dot(c: Vec2) {
+/// The dot of someone online (coloured as in the lounge), ringed by the
+/// panel's colour.
+pub fn presence_dot(c: Vec2, color: Color) {
     draw_circle(c.x, c.y, 6.5, Color::new(0.08, 0.05, 0.03, 1.0));
-    draw_circle(c.x, c.y, 4.5, ONLINE);
+    draw_circle(c.x, c.y, 4.5, color);
 }
 
 /// The round gold Send button (a paper plane); pressed and enabled.

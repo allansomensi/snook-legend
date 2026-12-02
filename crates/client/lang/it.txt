@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Cosa cambia tra i due regolamen
 A safety: nothing called. Tap again to call the pocket you aim at.	Difesa: nessuna chiamata. Tocca di nuovo per chiamare la buca a cui miri.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Una difesa non chiama nulla: ciò che entra resta in buca e il turno passa. Per chiamare un'altra buca, toccala sul tavolo.
 offline: tap to connect	offline: tocca per connetterti
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Non si possono inviare link accorciati: {host}
+Links to other sites can't be sent here: {host}	Qui non si possono inviare link ad altri siti: {host}
+Open this link?	Aprire questo link?
+It leads out of the game. Open it only if you trust who sent it.	Porta fuori dal gioco. Aprilo solo se ti fidi di chi l'ha inviato.
+Careful: its address has letters that look like others.	Attenzione: il suo indirizzo ha lettere che somigliano ad altre.

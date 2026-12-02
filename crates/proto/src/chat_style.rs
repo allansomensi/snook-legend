@@ -4,9 +4,10 @@
 //! lines of VIPs, moderators and administrators are styled; anyone else's
 //! read exactly as they were written. Red is the staff's alone.
 //!
-//! Mentions (`@name`) are never styled apart: a name with underscores in
-//! it stays whole. A marker with no partner, or a colour the writer may
-//! not use, is left as it was typed.
+//! Mentions (`@name`) and links (see [`crate::links`]) are never styled
+//! apart: a name or an address with underscores in it stays whole. A
+//! marker with no partner, or a colour the writer may not use, is left as
+//! it was typed.
 
 use serde::{Deserialize, Serialize};
 
@@ -138,8 +139,18 @@ pub fn parse(text: &str, styles: Styles) -> (String, Vec<Run>) {
     let mut i = 0;
     let space_at = |at: usize| text[at..].chars().next().is_none_or(char::is_whitespace);
     let space_before = |at: usize| text[..at].chars().next_back().is_none_or(char::is_whitespace);
+    let links = crate::links::find(text);
     while i < bytes.len() {
         let rest = &text[i..];
+        // A link, whole.
+        if let Some(link) = links.iter().find(|l| l.start == i) {
+            match tokens.last_mut() {
+                Some((Token::Text, _, end)) if *end == i => *end = link.end,
+                _ => tokens.push((Token::Text, i, link.end)),
+            }
+            i = link.end;
+            continue;
+        }
         // A mention, whole.
         if let Some(after) = rest.strip_prefix('@') {
             let name = after.bytes().take_while(|b| b.is_ascii_alphanumeric() || *b == b'_');
@@ -328,8 +339,10 @@ mod tests {
         assert_eq!(plain("2 * 3 * 4", Styles::Vip), "2 * 3 * 4");
         assert_eq!(plain("**open", Styles::Vip), "**open");
         assert_eq!(plain("a ** b", Styles::Vip), "a ** b");
-        // Mentions keep their underscores.
+        // Mentions keep their underscores, and links their markers.
         assert_eq!(plain("hi @ana__b and @c__d", Styles::Vip), "hi @ana__b and @c__d");
+        assert_eq!(plain("see x.com/a__b__c", Styles::Vip), "see x.com/a__b__c");
+        assert_eq!(plain("**snooklegend.app/a_*b*_c**", Styles::Vip), "snooklegend.app/a_*b*_c");
         // Nothing styled: the text exactly.
         assert_eq!(parse("plain [x]", Styles::Staff), ("plain [x]".to_string(), vec![]));
     }

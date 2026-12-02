@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Τι αλλάζει μεταξ�
 A safety: nothing called. Tap again to call the pocket you aim at.	Άμυνα: δεν δηλώθηκε τίποτα. Πάτησε ξανά για να δηλώσεις την τρύπα που σημαδεύεις.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Η άμυνα δεν δηλώνει τίποτα: ό,τι μπει μένει μέσα και η σειρά περνά στον αντίπαλο. Για να δηλώσεις άλλη τρύπα, πάτησέ την στο τραπέζι.
 offline: tap to connect	εκτός σύνδεσης: πάτα για σύνδεση
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Οι συντομευμένοι σύνδεσμοι δεν μπορούν να σταλούν: {host}
+Links to other sites can't be sent here: {host}	Σύνδεσμοι προς άλλους ιστότοπους δεν μπορούν να σταλούν εδώ: {host}
+Open this link?	Άνοιγμα αυτού του συνδέσμου;
+It leads out of the game. Open it only if you trust who sent it.	Οδηγεί έξω από το παιχνίδι. Άνοιξέ τον μόνο αν εμπιστεύεσαι αυτόν που τον έστειλε.
+Careful: its address has letters that look like others.	Προσοχή: η διεύθυνσή του έχει γράμματα που μοιάζουν με άλλα.

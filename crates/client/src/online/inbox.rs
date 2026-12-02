@@ -217,6 +217,12 @@ pub fn refusal_text(refusal: &TextRefusal) -> String {
         TextRefusal::BannedWord { word } => {
             tw("That word isn't allowed here: {word}", &[("word", word)])
         }
+        TextRefusal::Link { host, shortened: true } => {
+            tw("Shortened links can't be sent: {host}", &[("host", host)])
+        }
+        TextRefusal::Link { host, .. } => {
+            tw("Links to other sites can't be sent here: {host}", &[("host", host)])
+        }
         TextRefusal::Other => t("That can't be sent.").to_string(),
     }
 }
@@ -440,9 +446,13 @@ impl Online {
     /// Something the player wrote was turned away: the line leaves the
     /// chat, and a notice says why.
     pub(super) fn text_refused(&mut self, place: TextPlace, refusal: TextRefusal) {
+        // (The line shown is the text without a VIP's markers.)
+        let styles = self.my_styles();
         if place == TextPlace::Chat
             && let Some(text) = self.echoes.pop()
-            && let Some(i) = self.chat.iter().rposition(|l| l.pending && l.text == text)
+            && let Some(i) = self.chat.iter().rposition(|l| {
+                l.pending && l.text == snook_legend_proto::chat_style::plain(&text, styles)
+            })
         {
             self.chat.remove(i);
         }

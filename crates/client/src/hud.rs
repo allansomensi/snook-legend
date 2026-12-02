@@ -1985,7 +1985,12 @@ impl Hud {
                 ui.text_centered(line, log.x + log.w / 2.0, y, 13.0, MUTED, false);
             }
         } else {
-            self.chat_scroll = ui.chat_log(CHAT_LOG, log, lines, me, false, self.chat_scroll).0;
+            let (scroll, act) = ui.chat_log(CHAT_LOG, log, lines, me, false, self.chat_scroll);
+            self.chat_scroll = scroll;
+            // A link (at the table, a player's page opens on the site).
+            if let Some(crate::ui::ChatAction::Link(link)) = act {
+                crate::links::open(&link, false);
+            }
         }
         if watching && !spectators {
             // (A spectator's reactions are in the bar below.)

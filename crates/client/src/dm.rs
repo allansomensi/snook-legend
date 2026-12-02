@@ -162,6 +162,9 @@ struct Item<'a> {
     id: i64,
     mine: bool,
     text: &'a str,
+    /// The links that light (the server says which; see
+    /// [`crate::links`]).
+    links: &'a [String],
     at: i64,
     tick: Option<Tick>,
 }
@@ -180,6 +183,8 @@ struct Bubble {
     item: usize,
     mine: bool,
     lines: Vec<String>,
+    /// Where each line starts in the message (bytes): its links.
+    starts: Vec<usize>,
     /// The bubble's width.
     w: f32,
     /// The first and the last of a group from the same player.
@@ -509,7 +514,9 @@ impl Dms {
         let composer_h = field_h + 24.0;
         let log = Rect::new(r.x, r.y + header_h, r.w, r.h - header_h - composer_h);
         draw_rectangle(log.x, log.y, log.w, log.h, Color::new(0.0, 0.0, 0.0, 0.22));
-        out.extend(self.messages(ui, log, &with, me));
+        let (asked, profile) = self.messages(ui, log, &with, me);
+        out.extend(asked);
+        let action = profile.map_or(action, DmAction::Profile);
         let composer = Rect::new(r.x, log.y + log.h, r.w, composer_h);
         out.extend(self.composer(ui, composer, field_w, field_h, &with, phrases_only));
         (out, action, closed)
@@ -607,8 +614,15 @@ impl Dms {
     }
 
     /// The messages in `log`, newest at the bottom: what to ask the server
-    /// (older messages, the conversation read).
-    fn messages(&mut self, ui: &mut Ui, log: Rect, with: &str, me: &str) -> Vec<ClientMsg> {
+    /// (older messages, the conversation read), and the player whose
+    /// profile a link opens (a player's page of the game's site).
+    fn messages(
+        &mut self,
+        ui: &mut Ui,
+        log: Rect,
+        with: &str,
+        me: &str,
+    ) -> (Vec<ClientMsg>, Option<String>) {
         let mut out = Vec::new();
         let c = self.conversations.get(&key(with));
         let loaded = c.is_some_and(|c| c.loaded);
@@ -616,14 +630,14 @@ impl Dms {
         let empty = c.is_none_or(|c| c.messages.is_empty() && c.pending.is_empty());
         if !loaded && empty {
             crate::online::loading(ui, log);
-            return out;
+            return (out, None);
         }
         if empty {
             let text = tw("No messages with {name} yet. Say hello!", &[("name", &with)]);
             crate::online::empty_state(ui, log, crate::online::Glyph::Chat, &text, None);
-            return out;
+            return (out, None);
         }
-        let Some(c) = self.conversations.get(&key(with)) else { return out };
+        let Some(c) = self.conversations.get(&key(with)) else { return (out, None) };
         let items = items(c, me);
         let inner_w = log.w - 28.0;
         let today = crate::localtime::day_of(now());
@@ -682,6 +696,7 @@ impl Dms {
         let x = log.x + 14.0;
         let mut hint: Option<(String, Rect)> = None;
         let mut retry = None;
+        let mut clicked: Option<String> = None;
         for (y, h, row) in &self.view.layout.rows {
             let y = top + y;
             if !view.visible(y, *h) {
@@ -712,7 +727,10 @@ impl Dms {
                     let Some(item) = items.get(b.item) else { continue };
                     let bx = if b.mine { x + inner_w - b.w } else { x };
                     let r = Rect::new(bx, y, b.w, *h - if b.last { 0.0 } else { 2.0 });
-                    let meta = draw_bubble(ui, b, item, r);
+                    let (meta, link) = draw_bubble(ui, b, item, r);
+                    if link.is_some() {
+                        clicked = link;
+                    }
                     if ui.hovering(meta) {
                         let when = crate::localtime::when_full(item.at, now());
                         let text = match item.tick {
@@ -784,7 +802,7 @@ impl Dms {
         if let Some(local) = retry {
             out.extend(self.retry(with, local));
         }
-        out
+        (out, clicked.and_then(|link| crate::links::open(&link, true)))
     }
 
     /// Sends a message that didn't go again.
@@ -887,13 +905,21 @@ fn items<'a>(c: &'a Conversation, me: &str) -> Vec<Item<'a>> {
         .iter()
         .map(|m| {
             let mine = m.from.eq_ignore_ascii_case(me);
-            Item { id: m.id, mine, text: &m.text, at: m.at, tick: mine.then(|| Tick::of(m)) }
+            Item {
+                id: m.id,
+                mine,
+                text: &m.text,
+                links: &m.links,
+                at: m.at,
+                tick: mine.then(|| Tick::of(m)),
+            }
         })
         .collect();
     out.extend(c.pending.iter().map(|p| Item {
         id: p.local,
         mine: true,
         text: &p.text,
+        links: &[],
         at: p.at,
         tick: Some(if p.failed { Tick::Failed } else { Tick::Sending }),
     }));
@@ -992,6 +1018,7 @@ fn lay_out(ui: &Ui, items: &[Item], width: f32, unread: u32) -> Layout {
             Row::Bubble(Bubble {
                 item: k,
                 mine: item.mine,
+                starts: starts(text, &lines),
                 lines,
                 w: w.max(54.0),
                 first,
@@ -1006,6 +1033,20 @@ fn lay_out(ui: &Ui, items: &[Item], width: f32, unread: u32) -> Layout {
     Layout { key: None, rows, height: y, first_id }
 }
 
+/// Where each of `lines` (`text` wrapped) starts in it.
+fn starts(text: &str, lines: &[String]) -> Vec<usize> {
+    let mut from = 0;
+    lines
+        .iter()
+        .map(|l| {
+            let start =
+                text.get(from..).and_then(|t| t.find(l.as_str())).map_or(from, |i| from + i);
+            from = start + l.len();
+            start
+        })
+        .collect()
+}
+
 /// The day between messages: a small pill in the middle.
 fn day_pill(ui: &Ui, label: &str, cx: f32, y: f32) {
     let w = ui.text_size(label, 11.5, true).x + 20.0;
@@ -1016,9 +1057,11 @@ fn day_pill(ui: &Ui, label: &str, cx: f32, y: f32) {
 }
 
 /// A message's bubble in `r` (its time, and its ticks when this player's).
-/// Returns where its time is (a hint there says more).
-fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect) -> Rect {
+/// Returns where its time is (a hint there says more), and the link
+/// clicked.
+fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect) -> (Rect, Option<String>) {
     let failed = item.tick == Some(Tick::Failed);
+    let mut clicked = None;
     let opacity = crate::paint::opacity();
     if item.tick == Some(Tick::Sending) {
         crate::paint::set_opacity(opacity * 0.75);
@@ -1061,9 +1104,15 @@ fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect) -> Rect {
         if failed {
             rrect_lines(r, radius, 1.2, Color::new(ALERT.r, ALERT.g, ALERT.b, 0.7));
         }
+        let text = shown(item.text);
+        let links = crate::ui::link_spans(text, item.links);
         let mut y = r.y + PAD_Y;
-        for line in &b.lines {
-            ui.text(line, r.x + PAD_X, y, SIZE, CREAM, false);
+        for (k, line) in b.lines.iter().enumerate() {
+            let start = b.starts.get(k).copied().unwrap_or(0);
+            let at = vec2(r.x + PAD_X, y);
+            if let Some(l) = ui.linked_row(text, line, start, &links, at, SIZE, CREAM) {
+                clicked = Some(l);
+            }
             y += LINE;
         }
     }
@@ -1073,7 +1122,7 @@ fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect) -> Rect {
         draw_tick(tick, at);
     }
     crate::paint::set_opacity(opacity);
-    meta
+    (meta, clicked)
 }
 
 /// The ticks of a message of this player's, 13 units wide from `at` (the
@@ -1283,6 +1332,7 @@ mod tests {
             at: id,
             read: false,
             delivered: false,
+            links: Vec::new(),
         }
     }
 

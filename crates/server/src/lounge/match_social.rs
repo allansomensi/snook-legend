@@ -177,6 +177,7 @@ impl Lounge {
         let s = &self.sessions[k];
         let line = ChatLine {
             from: s.user.username.clone(),
+            links: super::moderation::line_links(&text, s.styles()),
             text,
             at: now(),
             kind: ChatKind::Player,

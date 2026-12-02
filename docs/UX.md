@@ -360,6 +360,16 @@ Screens for these: `dm`, `inbox`, `inbox-notes`, `inbox-achievement`,
 (`SNOOK_LEGEND_CLOCK_LEFT`), `auctions`, `credits`,
 `profile-analysis-pitch` (`SNOOK_LEGEND_PITCH`).
 
+## Links in the chats (0.14.3)
+
+| Where | Before | Now |
+|---|---|---|
+| Every chat (the lounge's, a game's, a conversation) | A link was text: copied by hand, letter by letter (no chat line can be selected). | The links the server allows are blue and underlined (brighter under the pointer, a hand over them); a click opens one. The game's own site opens at once, a player's page as their profile. Another site asks first: its name large, the whole address under it, a warning in red when it has letters of other alphabets, and Copy ("Copied." for a moment), Cancel, Open. Esc, Back or a click outside closes it. A link cut by the end of a row is lit on both and opens whole. |
+| Writing a link that can't go | Nothing to say it. | The line is turned away with which site and why ("Links to other sites can't be sent here: …", "Shortened links can't be sent: …"), as a banned word is. |
+
+Screens for these: `lounge-players` (a link in the chat), `dm` (links
+between adult friends), `link-question` (`SNOOK_LEGEND_LINK`).
+
 ## Still to do
 
 - Arabic is shaped and ordered right, but laid out left to right (labels

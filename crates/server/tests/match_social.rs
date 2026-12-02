@@ -320,6 +320,66 @@ async fn minors_write_to_friends_only() {
     kid.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
 }
 
+/// Other sites' links go between adult friends only, lit; to anyone else
+/// (a minor friend, an adult who isn't a friend) only the game's own, and
+/// shorteners to no one.
+#[tokio::test]
+async fn links_go_between_adult_friends() {
+    use snook_legend_proto::moderation::TextRefusal;
+    let (url, _) = start().await;
+    let (mut ana, _) = Client::register(&url, "ana").await;
+    let (mut bob, _) = Client::register(&url, "bob").await;
+    let refused = |m: &ServerMsg| matches!(m, ServerMsg::TextRefused { .. });
+    let link = |host: &str, shortened| TextRefusal::Link { host: host.into(), shortened };
+    // Not friends yet: the game's own only.
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "youtube.com/watch?v=x".into() }).await;
+    let ServerMsg::TextRefused { refusal, .. } = ana.expect("refused", refused).await else {
+        unreachable!()
+    };
+    assert_eq!(refusal, link("youtube.com", false));
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "snooklegend.app/ranking".into() }).await;
+    let ServerMsg::Dm { message } = ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
+    else {
+        unreachable!()
+    };
+    assert_eq!(message.links, ["snooklegend.app/ranking"]);
+    // Friends: other sites' go, lit for both; a shortener doesn't.
+    befriend(&mut ana, &mut bob, "ana", "bob").await;
+    let text = "look https://youtube.com/watch?v=x and snooklegend.app";
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: text.into() }).await;
+    let ServerMsg::Dm { message } =
+        bob.expect("got", |m| matches!(m, ServerMsg::Dm { message } if message.text == text)).await
+    else {
+        unreachable!()
+    };
+    assert_eq!(message.links, ["https://youtube.com/watch?v=x", "snooklegend.app"]);
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "bit.ly/x".into() }).await;
+    let ServerMsg::TextRefused { refusal, .. } = ana.expect("refused", refused).await else {
+        unreachable!()
+    };
+    assert_eq!(refusal, link("bit.ly", true));
+    // The conversation's history lights them too.
+    bob.send(ClientMsg::DmHistory { with: "ana".into(), before: None }).await;
+    let ServerMsg::DmHistory { messages, .. } =
+        bob.expect("history", |m| matches!(m, ServerMsg::DmHistory { .. })).await
+    else {
+        unreachable!()
+    };
+    assert_eq!(messages.last().map(|m| m.links.len()), Some(2));
+    // A minor friend: the game's own only, either way.
+    let (mut kid, _) = Client::register_as(&url, "kid", Some(true)).await;
+    kid.send(ClientMsg::AllowChat { allowed: true, phrases_only: Some(false) }).await;
+    kid.expect("age", |m| matches!(m, ServerMsg::Age { .. })).await;
+    befriend(&mut ana, &mut kid, "ana", "kid").await;
+    for (from, to) in [(&mut ana, "kid"), (&mut kid, "ana")] {
+        from.send(ClientMsg::DmSend { to: to.into(), text: "site.com".into() }).await;
+        let ServerMsg::TextRefused { refusal, .. } = from.expect("refused", refused).await else {
+            unreachable!()
+        };
+        assert_eq!(refusal, link("site.com", false));
+    }
+}
+
 /// A 0.11 game (protocol 24) has no direct messages: it isn't sent them
 /// (they wait for when the player updates).
 #[tokio::test]

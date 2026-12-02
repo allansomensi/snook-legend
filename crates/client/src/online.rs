@@ -4037,6 +4037,12 @@ impl Online {
                 Some(crate::ui::ChatAction::Profile(name)) => {
                     action = OnlineAction::Profile(name);
                 }
+                Some(crate::ui::ChatAction::Link(link)) => {
+                    // A player's page of the game's site: their profile.
+                    if let Some(name) = crate::links::open(&link, true) {
+                        action = OnlineAction::Profile(name);
+                    }
+                }
                 Some(crate::ui::ChatAction::Vote { id, option }) => {
                     // Ticked at once; the counts come from the server.
                     if let Some(p) =

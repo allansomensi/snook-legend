@@ -83,6 +83,13 @@ SCREENS = {
     "inbox-notes": (["--screen", "inbox"], {"SNOOK_LEGEND_INBOX": "notes"}, True, 200),
     "inbox-achievement": (["--screen", "inbox"], {"SNOOK_LEGEND_INBOX": "achievement"}, True, 200),
     "dm": (["--screen", "dm:Bruno"], {"SNOOK_LEGEND_OPEN": "dm:Bruno"}, True, 220),
+    # The question before a link to another site opens (over a conversation).
+    "link-question": (
+        ["--screen", "dm:Bruno"],
+        {"SNOOK_LEGEND_OPEN": "dm:Bruno", "SNOOK_LEGEND_LINK": "youtube.com/watch?v=trickshot8"},
+        True,
+        220,
+    ),
     "ranking": (["--screen", "ranking"], {}, True, 200),
     "ranking-friends": (["--screen", "ranking-friends"], {}, True, 200),
     "ranking-country": (["--screen", "ranking-country"], {}, True, 200),

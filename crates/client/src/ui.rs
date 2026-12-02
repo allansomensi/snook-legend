@@ -25,6 +25,8 @@ pub const BORDER: Color = Color::new(0.30, 0.215, 0.135, 1.0);
 pub const HAIRLINE: Color = Color::new(1.0, 0.86, 0.6, 0.13);
 pub const ALERT: Color = Color::new(1.0, 0.56, 0.44, 1.0);
 pub const GREEN: Color = Color::new(0.12, 0.45, 0.25, 1.0);
+/// A link in a chat (underlined too, so it isn't told by its colour alone).
+pub const LINK: Color = Color::new(0.47, 0.74, 1.0, 1.0);
 
 /// A row of [`Ui::chat_log`]: the author's name (on a message's first
 /// row), the text, where it starts, the line it belongs to, whether it is
@@ -104,6 +106,9 @@ pub struct FeedLine {
     pub runs: Vec<snook_legend_proto::chat_style::Run>,
     /// A poll: its text is the question.
     pub poll: Option<PollView>,
+    /// The links of its text that light and open (as written; see
+    /// [`snook_legend_proto::links`]): the server says which.
+    pub links: Vec<String>,
 }
 
 /// A poll in a chat log, as this player sees it.
@@ -125,38 +130,113 @@ pub enum ChatAction {
     Pin { id: u64 },
     /// Open the profile of a player a line mentions.
     Profile(String),
+    /// Open a link of a line (see [`crate::links::open`]).
+    Link(String),
     /// Vote in poll `id` (none: take the vote back).
     Vote { id: u64, option: Option<u8> },
     /// Close poll `id` (its author, the staff).
     ClosePoll { id: u64 },
 }
 
-/// A row of a styled chat line cut into what is drawn one way: (text, its
-/// style, mentioned). `start`: where the row starts in the line's text.
+/// What a piece of a chat line is: its words, a player it mentions (lit,
+/// a click opens their profile) or a link (lit, a click opens it).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum Mark {
+    Plain,
+    Mention,
+    Link(String),
+}
+
+/// A link of a chat line: where it is in the line's text (bytes), and as
+/// written.
+pub type LinkSpan = (usize, usize, String);
+
+/// The links of `text` that light (those the server named in `links`; see
+/// [`snook_legend_proto::links`]), and where they are in it.
+pub fn link_spans(text: &str, links: &[String]) -> Vec<LinkSpan> {
+    if links.is_empty() {
+        return Vec::new();
+    }
+    snook_legend_proto::links::find(text)
+        .into_iter()
+        .filter_map(|l| {
+            let written = l.text(text);
+            links.iter().any(|x| x == written).then(|| (l.start, l.end, written.to_string()))
+        })
+        .collect()
+}
+
+/// A row of a line (`row`, from `start` in the line's `text`) cut where it
+/// mentions players or has links (a link cut by the end of a row goes on
+/// on the next, the whole of it opening from either).
+pub(crate) fn marked_spans(
+    text: &str,
+    row: &str,
+    start: usize,
+    mentions: &[String],
+    links: &[LinkSpan],
+) -> Vec<(String, Mark)> {
+    let plain = |out: &mut Vec<(String, Mark)>, s: &str| {
+        for (span, m) in mention_spans(s, mentions) {
+            out.push((span, if m { Mark::Mention } else { Mark::Plain }));
+        }
+    };
+    let mut out = Vec::new();
+    let end = start + row.len();
+    // (A row that is not where it says in the line: its words alone.)
+    if links.is_empty() || text.get(start..end) != Some(row) {
+        plain(&mut out, row);
+        return out;
+    }
+    let mut at = start;
+    for (a, b, link) in links.iter().filter(|(a, b, _)| *b > start && *a < end) {
+        let (a, b) = ((*a).max(at), (*b).min(end));
+        if a > at {
+            plain(&mut out, &text[at..a]);
+        }
+        if b > a {
+            out.push((text[a..b].to_string(), Mark::Link(link.clone())));
+        }
+        at = at.max(b);
+    }
+    if at < end {
+        plain(&mut out, &text[at..end]);
+    }
+    out
+}
+
+/// A row of a chat line cut into what is drawn one way: (text, its style,
+/// what it is). `start`: where the row starts in the line's `text`.
 fn styled_pieces(
     text: &str,
+    row: &str,
     start: usize,
     runs: &[snook_legend_proto::chat_style::Run],
     mentions: &[String],
-) -> Vec<(String, snook_legend_proto::chat_style::Style, bool)> {
+    links: &[LinkSpan],
+) -> Vec<(String, snook_legend_proto::chat_style::Style, Mark)> {
     let mut out = Vec::new();
     let mut at = start;
-    for (span, mention) in mention_spans(text, mentions) {
+    for (span, mark) in marked_spans(text, row, start, mentions, links) {
         let end = at + span.len();
         let mut cut = at;
         // Cut where the runs change (within the span).
         for r in runs.iter().filter(|r| r.end > at && r.start < end) {
             let (a, b) = (r.start.max(at), r.end.min(end));
-            if a > cut {
-                out.push((span[cut - at..a - at].to_string(), Default::default(), mention));
+            if a > cut
+                && let Some(piece) = span.get(cut - at..a - at)
+            {
+                out.push((piece.to_string(), Default::default(), mark.clone()));
             }
             if let Some(piece) = span.get(a - at..b - at) {
-                out.push((piece.to_string(), r.style, mention));
+                out.push((piece.to_string(), r.style, mark.clone()));
             }
             cut = b;
         }
-        if cut < end {
-            out.push((span[cut - at..].to_string(), Default::default(), mention));
+        if cut < end
+            && let Some(piece) = span.get(cut - at..)
+        {
+            out.push((piece.to_string(), Default::default(), mark));
         }
         at = end;
     }
@@ -224,6 +304,12 @@ pub fn mention_spans(text: &str, mentions: &[String]) -> Vec<(String, bool)> {
         }
     }
     merged
+}
+
+/// What goes before a centred notice of a chat log (a star before the
+/// staff's announcements).
+fn notice_prefix(kind: FeedKind) -> &'static str {
+    if kind == FeedKind::Announcement { "★ " } else { "" }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -1040,24 +1126,31 @@ impl Ui {
 
     /// A row of a styled chat line (see [`styled_pieces`]): bold, italic
     /// (slanted), underlined, struck through, coloured; the mentions in
-    /// gold, and a click on one gives that player's name.
+    /// gold (a click gives that player's profile), the links in blue and
+    /// underlined (a click gives the link).
     fn styled_row(
-        &mut self,
-        pieces: &[(String, snook_legend_proto::chat_style::Style, bool)],
+        &self,
+        pieces: &[(String, snook_legend_proto::chat_style::Style, Mark)],
         at: Vec2,
         size: f32,
         color: Color,
         pending: bool,
-    ) -> Option<String> {
+    ) -> Option<ChatAction> {
         use snook_legend_proto::chat_style::Ink;
         let mut clicked = None;
         let mut x = at.x;
         let fade = |c: Color| if pending { Color::new(c.r, c.g, c.b, c.a * 0.5) } else { c };
-        for (text, style, mention) in pieces {
-            let bold = style.bold || *mention;
+        for (text, style, mark) in pieces {
+            let mention = *mark == Mark::Mention;
+            let link = matches!(mark, Mark::Link(_));
+            let bold = style.bold || mention;
             let w = self.text_size(text, size, bold).x;
-            let base =
-                if *mention { GOLD } else { style.ink.map_or(color, |ink| ink_color(ink, x)) };
+            let base = match mark {
+                Mark::Mention => GOLD,
+                Mark::Link(_) => LINK,
+                Mark::Plain => style.ink.map_or(color, |ink| ink_color(ink, x)),
+            };
+            let plain = *mark == Mark::Plain;
             // Italic: the letters slanted about their baseline.
             let base_y = at.y + size * 0.8;
             if style.italic {
@@ -1070,7 +1163,7 @@ impl Ui {
                     );
                 unsafe { get_internal_gl() }.quad_gl.push_model_matrix(m);
             }
-            if style.ink == Some(Ink::Secret) && !*mention {
+            if style.ink == Some(Ink::Secret) && plain {
                 // Letter by letter, each its own hue.
                 let mut cx = x;
                 for ch in text.chars() {
@@ -1084,27 +1177,62 @@ impl Ui {
             if style.italic {
                 unsafe { get_internal_gl() }.quad_gl.pop_model_matrix();
             }
-            let line =
-                fade(if style.ink == Some(Ink::Secret) { ink_color(Ink::Secret, x) } else { base });
-            if style.underline {
+            let line = fade(if style.ink == Some(Ink::Secret) && plain {
+                ink_color(Ink::Secret, x)
+            } else {
+                base
+            });
+            if style.underline && !link {
                 draw_line(x, base_y + 2.0, x + w, base_y + 2.0, 1.0, line);
             }
             if style.strike {
                 let my = at.y + size * 0.52;
                 draw_line(x, my, x + w, my, 1.2, line);
             }
-            if *mention {
+            if !plain {
                 let hit = Rect::new(x, at.y - 1.0, w, size + 4.0);
-                if self.hovering(hit) {
+                let hover = self.hovering(hit);
+                if link {
+                    // Always underlined; brighter under the pointer.
+                    let a = if hover { 1.0 } else { 0.55 };
+                    draw_line(x, base_y + 2.5, x + w, base_y + 2.5, 1.0, fade(Color { a, ..LINK }));
+                } else if hover {
                     draw_line(x, base_y + 3.0, x + w, base_y + 3.0, 1.0, GOLD);
-                    if self.clicked(hit) {
-                        clicked = Some(text.trim_start_matches('@').to_string());
-                    }
+                }
+                if hover && self.clicked(hit) {
+                    clicked = match mark {
+                        Mark::Link(l) => Some(ChatAction::Link(l.clone())),
+                        _ => Some(ChatAction::Profile(text.trim_start_matches('@').to_string())),
+                    };
                 }
             }
             x += w;
         }
         clicked
+    }
+
+    /// A row of plain text (`row`, from `start` in its line's `text`) with
+    /// the line's `links` lit (see [`link_spans`]): the link clicked.
+    #[allow(clippy::too_many_arguments)]
+    pub fn linked_row(
+        &self,
+        text: &str,
+        row: &str,
+        start: usize,
+        links: &[LinkSpan],
+        at: Vec2,
+        size: f32,
+        color: Color,
+    ) -> Option<String> {
+        if links.is_empty() {
+            self.text(row, at.x, at.y, size, color, false);
+            return None;
+        }
+        let pieces = styled_pieces(text, row, start, &[], &[], links);
+        match self.styled_row(&pieces, at, size, color, false) {
+            Some(ChatAction::Link(l)) => Some(l),
+            _ => None,
+        }
     }
 
     fn draw_text_raw(&self, text: &str, x: f32, y: f32, size: f32, color: Color, bold: bool) {
@@ -2431,14 +2559,17 @@ impl Ui {
                     }
                 }
                 _ => {
-                    let prefix = if l.kind == FeedKind::Announcement { "★ " } else { "" };
-                    let text = format!("{prefix}{text}");
+                    let text = format!("{}{text}", notice_prefix(l.kind));
                     let room = (inner.w - 24.0).max(60.0);
+                    let mut from = 0;
                     for (k, w) in self.wrap(&text, room, NOTE).into_iter().enumerate() {
+                        let start =
+                            text.get(from..).and_then(|t| t.find(&w)).map_or(from, |i| from + i);
+                        from = start + w.len();
                         block.push(LogRow {
                             name: None,
                             text: w,
-                            start: 0,
+                            start,
                             option: None,
                             poll_end: false,
                             indent: 0.0,
@@ -2694,14 +2825,22 @@ impl Ui {
                     FeedKind::Alert => Color::new(0.86, 0.66, 0.56, 0.85),
                     _ => Color::new(0.68, 0.63, 0.56, 0.8),
                 };
-                self.text_centered(
-                    &row.text,
-                    inner.x + inner.w / 2.0,
-                    y + (SIZE - NOTE) * 0.5 + 1.0,
-                    NOTE,
-                    color,
-                    false,
-                );
+                let cx = inner.x + inner.w / 2.0;
+                let ty = y + (SIZE - NOTE) * 0.5 + 1.0;
+                // (The staff's announcements may have links.)
+                let full = format!("{}{}", notice_prefix(line.kind), line.text);
+                let links = link_spans(&full, &line.links);
+                if links.is_empty() {
+                    self.text_centered(&row.text, cx, ty, NOTE, color, false);
+                } else {
+                    let w = self.text_size(&row.text, NOTE, false).x;
+                    let at = vec2(cx - w / 2.0, ty);
+                    if let Some(l) =
+                        self.linked_row(&full, &row.text, row.start, &links, at, NOTE, color)
+                    {
+                        action = Some(ChatAction::Link(l));
+                    }
+                }
                 continue;
             }
             if let Some((name, color)) = &row.name {
@@ -2721,15 +2860,8 @@ impl Ui {
             }
             let color = if deleted { Color::new(0.62, 0.56, 0.5, 0.8) } else { CREAM };
             let size = if deleted { 13.0 } else { SIZE };
-            if !line.runs.is_empty() && !deleted {
-                // A VIP's or the staff's styles (the players it mentions
-                // in gold all the same).
-                let at = vec2(inner.x + row.indent, y + (SIZE - size) * 0.5);
-                let pieces = styled_pieces(&row.text, row.start, &line.runs, &line.mentions);
-                if let Some(name) = self.styled_row(&pieces, at, size, color, pending) {
-                    action = Some(ChatAction::Profile(name));
-                }
-            } else if line.mentions.is_empty() || deleted {
+            let links = if deleted { Vec::new() } else { link_spans(&line.text, &line.links) };
+            if deleted || (line.runs.is_empty() && line.mentions.is_empty() && links.is_empty()) {
                 self.text(
                     &row.text,
                     inner.x + row.indent,
@@ -2739,21 +2871,20 @@ impl Ui {
                     false,
                 );
             } else {
-                // The players it mentions in gold; a click opens a profile.
-                let mut x = inner.x + row.indent;
-                for (span, mention) in mention_spans(&row.text, &line.mentions) {
-                    let w = self.text_size(&span, size, mention).x;
-                    let c = if mention { GOLD } else { color };
-                    self.text(&span, x, y + (SIZE - size) * 0.5, size, soft(c), mention);
-                    let hit = Rect::new(x, y - 1.0, w, LINE);
-                    if mention && self.hovering(hit) {
-                        draw_line(x, y + SIZE + 1.0, x + w, y + SIZE + 1.0, 1.0, GOLD);
-                        if self.clicked(hit) {
-                            let name = span.trim_start_matches('@').to_string();
-                            action = Some(ChatAction::Profile(name));
-                        }
-                    }
-                    x += w;
+                // A VIP's or the staff's styles, the players it mentions in
+                // gold (a click opens a profile), its links (a click opens
+                // one).
+                let at = vec2(inner.x + row.indent, y + (SIZE - size) * 0.5);
+                let pieces = styled_pieces(
+                    &line.text,
+                    &row.text,
+                    row.start,
+                    &line.runs,
+                    &line.mentions,
+                    &links,
+                );
+                if let Some(a) = self.styled_row(&pieces, at, size, color, pending) {
+                    action = Some(a);
                 }
             }
             // Delete buttons on the hovered message's first row on screen.
@@ -3681,6 +3812,57 @@ pub fn break_points(text: &str) -> Vec<(&str, bool)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Only the links the server named light, and a link cut by the end of
+    /// a row is lit on both, opening the whole of it.
+    #[test]
+    fn links_light_across_rows() {
+        let text = "see snooklegend.app/player/ana and x.com @bob";
+        let links = link_spans(text, &["snooklegend.app/player/ana".to_string()]);
+        assert_eq!(links, vec![(4, 30, "snooklegend.app/player/ana".to_string())]);
+        let link = Mark::Link("snooklegend.app/player/ana".into());
+        // Wrapped after "snooklegend.app/": two rows.
+        let (a, b) = (&text[..20], &text[20..]);
+        assert_eq!(
+            marked_spans(text, a, 0, &[], &links),
+            vec![("see ".into(), Mark::Plain), ("snooklegend.app/".into(), link.clone())]
+        );
+        assert_eq!(
+            marked_spans(text, b, 20, &["bob".into()], &links),
+            vec![
+                ("player/ana".into(), link),
+                (" and x.com ".into(), Mark::Plain),
+                ("@bob".into(), Mark::Mention),
+            ]
+        );
+        // A row not where it says: its words alone.
+        assert_eq!(
+            marked_spans(text, "elsewhere", 3, &[], &links),
+            vec![("elsewhere".into(), Mark::Plain)]
+        );
+        assert!(link_spans(text, &[]).is_empty());
+    }
+
+    /// A styled line's runs cut its links too (each piece keeps its link).
+    #[test]
+    fn styled_links_keep_their_link() {
+        use snook_legend_proto::chat_style::{Run, Style};
+        let text = "go snooklegend.app now";
+        let links = link_spans(text, &["snooklegend.app".to_string()]);
+        let bold = Style { bold: true, ..Default::default() };
+        let runs = [Run { start: 0, end: 7, style: bold }];
+        let pieces = styled_pieces(text, text, 0, &runs, &[], &links);
+        let link = Mark::Link("snooklegend.app".into());
+        assert_eq!(
+            pieces,
+            vec![
+                ("go ".into(), bold, Mark::Plain),
+                ("snoo".into(), bold, link.clone()),
+                ("klegend.app".into(), Style::default(), link),
+                (" now".into(), Style::default(), Mark::Plain),
+            ]
+        );
+    }
 
     /// A fingertip goes to the nearest target: 0 inside one, else how far
     /// out (straight off a side, or to a corner).

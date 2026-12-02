@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Perbedaan antaraturan: ketuk un
 A safety: nothing called. Tap again to call the pocket you aim at.	Safety: tidak ada lubang dipilih. Ketuk lagi untuk memilih lubang yang kamu bidik.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Safety tidak memilih lubang: bola apa pun yang masuk tetap di dalam, dan giliran berpindah. Untuk memilih lubang lain, ketuk lubang itu di meja.
 offline: tap to connect	offline: ketuk untuk terhubung
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Tautan yang dipendekkan tidak bisa dikirim: {host}
+Links to other sites can't be sent here: {host}	Tautan ke situs lain tidak bisa dikirim di sini: {host}
+Open this link?	Buka tautan ini?
+It leads out of the game. Open it only if you trust who sent it.	Tautan ini membawamu keluar dari game. Buka hanya jika kamu memercayai pengirimnya.
+Careful: its address has letters that look like others.	Hati-hati: alamatnya punya huruf yang mirip huruf lain.

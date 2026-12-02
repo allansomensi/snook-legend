@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Vad som skiljer reglerna: tryck
 A safety: nothing called. Tap again to call the pocket you aim at.	En safety: inget anmält. Tryck igen för att anmäla hålet du siktar på.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	En safety anmäler inget: det som går i stannar nere, och turen går över. Tryck på ett annat hål på bordet för att anmäla det.
 offline: tap to connect	offline: tryck för att ansluta
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Förkortade länkar kan inte skickas: {host}
+Links to other sites can't be sent here: {host}	Länkar till andra webbplatser kan inte skickas här: {host}
+Open this link?	Öppna den här länken?
+It leads out of the game. Open it only if you trust who sent it.	Den leder ut ur spelet. Öppna den bara om du litar på den som skickade den.
+Careful: its address has letters that look like others.	Se upp: adressen har bokstäver som liknar andra.

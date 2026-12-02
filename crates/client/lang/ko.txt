@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	규칙별 차이: 탭해서 읽
 A safety: nothing called. Tap again to call the pocket you aim at.	세이프티: 지정 없음. 다시 탭하면 조준한 포켓을 지정해요.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	세이프티는 아무것도 지정하지 않아요. 들어간 공은 그대로 두고 차례가 넘어가요. 다른 포켓을 지정하려면 테이블에서 탭하세요.
 offline: tap to connect	오프라인: 탭해서 연결
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	단축 링크는 보낼 수 없어요: {host}
+Links to other sites can't be sent here: {host}	여기서는 다른 사이트 링크를 보낼 수 없어요: {host}
+Open this link?	이 링크를 열까요?
+It leads out of the game. Open it only if you trust who sent it.	게임 밖으로 나가요. 보낸 사람을 믿을 수 있을 때만 여세요.
+Careful: its address has letters that look like others.	주의: 주소에 다른 글자와 비슷해 보이는 글자가 있어요.

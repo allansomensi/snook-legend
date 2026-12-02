@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Чем отличаются п�
 A safety: nothing called. Tap again to call the pocket you aim at.	Отыгрыш: ничего не заказано. Нажмите ещё раз, чтобы заказать лузу по прицелу.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Отыгрыш ничего не заказывает: всё забитое остаётся в лузах, а ход переходит к сопернику. Чтобы заказать другую лузу, нажмите на неё на столе.
 offline: tap to connect	не в сети: нажмите, чтобы подключиться
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Сокращённые ссылки отправлять нельзя: {host}
+Links to other sites can't be sent here: {host}	Ссылки на другие сайты здесь отправлять нельзя: {host}
+Open this link?	Открыть эту ссылку?
+It leads out of the game. Open it only if you trust who sent it.	Она ведёт за пределы игры. Открывайте, только если доверяете отправителю.
+Careful: its address has letters that look like others.	Осторожно: в адресе есть буквы, похожие на другие.

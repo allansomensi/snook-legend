@@ -54,6 +54,11 @@ pub struct DirectMessage {
     /// signed in since (false from servers before protocol 26).
     #[serde(default)]
     pub delivered: bool,
+    /// The links of its text a game lights and opens (see
+    /// [`crate::links`]): the game's own, and other sites' between adult
+    /// friends. Filled in by the server; older servers send none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<String>,
 }
 
 /// A conversation, as the list of conversations shows it.

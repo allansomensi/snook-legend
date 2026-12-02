@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Mi a különbség a szabályok 
 A safety: nothing called. Tap again to call the pocket you aim at.	Biztonsági lökés: nincs bemondás. Koppints újra, hogy bemondd a lyukat, amelyre célzol.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	A biztonsági lökés nem mond be semmit: ami beesik, bent marad, és a kör átszáll az ellenfélre. Másik lyuk bemondásához koppints rá az asztalon.
 offline: tap to connect	offline: koppints a csatlakozáshoz
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Rövidített linkeket nem lehet küldeni: {host}
+Links to other sites can't be sent here: {host}	Más oldalakra mutató linkeket itt nem lehet küldeni: {host}
+Open this link?	Megnyitod ezt a linket?
+It leads out of the game. Open it only if you trust who sent it.	A játékon kívülre visz. Csak akkor nyisd meg, ha megbízol abban, aki küldte.
+Careful: its address has letters that look like others.	Vigyázz: a címben más betűkre hasonlító betűk vannak.

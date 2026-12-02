@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Co se mezi pravidly mění: kle
 A safety: nothing called. Tap again to call the pocket you aim at.	Safety: nic ohlášeno. Dalším klepnutím ohlásíš díru, na kterou míříš.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Safety nic nehlásí: co spadne, zůstane v díře, a tah přechází na soupeře. Jinou díru ohlásíš klepnutím na ni na stole.
 offline: tap to connect	offline: klepni pro připojení
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Zkrácené odkazy nelze posílat: {host}
+Links to other sites can't be sent here: {host}	Odkazy na jiné weby sem nelze posílat: {host}
+Open this link?	Otevřít tento odkaz?
+It leads out of the game. Open it only if you trust who sent it.	Vede mimo hru. Otevři ho, jen pokud věříš tomu, kdo ho poslal.
+Careful: its address has letters that look like others.	Pozor: adresa obsahuje písmena, která vypadají jako jiná.

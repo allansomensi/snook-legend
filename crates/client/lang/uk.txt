@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Що змінюється мі�
 A safety: nothing called. Tap again to call the pocket you aim at.	Відіграш: нічого не замовлено. Торкніться ще раз, щоб замовити лузу, у яку цілитеся.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Відіграш нічого не замовляє: усе, що зайде, лишається в лузах, а хід переходить до суперника. Щоб замовити іншу лузу, торкніться її на столі.
 offline: tap to connect	не в мережі: торкніться, щоб під’єднатися
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Скорочені посилання надсилати не можна: {host}
+Links to other sites can't be sent here: {host}	Посилання на інші сайти тут надсилати не можна: {host}
+Open this link?	Відкрити це посилання?
+It leads out of the game. Open it only if you trust who sent it.	Воно веде за межі гри. Відкривайте, лише якщо довіряєте відправникові.
+Careful: its address has letters that look like others.	Обережно: в адресі є літери, схожі на інші.

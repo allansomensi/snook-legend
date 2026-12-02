@@ -26,6 +26,7 @@ pub mod feats;
 pub mod ghost;
 pub mod inbox;
 pub mod ladder;
+pub mod links;
 pub mod missions;
 pub mod moderation;
 pub mod ops;
@@ -831,6 +832,11 @@ pub struct ChatLine {
     /// A poll (the text is its question): its options and votes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub poll: Option<Poll>,
+    /// The links of its text a game lights and opens (as written, in the
+    /// text without its styles; see [`links`]): the game's own, and any the
+    /// staff write. Filled in by the server; older servers send none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<String>,
 }
 
 /// A poll in the lounge chat ([`ClientMsg::CreatePoll`]): its options and

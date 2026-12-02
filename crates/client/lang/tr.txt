@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Kurallar arasında neler deği�
 A safety: nothing called. Tap again to call the pocket you aim at.	Savunma: cep söylenmedi. Nişan aldığın cebi söylemek için tekrar dokun.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Savunma vuruşunda cep söylenmez: giren top içeride kalır ve sıra rakibe geçer. Başka bir cep söylemek için masada ona dokun.
 offline: tap to connect	çevrimdışı: bağlanmak için dokun
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Kısaltılmış bağlantılar gönderilemez: {host}
+Links to other sites can't be sent here: {host}	Başka sitelere bağlantılar buraya gönderilemez: {host}
+Open this link?	Bu bağlantı açılsın mı?
+It leads out of the game. Open it only if you trust who sent it.	Oyunun dışına götürür. Yalnızca gönderene güveniyorsan aç.
+Careful: its address has letters that look like others.	Dikkat: adresinde başka harflere benzeyen harfler var.

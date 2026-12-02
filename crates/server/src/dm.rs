@@ -96,12 +96,15 @@ impl Limits {
     }
 }
 
-fn message(row: DmRow, names: &HashMap<i64, String>) -> DirectMessage {
+/// A stored message as the games get it. `others`: other sites' links in it
+/// light too (see [`open_links`]), else only the game's own.
+fn message(row: DmRow, names: &HashMap<i64, String>, others: bool) -> DirectMessage {
     let name = |id: i64| names.get(&id).cloned().unwrap_or_default();
     DirectMessage {
         id: row.id,
         from: name(row.from),
         to: name(row.to),
+        links: snook_legend_proto::links::shown(&row.text, others),
         text: row.text,
         at: row.at,
         read: row.read_at.is_some(),
@@ -155,10 +158,15 @@ pub async fn handle(
             if !may_write(server, &me, &other).await {
                 return error(CANT_WRITE);
             }
-            if !are_friends(server, &me, &other).await
-                && let Err(why) = stranger_may_write(server, &me, &other, at).await
-            {
+            let friends = are_friends(server, &me, &other).await;
+            if !friends && let Err(why) = stranger_may_write(server, &me, &other, at).await {
                 return error(why);
+            }
+            // Other sites' links: between adult friends only (shorteners
+            // never).
+            let open = open_links(friends, &me, &other);
+            if let Some(refusal) = crate::lounge::link_refusal(&me, &text, open) {
+                return send(server.with(|l| l.refusal_msg(&me.username, place, refusal)));
             }
             match server.store.dm_send(me.id, other.id, &text, at).await {
                 Ok(mut row) => {
@@ -174,7 +182,8 @@ pub async fn handle(
                         (me.id, me.username.clone()),
                         (other.id, other.username.clone()),
                     ]);
-                    let message = message(row, &names);
+                    let others = open || me.role.is_staff();
+                    let message = message(row, &names, others);
                     send(ServerMsg::Dm { message: message.clone() });
                     notify(server, &other.username, ServerMsg::Dm { message });
                 }
@@ -204,7 +213,19 @@ pub async fn handle(
                         (me.id, me.username.clone()),
                         (other.id, other.username.clone()),
                     ]);
-                    let messages = rows.into_iter().map(|r| message(r, &names)).collect();
+                    // (Other sites' links as the conversation allows them
+                    // now, and any the staff wrote.)
+                    let open = open_links(friends, &me, &other);
+                    let staff = |id: i64| {
+                        if id == me.id { me.role.is_staff() } else { other.role.is_staff() }
+                    };
+                    let messages = rows
+                        .into_iter()
+                        .map(|r| {
+                            let others = open || staff(r.from);
+                            message(r, &names, others)
+                        })
+                        .collect();
                     let online = server.with(|l| l.is_online(&other.username));
                     send(ServerMsg::DmHistory {
                         with: other.username,
@@ -263,6 +284,13 @@ async fn typing(server: &Server, me: &User, to: &str, limits: &mut Limits) {
 }
 
 /// Whether `me` and `other` are friends.
+/// Other sites' links go between `me` and `other` (and light): friends who
+/// both said they are 18 or older. Anyone else's conversation takes the
+/// game's own links only (a minor's above all: ECA Digital, art. 20).
+fn open_links(friends: bool, me: &User, other: &User) -> bool {
+    friends && me.minor == Some(false) && other.minor == Some(false)
+}
+
 async fn are_friends(server: &Server, me: &User, other: &User) -> bool {
     match server.store.friends(me.id).await {
         Ok(friends) => {
@@ -367,7 +395,8 @@ pub async fn threads(server: &Server, me: &User) -> ServerMsg {
                 let online = l.player(&user.username);
                 Some(DmThread {
                     with: user.username.clone(),
-                    last: message(row.last, &names),
+                    // (The list shows its text only: no links lit.)
+                    last: message(row.last, &names, false),
                     unread: row.unread,
                     online: online.is_some(),
                     player: Some(online.unwrap_or_else(|| {

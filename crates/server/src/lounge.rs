@@ -39,7 +39,7 @@ mod polls;
 mod social;
 mod tournaments;
 
-pub use moderation::{INBOX_PROTOCOL, refusal_text};
+pub use moderation::{INBOX_PROTOCOL, link_refusal, refusal_text};
 
 pub use match_social::{PHRASES_ONLY, phrases_only};
 pub use social::SEEK_LIFETIME;
@@ -1297,6 +1297,8 @@ impl Lounge {
         }
         let line = ChatLine {
             from: snook_legend_proto::GAME_NAME.into(),
+            // (The staff's: any link lights.)
+            links: snook_legend_proto::links::shown(&text, true),
             text,
             at: now(),
             kind: ChatKind::Announcement,
@@ -1891,6 +1893,7 @@ impl Lounge {
         let sender = s.user.id;
         let line = ChatLine {
             from: s.user.username.clone(),
+            links: moderation::line_links(&text, s.styles()),
             text,
             at: now(),
             kind: ChatKind::Player,
@@ -1919,6 +1922,7 @@ impl Lounge {
         let s = &self.sessions[k];
         let line = ChatLine {
             from: s.user.username.clone(),
+            links: moderation::line_links(&text, s.styles()),
             text,
             at: now(),
             kind: ChatKind::Player,

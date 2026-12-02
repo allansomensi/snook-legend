@@ -278,6 +278,15 @@ What each action tells the player, and what's new:
 - **Mentions**: `@name` of a real player in the lounge chat
   and announcements is lit and opens their profile; the player mentioned
   hears a soft sound and sees a notice.
+- **Links** (0.14.3): the game's own site (snooklegend.app) may be
+  linked anywhere, and is lit and opens with a click (a player's page
+  opens their profile in the game). Other sites only in private messages
+  between friends who are both of age, and in the staff's own lines
+  (chat, announcements, polls); anywhere else the line is refused and the
+  player told which site. Shortened links (bit.ly, t.co…) are refused for
+  everyone but the staff. A link to another site never opens at once: the
+  game shows the site and the whole address first. The rules are in
+  `crates/proto/src/links.rs`.
 - The portal's own account and the lists of players carry their
   **avatar**.
 

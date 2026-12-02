@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	नियमों में �
 A safety: nothing called. Tap again to call the pocket you aim at.	सेफ़्टी: कुछ कॉल नहीं किया। निशाने वाले पॉकेट को कॉल करने के लिए फिर टैप करें।
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	सेफ़्टी में कुछ कॉल नहीं होता: जो भी पॉकेट में जाए, वहीं रहता है, और बारी बदल जाती है। कोई और पॉकेट कॉल करने के लिए टेबल पर उस पर टैप करें।
 offline: tap to connect	ऑफ़लाइन: जुड़ने के लिए टैप करें
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	छोटे किए गए लिंक नहीं भेजे जा सकते: {host}
+Links to other sites can't be sent here: {host}	दूसरी साइटों के लिंक यहाँ नहीं भेजे जा सकते: {host}
+Open this link?	यह लिंक खोलें?
+It leads out of the game. Open it only if you trust who sent it.	यह गेम से बाहर ले जाता है। इसे तभी खोलें जब आपको भेजने वाले पर भरोसा हो।
+Careful: its address has letters that look like others.	सावधान: इसके पते में ऐसे अक्षर हैं जो दूसरे अक्षरों जैसे दिखते हैं।

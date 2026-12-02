@@ -26,8 +26,10 @@ pub async fn reload_words(server: &Server) {
     }
 }
 
-/// Why `me` may not write `text` now (muted, or a banned word), as the
-/// message their game understands. `user`: the account as it is now.
+/// Why `me` may not write `text` now (muted, a banned word, or a link to
+/// another site), as the message their game understands. `user`: the
+/// account as it is now. A private message's links are checked apart,
+/// once it is known who it goes to (see [`crate::dm`]).
 pub fn refusal(server: &Server, user: &User, text: &str, place: TextPlace) -> Option<ServerMsg> {
     let t = now();
     server.with(|l| {
@@ -36,7 +38,11 @@ pub fn refusal(server: &Server, user: &User, text: &str, place: TextPlace) -> Op
             l.session_user(&user.username).map_or(user.muted_until, |u| u.muted_until);
         let refusal = match muted_until.filter(|until| *until > t) {
             Some(until) if !text.is_empty() => Some(l.muted(user.id, until)),
-            _ => l.banned_word(text).map(|h| h.refusal()),
+            _ => l.banned_word(text).map(|h| h.refusal()).or_else(|| {
+                (place != TextPlace::Direct)
+                    .then(|| crate::lounge::link_refusal(user, text, false))
+                    .flatten()
+            }),
         }?;
         Some(l.refusal_msg(&user.username, place, refusal))
     })

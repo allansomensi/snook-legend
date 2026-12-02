@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Was sich zwischen den Regelwerk
 A safety: nothing called. Tap again to call the pocket you aim at.	Safety: nichts angesagt. Tipp erneut, um die Tasche anzusagen, auf die du zielst.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Ein Safety sagt nichts an: Was fällt, bleibt drin, und der Gegner ist am Zug. Um eine andere Tasche anzusagen, tipp sie am Tisch an.
 offline: tap to connect	offline: zum Verbinden tippen
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Gekürzte Links können nicht gesendet werden: {host}
+Links to other sites can't be sent here: {host}	Links zu anderen Seiten können hier nicht gesendet werden: {host}
+Open this link?	Diesen Link öffnen?
+It leads out of the game. Open it only if you trust who sent it.	Er führt aus dem Spiel hinaus. Öffne ihn nur, wenn du dem Absender vertraust.
+Careful: its address has letters that look like others.	Vorsicht: Die Adresse enthält Buchstaben, die anderen ähneln.

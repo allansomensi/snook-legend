@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	ルールの違い：タップ�
 A safety: nothing called. Tap again to call the pocket you aim at.	セーフティ：コールなし。もう一度タップすると、狙っているポケットをコールします。
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	セーフティでは何もコールしません：入った球はそのままで、相手の番になります。別のポケットをコールするには、テーブル上でタップしてください。
 offline: tap to connect	オフライン：タップで接続
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	短縮リンクは送信できません：{host}
+Links to other sites can't be sent here: {host}	ここでは他のサイトへのリンクは送信できません：{host}
+Open this link?	このリンクを開きますか？
+It leads out of the game. Open it only if you trust who sent it.	ゲームの外に移動します。送り主を信頼できる場合のみ開いてください。
+Careful: its address has letters that look like others.	注意：このアドレスには他の文字に似た文字が含まれています。

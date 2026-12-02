@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	দুই নিয়মে �
 A safety: nothing called. Tap again to call the pocket you aim at.	সেফটি: কিছুই ঘোষণা করা হয়নি। নিশানার পকেট ঘোষণা করতে আবার ট্যাপ করুন।
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	সেফটিতে কিছুই ঘোষণা হয় না: যা পকেটে যায় তা সেখানেই থাকে, আর পালা বদলে যায়। অন্য পকেট ঘোষণা করতে টেবিলে সেটিতে ট্যাপ করুন।
 offline: tap to connect	অফলাইন: সংযোগ করতে ট্যাপ করুন
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	ছোট করা লিংক পাঠানো যায় না: {host}
+Links to other sites can't be sent here: {host}	অন্য সাইটের লিংক এখানে পাঠানো যায় না: {host}
+Open this link?	এই লিংকটি খুলবেন?
+It leads out of the game. Open it only if you trust who sent it.	এটি গেমের বাইরে নিয়ে যায়। যিনি পাঠিয়েছেন তাঁকে বিশ্বাস করলে তবেই খুলুন।
+Careful: its address has letters that look like others.	সাবধান: এর ঠিকানায় এমন অক্ষর আছে যা অন্য অক্ষরের মতো দেখায়।

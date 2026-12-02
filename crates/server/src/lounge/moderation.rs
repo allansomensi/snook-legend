@@ -33,6 +33,25 @@ impl Default for Moderation {
     }
 }
 
+/// The link `user` may not send in `text`, if any (see
+/// [`snook_legend_proto::links`]): another site's, unless `others` (a
+/// private message between adult friends), and a shortener anywhere. The
+/// staff send any.
+pub fn link_refusal(user: &crate::store::User, text: &str, others: bool) -> Option<TextRefusal> {
+    if user.role.is_staff() {
+        return None;
+    }
+    let (host, shortened) = snook_legend_proto::links::refused(text, others)?;
+    Some(TextRefusal::Link { host, shortened })
+}
+
+/// The links of a chat line its readers' games light (as written, in the
+/// text without its styles): the game's own, and any the staff write.
+pub fn line_links(text: &str, styles: snook_legend_proto::chat_style::Styles) -> Vec<String> {
+    use snook_legend_proto::chat_style::{Styles, plain};
+    snook_legend_proto::links::shown(&plain(text, styles), styles == Styles::Staff)
+}
+
 /// What a game older than [`INBOX_PROTOCOL`] is told instead (in English,
 /// as the server's errors were).
 pub fn refusal_text(refusal: &TextRefusal) -> String {
@@ -42,6 +61,12 @@ pub fn refusal_text(refusal: &TextRefusal) -> String {
             format!("You are muted for {} more minutes.", mins.max(1))
         }
         TextRefusal::BannedWord { word } => format!("That word isn't allowed here: {word}."),
+        TextRefusal::Link { host, shortened: true } => {
+            format!("Shortened links can't be sent: {host}.")
+        }
+        TextRefusal::Link { host, .. } => {
+            format!("Links to other sites can't be sent here: {host}.")
+        }
         TextRefusal::Other => "That can't be sent.".into(),
     }
 }
@@ -102,14 +127,16 @@ impl Lounge {
         self.send(k, self.refusal_msg(k, place, refusal));
     }
 
-    /// Why `k` may not write now (muted, or a banned word in `text`).
+    /// Why `k` may not write now (muted, a banned word in `text`, or a link
+    /// to another site: everything that goes through here is read by
+    /// players who aren't the writer's friends, see [`link_refusal`]).
     pub(super) fn text_refusal(&self, k: &str, text: &str) -> Option<TextRefusal> {
         let s = self.sessions.get(k)?;
         let t = now();
         if s.user.is_muted(t) {
             return Some(self.muted(s.user.id, s.user.muted_until.unwrap_or(t)));
         }
-        self.banned_word(text).map(|h| h.refusal())
+        self.banned_word(text).map(|h| h.refusal()).or_else(|| link_refusal(&s.user, text, false))
     }
 
     /// The pinned line as players see it (none once it was deleted).

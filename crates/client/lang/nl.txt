@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Wat er verschilt tussen de rege
 A safety: nothing called. Tap again to call the pocket you aim at.	Een safety: niets aangegeven. Tik nogmaals om de pocket aan te geven waarop je richt.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Een safety geeft niets aan: wat erin gaat, blijft erin, en de beurt gaat over. Tik op een andere pocket op de tafel om die aan te geven.
 offline: tap to connect	offline: tik om te verbinden
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Verkorte links kunnen niet worden verstuurd: {host}
+Links to other sites can't be sent here: {host}	Links naar andere sites kunnen hier niet worden verstuurd: {host}
+Open this link?	Deze link openen?
+It leads out of the game. Open it only if you trust who sent it.	Hij leidt het spel uit. Open hem alleen als je de afzender vertrouwt.
+Careful: its address has letters that look like others.	Let op: het adres bevat letters die op andere lijken.

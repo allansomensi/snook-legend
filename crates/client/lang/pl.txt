@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Co się różni między zasadam
 A safety: nothing called. Tap again to call the pocket you aim at.	Odstawna: nic nie zadeklarowano. Dotknij ponownie, aby zadeklarować łuzę, w którą celujesz.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Odstawna niczego nie deklaruje: co wpadnie, zostaje w łuzie, a kolej przechodzi na przeciwnika. Aby zadeklarować inną łuzę, dotknij jej na stole.
 offline: tap to connect	offline: dotknij, aby połączyć
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Nie można wysyłać skróconych linków: {host}
+Links to other sites can't be sent here: {host}	Tutaj nie można wysyłać linków do innych stron: {host}
+Open this link?	Otworzyć ten link?
+It leads out of the game. Open it only if you trust who sent it.	Prowadzi poza grę. Otwórz go tylko, jeśli ufasz osobie, która go wysłała.
+Careful: its address has letters that look like others.	Uwaga: adres zawiera litery, które wyglądają jak inne.

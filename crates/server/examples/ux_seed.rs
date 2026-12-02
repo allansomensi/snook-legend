@@ -348,6 +348,11 @@ async fn main() {
         (1, "Deal 👍"),
         (2, "That bank shot on the 8 was unreal."),
         (4, "Hallo Ana! Turnier am Samstag?"),
+        // (Links: the game's own, and between adult friends another site's.)
+        (
+            1,
+            "Look at this one: youtube.com/watch?v=trickshot8 and my page snooklegend.app/player/Bruno",
+        ),
     ];
     for (k, (who, text)) in dms.iter().enumerate() {
         let (from, to) = match who {
@@ -465,6 +470,10 @@ async fn main() {
                     let _ = ws.send(send(ClientMsg::Chat { text: text.into() })).await;
                     tokio::time::sleep(Duration::from_millis(1200)).await;
                     let text = "Anyone up for a **rated** game? [gold]Brazilian rules[/]";
+                    let _ = ws.send(send(ClientMsg::Chat { text: text.into() })).await;
+                    tokio::time::sleep(Duration::from_millis(1200)).await;
+                    // (A link to the game's site: lit, it opens.)
+                    let text = "This week's leaders: snooklegend.app/ranking";
                     let _ = ws.send(send(ClientMsg::Chat { text: text.into() })).await;
                     // A poll, that the others vote in.
                     let question = "Which rules for Friday's tournament?".to_string();

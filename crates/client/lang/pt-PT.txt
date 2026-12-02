@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	O que muda entre as regras: toc
 A safety: nothing called. Tap again to call the pocket you aim at.	Defesa: nada cantado. Toca outra vez para cantar o buraco para onde apontas.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Uma defesa não canta nada: o que entrar não volta à mesa, e a vez passa. Para cantar outro buraco, toca nele na mesa.
 offline: tap to connect	offline: toca para ligar
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Não é possível enviar links encurtados: {host}
+Links to other sites can't be sent here: {host}	Aqui não é possível enviar links para outros sites: {host}
+Open this link?	Abrir este link?
+It leads out of the game. Open it only if you trust who sent it.	Leva para fora do jogo. Abre-o só se confiares em quem o enviou.
+Careful: its address has letters that look like others.	Cuidado: o endereço tem letras que se parecem com outras.

@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	ما الذي يختلف بين
 A safety: nothing called. Tap again to call the pocket you aim at.	ضربة دفاعية: لا شيء معلن. انقر مرة أخرى لإعلان الجيب الذي تصوب نحوه.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	الضربة الدفاعية لا تعلن شيئا: كل ما يدخل يبقى في الجيب، وينتقل الدور. لإعلان جيب آخر، انقر عليه في الطاولة.
 offline: tap to connect	غير متصل: انقر للاتصال
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	لا يمكن إرسال الروابط المختصرة: {host}
+Links to other sites can't be sent here: {host}	لا يمكن إرسال روابط لمواقع أخرى هنا: {host}
+Open this link?	هل تريد فتح هذا الرابط؟
+It leads out of the game. Open it only if you trust who sent it.	يأخذك خارج اللعبة. لا تفتحه إلا إذا كنت تثق بمن أرسله.
+Careful: its address has letters that look like others.	انتبه: في عنوانه حروف تشبه حروفًا أخرى.

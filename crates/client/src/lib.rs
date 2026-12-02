@@ -53,6 +53,7 @@ mod ladder;
 mod lan;
 mod languages;
 mod legal;
+mod links;
 mod localtime;
 mod medal_art;
 mod medal_detail;
@@ -642,6 +643,16 @@ async fn game() {
         if chat_dialog {
             ui.focus = Some(CHAT_DIALOG_FOCUS);
             ui.wants_keyboard = true;
+        }
+        // The question before opening a link (drawn last, over
+        // everything): nothing under it takes the pointer or the keyboard.
+        let link_held = links::hold(&mut ui);
+        // Development aid (screenshots): SNOOK_LEGEND_LINK=<link> asks about
+        // it after a few seconds (over a screen that is up by then).
+        if frame == 160
+            && let Some(link) = crate::dev::var("SNOOK_LEGEND_LINK")
+        {
+            links::open(&link, false);
         }
         // Under the invitations' cards (drawn last, over everything) nothing
         // drawn before them takes the pointer: one click answers the card
@@ -2583,6 +2594,9 @@ async fn game() {
         if let Some(l) = &mut lan {
             l.net.draw_toasts(&ui, toast_bottom);
         }
+
+        // Opening a link of a chat's (another site's: asked first).
+        links::draw(&mut ui, link_held);
 
         // Hover hints go on top of everything (panels, chat, toasts).
         ui.draw_overlays();

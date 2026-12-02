@@ -2,14 +2,46 @@
 
 ## Not released yet
 
-Fixes in the game: a player away in the lounge is away on their profile
-too, and a phone has Quit on the main menu. The staff portal, redrawn (on
-the website), with what the staff asked for: the addresses players
-connect from, for administrators, and more on the countries players come
-from. The same protocol (27) and no change to the database (no
-migration).
+Links in the chats, lit and opened with care. Fixes in the game: a player
+away in the lounge is away on their profile too, and a phone has Quit on
+the main menu. The staff portal, redrawn (on the website), with what the
+staff asked for: the addresses players connect from, for administrators,
+and more on the countries players come from. The same protocol (27: the
+new fields are left out for games that don't know them) and no change to
+the database (no migration).
+
+### Links in the chats
+- **The game's own site, anywhere**: a link to snooklegend.app in the
+  lounge's chat, a game's chat (players' or spectators'), a poll, an
+  announcement or a private message is lit (blue, underlined) and opens
+  with a click; a player's page (`snooklegend.app/player/ana`, and the
+  Portuguese and Spanish ones) opens their profile in the game (at the
+  table, on the site).
+- **Other sites, only between adult friends**: a private message between
+  friends who are both of age may have links to other sites, and the
+  staff's lines may; anywhere else (the lounge, a game's chat, a poll, a
+  status, a note, a present's message, a stranger's message, or a minor
+  on either side) one is refused, and the player is told which site. A
+  shortened link (bit.ly, t.co, tinyurl and the like) is refused
+  everywhere but from the staff: it hides where it leads.
+- **Asked first**: a link to another site never opens at once. A dialog
+  shows the site in large letters and the whole address, warns when its
+  address has letters of other alphabets (which can pass for ours), and
+  offers Copy, Cancel and Open. The game's own site opens at once.
+- **What counts as a link**: `https://…`, `www.…` and addresses with a
+  known ending (`.com`, `.com.br`, `.net`, `.org`, `.io`, `.gg`…, with a
+  path for the endings that are also words, like `.me` or `.gg`), so
+  "ok.obrigado", "gg.wp" or "3.14" are not links; disguised ones ("site
+  (dot) com", "site[.]com") and a name before an `@` that hides the real
+  site are seen through. Which links light is the server's to say, so an
+  old game shows them as text, and a link is never cut by a VIP's styles
+  (`site.com/a_b_c` keeps its underscores).
+
 
 ### Fixed
+- **A refused line leaves the lounge's chat** for a VIP too: a line with
+  a VIP's styles that the server turned away (a banned word, a link) stayed
+  on screen, dimmed, as if on its way.
 - **Away on the profile too**: a player the lounge showed away (the
   yellow dot) had a green dot on their profile, which knew only that they
   were online. The profile's dot is the lounge's now, with its colours

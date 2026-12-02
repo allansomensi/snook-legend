@@ -956,3 +956,46 @@ async fn names_and_countries_are_remembered() {
     let (_, v) = request(&s.host, "GET", "/admin/api/me", &boss, "").await;
     assert!(v["avatar"].is_string(), "{v}");
 }
+
+/// Links: the game's own go anywhere (and light); other sites' and
+/// shorteners stay out of what players who aren't friends read (the lounge,
+/// the board's notes, a status), disguised ones too.
+#[tokio::test]
+async fn links_to_other_sites_stay_out_of_public_places() {
+    let s = start().await;
+    let mut ana = Client::register(&s.url, "ana").await;
+    let mut bia = Client::register(&s.url, "bia").await;
+    let link = |host: &str, shortened| TextRefusal::Link { host: host.into(), shortened };
+
+    ana.send(ClientMsg::Chat { text: "VIP grátis em snooklegend-vip.com/login".into() }).await;
+    assert_eq!(ana.refused().await, (TextPlace::Chat, link("snooklegend-vip.com", false)));
+    ana.send(ClientMsg::Chat { text: "https://snooklegend.app@evil.com".into() }).await;
+    assert_eq!(ana.refused().await.1, link("evil.com", false));
+    ana.send(ClientMsg::Chat { text: "olha isso bit.ly/abc".into() }).await;
+    assert_eq!(ana.refused().await.1, link("bit.ly", true));
+    ana.send(ClientMsg::Chat { text: "entra em meusite(.)com".into() }).await;
+    assert_eq!(ana.refused().await.1, link("meusite.com", false));
+    ana.send(ClientMsg::PostSeek {
+        text: "jogo em www.outro.net".into(),
+        rated: false,
+        rules: Rules::Brazilian,
+    })
+    .await;
+    assert_eq!(ana.refused().await, (TextPlace::Seek, link("www.outro.net", false)));
+    ana.send(ClientMsg::SetStatusMessage { text: "discord.gg/abc".into() }).await;
+    assert_eq!(ana.refused().await, (TextPlace::Status, link("discord.gg", false)));
+
+    // The game's own goes, lit as written; what isn't a link stays text.
+    ana.send(ClientMsg::Chat {
+        text: "meu perfil: snooklegend.app/jogador/ana, 1.5 ok.vamos".into(),
+    })
+    .await;
+    let line = match bia
+        .expect("the line", |m| matches!(m, ServerMsg::Chat { line } if line.from == "ana"))
+        .await
+    {
+        ServerMsg::Chat { line } => line,
+        _ => unreachable!(),
+    };
+    assert_eq!(line.links, ["snooklegend.app/jogador/ana"]);
+}

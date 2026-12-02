@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	สิ่ง​ที่​ต�
 A safety: nothing called. Tap again to call the pocket you aim at.	ลูก​เซฟ: ไม่​ได้​ขาน​อะไร แตะ​อีกครั้ง​เพื่อ​ขาน​หลุม​ที่​คุณ​เล็ง​อยู่
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	ลูก​เซฟ​ไม่​ขาน​หลุม: ลูก​ที่​ลง​จะ​อยู่​ใน​หลุม และ​เปลี่ยน​ตา หาก​ต้อง​การขาน​หลุม​อื่น ให้​แตะ​หลุม​นั้น​บน​โต๊ะ
 offline: tap to connect	ออฟไลน์: แตะ​เพื่อ​เชื่อมต่อ
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	ส่ง​ลิงก์​แบบ​ย่อ​ไม่ได้: {host}
+Links to other sites can't be sent here: {host}	ส่ง​ลิงก์​ไป​ยัง​เว็บไซต์​อื่น​ที่นี่​ไม่ได้: {host}
+Open this link?	เปิด​ลิงก์​นี้​ไหม?
+It leads out of the game. Open it only if you trust who sent it.	ลิงก์​นี้​พา​ออก​ไป​นอก​เกม เปิด​เฉพาะ​เมื่อ​คุณ​ไว้ใจ​ผู้ส่ง​เท่านั้น
+Careful: its address has letters that look like others.	ระวัง: ที่อยู่​นี้​มี​ตัวอักษร​ที่​ดู​คล้าย​ตัว​อื่น

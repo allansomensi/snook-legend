@@ -3186,6 +3186,7 @@ impl FeedLine {
             deleted: line.deleted,
             pending: false,
             mentions: line.mentions.clone(),
+            links: line.links.clone(),
             at: line.at,
             runs,
             poll: line.poll.as_ref().filter(|_| line.deleted.is_none()).map(|p| {

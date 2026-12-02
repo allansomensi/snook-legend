@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	规则之间的区别：点按�
 A safety: nothing called. Tap again to call the pocket you aim at.	防守：未指定球袋。再次点按可指定瞄准的球袋。
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	防守不指定球袋：打进的球不再拿出，球权交给对手。如需指定其他球袋，请在球台上点按该球袋。
 offline: tap to connect	离线：点按连接
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	无法发送短链接：{host}
+Links to other sites can't be sent here: {host}	此处无法发送指向其他网站的链接：{host}
+Open this link?	打开此链接？
+It leads out of the game. Open it only if you trust who sent it.	它会带你离开游戏。只有信任发送者时才打开。
+Careful: its address has letters that look like others.	注意：该地址中有与其他字母相似的字母。

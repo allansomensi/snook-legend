@@ -18,6 +18,14 @@ pub enum TextRefusal {
     /// The text has a word the game doesn't allow (`word`: as listed, so
     /// the player knows what to take out).
     BannedWord { word: String },
+    /// A link where it may not go (see [`crate::links`]): another site's
+    /// (`host`) where only the game's own may, or a shortener (`shortened`),
+    /// which hides where it leads, anywhere.
+    Link {
+        host: String,
+        #[serde(default)]
+        shortened: bool,
+    },
     /// A reason this version doesn't know.
     #[serde(other)]
     Other,

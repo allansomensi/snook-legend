@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Những điểm khác nhau gi�
 A safety: nothing called. Tap again to call the pocket you aim at.	Đánh an toàn: không chỉ định gì. Nhấn lại để chỉ định lỗ bạn đang ngắm.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Đánh an toàn thì không chỉ định gì: bi nào vào lỗ thì nằm luôn dưới lỗ, và lượt chuyển sang đối thủ. Để chỉ định lỗ khác, hãy nhấn vào lỗ đó trên bàn.
 offline: tap to connect	ngoại tuyến: nhấn để kết nối
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Không thể gửi liên kết rút gọn: {host}
+Links to other sites can't be sent here: {host}	Không thể gửi liên kết đến trang khác ở đây: {host}
+Open this link?	Mở liên kết này?
+It leads out of the game. Open it only if you trust who sent it.	Liên kết dẫn ra ngoài trò chơi. Chỉ mở nếu bạn tin người đã gửi.
+Careful: its address has letters that look like others.	Cẩn thận: địa chỉ có những chữ cái trông giống chữ khác.

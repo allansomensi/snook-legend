@@ -2683,3 +2683,10 @@ What changes between the rules: tap to read them	Ano ang nagbabago sa pagitan ng
 A safety: nothing called. Tap again to call the pocket you aim at.	Safety: walang naka-call. I-tap ulit para i-call ang pocket na inaasinta mo.
 A safety calls nothing: whatever goes in stays down, and the turn passes. To call another pocket, tap it on the table.	Walang naka-call sa safety: mananatili sa loob ang anumang pumasok, at lilipat ang turn. Para mag-call ng ibang pocket, i-tap ito sa mesa.
 offline: tap to connect	offline: i-tap para kumonekta
+
+# Links in the chats: the ones that can't be sent, and the question before opening another site.
+Shortened links can't be sent: {host}	Hindi maipapadala ang mga pinaikling link: {host}
+Links to other sites can't be sent here: {host}	Hindi maipapadala rito ang mga link sa ibang site: {host}
+Open this link?	Buksan ang link na ito?
+It leads out of the game. Open it only if you trust who sent it.	Dadalhin ka nito palabas ng laro. Buksan lang kung pinagkakatiwalaan mo ang nagpadala.
+Careful: its address has letters that look like others.	Ingat: may mga titik sa address nito na kamukha ng iba.

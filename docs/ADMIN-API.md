@@ -763,6 +763,12 @@ lounge's board (`POST /admin/api/board`) mentions players the same way:
 the game shows them in gold (a click opens the profile) and a player
 mentioned in a note just pinned is told so, as for the chat.
 
+Chat lines may also carry `"links"` (0.14.3): the links in the text that
+the game lights and opens, as written (the game's own site; other sites
+only in the staff's lines). A player's line with a link to another site,
+or a shortened one, is refused before it gets to the chat (see
+[ADMIN.md](ADMIN.md), "Links").
+
 ## Modes
 
 The staff calls for 0.12's modes (`crates/server/src/admin/modes.rs`).

@@ -187,8 +187,21 @@ pub struct CountryRow {
     /// Empty: not given.
     pub country: String,
     pub players: i64,
-    /// Accounts created since the time asked.
+    /// Accounts created in the last 7 days.
     pub new_players: i64,
+    /// Accounts seen in the last 7 and 30 days.
+    pub active_7d: i64,
+    pub active_30d: i64,
+}
+
+/// Accounts of one country (their profile's) seen in the last 30 days whose
+/// game last ran on one platform.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct CountryPlatformRow {
+    pub country: String,
+    /// [`snook_legend_proto::Platform::code`] (empty: not known).
+    pub platform: String,
+    pub players: i64,
 }
 
 /// Accounts whose game last ran on one platform, installed one way.
@@ -491,9 +504,15 @@ impl Store {
     pub async fn item_sales(&self, since: i64) -> StoreResult<Vec<ItemSales>> {
         dispatch!(self, s => s.item_sales(since))
     }
-    /// Players per country (not deleted), and those new since `since`.
-    pub async fn countries(&self, since: i64) -> StoreResult<Vec<CountryRow>> {
-        dispatch!(self, s => s.countries(since))
+    /// Players per country of their profile (not deleted): all, new in the
+    /// 7 days before `now`, seen in the 7 and the 30 days before it.
+    pub async fn countries(&self, now: i64) -> StoreResult<Vec<CountryRow>> {
+        dispatch!(self, s => s.countries(now))
+    }
+    /// The platforms of each country's players seen in the 30 days before
+    /// `now` (their game's when they last signed in).
+    pub async fn country_platforms(&self, now: i64) -> StoreResult<Vec<CountryPlatformRow>> {
+        dispatch!(self, s => s.country_platforms(now))
     }
     /// What a player's game said it runs on as they signed in, at `at`.
     pub async fn record_client(

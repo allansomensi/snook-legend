@@ -606,6 +606,12 @@ async fn the_analytics_and_exports_read_the_economy() {
     assert!(v["never_sold"].as_array().unwrap().iter().all(|i| i["code"] != "cloth_blue"));
     let (code, v) = request(&s.host, "GET", "/admin/api/analytics/countries", &moderator, "").await;
     assert_eq!((code, v["countries"][0]["country"].clone()), (200, json!("BR")));
+    // By the profile's country: seen lately, and what their games run on
+    // (not known: none of these signed in from a game).
+    let br = &v["countries"][0];
+    assert_eq!(br["players"], 3, "{v}");
+    assert_eq!((br["active_7d"].clone(), br["active_30d"].clone()), (json!(3), json!(3)), "{v}");
+    assert_eq!(br["platforms"], json!({ "unknown": 3 }), "{v}");
     let (code, v) =
         request(&s.host, "GET", "/admin/api/analytics/hours?weeks=2&tz=-180", &moderator, "").await;
     assert_eq!((code, v["cells"].as_array().map(|c| c.len())), (200, Some(7 * 24)));

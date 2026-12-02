@@ -52,6 +52,8 @@ struct Inner {
     next_user: i64,
     /// What each player's game last said it runs on, and when.
     clients: HashMap<i64, (snook_legend_proto::ClientInfo, i64)>,
+    /// The address each account was registered from (as counted).
+    register_ips: HashMap<i64, String>,
     /// token hash -> (user, kind, created, expires)
     sessions: HashMap<String, (i64, SessionKind, i64, i64)>,
     /// Account security (see `store/security.rs`): confirmed recovery
@@ -265,6 +267,9 @@ impl MemoryStore {
             chat_phrases_only: false,
         };
         s.users.insert(user.id, user.clone());
+        if !new.ip.is_empty() {
+            s.register_ips.insert(user.id, new.ip.to_string());
+        }
         Ok(Some(user))
     }
 
@@ -918,6 +923,7 @@ impl MemoryStore {
         }
         // Their settings and conversations go with them.
         s.account_settings.remove(&user_id);
+        s.register_ips.remove(&user_id);
         s.dms.retain(|m| m.from != user_id && m.to != user_id);
         s.shot_weeks.retain(|(u, _), _| *u != user_id);
         s.sessions.retain(|_, v| v.0 != user_id);

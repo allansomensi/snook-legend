@@ -487,4 +487,34 @@ impl PgStore {
             })
             .collect::<Result<_, sqlx::Error>>()?)
     }
+
+    pub async fn register_ip(&self, user_id: i64) -> StoreResult<String> {
+        let row = query("SELECT register_ip FROM users WHERE id = $1")
+            .bind(user_id)
+            .fetch_optional(&self.pool)
+            .await?;
+        Ok(row.map(|r| r.get("register_ip")).unwrap_or_default())
+    }
+
+    pub async fn accounts_from(&self, ip: &str) -> StoreResult<Vec<LinkedAccount>> {
+        if ip.is_empty() {
+            return Ok(Vec::new());
+        }
+        let rows = query(
+            "SELECT id, username, created_at FROM users
+             WHERE register_ip = $1 AND deleted_at IS NULL
+             ORDER BY created_at DESC, id DESC LIMIT 50",
+        )
+        .bind(ip)
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(rows
+            .iter()
+            .map(|r| LinkedAccount {
+                id: r.get("id"),
+                username: r.get("username"),
+                created_at: r.get("created_at"),
+            })
+            .collect())
+    }
 }

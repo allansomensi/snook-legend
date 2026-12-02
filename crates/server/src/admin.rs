@@ -509,9 +509,26 @@ async fn overview(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiR
 }
 
 async fn live(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
-    staff(&server, &headers).await?;
-    let live = server.with(|l| l.live());
-    Ok(Json(serde_json::to_value(live).unwrap_or_default()))
+    let s = staff(&server, &headers).await?;
+    let mut live = server.with(|l| l.live());
+    // Players online from one address (two accounts of one person, a
+    // family, a school…), for every staff member; the addresses themselves
+    // for administrators only.
+    let mut by_address: std::collections::BTreeMap<&str, Vec<&str>> = Default::default();
+    for (name, ip) in &live.addresses {
+        by_address.entry(ip.as_str()).or_default().push(name.as_str());
+    }
+    let shared: Vec<Vec<String>> = by_address
+        .into_values()
+        .filter(|names| names.len() > 1)
+        .map(|names| names.into_iter().map(str::to_string).collect())
+        .collect();
+    if s.user.role != Role::Admin {
+        live.addresses.clear();
+    }
+    let mut v = serde_json::to_value(live).unwrap_or_default();
+    v["shared_addresses"] = json!(shared);
+    Ok(Json(v))
 }
 
 #[derive(Deserialize)]
@@ -542,9 +559,34 @@ async fn users(
     let per_page = USERS_PER_PAGE;
     let page = q.page.min(10_000);
     // A whole e-mail finds its account, for administrators only (names
-    // have no "@"): a moderator can't learn whose an address is.
-    if !admin && q.q.contains('@') {
+    // have no "@"): a moderator can't learn whose an address is. The same
+    // for an IP address: administrators find the accounts registered from
+    // it and those online from it now.
+    let ip: Option<std::net::IpAddr> = q.q.trim().parse().ok();
+    if !admin && (q.q.contains('@') || ip.is_some()) {
         return Ok(Json(json!({ "users": [], "total": 0, "page": page, "per_page": per_page })));
+    }
+    if let Some(ip) = ip {
+        let ip = crate::counted_address(ip).to_string();
+        let mut ids: Vec<i64> =
+            server.store.accounts_from(&ip).await?.iter().map(|a| a.id).collect();
+        for id in server.with(|l| l.online_from(&ip)) {
+            if !ids.contains(&id) {
+                ids.insert(0, id);
+            }
+        }
+        let total = ids.len() as i64;
+        let mut list = Vec::new();
+        for id in ids.into_iter().skip((page * per_page) as usize).take(per_page as usize) {
+            if let Some(u) = server.store.user_by_id(id).await? {
+                list.push(u);
+            }
+        }
+        let rows: Vec<Value> =
+            server.with(|l| list.iter().map(|u| user_json(u, l.is_online(&u.username))).collect());
+        return Ok(Json(
+            json!({ "users": rows, "total": total, "page": page, "per_page": per_page }),
+        ));
     }
     let search = UserSearch {
         q: q.q.trim().chars().take(64).collect(),
@@ -635,6 +677,18 @@ async fn user_detail(
     });
     let presence = server
         .with(|l| l.player(&u.username).map(|p| json!({ "status": p.status, "rules": p.rules })));
+    // The addresses (administrators only): the one the account was made
+    // from and the one it is connected from now; and the other accounts
+    // made from the same address (every staff member: names, no address).
+    let register_ip = server.store.register_ip(u.id).await?;
+    let current_ip = server.with(|l| l.address_of(&u.username));
+    let addresses = admin.then(|| {
+        json!({
+            "register": (!register_ip.is_empty()).then_some(register_ip),
+            "current": current_ip,
+        })
+    });
+    let linked = server.store.linked_accounts(u.id).await?;
     let history: Vec<Value> = history?
         .into_iter()
         .map(|h| {
@@ -681,6 +735,8 @@ async fn user_detail(
         "moderation": moderation,
         "presence": presence,
         "client": client,
+        "addresses": addresses,
+        "linked_accounts": linked,
         "computer": computer,
         "renames": renames?,
         "notifications": sent,

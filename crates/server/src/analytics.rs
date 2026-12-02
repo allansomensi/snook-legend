@@ -234,23 +234,45 @@ pub async fn sellers(server: &Server) -> StoreResult<Value> {
     }))
 }
 
-/// Players per country: accounts, new in the last 7 days, online now.
+/// Players per country, the one their profile says (never worked out from
+/// where they connect): accounts, new in the last 7 days, seen in the last
+/// 7 and 30 days, online now, and the platforms of those seen in 30 days.
 pub async fn players_map(server: &Server) -> StoreResult<Value> {
-    let rows = server.store.countries(now() - 7 * 86_400).await?;
+    let t = now();
+    let (rows, platforms) =
+        tokio::join!(server.store.countries(t), server.store.country_platforms(t));
+    let (rows, platforms) = (rows?, platforms?);
     let online = server.with(|l| l.online_countries());
+    let platforms_of = |country: &str| -> BTreeMap<&str, i64> {
+        platforms
+            .iter()
+            .filter(|p| p.country == country)
+            .map(|p| {
+                (if p.platform.is_empty() { "unknown" } else { p.platform.as_str() }, p.players)
+            })
+            .fold(BTreeMap::new(), |mut m, (k, v)| {
+                *m.entry(k).or_default() += v;
+                m
+            })
+    };
     let mut list: Vec<Value> = rows
         .iter()
         .map(|r| {
             json!({
                 "country": r.country, "players": r.players, "new_7d": r.new_players,
+                "active_7d": r.active_7d, "active_30d": r.active_30d,
                 "online": online.get(&r.country).copied().unwrap_or(0),
+                "platforms": platforms_of(&r.country),
             })
         })
         .collect();
     // Online from a country no account of this store has (a guest).
     for (c, n) in &online {
         if !rows.iter().any(|r| &r.country == c) {
-            list.push(json!({ "country": c, "players": 0, "new_7d": 0, "online": n }));
+            list.push(json!({
+                "country": c, "players": 0, "new_7d": 0, "active_7d": 0, "active_30d": 0,
+                "online": n, "platforms": {},
+            }));
         }
     }
     list.sort_by_key(|v| std::cmp::Reverse(v["players"].as_i64().unwrap_or(0)));

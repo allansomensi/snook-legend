@@ -419,8 +419,36 @@ impl MemoryStore {
             .collect())
     }
 
-    /// Nothing: this store doesn't keep the addresses accounts were made from.
-    pub fn linked_accounts(&self, _user_id: i64) -> StoreResult<Vec<LinkedAccount>> {
-        Ok(Vec::new())
+    pub fn linked_accounts(&self, user_id: i64) -> StoreResult<Vec<LinkedAccount>> {
+        let ip = self.register_ip(user_id)?;
+        if ip.is_empty() {
+            return Ok(Vec::new());
+        }
+        let mut list = self.accounts_from(&ip)?;
+        list.retain(|a| a.id != user_id);
+        Ok(list)
+    }
+
+    pub fn register_ip(&self, user_id: i64) -> StoreResult<String> {
+        Ok(self.lock().register_ips.get(&user_id).cloned().unwrap_or_default())
+    }
+
+    pub fn accounts_from(&self, ip: &str) -> StoreResult<Vec<LinkedAccount>> {
+        let s = self.lock();
+        let mut list: Vec<LinkedAccount> = s
+            .register_ips
+            .iter()
+            .filter(|(_, a)| a.as_str() == ip)
+            .filter_map(|(id, _)| s.users.get(id))
+            .filter(|u| u.deleted_at.is_none())
+            .map(|u| LinkedAccount {
+                id: u.id,
+                username: u.username.clone(),
+                created_at: u.created_at,
+            })
+            .collect();
+        list.sort_by_key(|a| std::cmp::Reverse((a.created_at, a.id)));
+        list.truncate(50);
+        Ok(list)
     }
 }

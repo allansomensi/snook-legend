@@ -17,7 +17,30 @@ of an authenticator app (see `crates/server/src/admin/security.rs`).
 | `POST /admin/api/users/{name}/two-step/reset` | | administrators: turns that account's two-step verification off and signs it out of the portal everywhere (audit `two-step-reset`) |
 
 `GET /admin/api/users/{name}` also has `two_step_at` (null: off) and
-`recovery_email_confirmed`. The audit log's `login` entries say how
+`recovery_email_confirmed`.
+
+## Addresses (0.14.3)
+
+The addresses (IP) the server already keeps — the one an account was made
+from, and the one each player is connected from — are shown to
+administrators; moderators see which accounts share an address, never the
+address. An address is as the server counts it: an IPv6 address stands for
+its /64 network (`2001:db8:1:2::`). No place is worked out from an address.
+
+- `GET /admin/api/users/{name}`: `addresses` — administrators
+  `{"register": "203.0.113.7", "current": "203.0.113.7"}` (`register`
+  null when not known, `current` null when not connected), moderators
+  null; `linked_accounts` — every staff member: the other accounts made
+  from the same address, newest first (at most 50):
+  `[{"id": 7, "username": "bob", "created_at": 1795000000}]`.
+- `GET /admin/api/live`: `addresses` — each online player's address by name
+  (administrators; `{}` for moderators); `shared_addresses` — every staff
+  member: the online players connected from one address, in groups of two
+  or more (`[["ana", "bob"]]`).
+- `GET /admin/api/users?q=203.0.113.7` — administrators: a whole address
+  finds the accounts made from it and those connected from it now (the
+  latter first); a moderator's search for an address finds nothing, as one
+  for an e-mail. The audit log's `login` entries say how
 (` · recovery code`, ` · device kept signed in`, ` · two-step verification turned on`).
 
 The staff portal's calls to the server (`/admin/api`). Every call needs the
@@ -310,9 +333,20 @@ the last 7 days' net creation as a share of the supply: `deflating` (< −2 %),
 Sales are items bought and given with coins (reactions included), best
 first by coins all time.
 
-`GET /admin/api/analytics/countries` — staff.
-`{"countries": [{"country": "BR", "players": 5200, "new_7d": 140, "online": 37}], "online": 52}`
-(`""`: not given).
+`GET /admin/api/analytics/countries` — staff. Players by the country their
+profile says (the one each player chose: never worked out from where they
+connect): all the accounts, those made and those seen in the last 7 days,
+those seen in the last 30, online now, and (0.14.3) the platforms of those
+seen in 30 days (their game's when they last signed in; `unknown`: a game
+before 0.14.0):
+
+```json
+{"countries": [{"country": "BR", "players": 5200, "new_7d": 140, "active_7d": 1900,
+   "active_30d": 3100, "online": 37, "platforms": {"windows": 2400, "android": 650, "unknown": 50}}],
+ "online": 52}
+```
+
+(`""`: not given.)
 
 `GET /admin/api/analytics/hours?weeks=4&tz=-180` — staff. Players online by
 weekday (0 Sunday) and hour, in the time zone `tz` minutes from UTC, over

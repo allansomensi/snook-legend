@@ -8,9 +8,10 @@ use sqlx::postgres::PgRow;
 use sqlx::{Row, query};
 
 use super::super::{
-    AuctionRow, BidOutcome, CoinDay, CountryRow, Export, HourRow, ItemSales, MS_CURRENCY,
-    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
-    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item, streak_coins,
+    AuctionRow, BidOutcome, CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales,
+    MS_CURRENCY, MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow,
+    PromotionRow, SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item,
+    streak_coins,
 };
 use super::PgStore;
 
@@ -766,13 +767,16 @@ impl PgStore {
             .collect())
     }
 
-    pub async fn countries(&self, since: i64) -> StoreResult<Vec<CountryRow>> {
+    pub async fn countries(&self, now: i64) -> StoreResult<Vec<CountryRow>> {
         let rows = query(
             "SELECT country, COUNT(*) AS players,
-                    COUNT(*) FILTER (WHERE created_at >= $1) AS new_players
+                    COUNT(*) FILTER (WHERE created_at >= $1) AS new_players,
+                    COUNT(*) FILTER (WHERE last_seen >= $1) AS active_7d,
+                    COUNT(*) FILTER (WHERE last_seen >= $2) AS active_30d
              FROM users WHERE deleted_at IS NULL GROUP BY country ORDER BY country",
         )
-        .bind(since)
+        .bind(now - 7 * 86_400)
+        .bind(now - 30 * 86_400)
         .fetch_all(&self.pool)
         .await?;
         Ok(rows
@@ -781,6 +785,27 @@ impl PgStore {
                 country: r.get("country"),
                 players: r.get("players"),
                 new_players: r.get("new_players"),
+                active_7d: r.get("active_7d"),
+                active_30d: r.get("active_30d"),
+            })
+            .collect())
+    }
+
+    pub async fn country_platforms(&self, now: i64) -> StoreResult<Vec<CountryPlatformRow>> {
+        let rows = query(
+            "SELECT country, last_platform, COUNT(*) AS players FROM users
+             WHERE deleted_at IS NULL AND last_seen >= $1
+             GROUP BY country, last_platform ORDER BY country, last_platform",
+        )
+        .bind(now - 30 * 86_400)
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(rows
+            .iter()
+            .map(|r| CountryPlatformRow {
+                country: r.get("country"),
+                platform: r.get("last_platform"),
+                players: r.get("players"),
             })
             .collect())
     }

@@ -81,9 +81,10 @@ def rolling(t0, t1, seed=3):
     return np.stack([x, x], axis=1).astype(np.float32)
 
 
-def limit(x, ceiling=0.89, ahead=0.004, release=0.12):
+def limit(x, ceiling=0.84, ahead=0.004, release=0.12):
     """A look-ahead limiter: the gain comes down before a peak and back
-    slowly after it."""
+    slowly after it. (The ceiling leaves room for what AAC adds to a
+    peak: the encoded sound stays under -1 dB.)"""
     peak = np.abs(x).max(axis=1)
     n = int(ahead * RATE)
     from scipy.ndimage import maximum_filter1d, uniform_filter1d

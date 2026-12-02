@@ -35,7 +35,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 WORK = pathlib.Path(os.environ.get("TRAILER_WORK", "/tmp/snook-trailer"))
 FRAMES = 2250  # 75 s
 # format: (the file's last word, x264's quality, the sound's bit rate)
-FORMATS = {"wide": ("youtube", "16", "384k"), "vertical": ("reels", "18", "256k")}
+FORMATS = {"wide": ("youtube", "16", "384k"), "vertical": ("reels", "18", "384k")}
 
 
 def main():

@@ -228,11 +228,13 @@ game and needs other cut points.
 
 ## A trailer
 
-`tools/trailer/` makes the game's trailer (1920×1080, 30 fps, about 75 s,
-in English or Brazilian Portuguese): the game filmed like a film (a lens
-with depth of field, slow motion, the table without the interface), the
-game's own screens, titles, every platform the game runs on, and a score
-written for it.
+`tools/trailer/` makes the game's trailer (30 fps, 75 s, in English or
+Brazilian Portuguese): the game filmed like a film (a lens with depth of
+field, slow motion, the table without the interface), the game's own
+screens, titles, every platform the game runs on, and a score written
+for it. It comes in two formats of the same cut: wide (1920×1080, for
+YouTube and the stores' pages, `…-youtube.mp4`) and vertical (1080×1920,
+for Instagram's Reels and the like, `…-reels.mp4`).
 
 ```sh
 cargo build -p snook-legend
@@ -243,7 +245,8 @@ python3 tools/trailer/shots.py film --jobs 3        # the table (an hour or two 
 python3 tools/trailer/ui.py stills                  # the game's screens
 python3 tools/trailer/ui.py play                    # a game, on a computer and on a phone
 python3 tools/trailer/score/make_score.py           # the music and the effects
-python3 tools/trailer/trailer.py --lang pt-BR --out /tmp/trailer
+python3 tools/trailer/trailer.py --lang pt-BR --out /tmp/trailer   # both formats
+python3 tools/trailer/trailer.py --lang en --format vertical --out /tmp/trailer
 ```
 
 **The director.** The recorder takes a script
@@ -283,6 +286,14 @@ mixed from: which shot is on when, and where the titles land.
 `mix.py` lays the shots' own sounds and the effects under the score and
 masters it (-14 LUFS, -1 dB true peak); `trailer.py` does it all, in
 parts at once, and encodes it.
+
+The stage has two layouts (`?format=`). Upright, a shot fills the height
+and shows a third of its width (which third is said per shot, `VX`),
+the shots from straight above are turned a quarter (the table is as
+tall as the picture), titles are stacked and fitted to the width, the
+game's screens are cropped to what can be read on a phone, the four
+devices stand two by two, and nothing that matters is under what a
+phone's app draws over a video (its top 220 px and its bottom 420 px).
 
 **The score** is synthesised by `tools/trailer/score/make_score.py`
 (numpy and scipy; no samples): its hits are on the cut's grid, and

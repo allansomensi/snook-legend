@@ -22,8 +22,9 @@ import lib  # noqa: E402
 WORK = pathlib.Path(os.environ.get("TRAILER_WORK", "/tmp/snook-trailer"))
 LANGS = ["en", "pt-BR"]
 SCREENS = ("menu-online,match-intro-computer,setup-free,lounge-players,ranking,profile-rating,"
-           "profile-achievements,setup-drills,match-3d")
-SHOWROOM = "showroom-cue-royal-whole,showroom-cue-filigree-whole,showroom-balls-galaxy"
+           "profile-achievements,setup-drills")
+SHOWROOM = ("showroom-cue-royal-butt,showroom-cue-filigree-joint,showroom-cue-chrome-butt,"
+            "showroom-balls-galaxy")
 SECONDS = 12
 
 

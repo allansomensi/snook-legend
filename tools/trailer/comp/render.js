@@ -2,6 +2,7 @@
 // video (Playwright's Chromium, ffmpeg):
 //   node render.js <lang> <work dir> <out.mp4> [first frame] [last frame, not included]
 //   node render.js <lang> <work dir> --stills <dir> <frame> [frame...]   (pictures of frames, to look at)
+// TRAILER_FORMAT=vertical photographs the stage laid out upright (1080x1920).
 // It also writes what the sound is mixed from beside the video (<out>.edl.json).
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -11,11 +12,14 @@ const path = require('path');
 (async () => {
   const [lang, work, out, ...rest] = process.argv.slice(2);
   const fps = 30;
+  const format = process.env.TRAILER_FORMAT === 'vertical' ? 'vertical' : 'wide';
+  const [vw, vh] = format === 'vertical' ? [1080, 1920] : [1920, 1080];
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--font-render-hinting=none'] });
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const page = await browser.newPage({ viewport: { width: vw, height: vh } });
   page.on('pageerror', (e) => console.error('page error:', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto('file://' + path.join(__dirname, 'stage.html') + `?lang=${lang}&work=${path.resolve(work)}`);
+  await page.goto('file://' + path.join(__dirname, 'stage.html') + `?lang=${lang}&work=${path.resolve(work)}&format=${format}`);
+  await page.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
   // (A mask from a file:// address is refused: the wordmark goes in as data.)
   const wordmark = path.join(__dirname, '../../../crates/client/assets/wordmark.png');
   const data = 'data:image/png;base64,' + fs.readFileSync(wordmark).toString('base64');

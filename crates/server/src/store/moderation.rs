@@ -254,8 +254,18 @@ impl Store {
         dispatch!(self, s => s.reports_by(user_id, limit))
     }
     /// Other accounts registered from the address this one was registered
-    /// from (the database keeps it; the memory store doesn't).
+    /// from, the newest first (at most 50).
     pub async fn linked_accounts(&self, user_id: i64) -> StoreResult<Vec<LinkedAccount>> {
         dispatch!(self, s => s.linked_accounts(user_id))
+    }
+    /// The address `user_id` was registered from, as counted (an IPv6
+    /// address stands for its /64); empty when not known.
+    pub async fn register_ip(&self, user_id: i64) -> StoreResult<String> {
+        dispatch!(self, s => s.register_ip(user_id))
+    }
+    /// Accounts (not deleted) registered from `ip` (as counted), the newest
+    /// first (at most 50).
+    pub async fn accounts_from(&self, ip: &str) -> StoreResult<Vec<LinkedAccount>> {
+        dispatch!(self, s => s.accounts_from(ip))
     }
 }

@@ -9,6 +9,14 @@
 //! them signed in (the lounge's players, an open table and a tournament).
 //! The session tokens are written to `tokens.txt` as `name=token` lines,
 //! to put in the game's `settings.ini` (`token=`, `token_server=`).
+//!
+//! For the staff portal (the website's `/admin`): with `SNOOK_LEGEND_ADMINS`
+//! naming one of these accounts (`Ana`), it is an administrator and a
+//! portal session for it is written to `portal-tokens.txt` (beside
+//! `tokens.txt`, `name=token`: the token goes in the tab's
+//! `sessionStorage`, key `snook-legend-admin`). The accounts come from
+//! addresses of the documentation ranges (two of them share one), the
+//! lounge shows a month of activity, and a few reports wait.
 
 use std::time::Duration;
 
@@ -21,6 +29,17 @@ use tokio_tungstenite::connect_async;
 use tokio_tungstenite::tungstenite::Message;
 
 const PASSWORD: &str = "secret123";
+
+/// The address each account was made from and connects from (RFC 5737's
+/// documentation ranges; Mehmet and Tomasz share one).
+fn address(k: usize) -> String {
+    match k {
+        8 | 13 => "203.0.113.77".into(),
+        k if k % 3 == 0 => format!("192.0.2.{}", 10 + k),
+        k if k % 3 == 1 => format!("198.51.100.{}", 20 + k),
+        k => format!("203.0.113.{}", 30 + k),
+    }
+}
 
 const PLAYERS: &[(&str, &str, i32)] = &[
     ("Ana", "BR", 1684),
@@ -57,6 +76,9 @@ async fn main() {
     let addr = format!("127.0.0.1:{port}").parse().unwrap();
     let mut config = Config { bind: addr, ..Config::default() };
     config.settings.max_connections_per_ip = 200;
+    // The lounge's players below say where they connect from (a proxy's
+    // header, believed from this computer).
+    config.client_ip_header = Some("x-forwarded-for".into());
     // The staff portal against these players (`npm run dev` in the
     // website's repository): its origin, and who signs in to it.
     config.admin_origin = std::env::var("SNOOK_LEGEND_ADMIN_ORIGIN").ok();
@@ -77,14 +99,15 @@ async fn main() {
     let t0 = now();
     let hash = server.hash_password(PASSWORD).await.unwrap();
     let mut ids = Vec::new();
-    for (name, country, rating) in PLAYERS {
+    for (k, (name, country, rating)) in PLAYERS.iter().enumerate() {
+        let ip = address(k);
         let user = NewUser {
             username: name,
             password_hash: &hash,
             country,
             rating: *rating,
             role: Role::Player,
-            ip: "127.0.0.1",
+            ip: &ip,
             minor: Some(false),
         };
         let u = store.create_user(&user).await.unwrap().expect("a new account");
@@ -102,6 +125,62 @@ async fn main() {
         tokens.push_str(&format!("{name}={token}\n"));
     }
     std::fs::write(&tokens_path, tokens).unwrap();
+    // The staff portal: an administrator's session (no two-step sign-in).
+    let mut portal = String::new();
+    for (k, (name, ..)) in PLAYERS.iter().enumerate() {
+        if server.config.admins.iter().any(|a| a.eq_ignore_ascii_case(name)) {
+            store.set_role(ids[k], Role::Admin).await.unwrap();
+            let token = new_token();
+            store
+                .create_session(&token_hash(&token), ids[k], SessionKind::Admin, t0, t0 + 8 * 3600)
+                .await
+                .unwrap();
+            portal.push_str(&format!("{name}={token}\n"));
+        }
+    }
+    if !portal.is_empty() {
+        let path = std::path::Path::new(&tokens_path).with_file_name("portal-tokens.txt");
+        std::fs::write(&path, portal).unwrap();
+    }
+    // A month of the lounge hour by hour (the portal's activity, peak
+    // hours, retention): busier in Brazil's evenings and at weekends.
+    {
+        let now_hour = snook_legend_server::store::hour_of(t0);
+        for h in now_hour - 24 * 28..now_hour {
+            let local = (h - 3).rem_euclid(24);
+            let weekday = ((h - 3).div_euclid(24) + 4).rem_euclid(7);
+            let evening =
+                [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 5, 5, 6, 7, 9, 11, 13, 14, 12, 7];
+            let weekend = if weekday == 0 || weekday == 6 { 3 } else { 0 };
+            let n = (evening[local as usize] + weekend + (h % 3) as usize).min(ids.len());
+            let users: Vec<i64> =
+                ids.iter().cycle().skip(h as usize % ids.len()).take(n).copied().collect();
+            let players = n as u32 + (h % 4) as u32;
+            store.sample_online(h, &users, players, players / 2).await.unwrap();
+        }
+    }
+    // Reports waiting for the staff.
+    {
+        use snook_legend_server::store::NewReport;
+        let reports = [
+            (3, 12, "Harassment", "Kept insulting me after the game."),
+            (9, 7, "Cheating or abuse", "Lost on purpose to his friend three times."),
+            (15, 22, "Offensive name", ""),
+            (4, 12, "Spam", "Posting the same link in the lounge."),
+            (19, 10, "Harassment", "Rude in the table chat."),
+        ];
+        for (k, (from, to, reason, details)) in reports.iter().enumerate() {
+            let r = NewReport {
+                reporter: ids[*from],
+                target: ids[*to],
+                reason: reason.to_string(),
+                details: details.to_string(),
+                context: String::new(),
+                at: t0 - 1_800 * (k as i64 + 1),
+            };
+            store.create_report_with_game(&r, None, None).await.unwrap();
+        }
+    }
 
     // Ana: coins, VIP, XP, a status, an avatar.
     store.credit(ana, 12_450, "staff", None, t0).await.unwrap();
@@ -344,7 +423,10 @@ async fn main() {
         let url = url.clone();
         let name = name.to_string();
         tokio::spawn(async move {
-            let Ok((mut ws, _)) = connect_async(&url).await else { return };
+            use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+            let mut request = url.as_str().into_client_request().unwrap();
+            request.headers_mut().insert("x-forwarded-for", address(k).parse().unwrap());
+            let Ok((mut ws, _)) = connect_async(request).await else { return };
             let send = |m: ClientMsg| Message::text(m.to_json());
             let _ = ws
                 .send(send(ClientMsg::Hello {

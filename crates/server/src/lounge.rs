@@ -639,6 +639,9 @@ pub struct LiveSnapshot {
     pub tournaments: Vec<TournamentInfo>,
     /// What each player's game runs on (by name; the staff's only).
     pub clients: BTreeMap<String, snook_legend_proto::ClientInfo>,
+    /// The address each player is connected from, as counted (by name;
+    /// administrators only: the staff API leaves it out for moderators).
+    pub addresses: BTreeMap<String, String>,
 }
 
 impl Lounge {
@@ -782,6 +785,16 @@ impl Lounge {
 
     pub fn session_user(&self, name: &str) -> Option<&User> {
         self.sessions.get(&key(name)).map(|s| &s.user)
+    }
+
+    /// The address `name` is connected from (as counted), if online.
+    pub fn address_of(&self, name: &str) -> Option<String> {
+        self.sessions.get(&key(name)).map(|s| s.ip.clone()).filter(|ip| !ip.is_empty())
+    }
+
+    /// The accounts online from `ip` (as counted).
+    pub fn online_from(&self, ip: &str) -> Vec<i64> {
+        self.sessions.values().filter(|s| !s.guest && s.ip == ip).map(|s| s.user.id).collect()
     }
 
     /// Distinct client addresses online (if this is 1 with many players, the
@@ -1487,6 +1500,12 @@ impl Lounge {
                 .sessions
                 .values()
                 .map(|s| (s.user.username.clone(), s.client.clone()))
+                .collect(),
+            addresses: self
+                .sessions
+                .values()
+                .filter(|s| !s.ip.is_empty())
+                .map(|s| (s.user.username.clone(), s.ip.clone()))
                 .collect(),
         }
     }

@@ -1,5 +1,33 @@
 # Changelog
 
+## Not released yet
+
+The staff portal, redrawn (on the website), with what the staff asked
+for: the addresses players connect from, for administrators, and more on
+the countries players come from. No change to the game, the protocol or
+the database (no migration).
+
+### Staff portal
+- **Addresses (IP), for administrators**: a player's page shows the
+  address the account was made from and the one it is connected from now;
+  the live view shows each online player's; a search for a whole address
+  finds the accounts made from it and those connected from it now. As the
+  server counts them: an IPv6 address stands for its /64 network. No place
+  is worked out from an address.
+- **Accounts that share an address, for every staff member** (names, no
+  address): the other accounts made from a player's address on their page,
+  and the players online from one address in the live view (a game between
+  two of them stands out).
+- **Players by country**, the country of their profile: besides the
+  accounts, those made this week and those online, the ones seen in the last
+  7 and 30 days and the platforms of each country's players.
+
+### Development
+- **The portal against made-up players** (`examples/ux_seed.rs`): with
+  `SNOOK_LEGEND_ADMINS=Ana`, a portal session is written to
+  `portal-tokens.txt`; the accounts come from documentation addresses (two
+  share one), the lounge shows a month of activity and a few reports wait.
+
 ## 0.14.2 (protocol 27)
 
 Fixes for phones: a dialog taller than the screen scrolls with a finger,

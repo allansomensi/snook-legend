@@ -378,6 +378,73 @@ async fn moderators_see_less_and_answer_no_reports_about_themselves() {
     assert_eq!(resolve(999_999, &boss).await, 404);
 }
 
+/// The addresses players register and connect from are shown to
+/// administrators (a player's page, the live view, a search by address);
+/// moderators see which accounts share one, never the address.
+#[tokio::test]
+async fn addresses_are_for_administrators() {
+    let s = start().await;
+    let boss = token(&s.host, "boss").await;
+    let _gil = Client::register(&s.url, "gil").await;
+    let _ivo = Client::register(&s.url, "ivo").await;
+    let _hana = Client::register(&s.url, "hana").await;
+    let (code, _) =
+        request(&s.host, "POST", "/admin/api/users/hana/role", &boss, r#"{"role":"moderator"}"#)
+            .await;
+    assert_eq!(code, 200);
+    let mods = token(&s.host, "hana").await;
+    let linked = |v: &Value| -> Vec<String> {
+        v["linked_accounts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|a| a["username"].as_str().unwrap().to_string())
+            .collect()
+    };
+
+    // A player's page: where the account was made from and where it is
+    // connected from now, for the administrator.
+    let (_, v) = request(&s.host, "GET", "/admin/api/users/gil", &boss, "").await;
+    assert_eq!(v["addresses"]["register"], "127.0.0.1", "{v}");
+    assert_eq!(v["addresses"]["current"], "127.0.0.1", "{v}");
+    assert!(linked(&v).contains(&"ivo".to_string()), "{v}");
+    // An account not connected: where it was made only.
+    let (_, v) = request(&s.host, "GET", "/admin/api/users/boss", &boss, "").await;
+    assert_eq!(v["addresses"]["register"], "1.2.3.4", "{v}");
+    assert!(v["addresses"]["current"].is_null(), "{v}");
+    assert!(linked(&v).is_empty(), "{v}");
+    // The moderator: the accounts made from the same address, not the address.
+    let (_, v) = request(&s.host, "GET", "/admin/api/users/gil", &mods, "").await;
+    assert!(v["addresses"].is_null(), "{v}");
+    assert!(linked(&v).contains(&"ivo".to_string()), "{v}");
+
+    // The live view: each player's address for the administrator; who
+    // shares one for everyone.
+    let shares = |v: &Value| {
+        v["shared_addresses"].as_array().unwrap().iter().any(|g| {
+            let g: Vec<&str> = g.as_array().unwrap().iter().filter_map(|n| n.as_str()).collect();
+            g.contains(&"gil") && g.contains(&"ivo")
+        })
+    };
+    let (_, v) = request(&s.host, "GET", "/admin/api/live", &boss, "").await;
+    assert_eq!(v["addresses"]["gil"], "127.0.0.1", "{v}");
+    assert!(shares(&v), "{v}");
+    let (_, v) = request(&s.host, "GET", "/admin/api/live", &mods, "").await;
+    assert_eq!(v["addresses"], serde_json::json!({}), "{v}");
+    assert!(shares(&v), "{v}");
+
+    // A search by address: the accounts made from it and those connected
+    // from it (administrators); nothing for a moderator.
+    let (_, v) = request(&s.host, "GET", "/admin/api/users?q=127.0.0.1", &boss, "").await;
+    let found = names(&v);
+    assert!(found.contains(&"gil".to_string()) && found.contains(&"ivo".to_string()), "{v}");
+    assert!(!found.contains(&"boss".to_string()), "{v}");
+    let (_, v) = request(&s.host, "GET", "/admin/api/users?q=1.2.3.4", &boss, "").await;
+    assert_eq!(names(&v), ["boss"]);
+    let (_, v) = request(&s.host, "GET", "/admin/api/users?q=127.0.0.1", &mods, "").await;
+    assert_eq!(v["total"], 0, "{v}");
+}
+
 #[tokio::test]
 async fn the_portal_moderates_the_lounge() {
     let s = start().await;

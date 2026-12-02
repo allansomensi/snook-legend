@@ -679,6 +679,7 @@ async fn memory_store() {
     ops_and_modes(&Store::memory()).await;
     account_security(&Store::memory()).await;
     clients(&Store::memory()).await;
+    addresses_and_countries(&Store::memory()).await;
 }
 
 #[tokio::test]
@@ -707,6 +708,78 @@ async fn postgres_store() {
     ops_and_modes(&Store::postgres(&url, 3).await.unwrap()).await;
     account_security(&Store::postgres(&url, 3).await.unwrap()).await;
     clients(&Store::postgres(&url, 3).await.unwrap()).await;
+    addresses_and_countries(&Store::postgres(&url, 3).await.unwrap()).await;
+}
+
+/// The address an account was made from, the accounts made from one
+/// address (the staff portal, 0.14.3), and the players of each profile's
+/// country: seen lately, and what their games run on.
+async fn addresses_and_countries(store: &Store) {
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    let now = snook_legend_server::now();
+    let make = |name: &'static str, ip: &'static str, country: &'static str| NewUser {
+        username: name,
+        password_hash: "h",
+        country,
+        rating: 1200,
+        role: Role::Player,
+        ip,
+        minor: None,
+    };
+    let x = store.create_user(&make("adr_x", "198.51.100.7", "IS")).await.unwrap().unwrap();
+    let y = store.create_user(&make("adr_y", "198.51.100.7", "IS")).await.unwrap().unwrap();
+    let z = store.create_user(&make("adr_z", "2001:db8:1:2::", "TV")).await.unwrap().unwrap();
+    let gone = store.create_user(&make("adr_gone", "198.51.100.7", "IS")).await.unwrap().unwrap();
+    store.delete_account(gone.id, now).await.unwrap();
+    assert_eq!(store.register_ip(x.id).await.unwrap(), "198.51.100.7");
+    assert_eq!(store.register_ip(z.id).await.unwrap(), "2001:db8:1:2::");
+    assert_eq!(store.register_ip(999_999).await.unwrap(), "", "no such account");
+    let names = |list: Vec<snook_legend_server::store::LinkedAccount>| -> Vec<String> {
+        let mut v: Vec<String> = list.into_iter().map(|a| a.username).collect();
+        v.sort();
+        v
+    };
+    // The other accounts from the same address (not deleted ones).
+    assert_eq!(names(store.linked_accounts(x.id).await.unwrap()), ["adr_y"]);
+    assert!(store.linked_accounts(z.id).await.unwrap().is_empty());
+    assert_eq!(names(store.accounts_from("198.51.100.7").await.unwrap()), ["adr_x", "adr_y"]);
+    assert!(store.accounts_from("").await.unwrap().is_empty());
+    assert!(store.accounts_from("203.0.113.1").await.unwrap().is_empty());
+
+    // Seen 2 and 20 days ago, and now; x's game is the PC's.
+    store.touch(x.id, now - 2 * 86_400).await.unwrap();
+    store.touch(y.id, now - 20 * 86_400).await.unwrap();
+    store.touch(z.id, now).await.unwrap();
+    let pc =
+        ClientInfo { platform: Platform::Windows, channel: Channel::Msi, ..Default::default() };
+    store.record_client(x.id, &pc, now - 2 * 86_400).await.unwrap();
+    let rows = store.countries(now).await.unwrap();
+    let of = |c: &str| rows.iter().find(|r| r.country == c).cloned().unwrap();
+    let is = of("IS");
+    assert_eq!((is.players, is.new_players, is.active_7d, is.active_30d), (2, 2, 1, 2), "{is:?}");
+    let tv = of("TV");
+    assert_eq!((tv.players, tv.active_7d, tv.active_30d), (1, 1, 1));
+    // Seen 40 days on: nobody of Iceland's in the last 30 days.
+    let later = store.countries(now + 40 * 86_400).await.unwrap();
+    let is_later = later.iter().find(|r| r.country == "IS").unwrap();
+    assert_eq!((is_later.players, is_later.new_players, is_later.active_30d), (2, 0, 0));
+    let mut platforms: Vec<(String, String, i64)> = store
+        .country_platforms(now)
+        .await
+        .unwrap()
+        .into_iter()
+        .filter(|r| r.country == "IS" || r.country == "TV")
+        .map(|r| (r.country, r.platform, r.players))
+        .collect();
+    platforms.sort();
+    assert_eq!(
+        platforms,
+        vec![
+            ("IS".into(), "".into(), 1),
+            ("IS".into(), "windows".into(), 1),
+            ("TV".into(), "".into(), 1)
+        ]
+    );
 }
 
 /// What each player's game last ran on (0.14.0, migration 0039): kept per

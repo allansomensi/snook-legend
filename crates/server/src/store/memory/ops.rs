@@ -6,9 +6,9 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use snook_legend_proto::shop::{VIP_GIFT, VIP_MONTH_SECS};
 
 use super::super::{
-    AuctionRow, BidOutcome, CoinDay, CountryRow, Export, HourRow, ItemSales, MaintenanceRow,
-    NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow, SettingRow, StoreResult,
-    StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
+    AuctionRow, BidOutcome, CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales,
+    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
+    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
 };
 use super::MemoryStore;
 
@@ -521,21 +521,38 @@ impl MemoryStore {
             .collect())
     }
 
-    pub fn countries(&self, since: i64) -> StoreResult<Vec<CountryRow>> {
+    pub fn countries(&self, now: i64) -> StoreResult<Vec<CountryRow>> {
         let s = self.lock();
+        let (week, month) = (now - 7 * 86_400, now - 30 * 86_400);
         let mut by: BTreeMap<String, CountryRow> = BTreeMap::new();
         for u in s.users.values().filter(|u| u.deleted_at.is_none()) {
             let row = by.entry(u.country.clone()).or_insert(CountryRow {
                 country: u.country.clone(),
                 players: 0,
                 new_players: 0,
+                active_7d: 0,
+                active_30d: 0,
             });
             row.players += 1;
-            if u.created_at >= since {
-                row.new_players += 1;
-            }
+            row.new_players += i64::from(u.created_at >= week);
+            row.active_7d += i64::from(u.last_seen >= week);
+            row.active_30d += i64::from(u.last_seen >= month);
         }
         Ok(by.into_values().collect())
+    }
+
+    pub fn country_platforms(&self, now: i64) -> StoreResult<Vec<CountryPlatformRow>> {
+        let s = self.lock();
+        let month = now - 30 * 86_400;
+        let mut by: BTreeMap<(String, String), i64> = BTreeMap::new();
+        for u in s.users.values().filter(|u| u.deleted_at.is_none() && u.last_seen >= month) {
+            let platform = s.clients.get(&u.id).map_or("", |(c, _)| c.platform.code());
+            *by.entry((u.country.clone(), platform.to_string())).or_default() += 1;
+        }
+        Ok(by
+            .into_iter()
+            .map(|((country, platform), players)| CountryPlatformRow { country, platform, players })
+            .collect())
     }
 
     pub fn record_client(

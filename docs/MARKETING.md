@@ -79,7 +79,7 @@ Três públicos, três conversas:
 
 | Público | Onde está | O que chama a atenção |
 |---|---|---|
-| Quem joga sinuca no Brasil | No celular: Instagram, Facebook, Kwai, TikTok, YouTube, WhatsApp | A regra de bar, as jogadas, a discussão sobre o que vale e o que não vale |
+| Quem joga sinuca no Brasil | No celular: Instagram, Facebook, TikTok, YouTube, WhatsApp | A regra de bar, as jogadas, a discussão sobre o que vale e o que não vale |
 | Quem joga sinuca no computador, no mundo | Microsoft Store, itch.io, busca | Física, ranking online, grátis, leve |
 | Quem programa, usa Linux ou gosta de código aberto | GitHub, fóruns e boletins de Rust e de jogos livres | Rust, física determinística igual em todas as plataformas, servidor que confere cada tacada, 20 MB |
 
@@ -141,9 +141,10 @@ aparece no rodapé e nos dados estruturados.
 | Reddit | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 | Lemmy | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 
-Sem conta registrada aqui em 02/12/2026: YouTube, Kwai, Discord,
-WhatsApp, Game Jolt, Mastodon. O plano de dezembro prevê criar YouTube e
-Kwai; cada conta nova entra na tabela no dia em que for criada.
+Sem conta registrada aqui em 02/12/2026: YouTube, Discord, WhatsApp, Game
+Jolt, Mastodon. O plano de dezembro prevê criar o canal no YouTube; cada
+conta nova entra na tabela no dia em que for criada. **Kwai: o dono decidiu,
+em 02/12/2026, não usar.** Não crie conta lá nem proponha de novo.
 Antes de tratar qualquer outra conta como existente, confirme com o dono.
 
 Dentro do próprio jogo há mais um canal, o do portal da equipe

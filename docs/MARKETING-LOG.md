@@ -79,3 +79,4 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   português passam a usar `snooklegend.app/pt/android`, porque
   `snooklegend.app/android` abre em inglês.
 - Conta do jogo criada no TikTok: `@snooklegend`.
+- O dono decidiu não usar o Kwai: saiu do plano e dos textos dos posts.

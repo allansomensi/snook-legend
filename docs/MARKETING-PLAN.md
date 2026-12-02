@@ -58,9 +58,8 @@ testadores não usaram o app. A seção
 ### B. Um vídeo de sinuca por dia, em português
 
 Doze vídeos novos, um por dia a partir de 05/12, publicados no Instagram
-(Reels), no Facebook, no TikTok, no YouTube (Shorts) e no Kwai. O Kwai entra
-porque declara 60 milhões de usuários por mês no Brasil, e publicar nele o
-mesmo arquivo custa um minuto. Cada vídeo é uma pergunta sobre sinuca (uma
+(Reels), no Facebook, no TikTok e no YouTube (Shorts). O Kwai ficou de fora
+por decisão do dono, em 02/12/2026. Cada vídeo é uma pergunta sobre sinuca (uma
 regra de bar, uma jogada, uma posição), mostrada no jogo. O nome do jogo
 aparece só na cartela final. Roteiros e formato em [Os vídeos](#os-vídeos).
 
@@ -121,7 +120,7 @@ dinheiro, o alcance varia muito de um vídeo para outro.
 
 ## Rotina de todo dia (30 a 45 minutos)
 
-1. Publicar o vídeo do dia nas cinco redes, entre 18h e 21h, quando dá para
+1. Publicar o vídeo do dia nas quatro redes, entre 18h e 21h, quando dá para
    responder na hora. Sempre o arquivo original, sem a marca-d'água de outra
    rede. No Threads, o mesmo vídeo com a pergunta.
 2. Responder a todos os comentários, de preferência com outra pergunta.
@@ -152,10 +151,11 @@ Num dia sem tempo, só os itens 1 e 2.
       copa de sábado. Portal → Eventos: moedas em dobro neste fim de semana.
 - [ ] Portal → Configurações: conferir o dia, a hora e o fuso da copa
       semanal, e pôr um prêmio da casa.
-- [ ] Criar as contas do jogo no TikTok, no YouTube (canal de marca) e no
-      Kwai, com o mesmo nome, a mesma imagem e a [bio](#bio). Registrar em
+- [ ] Criar as contas do jogo no TikTok (feito em 02/12: `@snooklegend`) e
+      no YouTube (canal de marca), com o mesmo nome, a mesma imagem e a
+      [bio](#bio). Registrar em
       [MARKETING.md](MARKETING.md) e em `src/lib/site.ts` do site.
-- [ ] Publicar nas três o trailer vertical em português, e no YouTube também
+- [ ] Publicar nas duas o trailer vertical em português, e no YouTube também
       o horizontal: o endereço dele serve para a página do itch.io e para o
       vídeo da listagem da Play.
 
@@ -201,7 +201,7 @@ Num dia sem tempo, só os itens 1 e 2.
 
 - [ ] Rotina, com o vídeo 4.
 - [ ] Dez mensagens, escritas uma a uma, para páginas e criadores pequenos de
-      sinuca no Instagram, no Kwai e no TikTok
+      sinuca no Instagram e no TikTok
       ([modelo](#mensagem-para-páginas-e-criadores-de-sinuca)).
 - [ ] Dois e-mails para a imprensa de jogos brasileiros
       ([modelo](#e-mail-para-a-imprensa)).
@@ -519,7 +519,7 @@ retorno deles chega só ao desenvolvedor.
       nem venha depois de uma pergunta.
    3. No site: o trailer na página inicial; o teste do Android visível
       também no computador, com um QR; um evento em cada um dos três botões
-      de `/android`; um endereço curto por rede (`/ig`, `/tt`, `/kw`, `/yt`)
+      de `/android`; um endereço curto por rede (`/ig`, `/tt`, `/yt`)
       para saber de onde vem cada visita.
    4. "Tem gente procurando partida": um aviso, para quem quiser, quando
       alguém entra na fila e não há adversário.
@@ -553,8 +553,6 @@ Consultadas em 02/12/2026.
   descoberta](https://learn.microsoft.com/en-us/partner-center/insights/ratings-and-reviews).
 - Pedido de avaliação na Play: [In-App Reviews
   API](https://developer.android.com/guide/playcore/in-app-review).
-- Kwai no Brasil: [Mobile
-  Time](https://www.mobiletime.com.br/noticias/19/01/2026/kwai-zero-rating-2026/).
 - Canais do WhatsApp: [blog do
   WhatsApp](https://blog.whatsapp.com/introducing-whatsapp-channels-a-private-way-to-follow-what-matters?lang=pt_BR).
 - Banimento e contas novas no Reddit: [Ajuda do

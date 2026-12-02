@@ -10,7 +10,7 @@ o que o vídeo escreve, para que o texto do post e o do vídeo combinem.
 | Rede | Língua | Bloco | Onde fica o endereço |
 |---|---|---|---|
 | Instagram (Reels) e Facebook | Português | "Instagram e Facebook": o mesmo texto nas duas | No texto e no link do perfil |
-| TikTok e Kwai | Português | "TikTok e Kwai": o mesmo texto nas duas | No texto e no vídeo; o link do perfil pode não estar liberado |
+| TikTok | Português | "TikTok" | No texto e no vídeo; o link do perfil pode não estar liberado |
 | YouTube (Shorts) | Português | "YouTube": o título e a descrição | Na descrição e no vídeo |
 | Threads | Português | "Threads" | No link do perfil; o texto é só a conversa |
 | Bluesky e X | Inglês | "Bluesky e X": o mesmo texto nas duas | No texto |
@@ -37,7 +37,7 @@ Antes de publicar:
 
 ## Perfis
 
-Bio curta, para o TikTok e o Kwai (cabe em 80 caracteres):
+Bio curta, para o TikTok (cabe em 80 caracteres):
 
 ```text
 Sinuca 3D grátis, regra do bar 🎱 Android (teste): snooklegend.app/pt/android
@@ -86,7 +86,7 @@ Free on Windows, macOS and Linux: snooklegend.app · Android (closed test): snoo
 
 ### O trailer vertical
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Sinuca 3D com a regra do bar, online e grátis 🎱 No computador e, em teste, no Android.
@@ -197,7 +197,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #sinucadebar #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Bateu primeiro na bola do adversário: quantas bolas ele ganha? No seu bar também são duas? 🎱
@@ -254,7 +254,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #tabela #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 De tabela: você mata essa? De dez, quantas você acerta? 🎱
@@ -309,7 +309,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #masse #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Massé num jogo de sinuca? Você teria coragem de tentar essa no bar? 🎱
@@ -366,7 +366,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #bola8 #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 A 8 caiu sozinha na saída: ganhou ou perdeu? Onde você joga vale o quê? 🎱
@@ -423,7 +423,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #jogos #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Esse adversário aposta tudo em toda tacada. Você joga como o Tito ou joga seguro? 🎱
@@ -480,7 +480,7 @@ Para jogar: Android em teste em snooklegend.app/pt/android (link no perfil); no 
 #sinuca #sinuquinha #bilhar #torneio #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Sábado, 20h (horário de Brasília): Copa de Sábado no Snook Legend. Uma hora de arena, entrada grátis. Marca quem você quer enfrentar 🎱
@@ -534,7 +534,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #sinucadebar #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Bola pulando por cima da outra: no seu bar vale ou é falta? 🎱
@@ -589,7 +589,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #regrabrasileira #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Branca na caçapa: o adversário ganha bola na mão ou uma bola a menos na mesa? 🎱
@@ -644,7 +644,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 #sinuca #sinuquinha #bilhar #torneio #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 As três melhores tacadas da Copa de Sábado. Pódio: [campeão], [vice], [terceiro]. Sábado que vem você entra? 🎱
@@ -701,7 +701,7 @@ O Snook Legend tem as duas, cada uma com o seu ranking. Grátis. Android em test
 #sinuca #sinuquinha #bilhar #regrabrasileira #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 A mesma falta, duas regras: a do bar e a oficial. Qual é mais justa? 🎱
@@ -758,7 +758,7 @@ Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft S
 #sinuca #bilhar #jogodesinuca #jogoindie #gamedev
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Este jogo de sinuca foi feito por uma pessoa só. O que você colocaria nele? 🎱
@@ -815,7 +815,7 @@ O Android ainda está em teste: quem entra agora joga antes de o jogo sair na Pl
 #sinuca #sinuquinha #bilhar #desafio #jogodesinuca
 ```
 
-**TikTok e Kwai**
+**TikTok**
 
 ```text
 Desafio do dia: essa tentativa foi de [X] bolas sem errar. Você passa disso? 🎱

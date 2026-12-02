@@ -226,6 +226,68 @@ the page by language. The cut and its crossfades are a list at the
 top of the script, timed for its default seed: another seed plays another
 game and needs other cut points.
 
+## A trailer
+
+`tools/trailer/` makes the game's trailer (1920×1080, 30 fps, about 75 s,
+in English or Brazilian Portuguese): the game filmed like a film (a lens
+with depth of field, slow motion, the table without the interface), the
+game's own screens, titles, every platform the game runs on, and a score
+written for it.
+
+```sh
+cargo build -p snook-legend
+cargo build -p snook_legend_server --example ux_seed
+cargo build --release -p snook_legend_core --example shot_lab
+export TRAILER_WORK=/tmp/snook-trailer
+python3 tools/trailer/shots.py film --jobs 3        # the table (an hour or two without a GPU)
+python3 tools/trailer/ui.py stills                  # the game's screens
+python3 tools/trailer/ui.py play                    # a game, on a computer and on a phone
+python3 tools/trailer/score/make_score.py           # the music and the effects
+python3 tools/trailer/trailer.py --lang pt-BR --out /tmp/trailer
+```
+
+**The director.** The recorder takes a script
+(`SNOOK_LEGEND_DIRECTOR=<file>`, `crates/client/src/director.rs`): a row
+per frame of the video with the game's time that frame takes (less than
+a frame's worth is slow motion), where the camera is and looks, its
+field of view, the distance in focus and the radius of the lens. With
+`sub <n>` each frame of the video is the average, in linear light, of n
+pictures, each drawn from another point of the lens and a moment later
+while the shutter is open: depth of field, motion blur and smooth edges
+come from that, with no anti-aliasing asked of the graphics card. `clean 1`
+takes the picture before the interface is drawn; `dry 1` draws nothing
+and only writes the log (where every ball is at each frame, and what was
+heard), which is what a camera is planned against. The script also lays
+a table out by hand (`ball <id> <x> <y>`, or `rack`) and says the
+strokes played on it; each is acted out as the computer's are, the cue
+coming through to the ball. In slow motion the balls are drawn between
+two steps of the simulation (which goes on step by step, as in a game),
+and the sounds are lowered, as a film's are. Release builds ignore all
+of it.
+
+**The shots.** `tools/trailer/shots.py` holds the takes (a table and its
+strokes) and the shots (a take, a look, a camera written against the
+take's log, the game's speed at each moment). The strokes were found
+with `crates/core/examples/shot_lab.rs`, which plays a stroke on a table
+and prints what it did: a break that makes three balls, a draw the
+length of the table, a jump over a ball, a massé round one, a bank, the
+8 rolled slowly into a corner. `preview` films a shot small and quick,
+`sheet` adds a contact sheet, `film` is the real thing (kept: delete a
+shot's file to film it again).
+
+**The cut.** `tools/trailer/comp/stage.js` is the cut: what is on the
+stage (`stage.html`) at each frame, on a grid of 120 beats a minute (a
+beat is 15 frames). `render.js` photographs it frame by frame
+(Playwright's Chromium) and writes beside the video what the sound is
+mixed from: which shot is on when, and where the titles land.
+`mix.py` lays the shots' own sounds and the effects under the score and
+masters it (-14 LUFS, -1 dB true peak); `trailer.py` does it all, in
+parts at once, and encodes it.
+
+**The score** is synthesised by `tools/trailer/score/make_score.py`
+(numpy and scipy; no samples): its hits are on the cut's grid, and
+`timing.json` says where.
+
 ## Changes
 
 | Where | Before | Now |

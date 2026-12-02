@@ -123,6 +123,10 @@ impl Controls {
 /// How far the cue tip stands off the cue ball while aiming: drawn back as
 /// the stroke is charged.
 fn aim_gap(m: &Match) -> f64 {
+    // (A directed recording: the stroke coming through, see `Match::stroke_gap`.)
+    if let Some(gap) = m.stroke_gap {
+        return gap;
+    }
     0.006 + if m.aim.charging { 0.03 + m.aim.power as f64 * 0.25 } else { 0.03 }
 }
 

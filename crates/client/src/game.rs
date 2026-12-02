@@ -386,6 +386,22 @@ pub struct Match {
     /// It was this player's turn at the last frame (online, a chime says
     /// when it comes back).
     my_turn_seen: bool,
+    /// Development aid (a directed recording, see `director.rs`): the
+    /// balls shown between two steps of the simulation, so slow motion is
+    /// smooth.
+    smooth: Option<Smooth>,
+    /// The same: how far the cue's tip is from the cue ball as the
+    /// computer's stroke comes through (none: as the power says).
+    pub stroke_gap: Option<f64>,
+}
+
+/// The balls between two steps of the simulation (see [`Match::smooth`]).
+#[derive(Default)]
+struct Smooth {
+    /// Time since the last step (s).
+    since: f64,
+    before: Vec<snook_legend_core::Ball>,
+    shown: Vec<snook_legend_core::Ball>,
 }
 
 /// A drill session: its tries, what each gave, and every stroke (for the
@@ -704,6 +720,8 @@ impl Match {
             visit_run: (0, 0),
             last_tick: None,
             my_turn_seen: false,
+            smooth: crate::record::directed().then(Smooth::default),
+            stroke_gap: None,
             coach: false,
             intro: None,
             intro_seen: false,
@@ -857,6 +875,61 @@ impl Match {
         m.video = Video::of(&info.replay);
         m.begin_turn();
         m
+    }
+
+    /// Development aid (the director of a recording, see `director.rs`): a
+    /// table laid out by hand (or the rack) and the strokes played on it,
+    /// each acted out as the computer's are.
+    pub fn directed(
+        layout: &crate::director::Layout,
+        names: [String; 2],
+        rules: snook_legend_core::Rules,
+        looks: (String, String),
+        effect: &str,
+    ) -> Option<Match> {
+        let settings = MatchSettings {
+            mode: MatchMode::Demo,
+            names,
+            guide: AimGuide::Off,
+            shot_clock: None,
+            ladder: None,
+            rules,
+        };
+        let mut m = Match::new(&settings, 1);
+        if let Some(balls) = &layout.balls {
+            let r = m.game.table().spec.ball_radius;
+            let mut v = serde_json::to_value(&m.game).ok()?;
+            for b in v["balls"].as_array_mut()? {
+                let id = b["id"].as_u64()? as u8;
+                match balls.iter().find(|p| p.0 == id) {
+                    Some(&(_, x, y)) => {
+                        b["position"] = serde_json::json!([x, y, r]);
+                        b["status"] = serde_json::json!("InPlay");
+                    }
+                    // (Off the table, not in a pocket: nothing of it is drawn.)
+                    None => b["status"] = serde_json::json!("OffTable"),
+                }
+            }
+            v["groups"] = if layout.stripes {
+                serde_json::json!(["Stripes", "Solids"])
+            } else {
+                serde_json::json!(["Solids", "Stripes"])
+            };
+            v["is_break"] = serde_json::json!(false);
+            v["ball_in_hand"] = serde_json::Value::Null;
+            v["current"] = serde_json::json!(layout.current);
+            m.game = serde_json::from_value(v)
+                .map_err(|e| eprintln!("director: the table was not laid out ({e})"))
+                .ok()?;
+        }
+        m.cue_looks = [looks.clone(), looks];
+        m.effects = [effect.to_string(), effect.to_string()];
+        m.talk = false;
+        m.greeted = true;
+        m.intro_seen = true;
+        m.script = Some(layout.strokes.iter().copied().collect());
+        m.begin_turn();
+        Some(m)
     }
 
     /// Strokes of the stored game already played (or being played).
@@ -1145,6 +1218,8 @@ impl Match {
             visit_run: (0, 0),
             last_tick: None,
             my_turn_seen: false,
+            smooth: crate::record::directed().then(Smooth::default),
+            stroke_gap: None,
             coach: false,
             intro: None,
             intro_seen: false,
@@ -1340,6 +1415,9 @@ impl Match {
             return &r.simulation.balls;
         }
         match &self.phase {
+            Phase::Simulating(_) if self.smooth.as_ref().is_some_and(|s| !s.shown.is_empty()) => {
+                &self.smooth.as_ref().expect("checked").shown
+            }
             Phase::Simulating(p) | Phase::Settling(p) => &p.simulation.balls,
             _ => self.game.balls(),
         }
@@ -1662,6 +1740,10 @@ impl Match {
         self.sounds.push(ImpactSound { kind: ImpactKind::Cue, speed: shot.speed as f32 });
         self.events_seen = 0;
         self.aim.charging = false;
+        self.stroke_gap = None;
+        if let Some(s) = self.smooth.as_mut() {
+            *s = Smooth::default();
+        }
         self.phase = Phase::Simulating(Box::new(pending));
     }
 
@@ -2163,6 +2245,18 @@ impl Match {
             let k = ((t - stroke_start) / AI_STROKE_TIME).clamp(0.0, 1.0);
             self.aim.power = target_power * (k * k * (3.0 - 2.0 * k));
         }
+        // A directed recording: the cue comes through to the ball (from
+        // rest, speeding up to the stroke's speed) instead of being there
+        // at once.
+        if self.smooth.is_some() {
+            let strike = stroke_start + AI_STROKE_TIME + 0.35;
+            let back = 0.036 + target_power as f64 * 0.25;
+            let swing = (2.0 * back / decision.shot.speed.max(0.3)).clamp(0.06, 0.30) as f32;
+            if t > strike - swing {
+                let k = ((t - (strike - swing)) / swing).clamp(0.0, 1.0) as f64;
+                self.stroke_gap = Some(back * (1.0 - k * k));
+            }
+        }
         if t > stroke_start + AI_STROKE_TIME + 0.35 {
             self.aim.yaw = decision.shot.yaw;
             self.aim.power = target_power;
@@ -2259,7 +2353,34 @@ impl Match {
         let Phase::Simulating(pending) = &mut self.phase else {
             return;
         };
-        let moving = pending.simulation.advance(dt);
+        let moving = match self.smooth.as_mut() {
+            // A directed recording: step by step, and the balls shown
+            // where they are between the last two.
+            Some(s) => {
+                let sim = &mut pending.simulation;
+                let step = sim.params.time_step;
+                if s.before.is_empty() {
+                    s.before.clone_from(&sim.balls);
+                }
+                s.since += dt;
+                let mut moving = true;
+                while s.since >= step && moving {
+                    s.since -= step;
+                    s.before.clone_from(&sim.balls);
+                    moving = sim.advance(step);
+                }
+                let k = if moving { (s.since / step).clamp(0.0, 1.0) } else { 1.0 };
+                s.shown.clone_from(&sim.balls);
+                for (shown, before) in s.shown.iter_mut().zip(&s.before) {
+                    if shown.in_play() && before.in_play() && shown.id == before.id {
+                        shown.position = before.position.lerp(shown.position, k);
+                        shown.orientation = before.orientation.slerp(shown.orientation, k);
+                    }
+                }
+                moving
+            }
+            None => pending.simulation.advance(dt),
+        };
         Self::collect_sounds(pending.simulation.events(), events_seen, &mut self.sounds);
         self.events_seen = pending.simulation.events().len();
         if !moving {

@@ -29,6 +29,7 @@ mod cue_skin;
 mod cues;
 mod cup;
 mod dev;
+mod director;
 mod dm;
 mod effects;
 mod emoji;
@@ -612,6 +613,12 @@ async fn game() {
     if recorder.is_some() {
         ui::park_pointer();
     }
+    // Its director may lay the table out by hand (see director.rs).
+    if let Some(layout) = recorder.as_ref().and_then(|r| r.layout()) {
+        let names = [name_or(&config.player_name, "Player"), "Player 2".to_string()];
+        let looks = (config.cue.clone(), config.chalk.clone());
+        current = Match::directed(layout, names, config.rules(), looks, &config.effect);
+    }
     loop {
         let frame_start = std::time::Instant::now();
         let dt = get_frame_time().min(0.1);
@@ -1052,6 +1059,9 @@ async fn game() {
                 m.update(dt);
                 correspondence::drive(m, dt);
             }
+            if let Some(r) = recorder.as_mut() {
+                r.log(m);
+            }
             sounds.play(&mut m.sounds, config.volume);
         }
 
@@ -1189,6 +1199,12 @@ async fn game() {
             cam.target = vec3(v[3], v[4], v[5]);
             cam.up = Vec3::Y;
         }
+        // A recording's director has its own camera (see director.rs).
+        let directed_cam = recorder.as_ref().and_then(|r| r.camera());
+        let directed = directed_cam.is_some();
+        if let Some(c) = directed_cam {
+            cam = c;
+        }
         if let Some(m) = current.as_mut()
             && !hud.modal_open()
             && !settings_open
@@ -1236,6 +1252,10 @@ async fn game() {
             cam.eye.y > scene::LAMP_Y - 0.05 && cam.eye.x.abs() < 3.5 && cam.eye.z.abs() < 3.0;
         scene.lamp_visible = !(current.is_some() && (rig.mode == CameraMode::Top || above_lamp))
             || crate::dev::var("SNOOK_LEGEND_CAM").is_some();
+        // (A director's camera sees the lamp from anywhere but above it.)
+        if directed {
+            scene.lamp_visible = !above_lamp;
+        }
         // Looking down on the table in a game: no cord, fan or beam of the
         // hall in the way.
         scene.clear_over_table = !scene.lamp_visible;
@@ -1273,9 +1293,19 @@ async fn game() {
                 m.avatars[0] = config.avatar.clone();
             }
         }
+        // (A recording that isn't filming yet draws nothing of the scene.)
+        let unfilmed = recorder.as_ref().is_some_and(|r| r.skip_scene());
         match current.as_ref() {
+            _ if unfilmed => {}
             Some(m) => {
-                let overlay = play::overlay(m, &scene, get_time() as f32);
+                let mut overlay = play::overlay(m, &scene, get_time() as f32);
+                if recorder.as_ref().is_some_and(|r| r.hide_cue()) {
+                    overlay.cue = None;
+                }
+                if recorder.as_ref().is_some_and(|r| r.hide_guides()) {
+                    overlay.guides.clear();
+                    overlay.ghost = None;
+                }
                 scene.draw(&cam, m.balls(), dt, &overlay);
             }
             None if table_hidden => {}
@@ -1358,6 +1388,11 @@ async fn game() {
             let k = ui::ui_scale();
             let scale = ui::vh() * 0.22;
             win_effects.retain_mut(|e| e.draw(dt, cam.project(e.at).map(|p| p / k), scale));
+        }
+        // A recording of the table alone: its picture is taken here, before
+        // the interface.
+        if let Some(r) = recorder.as_mut().filter(|r| r.clean()) {
+            r.capture();
         }
         if config.vignette {
             draw_texture_ex(
@@ -2663,7 +2698,7 @@ async fn game() {
             }
         }
         if let Some(r) = recorder.as_mut()
-            && !r.frame()
+            && !r.advance()
         {
             break;
         }

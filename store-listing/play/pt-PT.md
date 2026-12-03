@@ -6,7 +6,7 @@
 Snook Legend: Bilhar 3D
 
 ## Short description
-Bilhar 3D grátis com física a sério, partidas online e ranking mundial
+Bilhar 3D com física a sério, partidas online e ranking mundial
 
 ## Description
 Snook Legend é um jogo de bilhar (bola 8) em 3D, grátis, feito para quem gosta de jogar a sério: cada jogada segue as leis da física, as bolas rolam como as verdadeiras e os buracos do meio são abertos, para que a habilidade conte mais do que a sorte. É o mesmo jogo do computador: telemóveis e PCs jogam juntos online, com as mesmas contas e os mesmos rankings.

@@ -6,7 +6,7 @@
 Snook Legend: Bilyar 3D
 
 ## Short description
-Libreng 3D na pool na may totoong physics at rated na laro online
+3D na pool na may totoong physics at rated na laro online
 
 ## Description
 Ang Snook Legend ay libreng 3D na eight-ball pool para sa mga gustong maglaro nang totohanan: sinusunod ng bawat tira ang batas ng physics, gumugulong ang mga bola na parang totoo at bukas ang mga gitnang pocket, kaya mas mahalaga ang galing kaysa suwerte. Ito rin ang larong nasa computer: magkasamang naglalaro online ang mga phone at PC, gamit ang parehong account at parehong ranking.

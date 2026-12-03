@@ -369,7 +369,9 @@ Java ofuscado com R8/ProGuard, e a activity do jogo não é ofuscada.
   SNOOK_LEGEND_TOUCH=1 SNOOK_LEGEND_DPI=420 python3 tools/screens.py --out /tmp/play --langs pt-BR,en,es --sizes 1920x1080 --only match-3d,match-8ball,setup-free,lounge-players,profile-rating,ranking
   ```
 - **Textos**: `store-listing/play/<língua>.md` (título até 30 caracteres,
-  descrição curta até 80, descrição completa até 4000).
+  descrição curta até 80, descrição completa até 4000). A descrição curta
+  não pode falar de preço ("free", "grátis" e as palavras de cada
+  língua): com elas o Console avisa que a Play não promove o app.
 - **Categoria**: Jogos → Esportes. **Tags**: sinuca, bilhar, multijogador.
 
 ## Próximos passos

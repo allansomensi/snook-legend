@@ -1452,6 +1452,34 @@ impl Ui {
         clicked
     }
 
+    /// A button that keeps quiet until the pointer comes (`lit`: its row is
+    /// under the pointer, so it shows as a plain button already): an outline
+    /// and its label, for what every row of a list offers.
+    pub fn quiet_button(&mut self, r: Rect, label: &str, enabled: bool, lit: bool) -> bool {
+        if lit || !enabled {
+            return self.button(r, label, enabled);
+        }
+        self.block(r);
+        let hover = self.hit(r, self.mouse);
+        let (a, p) = self.hover_press(r, hover, self.held(r));
+        let body = press_rect(r, p);
+        if a > 0.01 {
+            let bg = Color::new(0.33, 0.225, 0.125, a);
+            rrect(body, BUTTON_RADIUS, bg);
+        }
+        let edge = mix(Color::new(1.0, 0.86, 0.6, 0.2), Color { a: 0.8, ..GOLD }, a);
+        rrect_lines(body, BUTTON_RADIUS, 1.0, edge);
+        let (label, size) = self.fitted(label, (r.h * 0.45).clamp(13.0, 22.0), r.w - 12.0, true);
+        let color = mix(Color::new(CREAM.r, CREAM.g, CREAM.b, 0.86), CREAM, a);
+        let y = r.y + (r.h - size) / 2.0 + p;
+        self.text_centered(&label, r.x + r.w / 2.0, y, size, color, true);
+        let clicked = self.activated(r, hover);
+        if clicked {
+            self.note_click();
+        }
+        clicked
+    }
+
     /// The button is held down on `r`: pressed there and the pointer still
     /// on it (a press that began elsewhere and slid over it is not).
     pub fn held(&self, r: Rect) -> bool {
@@ -2271,12 +2299,14 @@ impl Ui {
         let hover = self.hit(r, self.mouse);
         let a = self.hover_anim(r, hover && !selected);
         let sel = self.anim(motion::rect_key(motion::id("tab-on"), r), selected as u8 as f32, 22.0);
-        let idle = mix(Color::new(0.12, 0.08, 0.05, 1.0), Color::new(0.25, 0.16, 0.09, 1.0), a);
-        let bg = mix(idle, Color::new(0.38, 0.25, 0.12, 1.0), sel);
-        if sel > 0.01 || a > 0.01 {
+        // At rest a tab is its label alone: only the one chosen (and the
+        // one under the pointer) has a body, so a row of them reads as one
+        // line and not as a row of boxes.
+        let lit = sel.max(a * 0.55);
+        if lit > 0.01 {
+            let bg = mix(Color::new(0.25, 0.16, 0.09, 1.0), Color::new(0.38, 0.25, 0.12, 1.0), sel);
+            let bg = Color { a: lit, ..bg };
             rrect_gradient(r, BUTTON_RADIUS, shade(bg, 0.06), shade(bg, -0.15));
-        } else {
-            rrect(r, BUTTON_RADIUS, bg);
         }
         // The gold underline glides from the tab left to the one chosen.
         self.tab_underline(r, selected, 8.0, 1.5);
@@ -2293,7 +2323,7 @@ impl Ui {
         let (label, size) = self.fitted(label, 15.0, r.w - 16.0 - reserve - icon_w, true);
         let width = self.text_size(&label, size, true).x + icon_w;
         let centre = (r.x + r.w / 2.0).min(r.x + r.w - reserve - 6.0 - width / 2.0);
-        let rest = mix(Color::new(CREAM.r, CREAM.g, CREAM.b, 0.82), CREAM, a);
+        let rest = mix(Color::new(CREAM.r, CREAM.g, CREAM.b, 0.66), CREAM, a);
         let color = mix(rest, GOLD, sel);
         if let Some(icon) = icon {
             let c = vec2(centre - width / 2.0 + 9.0, r.y + r.h / 2.0);
@@ -2960,7 +2990,7 @@ impl Ui {
         let (a, p) = self.hover_press(r, hover, self.held(r));
         let body = press_rect(r, p);
         let rest = if subtle {
-            Color::new(0.05, 0.035, 0.025, 0.45)
+            Color::new(0.05, 0.035, 0.025, 0.0)
         } else if !enabled {
             Color::new(0.1, 0.075, 0.055, 0.85)
         } else {
@@ -2983,7 +3013,8 @@ impl Ui {
         } else {
             rrect(body, radius, bg);
         }
-        let color = if !enabled { Color::new(0.5, 0.45, 0.4, 0.6) } else { mix(CREAM, GOLD, a) };
+        let rest = if subtle { Color::new(CREAM.r, CREAM.g, CREAM.b, 0.7) } else { CREAM };
+        let color = if !enabled { Color::new(0.5, 0.45, 0.4, 0.6) } else { mix(rest, GOLD, a) };
         let size = r.h * 0.52 * (1.0 - 0.06 * p);
         crate::icons::draw(icon, vec2(r.x + r.w / 2.0, r.y + r.h / 2.0 + p * 0.5), size, color);
         // Also when it can't be used now: what it is, all the same.
@@ -3092,6 +3123,35 @@ impl Ui {
         size: f32,
         max_w: f32,
     ) -> f32 {
+        self.player_name_in(p, x, y, size, max_w, name_color(p))
+    }
+
+    /// [`Ui::player_name`] in a list where the league's emblem stands by
+    /// the name: the name itself in the text's colour (an administrator's
+    /// stays red, a style from the shop stays as bought), so a list is not
+    /// a column of colours.
+    pub fn player_name_quiet(
+        &self,
+        p: &snook_legend_proto::PlayerInfo,
+        x: f32,
+        y: f32,
+        size: f32,
+        max_w: f32,
+    ) -> f32 {
+        let admin = p.role == snook_legend_proto::Role::Admin;
+        self.player_name_in(p, x, y, size, max_w, if admin { ADMIN_RED } else { CREAM })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn player_name_in(
+        &self,
+        p: &snook_legend_proto::PlayerInfo,
+        x: f32,
+        y: f32,
+        size: f32,
+        max_w: f32,
+        color: Color,
+    ) -> f32 {
         let crown = if p.vip { size + 4.0 } else { 0.0 };
         let w = match name_style(p) {
             Some((a, b)) => {
@@ -3104,15 +3164,7 @@ impl Ui {
                 self.styled_text(&name, x + used, y, size, a, b, true);
                 used + self.text_size(&name, size, true).x
             }
-            None => self.name_with_flag(
-                &p.username,
-                &p.country,
-                name_color(p),
-                x,
-                y,
-                size,
-                max_w - crown,
-            ),
+            None => self.name_with_flag(&p.username, &p.country, color, x, y, size, max_w - crown),
         };
         // The shop frame: a thin line of its colours under the name.
         if let Some(snook_legend_proto::shop::Look::Frame { a, b, .. }) =

@@ -466,6 +466,9 @@ pub struct OnlineMatch {
     #[allow(dead_code)]
     pub rated: bool,
     pub ratings: [i32; 2],
+    /// Where the players stood under the game's rules when it started (the
+    /// league's bar at the end starts there for a server that doesn't say).
+    pub standings: [snook_legend_proto::Standing; 2],
     /// The players who are administrators (their names are red).
     pub admins: [bool; 2],
     pub countries: [String; 2],
@@ -588,6 +591,13 @@ pub enum ImpactKind {
     Chime,
     /// A button of the interface pressed.
     Click,
+    /// A new league reached: the ceremony's fanfare.
+    Fanfare,
+    /// An achievement unlocked, a prize handed over.
+    Reward,
+    /// A bar filling, a number counting up (`speed` 0..=1: how far along,
+    /// the note rises with it).
+    Blip,
 }
 
 /// Whether a stroke made on table `b` can still be played on table `a`:
@@ -1070,6 +1080,7 @@ impl Match {
                 seat,
                 rated,
                 ratings: players.each_ref().map(|p| p.rating_in(rules)),
+                standings: players.each_ref().map(|p| p.standing(rules)),
                 admins: players.each_ref().map(|p| p.role == snook_legend_proto::Role::Admin),
                 countries: [players[0].country.clone(), players[1].country.clone()],
                 tournament,

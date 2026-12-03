@@ -2577,6 +2577,13 @@ async fn game() {
         if ui.take_click() && config.interface_sounds {
             ui_sounds.push(game::ImpactSound { kind: game::ImpactKind::Click, speed: 1.0 });
         }
+        // What the interface asked for (a fanfare, a prize; the blips of a
+        // bar filling are among the interface's own sounds).
+        for sound in audio::take_cued() {
+            if sound.kind != game::ImpactKind::Blip || config.interface_sounds {
+                ui_sounds.push(sound);
+            }
+        }
         sounds.play(&mut ui_sounds, config.volume);
         if let Some(intro) = dev_intro.as_mut() {
             intro.draw(&mut ui, 0.03);

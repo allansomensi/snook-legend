@@ -343,6 +343,34 @@ impl Online {
     /// The bar over the players: post a note on the "looking for a game"
     /// board, write it, or see and take down one's own. Returns its height
     /// (with the gap under it).
+    /// No note of this player's is up, and none is being written (the
+    /// way to post one fits in a button then).
+    pub(super) fn seek_idle(&self) -> bool {
+        let me = self.me.as_ref().map(|m| m.username.as_str()).unwrap_or_default();
+        !self.lan
+            && self.social.composing.is_none()
+            && self.social.note_of(me, crate::game::unix_now()).is_none()
+    }
+
+    /// "Post a note" at the right end of `room` (see [`Self::seek_idle`]).
+    pub(super) fn seek_button(&mut self, ui: &mut Ui, room: Rect) {
+        let label = t("Post a note");
+        let bw = button_w(ui, label, 30.0).max(110.0).min(room.w);
+        let b = Rect::new(room.x + room.w - bw, room.y, bw, room.h);
+        if ui.quiet_button(b, label, true, false) {
+            self.social.composing = Some(String::new());
+            ui.focus = Some(SEEK_FIELD);
+        }
+        if ui.hovering(b) {
+            let tip = format!(
+                "{} {}",
+                t("Looking for a game?"),
+                t("Everyone in the lounge sees it for 30 minutes")
+            );
+            ui.tooltip(&tip, b);
+        }
+    }
+
     pub(super) fn draw_seek_bar(&mut self, ui: &mut Ui, area: Rect) -> f32 {
         if self.lan {
             return 0.0;

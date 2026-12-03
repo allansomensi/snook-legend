@@ -998,10 +998,21 @@ impl Hud {
             (&m.phase, m.game.game_over(), m.is_online(), &m.replay)
         {
             // Larger on a phone, as far as it fits the screen's height.
-            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + STATS_H + 24.0));
-            let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let o = m.online.as_ref().expect("online");
             let me = o.seat;
+            // A rated game: what it did to the player's league, under the
+            // rating (the panel grows for it).
+            let climbed = o.result.as_ref().filter(|res| res.rated && !o.spectator).map(|res| {
+                crate::league_ui::Climbed::of(
+                    res.new_ratings[me],
+                    res.rating_delta[me],
+                    res.climb.map(|c| c[me]),
+                    o.standings[me],
+                )
+            });
+            let grow = if climbed.is_some() { LEAGUE_H } else { 0.0 };
+            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + grow + STATS_H + 24.0));
+            let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let won = over.winner == me && !o.spectator;
             let title = if won {
                 // (The opponent left, or didn't come back in time.)
@@ -1039,7 +1050,8 @@ impl Hud {
                 sw - 20.0,
             );
             let bw = bw.min((w - 60.0) / if friend.is_some() { 3.0 } else { 2.0 });
-            let r = Rect::new((sw - w) / 2.0, sh / 2.0 - 110.0 - STATS_H / 2.0, w, 220.0);
+            let h = RESULT_H + grow;
+            let r = Rect::new((sw - w) / 2.0, sh / 2.0 - h / 2.0 - STATS_H / 2.0, w, h);
             ui.panel(r);
             // Put away, to see the table and use the chat.
             let hide = Rect::new(r.x + 10.0, r.y + 10.0, 30.0, 30.0);
@@ -1097,6 +1109,10 @@ impl Hud {
                     let d = full;
                     let color = if d >= 0 { Color::new(0.45, 1.0, 0.55, 1.0) } else { ALERT };
                     ui.text_centered(&text, sw / 2.0, r.y + 108.0, 18.0, color, true);
+                    if let Some(c) = &climbed {
+                        let strip = Rect::new(r.x + 34.0, r.y + 136.0, r.w - 68.0, LEAGUE_H - 12.0);
+                        crate::league_ui::climb_strip(ui, strip, c, (now - since) as f32);
+                    }
                 }
                 Some(_) => ui.text_centered(
                     t("Casual game: ratings unchanged"),
@@ -1128,18 +1144,18 @@ impl Hud {
             } else {
                 String::new()
             };
-            ui.text_centered(&note, sw / 2.0, r.y + 138.0, 14.0, GOLD, false);
+            ui.text_centered(&note, sw / 2.0, r.y + 138.0 + grow, 14.0, GOLD, false);
             if o.spectator {
                 ui.text_centered(
                     t("If they play again, you keep watching."),
                     sw / 2.0,
-                    r.y + 138.0,
+                    r.y + 138.0 + grow,
                     14.0,
                     MUTED,
                     false,
                 );
                 if ui.button(
-                    Rect::new(sw / 2.0 - 100.0, r.y + 164.0, 200.0, 38.0),
+                    Rect::new(sw / 2.0 - 100.0, r.y + 164.0 + grow, 200.0, 38.0),
                     t("Stop watching"),
                     true,
                 ) {
@@ -1148,7 +1164,7 @@ impl Hud {
             }
             if crate::correspondence::is_corr(m) {
                 // A daily game: no rematch here, the list has the rest.
-                let b = Rect::new(sw / 2.0 - 120.0, r.y + 164.0, 240.0, 38.0);
+                let b = Rect::new(sw / 2.0 - 120.0, r.y + 164.0 + grow, 240.0, 38.0);
                 if ui.primary_button(b, t("Back to daily games")) {
                     action = HudAction::Lounge;
                 }
@@ -1158,7 +1174,7 @@ impl Hud {
                 let label = if o.rematch_offered { t("Accept rematch") } else { t("Rematch") };
                 let n = if friend.is_some() { 3.0 } else { 2.0 };
                 let x0 = sw / 2.0 - (bw * n + 10.0 * (n - 1.0)) / 2.0;
-                let at = |k: f32| Rect::new(x0 + k * (bw + 10.0), r.y + 164.0, bw, 38.0);
+                let at = |k: f32| Rect::new(x0 + k * (bw + 10.0), r.y + 164.0 + grow, bw, 38.0);
                 let rr = at(0.0);
                 if can_rematch {
                     if ui.primary_button(rr, label) {
@@ -2759,6 +2775,8 @@ const PREVIEW_TIME: f32 = 8.0;
 const STATS_H: f32 = 196.0;
 /// The result panel over the stats (the taller, a game online's).
 const RESULT_H: f32 = 220.0;
+/// What a rated game's panel grows by for the league's strip.
+const LEAGUE_H: f32 = 70.0;
 
 /// The game in numbers, per player (potting success, balls made, best run,
 /// fouls, ball in hand), how the lead went back and forth, and where each

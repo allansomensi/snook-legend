@@ -6,16 +6,16 @@ use macroquad::prelude::*;
 use snook_legend_proto::{Standing, Tier};
 
 use crate::i18n::{t, tw};
-use crate::ui::{mix, rrect, rrect_gradient, shade, tier_color};
+use crate::ui::motion::ease_out;
+use crate::ui::{GOLD, MUTED, Ui, mix, rrect, rrect_gradient, shade, tier_color};
 
 /// How far a player is from the next league: "38 to Skilled I" (the top
 /// league and the provisional games say so instead).
 pub fn to_next(s: &Standing) -> String {
     if s.provisional() {
-        let n = (s.games + 1).min(Tier::PROVISIONAL_GAMES);
         return tw(
-            "Provisional: game {n} of {total}",
-            &[("n", &n), ("total", &Tier::PROVISIONAL_GAMES)],
+            "Provisional games: {n} of {total}",
+            &[("n", &s.games), ("total", &Tier::PROVISIONAL_GAMES)],
         );
     }
     match s.to_next() {
@@ -90,5 +90,109 @@ pub fn glow(c: Vec2, size: f32, tier: Tier, strength: f32) {
     for (k, a) in [(0.78, 0.035), (0.66, 0.05), (0.54, 0.07), (0.42, 0.09)] {
         let alpha = a * strength * crate::paint::alpha();
         draw_circle(c.x, c.y, size * k * breath, Color::new(col.r, col.g, col.b, alpha));
+    }
+}
+
+/// How long the end of a game takes to show what it did to the league
+/// (seconds): the bar fills, and into a new league when one was reached.
+pub const CLIMB_SECS: f32 = 2.2;
+
+/// A player's standing before and after a rated game.
+#[derive(Clone, Copy)]
+pub struct Climbed {
+    pub before: Standing,
+    pub after: Standing,
+}
+
+impl Climbed {
+    /// From the game's result (`climb`: what the server said of the peak
+    /// and the games; an older server says nothing, and where the player
+    /// stood when the game started, `known`, stands in).
+    pub fn of(
+        rating: i32,
+        delta: i32,
+        climb: Option<snook_legend_proto::Climb>,
+        known: Standing,
+    ) -> Climbed {
+        let was = rating - delta;
+        let (peak_before, peak, games) = match climb {
+            Some(c) => (c.peak_before, c.peak, c.games),
+            None => {
+                let peak = known.peak().max(was);
+                (peak, peak.max(rating), known.games + 1)
+            }
+        };
+        let before =
+            Standing { rating: was, games: games.saturating_sub(1), wins: 0, peak: peak_before };
+        let after = Standing { rating, games, wins: 0, peak };
+        Climbed { before, after }
+    }
+
+    /// The game took them into a league they had not been in.
+    pub fn went_up(&self) -> bool {
+        self.after.tier() > self.before.tier()
+    }
+}
+
+/// The league's strip at the end of a rated game, `age` seconds after the
+/// result came: the emblem, the league, the bar filling from where the
+/// rating was to where it is (through the league's end and on into the new
+/// one when it went up), and how far the next league is.
+pub fn climb_strip(ui: &Ui, r: Rect, c: &Climbed, age: f32) {
+    let still = crate::ui::motion::reduced();
+    let k = if still { 1.0 } else { ((age - 0.25) / (CLIMB_SECS - 0.25)).clamp(0.0, 1.0) };
+    let (was, now) = (c.before.tier(), c.after.tier());
+    // The league shown, how full its bar is, and how long ago it changed.
+    let (tier, fill, changed) = if c.went_up() {
+        let turn = 0.55;
+        if k < turn {
+            let e = ease_out(k / turn);
+            (was, c.before.progress() + (1.0 - c.before.progress()) * e, None)
+        } else {
+            let e = ease_out((k - turn) / (1.0 - turn));
+            (now, c.after.progress() * e, Some((k - turn) * (CLIMB_SECS - 0.25)))
+        }
+    } else {
+        let e = ease_out(k);
+        (now, c.before.progress() + (c.after.progress() - c.before.progress()) * e, None)
+    };
+    let color = tier_color(tier);
+    // The emblem, landing with a bounce in a new league.
+    let size = (r.h + 6.0).min(64.0);
+    let ec = vec2(r.x + size * 0.46, r.y + r.h / 2.0);
+    let pop = match changed {
+        Some(t) if t < 0.45 => 1.0 + 0.32 * (1.0 - t / 0.45).powi(2),
+        _ => 1.0,
+    };
+    glow(ec, size, tier, if changed.is_some() { 1.6 } else { 0.8 });
+    crate::league_art::draw(ec, size * pop, tier);
+    let x = r.x + size * 0.92 + 8.0;
+    let w = r.x + r.w - x;
+    // The league's name, and at the right how far the next one is.
+    let name = t(tier.name());
+    let to = if k >= 1.0 { to_next(&c.after) } else { String::new() };
+    let to_w = if to.is_empty() { 0.0 } else { ui.text_size(&to, 12.5, false).x + 10.0 };
+    let (name, ns) = ui.fitted(name, 16.0, (w - to_w).max(w * 0.4), true);
+    ui.text(&name, x, r.y + r.h / 2.0 - 19.0 + (16.0 - ns) * 0.8, ns, color, true);
+    if !to.is_empty() {
+        let room = w - ui.text_size(&name, ns, true).x - 10.0;
+        let (to, ts) = ui.fitted(&to, 12.5, room, false);
+        let tw_ = ui.text_size(&to, ts, false).x;
+        let fade = if still { 1.0 } else { ((age - CLIMB_SECS) / 0.3).clamp(0.0, 1.0) };
+        let col = Color::new(MUTED.r, MUTED.g, MUTED.b, fade);
+        ui.text(&to, x + w - tw_, r.y + r.h / 2.0 - 16.0 + (12.5 - ts) * 0.8, ts, col, false);
+    }
+    let track = Rect::new(x, r.y + r.h / 2.0 + 6.0, w, 9.0);
+    bar(track, fill, tier);
+    // A flash along the bar as the new league takes it.
+    if let Some(t) = changed.filter(|t| *t < 0.5) {
+        let a = (1.0 - t / 0.5).powi(2) * 0.55;
+        rrect(track, track.h / 2.0, Color::new(1.0, 1.0, 1.0, a));
+    }
+    // A new best rating: a small gold mark at the bar's end.
+    if k >= 1.0 && c.after.peak > c.before.peak && !c.after.provisional() && !c.went_up() {
+        let label = tw("New best: {n}", &[("n", &c.after.peak)]);
+        let (label, size) = ui.fitted(&label, 11.5, w, true);
+        ui.text(&label, x, track.y + track.h + 4.0, size, GOLD, true);
     }
 }

@@ -19,6 +19,10 @@ pub struct Sounds {
     tick: Vec<Voice>,
     chime: Vec<Voice>,
     click: Vec<Voice>,
+    fanfare: Vec<Voice>,
+    reward: Vec<Voice>,
+    /// A scale going up (see [`ImpactKind::Blip`]).
+    blips: Vec<Voice>,
     next: std::cell::Cell<u32>,
     /// The voices started lately: (when, how loud), for the mix's headroom.
     recent: std::cell::RefCell<std::collections::VecDeque<(f64, f32)>>,
@@ -388,6 +392,90 @@ fn click() -> Vec<f32> {
     out
 }
 
+/// A bell-like note at `f` Hz starting at `start` seconds, added to `out`.
+fn bell(out: &mut [f32], start: f32, f: f32, gain: f32, decay: f32) {
+    let from = (start * RATE as f32) as usize;
+    for (i, v) in out.iter_mut().enumerate().skip(from) {
+        let t = (i - from) as f32 / RATE as f32;
+        let tau = std::f32::consts::TAU;
+        let attack = (t / 0.004).min(1.0);
+        let ring = (tau * f * t).sin()
+            + 0.42 * (tau * f * 2.0 * t).sin() * (-t / (decay * 0.6)).exp()
+            + 0.3 * (tau * f * 2.76 * t).sin() * (-t / 0.14).exp()
+            + 0.14 * (tau * f * 5.4 * t).sin() * (-t / 0.05).exp();
+        *v += gain * attack * ring * (-t / decay).exp();
+    }
+}
+
+/// A new league: four notes climbing a major chord and the chord itself
+/// ringing out over them, bright and short (a small fanfare of bells).
+fn fanfare() -> Vec<f32> {
+    let len = (2.3 * RATE as f32) as usize;
+    let mut out = vec![0.0f32; len];
+    for (k, f) in [523.25f32, 659.25, 783.99, 1046.5].into_iter().enumerate() {
+        bell(&mut out, k as f32 * 0.105, f, 0.75, 0.3);
+    }
+    // The chord, an octave up, with a low note under it.
+    for (f, gain) in [(1046.5f32, 0.9f32), (1318.5, 0.6), (1568.0, 0.55), (2093.0, 0.35)] {
+        bell(&mut out, 0.44, f, gain, 0.62);
+    }
+    bell(&mut out, 0.44, 261.63, 0.5, 0.5);
+    // A shimmer falling over the end.
+    for (k, f) in [3136.0f32, 2637.0, 2093.0, 1568.0].into_iter().enumerate() {
+        bell(&mut out, 0.6 + k as f32 * 0.07, f, 0.16, 0.2);
+    }
+    normalise(&mut out);
+    out
+}
+
+/// An achievement, a prize: three quick notes up, lighter than the
+/// fanfare.
+fn reward() -> Vec<f32> {
+    let len = (1.0 * RATE as f32) as usize;
+    let mut out = vec![0.0f32; len];
+    for (k, (f, gain)) in
+        [(783.99f32, 0.7f32), (1046.5, 0.8), (1318.5, 1.0)].into_iter().enumerate()
+    {
+        bell(&mut out, k as f32 * 0.085, f, gain, 0.26);
+    }
+    normalise(&mut out);
+    out
+}
+
+/// How many notes the scale of blips has.
+const BLIPS: usize = 12;
+
+/// One note of a bar filling: a soft, short, round tap at `f` Hz.
+fn blip(f: f32) -> Vec<f32> {
+    let len = (0.08 * RATE as f32) as usize;
+    let mut out: Vec<f32> = (0..len)
+        .map(|i| {
+            let t = i as f32 / RATE as f32;
+            let tau = std::f32::consts::TAU;
+            let attack = (t / 0.002).min(1.0);
+            attack * ((tau * f * t).sin() + 0.25 * (tau * f * 2.0 * t).sin()) * (-t / 0.018).exp()
+        })
+        .collect();
+    normalise(&mut out);
+    out
+}
+
+thread_local! {
+    /// Sounds the interface asked for in this frame (see [`cue`]).
+    static CUED: std::cell::RefCell<Vec<ImpactSound>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Asks for one of the interface's sounds (a fanfare, a prize, a blip
+/// `along` 0..=1 of a bar filling): played with the frame's others.
+pub fn cue(kind: ImpactKind, along: f32) {
+    CUED.with(|c| c.borrow_mut().push(ImpactSound { kind, speed: along }));
+}
+
+/// The sounds asked for with [`cue`] since the last call.
+pub fn take_cued() -> Vec<ImpactSound> {
+    CUED.with(|c| std::mem::take(&mut *c.borrow_mut()))
+}
+
 /// How hard each recorded version of a sound is hit (soft, firm, hard).
 const HARDNESS: [f32; 3] = [0.15, 0.55, 1.0];
 
@@ -407,6 +495,9 @@ impl Sounds {
             tick: Vec::new(),
             chime: Vec::new(),
             click: Vec::new(),
+            fanfare: Vec::new(),
+            reward: Vec::new(),
+            blips: Vec::new(),
             next: std::cell::Cell::new(0),
             recent: Default::default(),
         };
@@ -439,6 +530,19 @@ impl Sounds {
         }
         if let Some(s) = make(click()).await {
             sounds.click.push(s);
+        }
+        if let Some(s) = make(fanfare()).await {
+            sounds.fanfare.push(s);
+        }
+        if let Some(s) = make(reward()).await {
+            sounds.reward.push(s);
+        }
+        // A major scale over an octave and a half.
+        for k in 0..BLIPS {
+            let steps = [0, 2, 4, 5, 7, 9, 11][k % 7] + 12 * (k / 7);
+            if let Some(s) = make(blip(587.33 * 2f32.powf(steps as f32 / 12.0))).await {
+                sounds.blips.push(s);
+            }
         }
         sounds
     }
@@ -502,6 +606,9 @@ impl Sounds {
                 ImpactKind::Tick => (&self.tick, 0.32),
                 ImpactKind::Chime => (&self.chime, 0.42),
                 ImpactKind::Click => (&self.click, 0.2),
+                ImpactKind::Fanfare => (&self.fanfare, 0.5),
+                ImpactKind::Reward => (&self.reward, 0.4),
+                ImpactKind::Blip => (&self.blips, 0.16),
             };
             let strength = volume.clamp(0.0, 1.0);
             let volume = strength * master.clamp(0.0, 1.0);
@@ -509,7 +616,15 @@ impl Sounds {
                 continue;
             }
             let sound = match impact.kind {
-                ImpactKind::Tick | ImpactKind::Chime | ImpactKind::Click => set.first(),
+                ImpactKind::Tick
+                | ImpactKind::Chime
+                | ImpactKind::Click
+                | ImpactKind::Fanfare
+                | ImpactKind::Reward => set.first(),
+                ImpactKind::Blip => {
+                    let k = (impact.speed.clamp(0.0, 1.0) * (set.len() - 1) as f32).round();
+                    set.get(k as usize)
+                }
                 ImpactKind::Pocket => {
                     let k = self.next.get();
                     self.next.set(k.wrapping_add(1));

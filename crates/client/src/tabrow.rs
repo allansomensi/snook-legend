@@ -108,12 +108,12 @@ fn tab(
     let hover = ui.hovering(r);
     let a = ui.hover_anim(r, hover && !selected);
     let sel = ui.anim(motion::rect_key(motion::id("tab-on"), r), selected as u8 as f32, 22.0);
-    let idle = mix(Color::new(0.12, 0.08, 0.05, 1.0), Color::new(0.25, 0.16, 0.09, 1.0), a);
-    let bg = mix(idle, Color::new(0.38, 0.25, 0.12, 1.0), sel);
-    if sel > 0.01 || a > 0.01 {
+    // (No body at rest: see `Ui::tab_with_count`.)
+    let lit = sel.max(a * 0.55);
+    if lit > 0.01 {
+        let bg = mix(Color::new(0.25, 0.16, 0.09, 1.0), Color::new(0.38, 0.25, 0.12, 1.0), sel);
+        let bg = Color { a: lit, ..bg };
         rrect_gradient(r, 6.0, shade(bg, 0.06), shade(bg, -0.15));
-    } else {
-        rrect(r, 6.0, bg);
     }
     // The underline glides to the tab chosen.
     ui.tab_underline(r, selected, 8.0, 1.5);
@@ -125,7 +125,8 @@ fn tab(
     let label = shorten(ui, label, r.w - 16.0 - reserve, size);
     let width = ui.text_size(&label, size, true).x;
     let centre = (r.x + r.w / 2.0).min(r.x + r.w - reserve - 6.0 - width / 2.0);
-    let color = mix(CREAM, GOLD, sel);
+    let rest = mix(Color::new(CREAM.r, CREAM.g, CREAM.b, 0.66), CREAM, a);
+    let color = mix(rest, GOLD, sel);
     ui.text_centered(&label, centre, r.y + (r.h - size) / 2.0, size, color, true);
     let run = ui.tab_run_key().unwrap_or_else(|| motion::rect_key(motion::id("tab"), r));
     let hit = ui.in_group(run, false, selected, |ui| ui.activated(r, hover));

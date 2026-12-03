@@ -4952,11 +4952,21 @@ impl Online {
             }
             y += 36.0 + 12.0;
         }
+        // The rated switch, and beside it (while no note is up or being
+        // written) the way to post one: one quiet line under "Play now".
+        let toggle_w = area.w.min(280.0);
+        let beside_toggle = beside.is_none() && self.seek_idle() && area.w - toggle_w >= 150.0;
         if beside.is_none() {
-            self.rated_toggle(ui, Rect::new(area.x, y, area.w.min(280.0), 32.0));
+            self.rated_toggle(ui, Rect::new(area.x, y, toggle_w, 32.0));
+            if beside_toggle {
+                let room = Rect::new(area.x + toggle_w + 12.0, y, area.w - toggle_w - 12.0, 32.0);
+                self.seek_button(ui, room);
+            }
             y += 32.0 + 12.0;
         }
-        y += self.draw_seek_bar(ui, Rect::new(area.x, y, area.w, 40.0));
+        if !beside_toggle {
+            y += self.draw_seek_bar(ui, Rect::new(area.x, y, area.w, 40.0));
+        }
         let me = self.me.as_ref().map(|m| m.username.clone()).unwrap_or_default();
         let mut players: Vec<PlayerInfo> =
             self.players.iter().filter(|p| p.username != me).cloned().collect();
@@ -4985,7 +4995,7 @@ impl Online {
             }
             return action;
         }
-        let row_h = 48.0;
+        let row_h = 50.0;
         let view = ui.list_begin(list, &mut self.list_first, players.len(), row_h);
         let row_w = list.w - if view.scrolls() { 12.0 } else { 0.0 };
         let invite_label = t("Invite");
@@ -5037,7 +5047,7 @@ impl Online {
                 right -= (size * 0.84).round() + 6.0;
             }
             let name_w = right - 12.0 - nx;
-            ui.player_name(p, nx, r.y + 5.0, 15.0, name_w);
+            ui.player_name_quiet(p, nx, r.y + 5.0, 15.0, name_w);
             match &note {
                 Some(n) => {
                     Self::rating_after_name(ui, p, nx, r.y + 5.0, name_w);
@@ -5089,14 +5099,14 @@ impl Online {
                     self.send(ClientMsg::Invite { to, rated, rules });
                 }
             } else if p.status == PlayerStatus::Playing && friend {
-                if ui.button(button, watch_label, true) {
+                if ui.quiet_button(button, watch_label, true, hover) {
                     watch = Some(p.username.clone());
                 }
             } else {
                 // Not one in focus mode: it would be turned away.
                 let can =
                     p.status == PlayerStatus::Available && !p.focus && self.outgoing.is_none();
-                if ui.button(button, invite_label, can) {
+                if ui.quiet_button(button, invite_label, can, hover) {
                     invite = Some(p.username.clone());
                 }
                 if p.focus && ui.hovering(button) {
@@ -5297,7 +5307,7 @@ impl Online {
             let text_right = button.x - 12.0 - if joining { field_w + 8.0 } else { 0.0 };
             let lock_w = if table.private && !joining { 24.0 } else { 0.0 };
             let name_w = text_right - lock_w - (r.x + 44.0);
-            ui.player_name(&table.host, r.x + 44.0, r.y + 6.0, 15.0, name_w);
+            ui.player_name_quiet(&table.host, r.x + 44.0, r.y + 6.0, 15.0, name_w);
             let mut px = r.x + 44.0;
             let (label, color) = if table.rated {
                 (t("rated"), GOLD)
@@ -5306,9 +5316,11 @@ impl Online {
             };
             px += ui.pill(label, px, r.y + 25.0, color) + 8.0;
             px += crate::rulesui::tag(ui, table.rules, px, r.y + 33.5, 12.0) + 10.0;
-            let tier = t(table.host.tier_in(table.rules).name());
-            if px + ui.text_size(tier, 12.0, false).x < text_right - lock_w {
-                ui.text(tier, px, r.y + 26.0, 12.0, MUTED, false);
+            let tier = table.host.tier_in(table.rules);
+            let name = t(tier.name());
+            if px + 26.0 + ui.text_size(name, 12.0, false).x < text_right - lock_w {
+                crate::league_art::draw(vec2(px + 9.0, r.y + 33.0), 22.0, tier);
+                ui.text(name, px + 22.0, r.y + 26.0, 12.0, MUTED, false);
             }
             if table.private && !joining {
                 let c = vec2(text_right - 8.0, r.y + r.h / 2.0);
@@ -5903,8 +5915,18 @@ impl Online {
                         let grey = Color::new(0.4, 0.4, 0.4, 1.0);
                         draw_circle(r.x + 14.0, r.y + r.h / 2.0, 4.5, grey);
                     }
-                    let name_w = dm_r.x - 12.0 - (r.x + 28.0);
-                    ui.player_name(&f.player, r.x + 28.0, r.y + 5.0, 15.0, name_w);
+                    // The league's emblem: a column of its own before the buttons.
+                    let size = (r.h - 4.0).min(40.0);
+                    let ec = vec2(dm_r.x - 8.0 - size * 0.42, r.y + r.h / 2.0);
+                    crate::league_art::draw_faded(
+                        ec,
+                        size,
+                        f.player.tier(),
+                        false,
+                        if f.online { 1.0 } else { 0.55 },
+                    );
+                    let name_w = dm_r.x - 12.0 - (size * 0.84).round() - 6.0 - (r.x + 28.0);
+                    ui.player_name_quiet(&f.player, r.x + 28.0, r.y + 5.0, 15.0, name_w);
                     // What they are doing, in detail ("Playing against Ana").
                     let sub = if f.online {
                         crate::dm::activity_text(&f.activity)
@@ -5935,7 +5957,7 @@ impl Online {
                         f.activity.watchable() || f.player.status == PlayerStatus::Playing;
                     if f.online && playing {
                         // Watch their game.
-                        if ui.button(button, watch_label, true) {
+                        if ui.quiet_button(button, watch_label, true, hover) {
                             watch = Some(f.player.username.clone());
                         }
                     } else {
@@ -5943,7 +5965,7 @@ impl Online {
                             && f.player.status == PlayerStatus::Available
                             && !f.player.focus
                             && self.outgoing.is_none();
-                        if ui.button(button, invite_label, can) {
+                        if ui.quiet_button(button, invite_label, can, hover) {
                             invite = Some(f.player.username.clone());
                         }
                     }
@@ -6358,10 +6380,13 @@ pub(crate) fn row_card(ui: &Ui, r: Rect, clickable: bool) -> bool {
     let hover = ui.hovering(r);
     // Lights up under the pointer, easing in and out.
     let lit = ui.hover_anim(r, hover && clickable);
-    rrect(r, 7.0, Color::new(1.0, 1.0, 1.0, 0.035 + 0.04 * lit));
+    // A row is what is written in it: no card of its own, a hairline to
+    // the next one, and a light under the pointer.
     if lit > 0.01 {
-        rrect_lines(r, 7.0, 1.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.35 * lit));
+        rrect(r, 7.0, Color::new(1.0, 1.0, 1.0, 0.06 * lit));
     }
+    let line = Color::new(1.0, 0.86, 0.6, 0.07 * (1.0 - lit));
+    crate::paint::draw_rectangle(r.x + 6.0, r.y + r.h + 2.5, r.w - 12.0, 1.0, line);
     if hover && clickable {
         ui.clickable(r);
     }

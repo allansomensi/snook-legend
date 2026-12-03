@@ -3081,7 +3081,9 @@ impl Ui {
         crate::paint::set_opacity(before);
     }
 
-    /// A flag (if any) and a player name in their tier colour. Returns the width used.
+    /// A player's name as it is written everywhere: their league's emblem,
+    /// their flag (if any) and the name in the league's colour. Returns the
+    /// width used.
     pub fn player_name(
         &self,
         p: &snook_legend_proto::PlayerInfo,

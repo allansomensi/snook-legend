@@ -722,10 +722,15 @@ impl Menu {
     ) -> Rect {
         let sw = crate::ui::vw();
         let w = player_card_w(sw);
-        let r = Rect::new(sw - w - EDGE, EDGE, w, 64.0);
+        // A player with a league: the card grows for the emblem and the
+        // way to the next league.
+        let league = online.me.as_ref().filter(|me| !me.guest).map(|me| me.standing(rules));
+        let h = if league.is_some() { 96.0 } else { 64.0 };
+        let r = Rect::new(sw - w - EDGE, EDGE, w, h);
         let hover = ui.hovering(r);
         let pressed = hover && is_mouse_button_down(MouseButton::Left);
-        card_surface(r, 12.0, false, if hover { 1.0 } else { 0.0 }, pressed);
+        let lit = ui.hover_anim(r, hover);
+        card_surface(r, 12.0, false, lit, pressed);
         ui.block(r);
         // The avatar: a disc with the person in it.
         let avatar = vec2(r.x + 34.0, r.y + 32.0);
@@ -748,7 +753,9 @@ impl Menu {
         }
         draw_circle_lines(avatar.x, avatar.y, 21.0, 1.5, ring);
         let text_x = r.x + 66.0;
-        let text_w = r.w - 66.0 - 34.0;
+        // The league's emblem stands at the right, over the chevron's place.
+        let emblem = if league.is_some() { 64.0 } else { 0.0 };
+        let text_w = r.w - 66.0 - if league.is_some() { emblem + 8.0 } else { 34.0 };
         let busy = match online.stage {
             _ if online.me.is_some() || online.outdated => None,
             Stage::Connecting | Stage::Authenticating if online.has_session() => {
@@ -819,14 +826,22 @@ impl Menu {
                 let rw = ui.text_size(&rating, 13.0, true).x;
                 ui.text(&rating, rx, r.y + 37.0, 13.0, CREAM, true);
                 let tier = me.tier_in(rules);
-                ui.text(
-                    &format!("·  {}", t(tier.name())),
-                    rx + rw + 6.0,
-                    r.y + 37.0,
-                    13.0,
-                    crate::ui::tier_color(tier),
-                    false,
-                );
+                let name = format!("·  {}", t(tier.name()));
+                let (name, size) = ui.fitted(&name, 13.0, text_x + text_w - (rx + rw + 6.0), false);
+                let color = crate::ui::tier_color(tier);
+                ui.text(&name, rx + rw + 6.0, r.y + 37.0 + (13.0 - size) * 0.8, size, color, false);
+                if let Some(standing) = league {
+                    // The emblem, lit from behind, and the way to the next
+                    // league under the rating.
+                    let c = vec2(r.x + r.w - 12.0 - emblem / 2.0, r.y + 36.0);
+                    crate::league_ui::glow(c, emblem, tier, 0.7 + 0.5 * lit);
+                    crate::league_art::draw(c, emblem * (1.0 + 0.04 * lit), tier);
+                    let bar = Rect::new(r.x + 14.0, r.y + 64.0, r.w - 28.0, 6.0);
+                    crate::league_ui::bar(bar, standing.progress(), tier);
+                    let to = crate::league_ui::to_next(&standing);
+                    let (to, size) = ui.fitted(&to, 11.5, bar.w, false);
+                    ui.text(&to, bar.x, bar.y + 9.0, size, MUTED, false);
+                }
             }
             None if online.outdated => {
                 // This version is too old for the server.
@@ -876,7 +891,7 @@ impl Menu {
         }
         // A chevron: the card opens something (the spinner stands there
         // while signing in).
-        if busy.is_none() {
+        if busy.is_none() && league.is_none() {
             let c = vec2(r.x + r.w - 20.0, r.y + 32.0);
             let col = if hover { GOLD } else { Color::new(MUTED.r, MUTED.g, MUTED.b, 0.7) };
             draw_line(c.x - 3.0, c.y - 6.0, c.x + 3.0, c.y, 2.0, col);

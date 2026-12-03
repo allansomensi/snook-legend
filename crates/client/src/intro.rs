@@ -354,8 +354,24 @@ pub fn card(ui: &mut Ui, intro: &Intro, seat: usize, r: Rect, stakes: f32) {
     } else {
         format!("{rating} · {}", t(tier.name()))
     };
-    let (line, ls) = ui.fitted(&line, 17.0, max, true);
-    ui.text_centered(&line, cx, top + 176.0, ls, accent, true);
+    if p.guest {
+        let (line, ls) = ui.fitted(&line, 17.0, max, true);
+        ui.text_centered(&line, cx, top + 176.0, ls, accent, true);
+    } else {
+        // The league's emblem with its name and the rating beside it,
+        // centred as a whole.
+        let emblem = 50.0;
+        let (name, ns) = ui.fitted(t(tier.name()), 16.0, max - emblem - 8.0, true);
+        let points = rating.to_string();
+        let text_w = ui.text_size(&name, ns, true).x.max(ui.text_size(&points, 15.0, true).x);
+        let x = cx - (emblem * 0.84 + 8.0 + text_w) / 2.0;
+        let ec = vec2(x + emblem * 0.42, top + 190.0);
+        crate::league_ui::glow(ec, emblem, tier, 0.8);
+        crate::league_art::draw(ec, emblem, tier);
+        let tx = x + emblem * 0.84 + 8.0;
+        ui.text(&name, tx, top + 172.0 + (16.0 - ns) * 0.8, ns, accent, true);
+        ui.text(&points, tx, top + 192.0, 15.0, CREAM, true);
+    }
     // At stake: they come up once the cards are in.
     if stakes <= 0.0 {
         return;

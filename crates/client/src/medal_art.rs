@@ -106,12 +106,12 @@ fn ribbon(level: u8) -> (Vec3, &'static [Band]) {
     }
 }
 
-pub(crate) fn smooth(a: f32, b: f32, x: f32) -> f32 {
+fn smooth(a: f32, b: f32, x: f32) -> f32 {
     let t = ((x - a) / (b - a)).clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }
 
-pub(crate) fn hash(a: i32, b: i32) -> f32 {
+fn hash(a: i32, b: i32) -> f32 {
     let mut h = (a as u32).wrapping_mul(0x9E37_79B1) ^ (b as u32).wrapping_mul(0x85EB_CA77);
     h ^= h >> 15;
     h = h.wrapping_mul(0x2C1B_3C6D);
@@ -121,7 +121,7 @@ pub(crate) fn hash(a: i32, b: i32) -> f32 {
 
 /// Signed distance to a five-pointed star (point up), `r` its outer radius,
 /// `rf` the inner corners' share of it (Inigo Quilez's formula).
-pub(crate) fn star(p: Vec2, r: f32, rf: f32) -> f32 {
+fn star(p: Vec2, r: f32, rf: f32) -> f32 {
     let k1 = vec2(0.809_017, -0.587_785);
     let k2 = vec2(-k1.x, k1.y);
     let mut p = vec2(p.x.abs(), p.y);
@@ -199,7 +199,7 @@ fn height(p: Vec2, gem: bool, fine: bool) -> (f32, Part) {
 
 /// The studio around the medal, seen in direction `r` (z towards the viewer):
 /// (overall light, the soft box's highlight).
-pub(crate) fn studio(r: Vec3) -> (f32, f32) {
+fn studio(r: Vec3) -> (f32, f32) {
     let up = -r.y * 0.8 - r.x * 0.35;
     let mut sky = 0.22 + 0.78 * smooth(-0.5, 0.9, up);
     // The dark band of the horizon that makes polished metal read as metal.
@@ -212,7 +212,7 @@ pub(crate) fn studio(r: Vec3) -> (f32, f32) {
 }
 
 /// A colour in [0, 1] from light that may go past it (soft shoulder).
-pub(crate) fn tone(c: Vec3) -> Vec3 {
+fn tone(c: Vec3) -> Vec3 {
     vec3(1.0 - (-c.x * 1.15).exp(), 1.0 - (-c.y * 1.15).exp(), 1.0 - (-c.z * 1.15).exp())
 }
 
@@ -257,7 +257,7 @@ fn stone(p: Vec2, level: u8) -> Vec3 {
 /// studio seen through the stone), arranged so the light comes from the
 /// top left. That contrast, not a pale tint, is what reads as a diamond at
 /// every size.
-pub(crate) fn diamond(p: Vec2) -> Vec3 {
+fn diamond(p: Vec2) -> Vec3 {
     use std::f32::consts::{PI, TAU};
     let rho = p.length();
     // Angle from the top, clockwise; eight table vertices at k·45°.
@@ -351,7 +351,7 @@ pub(crate) fn diamond(p: Vec2) -> Vec3 {
 
 /// A star-shaped glint (a long cross and a short one), centred on `d` = 0,
 /// `len` its arms' length; the light it adds.
-pub(crate) fn glint(d: Vec2, len: f32) -> f32 {
+fn glint(d: Vec2, len: f32) -> f32 {
     let arm = |a: f32, b: f32| {
         (1.0 - (a.abs() / len)).max(0.0).powi(2) * (-(b / (len * 0.07)).powi(2)).exp()
     };

@@ -191,7 +191,10 @@ pub(crate) fn unreachable(online: &Online) -> Option<String> {
 /// The columns, from the right edge of the rows inwards: (width, header,
 /// right-aligned).
 const COLUMNS: [(f32, &str, bool); 4] =
-    [(60.0, "Win %", true), (76.0, "Games", true), (112.0, "Tier", false), (64.0, "Rating", true)];
+    [(60.0, "Win %", true), (76.0, "Games", true), (164.0, "Tier", false), (64.0, "Rating", true)];
+/// The league's column (its emblem leads the name), and the emblem's size.
+const LEAGUE_COLUMN: usize = 2;
+const EMBLEM: f32 = 30.0;
 const GAP: f32 = 20.0;
 const ROW_H: f32 = 36.0;
 
@@ -519,7 +522,8 @@ impl Ranking {
                 }
                 None => ui.text_centered(&rank, x0 + 20.0, text_y(mid, 14.0), 14.0, MUTED, true),
             }
-            let tier = snook_legend_proto::Tier::of(e.rating);
+            // The league is the one reached (the highest rating they had).
+            let tier = snook_legend_proto::Tier::reached(e.peak.max(e.rating), e.games);
             let color = if e.admin {
                 crate::ui::ADMIN_RED
             } else if is_me {
@@ -544,9 +548,14 @@ impl Ranking {
             ];
             for (k, (text, size, c, bold)) in cells.iter().enumerate() {
                 let (cx, cw, ra) = cols[k];
-                let (text, size) = ui.fitted(text, *size, cw, *bold);
+                // The league: its emblem, then its name.
+                let lead = if k == LEAGUE_COLUMN { EMBLEM + 4.0 } else { 0.0 };
+                let (text, size) = ui.fitted(text, *size, cw - lead, *bold);
                 let tw = ui.text_size(&text, size, *bold).x;
-                let x = if ra { cx + cw - tw } else { cx };
+                let x = if ra { cx + cw - tw } else { cx + lead };
+                if k == LEAGUE_COLUMN {
+                    crate::league_art::draw(vec2(cx + EMBLEM * 0.42, mid), EMBLEM, tier);
+                }
                 ui.text(&text, x, text_y(mid, size), size, *c, *bold);
             }
             if ui.activated(row, hover) {

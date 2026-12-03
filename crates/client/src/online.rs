@@ -3695,9 +3695,11 @@ impl Online {
             } else {
                 format!("{} · {}", me.rating_in(self.rules), t(me.tier_in(self.rules).name()))
             };
+            // The league's emblem closes the chip, as tall as the two lines.
+            let lead = if me.guest { 0.0 } else { 30.0 };
             let content = name_width(ui, &me, 14.0).max(ui.text_size(&sub, 12.0, false).x);
             let room = right - gap - (title_end + 24.0 + online_w + 26.0);
-            let card_w = (content + 24.0).min(room).clamp(110.0, 280.0);
+            let card_w = (content + 24.0 + lead).min(room).clamp(110.0, 310.0);
             right -= gap + card_w;
             let card = Rect::new(right, by, card_w, 36.0);
             if header_chip(ui, card, !self.lan) {
@@ -3706,8 +3708,13 @@ impl Online {
                     action = OnlineAction::Profile(me.username.clone());
                 }
             }
-            ui.player_name(&me, card.x + 12.0, card.y + 3.0, 14.0, card.w - 24.0);
-            ui.text(&sub, card.x + 12.0, card.y + 20.0, 12.0, MUTED, false);
+            if !me.guest {
+                let c = vec2(card.x + card.w - 21.0, card.y + card.h / 2.0);
+                crate::league_art::draw(c, 34.0, me.tier_in(self.rules));
+            }
+            let x = card.x + 12.0;
+            ui.player_name(&me, x, card.y + 3.0, 14.0, card.w - 24.0 - lead);
+            ui.text(&sub, x, card.y + 20.0, 12.0, MUTED, false);
             // Presents waiting: a dot (the profile shows them).
             if self.gift_badge() {
                 draw_circle(card.x + card.w - 7.0, card.y + 7.0, 4.5, ALERT);
@@ -5021,7 +5028,14 @@ impl Online {
             draw_circle(dot.x, dot.y, 6.5, Color::new(0.08, 0.05, 0.03, 1.0));
             Self::status_dot(p, dot.x, dot.y);
             let nx = pic.x + pic_r + 10.0;
-            let right = corr.map_or(if staff_x { x_r.x } else { button.x }, |c| c.x);
+            let mut right = corr.map_or(if staff_x { x_r.x } else { button.x }, |c| c.x);
+            // The league's emblem: a column of its own before the buttons.
+            if !p.guest {
+                let size = (r.h - 4.0).min(40.0);
+                let c = vec2(right - 8.0 - size * 0.42, r.y + r.h / 2.0);
+                crate::league_art::draw(c, size, p.tier());
+                right -= (size * 0.84).round() + 6.0;
+            }
             let name_w = right - 12.0 - nx;
             ui.player_name(p, nx, r.y + 5.0, 15.0, name_w);
             match &note {

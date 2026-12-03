@@ -48,25 +48,25 @@ fn address(k: usize) -> String {
 const PLAYERS: &[(&str, &str, i32)] = &[
     ("Ana", "BR", 1684),
     ("Bruno", "BR", 1530),
-    ("Kenji", "JP", 1902),
+    ("Kenji", "JP", 2540),
     ("Olga", "UA", 1455),
-    ("Maximilian_Großmann", "DE", 1761),
+    ("Maximilian_Großmann", "DE", 2120),
     ("Fatima", "MA", 1390),
     ("Lucas", "PT", 1288),
-    ("Sofia", "AR", 1612),
+    ("Sofia", "AR", 1960),
     ("Mehmet", "TR", 1344),
     ("Priya", "IN", 1501),
     ("Jean-Pierre", "FR", 1477),
-    ("Wei", "CN", 1820),
+    ("Wei", "CN", 2330),
     ("Aisha", "EG", 1230),
     ("Tomasz", "PL", 1409),
-    ("Emma", "GB", 1555),
+    ("Emma", "GB", 1655),
     ("Diego", "MX", 1366),
-    ("Ingrid", "NO", 1702),
+    ("Ingrid", "NO", 1802),
     ("Yusuf", "SA", 1318),
     ("Chloé", "CA", 1444),
     ("Luca", "IT", 1599),
-    ("Hana", "KR", 1650),
+    ("Hana", "KR", 2790),
     ("Rafael", "ES", 1205),
     ("Sven", "SE", 1489),
     ("Nadia", "RU", 1377),
@@ -380,9 +380,11 @@ async fn main() {
         };
         let _ = store.record_match(&record).await;
     }
-    for g in 0..60usize {
-        let a = ids[1 + g % (ids.len() - 1)];
-        let b = ids[1 + (g * 5 + 3) % (ids.len() - 1)];
+    // Enough for everyone to be past the provisional games, each at the
+    // rating of the list (every league but the last has someone).
+    for g in (0..240usize).rev() {
+        let (ka, kb) = (1 + g % (ids.len() - 1), 1 + (g * 5 + 3) % (ids.len() - 1));
+        let (a, b) = (ids[ka], ids[kb]);
         if a == b {
             continue;
         }
@@ -393,7 +395,7 @@ async fn main() {
             rated: true,
             rules: if g % 3 == 0 { Rules::Official } else { Rules::Brazilian },
             delta: if g % 2 == 0 { [12, -12] } else { [-12, 12] },
-            ratings_after: [1500, 1500],
+            ratings_after: [PLAYERS[ka].2, PLAYERS[kb].2],
             shots: 25,
             tournament: None,
             eight_win: true,

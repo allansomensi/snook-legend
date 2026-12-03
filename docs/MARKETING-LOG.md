@@ -94,3 +94,9 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   pergunta antes de abrir), Sair no menu principal do celular (veio de um
   testador que não achava como sair) e a bolinha de ausente também no
   perfil.
+- Jogo enviado ao Flathub (<https://github.com/flathub/flathub/pull/11463>),
+  com o manifesto e o texto do envio feitos pelo dono. Compilado e testado
+  no WSL, onde o `flathub-build` só funciona com `--disable-rofiles-fuse`
+  (sem isso a etapa final não acha o executável e a composição do AppStream
+  é pulada). O robô do envio apontou que o histórico público tem 22 dias e
+  o Flathub pede dois meses: a retomar por volta de 10/01/2027.

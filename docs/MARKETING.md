@@ -94,7 +94,7 @@ Três públicos, três conversas:
 | IndieDB | (endereço a preencher) | Publicado | | |
 | AlternativeTo | (endereço a preencher) | Listado como alternativa aos principais jogos de sinuca | | |
 | Product Hunt | (endereço a preencher) | Lançado, em inglês | | |
-| Flathub (Linux) | | Não publicado | | Os arquivos que o jogo fornece estão em `flatpak/`; o manifesto e o envio são feitos à mão. O arquivo de verificação do site ainda não tem token |
+| Flathub (Linux) | Envio: <https://github.com/flathub/flathub/pull/11463> | Enviado em 02/12/2026; não publicado | | O manifesto, o envio e as respostas são do dono, à mão ([flatpak/README.md](../flatpak/README.md)). O robô do Flathub pediu prova de pelo menos dois meses de desenvolvimento contínuo: o primeiro commit público é de 10/11/2026, então o requisito só se cumpre por volta de 10/01/2027. O manifesto (versão 0.14.3) compila e passa nos dois verificadores; fica no ramo `snook-legend` do fork `allansomensi/flathub`. O arquivo de verificação do site ainda não tem token |
 | Steam | | Não publicado | | A taxa é de US$ 100 por jogo; está no roteiro do README |
 
 Uma loja ou um diretório só entra nesta tabela como publicado depois que o

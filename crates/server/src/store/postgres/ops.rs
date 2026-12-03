@@ -8,16 +8,35 @@ use sqlx::postgres::PgRow;
 use sqlx::{Row, query};
 
 use super::super::{
-    AuctionRow, BidOutcome, CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales,
-    MS_CURRENCY, MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow,
-    PromotionRow, SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item,
-    streak_coins,
+    AuctionRow, BidOutcome, ClientPlayer, ClientRow, ClientSearch, ClientSort, ClientTotals,
+    CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales, MS_CURRENCY,
+    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
+    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item, streak_coins,
 };
-use super::PgStore;
+use super::{PgStore, like_pattern};
 
 fn list(text: &str) -> Vec<String> {
     text.split(',').map(str::trim).filter(|s| !s.is_empty()).map(str::to_string).collect()
 }
+
+/// A game an account has signed in with, from its line of `client_history`.
+fn client_row(r: &PgRow) -> ClientRow {
+    ClientRow {
+        platform: r.get("platform"),
+        channel: r.get("channel"),
+        version: r.get("version"),
+        arch: r.get("arch"),
+        first_seen: r.get("first_seen"),
+        last_seen: r.get("last_seen"),
+        sign_ins: r.get("sign_ins"),
+    }
+}
+
+/// The columns of [`client_row`], and the order of an account's games: the
+/// one that signed in last first.
+const CLIENT_COLUMNS: &str = "platform, channel, version, arch, first_seen, last_seen, sign_ins";
+const CLIENT_ORDER: &str =
+    "last_seen DESC, first_seen DESC, platform COLLATE \"C\", channel COLLATE \"C\"";
 
 fn promotion(r: &PgRow) -> PromotionRow {
     PromotionRow {
@@ -816,6 +835,7 @@ impl PgStore {
         client: &snook_legend_proto::ClientInfo,
         at: i64,
     ) -> StoreResult<()> {
+        let mut tx = self.pool.begin().await?;
         query(
             "UPDATE users SET last_platform = $1, last_channel = $2, last_client_version = $3,
                     last_client_arch = $4, last_client_at = $5
@@ -827,9 +847,152 @@ impl PgStore {
         .bind(&client.arch)
         .bind(at)
         .bind(user_id)
-        .execute(&self.pool)
+        .execute(&mut *tx)
         .await?;
+        // One of the games the account has signed in with: a new one, or a
+        // sign-in more with one it had (a game that doesn't say its
+        // platform, before 0.14.0, is none of them).
+        if client.platform != snook_legend_proto::Platform::Unknown {
+            query(
+                "INSERT INTO client_history
+                    (user_id, platform, channel, first_seen, last_seen, sign_ins, version, arch)
+                 SELECT id, $1, $2, $5, $5, 1, $3, $4 FROM users WHERE id = $6
+                 ON CONFLICT (user_id, platform, channel) DO UPDATE
+                 SET first_seen = LEAST(client_history.first_seen, EXCLUDED.first_seen),
+                     last_seen = GREATEST(client_history.last_seen, EXCLUDED.last_seen),
+                     sign_ins = client_history.sign_ins + 1,
+                     version = EXCLUDED.version, arch = EXCLUDED.arch",
+            )
+            .bind(client.platform.code())
+            .bind(client.channel.code())
+            .bind(&client.version)
+            .bind(&client.arch)
+            .bind(at)
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await?;
+        }
+        tx.commit().await?;
         Ok(())
+    }
+
+    pub async fn client_history(&self, user_id: i64) -> StoreResult<Vec<ClientRow>> {
+        let rows = query(&format!(
+            "SELECT {CLIENT_COLUMNS} FROM client_history WHERE user_id = $1
+             ORDER BY {CLIENT_ORDER}"
+        ))
+        .bind(user_id)
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(rows.iter().map(client_row).collect())
+    }
+
+    pub async fn client_players(
+        &self,
+        search: &ClientSearch,
+        offset: u32,
+        limit: u32,
+    ) -> StoreResult<(Vec<ClientPlayer>, i64)> {
+        // Each account's games as one line (`played`: one of them is on
+        // the platform and installed the way asked for), then the accounts
+        // searched for. Fixed SQL, and one for each order (no text from the
+        // request in it): the values are bound.
+        const MATCHING: &str = "FROM (
+                SELECT user_id, COUNT(DISTINCT platform) AS platforms,
+                       COUNT(DISTINCT channel) AS channels,
+                       MIN(first_seen) AS first_seen, MAX(last_seen) AS last_seen,
+                       SUM(sign_ins)::BIGINT AS sign_ins,
+                       BOOL_OR(($2 = '' OR platform = $2) AND ($3 = '' OR channel = $3)) AS played
+                FROM client_history GROUP BY user_id
+             ) a JOIN users u ON u.id = a.user_id
+             WHERE u.deleted_at IS NULL AND lower(u.username) LIKE $1 AND a.played
+               AND (NOT $4 OR a.platforms >= 2) AND (NOT $5 OR a.channels >= 2)";
+        let order = match search.sort {
+            ClientSort::LastSeen => "a.last_seen DESC, u.id DESC",
+            ClientSort::Platforms => {
+                "a.platforms DESC, a.channels DESC, a.last_seen DESC, u.id DESC"
+            }
+            ClientSort::SignIns => "a.sign_ins DESC, a.last_seen DESC, u.id DESC",
+            ClientSort::Name => "lower(u.username) COLLATE \"C\", u.id",
+        };
+        let name = like_pattern(&search.q.trim().to_lowercase());
+        let platform = search.platform.map_or("", |p| p.code());
+        let channel = search.channel.map_or("", |c| c.code());
+        let rows = query(&format!(
+            "SELECT u.id, u.username, u.country, a.first_seen, a.last_seen, a.sign_ins
+             {MATCHING} ORDER BY {order} OFFSET $6 LIMIT $7"
+        ))
+        .bind(&name)
+        .bind(platform)
+        .bind(channel)
+        .bind(search.multi_platform)
+        .bind(search.multi_channel)
+        .bind(offset as i64)
+        .bind(limit as i64)
+        .fetch_all(&self.pool)
+        .await?;
+        let total: i64 = query(&format!("SELECT COUNT(*) AS n {MATCHING}"))
+            .bind(&name)
+            .bind(platform)
+            .bind(channel)
+            .bind(search.multi_platform)
+            .bind(search.multi_channel)
+            .fetch_one(&self.pool)
+            .await?
+            .get("n");
+        let mut players: Vec<ClientPlayer> = rows
+            .iter()
+            .map(|r| ClientPlayer {
+                user_id: r.get("id"),
+                username: r.get("username"),
+                country: r.get("country"),
+                first_seen: r.get("first_seen"),
+                last_seen: r.get("last_seen"),
+                sign_ins: r.get("sign_ins"),
+                clients: Vec::new(),
+            })
+            .collect();
+        // The games of the accounts on this page.
+        let ids: Vec<i64> = players.iter().map(|p| p.user_id).collect();
+        let games = query(&format!(
+            "SELECT user_id, {CLIENT_COLUMNS} FROM client_history WHERE user_id = ANY($1)
+             ORDER BY {CLIENT_ORDER}"
+        ))
+        .bind(&ids)
+        .fetch_all(&self.pool)
+        .await?;
+        for g in &games {
+            let id: i64 = g.get("user_id");
+            if let Some(p) = players.iter_mut().find(|p| p.user_id == id) {
+                p.clients.push(client_row(g));
+            }
+        }
+        Ok((players, total))
+    }
+
+    pub async fn client_totals(&self) -> StoreResult<ClientTotals> {
+        // The accounts of each set of platforms.
+        let rows = query(
+            "SELECT platforms, COUNT(*) AS accounts,
+                    COUNT(*) FILTER (WHERE channels >= 2) AS multi_channel
+             FROM (
+                SELECT array_agg(DISTINCT h.platform ORDER BY h.platform) AS platforms,
+                       COUNT(DISTINCT h.channel) AS channels
+                FROM client_history h JOIN users u ON u.id = h.user_id
+                WHERE u.deleted_at IS NULL GROUP BY h.user_id
+             ) a GROUP BY platforms",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(ClientTotals::of(
+            rows.iter()
+                .map(|r| {
+                    let mut platforms: Vec<String> = r.get("platforms");
+                    platforms.sort();
+                    (platforms, r.get("accounts"), r.get("multi_channel"))
+                })
+                .collect(),
+        ))
     }
 
     pub async fn last_client(

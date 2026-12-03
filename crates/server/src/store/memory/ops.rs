@@ -1,16 +1,29 @@
 //! Operations and the economy in memory (the same rules as the database:
 //! see `store/postgres/ops.rs` and migration 0028).
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use snook_legend_proto::shop::{VIP_GIFT, VIP_MONTH_SECS};
 
 use super::super::{
-    AuctionRow, BidOutcome, CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales,
-    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
-    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
+    AuctionRow, BidOutcome, ClientPlayer, ClientRow, ClientSearch, ClientSort, ClientTotals,
+    CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales, MaintenanceRow,
+    NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow, SettingRow, StoreResult,
+    StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
 };
 use super::MemoryStore;
+
+/// An account's games, the one that signed in last first (the database's
+/// order).
+fn latest_first(games: &[ClientRow]) -> Vec<ClientRow> {
+    let mut games = games.to_vec();
+    games.sort_by(|a, b| {
+        (b.last_seen, b.first_seen)
+            .cmp(&(a.last_seen, a.first_seen))
+            .then_with(|| (&a.platform, &a.channel).cmp(&(&b.platform, &b.channel)))
+    });
+    games
+}
 
 #[derive(Default)]
 pub(super) struct State {
@@ -561,8 +574,105 @@ impl MemoryStore {
         client: &snook_legend_proto::ClientInfo,
         at: i64,
     ) -> StoreResult<()> {
-        self.lock().clients.insert(user_id, (client.clone(), at));
+        let mut s = self.lock();
+        s.clients.insert(user_id, (client.clone(), at));
+        // One of the games the account has signed in with: a new one, or a
+        // sign-in more with one it had (a game that doesn't say its
+        // platform, before 0.14.0, is none of them).
+        if client.platform != snook_legend_proto::Platform::Unknown
+            && s.users.contains_key(&user_id)
+        {
+            let (platform, channel) = (client.platform.code(), client.channel.code());
+            let games = s.client_history.entry(user_id).or_default();
+            match games.iter_mut().find(|g| g.platform == platform && g.channel == channel) {
+                Some(g) => {
+                    g.first_seen = g.first_seen.min(at);
+                    g.last_seen = g.last_seen.max(at);
+                    g.sign_ins += 1;
+                    g.version = client.version.clone();
+                    g.arch = client.arch.clone();
+                }
+                None => games.push(ClientRow {
+                    platform: platform.into(),
+                    channel: channel.into(),
+                    version: client.version.clone(),
+                    arch: client.arch.clone(),
+                    first_seen: at,
+                    last_seen: at,
+                    sign_ins: 1,
+                }),
+            }
+        }
         Ok(())
+    }
+
+    pub fn client_history(&self, user_id: i64) -> StoreResult<Vec<ClientRow>> {
+        let s = self.lock();
+        Ok(s.client_history.get(&user_id).map(|games| latest_first(games)).unwrap_or_default())
+    }
+
+    pub fn client_players(
+        &self,
+        search: &ClientSearch,
+        offset: u32,
+        limit: u32,
+    ) -> StoreResult<(Vec<ClientPlayer>, i64)> {
+        use std::cmp::Reverse;
+        let s = self.lock();
+        // (the account, its platforms, its ways of installing)
+        let mut all: Vec<(ClientPlayer, usize, usize)> = s
+            .client_history
+            .iter()
+            .filter_map(|(id, games)| {
+                let u = s.users.get(id).filter(|u| u.deleted_at.is_none())?;
+                (!games.is_empty() && search.matches(&u.username, games)).then(|| {
+                    let player = ClientPlayer {
+                        user_id: u.id,
+                        username: u.username.clone(),
+                        country: u.country.clone(),
+                        first_seen: games.iter().map(|g| g.first_seen).min().unwrap_or(0),
+                        last_seen: games.iter().map(|g| g.last_seen).max().unwrap_or(0),
+                        sign_ins: games.iter().map(|g| g.sign_ins).sum(),
+                        clients: latest_first(games),
+                    };
+                    let (platforms, channels) = ClientRow::spread(games);
+                    (player, platforms, channels)
+                })
+            })
+            .collect();
+        match search.sort {
+            ClientSort::LastSeen => {
+                all.sort_by_key(|(p, ..)| (Reverse(p.last_seen), Reverse(p.user_id)))
+            }
+            ClientSort::Platforms => all.sort_by_key(|(p, platforms, channels)| {
+                (Reverse(*platforms), Reverse(*channels), Reverse(p.last_seen), Reverse(p.user_id))
+            }),
+            ClientSort::SignIns => all.sort_by_key(|(p, ..)| {
+                (Reverse(p.sign_ins), Reverse(p.last_seen), Reverse(p.user_id))
+            }),
+            ClientSort::Name => all.sort_by_key(|(p, ..)| (p.username.to_lowercase(), p.user_id)),
+        }
+        let total = all.len() as i64;
+        let page =
+            all.into_iter().skip(offset as usize).take(limit as usize).map(|(p, ..)| p).collect();
+        Ok((page, total))
+    }
+
+    pub fn client_totals(&self) -> StoreResult<ClientTotals> {
+        let s = self.lock();
+        // platforms -> (accounts, those installed in two ways or more)
+        let mut sets: BTreeMap<Vec<String>, (i64, i64)> = BTreeMap::new();
+        for (id, games) in &s.client_history {
+            let live = s.users.get(id).is_some_and(|u| u.deleted_at.is_none());
+            if !live || games.is_empty() {
+                continue;
+            }
+            let platforms: BTreeSet<String> = games.iter().map(|g| g.platform.clone()).collect();
+            let set = sets.entry(platforms.into_iter().collect()).or_default();
+            set.0 += 1;
+            set.1 += i64::from(ClientRow::spread(games).1 >= 2);
+        }
+        Ok(ClientTotals::of(sets.into_iter().map(|(p, (n, multi))| (p, n, multi)).collect()))
     }
 
     pub fn last_client(

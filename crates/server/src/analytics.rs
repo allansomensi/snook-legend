@@ -6,9 +6,10 @@
 use std::collections::{BTreeMap, HashMap};
 
 use serde_json::{Value, json};
+use snook_legend_proto::Platform;
 use snook_legend_proto::shop::{self, ITEMS, Price};
 
-use crate::store::{StoreResult, day_of};
+use crate::store::{ClientSearch, StoreResult, day_of};
 use crate::{Server, now};
 
 /// A time as a date, `YYYY-MM-DD` (UTC).
@@ -317,6 +318,59 @@ pub async fn platforms(server: &Server) -> StoreResult<Value> {
         )
     });
     Ok(json!({ "rows": list, "online": online.values().sum::<usize>() }))
+}
+
+/// Who plays where: a page (`page` from 0, `per_page` accounts) of the
+/// accounts searched for, each with every game it has signed in with (a
+/// platform and a way of installing it: `platform`, `channel`, `version`,
+/// `arch`, `first_seen`, `last_seen`, `sign_ins`, the one that signed in
+/// last first), whether it is online, and its first and latest sign-in and
+/// its sign-ins over all of them; how many accounts match (`total`); and
+/// `totals`, of every account whatever is searched for: those with a known
+/// game, those on two platforms or more, those that installed it in two
+/// ways or more, and the accounts of each set of platforms played together.
+/// Since 0.14.0, whose games say what they run on; accounts not deleted.
+pub async fn platform_players(
+    server: &Server,
+    search: &ClientSearch,
+    page: u32,
+    per_page: u32,
+) -> StoreResult<Value> {
+    let (players, total) = server.store.client_players(search, page * per_page, per_page).await?;
+    let totals = server.store.client_totals().await?;
+    let players: Vec<Value> = server.with(|l| {
+        players
+            .iter()
+            .map(|p| {
+                json!({
+                    "username": p.username, "country": p.country,
+                    "online": l.is_online(&p.username),
+                    "first_seen": p.first_seen, "last_seen": p.last_seen,
+                    "sign_ins": p.sign_ins, "clients": p.clients,
+                })
+            })
+            .collect()
+    });
+    let combinations: Vec<Value> = totals
+        .combinations
+        .iter()
+        .map(|(platforms, accounts)| {
+            // In the platforms' own order (Windows first), not the alphabet's.
+            let mut platforms: Vec<Platform> =
+                platforms.iter().map(|p| Platform::from_code(p)).collect();
+            platforms.sort();
+            json!({ "platforms": platforms, "accounts": accounts })
+        })
+        .collect();
+    Ok(json!({
+        "players": players, "total": total, "page": page, "per_page": per_page,
+        "totals": {
+            "accounts": totals.accounts,
+            "multi_platform": totals.multi_platform,
+            "multi_channel": totals.multi_channel,
+            "combinations": combinations,
+        },
+    }))
 }
 
 /// Players online by weekday and hour over the last `weeks`, in the time

@@ -214,6 +214,142 @@ pub struct PlatformRow {
     pub players: i64,
 }
 
+/// One game an account has signed in with (migration 0040): a platform and
+/// a way of installing it, since when, until when and how often.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct ClientRow {
+    /// [`snook_legend_proto::Platform::code`].
+    pub platform: String,
+    /// [`snook_legend_proto::Channel::code`].
+    pub channel: String,
+    /// The game's version and processor the last time it signed in.
+    pub version: String,
+    pub arch: String,
+    /// The first and the latest sign-in with it.
+    pub first_seen: i64,
+    pub last_seen: i64,
+    pub sign_ins: i64,
+}
+
+impl ClientRow {
+    /// How many platforms an account's games are on, and in how many ways
+    /// they were installed.
+    pub(super) fn spread(games: &[ClientRow]) -> (usize, usize) {
+        let count = |field: fn(&ClientRow) -> &str| {
+            games.iter().map(field).collect::<std::collections::BTreeSet<_>>().len()
+        };
+        (count(|g| &g.platform), count(|g| &g.channel))
+    }
+}
+
+/// An account in the staff's list of who plays where: every game it has
+/// signed in with.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct ClientPlayer {
+    pub user_id: i64,
+    pub username: String,
+    pub country: String,
+    /// The first and the latest sign-in with any of its games, and the
+    /// sign-ins with all of them.
+    pub first_seen: i64,
+    pub last_seen: i64,
+    pub sign_ins: i64,
+    /// Its games, the one that signed in last first.
+    pub clients: Vec<ClientRow>,
+}
+
+/// The order of the staff's list of who plays where.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ClientSort {
+    /// Signed in most recently first.
+    #[default]
+    LastSeen,
+    /// Those on the most platforms first (then installed the most ways).
+    Platforms,
+    /// The most sign-ins first.
+    SignIns,
+    Name,
+}
+
+impl ClientSort {
+    pub fn from_code(code: &str) -> ClientSort {
+        match code {
+            "platforms" => ClientSort::Platforms,
+            "sign_ins" => ClientSort::SignIns,
+            "name" => ClientSort::Name,
+            _ => ClientSort::LastSeen,
+        }
+    }
+}
+
+/// A search of the staff's list of who plays where: part of a name, a
+/// platform and a way of installing the account has signed in with (both
+/// given: with that very game), and only those seen in more than one
+/// place, in an order.
+#[derive(Debug, Clone, Default)]
+pub struct ClientSearch {
+    pub q: String,
+    pub platform: Option<snook_legend_proto::Platform>,
+    pub channel: Option<snook_legend_proto::Channel>,
+    /// Only accounts that have signed in on two platforms or more.
+    pub multi_platform: bool,
+    /// Only accounts that have installed the game in two ways or more.
+    pub multi_channel: bool,
+    pub sort: ClientSort,
+}
+
+impl ClientSearch {
+    /// Whether an account called `username` with these games is one of
+    /// those searched for (the memory store's version of the database's
+    /// query).
+    pub fn matches(&self, username: &str, clients: &[ClientRow]) -> bool {
+        let q = self.q.trim().to_lowercase();
+        let played = clients.iter().any(|c| {
+            self.platform.is_none_or(|p| c.platform == p.code())
+                && self.channel.is_none_or(|ch| c.channel == ch.code())
+        });
+        let (platforms, channels) = ClientRow::spread(clients);
+        (q.is_empty() || username.to_lowercase().contains(&q))
+            && played
+            && (!self.multi_platform || platforms >= 2)
+            && (!self.multi_channel || channels >= 2)
+    }
+}
+
+/// The staff's list of who plays where, as a whole (whatever is searched
+/// for): the accounts (not deleted) with a known game.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ClientTotals {
+    /// Accounts that have signed in with a game that says its platform.
+    pub accounts: i64,
+    /// Those that have signed in on two platforms or more.
+    pub multi_platform: i64,
+    /// Those that have installed the game in two ways or more.
+    pub multi_channel: i64,
+    /// The accounts of each set of two platforms or more (each account
+    /// once, under all its platforms: [`snook_legend_proto::Platform::code`],
+    /// in alphabetical order), the most common first.
+    pub combinations: Vec<(Vec<String>, i64)>,
+}
+
+impl ClientTotals {
+    /// The totals of accounts counted by their set of platforms:
+    /// (platforms, accounts, those of them installed in two ways or more).
+    pub(super) fn of(sets: Vec<(Vec<String>, i64, i64)>) -> ClientTotals {
+        let mut totals = ClientTotals::default();
+        for (platforms, accounts, multi_channel) in sets {
+            totals.accounts += accounts;
+            totals.multi_channel += multi_channel;
+            if platforms.len() >= 2 {
+                totals.multi_platform += accounts;
+                totals.combinations.push((platforms, accounts));
+            }
+        }
+        totals.combinations.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        totals
+    }
+}
+
 /// A VIP member, now or lately.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct VipMember {
@@ -514,7 +650,9 @@ impl Store {
     pub async fn country_platforms(&self, now: i64) -> StoreResult<Vec<CountryPlatformRow>> {
         dispatch!(self, s => s.country_platforms(now))
     }
-    /// What a player's game said it runs on as they signed in, at `at`.
+    /// What a player's game said it runs on as they signed in, at `at`: it
+    /// becomes the account's last, and (when it says its platform) one of
+    /// the games the account has signed in with, a sign-in more.
     pub async fn record_client(
         &self,
         user_id: i64,
@@ -535,6 +673,27 @@ impl Store {
     /// when they last signed in, among those signed in since `since`.
     pub async fn platforms(&self, since: i64) -> StoreResult<Vec<PlatformRow>> {
         dispatch!(self, s => s.platforms(since))
+    }
+    /// Every game an account has signed in with (a platform and a way of
+    /// installing it), the one that signed in last first.
+    pub async fn client_history(&self, user_id: i64) -> StoreResult<Vec<ClientRow>> {
+        dispatch!(self, s => s.client_history(user_id))
+    }
+    /// A page of the accounts (not deleted) with a known game and every
+    /// game each has signed in with, and how many accounts match.
+    pub async fn client_players(
+        &self,
+        search: &ClientSearch,
+        offset: u32,
+        limit: u32,
+    ) -> StoreResult<(Vec<ClientPlayer>, i64)> {
+        dispatch!(self, s => s.client_players(search, offset, limit))
+    }
+    /// How many accounts (not deleted) have a known game, play on more than
+    /// one platform, installed it in more than one way, and on which
+    /// platforms together.
+    pub async fn client_totals(&self) -> StoreResult<ClientTotals> {
+        dispatch!(self, s => s.client_totals())
     }
     /// Who was online hour by hour since hour `from`, oldest first.
     pub async fn hour_samples(&self, from: i64) -> StoreResult<Vec<HourRow>> {

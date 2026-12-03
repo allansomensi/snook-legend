@@ -52,6 +52,9 @@ struct Inner {
     next_user: i64,
     /// What each player's game last said it runs on, and when.
     clients: HashMap<i64, (snook_legend_proto::ClientInfo, i64)>,
+    /// Every game each account has signed in with (a platform and a way of
+    /// installing it), in no order.
+    client_history: HashMap<i64, Vec<super::ClientRow>>,
     /// The address each account was registered from (as counted).
     register_ips: HashMap<i64, String>,
     /// token hash -> (user, kind, created, expires)
@@ -926,6 +929,7 @@ impl MemoryStore {
         s.register_ips.remove(&user_id);
         s.dms.retain(|m| m.from != user_id && m.to != user_id);
         s.shot_weeks.retain(|(u, _), _| *u != user_id);
+        s.client_history.remove(&user_id);
         s.sessions.retain(|_, v| v.0 != user_id);
         Self::forget_security(&mut s, user_id, true);
         s.friendships.retain(|(a, b), _| *a != user_id && *b != user_id);

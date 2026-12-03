@@ -817,6 +817,170 @@ async fn clients(store: &Store) {
         vec![("android".into(), "google_play".into(), 1)],
         "only those signed in since"
     );
+    client_history(store, a.id, b.id).await;
+}
+
+/// Every game an account has signed in with (0.14.4, migration 0040), not
+/// only the last: a line per platform and way of installing, with its
+/// first and latest sign-in and how many; the staff's list of who plays
+/// where, its filters, orders and totals. `a` signed in with the .msi at
+/// 1 000 and a phone from Google Play at 5 000, `b` with the .msi at 2 000,
+/// and nobody else with anything.
+async fn client_history(store: &Store, a: i64, b: i64) {
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    use snook_legend_server::store::{ClientRow, ClientSearch, ClientSort};
+    let game = |platform, channel, version: &str| ClientInfo {
+        platform,
+        channel,
+        version: version.into(),
+        arch: "x86_64".into(),
+    };
+    let row = |platform: &str, channel: &str, first_seen, last_seen, sign_ins| ClientRow {
+        platform: platform.into(),
+        channel: channel.into(),
+        version: String::new(),
+        arch: String::new(),
+        first_seen,
+        last_seen,
+        sign_ins,
+    };
+    let phone = |version: &str, first_seen, last_seen, sign_ins| ClientRow {
+        version: version.into(),
+        arch: "aarch64".into(),
+        ..row("android", "google_play", first_seen, last_seen, sign_ins)
+    };
+    // Both of `a`'s games are kept, the latest first.
+    assert_eq!(
+        store.client_history(a).await.unwrap(),
+        vec![phone("0.14.0", 5_000, 5_000, 1), row("windows", "msi", 1_000, 1_000, 1)]
+    );
+    assert!(store.client_history(999_999).await.unwrap().is_empty(), "no such account");
+    // The phone again, updated: a sign-in more, its new version, the same
+    // first time.
+    let newer = ClientInfo {
+        platform: Platform::Android,
+        channel: Channel::GooglePlay,
+        version: "0.14.4".into(),
+        arch: "aarch64".into(),
+    };
+    store.record_client(a, &newer, 6_000).await.unwrap();
+    assert_eq!(
+        store.client_history(a).await.unwrap(),
+        vec![phone("0.14.4", 5_000, 6_000, 2), row("windows", "msi", 1_000, 1_000, 1)]
+    );
+    // A game that doesn't say its platform (before 0.14.0) becomes the
+    // account's last, as before, and is none of its games.
+    store.record_client(b, &ClientInfo::default(), 7_000).await.unwrap();
+    assert_eq!(store.last_client(b).await.unwrap(), Some((ClientInfo::default(), 7_000)));
+    assert_eq!(
+        store.client_history(b).await.unwrap(),
+        vec![row("windows", "msi", 2_000, 2_000, 1)]
+    );
+    // An account that was never there has none (and nothing breaks).
+    store.record_client(999_999, &newer, 7_000).await.unwrap();
+    assert!(store.client_history(999_999).await.unwrap().is_empty());
+
+    // `c`: Windows, from the Microsoft Store and the .msi (one platform, two
+    // ways). `d`: the archive on Linux and on Windows (two platforms, one
+    // way). `e` played on three platforms and deleted the account.
+    let c = store.create_user(&new_user("cli_c")).await.unwrap().unwrap().id;
+    let d = store.create_user(&new_user("Cli_D")).await.unwrap().unwrap().id;
+    let e = store.create_user(&new_user("cli_e")).await.unwrap().unwrap().id;
+    for (id, platform, channel, at) in [
+        (c, Platform::Windows, Channel::MicrosoftStore, 3_000),
+        (c, Platform::Windows, Channel::Msi, 3_500),
+        (c, Platform::Windows, Channel::Msi, 3_600),
+        (c, Platform::Windows, Channel::Msi, 3_700),
+        (d, Platform::Linux, Channel::Archive, 4_000),
+        (d, Platform::Windows, Channel::Archive, 8_000),
+        (e, Platform::Macos, Channel::Archive, 9_000),
+        (e, Platform::Linux, Channel::Flatpak, 9_100),
+        (e, Platform::Android, Channel::Apk, 9_200),
+    ] {
+        store.record_client(id, &game(platform, channel, "0.14.4"), at).await.unwrap();
+    }
+    assert_eq!(store.client_history(e).await.unwrap().len(), 3);
+    store.delete_account(e, 9_500).await.unwrap();
+    assert!(store.client_history(e).await.unwrap().is_empty(), "gone with the account");
+
+    // The list: who plays where, the latest sign-in first.
+    let names = |search: ClientSearch| async move {
+        let (list, total) = store.client_players(&search, 0, 50).await.unwrap();
+        assert_eq!(total, list.len() as i64);
+        list.into_iter().map(|p| p.username).collect::<Vec<_>>()
+    };
+    let search = ClientSearch::default;
+    assert_eq!(names(search()).await, ["Cli_D", "cli_a", "cli_c", "cli_b"]);
+    let (list, total) = store.client_players(&search(), 0, 50).await.unwrap();
+    assert_eq!(total, 4);
+    let first = &list[0];
+    assert_eq!(
+        (first.user_id, first.country.as_str(), first.first_seen, first.last_seen, first.sign_ins),
+        (d, "BR", 4_000, 8_000, 2)
+    );
+    let games = |p: &snook_legend_server::store::ClientPlayer| -> Vec<(String, String, i64)> {
+        p.clients.iter().map(|g| (g.platform.clone(), g.channel.clone(), g.sign_ins)).collect()
+    };
+    assert_eq!(
+        games(first),
+        vec![("windows".into(), "archive".into(), 1), ("linux".into(), "archive".into(), 1)]
+    );
+    let third = &list[2];
+    assert_eq!((third.first_seen, third.last_seen, third.sign_ins), (3_000, 3_700, 4));
+    assert_eq!(
+        games(third),
+        vec![("windows".into(), "msi".into(), 3), ("windows".into(), "microsoft_store".into(), 1)]
+    );
+    // Pages.
+    let (page, total) = store.client_players(&search(), 1, 2).await.unwrap();
+    assert_eq!(total, 4);
+    assert_eq!(page.iter().map(|p| p.username.as_str()).collect::<Vec<_>>(), ["cli_a", "cli_c"]);
+    assert_eq!(store.client_players(&search(), 4, 2).await.unwrap(), (vec![], 4));
+    // By platform, by way of installing, and by both (that very game: `a`
+    // has a phone and has the .msi, and no phone with an .msi).
+    let on = |platform, channel| ClientSearch { platform, channel, ..search() };
+    assert_eq!(names(on(Some(Platform::Android), None)).await, ["cli_a"]);
+    assert_eq!(
+        names(on(Some(Platform::Windows), None)).await,
+        ["Cli_D", "cli_a", "cli_c", "cli_b"]
+    );
+    assert_eq!(names(on(None, Some(Channel::Msi))).await, ["cli_a", "cli_c", "cli_b"]);
+    assert_eq!(names(on(Some(Platform::Linux), Some(Channel::Archive))).await, ["Cli_D"]);
+    assert!(names(on(Some(Platform::Android), Some(Channel::Msi))).await.is_empty());
+    assert!(names(on(Some(Platform::Macos), None)).await.is_empty(), "a deleted account's");
+    // In more than one place.
+    let multi =
+        |multi_platform, multi_channel| ClientSearch { multi_platform, multi_channel, ..search() };
+    assert_eq!(names(multi(true, false)).await, ["Cli_D", "cli_a"]);
+    assert_eq!(names(multi(false, true)).await, ["cli_a", "cli_c"]);
+    assert_eq!(names(multi(true, true)).await, ["cli_a"]);
+    assert_eq!(
+        names(ClientSearch { platform: Some(Platform::Linux), ..multi(true, false) }).await,
+        ["Cli_D"]
+    );
+    // By name (any case, part of it; `_` and `%` are letters like others).
+    let named = |q: &str| ClientSearch { q: q.into(), ..search() };
+    assert_eq!(names(named("CLI_d")).await, ["Cli_D"]);
+    assert_eq!(names(named(" li_")).await, ["Cli_D", "cli_a", "cli_c", "cli_b"]);
+    assert!(names(named("cli%")).await.is_empty());
+    assert!(names(named("cli_e")).await.is_empty(), "deleted");
+    // The orders.
+    let sorted = |sort| ClientSearch { sort, ..search() };
+    assert_eq!(names(sorted(ClientSort::Name)).await, ["cli_a", "cli_b", "cli_c", "Cli_D"]);
+    assert_eq!(names(sorted(ClientSort::Platforms)).await, ["cli_a", "Cli_D", "cli_c", "cli_b"]);
+    assert_eq!(names(sorted(ClientSort::SignIns)).await, ["cli_c", "cli_a", "Cli_D", "cli_b"]);
+
+    // The totals, whatever is searched for: four accounts with a known
+    // game, two of them on two platforms, two that installed it two ways.
+    let totals = store.client_totals().await.unwrap();
+    assert_eq!((totals.accounts, totals.multi_platform, totals.multi_channel), (4, 2, 2));
+    assert_eq!(
+        totals.combinations,
+        vec![
+            (vec!["android".to_string(), "windows".to_string()], 1),
+            (vec!["linux".to_string(), "windows".to_string()], 1),
+        ]
+    );
 }
 
 /// Confirmed recovery e-mails, one-time links, two-step verification with

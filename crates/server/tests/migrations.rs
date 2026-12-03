@@ -70,6 +70,7 @@ const APPLIED: &[(&str, &str)] = &[
         "0039_client_platform.sql",
         "045909ee829b2ca52dcc8756442bba9607cbd5138e146f1e8e9e8855ae3f3afc",
     ),
+    ("0040_client_history.sql", "6e97133157cd4c75f2d17cf7eeb4cd82617d8941452ca7fb5c0af90582446ca6"),
 ];
 
 #[test]

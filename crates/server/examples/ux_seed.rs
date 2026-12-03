@@ -16,12 +16,16 @@
 //! `tokens.txt`, `name=token`: the token goes in the tab's
 //! `sessionStorage`, key `snook-legend-admin`). The accounts come from
 //! addresses of the documentation ranges (two of them share one), the
-//! lounge shows a month of activity, and a few reports wait.
+//! lounge shows a month of activity, a few reports wait, and the players
+//! say what they play on (some on more than one platform, some with the
+//! game installed more than one way, a few with a game too old to say).
 
 use std::time::Duration;
 
 use futures_util::{SinkExt, StreamExt};
-use snook_legend_proto::{ClientMsg, PROTOCOL_VERSION, Role, Rules, ServerMsg};
+use snook_legend_proto::{
+    Channel, ClientInfo, ClientMsg, PROTOCOL_VERSION, Platform, Role, Rules, ServerMsg,
+};
 use snook_legend_server::store::{MatchRecord, NewUser, SessionKind};
 use snook_legend_server::{Config, Server, inbox, new_token, now, serve, token_hash};
 use tokio::net::TcpListener;
@@ -66,6 +70,61 @@ const PLAYERS: &[(&str, &str, i32)] = &[
     ("Rafael", "ES", 1205),
     ("Sven", "SE", 1489),
     ("Nadia", "RU", 1377),
+];
+
+/// A game on a platform, installed a way, of this version.
+fn game(platform: Platform, channel: Channel) -> ClientInfo {
+    let arch = if platform == Platform::Android { "aarch64" } else { "x86_64" };
+    ClientInfo { platform, channel, version: env!("CARGO_PKG_VERSION").into(), arch: arch.into() }
+}
+
+/// The game each player in the lounge signs in with (their place in
+/// [`PLAYERS`]): every platform and way of installing, and every fifth an
+/// older game that doesn't say what it runs on.
+fn game_of(k: usize) -> ClientInfo {
+    use Channel as C;
+    use Platform as P;
+    const GAMES: [(Platform, Channel); 7] = [
+        (P::Windows, C::Msi),
+        (P::Android, C::GooglePlay),
+        (P::Windows, C::MicrosoftStore),
+        (P::Linux, C::Flatpak),
+        (P::Macos, C::Archive),
+        (P::Android, C::Apk),
+        (P::Linux, C::Archive),
+    ];
+    if k.is_multiple_of(5) {
+        return ClientInfo::default();
+    }
+    let (platform, channel) = GAMES[k % GAMES.len()];
+    game(platform, channel)
+}
+
+/// What some of them signed in with before (the portal's "who plays
+/// where"): the player's place in [`PLAYERS`], the platform, the way of
+/// installing, since how many days ago and how many sign-ins. Ana plays on
+/// her computer (from the Microsoft Store, and the .msi before it) and on
+/// her phone; Wei on three platforms; some have only ever had one game, and
+/// some none that says.
+const EARLIER: &[(usize, Platform, Channel, i64, i64)] = &[
+    (0, Platform::Windows, Channel::Msi, 30, 6),
+    (0, Platform::Windows, Channel::MicrosoftStore, 26, 17),
+    (0, Platform::Android, Channel::GooglePlay, 12, 41),
+    (1, Platform::Windows, Channel::Msi, 20, 9),
+    (2, Platform::Windows, Channel::Msi, 28, 22),
+    (4, Platform::Linux, Channel::Archive, 25, 4),
+    (4, Platform::Windows, Channel::Archive, 18, 3),
+    (7, Platform::Android, Channel::Apk, 9, 5),
+    (11, Platform::Macos, Channel::Archive, 27, 12),
+    (11, Platform::Windows, Channel::MicrosoftStore, 21, 8),
+    (11, Platform::Android, Channel::GooglePlay, 5, 2),
+    (14, Platform::Linux, Channel::Flatpak, 15, 7),
+    (16, Platform::Windows, Channel::MicrosoftStore, 19, 14),
+    (17, Platform::Android, Channel::GooglePlay, 8, 3),
+    (19, Platform::Macos, Channel::Archive, 23, 10),
+    (19, Platform::Android, Channel::GooglePlay, 6, 2),
+    (21, Platform::Linux, Channel::Development, 11, 30),
+    (22, Platform::Windows, Channel::Msi, 4, 1),
 ];
 
 #[tokio::main]
@@ -141,6 +200,15 @@ async fn main() {
     if !portal.is_empty() {
         let path = std::path::Path::new(&tokens_path).with_file_name("portal-tokens.txt");
         std::fs::write(&path, portal).unwrap();
+    }
+    // The games they signed in with before today, each from its first day
+    // to yesterday.
+    for &(k, platform, channel, days, sign_ins) in EARLIER {
+        let client = game(platform, channel);
+        for n in 0..sign_ins {
+            let at = t0 - days * 86_400 + n * (days - 1) * 86_400 / sign_ins;
+            store.record_client(ids[k], &client, at).await.unwrap();
+        }
     }
     // A month of the lounge hour by hour (the portal's activity, peak
     // hours, retention): busier in Brazil's evenings and at weekends.
@@ -437,7 +505,7 @@ async fn main() {
                 .send(send(ClientMsg::Hello {
                     version: PROTOCOL_VERSION,
                     rules: Rules::Brazilian,
-                    client: Default::default(),
+                    client: game_of(k),
                 }))
                 .await;
             let _ = ws

@@ -1125,6 +1125,8 @@ impl PgStore {
             "DELETE FROM account_settings WHERE user_id = $1",
             "DELETE FROM direct_messages WHERE from_id = $1 OR to_id = $1",
             "DELETE FROM shot_weeks WHERE user_id = $1",
+            // The games they signed in with (what they played on).
+            "DELETE FROM client_history WHERE user_id = $1",
         ] {
             query(sql).bind(user_id).execute(&mut *tx).await?;
         }

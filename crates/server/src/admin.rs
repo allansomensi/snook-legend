@@ -680,6 +680,8 @@ async fn user_detail(
             "version": c.version, "arch": c.arch, "at": at,
         })
     });
+    // And every game they have signed in with, the latest first.
+    let clients = server.store.client_history(u.id).await?;
     let presence = server
         .with(|l| l.player(&u.username).map(|p| json!({ "status": p.status, "rules": p.rules })));
     // The addresses (administrators only): the one the account was made
@@ -740,6 +742,7 @@ async fn user_detail(
         "moderation": moderation,
         "presence": presence,
         "client": client,
+        "clients": clients,
         "addresses": addresses,
         "linked_accounts": linked,
         "computer": computer,

@@ -18,7 +18,7 @@ use snook_legend_proto::clean_text;
 use snook_legend_proto::shop::{self, Category};
 
 use super::{ApiResult, EventBody, err, log, require_admin, staff, utc};
-use crate::store::{EXPORT_PAGE, Export, NewAuction, NewPromotion};
+use crate::store::{ClientSearch, ClientSort, EXPORT_PAGE, Export, NewAuction, NewPromotion};
 use crate::{Server, analytics, auction, maintenance, now, promotions, settings};
 
 pub fn router() -> Router<Arc<Server>> {
@@ -38,6 +38,7 @@ pub fn router() -> Router<Arc<Server>> {
         .route("/admin/api/analytics/sellers", get(sellers))
         .route("/admin/api/analytics/countries", get(countries))
         .route("/admin/api/analytics/platforms", get(platforms))
+        .route("/admin/api/analytics/platforms/players", get(platform_players))
         .route("/admin/api/analytics/hours", get(hours))
         .route("/admin/api/analytics/vip", get(vip))
         .route("/admin/api/export/{kind}", get(export))
@@ -614,6 +615,59 @@ async fn countries(State(server): State<Arc<Server>>, headers: HeaderMap) -> Api
 async fn platforms(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
     Ok(Json(analytics::platforms(&server).await?))
+}
+
+#[derive(Deserialize)]
+struct PlatformPlayersQuery {
+    /// Part of a name.
+    #[serde(default)]
+    q: String,
+    #[serde(default)]
+    page: u32,
+    /// Only accounts that have signed in on this platform (`windows`,
+    /// `macos`, `linux`, `android`) and with a game installed this way
+    /// (`microsoft_store`, `msi`…); both: with that very game.
+    #[serde(default)]
+    platform: String,
+    #[serde(default)]
+    channel: String,
+    /// `1`: only accounts on two platforms or more.
+    #[serde(default)]
+    multi_platform: String,
+    /// `1`: only accounts that installed the game in two ways or more.
+    #[serde(default)]
+    multi_channel: String,
+    /// `last_seen`, `platforms`, `sign_ins` or `name`.
+    #[serde(default)]
+    sort: String,
+}
+
+/// Accounts on a page of the list of who plays where.
+const PLATFORM_PLAYERS_PER_PAGE: u32 = 50;
+
+/// `GET /admin/api/analytics/platforms/players`: who plays where, and who
+/// in more than one place (staff).
+async fn platform_players(
+    State(server): State<Arc<Server>>,
+    headers: HeaderMap,
+    Query(q): Query<PlatformPlayersQuery>,
+) -> ApiResult {
+    use snook_legend_proto::{Channel, Platform};
+    staff(&server, &headers).await?;
+    let on = |flag: &str| matches!(flag, "1" | "true");
+    let search = ClientSearch {
+        q: q.q.trim().chars().take(64).collect(),
+        // A code nobody knows filters nothing, like the other lists'.
+        platform: Platform::ALL
+            .into_iter()
+            .find(|p| p.code() == q.platform && *p != Platform::Unknown),
+        channel: Channel::ALL.into_iter().find(|c| c.code() == q.channel),
+        multi_platform: on(&q.multi_platform),
+        multi_channel: on(&q.multi_channel),
+        sort: ClientSort::from_code(&q.sort),
+    };
+    let page = q.page.min(10_000);
+    Ok(Json(analytics::platform_players(&server, &search, page, PLATFORM_PLAYERS_PER_PAGE).await?))
 }
 
 #[derive(Deserialize)]

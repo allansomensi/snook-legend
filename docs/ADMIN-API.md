@@ -376,6 +376,45 @@ later. `GET /admin/api/users/{name}` has the latest as `client`
 (`{platform, channel, version, arch, at}`, null before then), and
 `GET /admin/api/live` has `clients` (each online player's, by name).
 
+`GET /admin/api/analytics/platforms/players` — staff (0.14.4). Who plays
+where: the accounts (not deleted) that have signed in with a game that says
+its platform, each with every platform and way of installing it has signed
+in with (not only the last), the one that signed in last first; and who
+plays in more than one place:
+
+```json
+{"players": [{"username": "ana", "country": "BR", "online": true,
+   "first_seen": …, "last_seen": …, "sign_ins": 58,
+   "clients": [
+     {"platform": "android", "channel": "google_play", "version": "0.14.4",
+      "arch": "aarch64", "first_seen": …, "last_seen": …, "sign_ins": 41},
+     {"platform": "windows", "channel": "microsoft_store", "version": "0.14.4",
+      "arch": "x86_64", "first_seen": …, "last_seen": …, "sign_ins": 17}]}],
+ "total": 12, "page": 0, "per_page": 50,
+ "totals": {"accounts": 520, "multi_platform": 37, "multi_channel": 52,
+   "combinations": [{"platforms": ["windows", "android"], "accounts": 30}]}}
+```
+
+Query: `q` (part of a name), `platform` and `channel` (accounts that have
+signed in on that platform, with a game installed that way; both: with that
+very game), `multi_platform=1` (on two platforms or more), `multi_channel=1`
+(installed in two ways or more: two channels or more), `sort` (`last_seen`,
+the default: the latest sign-in first; `platforms`: the most platforms,
+then the most channels; `sign_ins`: the most sign-ins; `name`) and `page`
+(from 0, 50 accounts each). An account's `first_seen`, `last_seen` and
+`sign_ins` are over all its games; a game's `version` and `arch` are those
+of its latest sign-in. `total` counts the accounts that match; `totals` are
+of every account, whatever the query: those with a known game, those on two
+platforms or more, those that installed it in two ways or more, and how
+many play on each set of platforms together (each account once, under all
+its platforms; the most common first). A sign-in with a game that does not
+say its platform (before 0.14.0) is not kept here. The history starts with
+the server's 0.14.4 (migration 0040): each account begins with the one game
+it was last seen with, and gains the others as it signs in with them.
+`GET /admin/api/users/{name}` has an account's own as `clients`
+(`[{platform, channel, version, arch, first_seen, last_seen, sign_ins}]`,
+the latest first; empty before any).
+
 `GET /admin/api/analytics/vip` — administrators.
 
 ```json

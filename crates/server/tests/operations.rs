@@ -716,6 +716,157 @@ async fn the_portal_counts_players_by_platform_and_channel() {
     ana.send(ClientMsg::Logout).await;
 }
 
+/// The staff's portal lists who plays where (0.14.4): every platform and
+/// way of installing an account has signed in with, not only the last, who
+/// plays in more than one place, and the totals; a player's page has all of
+/// theirs.
+#[tokio::test]
+async fn the_portal_lists_who_plays_where() {
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    let s = start().await;
+    let moderator = token(&s.host, "mod").await;
+    user(&s.server, "ana", Role::Player).await;
+    user(&s.server, "bia", Role::Player).await;
+    user(&s.server, "bob", Role::Player).await;
+    // Signs in with a game on a platform, installed a way.
+    let sign_in = |name: &'static str, platform, channel| {
+        let url = s.url.clone();
+        async move {
+            let (ws, _) = connect_async(&url).await.unwrap();
+            let mut c = Client { ws };
+            c.send(ClientMsg::Hello {
+                version: PROTOCOL_VERSION,
+                rules: Rules::Brazilian,
+                client: ClientInfo {
+                    platform,
+                    channel,
+                    version: "0.14.4".into(),
+                    arch: "x86_64".into(),
+                },
+            })
+            .await;
+            c.send(ClientMsg::Login { username: name.into(), password: PASSWORD.into() }).await;
+            c.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
+            c
+        }
+    };
+    // Signs out, and waits for the server to close the connection.
+    async fn leave(mut c: Client) {
+        c.send(ClientMsg::Logout).await;
+        let gone = async { while let Some(Ok(_)) = c.ws.next().await {} };
+        tokio::time::timeout(Duration::from_secs(20), gone).await.expect("signed out");
+    }
+    // Ana: the Microsoft Store's game, then the .msi's (twice), then her
+    // phone, where she stays. Bia: Flathub's. Bob: a game before 0.14.0.
+    leave(sign_in("ana", Platform::Windows, Channel::MicrosoftStore).await).await;
+    leave(sign_in("ana", Platform::Windows, Channel::Msi).await).await;
+    leave(sign_in("ana", Platform::Windows, Channel::Msi).await).await;
+    let _ana = sign_in("ana", Platform::Android, Channel::GooglePlay).await;
+    leave(sign_in("bia", Platform::Linux, Channel::Flatpak).await).await;
+    let _bob = Client::login(&s.url, "bob").await;
+
+    // Ana's page: the three, with the latest as before.
+    let (code, v) = request(&s.host, "GET", "/admin/api/users/ana", &moderator, "").await;
+    assert_eq!(code, 200, "{v}");
+    assert_eq!(v["client"]["channel"], "google_play");
+    let games = |list: &Value| -> Vec<(String, String, i64)> {
+        list.as_array()
+            .unwrap()
+            .iter()
+            .map(|g| {
+                (
+                    g["platform"].as_str().unwrap().to_string(),
+                    g["channel"].as_str().unwrap().to_string(),
+                    g["sign_ins"].as_i64().unwrap(),
+                )
+            })
+            .collect()
+    };
+    let mut hers = games(&v["clients"]);
+    assert_eq!(hers.len(), 3, "{v}");
+    assert_eq!(v["clients"][0]["version"], "0.14.4");
+    assert_eq!(v["clients"][0]["arch"], "x86_64");
+    let (first, last) =
+        (v["clients"][0]["first_seen"].as_i64().unwrap(), v["clients"][0]["last_seen"].as_i64());
+    assert!(first > 0 && last >= Some(first), "{v}");
+    // (Within the same second their order is the alphabet's.)
+    hers.sort();
+    assert_eq!(
+        hers,
+        vec![
+            ("android".into(), "google_play".into(), 1),
+            ("windows".into(), "microsoft_store".into(), 1),
+            ("windows".into(), "msi".into(), 2),
+        ]
+    );
+    let (_, v) = request(&s.host, "GET", "/admin/api/users/bob", &moderator, "").await;
+    assert_eq!(v["clients"], json!([]), "a game that doesn't say is none");
+    assert_eq!(v["client"]["platform"], "unknown");
+
+    // The list, for moderators too.
+    let list = "/admin/api/analytics/platforms/players";
+    let (code, _) = request(&s.host, "GET", list, "", "").await;
+    assert_eq!(code, 401, "staff only");
+    let (code, v) = request(&s.host, "GET", list, &moderator, "").await;
+    assert_eq!(code, 200, "{v}");
+    assert_eq!(
+        (v["total"].clone(), v["page"].clone(), v["per_page"].clone()),
+        (json!(2), json!(0), json!(50))
+    );
+    let names = |v: &Value| -> Vec<String> {
+        v["players"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| p["username"].as_str().unwrap().to_string())
+            .collect()
+    };
+    assert_eq!(names(&v), ["bia", "ana"], "the latest sign-in first: {v}");
+    let ana = &v["players"][1];
+    assert_eq!(
+        (ana["country"].clone(), ana["online"].clone(), ana["sign_ins"].clone()),
+        (json!("BR"), json!(true), json!(4))
+    );
+    assert!(
+        ana["first_seen"].as_i64() > Some(0)
+            && ana["last_seen"].as_i64() >= ana["first_seen"].as_i64()
+    );
+    assert_eq!(games(&ana["clients"]).len(), 3);
+    assert_eq!(v["players"][0]["online"], false);
+    assert_eq!(games(&v["players"][0]["clients"]), vec![("linux".into(), "flatpak".into(), 1)]);
+    assert_eq!(
+        v["totals"],
+        json!({
+            "accounts": 2, "multi_platform": 1, "multi_channel": 1,
+            "combinations": [{ "platforms": ["windows", "android"], "accounts": 1 }],
+        })
+    );
+    // The filters, the search, the orders and the pages.
+    for (query, expected) in [
+        ("?multi_platform=1", vec!["ana"]),
+        ("?multi_channel=1", vec!["ana"]),
+        ("?multi_platform=1&platform=linux", vec![]),
+        ("?platform=linux", vec!["bia"]),
+        ("?platform=windows&channel=msi", vec!["ana"]),
+        ("?platform=android&channel=msi", vec![]),
+        ("?channel=flatpak", vec!["bia"]),
+        ("?q=BI", vec!["bia"]),
+        ("?q=bob", vec![]),
+        ("?sort=name", vec!["ana", "bia"]),
+        ("?sort=platforms", vec!["ana", "bia"]),
+        ("?sort=sign_ins", vec!["ana", "bia"]),
+        ("?platform=amiga&sort=name", vec!["ana", "bia"]),
+    ] {
+        let (code, v) = request(&s.host, "GET", &format!("{list}{query}"), &moderator, "").await;
+        assert_eq!(code, 200, "{query}: {v}");
+        assert_eq!(names(&v), expected, "{query}");
+        assert_eq!(v["total"], expected.len(), "{query}");
+        assert_eq!(v["totals"]["accounts"], 2, "the totals are of everyone: {query}");
+    }
+    let (_, v) = request(&s.host, "GET", &format!("{list}?page=1"), &moderator, "").await;
+    assert_eq!((names(&v).len(), v["total"].clone(), v["page"].clone()), (0, json!(2), json!(1)));
+}
+
 #[tokio::test]
 async fn promotions_are_kept() {
     let store = Store::memory();

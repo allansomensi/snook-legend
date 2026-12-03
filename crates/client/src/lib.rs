@@ -52,6 +52,7 @@ mod keys;
 mod ladder;
 mod lan;
 mod languages;
+mod league_art;
 mod legal;
 mod links;
 mod localtime;

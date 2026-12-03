@@ -1,8 +1,8 @@
 //! Settings, direct messages, phrases-only chat and weekly pot attempts in
 //! PostgreSQL (migrations 0030 and 0038; see `store/match_social.rs`).
 
-use snook_legend_proto::Rules;
 use snook_legend_proto::analysis::ShotAnalysis;
+use snook_legend_proto::{Rules, Tier};
 use sqlx::postgres::PgRow;
 use sqlx::{Row, query};
 
@@ -20,6 +20,20 @@ fn dm(r: &PgRow) -> DmRow {
         at: r.get("at"),
         read_at: r.get("read_at"),
         delivered_at: r.get("delivered_at"),
+    }
+}
+
+/// A record's peak as its league reads it (`Tier::counted_peak`), in SQL:
+/// `p` is the record's columns with their table (`u.` or `u.official_`).
+fn counted_peak(p: &str) -> String {
+    let peak = format!("GREATEST({p}peak_rating, {p}rating)");
+    match Tier::PROVISIONAL_CAP.next() {
+        Some(next) => format!(
+            "(CASE WHEN {p}games < {} THEN LEAST({peak}, {}) ELSE {peak} END)",
+            Tier::PROVISIONAL_GAMES,
+            next.min_rating() - 1
+        ),
+        None => peak,
     }
 }
 
@@ -267,16 +281,39 @@ impl PgStore {
             .collect())
     }
 
+    pub async fn league_counts(&self, rules: Rules, now: i64) -> StoreResult<Vec<u32>> {
+        let p = super::record_columns(rules);
+        let peak = counted_peak(&format!("u.{p}"));
+        // The leagues' first ratings: the bucket a peak falls in is the
+        // league's place in `Tier::ALL`.
+        let firsts: Vec<i32> = Tier::ALL[1..].iter().map(|t| t.min_rating()).collect();
+        let rows = query(&format!(
+            "SELECT width_bucket({peak}, $1::int[]) AS league, COUNT(*) AS players
+             FROM users u
+             WHERE u.{p}games > 0 AND u.deleted_at IS NULL
+               AND (u.banned_until IS NULL OR u.banned_until <= $2)
+             GROUP BY 1"
+        ))
+        .bind(firsts)
+        .bind(now)
+        .fetch_all(&self.pool)
+        .await?;
+        let mut counts = vec![0; Tier::ALL.len()];
+        for r in rows {
+            let league = r.get::<i32, _>("league").clamp(0, counts.len() as i32 - 1) as usize;
+            counts[league] += r.get::<i64, _>("players").clamp(0, u32::MAX as i64) as u32;
+        }
+        Ok(counts)
+    }
+
     pub async fn league_analysis(
         &self,
         rules: Rules,
-        min: i32,
-        max: i32,
+        tier: Tier,
     ) -> StoreResult<(ShotAnalysis, u32)> {
-        let (rating, games) = match rules {
-            Rules::Brazilian => ("u.rating", "u.games"),
-            Rules::Official => ("u.official_rating", "u.official_games"),
-        };
+        let p = super::record_columns(rules);
+        let (rating, games) = (counted_peak(&format!("u.{p}")), format!("u.{p}games"));
+        let (min, max) = tier.range();
         // Only what the advanced statistics show: games, pockets, kinds.
         let rows = query(&format!(
             "SELECT a.kind, a.key, SUM(a.attempts)::bigint AS attempts, SUM(a.made)::bigint AS made,

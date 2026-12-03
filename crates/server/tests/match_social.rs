@@ -932,3 +932,188 @@ async fn lounge_polls_count_votes() {
     )
     .await;
 }
+
+/// The leagues (0.14.4): a player's is the one of the highest rating they
+/// had, kept when the rating falls. Each brings its achievement (which
+/// carries the league's item) and its coins once; the tiers paid before
+/// 0.14.4 are not paid again; the provisional games stop at Amateur II; and
+/// signing in settles what an account reached before.
+#[tokio::test]
+async fn leagues_are_kept_and_pay_once() {
+    use snook_legend_core::GameOverReason;
+    use snook_legend_proto::{Climb, Tier};
+    use snook_legend_server::account::league_rewards;
+    use snook_legend_server::store::MatchRecord;
+    let (url, server) = start().await;
+    let (ana, ana_token) = Client::register(&url, "ana").await;
+    let (bob, bob_token) = Client::register(&url, "bob").await;
+    let (carl, carl_token) = Client::register(&url, "carl").await;
+    drop((ana, bob, carl));
+    let store = &server.store;
+    let user = |name: &'static str| async move { store.user_by_name(name).await.unwrap().unwrap() };
+    let (a, b, c) = (user("ana").await.id, user("bob").await.id, user("carl").await.id);
+    let game = |players: [i64; 2], delta: [i32; 2], after: [i32; 2], at: i64| MatchRecord {
+        players,
+        winner: 0,
+        reason: GameOverReason::PocketedEight,
+        rated: true,
+        rules: Rules::Brazilian,
+        delta,
+        ratings_after: after,
+        shots: 30,
+        tournament: None,
+        eight_win: true,
+        runout: false,
+        shutout: false,
+        break_win: false,
+        ended_at: at,
+        replay: None,
+        stats: Default::default(),
+        abandoned: None,
+        room: None,
+        counts: true,
+    };
+    let leagues = |id: i64| async move {
+        let mut codes: Vec<String> = store
+            .achievements(id)
+            .await
+            .unwrap()
+            .into_iter()
+            .map(|(code, _)| code)
+            .filter(|code| code.starts_with("league_"))
+            .collect();
+        codes.sort();
+        codes
+    };
+    let paid = |id: i64| async move {
+        let mut rows: Vec<(String, i64)> = store
+            .ledger(id, 200)
+            .await
+            .unwrap()
+            .into_iter()
+            .filter(|r| r.reason == "league")
+            .map(|r| (r.reference.unwrap_or_default(), r.delta))
+            .collect();
+        rows.sort();
+        rows
+    };
+    // Ten rated games: Ana at 1248, two points from Amateur I, a Rookie.
+    store.record_match(&game([a, b], [48, -48], [1248, 1152], 1000)).await.unwrap();
+    for n in 1..10 {
+        store.record_match(&game([a, b], [0, 0], [1248, 1152], 1000 + n)).await.unwrap();
+    }
+    let mut ana = Client::resume(&url, &ana_token).await;
+    let mut bob = Client::resume(&url, &bob_token).await;
+    assert!(leagues(a).await.is_empty() && paid(a).await.is_empty());
+    // She wins a rated game: Amateur I. The result says where the game
+    // left each of them, and the league brings its achievement and coins.
+    play(&mut ana, &mut bob, "bob", "ana", true).await;
+    bob.send(ClientMsg::Resign).await;
+    let ServerMsg::MatchEnded { result } =
+        ana.expect("over", |m| matches!(m, ServerMsg::MatchEnded { .. })).await
+    else {
+        unreachable!()
+    };
+    let (w, l) = (result.winner, 1 - result.winner);
+    let rating = result.new_ratings[w];
+    assert!((1250..1262).contains(&rating), "{rating}");
+    let climb = result.climb.expect("a rated game");
+    assert_eq!(climb[w], Climb { peak_before: 1248, peak: rating, games: 11 });
+    assert_eq!(climb[w].reached().collect::<Vec<_>>(), [Tier::Amateur1]);
+    // (Bob never went above where he started.)
+    assert_eq!(climb[l], Climb { peak_before: 1200, peak: 1200, games: 11 });
+    assert_eq!(climb[l].reached().count(), 0);
+    let (before, coins) = ana
+        .until(
+            "league coins",
+            |m| matches!(m, ServerMsg::CoinsEarned { reason, .. } if reason == "league"),
+        )
+        .await;
+    assert!(matches!(coins, ServerMsg::CoinsEarned { amount: 50, .. }), "{coins:?}");
+    assert!(before.iter().any(
+        |m| matches!(m, ServerMsg::AchievementUnlocked { code } if code == "league_amateur_1")
+    ));
+    assert_eq!(leagues(a).await, ["league_amateur_1"]);
+    assert_eq!(paid(a).await, [(format!("league:{a}:Amateur"), 50)]);
+    // Her profile: the peak her league comes from, and how many players
+    // each league has.
+    ana.send(ClientMsg::LeaveMatch).await;
+    bob.send(ClientMsg::LeaveMatch).await;
+    ana.send(ClientMsg::Profile { username: "ana".into() }).await;
+    let ServerMsg::Profile { profile } =
+        ana.expect("profile", |m| matches!(m, ServerMsg::Profile { .. })).await
+    else {
+        unreachable!()
+    };
+    let standing = profile.player.standings.get(Rules::Brazilian);
+    assert_eq!((standing.rating, standing.peak, standing.games), (rating, rating, 11));
+    assert_eq!(profile.player.tier_in(Rules::Brazilian), Tier::Amateur1);
+    let mut players = vec![0; Tier::ALL.len()];
+    (players[Tier::Rookie.index()], players[Tier::Amateur1.index()]) = (1, 1);
+    assert_eq!(*profile.league_players.get(Rules::Brazilian), players);
+    assert_eq!(profile.league_players.get(Rules::Official).iter().sum::<u32>(), 0);
+    drop((ana, bob));
+    // Her rating falls: the league stays, and nothing is paid again when
+    // she comes back up.
+    store.record_match(&game([b, a], [0, -80], [1152, rating - 80], 2000)).await.unwrap();
+    store.record_match(&game([a, b], [90, 0], [rating + 10, 1152], 2001)).await.unwrap();
+    let fresh = user("ana").await;
+    assert_eq!(fresh.records.get(Rules::Brazilian).tier(), Tier::Amateur1);
+    league_rewards(&server, &fresh).await;
+    assert_eq!(leagues(a).await, ["league_amateur_1"]);
+    assert_eq!(paid(a).await.len(), 1);
+    // Bob was paid for the Skilled tier before 0.14.4 (1300, now inside
+    // Amateur I): Amateur II, which took its place, pays him nothing more.
+    assert!(
+        store.credit(b, 100, "league", Some(&format!("league:{b}:Skilled")), 900).await.unwrap()
+    );
+    store.record_match(&game([b, a], [270, 0], [1422, rating + 10], 2002)).await.unwrap();
+    league_rewards(&server, &user("bob").await).await;
+    assert_eq!(leagues(b).await, ["league_amateur_1", "league_amateur_2"]);
+    assert_eq!(
+        paid(b).await,
+        [(format!("league:{b}:Amateur"), 50), (format!("league:{b}:Skilled"), 100)]
+    );
+    // Carl is far up after three games: provisional, no higher than
+    // Amateur II.
+    store.record_match(&game([c, a], [420, 0], [1620, rating + 10], 3000)).await.unwrap();
+    for n in 1..3 {
+        store.record_match(&game([c, a], [0, 0], [1620, rating + 10], 3000 + n)).await.unwrap();
+    }
+    let fresh = user("carl").await;
+    assert_eq!(fresh.records.get(Rules::Brazilian).tier(), Tier::PROVISIONAL_CAP);
+    league_rewards(&server, &fresh).await;
+    assert_eq!(leagues(c).await, ["league_amateur_1", "league_amateur_2"]);
+    // His tenth game lets the peak count, and signing in settles it.
+    for n in 3..10 {
+        store.record_match(&game([c, a], [0, 0], [1620, rating + 10], 3000 + n)).await.unwrap();
+    }
+    let mut carl = Client::connect(&url).await;
+    carl.send(ClientMsg::Resume { token: carl_token }).await;
+    let (_, coins) = carl
+        .until(
+            "league coins",
+            |m| matches!(m, ServerMsg::CoinsEarned { reason, .. } if reason == "league"),
+        )
+        .await;
+    assert!(matches!(coins, ServerMsg::CoinsEarned { amount: 200, .. }), "{coins:?}");
+    assert_eq!(leagues(c).await, ["league_amateur_1", "league_amateur_2", "league_skilled_1"]);
+    assert_eq!(
+        paid(c).await,
+        [
+            (format!("league:{c}:Amateur"), 50),
+            (format!("league:{c}:Expert"), 200),
+            (format!("league:{c}:Skilled"), 100)
+        ]
+    );
+    // What a game of 0.14.3 reads of a league it doesn't know: one of its
+    // seven tiers.
+    carl.send(ClientMsg::AdvancedStats { rules: Rules::Brazilian }).await;
+    let ServerMsg::AdvancedStats { stats } =
+        carl.expect("stats", |m| matches!(m, ServerMsg::AdvancedStats { .. })).await
+    else {
+        unreachable!()
+    };
+    assert_eq!(stats.reached, Some(Tier::Skilled1));
+    assert_eq!(stats.tier.map(|t| t.legacy_code()), Some("skilled"));
+}

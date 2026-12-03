@@ -95,8 +95,9 @@ fn role_code(role: Role) -> &'static str {
     }
 }
 
+/// A league as the API names it (`rookie`, `amateur_1`… `legend`).
 fn tier_code(tier: Tier) -> Value {
-    serde_json::to_value(tier).unwrap_or(Value::Null)
+    Value::from(tier.code())
 }
 
 /// The account behind a name, if it may be shown.
@@ -148,7 +149,10 @@ async fn player(State(server): State<Arc<Server>>, Path(name): Path<String>) -> 
             let r = user.records.get(rules);
             json!({
                 "rules": rules.code(), "rating": r.rating, "peak": r.peak_rating,
-                "tier": tier_code(Tier::of(r.rating)), "games": r.games, "wins": r.wins,
+                // The league: the one of the peak, which the provisional
+                // games hold at Amateur II.
+                "tier": tier_code(r.tier()), "games": r.games, "wins": r.wins,
+                "provisional": r.games < Tier::PROVISIONAL_GAMES,
                 "rank": if r.games > 0 { rank } else { None },
             })
         })

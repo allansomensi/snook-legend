@@ -605,6 +605,7 @@ fn finish_if_over(m: &mut Match) {
         rated,
         rating_delta: r.delta,
         new_ratings: r.ratings,
+        climb: None,
     };
     m.handle_server(ServerMsg::MatchEnded { result });
 }

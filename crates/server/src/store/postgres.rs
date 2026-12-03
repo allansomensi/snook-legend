@@ -1629,6 +1629,7 @@ impl PgStore {
         let p = record_columns(rules);
         let rows = query(&format!(
             "SELECT u.username, u.{p}rating AS rating, u.{p}games AS games, u.{p}wins AS wins,
+                    u.{p}peak_rating AS peak,
                     u.country, u.role, COALESCE(w.vip_until, 0) > $2 AS vip
              FROM users u LEFT JOIN wallets w ON w.user_id = u.id
              WHERE u.{p}games > 0 AND (u.banned_until IS NULL OR u.banned_until <= $2)
@@ -1649,6 +1650,7 @@ impl PgStore {
                 rating: r.get("rating"),
                 games: r.get::<i32, _>("games") as u32,
                 wins: r.get::<i32, _>("wins") as u32,
+                peak: r.get("peak"),
                 country: r.get("country"),
                 vip: r.get("vip"),
                 admin: Role::from_i16(r.get("role")) == Role::Admin,

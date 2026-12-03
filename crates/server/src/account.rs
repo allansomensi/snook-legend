@@ -421,6 +421,8 @@ pub async fn signed_in(server: &Server, user: &User) {
     if snook_legend_proto::xp::level_of(user.xp) >= snook_legend_proto::xp::MILESTONES[0].0 {
         level_rewards(server, user, user.xp, user.xp).await;
     }
+    // And the leagues: the ones reached before they were kept (0.14.4).
+    league_rewards(server, user).await;
 }
 
 /// Coins for a finished rated game (capped per day). `won`: the player won.
@@ -464,22 +466,41 @@ pub async fn award_xp(server: &Server, user: &User, amount: u32) {
     }
 }
 
-/// What a rating that went from `before` to `after` pays: the coins of
-/// every league reached, once per league for good (the ledger keeps it
-/// single: a player who drops out of a league and comes back is not paid
-/// again). The league's item comes with its achievement.
-pub async fn league_rewards(server: &Server, user: &User, before: i32, after: i32) {
+/// What the leagues `user` has reached bring, each once for good: the
+/// league's achievement, which carries its item, and its coins. A league
+/// is that of the highest rating they had under either of the rules (see
+/// `Record::tier`), so a rating that falls takes nothing back, and coming
+/// up again pays nothing twice: the achievement and the ledger keep it
+/// single (the tiers paid before 0.14.4 kept their marks there, see
+/// `Tier::ledger_mark`).
+///
+/// `user` holds their records as they are now. Called after every rated
+/// game and on signing in, which settles the accounts from before the
+/// leagues were kept and those whose provisional games just ended.
+pub async fn league_rewards(server: &Server, user: &User) {
+    use snook_legend_proto::Tier;
     if server.with(|l| l.settings.lan) {
         return;
     }
+    let top = snook_legend_proto::Rules::ALL
+        .iter()
+        .map(|rules| user.records.get(*rules).tier())
+        .max()
+        .unwrap_or(Tier::Rookie);
+    let codes: Vec<&str> =
+        Tier::ALL.iter().filter(|t| **t <= top).filter_map(|t| t.achievement()).collect();
+    if codes.is_empty() {
+        return;
+    }
     let t = now();
+    let fresh = match server.store.add_achievements(user.id, &codes, t).await {
+        Ok(fresh) if !fresh.is_empty() => fresh,
+        Ok(_) => return,
+        Err(e) => return tracing::error!("league achievements for {}: {e}", user.username),
+    };
     let mut coins = 0u32;
-    for tier in snook_legend_proto::Tier::ALL {
-        let min = tier.min_rating();
-        if tier.prize() == 0 || before >= min || after < min {
-            continue;
-        }
-        let reference = format!("league:{}:{}", user.id, tier.name());
+    for tier in fresh.iter().filter_map(|code| Tier::of_achievement(code)) {
+        let reference = format!("league:{}:{}", user.id, tier.ledger_mark());
         match server.store.credit(user.id, tier.prize() as i64, "league", Some(&reference), t).await
         {
             Ok(true) => coins += tier.prize(),
@@ -487,15 +508,24 @@ pub async fn league_rewards(server: &Server, user: &User, before: i32, after: i3
             Err(e) => tracing::error!("league coins for {}: {e}", user.username),
         }
     }
-    if coins > 0 {
-        server.with(|l| {
+    crate::inbox::achievements(server, user.id, &fresh).await;
+    let all = server.store.achievements(user.id).await.unwrap_or_default();
+    let all: Vec<String> = all.into_iter().map(|(code, _)| code).collect();
+    let xp = fresh.iter().map(|c| snook_legend_proto::xp::for_achievement(c)).sum();
+    server.with(|l| {
+        for code in fresh {
+            l.notify(&user.username, ServerMsg::AchievementUnlocked { code });
+        }
+        l.set_achievements(&user.username, all);
+        if coins > 0 {
             l.notify(
                 &user.username,
                 ServerMsg::CoinsEarned { amount: coins, reason: "league".into() },
-            )
-        });
-        crate::shop::push_wallet(server, user).await;
-    }
+            );
+        }
+    });
+    crate::shop::push_wallet(server, user).await;
+    award_xp(server, user, xp).await;
 }
 
 /// What the account level pays as it goes from `before` to `after` XP: a

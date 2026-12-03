@@ -999,8 +999,7 @@ async fn announce(server: &Arc<Server>, f: Finished) {
         let rated_win = f.game.rated && f.counts && f.over.winner == seat;
         server.check_achievements_after(user, rated_win).await;
         if f.game.rated {
-            let after = f.game.ratings[seat];
-            crate::account::league_rewards(server, user, after - f.game.delta[seat], after).await;
+            crate::account::league_rewards(server, user).await;
         }
         if f.game.rated && f.counts && f.over.winner == seat && f.break_win {
             server.award_achievement(user, snook_legend_proto::GOLDEN_BREAK).await;

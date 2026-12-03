@@ -490,6 +490,7 @@ async fn the_public_api_shows_players_and_official_tournaments() {
     assert_eq!(v["ratings"][0]["rules"], "brazilian");
     assert_eq!(v["ratings"][0]["rank"], Value::Null, "no rated game");
     assert_eq!(v["ratings"][0]["tier"], "rookie");
+    assert_eq!(v["ratings"][0]["provisional"], true);
     assert_eq!(v["role"], "player");
     for path in ["/api/players/nobody", "/api/players/a%20b", "/api/tournaments/99"] {
         let (code, _) = request(&s.host, "GET", path, "", "").await;

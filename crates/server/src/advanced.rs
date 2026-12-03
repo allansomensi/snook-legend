@@ -28,12 +28,8 @@ type League = (Instant, Sums, u32);
 #[derive(Default)]
 pub struct LeagueCache {
     leagues: Mutex<HashMap<(Rules, Tier), League>>,
-}
-
-/// The ratings of a tier: from its own minimum to the next one's.
-fn range(tier: Tier) -> (i32, i32) {
-    let next = Tier::ALL.into_iter().find(|t| *t > tier).map_or(i32::MAX, |t| t.min_rating());
-    (tier.min_rating(), next)
+    /// How many players each league has, and when that was read.
+    players: Mutex<Option<(Instant, snook_legend_proto::PerRules<Vec<u32>>)>>,
 }
 
 /// The players of `tier` under `rules`, pooled (read again every
@@ -46,8 +42,7 @@ async fn league(server: &Server, rules: Rules, tier: Tier) -> (Sums, u32) {
     {
         return (sums.clone(), *players);
     }
-    let (min, max) = range(tier);
-    match server.store.league_analysis(rules, min, max).await {
+    match server.store.league_analysis(rules, tier).await {
         Ok((analysis, players)) => {
             let sums = Sums::of(&analysis);
             cache
@@ -68,10 +63,12 @@ async fn league(server: &Server, rules: Rules, tier: Tier) -> (Sums, u32) {
 /// flag for a player who is not VIP: the game shows a preview).
 pub async fn handle(server: &Server, me: &User, rules: Rules, send: &impl Fn(ServerMsg)) {
     let record = me.records.get(rules);
-    let tier = (record.games > 0).then(|| Tier::of(record.rating));
+    // Their league: the one of their peak (a game before 0.14.4 reads it
+    // as one of its seven tiers, see `AdvancedStats::tier`).
+    let tier = (record.games > 0).then(|| record.tier());
     let wallet = server.store.wallet(me.id).await.unwrap_or_default();
     let vip = shop::is_vip(&wallet, now());
-    let mut stats = AdvancedStats { rules, vip, tier, ..Default::default() };
+    let mut stats = AdvancedStats { rules, vip, tier, reached: tier, ..Default::default() };
     if vip {
         let (analysis, weeks) = tokio::join!(
             server.store.shot_analysis(me.id),
@@ -93,12 +90,41 @@ pub async fn handle(server: &Server, me: &User, rules: Rules, send: &impl Fn(Ser
             .collect();
         // The league of a player without rated games yet: the one they
         // start in.
-        let (league, players) =
-            league(server, rules, tier.unwrap_or(Tier::of(record.rating))).await;
+        let (league, players) = league(server, rules, tier.unwrap_or(record.tier())).await;
         stats.league = league;
         stats.league_players = players;
     }
     send(ServerMsg::AdvancedStats { stats: Box::new(stats) });
+}
+
+/// How long the leagues' head counts are kept before they are read again.
+const COUNTS_KEPT: Duration = Duration::from_secs(60);
+
+/// How many players each league has under each of the rules (the road of
+/// the leagues on a profile), read again every [`COUNTS_KEPT`]. Empty on a
+/// local network (no ratings there) and when the database fails.
+pub async fn league_players(server: &Server) -> snook_legend_proto::PerRules<Vec<u32>> {
+    if server.config.settings.lan {
+        return Default::default();
+    }
+    let cache = &server.leagues.players;
+    if let Some((at, counts)) = &*cache.lock().unwrap_or_else(|e| e.into_inner())
+        && at.elapsed() < COUNTS_KEPT
+    {
+        return counts.clone();
+    }
+    let mut counts = snook_legend_proto::PerRules::<Vec<u32>>::default();
+    for rules in Rules::ALL {
+        match server.store.league_counts(rules, now()).await {
+            Ok(n) => *counts.get_mut(rules) = n,
+            Err(e) => {
+                tracing::warn!("the leagues' players ({rules:?}): {e}");
+                return Default::default();
+            }
+        }
+    }
+    *cache.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), counts.clone()));
+    counts
 }
 
 #[cfg(test)]
@@ -106,12 +132,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn tiers_cover_every_rating_once() {
-        assert_eq!(range(Tier::Rookie), (i32::MIN, 1250));
-        assert_eq!(range(Tier::Expert), (1500, 1700));
-        assert_eq!(range(Tier::Legend), (2100, i32::MAX));
+    fn leagues_cover_every_rating_once() {
+        assert_eq!(Tier::Rookie.range(), (i32::MIN, 1250));
+        assert_eq!(Tier::Skilled1.range(), (1500, 1650));
+        assert_eq!(Tier::Legend.range(), (3000, i32::MAX));
         for pair in Tier::ALL.windows(2) {
-            assert_eq!(range(pair[0]).1, range(pair[1]).0);
+            assert_eq!(pair[0].range().1, pair[1].range().0);
         }
     }
 }

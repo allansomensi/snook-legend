@@ -943,6 +943,8 @@ impl Lounge {
             rated,
             rating_delta: [0, 1].map(|t| (deltas[t][0] + deltas[t][1]) / 2),
             new_ratings: [average(0), average(1)],
+            // Doubles have a rating of their own, and no leagues.
+            climb: None,
         };
         // The new numbers at once; the database catches up.
         if rated {

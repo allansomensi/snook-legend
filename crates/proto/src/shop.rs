@@ -516,6 +516,36 @@ impl Item {
             _ => None,
         }
     }
+
+    /// The league whose own item this is: reaching the league brings it
+    /// (with the league's achievement), and it carries the league's
+    /// emblem (a frame around it, a cloth with it printed, a cue with it
+    /// inlaid).
+    pub fn league(&self) -> Option<crate::Tier> {
+        match self.price {
+            Price::Achievement(a) => crate::Tier::of_achievement(a),
+            _ => None,
+        }
+    }
+
+    /// No longer won: it came with an achievement since retired (the
+    /// tiers before 0.14.4). Whoever has it keeps it; nobody else is
+    /// shown it.
+    pub fn retired(&self) -> bool {
+        matches!(self.price, Price::Achievement(a)
+            if crate::ACHIEVEMENTS.iter().any(|x| x.code == a && x.retired))
+    }
+}
+
+/// The league's own item (none for the league everybody starts in).
+pub fn league_item(tier: crate::Tier) -> Option<&'static Item> {
+    let achievement = tier.achievement()?;
+    ITEMS.iter().find(|i| i.price == Price::Achievement(achievement))
+}
+
+/// The league whose emblem the item `code` carries (see [`Item::league`]).
+pub fn league_of(code: &str) -> Option<crate::Tier> {
+    item(code).and_then(Item::league)
 }
 
 const fn cloth(code: &'static str, name: &'static str, price: Price, c: [u8; 3]) -> Item {
@@ -692,7 +722,27 @@ pub const ITEMS: &[Item] = &[
     cloth("cloth_level10", "Regular's teal", Price::Achievement("level_10"), [10, 84, 84]),
     cloth("cloth_level20", "Veteran's plum", Price::Achievement("level_20"), [70, 22, 74]),
     cloth("cloth_level40", "Old-timer's black", Price::Achievement("level_40"), [18, 18, 20]),
-    // The leagues' own (never sold): reaching the league brings them.
+    // The leagues' own (never sold): reaching the league brings them, with
+    // the league's emblem printed on the cloth.
+    cloth(
+        "cloth_league_amateur",
+        "Amateur league cloth",
+        Price::Achievement("league_amateur_2"),
+        [122, 100, 62],
+    ),
+    cloth(
+        "cloth_league_professional",
+        "Professional league cloth",
+        Price::Achievement("league_professional_2"),
+        [14, 48, 124],
+    ),
+    cloth(
+        "cloth_league_grandmaster",
+        "Grandmaster league cloth",
+        Price::Achievement("league_grandmaster_2"),
+        [128, 50, 12],
+    ),
+    // The tiers' own before 0.14.4: kept by who won them, no longer won.
     cloth(
         "cloth_league_expert",
         "Expert league blue",
@@ -941,6 +991,27 @@ pub const ITEMS: &[Item] = &[
         [236, 196, 96],
         Gems,
     ),
+    // The leagues' own (never sold): reaching the league brings them, with
+    // the league's emblem inlaid in the butt.
+    cue(
+        "cue_league_skilled",
+        "Skilled league cue",
+        Price::Achievement("league_skilled_2"),
+        [16, 58, 36],
+        [115, 219, 133],
+        [226, 238, 228],
+        Points,
+    ),
+    cue_carbon(
+        "cue_league_master",
+        "Master league cue",
+        Price::Achievement("league_master_2"),
+        [34, 16, 64],
+        [199, 143, 255],
+        [236, 224, 252],
+        Inlay,
+    ),
+    // The tiers' own before 0.14.4: kept by who won it, no longer won.
     cue_carbon(
         "cue_legend",
         "Legend",
@@ -1259,7 +1330,8 @@ pub const ITEMS: &[Item] = &[
     // The account level's own (never sold).
     chalk("chalk_level5", "Apprentice's chalk", Price::Achievement("level_5"), [46, 168, 150]),
     chalk("chalk_level15", "Journeyman's chalk", Price::Achievement("level_15"), [150, 96, 204]),
-    // The Skilled league's own (never sold).
+    // The Skilled tier's own before 0.14.4: kept by who won it, no longer
+    // won.
     chalk(
         "chalk_league_skilled",
         "Skilled league chalk",
@@ -1751,6 +1823,57 @@ pub const ITEMS: &[Item] = &[
     ),
     frame("frame_obsidian", "Obsidian", Price::Coins(5000), [70, 70, 84], [10, 10, 14], true),
     frame("frame_prism", "Prism", Price::Coins(9000), [120, 240, 255], [255, 90, 200], true),
+    // The leagues' own (never sold): reaching the league brings them, with
+    // the league's emblem set in the frame.
+    frame(
+        "frame_league_amateur",
+        "Amateur league frame",
+        Price::Achievement("league_amateur_1"),
+        [237, 227, 204],
+        [150, 108, 66],
+        false,
+    ),
+    frame(
+        "frame_league_skilled",
+        "Skilled league frame",
+        Price::Achievement("league_skilled_1"),
+        [115, 219, 133],
+        [22, 104, 58],
+        false,
+    ),
+    frame(
+        "frame_league_professional",
+        "Professional league frame",
+        Price::Achievement("league_professional_1"),
+        [107, 184, 255],
+        [18, 66, 150],
+        true,
+    ),
+    frame(
+        "frame_league_master",
+        "Master league frame",
+        Price::Achievement("league_master_1"),
+        [199, 143, 255],
+        [78, 34, 150],
+        true,
+    ),
+    frame(
+        "frame_league_grandmaster",
+        "Grandmaster league frame",
+        Price::Achievement("league_grandmaster_1"),
+        [255, 161, 56],
+        [150, 38, 14],
+        true,
+    ),
+    frame(
+        "frame_league_legend",
+        "Legend league frame",
+        Price::Achievement("league_legend"),
+        [255, 226, 130],
+        [176, 112, 16],
+        true,
+    ),
+    // The tiers' own before 0.14.4: kept by who won it, no longer won.
     frame(
         "frame_legend",
         "Legend",

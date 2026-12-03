@@ -977,14 +977,7 @@ async fn run_effect(server: &Arc<Server>, effect: Effect) {
                         let rated_win = record.rated && record.counts && record.winner == seat;
                         server.check_achievements_after(&user, rated_win).await;
                         if record.rated {
-                            let after = record.ratings_after[seat];
-                            account::league_rewards(
-                                server,
-                                &user,
-                                after - record.delta[seat],
-                                after,
-                            )
-                            .await;
+                            account::league_rewards(server, &user).await;
                         }
                         if rated_win && record.break_win {
                             server.award_achievement(&user, snook_legend_proto::GOLDEN_BREAK).await;
@@ -2606,6 +2599,7 @@ async fn profile_msg(server: &Server, viewer: Option<&User>, name: &str) -> Opti
                     created_at: now(),
                     ranks: PerRules::default(),
                     peaks: PerRules::both(EloConfig::default().initial_rating),
+                    league_players: PerRules::default(),
                     achievements: Vec::new(),
                     history: Vec::new(),
                     relation: Relation::None,
@@ -2682,6 +2676,8 @@ async fn profile_msg(server: &Server, viewer: Option<&User>, name: &str) -> Opti
     };
     let online = server.with(|l| l.player(&user.username));
     let known: HashSet<&str> = ACHIEVEMENTS.iter().map(|a| a.code).collect();
+    // The road of the leagues: how many players each one has.
+    let league_players = advanced::league_players(server).await;
     Some(ServerMsg::Profile {
         profile: Box::new(Profile {
             player: online.clone().unwrap_or_else(|| {
@@ -2700,6 +2696,7 @@ async fn profile_msg(server: &Server, viewer: Option<&User>, name: &str) -> Opti
             created_at: user.created_at,
             ranks: PerRules::new(brazilian_rank.ok().flatten(), official_rank.ok().flatten()),
             peaks: user.records.map(|_, r| r.peak_rating),
+            league_players,
             achievements: achievements
                 .clone()
                 .unwrap_or_default()

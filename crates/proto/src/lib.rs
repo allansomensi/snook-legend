@@ -525,45 +525,215 @@ pub fn clean_seek(text: &str) -> String {
     clean_text(text, MAX_SEEK_LEN)
 }
 
-/// Rating tiers: shown as the colour of a player's name everywhere.
+/// The leagues, the lowest first. A player's league under one of the rules
+/// is the one of the highest rating they ever had there (their peak), so a
+/// league reached is kept for good: there is no way down and nothing is
+/// reset. While their first rated games are provisional it goes no higher
+/// than [`Tier::PROVISIONAL_CAP`] (see [`Tier::reached`]). It is the emblem
+/// by a player's name and the colour of the name, everywhere.
+///
+/// On the wire a league is its [`Tier::code`]; the seven tiers of the games
+/// before 0.14.4 are still read, as the league that took each one's place
+/// (see [`Tier::legacy_code`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
 pub enum Tier {
+    #[serde(rename = "rookie")]
+    Rookie,
+    #[serde(rename = "amateur_1", alias = "amateur")]
+    Amateur1,
+    #[serde(rename = "amateur_2")]
+    Amateur2,
+    #[serde(rename = "skilled_1", alias = "skilled")]
+    Skilled1,
+    #[serde(rename = "skilled_2")]
+    Skilled2,
+    #[serde(rename = "professional_1", alias = "expert")]
+    Professional1,
+    #[serde(rename = "professional_2")]
+    Professional2,
+    #[serde(rename = "master_1", alias = "master")]
+    Master1,
+    #[serde(rename = "master_2")]
+    Master2,
+    #[serde(rename = "grandmaster_1", alias = "grandmaster")]
+    Grandmaster1,
+    #[serde(rename = "grandmaster_2")]
+    Grandmaster2,
+    #[serde(rename = "legend")]
+    Legend,
+}
+
+/// The seven families of leagues: a family's leagues share a colour and the
+/// shape of their emblem, and its divisions (I, II) are marked on it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Family {
     Rookie,
     Amateur,
     Skilled,
-    Expert,
+    Professional,
     Master,
     Grandmaster,
     Legend,
 }
 
+impl Family {
+    pub const ALL: [Family; 7] = [
+        Family::Rookie,
+        Family::Amateur,
+        Family::Skilled,
+        Family::Professional,
+        Family::Master,
+        Family::Grandmaster,
+        Family::Legend,
+    ];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Family::Rookie => "Rookie",
+            Family::Amateur => "Amateur",
+            Family::Skilled => "Skilled",
+            Family::Professional => "Professional",
+            Family::Master => "Master",
+            Family::Grandmaster => "Grandmaster",
+            Family::Legend => "Legend",
+        }
+    }
+
+    pub fn index(self) -> usize {
+        self as usize
+    }
+}
+
 impl Tier {
-    pub const ALL: [Tier; 7] = [
+    pub const ALL: [Tier; 12] = [
         Tier::Rookie,
-        Tier::Amateur,
-        Tier::Skilled,
-        Tier::Expert,
-        Tier::Master,
-        Tier::Grandmaster,
+        Tier::Amateur1,
+        Tier::Amateur2,
+        Tier::Skilled1,
+        Tier::Skilled2,
+        Tier::Professional1,
+        Tier::Professional2,
+        Tier::Master1,
+        Tier::Master2,
+        Tier::Grandmaster1,
+        Tier::Grandmaster2,
         Tier::Legend,
     ];
 
-    /// The tier for a rating.
-    pub fn of(rating: i32) -> Tier {
-        Tier::ALL.into_iter().rev().find(|t| rating >= t.min_rating()).unwrap_or(Tier::Rookie)
+    /// The highest league a player can be in while their rated games under
+    /// the rules are provisional (fewer than [`Tier::PROVISIONAL_GAMES`]):
+    /// a few lucky games don't make a league.
+    pub const PROVISIONAL_CAP: Tier = Tier::Amateur2;
+    /// The rated games that are provisional: the same as the Elo's (see
+    /// `snook_legend_core::rating::EloConfig::provisional_games`).
+    pub const PROVISIONAL_GAMES: u32 = 10;
+
+    /// The league of a peak rating, whatever the games played (see
+    /// [`Tier::reached`] for a player's league).
+    pub fn of(peak: i32) -> Tier {
+        Tier::ALL.into_iter().rev().find(|t| peak >= t.min_rating()).unwrap_or(Tier::Rookie)
+    }
+
+    /// A player's league under one of the rules: the one of their `peak`
+    /// rating there, and no higher than [`Tier::PROVISIONAL_CAP`] until
+    /// they have [`Tier::PROVISIONAL_GAMES`] rated `games` under those
+    /// rules. After that the peak counts whole, the provisional games'
+    /// included.
+    pub fn reached(peak: i32, games: u32) -> Tier {
+        let league = Tier::of(peak);
+        if games < Tier::PROVISIONAL_GAMES { league.min(Tier::PROVISIONAL_CAP) } else { league }
+    }
+
+    /// The peak a player's league is read from: `peak` itself, kept under
+    /// the league after [`Tier::PROVISIONAL_CAP`] during the provisional
+    /// games (`Tier::of` of it is [`Tier::reached`]; what a database
+    /// compares with the leagues' ratings).
+    pub fn counted_peak(peak: i32, games: u32) -> i32 {
+        match Tier::PROVISIONAL_CAP.next() {
+            Some(next) if games < Tier::PROVISIONAL_GAMES => peak.min(next.min_rating() - 1),
+            _ => peak,
+        }
+    }
+
+    /// The ratings of the league: from its own first to the next one's.
+    pub fn range(self) -> (i32, i32) {
+        (self.min_rating(), self.next().map_or(i32::MAX, |t| t.min_rating()))
+    }
+
+    /// Whether a league of `peak` is still held back by the provisional
+    /// games (the player sees what waits for them).
+    pub fn held_back(peak: i32, games: u32) -> bool {
+        Tier::reached(peak, games) < Tier::of(peak)
     }
 
     pub fn min_rating(self) -> i32 {
         match self {
+            // Everyone starts at 1200, a Rookie: every league is earned.
             Tier::Rookie => i32::MIN,
-            // Everyone starts at 1200, a Rookie: every tier is earned.
-            Tier::Amateur => 1250,
-            Tier::Skilled => 1300,
-            Tier::Expert => 1500,
-            Tier::Master => 1700,
-            Tier::Grandmaster => 1900,
-            Tier::Legend => 2100,
+            Tier::Amateur1 => 1250,
+            Tier::Amateur2 => 1400,
+            Tier::Skilled1 => 1500,
+            Tier::Skilled2 => 1650,
+            Tier::Professional1 => 1800,
+            Tier::Professional2 => 1950,
+            Tier::Master1 => 2100,
+            Tier::Master2 => 2300,
+            Tier::Grandmaster1 => 2500,
+            Tier::Grandmaster2 => 2750,
+            Tier::Legend => 3000,
+        }
+    }
+
+    /// Where the league starts on a bar of progress: its minimum, and for
+    /// the first one the rating everyone starts at.
+    pub fn floor(self) -> i32 {
+        match self {
+            Tier::Rookie => snook_legend_core::rating::EloConfig::default().initial_rating,
+            t => t.min_rating(),
+        }
+    }
+
+    /// Its place among the leagues, 0 (Rookie) to 11 (Legend).
+    pub fn index(self) -> usize {
+        self as usize
+    }
+
+    pub fn from_index(i: usize) -> Option<Tier> {
+        Tier::ALL.get(i).copied()
+    }
+
+    /// The league above (none above Legend).
+    pub fn next(self) -> Option<Tier> {
+        Tier::from_index(self.index() + 1)
+    }
+
+    pub fn family(self) -> Family {
+        match self {
+            Tier::Rookie => Family::Rookie,
+            Tier::Amateur1 | Tier::Amateur2 => Family::Amateur,
+            Tier::Skilled1 | Tier::Skilled2 => Family::Skilled,
+            Tier::Professional1 | Tier::Professional2 => Family::Professional,
+            Tier::Master1 | Tier::Master2 => Family::Master,
+            Tier::Grandmaster1 | Tier::Grandmaster2 => Family::Grandmaster,
+            Tier::Legend => Family::Legend,
+        }
+    }
+
+    /// Its division in its family: 1 or 2, or 0 for a family of one league
+    /// (Rookie, Legend).
+    pub fn division(self) -> u8 {
+        match self {
+            Tier::Rookie | Tier::Legend => 0,
+            Tier::Amateur1
+            | Tier::Skilled1
+            | Tier::Professional1
+            | Tier::Master1
+            | Tier::Grandmaster1 => 1,
+            Tier::Amateur2
+            | Tier::Skilled2
+            | Tier::Professional2
+            | Tier::Master2
+            | Tier::Grandmaster2 => 2,
         }
     }
 
@@ -572,39 +742,151 @@ impl Tier {
     pub fn prize(self) -> u32 {
         match self {
             Tier::Rookie => 0,
-            Tier::Amateur => 50,
-            Tier::Skilled => 100,
-            Tier::Expert => 200,
-            Tier::Master => 400,
-            Tier::Grandmaster => 700,
-            Tier::Legend => 1000,
+            Tier::Amateur1 => 50,
+            Tier::Amateur2 => 100,
+            Tier::Skilled1 => 200,
+            Tier::Skilled2 => 300,
+            Tier::Professional1 => 400,
+            Tier::Professional2 => 700,
+            Tier::Master1 => 1000,
+            Tier::Master2 => 1500,
+            Tier::Grandmaster1 => 2000,
+            Tier::Grandmaster2 => 3000,
+            Tier::Legend => 5000,
         }
     }
 
-    /// The achievement that comes with reaching this league (and carries
-    /// the league's item in the shop).
+    /// The achievement that comes with reaching this league, and carries
+    /// the league's own item (never sold): the server awards it, once.
     pub fn achievement(self) -> Option<&'static str> {
+        Some(match self {
+            Tier::Rookie => return None,
+            Tier::Amateur1 => "league_amateur_1",
+            Tier::Amateur2 => "league_amateur_2",
+            Tier::Skilled1 => "league_skilled_1",
+            Tier::Skilled2 => "league_skilled_2",
+            Tier::Professional1 => "league_professional_1",
+            Tier::Professional2 => "league_professional_2",
+            Tier::Master1 => "league_master_1",
+            Tier::Master2 => "league_master_2",
+            Tier::Grandmaster1 => "league_grandmaster_1",
+            Tier::Grandmaster2 => "league_grandmaster_2",
+            Tier::Legend => "league_legend",
+        })
+    }
+
+    /// The league an achievement of the leagues stands for.
+    pub fn of_achievement(code: &str) -> Option<Tier> {
+        Tier::ALL.into_iter().find(|t| t.achievement() == Some(code))
+    }
+
+    /// What marks the league's coins as paid in the ledger (after
+    /// `league:<account>:`), so each league pays once. The six leagues
+    /// that took the place of the tiers before 0.14.4 (the same coins, at
+    /// the same rating or the nearest above) keep those tiers' marks: an
+    /// account paid then is not paid again.
+    pub fn ledger_mark(self) -> &'static str {
         match self {
-            Tier::Rookie | Tier::Amateur => None,
-            Tier::Skilled => Some("rating_1300"),
-            Tier::Expert => Some("rating_1500"),
-            Tier::Master => Some("rating_1700"),
-            Tier::Grandmaster => Some("rating_1900"),
-            Tier::Legend => Some("rating_2100"),
+            Tier::Rookie => "Rookie",
+            Tier::Amateur1 => "Amateur",
+            Tier::Amateur2 => "Skilled",
+            Tier::Skilled1 => "Expert",
+            Tier::Skilled2 => "skilled_2",
+            Tier::Professional1 => "Master",
+            Tier::Professional2 => "Grandmaster",
+            Tier::Master1 => "Legend",
+            Tier::Master2 => "master_2",
+            Tier::Grandmaster1 => "grandmaster_1",
+            Tier::Grandmaster2 => "grandmaster_2",
+            Tier::Legend => "legend_3000",
         }
     }
 
+    /// The league's name in English, as the game's texts have it (the
+    /// game translates it).
     pub fn name(self) -> &'static str {
         match self {
             Tier::Rookie => "Rookie",
-            Tier::Amateur => "Amateur",
-            Tier::Skilled => "Skilled",
-            Tier::Expert => "Expert",
-            Tier::Master => "Master",
-            Tier::Grandmaster => "Grandmaster",
+            Tier::Amateur1 => "Amateur I",
+            Tier::Amateur2 => "Amateur II",
+            Tier::Skilled1 => "Skilled I",
+            Tier::Skilled2 => "Skilled II",
+            Tier::Professional1 => "Professional I",
+            Tier::Professional2 => "Professional II",
+            Tier::Master1 => "Master I",
+            Tier::Master2 => "Master II",
+            Tier::Grandmaster1 => "Grandmaster I",
+            Tier::Grandmaster2 => "Grandmaster II",
             Tier::Legend => "Legend",
         }
     }
+
+    /// The league as the public API and the protocol write it.
+    pub fn code(self) -> &'static str {
+        match self {
+            Tier::Rookie => "rookie",
+            Tier::Amateur1 => "amateur_1",
+            Tier::Amateur2 => "amateur_2",
+            Tier::Skilled1 => "skilled_1",
+            Tier::Skilled2 => "skilled_2",
+            Tier::Professional1 => "professional_1",
+            Tier::Professional2 => "professional_2",
+            Tier::Master1 => "master_1",
+            Tier::Master2 => "master_2",
+            Tier::Grandmaster1 => "grandmaster_1",
+            Tier::Grandmaster2 => "grandmaster_2",
+            Tier::Legend => "legend",
+        }
+    }
+
+    /// The league of a [`Tier::code`] (also the tiers' names of the games
+    /// before 0.14.4, as the first league of the family that took their
+    /// place).
+    pub fn from_code(code: &str) -> Option<Tier> {
+        Tier::ALL.into_iter().find(|t| t.code() == code).or(match code {
+            "amateur" => Some(Tier::Amateur1),
+            "skilled" => Some(Tier::Skilled1),
+            "expert" => Some(Tier::Professional1),
+            "master" => Some(Tier::Master1),
+            "grandmaster" => Some(Tier::Grandmaster1),
+            _ => None,
+        })
+    }
+
+    /// The league as a game before 0.14.4 knows it: one of its seven
+    /// tiers, the family's (it would not read a message with any other).
+    pub fn legacy_code(self) -> &'static str {
+        match self.family() {
+            Family::Rookie => "rookie",
+            Family::Amateur => "amateur",
+            Family::Skilled => "skilled",
+            Family::Professional => "expert",
+            Family::Master => "master",
+            Family::Grandmaster => "grandmaster",
+            Family::Legend => "legend",
+        }
+    }
+}
+
+/// Writes a league as a game before 0.14.4 reads it (see
+/// [`Tier::legacy_code`]): for a field those games already know.
+pub fn serialize_legacy_tier<S: serde::Serializer>(
+    tier: &Option<Tier>,
+    s: S,
+) -> Result<S::Ok, S::Error> {
+    match tier {
+        Some(t) => s.serialize_some(t.legacy_code()),
+        None => s.serialize_none(),
+    }
+}
+
+/// Reads a league, or none for a code this game doesn't know (a league a
+/// later server added): the rest of the message is still read.
+pub fn deserialize_lenient_tier<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> Result<Option<Tier>, D::Error> {
+    let code: Option<String> = Option::deserialize(d)?;
+    Ok(code.as_deref().and_then(Tier::from_code))
 }
 
 /// Account roles.
@@ -646,29 +928,60 @@ pub enum PlayerStatus {
     Playing,
 }
 
-/// A player's record under one of the rules: their rating and their rated
-/// games.
+/// A player's record under one of the rules: their rating, the highest
+/// they had, and their rated games.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Standing {
     pub rating: i32,
     pub games: u32,
     pub wins: u32,
+    /// The highest rating they had under these rules: their league comes
+    /// from it (see [`Tier::reached`]). 0 from a server before 0.14.4,
+    /// which didn't say: the rating stands in for it.
+    #[serde(default, skip_serializing_if = "is_zero_i32")]
+    pub peak: i32,
 }
 
 impl Default for Standing {
     /// No rated game yet: the starting rating.
     fn default() -> Self {
-        Standing {
-            rating: snook_legend_core::rating::EloConfig::default().initial_rating,
-            games: 0,
-            wins: 0,
-        }
+        let rating = snook_legend_core::rating::EloConfig::default().initial_rating;
+        Standing { rating, games: 0, wins: 0, peak: rating }
     }
 }
 
 impl Standing {
+    /// The highest rating they had (never under the rating now).
+    pub fn peak(&self) -> i32 {
+        self.peak.max(self.rating)
+    }
+
+    /// Their league: kept for good once reached (see [`Tier::reached`]).
     pub fn tier(&self) -> Tier {
-        Tier::of(self.rating)
+        Tier::reached(self.peak(), self.games)
+    }
+
+    /// Whether their rated games under these rules are still provisional
+    /// (the league goes no higher than [`Tier::PROVISIONAL_CAP`]).
+    pub fn provisional(&self) -> bool {
+        self.games < Tier::PROVISIONAL_GAMES
+    }
+
+    /// The points from the rating now to the next league (none in the top
+    /// league): the rating has to get there, whatever the peak was.
+    pub fn to_next(&self) -> Option<(Tier, i32)> {
+        let next = self.tier().next()?;
+        Some((next, (next.min_rating() - self.rating).max(0)))
+    }
+
+    /// How far the rating now is from its league's start to the next
+    /// league's, 0..=1: 0 for a rating that fell under its league (the
+    /// league stays), 1 in the top league.
+    pub fn progress(&self) -> f32 {
+        let tier = self.tier();
+        let Some(next) = tier.next() else { return 1.0 };
+        let (from, to) = (tier.floor(), next.min_rating());
+        ((self.rating - from) as f32 / (to - from).max(1) as f32).clamp(0.0, 1.0)
     }
 
     /// Wins over rated games, 0..=100.
@@ -745,6 +1058,14 @@ fn is_zero(n: &u32) -> bool {
     *n == 0
 }
 
+fn is_zero_i32(n: &i32) -> bool {
+    *n == 0
+}
+
+fn leagues_unknown(players: &PerRules<Vec<u32>>) -> bool {
+    players.iter().all(|(_, p)| p.is_empty())
+}
+
 impl PlayerInfo {
     /// Their record under `rules`.
     pub fn standing(&self, rules: Rules) -> Standing {
@@ -761,12 +1082,12 @@ impl PlayerInfo {
         self.rating_in(self.rules)
     }
 
-    /// Their tier under `rules` (Rookie for a guest).
+    /// Their league under `rules` (Rookie for a guest).
     pub fn tier_in(&self, rules: Rules) -> Tier {
-        if self.guest { Tier::Rookie } else { Tier::of(self.rating_in(rules)) }
+        if self.guest { Tier::Rookie } else { self.standings.get(rules).tier() }
     }
 
-    /// Their tier under the rules they play.
+    /// Their league under the rules they play.
     pub fn tier(&self) -> Tier {
         self.tier_in(self.rules)
     }
@@ -779,6 +1100,10 @@ pub struct LeaderboardEntry {
     pub rating: i32,
     pub games: u32,
     pub wins: u32,
+    /// The highest rating they had under the ranking's rules (0 from a
+    /// server before 0.14.4: the rating stands in for it).
+    #[serde(default, skip_serializing_if = "is_zero_i32")]
+    pub peak: i32,
     #[serde(default)]
     pub country: String,
     /// A VIP member (a crown by the name).
@@ -1129,6 +1454,12 @@ pub struct Profile {
     pub ranks: PerRules<Option<u32>>,
     /// The highest rating they reached under each of the rules.
     pub peaks: PerRules<i32>,
+    /// How many players are in each league under each of the rules (by
+    /// [`Tier::index`], players with a rated game there): the road of the
+    /// leagues shows them, and that nobody has reached a league yet. Empty
+    /// from a server before 0.14.4.
+    #[serde(default, skip_serializing_if = "leagues_unknown")]
+    pub league_players: PerRules<Vec<u32>>,
     /// Unlocked achievement codes with the unlock time.
     pub achievements: Vec<(String, i64)>,
     pub history: Vec<HistoryEntry>,
@@ -2048,6 +2379,41 @@ pub struct MatchResult {
     /// Rating change for seats 0 and 1 (zero for casual games).
     pub rating_delta: [i32; 2],
     pub new_ratings: [i32; 2],
+    /// Where a rated game left each seat on the road of the leagues (a
+    /// server before 0.14.4 sends none: the game works it out from what it
+    /// knows of the player).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub climb: Option<[Climb; 2]>,
+}
+
+/// A player's way up the leagues over one rated game, under the game's
+/// rules: the numbers their league comes from, before and after it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct Climb {
+    /// The highest rating they had before the game, and after it.
+    pub peak_before: i32,
+    pub peak: i32,
+    /// Their rated games under these rules, this one counted.
+    pub games: u32,
+}
+
+impl Climb {
+    /// The league they were in before the game.
+    pub fn before(&self) -> Tier {
+        Tier::reached(self.peak_before, self.games.saturating_sub(1))
+    }
+
+    /// The league they are in after it.
+    pub fn after(&self) -> Tier {
+        Tier::reached(self.peak, self.games)
+    }
+
+    /// The leagues the game took them into, the lowest first (several
+    /// when the last provisional game lets a high peak count).
+    pub fn reached(&self) -> impl Iterator<Item = Tier> {
+        let (before, after) = (self.before(), self.after());
+        Tier::ALL.into_iter().filter(move |t| *t > before && *t <= after)
+    }
 }
 
 /// Messages from the server.
@@ -3049,10 +3415,182 @@ mod tests {
         assert!(!valid_country("XX"));
         assert!(COUNTRIES.len() > 200);
         assert_eq!(Tier::of(1200), Tier::Rookie);
-        assert_eq!(Tier::of(1250), Tier::Amateur);
         assert_eq!(Tier::of(900), Tier::Rookie);
-        assert_eq!(Tier::of(2500), Tier::Legend);
-        assert_eq!(Tier::of(1500), Tier::Expert);
+        assert_eq!(Tier::of(1250), Tier::Amateur1);
+        assert_eq!(Tier::of(1500), Tier::Skilled1);
+        assert_eq!(Tier::of(2500), Tier::Grandmaster1);
+        assert_eq!(Tier::of(9999), Tier::Legend);
+    }
+
+    /// The twelve leagues: each starts where the table says, the one
+    /// before it ends there, and their names, codes, coins and
+    /// achievements are all different.
+    #[test]
+    fn the_leagues_table() {
+        let table = [
+            (Tier::Rookie, "Rookie", i32::MIN, 0),
+            (Tier::Amateur1, "Amateur I", 1250, 50),
+            (Tier::Amateur2, "Amateur II", 1400, 100),
+            (Tier::Skilled1, "Skilled I", 1500, 200),
+            (Tier::Skilled2, "Skilled II", 1650, 300),
+            (Tier::Professional1, "Professional I", 1800, 400),
+            (Tier::Professional2, "Professional II", 1950, 700),
+            (Tier::Master1, "Master I", 2100, 1000),
+            (Tier::Master2, "Master II", 2300, 1500),
+            (Tier::Grandmaster1, "Grandmaster I", 2500, 2000),
+            (Tier::Grandmaster2, "Grandmaster II", 2750, 3000),
+            (Tier::Legend, "Legend", 3000, 5000),
+        ];
+        assert_eq!(table.map(|t| t.0), Tier::ALL);
+        for (i, (tier, name, min, prize)) in table.into_iter().enumerate() {
+            assert_eq!((tier.name(), tier.min_rating(), tier.prize()), (name, min, prize));
+            assert_eq!((tier.index(), Tier::from_index(i)), (i, Some(tier)));
+            assert_eq!(Tier::from_code(tier.code()), Some(tier));
+            if i > 0 {
+                assert_eq!(Tier::of(min), tier);
+                assert_eq!(Tier::of(min - 1), table[i - 1].0, "{name}");
+                assert_eq!(table[i - 1].0.next(), Some(tier));
+                // The division is in the name, and only there.
+                let roman = ["", " I", " II"][tier.division() as usize];
+                assert_eq!(name, format!("{}{roman}", tier.family().name()));
+            }
+        }
+        assert_eq!((Tier::Rookie.floor(), Tier::Legend.next()), (1200, None));
+        let distinct = |mut v: Vec<String>| {
+            let n = v.len();
+            v.sort();
+            v.dedup();
+            v.len() == n
+        };
+        assert!(distinct(Tier::ALL.iter().map(|t| t.code().to_string()).collect()));
+        // The ledger's marks differ whatever the case of their letters (the
+        // old Legend's, kept by Master I, and the new Legend's).
+        assert!(distinct(Tier::ALL.iter().map(|t| t.ledger_mark().to_lowercase()).collect()));
+        // Every league above the first has its achievement and its item,
+        // which carries the league's emblem; a retired item carries none.
+        assert_eq!(Tier::Rookie.achievement(), None);
+        assert!(shop::league_item(Tier::Rookie).is_none());
+        for tier in &Tier::ALL[1..] {
+            let code = tier.achievement().unwrap();
+            let a = ACHIEVEMENTS.iter().find(|a| a.code == code).unwrap();
+            assert_eq!((a.title, a.retired, a.stat), (tier.name(), false, Stat::Awarded));
+            assert_eq!(Tier::of_achievement(code), Some(*tier));
+            let item = shop::league_item(*tier).unwrap();
+            assert_eq!((item.league(), item.retired()), (Some(*tier), false), "{}", item.code);
+            assert_eq!(shop::league_of(item.code), Some(*tier));
+        }
+        for old in ["cloth_league_expert", "cue_legend", "chalk_league_skilled", "frame_legend"] {
+            let item = shop::item(old).unwrap();
+            assert!(item.retired() && item.league().is_none(), "{old}");
+        }
+        assert!(!shop::item("cue_classic").unwrap().retired());
+    }
+
+    /// A league comes from the peak, never from the rating now, and the
+    /// provisional games hold it at Amateur II.
+    #[test]
+    fn a_league_is_kept_and_provisional_games_hold_it_back() {
+        // Ten rated games or more: the peak counts whole.
+        assert_eq!(Tier::reached(1820, 10), Tier::Professional1);
+        assert_eq!(Tier::reached(1820, 500), Tier::Professional1);
+        // Fewer: no higher than Amateur II, and lower leagues as they are.
+        assert_eq!(Tier::PROVISIONAL_CAP, Tier::Amateur2);
+        assert_eq!(Tier::reached(1820, 9), Tier::Amateur2);
+        assert_eq!(Tier::reached(1420, 3), Tier::Amateur2);
+        assert_eq!(Tier::reached(1260, 3), Tier::Amateur1);
+        assert_eq!(Tier::reached(1200, 0), Tier::Rookie);
+        assert!(Tier::held_back(1820, 9) && !Tier::held_back(1820, 10));
+        for (peak, games) in [(1820, 9), (1820, 10), (1420, 3), (1100, 0), (3200, 2), (1499, 9)] {
+            assert_eq!(Tier::of(Tier::counted_peak(peak, games)), Tier::reached(peak, games));
+        }
+        assert_eq!(Tier::Rookie.range(), (i32::MIN, 1250));
+        assert_eq!(Tier::Skilled1.range(), (1500, 1650));
+        assert_eq!(Tier::Legend.range(), (3000, i32::MAX));
+        assert!(!Tier::held_back(1420, 3));
+        assert_eq!(
+            Tier::PROVISIONAL_GAMES,
+            snook_legend_core::rating::EloConfig::default().provisional_games
+        );
+        // A rating that fell keeps its league; the way to the next one is
+        // measured from the rating now.
+        let fallen = Standing { rating: 1352, peak: 1425, games: 40, wins: 20 };
+        assert_eq!(fallen.tier(), Tier::Amateur2);
+        assert_eq!(fallen.to_next(), Some((Tier::Skilled1, 148)));
+        assert_eq!(fallen.progress(), 0.0);
+        let rising = Standing { rating: 1462, peak: 1462, games: 40, wins: 20 };
+        assert_eq!(rising.to_next(), Some((Tier::Skilled1, 38)));
+        assert!((rising.progress() - 0.62).abs() < 1e-6);
+        let rookie = Standing { rating: 1225, peak: 1225, games: 2, wins: 1 };
+        assert!((rookie.progress() - 0.5).abs() < 1e-6 && rookie.provisional());
+        let top = Standing { rating: 3100, peak: 3100, games: 900, wins: 800 };
+        assert_eq!((top.tier(), top.to_next(), top.progress()), (Tier::Legend, None, 1.0));
+        // A game's climb: the leagues it took the player into. The tenth
+        // game lets a peak made in the provisional ones count.
+        let climb = Climb { peak_before: 1530, peak: 1530, games: 10 };
+        assert_eq!((climb.before(), climb.after()), (Tier::Amateur2, Tier::Skilled1));
+        assert_eq!(climb.reached().collect::<Vec<_>>(), [Tier::Skilled1]);
+        let two = Climb { peak_before: 1240, peak: 1410, games: 30 };
+        assert_eq!(two.reached().collect::<Vec<_>>(), [Tier::Amateur1, Tier::Amateur2]);
+        let none = Climb { peak_before: 1300, peak: 1300, games: 30 };
+        assert_eq!(none.reached().count(), 0);
+    }
+
+    /// The same protocol as 0.14.3: what the leagues add travels in fields
+    /// an older game ignores, an older server's messages are still read
+    /// (the rating stands in for the peak it doesn't send), and the one
+    /// league those games read is written as one of their seven tiers.
+    #[test]
+    fn the_leagues_keep_the_protocol_of_0_14_3() {
+        // An older server's standing has no peak.
+        let old: Standing =
+            serde_json::from_str(r#"{"rating":1450,"games":30,"wins":20}"#).unwrap();
+        assert_eq!((old.peak, old.peak(), old.tier()), (0, 1450, Tier::Amateur2));
+        let new = Standing { rating: 1450, games: 30, wins: 20, peak: 1510 };
+        let json = serde_json::to_string(&new).unwrap();
+        assert!(json.contains(r#""peak":1510"#));
+        assert_eq!(serde_json::from_str::<Standing>(&json).unwrap().tier(), Tier::Skilled1);
+        // A result without a climb (an older server), and with one.
+        let old: MatchResult = serde_json::from_str(
+            r#"{"winner":0,"reason":"PocketedEight","rated":true,
+                "rating_delta":[7,-7],"new_ratings":[1257,1193]}"#,
+        )
+        .unwrap();
+        assert_eq!(old.climb, None);
+        assert!(!serde_json::to_string(&old).unwrap().contains("climb"));
+        // The advanced statistics: `tier` as 0.14.3 reads it, `league` for
+        // the rest; both ways round.
+        let stats = advanced::AdvancedStats {
+            tier: Some(Tier::Professional2),
+            reached: Some(Tier::Professional2),
+            ..Default::default()
+        };
+        let json = serde_json::to_string(&stats).unwrap();
+        assert!(
+            json.contains(r#""tier":"expert""#) && json.contains(r#""reached":"professional_2""#)
+        );
+        for legacy in ["rookie", "amateur", "skilled", "expert", "master", "grandmaster", "legend"]
+        {
+            // (What a game of 0.14.3 accepts in `tier`.)
+            assert!(Tier::ALL.iter().any(|t| t.legacy_code() == legacy), "{legacy}");
+        }
+        assert!(Tier::ALL.iter().all(|t| {
+            ["rookie", "amateur", "skilled", "expert", "master", "grandmaster", "legend"]
+                .contains(&t.legacy_code())
+        }));
+        let back: advanced::AdvancedStats = serde_json::from_str(&json).unwrap();
+        assert_eq!(
+            (back.tier, back.reached),
+            (Some(Tier::Professional1), Some(Tier::Professional2))
+        );
+        // An older server's message, and a league from a later one.
+        let old: advanced::AdvancedStats = serde_json::from_str(
+            r#"{"rules":"brazilian","vip":false,"tier":"master","games":0,
+                "mine":{"pockets":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"cuts":[[0,0],[0,0],[0,0],[0,0]],"overall":[0,0]},
+                "league":{"pockets":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"cuts":[[0,0],[0,0],[0,0],[0,0]],"overall":[0,0]},
+                "league_players":0,"weeks":[]}"#,
+        )
+        .unwrap();
+        assert_eq!((old.tier, old.reached), (Some(Tier::Master1), None));
     }
 
     /// Cue levels (version 13) travel in fields older games ignore, and
@@ -3097,7 +3635,7 @@ mod tests {
             username: name.into(),
             rules: Rules::Official,
             standings: PerRules::new(
-                Standing { rating: 1300, games: 4, wins: 3 },
+                Standing { rating: 1300, games: 4, wins: 3, peak: 1300 },
                 Standing::default(),
             ),
             status: PlayerStatus::Playing,
@@ -3195,7 +3733,7 @@ mod tests {
         assert_eq!((p.rating(), p.tier()), (1200, Tier::Rookie));
         assert_eq!(
             (p.rating_in(Rules::Brazilian), p.tier_in(Rules::Brazilian)),
-            (1450, Tier::Skilled)
+            (1450, Tier::Amateur2)
         );
         assert_eq!(p.standing(Rules::Brazilian).win_rate(), 66);
         p.rules = Rules::Brazilian;

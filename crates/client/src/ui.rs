@@ -325,18 +325,10 @@ pub enum FeedKind {
     Alert,
 }
 
-/// The colour of a rating tier (used for player names everywhere).
+/// The colour of a league (used for player names everywhere): its
+/// family's, the two divisions of one alike.
 pub fn tier_color(tier: snook_legend_proto::Tier) -> Color {
-    use snook_legend_proto::Tier;
-    match tier {
-        Tier::Rookie => Color::new(0.72, 0.72, 0.74, 1.0),
-        Tier::Amateur => Color::new(0.93, 0.89, 0.80, 1.0),
-        Tier::Skilled => Color::new(0.45, 0.86, 0.52, 1.0),
-        Tier::Expert => Color::new(0.42, 0.72, 1.0, 1.0),
-        Tier::Master => Color::new(0.78, 0.56, 1.0, 1.0),
-        Tier::Grandmaster => Color::new(1.0, 0.63, 0.22, 1.0),
-        Tier::Legend => Color::new(1.0, 0.83, 0.30, 1.0),
-    }
+    crate::league_art::color(tier.family())
 }
 
 /// The colour of administrators' names everywhere; no one else's name is

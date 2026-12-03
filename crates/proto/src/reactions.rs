@@ -44,7 +44,7 @@ pub const REACTIONS: &[Reaction] = &[
     r("shark", "1f988", Some("wins_500")),
     r("muscle", "1f4aa", Some("games_1000")),
     r("trophy", "1f3c6", Some("tournament_win_5")),
-    r("crown", "1f451", Some("rating_2100")),
+    r("crown", "1f451", Some("league_master_1")),
     r("pumpkin", "1f383", Some("event_halloween")),
     r("tree", "1f384", Some("event_winter")),
     r("fireworks", "1f386", Some("event_new_year")),
@@ -54,8 +54,8 @@ pub const REACTIONS: &[Reaction] = &[
     r("bolt", "26a1", Some("streak_5")),
     r("broom", "1f9f9", Some("runout_1")),
     r("wall", "1f9f1", Some("shutout_1")),
-    r("brain", "1f9e0", Some("rating_1500")),
-    r("eagle", "1f985", Some("rating_1900")),
+    r("brain", "1f9e0", Some("league_skilled_1")),
+    r("eagle", "1f985", Some("league_professional_1")),
     r("skull", "1f480", Some("eight_250")),
     r("medal", "1f947", Some("tournament_win")),
     r("glow_star", "1f31f", Some("golden_break")),
@@ -69,7 +69,7 @@ pub const REACTIONS: &[Reaction] = &[
     r("tiger", "1f405", Some("runout_5")),
     r("skull_crossbones", "2620", Some("shutout_25")),
     r("sports_medal", "1f3c5", Some("tournament_win_10")),
-    r("chess", "265f", Some("rating_1700")),
+    r("chess", "265f", Some("league_skilled_2")),
     r("hourglass", "231b", Some("veteran_730")),
     r("mask", "1f3ad", Some("event_carnival")),
     r("corn", "1f33d", Some("event_festa_junina")),
@@ -226,11 +226,11 @@ mod tests {
         let none: [&str; 0] = [];
         assert!(reaction("thumbs_up").unwrap().unlocked(&none));
         assert!(!reaction("crown").unwrap().unlocked(&none));
-        assert!(reaction("crown").unwrap().unlocked(&["rating_2100"]));
+        assert!(reaction("crown").unwrap().unlocked(&["league_master_1"]));
         let gem = reaction("gem").unwrap();
         assert!(gem.available(&none, &none, true) && !gem.available(&none, &none, false));
         assert!(!gem.unlocked(&[VIP]), "VIP comes from the wallet, not achievements");
-        assert!(reaction("crown").unwrap().available(&["rating_2100"], &none, false));
+        assert!(reaction("crown").unwrap().available(&["league_master_1"], &none, false));
         // Shop reactions: each an item for coins, usable once bought.
         let popcorn = reaction("popcorn").unwrap();
         assert!(!popcorn.available(&none, &none, true));

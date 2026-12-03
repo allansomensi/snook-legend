@@ -4,8 +4,8 @@
 //! player's game), the quick-phrases-only chat a parent or guardian may
 //! choose, and the week-by-week pot attempts of the advanced statistics.
 
-use snook_legend_proto::Rules;
 use snook_legend_proto::analysis::ShotAnalysis;
+use snook_legend_proto::{Rules, Tier};
 
 use super::{Store, StoreResult};
 
@@ -126,15 +126,20 @@ impl Store {
     pub async fn shot_weeks(&self, user_id: i64, limit: u32) -> StoreResult<Vec<WeekRow>> {
         dispatch!(self, s => s.shot_weeks(user_id, limit))
     }
-    /// The shot analysis of every player (not deleted) whose rating under
-    /// `rules` is in `min..max` with rated games there, summed; and how many
-    /// players that is.
+    /// The shot analysis of every player (not deleted) of the league `tier`
+    /// under `rules` (see `Record::tier`) with rated games there, summed;
+    /// and how many players that is.
     pub async fn league_analysis(
         &self,
         rules: Rules,
-        min: i32,
-        max: i32,
+        tier: Tier,
     ) -> StoreResult<(ShotAnalysis, u32)> {
-        dispatch!(self, s => s.league_analysis(rules, min, max))
+        dispatch!(self, s => s.league_analysis(rules, tier))
+    }
+    /// How many players are in each league under `rules` (in the order of
+    /// `Tier::ALL`): those with rated games there, neither deleted nor
+    /// banned (the ones the ranking lists).
+    pub async fn league_counts(&self, rules: Rules, now: i64) -> StoreResult<Vec<u32>> {
+        dispatch!(self, s => s.league_counts(rules, now))
     }
 }

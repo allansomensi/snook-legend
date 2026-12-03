@@ -16,7 +16,9 @@ use std::collections::BTreeMap;
 
 use snook_legend_core::stats::ShotStats;
 use snook_legend_proto::replay::Replay;
-use snook_legend_proto::{CareerNumbers, LeaderboardEntry, PerRules, Role, Rules, Standing, Stats};
+use snook_legend_proto::{
+    CareerNumbers, LeaderboardEntry, PerRules, Role, Rules, Standing, Stats, Tier,
+};
 
 #[derive(Debug, Clone)]
 pub struct StoreError(pub String);
@@ -102,7 +104,13 @@ impl Record {
     }
 
     pub fn standing(&self) -> Standing {
-        Standing { rating: self.rating, games: self.games, wins: self.wins }
+        Standing { rating: self.rating, games: self.games, wins: self.wins, peak: self.peak_rating }
+    }
+
+    /// Their league: that of the highest rating they had, which the
+    /// provisional games hold back (see [`Tier::reached`]).
+    pub fn tier(&self) -> Tier {
+        Tier::reached(self.peak_rating.max(self.rating), self.games)
     }
 }
 

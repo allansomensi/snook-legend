@@ -3381,6 +3381,7 @@ mod tests {
                 rated: true,
                 rating_delta: [10, -10],
                 new_ratings: [1210, 1190],
+                climb: None,
             },
         });
         assert!(m.game.game_over().is_none(), "still animating");
@@ -3518,6 +3519,7 @@ mod tests {
                 rated: true,
                 rating_delta: [-10, 10],
                 new_ratings: [1190, 1210],
+                climb: None,
             },
         });
         finish_animation(&mut m);
@@ -3543,6 +3545,7 @@ mod tests {
                 rated: true,
                 rating_delta: [-10, 10],
                 new_ratings: [1190, 1210],
+                climb: None,
             },
         });
         assert!(matches!(m.phase, Phase::GameOver));

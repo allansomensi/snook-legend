@@ -1102,43 +1102,89 @@ async fn match_social(store: &Store) {
     let weeks: Vec<(i64, u32, u32, u32)> =
         weeks.iter().map(|w| (w.week, w.games, w.attempts, w.made)).collect();
     assert_eq!(weeks, [(2901, 1, 4, 4), (2900, 2, 10, 4)]);
-    // A league: the players of a rating range with rated games, summed.
+    // A league: its players with rated games, summed. The league is the
+    // one of the highest rating a player had, and no higher than Amateur II
+    // in the provisional games.
+    use snook_legend_proto::Tier;
     let mut x = ShotAnalysis { games: 2, ..Default::default() };
     x.pockets[1] = Tally { attempts: 4, made: 2 };
     for id in [a, b, c] {
         store.add_shot_analysis(id, &x).await.unwrap();
     }
-    let (_, players) = store.league_analysis(Rules::Brazilian, 1150, 1250).await.unwrap();
+    let (_, players) = store.league_analysis(Rules::Brazilian, Tier::Rookie).await.unwrap();
     assert_eq!(players, 0, "nobody has rated games yet");
-    let m = MatchRecord {
+    let counts = |rules| async move { store.league_counts(rules, 7000).await.unwrap() };
+    let (before, official) = (counts(Rules::Brazilian).await, counts(Rules::Official).await);
+    assert_eq!(before.len(), Tier::ALL.len());
+    let game = |delta: [i32; 2], after: [i32; 2], at: i64| MatchRecord {
         players: [a, b],
         winner: 0,
         reason: GameOverReason::Resignation,
         rated: true,
         rules: Rules::Brazilian,
-        delta: [10, -10],
-        ratings_after: [1210, 1190],
+        delta,
+        ratings_after: after,
         shots: 30,
         tournament: None,
         eight_win: false,
         runout: false,
         shutout: false,
         break_win: false,
-        ended_at: 7000,
+        ended_at: at,
         replay: None,
         stats: Default::default(),
         abandoned: None,
         room: None,
         counts: true,
     };
-    store.record_match(&m).await.unwrap();
-    let (sums, players) = store.league_analysis(Rules::Brazilian, 1150, 1250).await.unwrap();
+    store.record_match(&game([10, -10], [1210, 1190], 7000)).await.unwrap();
+    let (sums, players) = store.league_analysis(Rules::Brazilian, Tier::Rookie).await.unwrap();
     assert_eq!(players, 2);
     assert_eq!((sums.games, sums.pockets[1]), (4, Tally { attempts: 8, made: 4 }));
-    let (_, players) = store.league_analysis(Rules::Brazilian, 1200, 1250).await.unwrap();
-    assert_eq!(players, 1, "the range is the rating's");
-    let (_, players) = store.league_analysis(Rules::Official, 1150, 1250).await.unwrap();
+    let (_, players) = store.league_analysis(Rules::Brazilian, Tier::Amateur1).await.unwrap();
+    assert_eq!(players, 0, "the league is the rating's");
+    let (_, players) = store.league_analysis(Rules::Official, Tier::Rookie).await.unwrap();
     assert_eq!(players, 0, "the other rules' ratings");
+    // How many each league has grew by those two, under these rules only.
+    let grown = |now: &[u32], then: &[u32]| -> Vec<(usize, i64)> {
+        (0..now.len())
+            .map(|i| (i, now[i] as i64 - then[i] as i64))
+            .filter(|(_, d)| *d != 0)
+            .collect()
+    };
+    assert_eq!(grown(&counts(Rules::Brazilian).await, &before), [(0, 2)]);
+    assert_eq!(counts(Rules::Official).await, official);
+    // A rating far up in the second game: a provisional league stops at
+    // Amateur II, whatever the peak.
+    store.record_match(&game([320, -20], [1530, 1170], 7001)).await.unwrap();
+    let league =
+        |tier| async move { store.league_analysis(Rules::Brazilian, tier).await.unwrap().1 };
+    assert_eq!(
+        (league(Tier::Rookie).await, league(Tier::Amateur2).await, league(Tier::Skilled1).await),
+        (1, 1, 0)
+    );
+    let cap = Tier::PROVISIONAL_CAP.index();
+    assert_eq!(grown(&counts(Rules::Brazilian).await, &before), [(0, 1), (cap, 1)]);
+    // The rating falls back over the games that follow: the league stays
+    // the peak's, and from the tenth game it counts whole.
+    for n in 0..7 {
+        let rating = 1500 - 30 * n;
+        store.record_match(&game([-30, 0], [rating, 1170], 7002 + n as i64)).await.unwrap();
+    }
+    assert_eq!((league(Tier::Amateur2).await, league(Tier::Skilled1).await), (1, 0), "9 games");
+    store.record_match(&game([-30, 0], [1290, 1170], 7010)).await.unwrap();
+    let user = store.user_by_id(a).await.unwrap().unwrap();
+    let record = user.records.get(Rules::Brazilian);
+    assert_eq!((record.rating, record.peak_rating, record.games), (1290, 1530, 10));
+    assert_eq!(record.tier(), Tier::Skilled1);
+    assert_eq!((league(Tier::Amateur2).await, league(Tier::Skilled1).await), (0, 1));
+    assert_eq!((league(Tier::Amateur1).await, league(Tier::Rookie).await), (0, 1));
+    let skilled = Tier::Skilled1.index();
+    assert_eq!(grown(&counts(Rules::Brazilian).await, &before), [(0, 1), (skilled, 1)]);
+    // The ranking carries the peak, for the league beside each name.
+    let board = store.leaderboard(Rules::Brazilian, 500, 7100).await.unwrap();
+    let row = board.iter().find(|e| e.username == "ms_a").unwrap();
+    assert_eq!((row.rating, row.peak, row.games), (1290, 1530, 10));
     // A deleted account takes its settings and messages with it.
     store.delete_account(a, 8000).await.unwrap();
     assert_eq!(store.account_settings(a).await.unwrap(), None);

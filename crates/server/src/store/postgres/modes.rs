@@ -113,7 +113,7 @@ impl PgStore {
         now: i64,
     ) -> StoreResult<Vec<LeaderboardEntry>> {
         let rows = query(
-            "SELECT u.username, d.rating, d.games, d.wins, u.country, u.role,
+            "SELECT u.username, d.rating, d.games, d.wins, d.peak_rating, u.country, u.role,
                     COALESCE(w.vip_until, 0) > $3 AS vip
              FROM doubles_ratings d JOIN users u ON u.id = d.user_id
                   LEFT JOIN wallets w ON w.user_id = u.id
@@ -135,6 +135,7 @@ impl PgStore {
                 rating: r.get("rating"),
                 games: r.get::<i32, _>("games").max(0) as u32,
                 wins: r.get::<i32, _>("wins").max(0) as u32,
+                peak: r.get("peak_rating"),
                 country: r.get("country"),
                 vip: r.get("vip"),
                 admin: Role::from_i16(r.get("role")) == Role::Admin,

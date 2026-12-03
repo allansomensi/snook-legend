@@ -125,6 +125,7 @@ impl Intro {
                 rating,
                 games: 120,
                 wins: 70,
+                peak: rating + 35,
             }),
             vip: rating > 1700,
             ..Default::default()

@@ -53,14 +53,25 @@ impl Sums {
 }
 
 /// The advanced statistics of a player under one of the rules (the league
-/// is their tier under those rules).
+/// is theirs under those rules).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AdvancedStats {
     pub rules: Rules,
     /// VIP: the numbers are theirs. Otherwise everything else is empty.
     pub vip: bool,
-    /// Their league under `rules`.
+    /// Their league under `rules`, as one of the seven tiers the games
+    /// before 0.14.4 know (see [`Tier::legacy_code`]): those games would
+    /// not read the message with any other. Newer games read `reached`.
+    #[serde(default, serialize_with = "crate::serialize_legacy_tier")]
     pub tier: Option<Tier>,
+    /// Their league under `rules` (0.14.4; none from an older server, and
+    /// for a league this game doesn't know).
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::deserialize_lenient_tier"
+    )]
+    pub reached: Option<Tier>,
     /// Games counted.
     pub games: u32,
     pub mine: Sums,

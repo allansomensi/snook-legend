@@ -1,8 +1,8 @@
 //! Settings, direct messages, phrases-only chat and weekly pot attempts in
 //! memory (the same rules as the database, see `store/match_social.rs`).
 
-use snook_legend_proto::Rules;
 use snook_legend_proto::analysis::ShotAnalysis;
+use snook_legend_proto::{Rules, Tier};
 
 use super::super::{DM_KEPT, DM_THREADS, DmRow, DmThreadRow, StoreResult, WeekRow};
 use super::MemoryStore;
@@ -173,12 +173,19 @@ impl MemoryStore {
             .collect())
     }
 
-    pub fn league_analysis(
-        &self,
-        rules: Rules,
-        min: i32,
-        max: i32,
-    ) -> StoreResult<(ShotAnalysis, u32)> {
+    pub fn league_counts(&self, rules: Rules, now: i64) -> StoreResult<Vec<u32>> {
+        let s = self.lock();
+        let mut counts = vec![0; Tier::ALL.len()];
+        for u in s.users.values().filter(|u| u.deleted_at.is_none() && !u.is_banned(now)) {
+            let r = u.records.get(rules);
+            if r.games > 0 {
+                counts[r.tier().index()] += 1;
+            }
+        }
+        Ok(counts)
+    }
+
+    pub fn league_analysis(&self, rules: Rules, tier: Tier) -> StoreResult<(ShotAnalysis, u32)> {
         let s = self.lock();
         let players: std::collections::HashSet<i64> = s
             .users
@@ -186,7 +193,7 @@ impl MemoryStore {
             .filter(|u| u.deleted_at.is_none())
             .filter(|u| {
                 let r = u.records.get(rules);
-                r.games > 0 && (min..max).contains(&r.rating)
+                r.games > 0 && r.tier() == tier
             })
             .map(|u| u.id)
             .collect();

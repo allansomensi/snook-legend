@@ -20,9 +20,9 @@ use snook_legend_core::{
 };
 use snook_legend_proto::replay::{Replay, Stroke, shot_difficulty};
 use snook_legend_proto::{
-    AimState, ChatKind, ChatLine, ClientMsg, EIGHT_CALL_PROTOCOL, FeaturedMatch, MAX_ROOM_PASSWORD,
-    MatchResult, PROTOCOL_VERSION, PlayerInfo, PlayerStatus, SPECTATOR_SEAT, ServerMsg, TableInfo,
-    TournamentInfo, TournamentState, clean_chat, clean_text, is_quick_phrase,
+    AimState, ChatKind, ChatLine, ClientMsg, Climb, EIGHT_CALL_PROTOCOL, FeaturedMatch,
+    MAX_ROOM_PASSWORD, MatchResult, PROTOCOL_VERSION, PlayerInfo, PlayerStatus, SPECTATOR_SEAT,
+    ServerMsg, TableInfo, TournamentInfo, TournamentState, clean_chat, clean_text, is_quick_phrase,
 };
 use tokio::sync::Notify;
 use tokio::sync::mpsc::{Sender, UnboundedSender, error::TrySendError};
@@ -3358,12 +3358,25 @@ impl Lounge {
         };
         let guests = room.guests;
         let tournament = room.tournament;
+        // The road of the leagues: where the game leaves each of them.
+        let climb = rated.then(|| {
+            [0, 1].map(|seat| {
+                let r = users[seat].records.get(rules);
+                let before = r.peak_rating.max(r.rating);
+                Climb {
+                    peak_before: before,
+                    peak: before.max(new_ratings[seat]),
+                    games: r.games + 1,
+                }
+            })
+        });
         let result = MatchResult {
             winner: over.winner,
             reason: over.reason,
             rated,
             rating_delta: delta,
             new_ratings,
+            climb,
         };
         let room = self.rooms.get_mut(&id).expect("room");
         room.finished = true;

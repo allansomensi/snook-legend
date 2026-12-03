@@ -285,7 +285,7 @@ fn draw_styled_name_preview(
     match style {
         Some((a, b)) => ui.styled_text(label, c.x - w / 2.0, y, size, rgb(a), rgb(b), true),
         None => {
-            let color = crate::ui::tier_color(snook_legend_proto::Tier::Expert);
+            let color = crate::ui::tier_color(snook_legend_proto::Tier::Professional1);
             ui.text(label, c.x - w / 2.0, y, size, color, true)
         }
     }

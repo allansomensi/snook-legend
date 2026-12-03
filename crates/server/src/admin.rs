@@ -233,7 +233,9 @@ fn user_json(u: &User, online: bool) -> Value {
         "records": u.records.map(|_, r| json!({
             "rating": r.rating,
             "peak_rating": r.peak_rating,
-            "tier": Tier::of(r.rating).name(),
+            // The league: the one of the peak (see `Record::tier`).
+            "tier": r.tier().name(),
+            "provisional": r.games < Tier::PROVISIONAL_GAMES,
             "games": r.games,
             "wins": r.wins,
         })),
@@ -310,7 +312,10 @@ async fn aim_review(State(server): State<Arc<Server>>, headers: HeaderMap) -> Ap
 const AIM_MIN_ATTEMPTS: u32 = 40;
 
 /// Players above the 99th percentile of their tier on hard shots (and with
-/// a rate no honest player keeps up), most suspicious first.
+/// a rate no honest player keeps up), most suspicious first. The tier here
+/// is the band their rating is in now, named after the league that starts
+/// there: a player is compared with those who play like them today, not
+/// with the league they once reached.
 pub fn flag_outliers(rows: &[crate::store::AimRow]) -> Vec<Value> {
     use std::collections::BTreeMap;
     let rate = |r: &crate::store::AimRow| r.made as f64 / r.attempts.max(1) as f64;

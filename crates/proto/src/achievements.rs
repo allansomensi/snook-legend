@@ -112,6 +112,9 @@ pub struct Achievement {
     /// A secret: the game shows "???" until it is won (the server sees
     /// the feat in the game's replay, see [`crate::feats`]).
     pub secret: bool,
+    /// No longer won: kept by the accounts that have it (with what it
+    /// brought), and shown to nobody else.
+    pub retired: bool,
 }
 
 const fn a(
@@ -122,7 +125,27 @@ const fn a(
     goal: i64,
     level: u8,
 ) -> Achievement {
-    Achievement { code, title, description, stat, goal, level, secret: false }
+    Achievement { code, title, description, stat, goal, level, secret: false, retired: false }
+}
+
+/// An achievement of the tiers before 0.14.4 (a rating reached): the
+/// leagues' own took its place. Whoever won it keeps it.
+const fn retired(
+    code: &'static str,
+    title: &'static str,
+    description: &'static str,
+    level: u8,
+) -> Achievement {
+    Achievement {
+        code,
+        title,
+        description,
+        stat: Stat::Awarded,
+        goal: 1,
+        level,
+        secret: false,
+        retired: true,
+    }
 }
 
 /// A secret achievement: a feat the server sees in a rated game's replay.
@@ -132,7 +155,16 @@ const fn secret(
     description: &'static str,
     level: u8,
 ) -> Achievement {
-    Achievement { code, title, description, stat: Stat::Awarded, goal: 1, level, secret: true }
+    Achievement {
+        code,
+        title,
+        description,
+        stat: Stat::Awarded,
+        goal: 1,
+        level,
+        secret: true,
+        retired: false,
+    }
 }
 
 /// Awarded for a rated game won by making only the 8 on the break.
@@ -168,11 +200,55 @@ pub const ACHIEVEMENTS: &[Achievement] = &[
     a("eight_100", "Closer", "Win 100 rated games on the 8-ball.", Stat::EightWins, 100, 2),
     a("eight_250", "Executioner", "Win 250 rated games on the 8-ball.", Stat::EightWins, 250, 3),
     a("eight_500", "The last word", "Win 500 rated games on the 8-ball.", Stat::EightWins, 500, 3),
-    a("rating_1300", "Skilled", "Reach a rating of 1300.", Stat::PeakRating, 1300, 0),
-    a("rating_1500", "Expert", "Reach a rating of 1500.", Stat::PeakRating, 1500, 1),
-    a("rating_1700", "Master", "Reach a rating of 1700.", Stat::PeakRating, 1700, 2),
-    a("rating_1900", "Grandmaster", "Reach a rating of 1900.", Stat::PeakRating, 1900, 3),
-    a("rating_2100", "Legend", "Reach a rating of 2100.", Stat::PeakRating, 2100, RUBY),
+    // The leagues: reaching one brings its achievement, with the league's
+    // own item (see `Tier::achievement`). The server awards them: a league
+    // comes from the peak under one of the rules and from the provisional
+    // games, which the numbers here don't tell apart.
+    a("league_amateur_1", "Amateur I", "Reach the Amateur I league.", Stat::Awarded, 1, 0),
+    a("league_amateur_2", "Amateur II", "Reach the Amateur II league.", Stat::Awarded, 1, 0),
+    a("league_skilled_1", "Skilled I", "Reach the Skilled I league.", Stat::Awarded, 1, 1),
+    a("league_skilled_2", "Skilled II", "Reach the Skilled II league.", Stat::Awarded, 1, 1),
+    a(
+        "league_professional_1",
+        "Professional I",
+        "Reach the Professional I league.",
+        Stat::Awarded,
+        1,
+        2,
+    ),
+    a(
+        "league_professional_2",
+        "Professional II",
+        "Reach the Professional II league.",
+        Stat::Awarded,
+        1,
+        2,
+    ),
+    a("league_master_1", "Master I", "Reach the Master I league.", Stat::Awarded, 1, 3),
+    a("league_master_2", "Master II", "Reach the Master II league.", Stat::Awarded, 1, 3),
+    a(
+        "league_grandmaster_1",
+        "Grandmaster I",
+        "Reach the Grandmaster I league.",
+        Stat::Awarded,
+        1,
+        3,
+    ),
+    a(
+        "league_grandmaster_2",
+        "Grandmaster II",
+        "Reach the Grandmaster II league.",
+        Stat::Awarded,
+        1,
+        3,
+    ),
+    a("league_legend", "Legend", "Reach the Legend league.", Stat::Awarded, 1, RUBY),
+    // The tiers before 0.14.4: a rating reached. Retired with them.
+    retired("rating_1300", "Skilled", "Reach a rating of 1300.", 0),
+    retired("rating_1500", "Expert", "Reach a rating of 1500.", 1),
+    retired("rating_1700", "Master", "Reach a rating of 1700.", 2),
+    retired("rating_1900", "Grandmaster", "Reach a rating of 1900.", 3),
+    retired("rating_2100", "Legend", "Reach a rating of 2100.", RUBY),
     a("streak_5", "Hot hand", "Win 5 rated games in a row.", Stat::BestStreak, 5, 0),
     a("streak_10", "On fire", "Win 10 rated games in a row.", Stat::BestStreak, 10, 1),
     a("streak_15", "Unbeatable", "Win 15 rated games in a row.", Stat::BestStreak, 15, 2),
@@ -370,7 +446,11 @@ mod tests {
         assert_eq!(codes.len(), ACHIEVEMENTS.len());
         let s = Stats { games: 12, wins: 1, peak_rating: 1310, ..Stats::default() };
         let earned: Vec<_> = s.earned().collect();
-        assert!(earned.contains(&"games_10") && earned.contains(&"rating_1300"));
+        assert!(earned.contains(&"games_10"));
+        // The leagues' achievements are the server's to award (a league
+        // comes from one of the rules' peak and its provisional games),
+        // and the tiers' old ones are no longer won.
+        assert!(!earned.iter().any(|c| c.starts_with("league_") || c.starts_with("rating_")));
         assert!(!earned.contains(&"games_100"));
         assert!(!earned.iter().any(|c| c.starts_with("event_")));
         // Awarded achievements never come from numbers.
@@ -398,7 +478,9 @@ mod tests {
 
     #[test]
     fn ruby_is_rare_and_the_golden_break_brazilian() {
-        let rubies: Vec<_> = ACHIEVEMENTS.iter().filter(|a| a.level == RUBY).collect();
+        // (Retired ones can no longer be earned: they don't make it less rare.)
+        let rubies: Vec<_> =
+            ACHIEVEMENTS.iter().filter(|a| a.level == RUBY && !a.retired).collect();
         assert!((1..=6).contains(&rubies.len()));
         // The secrets: at least eight, none of them a ruby.
         let secrets: Vec<_> = ACHIEVEMENTS.iter().filter(|a| a.secret).collect();

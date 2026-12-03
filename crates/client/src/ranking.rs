@@ -62,6 +62,7 @@ pub fn friends_board(online: &Online, rules: Rules) -> Vec<snook_legend_proto::L
                 rating: s.rating,
                 games: s.games,
                 wins: s.wins,
+                peak: s.peak(),
                 country: p.country.clone(),
                 vip: p.vip,
                 admin: p.role == snook_legend_proto::Role::Admin,

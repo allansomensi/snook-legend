@@ -120,6 +120,7 @@ impl MemoryStore {
                 rating: r.rating,
                 games: r.games,
                 wins: r.wins,
+                peak: r.peak_rating,
                 country: u.country.clone(),
                 vip: s.wallets.get(&u.id).is_some_and(|w| w.vip_until > now),
                 admin: u.role == Role::Admin,

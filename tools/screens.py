@@ -430,6 +430,17 @@ SCREENS = {
         True,
         420,
     ),
+    # The end of a rated online game (the seed's Emma and Sofia take an
+    # invitation and resign): the league's bar filling, and, under the
+    # official rules, the game that ends the provisional ones: a new league
+    # and its ceremony. Timed by the game's start: --shots finds the moments.
+    "match-online-result": ([], {"SNOOK_LEGEND_AUTOINVITE": "Emma"}, True, 600),
+    "match-online-league-up": (
+        [],
+        {"SNOOK_LEGEND_AUTOINVITE": "Sofia", "_ini": "rules=official", "SNOOK_LEGEND_QUIET_INBOX": None},
+        True,
+        760,
+    ),
     "replay": ([], {"SNOOK_LEGEND_SAMPLE_REPLAY": "1"}, False, 150),
     "spectator": ([], {"SNOOK_LEGEND_SAMPLE_REPLAY": "1", "SNOOK_LEGEND_TV": "1"}, False, 150),
     "toasts": (["--screen", "toasts"], {}, True, 150),
@@ -516,7 +527,11 @@ def shoot(job, slot):
         # screens of the introduction show it.
         if "SNOOK_LEGEND_INTRO" not in env_extra:
             env["SNOOK_LEGEND_NO_INTRO"] = "1"
-        env.update({k: v for k, v in env_extra.items() if not k.startswith("_")})
+        env.update({k: v for k, v in env_extra.items() if not k.startswith("_") and v is not None})
+        # (A variable given as None is taken away: a default of the above.)
+        for k, v in env_extra.items():
+            if v is None:
+                env.pop(k, None)
         cmd = [
             "xvfb-run",
             "-a",

@@ -722,10 +722,11 @@ impl Menu {
     ) -> Rect {
         let sw = crate::ui::vw();
         let w = player_card_w(sw);
-        // A player with a league: the card grows for the emblem and the
-        // way to the next league.
+        // A player with a league: its emblem stands at the right. (Only the
+        // level has a bar here: two of them side by side were one too many.
+        // The way to the next league is in the lounge and on the profile.)
         let league = online.me.as_ref().filter(|me| !me.guest).map(|me| me.standing(rules));
-        let h = if league.is_some() { 96.0 } else { 64.0 };
+        let h = 64.0;
         let r = Rect::new(sw - w - EDGE, EDGE, w, h);
         let hover = ui.hovering(r);
         let pressed = hover && is_mouse_button_down(MouseButton::Left);
@@ -754,7 +755,7 @@ impl Menu {
         draw_circle_lines(avatar.x, avatar.y, 21.0, 1.5, ring);
         let text_x = r.x + 66.0;
         // The league's emblem stands at the right, over the chevron's place.
-        let emblem = if league.is_some() { 64.0 } else { 0.0 };
+        let emblem = if league.is_some() { 54.0 } else { 0.0 };
         let text_w = r.w - 66.0 - if league.is_some() { emblem + 8.0 } else { 34.0 };
         let busy = match online.stage {
             _ if online.me.is_some() || online.outdated => None,
@@ -830,17 +831,11 @@ impl Menu {
                 let (name, size) = ui.fitted(&name, 13.0, text_x + text_w - (rx + rw + 6.0), false);
                 let color = crate::ui::tier_color(tier);
                 ui.text(&name, rx + rw + 6.0, r.y + 37.0 + (13.0 - size) * 0.8, size, color, false);
-                if let Some(standing) = league {
-                    // The emblem, lit from behind, and the way to the next
-                    // league under the rating.
-                    let c = vec2(r.x + r.w - 12.0 - emblem / 2.0, r.y + 36.0);
+                if league.is_some() {
+                    // The emblem, lit from behind.
+                    let c = vec2(r.x + r.w - 10.0 - emblem / 2.0, r.y + 30.0);
                     crate::league_ui::glow(c, emblem, tier, 0.7 + 0.5 * lit);
                     crate::league_art::draw(c, emblem * (1.0 + 0.04 * lit), tier);
-                    let bar = Rect::new(r.x + 14.0, r.y + 64.0, r.w - 28.0, 6.0);
-                    crate::league_ui::bar(bar, crate::league_ui::progress(&standing), tier);
-                    let to = crate::league_ui::to_next(&standing);
-                    let (to, size) = ui.fitted(&to, 11.5, bar.w, false);
-                    ui.text(&to, bar.x, bar.y + 9.0, size, MUTED, false);
                 }
             }
             None if online.outdated => {

@@ -341,7 +341,9 @@ async fn main() {
         snook_legend_core::GameOverReason::EightInWrongPocket,
     ];
     let mut rating = 1500;
-    for g in 0..36u32 {
+    // (Nine rated games under the official rules: the next one ends the
+    // provisional ones, and shows the league they were worth.)
+    for g in 0..44u32 {
         let opp = ids[1 + (g as usize * 7) % (ids.len() - 1)];
         let ana_wins = g % 3 != 1;
         let delta = if ana_wins { 9 + (g % 7) as i32 } else { -(6 + (g % 5) as i32) };
@@ -573,12 +575,20 @@ async fn main() {
                             let vote = ClientMsg::VotePoll { id: line.id, option };
                             let _ = ws.send(send(vote)).await;
                         }
-                        if !["Wei", "Aisha", "Tomasz"].contains(&name.as_str()) {
+                        // Emma and Sofia take one too, and give the game
+                        // up at once (the end of a rated game: the league's
+                        // bar, and a new league's ceremony).
+                        let resigns = ["Emma", "Sofia"].contains(&name.as_str());
+                        if !resigns && !["Wei", "Aisha", "Tomasz"].contains(&name.as_str()) {
                             continue;
                         }
                         match msg {
                             ServerMsg::Invited { from, .. } => {
                                 let _ = ws.send(send(ClientMsg::AnswerInvite { from, accept: true })).await;
+                            }
+                            ServerMsg::MatchStarted { .. } if resigns => {
+                                tokio::time::sleep(Duration::from_millis(2500)).await;
+                                let _ = ws.send(send(ClientMsg::Resign)).await;
                             }
                             ServerMsg::MatchStarted { .. } => {
                                 for text in ["Good luck, have fun!", "Nice break 👏"] {

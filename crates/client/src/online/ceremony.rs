@@ -26,6 +26,9 @@ pub(super) struct LeagueUp {
     tier: Tier,
     /// The coins it brought (they come in a message of their own).
     coins: u32,
+    /// It brought its prize (the first time the league is reached, under
+    /// either of the rules: the server said so).
+    prize: bool,
     /// Seconds since it could show.
     wait: f32,
     /// Seconds it has shown.
@@ -57,16 +60,36 @@ impl Online {
     /// its ceremony is due. Several at once (the first sign-in after the
     /// leagues came, the last provisional game): the highest one.
     pub(super) fn league_reached(&mut self, tier: Tier) {
+        self.league_due(tier, true);
+    }
+
+    /// A rated game took the player into a league they had not been in
+    /// under its rules: its ceremony is due, with or without a prize (one
+    /// already reached under the other rules has given its own).
+    pub(super) fn league_climbed(&mut self, tier: Tier) {
+        self.league_due(tier, false);
+    }
+
+    fn league_due(&mut self, tier: Tier, prize: bool) {
         // (Screenshots keep clear of it as of the achievements' cards.)
         if crate::dev::flag("SNOOK_LEGEND_QUIET_INBOX") {
             return;
         }
         crate::league_art::prepare(tier, 300.0);
         match &mut self.league_up {
-            Some(up) if up.age <= 0.0 => up.tier = up.tier.max(tier),
+            // Not shown yet: the highest league, and its prize when the
+            // server spoke of that very league.
+            Some(up) if up.age <= 0.0 => {
+                if tier > up.tier {
+                    (up.tier, up.prize) = (tier, prize);
+                } else if tier == up.tier {
+                    up.prize |= prize;
+                }
+            }
             Some(_) => {}
             None => {
-                self.league_up = Some(LeagueUp { tier, coins: 0, wait: 0.0, age: 0.0, out: None });
+                self.league_up =
+                    Some(LeagueUp { tier, coins: 0, prize, wait: 0.0, age: 0.0, out: None });
             }
         }
     }
@@ -89,7 +112,8 @@ impl Online {
         let (code, at) = spec.split_once('@').unwrap_or((spec, "2.4"));
         let tier = Tier::from_code(code).unwrap_or(Tier::Professional1);
         let age = at.parse().unwrap_or(2.4);
-        self.league_up = Some(LeagueUp { tier, coins: tier.prize(), wait: 99.0, age, out: None });
+        self.league_up =
+            Some(LeagueUp { tier, coins: tier.prize(), prize: true, wait: 99.0, age, out: None });
         self.league_up_held = true;
     }
 
@@ -127,7 +151,7 @@ impl Online {
         if up.age <= 0.0 {
             return false;
         }
-        let (tier, coins, age) = (up.tier, up.coins, up.age);
+        let (tier, coins, age, prize) = (up.tier, up.coins, up.age, up.prize);
         let still = crate::ui::motion::reduced();
         // (Without motion: as it is once everything is in.)
         let age_in = if still { age.max(READY + 1.0) } else { age };
@@ -245,7 +269,7 @@ impl Online {
         let prizes = smooth(LAND + 0.5, LAND + 0.85, age_in);
         if prizes > 0.0 {
             let rise = (1.0 - ease_out(prizes)) * 10.0;
-            let item = snook_legend_proto::shop::league_item(tier);
+            let item = snook_legend_proto::shop::league_item(tier).filter(|_| prize);
             let coins_text = (coins > 0).then(|| tw("+{n} coins", &[("n", &coins)]));
             let item_text = item.map(|i| tw("New item: {name}", &[("name", &t(i.name))]));
             // One pill for each, side by side (stacked when too wide).

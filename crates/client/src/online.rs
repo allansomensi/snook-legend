@@ -2332,6 +2332,24 @@ impl Online {
             }
             other => {
                 if let Some(m) = current.as_mut().filter(|m| m.is_online()) {
+                    // A rated game that took the player into a league they
+                    // had not been in under its rules: the ceremony (the
+                    // prize comes once: the server says when).
+                    if let ServerMsg::MatchEnded { result } = &other
+                        && result.rated
+                        && let Some(o) = m.online.as_ref().filter(|o| !o.spectator)
+                    {
+                        let me = o.seat;
+                        let climbed = crate::league_ui::Climbed::of(
+                            result.new_ratings[me],
+                            result.rating_delta[me],
+                            result.climb.map(|c| c[me]),
+                            o.standings[me],
+                        );
+                        if climbed.went_up() {
+                            self.league_climbed(climbed.after.tier());
+                        }
+                    }
                     m.handle_server(other);
                 }
             }

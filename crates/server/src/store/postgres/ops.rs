@@ -1060,10 +1060,10 @@ impl PgStore {
                        COUNT(*) FILTER (WHERE won) AS wins, MAX(ended_at) AS last_game_at
                 FROM (
                     SELECT player0 AS user_id, rated, winner_seat = 0 AS won, ended_at
-                    FROM matches WHERE ended_at >= $1
+                    FROM matches WHERE ended_at >= $1 AND voided_at IS NULL
                     UNION ALL
                     SELECT player1, rated, winner_seat = 1, ended_at
-                    FROM matches WHERE ended_at >= $1
+                    FROM matches WHERE ended_at >= $1 AND voided_at IS NULL
                 ) m GROUP BY user_id
              ) g ON g.user_id = u.id
              LEFT JOIN (

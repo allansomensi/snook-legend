@@ -70,6 +70,51 @@ and one migration (0040); the ratings and how they move are unchanged.
   staff's player pages say the league of the peak (`tier`, one of the
   twelve codes) and whether the games are still `provisional`.
 
+### Security
+
+- A link with a backslash after another site's name
+  (`https://other.example\@snooklegend.app/…`) was taken for the game's own
+  site, lit for everyone and opened without the question, while a browser
+  goes to the other site. A backslash now ends the host as it does in a
+  browser, and no address with one is opened.
+- The "Open this link?" dialog shows the end of a long site name, never
+  only its start (the end says whose site it is).
+- A payment page opens only when the player has just asked for one, and a
+  local game's host can no longer end the saved session of the official
+  server.
+- Desktop notifications on Linux escape the text of other players (some
+  notification daemons read it as markup).
+- Settings taken over from the Microsoft Store build's folder come without
+  a server address or a saved session; guests on a local network can't take
+  the staff's or the game's names; messages from a server are bounded.
+- A country's ranking is answered only for countries there are (it is
+  open before signing in, and codes nobody has went to the database every
+  time), and counts as a query in each connection's allowance.
+- The staff's calendar refuses dates far from any real one, which could
+  keep the server busy walking weeks and months for hours.
+- Style tags no longer hide a site's address from the link rules.
+
+### Fixed
+
+- A league's coins are credited before its achievement is recorded, so a
+  failure in between is settled by the next game or sign-in instead of
+  losing them.
+- The league's ceremony holds the pointer and the keys of what is under
+  it, never freezes when a game starts while it shows, is not repeated
+  after a reconnection, waits for no hidden reward dialog, and is not
+  played for doubles (which have no leagues) nor against an older server.
+- The advanced statistics name the player's own league (division II was
+  shown as I); games the staff annulled no longer count among the most
+  active players; a failed read no longer empties a session's achievements.
+
+### Performance
+
+- The soft lights behind the emblems and the ceremony's background are one
+  gradient each instead of dozens of translucent discs over each other
+  (about six times less blending during the ceremony).
+- Larger index batches for the interface: far fewer draw calls on pages
+  full of rounded shapes.
+
 ## 0.14.3 (protocol 27)
 
 Links in the chats, lit and opened with care. Fixes in the game: a player

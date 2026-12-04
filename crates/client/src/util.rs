@@ -16,7 +16,8 @@ pub fn write_atomically(path: &std::path::Path, data: &[u8]) -> std::io::Result<
 /// Opens `url` in the default browser. Only `https://` addresses are opened
 /// (they come from the server: never run anything else).
 pub fn open_url(url: &str) -> bool {
-    if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c == '"') {
+    let unsafe_char = |c: char| c.is_whitespace() || c.is_control() || c == '"' || c == '\\';
+    if !url.starts_with("https://") || url.chars().any(unsafe_char) {
         return false;
     }
     open_default(url)

@@ -84,6 +84,47 @@ fn submit(vertices: &[Vertex], indices: &[u16]) {
     gl.geometry(vertices, indices);
 }
 
+/// A soft round light: what `layers` discs of opacity `per` each add up
+/// to when their radii go evenly from `outer` in to `inner`, drawn as one
+/// mesh. (A stack of large translucent discs fills the same pixels dozens
+/// of times a frame, which a phone's graphics chip feels; this fills them
+/// once, and has no steps to show as rings.)
+pub fn soft_disc(c: Vec2, outer: f32, inner: f32, layers: u32, per: f32, color: Color) {
+    const SIDES: usize = 56;
+    const RINGS: usize = 8;
+    let per = per.clamp(0.0, 1.0);
+    if layers == 0 || per <= 0.0 || outer <= 0.0 {
+        return;
+    }
+    let inner = inner.clamp(0.0, outer);
+    // `n` discs over each other let `(1 - per)^n` of what is behind through.
+    let lit = |n: f32| Color::new(color.r, color.g, color.b, 1.0 - (1.0 - per).powf(n));
+    BUFFERS.with(|b| {
+        let (vertices, indices, _, _) = &mut *b.borrow_mut();
+        vertices.clear();
+        indices.clear();
+        vertices.push(vertex(c, lit(layers as f32)));
+        for ring in 0..=RINGS {
+            let k = ring as f32 / RINGS as f32;
+            let (r, col) = (inner + (outer - inner) * k, lit(layers as f32 * (1.0 - k)));
+            for side in 0..SIDES {
+                let a = side as f32 / SIDES as f32 * std::f32::consts::TAU;
+                vertices.push(vertex(c + Vec2::from_angle(a) * r, col));
+            }
+        }
+        let at = |ring: usize, side: usize| (1 + ring * SIDES + side % SIDES) as u16;
+        for side in 0..SIDES {
+            indices.extend([0, at(0, side), at(0, side + 1)]);
+            for ring in 0..RINGS {
+                let (a, b) = (at(ring, side), at(ring, side + 1));
+                let (p, q) = (at(ring + 1, side), at(ring + 1, side + 1));
+                indices.extend([a, p, q, a, q, b]);
+            }
+        }
+        submit(vertices, indices);
+    });
+}
+
 /// Fills the convex polygon `pts`, each point's colour from `color`
 /// (already faded by the caller's opacity when wanted).
 pub fn fill_convex(pts: &[Vec2], color: impl Fn(Vec2) -> Color) {

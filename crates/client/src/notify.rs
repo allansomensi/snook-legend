@@ -108,6 +108,9 @@ fn send(text: &str) {
     }
     #[cfg(target_os = "linux")]
     {
+        // Many notification daemons read the body as markup: a player's
+        // message must not become a link or a picture in it.
+        let text = text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
         let _ = std::process::Command::new("notify-send")
             .args([
                 &format!("--app-name={}", snook_legend_proto::GAME_NAME),

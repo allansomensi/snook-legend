@@ -34,6 +34,9 @@ pub struct Connection {
     closed: bool,
 }
 
+/// The largest message taken from a server (bytes).
+const MAX_MESSAGE_BYTES: usize = 8 * 1024 * 1024;
+
 const PING_EVERY: Duration = Duration::from_secs(15);
 /// The server pings back within seconds; silence this long means a dead link.
 const SILENCE_LIMIT: Duration = Duration::from_secs(60);
@@ -154,9 +157,14 @@ async fn run(
     })?;
     // No Nagle delay: small game messages go out at once.
     let _ = stream.set_nodelay(true);
+    // Far above the server's largest message, far below the library's own
+    // limit: a server (a local game's host) can't fill the memory with one.
+    let limits = tungstenite::protocol::WebSocketConfig::default()
+        .max_message_size(Some(MAX_MESSAGE_BYTES))
+        .max_frame_size(Some(MAX_MESSAGE_BYTES));
     let (ws, _) = tokio::time::timeout(
         CONNECT_TIMEOUT,
-        tokio_tungstenite::client_async_tls_with_config(request, stream, None, None),
+        tokio_tungstenite::client_async_tls_with_config(request, stream, Some(limits), None),
     )
     .await
     .map_err(|_| "The server took too long to answer.".to_string())?

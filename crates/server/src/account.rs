@@ -487,33 +487,61 @@ pub async fn league_rewards(server: &Server, user: &User) {
         .map(|rules| user.records.get(*rules).tier())
         .max()
         .unwrap_or(Tier::Rookie);
-    let codes: Vec<&str> =
-        Tier::ALL.iter().filter(|t| **t <= top).filter_map(|t| t.achievement()).collect();
-    if codes.is_empty() {
+    let due: Vec<(Tier, &str)> = Tier::ALL
+        .iter()
+        .filter(|t| **t <= top)
+        .filter_map(|t| t.achievement().map(|code| (*t, code)))
+        .collect();
+    if due.is_empty() {
         return;
     }
-    let t = now();
-    let fresh = match server.store.add_achievements(user.id, &codes, t).await {
-        Ok(fresh) if !fresh.is_empty() => fresh,
-        Ok(_) => return,
-        Err(e) => return tracing::error!("league achievements for {}: {e}", user.username),
+    // What is held already is settled: the usual case costs one read.
+    let held = match server.store.achievements(user.id).await {
+        Ok(held) => held.into_iter().map(|(code, _)| code).collect::<Vec<String>>(),
+        Err(e) => return tracing::error!("league achievements of {}: {e}", user.username),
     };
+    let missing: Vec<(Tier, &str)> =
+        due.into_iter().filter(|(_, code)| !held.iter().any(|h| h == code)).collect();
+    if missing.is_empty() {
+        return;
+    }
+    // The coins first, the achievements after: an achievement is what says
+    // a league is settled, so if anything fails on the way (the database
+    // busy, the server stopped) the next game or sign-in finishes the job,
+    // and the ledger keeps every league's coins single meanwhile.
+    let t = now();
     let mut coins = 0u32;
-    for tier in fresh.iter().filter_map(|code| Tier::of_achievement(code)) {
+    for (tier, _) in &missing {
         let reference = format!("league:{}:{}", user.id, tier.ledger_mark());
         match server.store.credit(user.id, tier.prize() as i64, "league", Some(&reference), t).await
         {
             Ok(true) => coins += tier.prize(),
             Ok(false) => {}
-            Err(e) => tracing::error!("league coins for {}: {e}", user.username),
+            Err(e) => return tracing::error!("league coins for {}: {e}", user.username),
         }
     }
+    let codes: Vec<&str> = missing.iter().map(|(_, code)| *code).collect();
+    let fresh = match server.store.add_achievements(user.id, &codes, t).await {
+        Ok(fresh) => fresh,
+        Err(e) => return tracing::error!("league achievements for {}: {e}", user.username),
+    };
+    if fresh.is_empty() && coins == 0 {
+        return;
+    }
     crate::inbox::achievements(server, user.id, &fresh).await;
-    let all = server.store.achievements(user.id).await.unwrap_or_default();
-    let all: Vec<String> = all.into_iter().map(|(code, _)| code).collect();
     let xp = fresh.iter().map(|c| snook_legend_proto::xp::for_achievement(c)).sum();
+    // The highest league is the one announced (the game shows that one; the
+    // others come with the list, and an older game, which knows none of
+    // them, says a single line instead of one for each).
+    let announced = fresh
+        .iter()
+        .filter_map(|code| Tier::of_achievement(code).map(|tier| (tier, code.clone())))
+        .max_by_key(|(tier, _)| *tier)
+        .map(|(_, code)| code);
+    let mut all = held;
+    all.extend(fresh);
     server.with(|l| {
-        for code in fresh {
+        if let Some(code) = announced {
             l.notify(&user.username, ServerMsg::AchievementUnlocked { code });
         }
         l.set_achievements(&user.username, all);

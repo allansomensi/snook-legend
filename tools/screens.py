@@ -545,8 +545,17 @@ def shoot(job, slot):
             "--frames",
             str(frames),
         ] + args
+        # SCREENS_FPS=1: the frame rate the screen ran at (the game's --fps,
+        # printed every 120 frames), beside the picture as <screen>.fps.txt.
+        # Offscreen there is no vsync: it measures what a frame costs.
+        fps = bool(os.environ.get("SCREENS_FPS"))
+        if fps:
+            cmd.append("--fps")
         r = subprocess.run(cmd, env=env, capture_output=True, timeout=int(os.environ.get("SCREENS_TIMEOUT", "240")))
         ok = dest.exists()
+        if fps:
+            rates = [l.split()[1] for l in r.stdout.decode(errors="replace").splitlines() if l.startswith("fps ")]
+            dest.with_suffix(".fps.txt").write_text(" ".join(rates) + "\n")
         return name, lang, size, ok, (r.stderr.decode(errors="replace")[-400:] if not ok else "")
     except subprocess.TimeoutExpired:
         return name, lang, size, False, "timeout"

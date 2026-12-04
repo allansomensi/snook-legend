@@ -88,12 +88,8 @@ pub fn glow(c: Vec2, size: f32, tier: Tier, strength: f32) {
     } else {
         1.0 + 0.06 * ((get_time() * 1.6) as f32).sin()
     };
-    // Many thin layers: a soft light, not rings.
-    for k in 0..14 {
-        let r = size * (0.64 - 0.026 * k as f32) * breath;
-        let alpha = 0.02 * strength * crate::paint::alpha();
-        draw_poly(c.x, c.y, 48, r, 0.0, Color::new(col.r, col.g, col.b, alpha));
-    }
+    let per = 0.02 * strength * crate::paint::alpha();
+    crate::aa::soft_disc(c, size * 0.64 * breath, size * 0.276 * breath, 14, per, col);
 }
 
 /// How long the end of a game takes to show what it did to the league
@@ -166,7 +162,11 @@ pub fn climb_strip(ui: &Ui, r: Rect, c: &Climbed, age: f32) {
         }
     } else {
         let e = ease_out(k);
-        (now, progress(&c.before) + (progress(&c.after) - progress(&c.before)) * e, None)
+        // (The last provisional game: the bar counted games and now counts
+        // points, so it fills from empty instead of running back.)
+        let from =
+            if c.before.provisional() == c.after.provisional() { progress(&c.before) } else { 0.0 };
+        (now, from + (progress(&c.after) - from) * e, None)
     };
     let color = tier_color(tier);
     // The emblem, landing with a bounce in a new league.

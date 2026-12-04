@@ -124,7 +124,9 @@ fn at(text: &str, i: usize) -> Option<Link> {
         // After the scheme: the host (and a `user@` hiding it), the rest.
         let from = i + scheme.len();
         let end = url_end(text, from);
-        let authority_end = text[from..end].find(['/', '?', '#']).map_or(end, |k| from + k);
+        // (A backslash ends it too: browsers read it as a slash there, so
+        // what follows a `\@` is the path, not the host.)
+        let authority_end = text[from..end].find(['/', '?', '#', '\\']).map_or(end, |k| from + k);
         let authority = &text[from..authority_end];
         let host = authority.rsplit('@').next().unwrap_or("");
         let host = host.split(':').next().unwrap_or("").trim_end_matches('.').to_lowercase();
@@ -290,7 +292,10 @@ pub fn url(link: &str) -> Option<String> {
     } else {
         link
     };
-    if rest.is_empty() || rest.chars().any(|c| c.is_whitespace() || c.is_control() || c == '"') {
+    // (No backslash either: browsers and this module could read where such
+    // an address leads differently.)
+    let unsafe_char = |c: char| c.is_whitespace() || c.is_control() || c == '"' || c == '\\';
+    if rest.is_empty() || rest.chars().any(unsafe_char) {
         return None;
     }
     Some(format!("https://{rest}"))
@@ -417,6 +422,24 @@ mod tests {
         assert_eq!(find("https://SnookLegend.App/x")[0].kind, Kind::Own);
         assert_eq!(find("https://snooklegend.app:443/x")[0].kind, Kind::Own);
         assert_eq!(find("x.bit.ly/a")[0].kind, Kind::Shortener);
+    }
+
+    #[test]
+    fn a_backslash_ends_the_host_as_in_a_browser() {
+        // A browser goes to evil.com here: the game's site is the path.
+        for text in [
+            "https://evil.com\\@snooklegend.app/vip",
+            "https://evil.com\\snooklegend.app",
+            "http://evil.com\\.snooklegend.app/",
+        ] {
+            let l = find(text);
+            assert_eq!(l.len(), 1, "{text}");
+            assert_eq!((l[0].host.as_str(), l[0].kind), ("evil.com", Kind::Other), "{text}");
+            assert_eq!(destination(text), None, "{text}");
+            // And it never opens as written.
+            assert_eq!(url(text), None, "{text}");
+        }
+        assert_eq!(shown("https://evil.com\\@snooklegend.app/vip", false), Vec::<String>::new());
     }
 
     #[test]

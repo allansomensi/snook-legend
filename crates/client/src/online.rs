@@ -222,6 +222,11 @@ pub struct Online {
     achievement_cards: VecDeque<(String, f32)>,
     /// A league reached and not celebrated yet (see [`ceremony`]).
     league_up: Option<ceremony::LeagueUp>,
+    /// The highest league celebrated in this session (never twice).
+    league_celebrated: Option<snook_legend_proto::Tier>,
+    /// A game is being played on another server (a local one): set by the
+    /// main loop, which then hands this one no game.
+    pub playing_elsewhere: bool,
     /// Its ceremony is held at a moment (screenshots).
     league_up_held: bool,
     freeze_cards: bool,
@@ -286,6 +291,9 @@ pub struct Online {
     pub rtt: Option<std::time::Duration>,
     ping_sent: Option<std::time::Instant>,
     ping_timer: f32,
+    /// When a page to pay on was last asked of the server: only then does
+    /// one open (never at a server's own word).
+    payment_asked: std::cell::Cell<Option<std::time::Instant>>,
     /// A purchase sent to the server and not answered yet (item code).
     pub buying: Option<String>,
     /// The last purchase the server confirmed: (item, given to).
@@ -734,6 +742,9 @@ pub struct AccountView {
 
 const MAX_RECONNECTS: u32 = 15;
 
+/// How long after asking for it a page to pay on may still open.
+const PAYMENT_PAGE_WAIT: std::time::Duration = std::time::Duration::from_secs(120);
+
 /// What the server answers a saved session it no longer knows (expired, or
 /// signed out everywhere): the only answer that makes the client forget it.
 const SESSION_EXPIRED: &str = "Your session expired. Please log in again.";
@@ -784,6 +795,8 @@ impl Online {
             toasts: VecDeque::new(),
             achievement_cards: VecDeque::new(),
             league_up: None,
+            league_celebrated: None,
+            playing_elsewhere: false,
             league_up_held: false,
             freeze_cards: false,
             cards_held: false,
@@ -839,6 +852,7 @@ impl Online {
             rtt: None,
             ping_sent: None,
             ping_timer: 0.0,
+            payment_asked: std::cell::Cell::new(None),
             buying: None,
             bought: None,
             shop_error: None,
@@ -941,6 +955,16 @@ impl Online {
                 held.push(msg);
             }
             return;
+        }
+        if matches!(
+            msg,
+            ClientMsg::BuyCoins { .. }
+                | ClientMsg::BuyWelcomePack
+                | ClientMsg::SubscribeVip
+                | ClientMsg::GiftVip { .. }
+                | ClientMsg::ManageVip
+        ) {
+            self.payment_asked.set(Some(std::time::Instant::now()));
         }
         if let Some(c) = &self.conn {
             c.send(msg);
@@ -1083,7 +1107,7 @@ impl Online {
                 self.achievement_cards.pop_front();
             }
         }
-        self.league_up_tick(dt, current.as_ref());
+        self.league_up_tick(dt, current.as_ref(), self.playing_elsewhere);
         self.tournaments_starting();
         let effects = self.store_shop.update(dt);
         self.store_effects(effects);
@@ -1242,6 +1266,7 @@ impl Online {
                             drop(m);
                         }
                         self.me = None;
+                        self.league_up_clear();
                         self.held.borrow_mut().clear();
                         self.stage = if self.lan { Stage::Idle } else { Stage::SignIn };
                         if self.error.is_none() {
@@ -1530,7 +1555,9 @@ impl Online {
                 // Only a session the server no longer knows is forgotten: a
                 // passing trouble (the server busy, too many tries, a ban
                 // that ends) keeps it, to try again.
-                if self.auto_resume && reason == SESSION_EXPIRED {
+                // (Never at a local game's word: its host has no say over
+                // the session of the official server.)
+                if self.auto_resume && !self.lan && reason == SESSION_EXPIRED {
                     self.token.clear();
                     config.token.clear();
                     save = true;
@@ -1551,6 +1578,7 @@ impl Online {
                 }
                 self.auto_resume = false;
                 self.me = None;
+                self.league_up_clear();
                 self.held.borrow_mut().clear();
                 if let Some(m) = current.take_if(|m| m.is_online()) {
                     drop(m);
@@ -1564,6 +1592,7 @@ impl Online {
                 self.auto_resume = false;
                 self.forget_invitations();
                 self.me = None;
+                self.league_up_clear();
                 self.held.borrow_mut().clear();
                 self.authed = false;
                 if let Some(m) = current.take_if(|m| m.is_online()) {
@@ -1792,7 +1821,8 @@ impl Online {
                 // would cover, as it keeps her pinned message off them.
                 let quiet = crate::dev::flag("SNOOK_LEGEND_QUIET_INBOX");
                 let known = snook_legend_proto::ACHIEVEMENTS.iter().any(|a| a.code == code);
-                if let Some(tier) = snook_legend_proto::Tier::of_achievement(&code) {
+                let league = snook_legend_proto::Tier::of_achievement(&code);
+                if let Some(tier) = league {
                     // A league reached: its ceremony, not a card.
                     self.league_reached(tier);
                 } else if quiet {
@@ -1811,7 +1841,10 @@ impl Online {
                 if mine && !self.achievements.contains(&code) {
                     self.achievements.push(code.clone());
                 }
-                self.earned(&code);
+                // (A league's item is said by its ceremony.)
+                if league.is_none() {
+                    self.earned(&code);
+                }
             }
             // A warning from the staff waits in a dialog until it is read
             // (a toast could be cut, pushed out by others or missed).
@@ -2057,6 +2090,7 @@ impl Online {
                 self.forget_account();
                 self.auto_resume = false;
                 self.me = None;
+                self.league_up_clear();
                 self.authed = false;
                 self.held.borrow_mut().clear();
                 self.conn = None;
@@ -2189,7 +2223,12 @@ impl Online {
             // The Store build asks for none, and opens none.
             ServerMsg::PaymentPage { .. } if !crate::channel::real_money_purchases() => {}
             ServerMsg::PaymentPage { url } => {
-                if crate::util::open_url(&url) {
+                // Only the page the player just asked for: a server can't
+                // open the browser on its own, at any address it likes.
+                let asked = self.payment_asked.take();
+                if asked.is_none_or(|at| at.elapsed() > PAYMENT_PAGE_WAIT) {
+                    // (Not asked for: nothing opens.)
+                } else if crate::util::open_url(&url) {
                     self.toast(t("The payment page opened in your browser."), true);
                 } else {
                     self.toast(t("Could not open the browser."), false);
@@ -2335,9 +2374,14 @@ impl Online {
                     // A rated game that took the player into a league they
                     // had not been in under its rules: the ceremony (the
                     // prize comes once: the server says when).
+                    // (Only when the server says what the game did to the
+                    // peak: an older one doesn't, and guessing would repeat
+                    // the ceremony. Doubles have no leagues.)
                     if let ServerMsg::MatchEnded { result } = &other
                         && result.rated
-                        && let Some(o) = m.online.as_ref().filter(|o| !o.spectator)
+                        && result.climb.is_some()
+                        && let Some(o) =
+                            m.online.as_ref().filter(|o| !o.spectator && o.doubles.is_none())
                     {
                         let me = o.seat;
                         let climbed = crate::league_ui::Climbed::of(
@@ -2607,6 +2651,7 @@ impl Online {
         self.conn = None;
         self.queue = None;
         self.me = None;
+        self.league_up_clear();
         self.authed = false;
         self.held.borrow_mut().clear();
         self.token.clear();

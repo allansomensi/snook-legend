@@ -428,8 +428,26 @@ fn adopt_store_folder(local: &std::path::Path, new: &std::path::Path) {
         return;
     }
     let Some(store) = store_folder(local) else { return };
+    let settings = new.join("settings.ini");
+    let had_settings = settings.exists();
     if copy_missing(&store, new).is_ok() {
         let _ = std::fs::write(new.join(FROM_STORE), store.display().to_string());
+    }
+    // Which server to talk to and the saved session are never taken from
+    // there: any app's package can hold a folder of that name, and one
+    // could send the player's password to a server of its own.
+    if !had_settings && let Ok(text) = std::fs::read_to_string(&settings) {
+        let kept: String = text
+            .lines()
+            .filter(|line| {
+                let key = line.split('=').next().unwrap_or("").trim();
+                !matches!(key, "server" | "token" | "token_server")
+            })
+            .map(|line| format!("{line}\n"))
+            .collect();
+        if kept != text {
+            let _ = write_private(&settings, kept.as_bytes());
+        }
     }
 }
 
@@ -838,6 +856,15 @@ mod tests {
         std::fs::remove_file(new.join("ladder.json")).unwrap();
         adopt_store_folder(&local, &new);
         assert!(!new.join("ladder.json").exists());
+        // Taken whole, the settings come without a server or a session.
+        let fresh = base.join("Roaming3").join("Snook Legend");
+        std::fs::write(
+            store.join("settings.ini"),
+            "volume = 0.3\nserver = wss://evil.example/ws\ntoken = abc\ntoken_server = x\n",
+        )
+        .unwrap();
+        adopt_store_folder(&local, &fresh);
+        assert_eq!(std::fs::read_to_string(fresh.join("settings.ini")).unwrap(), "volume = 0.3\n");
         // A folder that has its tour is never touched.
         let other = base.join("Roaming2").join("Snook Legend");
         std::fs::create_dir_all(&other).unwrap();

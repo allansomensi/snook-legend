@@ -123,6 +123,23 @@ pub fn draw(ui: &mut Ui, held: Option<Held>) {
     }
 }
 
+/// `host` as the dialog shows it: one too long loses its start, never its
+/// end (the end says whose site it is: `accounts.google.com.….evil.io`
+/// must not read as Google's).
+fn host_end(ui: &Ui, host: &str, width: f32, size: f32) -> String {
+    if ui.text_size(host, size, true).x <= width {
+        return host.to_string();
+    }
+    let mut from = 0;
+    loop {
+        from += host[from..].chars().next().map_or(1, char::len_utf8);
+        let cut = format!("…{}", &host[from.min(host.len())..]);
+        if from >= host.len() || ui.text_size(&cut, size, true).x <= width {
+            return cut;
+        }
+    }
+}
+
 /// The dialog: where the link leads (its site, the whole address), and
 /// Copy, Cancel and Open. Whether it stays up.
 fn question(ui: &mut Ui, a: &mut Asking) -> bool {
@@ -162,7 +179,7 @@ fn question(ui: &mut Ui, a: &mut Asking) -> bool {
     let mut y = r.y + 24.0;
     ui.text_centered(t("Open this link?"), cx, y, 19.0, ui::GOLD, true);
     y += 24.0 + 14.0;
-    let host = ui.ellipsize(&a.host, room, 17.0);
+    let host = host_end(ui, &a.host, room, 17.0);
     ui.text_centered(&host, cx, y, 17.0, ui::CREAM, true);
     y += 24.0 + 6.0;
     for line in &address {

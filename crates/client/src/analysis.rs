@@ -103,8 +103,10 @@ fn page(ui: &mut Ui, a: &ShotAnalysis, s: &AdvancedStats, area: Rect, heat: &mut
         &[("pct", &pots.rate().to_string()), ("n", &pots.attempts.to_string()), ("games", &games)],
     );
     let league = share(s.league.overall).map(|v| {
-        let tier =
-            s.tier.map_or_else(|| t("Rookie").to_string(), |tier| t(tier.name()).to_string());
+        let tier = s
+            .reached
+            .or(s.tier)
+            .map_or_else(|| t("Rookie").to_string(), |l| t(l.name()).to_string());
         tw(
             "Your league: {pct}% ({tier}, {n} players)",
             &[("pct", &((v * 100.0).round() as i32)), ("tier", &tier), ("n", &s.league_players)],

@@ -1333,6 +1333,13 @@ impl Ui {
     /// Text centred on `cx`; inside a panel it stays within the panel.
     /// Text as it is, wherever it is: not kept inside the panel under it
     /// (what covers the whole screen, over the panels, is written with it).
+    /// Forgets the panels drawn so far in this frame: what is drawn next
+    /// lies over them all (a full-screen layer), and its texts are not cut
+    /// to fit the panel that happens to be under them.
+    pub fn forget_panels(&mut self) {
+        self.panels.get_mut().clear();
+    }
+
     pub fn text_over(&self, text: &str, x: f32, y: f32, size: f32, color: Color, bold: bool) {
         self.draw_text_raw(text, x, y, size, color, bold);
     }

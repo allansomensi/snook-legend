@@ -803,6 +803,9 @@ async fn export(
 
 use futures_util::StreamExt;
 
+/// How far ahead of now the calendar may be asked for (seconds).
+const CALENDAR_AHEAD: i64 = 3660 * 86_400;
+
 async fn calendar(
     State(server): State<Arc<Server>>,
     headers: HeaderMap,
@@ -815,6 +818,11 @@ async fn calendar(
     // (Saturating: any number may come in the query.)
     if to <= from || to.saturating_sub(from) > 400 * 86_400 {
         return Err(bad("Ask for 400 days at most, from before to."));
+    }
+    // Dates of this age only: the calendar walks the weeks and months of
+    // the range, and one far from any real date would never end.
+    if from < 0 || to > t.saturating_add(CALENDAR_AHEAD) {
+        return Err(bad("Ask for dates between 1970 and ten years from now."));
     }
     Ok(Json(analytics::calendar(&server, from, to).await?))
 }

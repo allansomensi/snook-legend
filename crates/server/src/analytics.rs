@@ -619,9 +619,13 @@ pub async fn calendar(server: &Server, from: i64, to: i64) -> StoreResult<Value>
     }
     // VIP's item of each month.
     let first = date(from);
-    let (mut y, mut m): (i64, i64) =
-        (first[..4].parse().unwrap_or(1970), first[5..7].parse().unwrap_or(1));
-    loop {
+    let mut parts = first.split('-').map(|p| p.parse::<i64>().ok());
+    let (mut y, mut m) = match (parts.next().flatten(), parts.next().flatten()) {
+        (Some(y), Some(m)) if (1..=12).contains(&m) => (y, m),
+        _ => (1970, 1),
+    };
+    // (Bounded whatever the dates: the range is 400 days at most.)
+    for _ in 0..24 {
         let start = month_start(y, m);
         if start >= to {
             break;

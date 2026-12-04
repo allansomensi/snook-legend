@@ -276,10 +276,14 @@ fn window_conf() -> macroquad::conf::Conf {
         miniquad_conf: window,
         update_on: None,
         default_filter_mode: FilterMode::Linear,
-        // macroquad's defaults: large per-draw-call buffers cost a lot of
-        // video memory and upset some drivers (big meshes are split instead).
+        // macroquad's default for the vertices: large per-draw-call buffers
+        // cost a lot of video memory and upset some drivers (big meshes are
+        // split instead). More room for the indices, which are small: the
+        // interface's rounded shapes use four or five for every vertex, and
+        // at the default a batch was cut after two panels, its vertex
+        // buffer nine tenths empty.
         draw_call_vertex_capacity: 10_000,
-        draw_call_index_capacity: 5_000,
+        draw_call_index_capacity: 20_000,
     }
 }
 
@@ -643,6 +647,13 @@ async fn game() {
         });
         ui.keyboard_nav(current.is_none() || hud.paused || table_dialog);
         ui.begin();
+        league_art::new_frame();
+        // A league's ceremony is over everything: what is under it gets
+        // neither the pointer nor the keys.
+        let under_league = online.league_up_showing().then(|| {
+            ui.focus = Some(GIFT_DIALOG_FOCUS);
+            ui.suspend_input()
+        });
         // The chat's dialog (drawn near the end, over any screen or game)
         // holds the keyboard too: no Esc, Space or arrow reaches the game,
         // the HUD or the screen under it. It gets it back to draw itself.
@@ -689,6 +700,7 @@ async fn game() {
         let was_online_match = online_match;
         {
             let mut none = None;
+            online.playing_elsewhere = online_match && match_from_lan;
             let global_slot = if online_match && match_from_lan { &mut none } else { &mut current };
             if online.update(dt, global_slot, &mut config) {
                 config.save();
@@ -2430,8 +2442,10 @@ async fn game() {
         {
             config.save();
         }
-        // Presents from friends, one after another (never over a game).
+        // Presents from friends, one after another (never over a game, and
+        // after a league's ceremony).
         if current.is_none()
+            && !online.league_up_due()
             && !settings_open
             && !staff_up
             && waiting.is_none()
@@ -2605,6 +2619,12 @@ async fn game() {
             }
         }
         // A new league: its ceremony, over whatever is up.
+        if let Some(saved) = under_league {
+            ui.resume_input(saved);
+            if ui.focus == Some(GIFT_DIALOG_FOCUS) {
+                ui.focus = None;
+            }
+        }
         ui.page(ui::PAGE_HEIGHT, |ui| online.draw_league_up(ui));
         online.draw_toasts(&ui, toast_bottom);
         if let Some(l) = &mut lan {

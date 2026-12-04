@@ -913,6 +913,8 @@ impl ProfileScreen {
         self.trophies_first.reset();
         self.numbers_scroll.reset();
         self.achievements_scroll.reset();
+        self.journey_scroll.reset();
+        self.journey_placed = None;
         self.trophies_open = None;
         // Development aid (screenshots): SNOOK_LEGEND_DETAIL=achievement:<code>
         // or reaction:<code> opens that card.

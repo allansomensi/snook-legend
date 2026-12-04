@@ -174,7 +174,10 @@ fn avatar(ui: &mut Ui, m: &Match, seat: usize, r: Rect, active: bool) {
     }
     // The name, under the picture.
     let color = match &m.online {
-        Some(o) => crate::ui::name_color_of(o.admins[seat], o.ratings[seat]),
+        Some(o) if o.admins[seat] => crate::ui::ADMIN_RED,
+        // (The league's, as everywhere: of the highest rating they had.)
+        Some(o) if o.doubles.is_none() => crate::ui::tier_color(o.standings[seat].tier()),
+        Some(o) => crate::ui::name_color_of(false, o.ratings[seat]),
         None if active => GOLD,
         None => CREAM,
     };

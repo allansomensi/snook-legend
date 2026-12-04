@@ -43,7 +43,7 @@ enum Slot {
 thread_local! {
     static CACHE: RefCell<HashMap<(Tier, bool, u32), Slot>> = RefCell::new(HashMap::new());
     /// The frame's time and how many were rendered in it.
-    static BUDGET: Cell<(f64, u32)> = const { Cell::new((0.0, 0)) };
+    static BUDGET: Cell<u32> = const { Cell::new(0) };
 }
 
 fn step_for(size: f32) -> u32 {
@@ -98,11 +98,14 @@ fn upload(rgba: &[u8], step: u32) -> Texture2D {
 
 /// Whether one more picture may be rendered in this frame.
 fn within_budget() -> bool {
-    let now = get_time();
-    let (at, n) = BUDGET.get();
-    let n = if at == now { n } else { 0 };
-    BUDGET.set((now, n + 1));
+    let n = BUDGET.get();
+    BUDGET.set(n + 1);
     n < PER_FRAME
+}
+
+/// A new frame begins: its budget of pictures is whole again.
+pub fn new_frame() {
+    BUDGET.set(0);
 }
 
 /// The picture of `tier` at `step` pixels, or the best one there is while

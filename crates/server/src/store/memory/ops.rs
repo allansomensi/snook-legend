@@ -709,7 +709,11 @@ impl MemoryStore {
         let s = self.lock();
         // account -> (games, rated, wins, the last one's end)
         let mut games: HashMap<i64, (i64, i64, i64, i64)> = HashMap::new();
-        for m in s.matches.iter().filter(|m| m.ended_at >= period.since) {
+        // (Games the staff annulled count for nothing.)
+        let counted = s.matches.iter().enumerate().filter(|(k, m)| {
+            m.ended_at >= period.since && !s.moderation.voided.contains_key(&(*k as i64 + 1))
+        });
+        for (_, m) in counted {
             for (seat, id) in m.players.iter().enumerate() {
                 let g = games.entry(*id).or_default();
                 g.0 += 1;

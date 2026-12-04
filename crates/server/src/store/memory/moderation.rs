@@ -21,7 +21,7 @@ pub(super) struct State {
     /// (adjustment, staff), oldest first.
     adjustments: Vec<(RatingAdjustment, i64)>,
     /// match id -> called off at
-    voided: HashMap<i64, i64>,
+    pub(super) voided: HashMap<i64, i64>,
     /// room -> shot times
     shot_times: HashMap<i64, Vec<Option<u32>>>,
 }

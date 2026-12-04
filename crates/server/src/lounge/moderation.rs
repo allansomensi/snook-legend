@@ -41,7 +41,11 @@ pub fn link_refusal(user: &crate::store::User, text: &str, others: bool) -> Opti
     if user.role.is_staff() {
         return None;
     }
-    let (host, shortened) = snook_legend_proto::links::refused(text, others)?;
+    // As written, and as it reads once its style tags are gone (a VIP's
+    // empty `[blue][/blue]` in the middle of an address would hide it).
+    use snook_legend_proto::chat_style::{Styles, plain};
+    let (host, shortened) = snook_legend_proto::links::refused(text, others)
+        .or_else(|| snook_legend_proto::links::refused(&plain(text, Styles::Vip), others))?;
     Some(TextRefusal::Link { host, shortened })
 }
 

@@ -75,6 +75,16 @@ impl Online {
         if crate::dev::flag("SNOOK_LEGEND_QUIET_INBOX") {
             return;
         }
+        // Once each: a league already celebrated in this session (the game's
+        // end told again after the connection came back, a late word of a
+        // lower league) is not celebrated again. Its prize still shows on
+        // the ceremony that is up.
+        if self.league_celebrated.is_some_and(|done| tier <= done)
+            && !self.league_up.as_ref().is_some_and(|up| up.tier == tier)
+        {
+            return;
+        }
+        self.league_celebrated = self.league_celebrated.max(Some(tier));
         crate::league_art::prepare(tier, 300.0);
         match &mut self.league_up {
             // Not shown yet: the highest league, and its prize when the
@@ -86,7 +96,12 @@ impl Online {
                     up.prize |= prize;
                 }
             }
-            Some(_) => {}
+            // Showing: the prize of the league it shows may still come.
+            Some(up) => {
+                if tier == up.tier {
+                    up.prize |= prize;
+                }
+            }
             None => {
                 self.league_up =
                     Some(LeagueUp { tier, coins: 0, prize, wait: 0.0, age: 0.0, out: None });
@@ -117,7 +132,27 @@ impl Online {
         self.league_up_held = true;
     }
 
-    pub(super) fn league_up_tick(&mut self, dt: f32, current: Option<&Match>) {
+    /// Whether the ceremony is on the screen (it holds the pointer and the
+    /// keys of everything under it).
+    pub fn league_up_showing(&self) -> bool {
+        self.league_up.as_ref().is_some_and(|up| up.age > 0.0)
+    }
+
+    /// Whether a ceremony waits or shows (other dialogs wait for it).
+    pub fn league_up_due(&self) -> bool {
+        self.league_up.is_some()
+    }
+
+    /// Signed out: nothing of the account's stays for the next one.
+    pub(super) fn league_up_clear(&mut self) {
+        self.league_up = None;
+        self.league_up_held = false;
+        self.league_celebrated = None;
+    }
+
+    /// `playing`: a game is being played (on any server), over which the
+    /// ceremony never starts.
+    pub(super) fn league_up_tick(&mut self, dt: f32, current: Option<&Match>, playing: bool) {
         let held = self.league_up_held;
         let Some(up) = &mut self.league_up else { return };
         if let Some(out) = &mut up.out {
@@ -129,7 +164,10 @@ impl Online {
         }
         // Never over a game being played: at its end, once the result's
         // bar has got to the new league.
-        if current.is_some_and(|m| !matches!(m.phase, Phase::GameOver)) {
+        // (One that is up already goes on: frozen there, it could not be
+        // closed.)
+        let in_play = playing || current.is_some_and(|m| !matches!(m.phase, Phase::GameOver));
+        if up.age <= 0.0 && in_play {
             return;
         }
         let delay = if current.is_some() { crate::league_ui::CLIMB_SECS * 0.72 } else { 0.5 };
@@ -152,6 +190,7 @@ impl Online {
             return false;
         }
         let (tier, coins, age, prize) = (up.tier, up.coins, up.age, up.prize);
+        let up_out_none = up.out.is_none();
         let still = crate::ui::motion::reduced();
         // (Without motion: as it is once everything is in.)
         let age_in = if still { age.max(READY + 1.0) } else { age };
@@ -168,10 +207,7 @@ impl Online {
         draw_rectangle(0.0, 0.0, sw, sh, Color::new(0.015, 0.01, 0.008, 0.9 * a));
         let size = (sh * 0.42).clamp(150.0, 320.0).min(sw * 0.6);
         let c = vec2(sw / 2.0, sh * 0.41);
-        for k in 0..30 {
-            let r = size * (2.0 - 0.06 * k as f32);
-            disc(c, r, Color::new(color.r, color.g, color.b, 0.0075 * a));
-        }
+        crate::aa::soft_disc(c, size * 2.0, size * 0.2, 30, 0.0075 * a, color);
         // Rays turning behind the emblem.
         let rays = smooth(LAND - 0.1, LAND + 0.5, age_in);
         if rays > 0.0 {
@@ -189,11 +225,8 @@ impl Online {
                 draw_triangle(c, p, q, Color::new(color.r, color.g, color.b, lit * rays * a));
             }
             // The middle stays dark enough for the emblem to stand out.
-            // (Thin layers: steps too small to show as rings.)
-            for k in 0..36 {
-                let r = size * (0.8 - 0.013 * k as f32);
-                disc(c, r, Color::new(0.02, 0.012, 0.008, 0.0225 * a));
-            }
+            let dark = Color::new(0.02, 0.012, 0.008, 1.0);
+            crate::aa::soft_disc(c, size * 0.8, size * 0.332, 36, 0.0225 * a, dark);
         }
         // The ring the landing sends out.
         let ring = (age_in - LAND) / 0.7;
@@ -332,7 +365,9 @@ impl Online {
             let breath = if still { 0.5 } else { 0.5 + 0.5 * (age * 2.6).sin() };
             let halo = Rect::new(b.x - 6.0, b.y - 6.0, b.w + 12.0, b.h + 12.0);
             crate::ui::rrect(halo, 14.0, Color::new(0.3, 0.9, 0.5, 0.06 + 0.07 * breath));
-            if age >= READY {
+            // (Its label over whatever panel is under the ceremony.)
+            ui.forget_panels();
+            if age_in >= READY && up_out_none {
                 close =
                     ui.primary_button(b, t("Continue")) || ui.enter() || crate::ui::esc_pressed();
             } else {

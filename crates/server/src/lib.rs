@@ -335,6 +335,10 @@ const IDLE_TIMEOUT: Duration = Duration::from_secs(75);
 /// Room for the longest message: a whole game sent to claim the ladder's
 /// reward (a few hundred strokes).
 const MAX_MESSAGE_BYTES: usize = 128 * 1024;
+/// How long a country's ranking is served before it is read again.
+const COUNTRY_BOARD_AGE: Duration = Duration::from_secs(30);
+/// How many countries' rankings are kept (every country, in every rules).
+const COUNTRY_BOARDS: usize = 1024;
 const OUTGOING_QUEUE: usize = 512;
 /// A message the client doesn't take in this long ends the connection.
 const SEND_TIMEOUT: Duration = Duration::from_secs(15);
@@ -522,14 +526,17 @@ impl Server {
         if country.is_empty() {
             return self.leaderboard(rules).await;
         }
-        if country.len() != 2 || !country.bytes().all(|b| b.is_ascii_alphabetic()) {
+        // Only the countries there are: every one of them fits in the cache,
+        // so asking for codes nobody has (this is answered before signing
+        // in) can't send query after query to the database.
+        if snook_legend_proto::country_index(country).is_none() {
             return Vec::new();
         }
         let key = (rules, country.to_ascii_uppercase());
         {
             let cache = self.country_boards.lock().unwrap_or_else(|e| e.into_inner());
             if let Some((at, list)) = cache.get(&key)
-                && at.elapsed() < Duration::from_secs(15)
+                && at.elapsed() < COUNTRY_BOARD_AGE
             {
                 return list.clone();
             }
@@ -537,11 +544,11 @@ impl Server {
         match self.store.country_leaderboard(rules, &key.1, 100, now()).await {
             Ok(list) => {
                 let mut cache = self.country_boards.lock().unwrap_or_else(|e| e.into_inner());
-                // Kept small: the stale ones go first.
-                if cache.len() >= 64 {
-                    cache.retain(|_, (at, _)| at.elapsed() < Duration::from_secs(15));
+                // Bounded all the same: the stale ones go first.
+                if cache.len() >= COUNTRY_BOARDS {
+                    cache.retain(|_, (at, _)| at.elapsed() < COUNTRY_BOARD_AGE);
                 }
-                if cache.len() < 64 {
+                if cache.len() < COUNTRY_BOARDS {
                     cache.insert(key, (Instant::now(), list.clone()));
                 }
                 list
@@ -606,15 +613,19 @@ impl Server {
     pub async fn award_achievement(&self, user: &User, code: &str) {
         match self.store.add_achievements(user.id, &[code], now()).await {
             Ok(new) => {
-                let all = self.store.achievements(user.id).await.unwrap_or_default();
-                let codes: Vec<String> = all.into_iter().map(|(code, _)| code).collect();
+                // (A read that fails leaves the session's list as it is.)
+                let all = self.store.achievements(user.id).await.ok();
+                let codes: Option<Vec<String>> =
+                    all.map(|all| all.into_iter().map(|(code, _)| code).collect());
                 let xp = new.iter().map(|c| snook_legend_proto::xp::for_achievement(c)).sum();
                 inbox::achievements(self, user.id, &new).await;
                 self.with(|l| {
                     for code in new {
                         l.notify(&user.username, ServerMsg::AchievementUnlocked { code });
                     }
-                    l.set_achievements(&user.username, codes);
+                    if let Some(codes) = codes {
+                        l.set_achievements(&user.username, codes);
+                    }
                 });
                 account::award_xp(self, user, xp).await;
             }
@@ -634,15 +645,19 @@ impl Server {
         let earned: Vec<&str> = stats.earned().collect();
         match self.store.add_achievements(user.id, &earned, now()).await {
             Ok(new) => {
-                let all = self.store.achievements(user.id).await.unwrap_or_default();
-                let codes: Vec<String> = all.into_iter().map(|(code, _)| code).collect();
+                // (A read that fails leaves the session's list as it is.)
+                let all = self.store.achievements(user.id).await.ok();
+                let codes: Option<Vec<String>> =
+                    all.map(|all| all.into_iter().map(|(code, _)| code).collect());
                 let xp = new.iter().map(|c| snook_legend_proto::xp::for_achievement(c)).sum();
                 inbox::achievements(self, user.id, &new).await;
                 self.with(|l| {
                     for code in new {
                         l.notify(&user.username, ServerMsg::AchievementUnlocked { code });
                     }
-                    l.set_achievements(&user.username, codes);
+                    if let Some(codes) = codes {
+                        l.set_achievements(&user.username, codes);
+                    }
                 });
                 account::award_xp(self, user, xp).await;
             }
@@ -1374,6 +1389,10 @@ async fn authenticate(server: &Arc<Server>, msg: ClientMsg, ip: &str) -> Auth {
             let name = name.trim().to_string();
             if !valid_username(&name) {
                 return fail("Names have 3–16 letters, digits or underscores.");
+            }
+            // (No guest passes for the staff or the game itself.)
+            if server.is_reserved_name(&name) {
+                return fail("That username is taken.");
             }
             if server.with(|l| l.is_online(&name)) {
                 return fail("Someone with that name is already here.");
@@ -2202,6 +2221,7 @@ fn is_query_msg(msg: &ClientMsg) -> bool {
     matches!(
         msg,
         ClientMsg::Profile { .. }
+            | ClientMsg::Leaderboard { .. }
             | ClientMsg::Spectate { .. }
             | ClientMsg::SetCountry { .. }
             | ClientMsg::SetAvatar { .. }

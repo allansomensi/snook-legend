@@ -649,7 +649,15 @@ async fn the_analytics_and_exports_read_the_economy() {
     assert!(s.server.store.audit_log(5).await.unwrap().iter().any(|a| a.action == "export"));
     // Any number in the query is refused or answered, never a sum that
     // overflows.
-    for query in [format!("?from={}", i64::MAX), format!("?from={}&to=0", i64::MIN)] {
+    // Nor dates so far away that walking their weeks and months would
+    // never end.
+    for query in [
+        format!("?from={}", i64::MAX),
+        format!("?from={}&to=0", i64::MIN),
+        format!("?from={}&to={}", i64::MAX - 10, i64::MAX),
+        "?from=400000000000000000&to=400000000000086400".to_string(),
+        "?from=-86400&to=0".to_string(),
+    ] {
         let path = format!("/admin/api/calendar{query}");
         let (code, v) = request(&s.host, "GET", &path, &moderator, "").await;
         assert_eq!(code, 400, "{query}: {v}");

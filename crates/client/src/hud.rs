@@ -1002,7 +1002,13 @@ impl Hud {
             let me = o.seat;
             // A rated game: what it did to the player's league, under the
             // rating (the panel grows for it).
-            let climbed = o.result.as_ref().filter(|res| res.rated && !o.spectator).map(|res| {
+            // (Not for doubles, which have no leagues, nor for a game by
+            // correspondence the server said nothing of: its numbers here
+            // are those of when the table was opened.)
+            let leagues = !o.spectator
+                && o.doubles.is_none()
+                && (o.corr.is_none() || o.result.as_ref().is_some_and(|r| r.climb.is_some()));
+            let climbed = o.result.as_ref().filter(|res| res.rated && leagues).map(|res| {
                 crate::league_ui::Climbed::of(
                     res.new_ratings[me],
                     res.rating_delta[me],

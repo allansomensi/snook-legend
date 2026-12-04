@@ -113,6 +113,15 @@ pub async fn league_players(server: &Server) -> snook_legend_proto::PerRules<Vec
     {
         return counts.clone();
     }
+    // One reader at a time: the others wait for what it finds instead of
+    // all counting the same players when the cache runs out.
+    static READING: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+    let _reading = READING.lock().await;
+    if let Some((at, counts)) = &*cache.lock().unwrap_or_else(|e| e.into_inner())
+        && at.elapsed() < COUNTS_KEPT
+    {
+        return counts.clone();
+    }
     let mut counts = snook_legend_proto::PerRules::<Vec<u32>>::default();
     for rules in Rules::ALL {
         match server.store.league_counts(rules, now()).await {

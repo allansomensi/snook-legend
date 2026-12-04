@@ -1,5 +1,75 @@
 # Changelog
 
+## Not released yet
+
+Leagues that are kept for good: twelve of them, by the highest rating a
+player ever had, each with its emblem, a prize the first time it is reached
+and a ceremony. The end of a rated game shows what it did to the league,
+the lounge is built around the player, and the profile has the road of the
+leagues. What a level brings is now a surprise. For the staff: every
+platform an account has played on, and the most active players. The same
+protocol (27: the new fields are left out for games that don't know them)
+and one migration (0040); the ratings and how they move are unchanged.
+
+### Leagues
+- **Twelve leagues, never lost**: Rookie (1200), Amateur I (1250) and II
+  (1400), Skilled I (1500) and II (1650), Professional I (1800) and II
+  (1950), Master I (2100) and II (2300), Grandmaster I (2500) and II
+  (2750), Legend (3000). A player's league is the one of the highest
+  rating they ever had under those rules: a rating that falls keeps its
+  league. Each of the rules has its own.
+- **Ten provisional games**: in the first ten rated games under a rules
+  the league goes no higher than Amateur II; the tenth shows the league
+  the rating was worth.
+- **A prize for each, once**: reaching a league (under either of the
+  rules) brings its coins (50 to 5000) and its own item, never sold: a
+  frame, a cloth or a cue with the league's emblem. Accounts that were
+  already there get them the first time they sign in. The old rating
+  medals are no longer won; who has them keeps them, and what they
+  brought.
+- **An emblem for each league**, drawn for the game: in the lounge, on
+  the main menu, in the ranking, on the profile, before a game and at its
+  end.
+- **The end of a rated game**: under the rating, the league's bar fills
+  from where the rating was to where it is ("38 to Skilled I", a new best
+  rating, the provisional games played), with a rising scale; into the
+  new league when one was reached.
+- **A new league has its ceremony**: the screen dims, the emblem lands
+  among rays and confetti with a fanfare, with the coins and the item it
+  brought. It waits for the game's end, and several leagues reached at
+  once are one ceremony, the highest's.
+- **The road of the leagues** (the profile's Leagues tab, which was
+  "Leagues and levels"): the twelve from the top down, the player at
+  their place, the leagues ahead dimmed, how many players are in each
+  now, where each starts and what it brings; "Nobody has got here yet"
+  on Legend while it is empty.
+- **In the 27 languages**; in Portuguese the ranking's column is "Liga".
+
+### The lounge and the menus
+- **The lounge around the player**: a card with their emblem, name,
+  rating and the way to the next league, over Play now and the rated
+  switch. The lists are lighter: flat rows, tabs without boxes, each
+  player's level on the corner of their picture, their league written
+  under the name.
+- **The main menu's card** shows the league's emblem; its only bar is the
+  level's.
+- **What a level brings is a surprise**: the game no longer says what the
+  next levels give or how many there are; the level medals are hidden
+  like secrets until they are won.
+
+### For the staff
+- **Every platform of an account**: the system and the way of installing
+  of each game an account signed in with, with the version, the first and
+  the latest time and how many times (migration 0040), on the player's
+  page and in the analytics
+  (`GET /admin/api/analytics/platforms/players`).
+- **The most active players** of the last 7, 30 or 90 days: games, rated
+  games, wins, days active, hours online (7 days) and platforms
+  (`GET /admin/api/analytics/active`).
+- **The leagues in the APIs**: the public profile and ranking and the
+  staff's player pages say the league of the peak (`tier`, one of the
+  twelve codes) and whether the games are still `provisional`.
+
 ## 0.14.3 (protocol 27)
 
 Links in the chats, lit and opened with care. Fixes in the game: a player

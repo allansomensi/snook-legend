@@ -527,8 +527,8 @@ left — answers 404 `{"error": "not found"}`.
  "role": "player", "created_at": 1700000000, "last_seen_days": 2, "level": 23,
  "frame": "frame_gold", "cue": "cue_dragon", "cue_rarity": "legendary",
  "ratings": [
-   {"rules": "brazilian", "rating": 1650, "peak": 1702, "tier": "master", "games": 120, "wins": 70, "rank": 12},
-   {"rules": "official", "rating": 1200, "peak": 1200, "tier": "rookie", "games": 0, "wins": 0, "rank": null}],
+   {"rules": "brazilian", "rating": 1650, "peak": 1702, "tier": "skilled_2", "provisional": false, "games": 120, "wins": 70, "rank": 12},
+   {"rules": "official", "rating": 1200, "peak": 1200, "tier": "rookie", "provisional": true, "games": 0, "wins": 0, "rank": null}],
  "achievements": [{"code": "golden_break", "name": "Golden break", "description": "…",
    "unlocked_at": 1700000000, "medal": "ruby", "secret": false}],
  "trophies": [{"kind": "tournament", "name": "Saturday Cup", "players": 16, "at": 1700000000, "tournament_id": 42}],
@@ -537,8 +537,13 @@ left — answers 404 `{"error": "not found"}`.
  "career": {"games": 140, "wins": 80, "break_and_runs": 3, "best_streak": 7}}
 ```
 
-- `avatar`: a code of the game's pictures (`""`: none). `tier`: `rookie`,
-  `amateur`, `skilled`, `expert`, `master`, `grandmaster`, `legend`.
+- `avatar`: a code of the game's pictures (`""`: none). `tier`: the league, kept for good:
+  the one of `peak` (`rookie`, `amateur_1`, `amateur_2`, `skilled_1`,
+  `skilled_2`, `professional_1`, `professional_2`, `master_1`, `master_2`,
+  `grandmaster_1`, `grandmaster_2`, `legend`; from 1200, 1250, 1400, 1500,
+  1650, 1800, 1950, 2100, 2300, 2500, 2750 and 3000), no higher than
+  `amateur_2` while `provisional` (fewer than 10 rated games under those
+  rules; 0.14.4: before it `tier` was one of seven, by the rating now).
   `rank`: null without a rated game under those rules.
 - `medal`: `bronze`, `silver`, `gold`, `diamond`, `ruby`. Names in English.
 - `trophies[].kind`: `tournament`, `ladder`, `daily_challenge`;

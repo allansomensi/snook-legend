@@ -370,6 +370,26 @@ Screens for these: `dm`, `inbox`, `inbox-notes`, `inbox-achievement`,
 Screens for these: `lounge-players` (a link in the chat), `dm` (links
 between adult friends), `link-question` (`SNOOK_LEGEND_LINK`).
 
+## Leagues, the lounge around the player (not released yet)
+
+| Where | Before | Now |
+|---|---|---|
+| Leagues | Seven tiers by the rating now: a bad week took the tier away, and nothing marked reaching one. | Twelve leagues by the highest rating there ever was, never lost, each with an emblem drawn for it (a shield with a thing of the game, stars for I and II), a prize the first time and a ceremony: the screen dims, the emblem lands among rays and confetti, the coins and the item under its name, Continue. Never over a game being played. |
+| The end of a rated game | "Rating 1841 (+3)". | Under it, the league's emblem and bar filling from where the rating was to where it is, with a rising scale, then how far the next league is ("109 to Professional II"), a new best, or the provisional games played; through the end of the bar into the new league when one is reached, and then its ceremony. |
+| Lounge | The player was a chip in the header; lists of boxed rows, each with a ring in the colour of what the player was doing and buttons of equal weight. | A card around the player: their emblem, name, rating, league and the bar to the next, with Play now and the rated switch in it. Under it tabs without boxes, flat rows parted by hairlines, each player's level on the corner of their picture (no ring: what they are doing is written under the name, with their league), quiet Invite and Watch buttons that light under the pointer. |
+| Main menu's card | Name, rating, tier, the level's bar. | The league's emblem at the right; one bar only, the level's (two bars side by side were read as one thing). |
+| Profile → Leagues | "Leagues and levels": two columns, the levels with what each brought. | The road of the leagues alone: the twelve from the top down along a rail lit up to the player's league, which stands taller ("You are here", the bar to the next), the leagues ahead dimmed with a lock, how many players are in each, where each starts and what it brings. It opens at the player's league. |
+| Levels | The profile and the menu said what the next level brought, and how many levels there were. | Not said: "Play to level up: every level holds a surprise." The level medals are hidden like secrets until won. The level card is on one's own profile only. |
+| Old rating medals | Shown to everyone, though no longer won. | On the profile and in the collection of who has them only. |
+| Ranking, a game's introduction | The tier's name. | The league's emblem beside its name. |
+
+Screens for these: `lounge-players`, `lounge-friends`, `lounge-tables`,
+`menu-online`, `profile-journey`, `profile-rating`, `ranking`,
+`match-intro-vs`, `league-up`, `league-up-legend`, `league-up-landing`
+(`SNOOK_LEGEND_LEAGUE_UP=<league>[@seconds]`), `match-online-result` and
+`match-online-league-up` (a rated game against the seed's Emma or Sofia,
+who take an invitation and resign: `--shots` finds the moments).
+
 ## Still to do
 
 - Arabic is shaped and ordered right, but laid out left to right (labels

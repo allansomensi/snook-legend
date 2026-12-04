@@ -69,7 +69,7 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
   setup and Settings → Game switch them. Every game says its rules (on
   invitations, tables, "Play now", tournaments, daily games and replays, and
   at the table a badge that opens them), and each rules has its **own rating,
-  tier, peak and world ranking**; the level, coins and achievements are
+  league, peak and world ranking**; the level, coins and achievements are
   shared. The rules are in the game (Settings → Game → About, or the "i"
   by the main menu's rules switch), a tab for each, in 27 languages. Every rule has its own test, and random games of both are
   checked after every shot.
@@ -138,10 +138,16 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
 - **Accounts**: a forgotten password is chosen again from a link e-mailed
   (through Resend) to the account's recovery e-mail, which is confirmed by a
   link first; the game's "Forgot your password?" opens the website's page.
-- **Profiles and progress**: a rating card for each rules (rating, tier and
-  how far the next one is, peak, world rank, rating chart), numbers, match
-  history with the rules and rating changes, **68 achievements** (the medal
-  says what each takes: bronze to ruby), the reactions collected and the
+- **Leagues kept for good**: twelve, from Rookie to Legend, by the highest
+  rating a player ever had under each rules (the first ten rated games
+  go no higher than Amateur II). Each has its emblem, a prize the first
+  time it is reached (coins and an item of its own) and a ceremony; the
+  end of a rated game shows the league's bar filling, and the profile has
+  the road of the leagues, with how many players are in each.
+- **Profiles and progress**: a rating card for each rules (rating, league
+  and how far the next one is, peak, world rank, rating chart), numbers,
+  match history with the rules and rating changes, **74 achievements** (the
+  medal says what each takes: bronze to ruby), the reactions collected and the
   **world top 100**; for VIP members, an **analysis** of how they pot (by
   pocket, kind of shot and distance, with a heat map, week by week and
   against their league). Ratings move slowly (Elo,

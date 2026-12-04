@@ -155,11 +155,12 @@ fn texture(tier: Tier, locked: bool, step: u32) -> Option<Texture2D> {
 pub fn color(family: Family) -> Color {
     let [r, g, b] = match family {
         Family::Rookie => [0.74, 0.78, 0.86],
-        Family::Amateur => [0.96, 0.66, 0.42],
+        Family::Amateur => [0.86, 0.69, 0.57],
         Family::Skilled => [0.42, 0.90, 0.58],
         Family::Professional => [0.44, 0.72, 1.00],
         Family::Master => [0.80, 0.60, 1.00],
-        Family::Grandmaster => [1.00, 0.46, 0.40],
+        // (Never red: a red name is an administrator's, and theirs alone.)
+        Family::Grandmaster => [1.00, 0.61, 0.20],
         Family::Legend => [1.00, 0.84, 0.32],
     };
     Color::new(r, g, b, 1.0)
@@ -168,6 +169,18 @@ pub fn color(family: Family) -> Color {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A red name is an administrator's alone: no league is written in a
+    /// colour near it.
+    #[test]
+    fn no_league_is_written_in_red() {
+        let red = crate::ui::ADMIN_RED;
+        for tier in Tier::ALL {
+            let c = color(tier.family());
+            let far = (c.r - red.r).abs() + (c.g - red.g).abs() + (c.b - red.b).abs();
+            assert!(far > 0.35 && c.g > 0.55, "{tier:?}");
+        }
+    }
 
     #[test]
     fn emblems_are_opaque_in_the_middle_and_clear_in_the_corners() {

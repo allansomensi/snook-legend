@@ -115,8 +115,6 @@ Your friend left the table.	আপনার বন্ধু টেবিল ছ�
 Your friend isn't playing right now.	আপনার বন্ধু এখন খেলছেন না।
 You can only watch your friends.	আপনি শুধু আপনার বন্ধুদের খেলা দেখতে পারবেন।
 You can't watch this game.	আপনি এই গেমটি দেখতে পারবেন না।
-{n} points to {tier}	{tier} পর্যন্ত আর {n} পয়েন্ট
-Top tier	সর্বোচ্চ স্তর
 Reactions {n}/{total}	রিঅ্যাকশন {n}/{total}
 Haunted table	ভুতুড়ে টেবিল
 Win a rated game during Halloween (Oct 24 – Nov 2).	হ্যালোইনের সময় একটি রেটেড গেম জিতুন (24 অক্টোবর – 2 নভেম্বর)।
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	টুর
 There are too many tournaments right now. Join one!	এখন অনেক বেশি টুর্নামেন্ট চলছে। একটিতে যোগ দিন!
 This is a LAN server: join as a guest.	এটি একটি LAN সার্ভার: অতিথি হিসেবে যোগ দিন।
 Fifteen rivals, a tour and ghosts of real players	পনেরো জন প্রতিদ্বন্দ্বী, একটি ট্যুর আর আসল খেলোয়াড়দের প্রতিচ্ছবি
-Tier	স্তর
 Time per shot	প্রতি শটে সময়
 Too many failed attempts. Wait a few minutes and try again.	অনেকবার ব্যর্থ চেষ্টা। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।
 Too many messages.	অনেক বেশি মেসেজ।
@@ -1707,7 +1704,6 @@ Back to the tournament	টুর্নামেন্টে ফিরুন
 Continue against {name}	{name}-এর বিরুদ্ধে চালিয়ে যান
 You left your game: it counts as a loss.	আপনি গেম ছেড়ে গেছেন: এটি হার হিসেবে গণ্য হবে।
 new level	নতুন লেভেল
-Level {n} brings: {item}	লেভেল {n}-এ পাবেন: {item}
 Level 5	লেভেল 5
 Reach level 5.	লেভেল 5-এ পৌঁছান।
 Level 10	লেভেল 10
@@ -1729,27 +1725,19 @@ Lifer	আজীবন খেলোয়াড়
 Apprentice's chalk	শিক্ষানবিশের চক
 Journeyman's chalk	কারিগরের চক
 Achievements	অর্জন
-Leagues and levels	লিগ ও লেভেল
 Next league: {tier}	পরের লিগ: {tier}
 The top league.	সর্বোচ্চ লিগ।
-Every prize of the levels is won.	লেভেলের সব পুরস্কার জেতা হয়ে গেছে।
 None yet: the first is one game away.	এখনও একটিও নয়: প্রথমটি মাত্র একটি গেম দূরে।
 {coins} and {item}	{coins} ও {item}
 Leagues	লিগ
-Levels	লেভেল
-By playing. Every level pays {n} coins.	খেলে। প্রতিটি লেভেলে {n} কয়েন।
 where everyone starts	যেখান থেকে সবাই শুরু করে
 from {n}	{n} থেকে
-The top level.	সর্বোচ্চ লেভেল।
-{n} XP to level {next}	লেভেল {next}-এ যেতে {n} XP
-{n} levels to go	আর {n}টি লেভেল বাকি
 new league	নতুন লিগ
 Old-timer's black	পুরোনো খেলোয়াড়ের কালো
 Expert league blue	এক্সপার্ট লিগের নীল
 Master league violet	মাস্টার লিগের ভায়োলেট
 Legend league gold	কিংবদন্তি লিগের সোনালি
 Skilled league chalk	দক্ষ লিগের চক
-By rating. Each league pays once.	রেটিং দিয়ে। প্রতিটি লিগে একবারই পুরস্কার।
 cue	কিউ
 cloth	কাপড়
 chalk	চক
@@ -1776,7 +1764,6 @@ Saturday Cup	শনিবারের কাপ
 Something went wrong. Try again.	কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।
 member for 1 day	1 দিন ধরে সদস্য
 Game in progress: 1 ball left	চলমান গেম: বাকি 1টি বল
-1 level to go	আর 1টি লেভেল বাকি
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	লেভেল {n}-এর জন্য এই কিউ দিয়ে আর 1টি অনলাইন জয় লাগবে। লেভেল শুধু কিউতে চিহ্ন যোগ করে।
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	আপনার ঘোষণা
 {name} takes the cue ball in hand.	{name} হাতে কিউ বল নিয়েছেন।
 {next} has the cue ball in hand behind the head string.	হেড স্ট্রিংয়ের পেছনে কিউ বল {next}-এর হাতে।
 {next} has the cue ball in hand: anywhere on the table.	কিউ বল {next}-এর হাতে: টেবিলের যেকোনো জায়গায়।
-{n} points to {tier} ({rules})	{tier} পর্যন্ত আর {n} পয়েন্ট ({rules})
 {n} waiting	{n} জন অপেক্ষায়
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	ফাউল হলে প্রতিপক্ষ তাঁর গ্রুপের বল পান। শুধু ব্রেকেই কিউ বল হাতে থাকে, আর শুধু 8-এর পকেট ঘোষণা করতে হয়।
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	ফাউল হলে প্রতিপক্ষ টেবিলের যেকোনো জায়গায় হাতে কিউ বল পান। শুধু 8-এর পকেট ঘোষণা করতে হয়, তার প্রতিটি শটে, আর ব্রেকে চারটি বলকে কুশনে পাঠাতে হয়।
@@ -2066,7 +2052,6 @@ offline: click to connect	অফলাইন: সংযোগ করতে ক�
 Ruby	রুবি
 Interface sounds	ইন্টারফেসের শব্দ
 A click when you press buttons, tabs and windows.	বোতাম, ট্যাব ও উইন্ডোতে চাপলে একটি ক্লিক।
-Current level	বর্তমান লেভেল
 Daily game with {name}	{name}-এর সঙ্গে দৈনিক খেলা
 Each of you plays a turn whenever you can: the game can last days.	তোমরা প্রত্যেকে যখন পারো তখন নিজের পালা খেলো: খেলাটি কয়েক দিন চলতে পারে।
 In the shop, for {n} coins	দোকানে, {n} কয়েনে
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	অন্য সাইটের 
 Open this link?	এই লিংকটি খুলবেন?
 It leads out of the game. Open it only if you trust who sent it.	এটি গেমের বাইরে নিয়ে যায়। যিনি পাঠিয়েছেন তাঁকে বিশ্বাস করলে তবেই খুলুন।
 Careful: its address has letters that look like others.	সাবধান: এর ঠিকানায় এমন অক্ষর আছে যা অন্য অক্ষরের মতো দেখায়।
+League	লিগ
+Amateur I	শৌখিন I
+Amateur II	শৌখিন II
+Skilled I	দক্ষ I
+Skilled II	দক্ষ II
+Professional I	পেশাদার I
+Professional II	পেশাদার II
+Master I	মাস্টার I
+Master II	মাস্টার II
+Grandmaster I	গ্র্যান্ডমাস্টার I
+Grandmaster II	গ্র্যান্ডমাস্টার II
+Reach the Amateur I league.	শৌখিন I লিগে পৌঁছান।
+Reach the Amateur II league.	শৌখিন II লিগে পৌঁছান।
+Reach the Skilled I league.	দক্ষ I লিগে পৌঁছান।
+Reach the Skilled II league.	দক্ষ II লিগে পৌঁছান।
+Reach the Professional I league.	পেশাদার I লিগে পৌঁছান।
+Reach the Professional II league.	পেশাদার II লিগে পৌঁছান।
+Reach the Master I league.	মাস্টার I লিগে পৌঁছান।
+Reach the Master II league.	মাস্টার II লিগে পৌঁছান।
+Reach the Grandmaster I league.	গ্র্যান্ডমাস্টার I লিগে পৌঁছান।
+Reach the Grandmaster II league.	গ্র্যান্ডমাস্টার II লিগে পৌঁছান।
+Reach the Legend league.	কিংবদন্তি লিগে পৌঁছান।
+Amateur league frame	শৌখিন লিগের ফ্রেম
+Amateur league cloth	শৌখিন লিগের কাপড়
+Skilled league frame	দক্ষ লিগের ফ্রেম
+Skilled league cue	দক্ষ লিগের কিউ
+Professional league frame	পেশাদার লিগের ফ্রেম
+Professional league cloth	পেশাদার লিগের কাপড়
+Master league frame	মাস্টার লিগের ফ্রেম
+Master league cue	মাস্টার লিগের কিউ
+Grandmaster league frame	গ্র্যান্ডমাস্টার লিগের ফ্রেম
+Grandmaster league cloth	গ্র্যান্ডমাস্টার লিগের কাপড়
+Legend league frame	কিংবদন্তি লিগের ফ্রেম
+{n} to {tier}	{tier}-এ পৌঁছাতে আর {n}
+The top league	সর্বোচ্চ লিগ
+Provisional games: {n} of {total}	প্রভিশনাল গেম: {n} / {total}
+New best: {n}	নতুন রেকর্ড: {n}
+New league	নতুন লিগ
++{n} coins	+{n} কয়েন
+New item: {name}	নতুন আইটেম: {name}
+This league is yours for good: nobody goes back down.	এই লিগ চিরদিনের জন্য আপনার: কেউ নিচে নামে না।
+{n} in the lounge	লাউঞ্জে {n} জন
+The road of the leagues	লিগের পথ
+Your league is that of the highest rating you ever had: nobody goes back down.	আপনার এ পর্যন্ত সর্বোচ্চ রেটিংয়ের লিগই আপনার লিগ: কেউ নিচে নামে না।
+You are here	আপনি এখানে
+{name} is here	{name} এখানে
+Nobody has got here yet	এখনও কেউ এখানে পৌঁছাননি
+nobody here now	এখন এখানে কেউ নেই
+Play to level up: every level holds a surprise.	লেভেল বাড়াতে খেলুন: প্রতিটি লেভেলে একটি চমক আছে।

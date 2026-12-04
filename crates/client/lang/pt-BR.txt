@@ -115,8 +115,6 @@ Your friend left the table.	Seu amigo saiu da mesa.
 Your friend isn't playing right now.	Seu amigo não está jogando agora.
 You can only watch your friends.	Você só pode assistir seus amigos.
 You can't watch this game.	Você não pode assistir esta partida.
-{n} points to {tier}	Faltam {n} pontos para {tier}
-Top tier	Nível máximo
 Reactions {n}/{total}	Reações {n}/{total}
 Haunted table	Mesa assombrada
 Win a rated game during Halloween (Oct 24 – Nov 2).	Vença uma partida valendo rating no Halloween (24/out – 2/nov).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	O torneio
 There are too many tournaments right now. Join one!	Há torneios demais agora. Entre em um!
 This is a LAN server: join as a guest.	Este é um servidor de rede local: entre como convidado.
 Fifteen rivals, a tour and ghosts of real players	Quinze rivais, um circuito e fantasmas de jogadores reais
-Tier	Nível
 Time per shot	Tempo por tacada
 Too many failed attempts. Wait a few minutes and try again.	Muitas tentativas erradas. Espere alguns minutos e tente de novo.
 Too many messages.	Mensagens demais.
@@ -1150,7 +1147,7 @@ Shockwave	Onda de choque
 Coin shower	Chuva de moedas
 Flames	Chamas
 Royal sparks	Faíscas reais
-Tier colour	Cor da categoria
+Tier colour	Cor da liga
 16-player tournaments are for VIP members.	Torneios de 16 jogadores são para membros VIP.
 A seat opened: you are in the tournament!	Abriu uma vaga: você está no torneio!
 Entry fees go up to 1000 coins.	A inscrição vai até 1000 moedas.
@@ -1707,7 +1704,6 @@ Back to the tournament	Voltar ao torneio
 Continue against {name}	Continuar contra {name}
 You left your game: it counts as a loss.	Você saiu da partida: conta como derrota.
 new level	novo nível
-Level {n} brings: {item}	O nível {n} traz: {item}
 Level 5	Nível 5
 Reach level 5.	Chegue ao nível 5.
 Level 10	Nível 10
@@ -1729,27 +1725,19 @@ Lifer	Vida inteira
 Apprentice's chalk	Giz do aprendiz
 Journeyman's chalk	Giz do oficial
 Achievements	Conquistas
-Leagues and levels	Ligas e níveis
 Next league: {tier}	Próxima liga: {tier}
 The top league.	A liga mais alta.
-Every prize of the levels is won.	Todos os prêmios dos níveis foram conquistados.
 None yet: the first is one game away.	Nenhuma ainda: a primeira está a uma partida.
 {coins} and {item}	{coins} e {item}
 Leagues	Ligas
-Levels	Níveis
-By playing. Every level pays {n} coins.	Jogando. Cada nível paga {n} moedas.
 where everyone starts	onde todos começam
 from {n}	a partir de {n}
-The top level.	O nível máximo.
-{n} XP to level {next}	{n} XP para o nível {next}
-{n} levels to go	faltam {n} níveis
 new league	nova liga
 Old-timer's black	Preto do veterano
 Expert league blue	Azul da liga Experiente
 Master league violet	Violeta da liga Mestre
 Legend league gold	Dourado da liga Lenda
 Skilled league chalk	Giz da liga Habilidoso
-By rating. Each league pays once.	Pelo rating. Cada liga paga uma vez.
 cue	taco
 cloth	pano
 chalk	giz
@@ -1776,7 +1764,6 @@ Saturday Cup	Copa de Sábado
 Something went wrong. Try again.	Algo deu errado. Tente de novo.
 member for 1 day	membro há 1 dia
 Game in progress: 1 ball left	Partida em andamento: falta 1 bola
-1 level to go	falta 1 nível
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Mais 1 vitória online com este taco para o nível {n}. Os níveis só acrescentam marcas ao taco.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	cantada por você
 {name} takes the cue ball in hand.	{name} fica com a branca na mão.
 {next} has the cue ball in hand behind the head string.	{next} fica com a branca na mão atrás da linha de cabeceira.
 {next} has the cue ball in hand: anywhere on the table.	{next} fica com a branca na mão: em qualquer lugar da mesa.
-{n} points to {tier} ({rules})	{n} pontos para {tier} ({rules})
 {n} waiting	{n} na fila
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Falta dá ao adversário bolas do grupo dele. A branca fica na mão só na saída, e só a caçapa da 8 é cantada.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Falta dá ao adversário a branca na mão, em qualquer lugar da mesa. Só a caçapa da 8 é cantada, a cada tacada nela, e a saída precisa levar quatro bolas à tabela.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: clique para conectar
 Ruby	Rubi
 Interface sounds	Sons da interface
 A click when you press buttons, tabs and windows.	Um clique ao apertar botões, abas e janelas.
-Current level	Nível atual
 Daily game with {name}	Partida diária com {name}
 Each of you plays a turn whenever you can: the game can last days.	Cada um joga a sua vez quando puder: a partida pode durar dias.
 In the shop, for {n} coins	Na loja, por {n} moedas
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Links para outros sites não pod
 Open this link?	Abrir este link?
 It leads out of the game. Open it only if you trust who sent it.	Ele leva para fora do jogo. Abra só se você confia em quem enviou.
 Careful: its address has letters that look like others.	Cuidado: o endereço tem letras que se parecem com outras.
+League	Liga
+Amateur I	Amador I
+Amateur II	Amador II
+Skilled I	Habilidoso I
+Skilled II	Habilidoso II
+Professional I	Profissional I
+Professional II	Profissional II
+Master I	Mestre I
+Master II	Mestre II
+Grandmaster I	Grão-Mestre I
+Grandmaster II	Grão-Mestre II
+Reach the Amateur I league.	Chegue à liga Amador I.
+Reach the Amateur II league.	Chegue à liga Amador II.
+Reach the Skilled I league.	Chegue à liga Habilidoso I.
+Reach the Skilled II league.	Chegue à liga Habilidoso II.
+Reach the Professional I league.	Chegue à liga Profissional I.
+Reach the Professional II league.	Chegue à liga Profissional II.
+Reach the Master I league.	Chegue à liga Mestre I.
+Reach the Master II league.	Chegue à liga Mestre II.
+Reach the Grandmaster I league.	Chegue à liga Grão-Mestre I.
+Reach the Grandmaster II league.	Chegue à liga Grão-Mestre II.
+Reach the Legend league.	Chegue à liga Lenda.
+Amateur league frame	Moldura da liga Amador
+Amateur league cloth	Pano da liga Amador
+Skilled league frame	Moldura da liga Habilidoso
+Skilled league cue	Taco da liga Habilidoso
+Professional league frame	Moldura da liga Profissional
+Professional league cloth	Pano da liga Profissional
+Master league frame	Moldura da liga Mestre
+Master league cue	Taco da liga Mestre
+Grandmaster league frame	Moldura da liga Grão-Mestre
+Grandmaster league cloth	Pano da liga Grão-Mestre
+Legend league frame	Moldura da liga Lenda
+{n} to {tier}	Faltam {n} para {tier}
+The top league	A liga mais alta
+Provisional games: {n} of {total}	Partidas provisórias: {n} de {total}
+New best: {n}	Novo recorde: {n}
+New league	Nova liga
++{n} coins	+{n} moedas
+New item: {name}	Item novo: {name}
+This league is yours for good: nobody goes back down.	Esta liga é sua para sempre: ninguém desce de liga.
+{n} in the lounge	{n} no salão
+The road of the leagues	Caminho das Ligas
+Your league is that of the highest rating you ever had: nobody goes back down.	Sua liga é a do maior rating que você já teve: ninguém desce de liga.
+You are here	Você está aqui
+{name} is here	{name} está aqui
+Nobody has got here yet	Ninguém chegou aqui ainda
+nobody here now	ninguém aqui agora
+Play to level up: every level holds a surprise.	Jogue para subir de nível: cada nível guarda uma surpresa.

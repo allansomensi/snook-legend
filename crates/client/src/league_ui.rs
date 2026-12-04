@@ -144,6 +144,15 @@ impl Climbed {
 pub fn climb_strip(ui: &Ui, r: Rect, c: &Climbed, age: f32) {
     let still = crate::ui::motion::reduced();
     let k = if still { 1.0 } else { ((age - 0.25) / (CLIMB_SECS - 0.25)).clamp(0.0, 1.0) };
+    // A scale going up as the bar fills (a rating that rose).
+    if !still && c.after.rating > c.before.rating {
+        let steps = if c.went_up() { 10.0 } else { 6.0 };
+        let at = |age: f32| ((age - 0.25) / (CLIMB_SECS - 0.25)).clamp(0.0, 1.0);
+        let (before, after) = ((at(age - get_frame_time()) * steps) as i32, (k * steps) as i32);
+        if after > before {
+            crate::audio::cue(crate::game::ImpactKind::Blip, after as f32 / steps);
+        }
+    }
     let (was, now) = (c.before.tier(), c.after.tier());
     // The league shown, how full its bar is, and how long ago it changed.
     let (tier, fill, changed) = if c.went_up() {

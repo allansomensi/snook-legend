@@ -115,8 +115,6 @@ Your friend left the table.	Je vriend heeft de tafel verlaten.
 Your friend isn't playing right now.	Je vriend speelt nu niet.
 You can only watch your friends.	Je kunt alleen bij je vrienden meekijken.
 You can't watch this game.	Je kunt deze partij niet bekijken.
-{n} points to {tier}	Nog {n} punten tot {tier}
-Top tier	Hoogste klasse
 Reactions {n}/{total}	Reacties {n}/{total}
 Haunted table	Spooktafel
 Win a rated game during Halloween (Oct 24 – Nov 2).	Win een ratingpartij tijdens Halloween (24 okt – 2 nov).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Het toern
 There are too many tournaments right now. Join one!	Er zijn nu te veel toernooien. Doe mee aan een ervan!
 This is a LAN server: join as a guest.	Dit is een LAN-server: doe mee als gast.
 Fifteen rivals, a tour and ghosts of real players	Vijftien tegenstanders, een tour en geesten van echte spelers
-Tier	Klasse
 Time per shot	Tijd per stoot
 Too many failed attempts. Wait a few minutes and try again.	Te veel mislukte pogingen. Wacht een paar minuten en probeer het opnieuw.
 Too many messages.	Te veel berichten.
@@ -1707,7 +1704,6 @@ Back to the tournament	Terug naar het toernooi
 Continue against {name}	Verder tegen {name}
 You left your game: it counts as a loss.	Je hebt je partij verlaten: die telt als nederlaag.
 new level	nieuw niveau
-Level {n} brings: {item}	Niveau {n} brengt: {item}
 Level 5	Niveau 5
 Reach level 5.	Bereik niveau 5.
 Level 10	Niveau 10
@@ -1729,27 +1725,19 @@ Lifer	Voor het leven
 Apprentice's chalk	Krijt van de leerling
 Journeyman's chalk	Krijt van de gezel
 Achievements	Prestaties
-Leagues and levels	Klassen en niveaus
 Next league: {tier}	Volgende klasse: {tier}
 The top league.	De hoogste klasse.
-Every prize of the levels is won.	Alle prijzen van de niveaus zijn gewonnen.
 None yet: the first is one game away.	Nog geen: de eerste ligt één partij verderop.
 {coins} and {item}	{coins} en {item}
 Leagues	Klassen
-Levels	Niveaus
-By playing. Every level pays {n} coins.	Door te spelen. Elk niveau levert {n} munten op.
 where everyone starts	waar iedereen begint
 from {n}	vanaf {n}
-The top level.	Het hoogste niveau.
-{n} XP to level {next}	{n} XP tot niveau {next}
-{n} levels to go	nog {n} niveaus
 new league	nieuwe klasse
 Old-timer's black	Zwart van de oudgediende
 Expert league blue	Blauw van de klasse Expert
 Master league violet	Violet van de klasse Meester
 Legend league gold	Goud van de klasse Legende
 Skilled league chalk	Krijt van de klasse Bedreven
-By rating. Each league pays once.	Op rating. Elke klasse betaalt één keer uit.
 cue	keu
 cloth	laken
 chalk	krijt
@@ -1776,7 +1764,6 @@ Saturday Cup	Zaterdagcup
 Something went wrong. Try again.	Er ging iets mis. Probeer het opnieuw.
 member for 1 day	1 dag lid
 Game in progress: 1 ball left	Partij bezig: nog 1 bal
-1 level to go	nog 1 niveau
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Nog 1 online overwinning met deze keu voor niveau {n}. Niveaus voegen alleen markeringen toe aan de keu.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	door jou aangegeven
 {name} takes the cue ball in hand.	{name} neemt de speelbal in de hand.
 {next} has the cue ball in hand behind the head string.	{next} heeft de speelbal in de hand achter de afstootlijn.
 {next} has the cue ball in hand: anywhere on the table.	{next} heeft de speelbal in de hand: overal op de tafel.
-{n} points to {tier} ({rules})	Nog {n} punten tot {tier} ({rules})
 {n} waiting	{n} wachtend
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Een fout geeft de tegenstander ballen van diens groep. Alleen bij de afstoot heb je de speelbal in de hand, en alleen de pocket van de 8 wordt aangegeven.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Een fout geeft de tegenstander de speelbal in de hand, overal op de tafel. Alleen de pocket van de 8 geef je aan, bij elke stoot op de 8, en de afstoot moet vier ballen naar een band sturen.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: klik om te verbinden
 Ruby	Robijn
 Interface sounds	Interfacegeluiden
 A click when you press buttons, tabs and windows.	Een klik als je op knoppen, tabbladen en vensters drukt.
-Current level	Huidig level
 Daily game with {name}	Dagpartij met {name}
 Each of you plays a turn whenever you can: the game can last days.	Ieder speelt zijn beurt wanneer het uitkomt: de partij kan dagen duren.
 In the shop, for {n} coins	In de winkel, voor {n} munten
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Links naar andere sites kunnen h
 Open this link?	Deze link openen?
 It leads out of the game. Open it only if you trust who sent it.	Hij leidt het spel uit. Open hem alleen als je de afzender vertrouwt.
 Careful: its address has letters that look like others.	Let op: het adres bevat letters die op andere lijken.
+League	Klasse
+Amateur I	Amateur I
+Amateur II	Amateur II
+Skilled I	Bedreven I
+Skilled II	Bedreven II
+Professional I	Prof I
+Professional II	Prof II
+Master I	Meester I
+Master II	Meester II
+Grandmaster I	Grootmeester I
+Grandmaster II	Grootmeester II
+Reach the Amateur I league.	Bereik de klasse Amateur I.
+Reach the Amateur II league.	Bereik de klasse Amateur II.
+Reach the Skilled I league.	Bereik de klasse Bedreven I.
+Reach the Skilled II league.	Bereik de klasse Bedreven II.
+Reach the Professional I league.	Bereik de klasse Prof I.
+Reach the Professional II league.	Bereik de klasse Prof II.
+Reach the Master I league.	Bereik de klasse Meester I.
+Reach the Master II league.	Bereik de klasse Meester II.
+Reach the Grandmaster I league.	Bereik de klasse Grootmeester I.
+Reach the Grandmaster II league.	Bereik de klasse Grootmeester II.
+Reach the Legend league.	Bereik de klasse Legende.
+Amateur league frame	Kader van de klasse Amateur
+Amateur league cloth	Laken van de klasse Amateur
+Skilled league frame	Kader van de klasse Bedreven
+Skilled league cue	Keu van de klasse Bedreven
+Professional league frame	Kader van de klasse Prof
+Professional league cloth	Laken van de klasse Prof
+Master league frame	Kader van de klasse Meester
+Master league cue	Keu van de klasse Meester
+Grandmaster league frame	Kader van de klasse Grootmeester
+Grandmaster league cloth	Laken van de klasse Grootmeester
+Legend league frame	Kader van de klasse Legende
+{n} to {tier}	Nog {n} tot {tier}
+The top league	De hoogste klasse
+Provisional games: {n} of {total}	Voorlopige partijen: {n} van {total}
+New best: {n}	Nieuw record: {n}
+New league	Nieuwe klasse
++{n} coins	+{n} munten
+New item: {name}	Nieuw item: {name}
+This league is yours for good: nobody goes back down.	Deze klasse is voorgoed van jou: niemand zakt terug.
+{n} in the lounge	{n} in de lounge
+The road of the leagues	De weg door de klassen
+Your league is that of the highest rating you ever had: nobody goes back down.	Je klasse hoort bij de hoogste rating die je ooit had: niemand zakt terug.
+You are here	Je bent hier
+{name} is here	{name} is hier
+Nobody has got here yet	Hier is nog niemand gekomen
+nobody here now	nu niemand hier
+Play to level up: every level holds a surprise.	Speel om in niveau te stijgen: elk niveau brengt een verrassing.

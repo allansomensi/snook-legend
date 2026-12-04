@@ -115,8 +115,6 @@ Your friend left the table.	Tu amigo dejó la mesa.
 Your friend isn't playing right now.	Tu amigo no está jugando ahora.
 You can only watch your friends.	Solo puedes ver a tus amigos.
 You can't watch this game.	No puedes ver esta partida.
-{n} points to {tier}	{n} puntos para {tier}
-Top tier	Categoría máxima
 Reactions {n}/{total}	Reacciones {n}/{total}
 Haunted table	Mesa embrujada
 Win a rated game during Halloween (Oct 24 – Nov 2).	Gana una partida con rating en Halloween (24 oct – 2 nov).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	El torneo
 There are too many tournaments right now. Join one!	Hay demasiados torneos ahora. ¡Únete a uno!
 This is a LAN server: join as a guest.	Este es un servidor LAN: únete como invitado.
 Fifteen rivals, a tour and ghosts of real players	Quince rivales, un circuito y fantasmas de jugadores reales
-Tier	Categoría
 Time per shot	Tiempo por tacada
 Too many failed attempts. Wait a few minutes and try again.	Demasiados intentos fallidos. Espera unos minutos e inténtalo de nuevo.
 Too many messages.	Demasiados mensajes.
@@ -1707,7 +1704,6 @@ Back to the tournament	Volver al torneo
 Continue against {name}	Continuar contra {name}
 You left your game: it counts as a loss.	Dejaste la partida: cuenta como derrota.
 new level	nuevo nivel
-Level {n} brings: {item}	El nivel {n} trae: {item}
 Level 5	Nivel 5
 Reach level 5.	Llega al nivel 5.
 Level 10	Nivel 10
@@ -1729,27 +1725,19 @@ Lifer	Toda la vida
 Apprentice's chalk	Tiza del aprendiz
 Journeyman's chalk	Tiza del oficial
 Achievements	Logros
-Leagues and levels	Ligas y niveles
 Next league: {tier}	Próxima liga: {tier}
 The top league.	La liga más alta.
-Every prize of the levels is won.	Todos los premios de los niveles están ganados.
 None yet: the first is one game away.	Ninguno todavía: el primero está a una partida.
 {coins} and {item}	{coins} y {item}
 Leagues	Ligas
-Levels	Niveles
-By playing. Every level pays {n} coins.	Jugando. Cada nivel paga {n} monedas.
 where everyone starts	donde todos empiezan
 from {n}	desde {n}
-The top level.	El nivel máximo.
-{n} XP to level {next}	{n} XP para el nivel {next}
-{n} levels to go	faltan {n} niveles
 new league	nueva liga
 Old-timer's black	Negro del veterano
 Expert league blue	Azul de la liga Experto
 Master league violet	Violeta de la liga Maestro
 Legend league gold	Dorado de la liga Leyenda
 Skilled league chalk	Tiza de la liga Hábil
-By rating. Each league pays once.	Por rating. Cada liga paga una vez.
 cue	taco
 cloth	paño
 chalk	tiza
@@ -1776,7 +1764,6 @@ Saturday Cup	Copa del Sábado
 Something went wrong. Try again.	Algo salió mal. Inténtalo de nuevo.
 member for 1 day	miembro desde hace 1 día
 Game in progress: 1 ball left	Partida en curso: queda 1 bola
-1 level to go	falta 1 nivel
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	1 victoria online más con este taco para el nivel {n}. Los niveles solo añaden marcas al taco.
 Home	Inicio
 End	Fin
@@ -2020,7 +2007,6 @@ your call	cantada por ti
 {name} takes the cue ball in hand.	{name} toma la blanca en mano.
 {next} has the cue ball in hand behind the head string.	{next} tiene la blanca en mano detrás de la línea de cabecera.
 {next} has the cue ball in hand: anywhere on the table.	{next} tiene la blanca en mano: en cualquier lugar de la mesa.
-{n} points to {tier} ({rules})	{n} puntos para {tier} ({rules})
 {n} waiting	{n} en espera
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Una falta da al rival bolas de su grupo. La blanca está en mano solo en el saque, y solo se canta la tronera de la 8.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Una falta da al rival la blanca en mano, en cualquier lugar de la mesa. Solo se canta la tronera de la 8, en cada tiro a ella, y el saque debe llevar cuatro bolas a las bandas.
@@ -2066,7 +2052,6 @@ offline: click to connect	sin conexión: haz clic para conectar
 Ruby	Rubí
 Interface sounds	Sonidos de la interfaz
 A click when you press buttons, tabs and windows.	Un clic al pulsar botones, pestañas y ventanas.
-Current level	Nivel actual
 Daily game with {name}	Partida diaria con {name}
 Each of you plays a turn whenever you can: the game can last days.	Cada uno juega su turno cuando puede: la partida puede durar días.
 In the shop, for {n} coins	En la tienda, por {n} monedas
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Aquí no se pueden enviar enlace
 Open this link?	¿Abrir este enlace?
 It leads out of the game. Open it only if you trust who sent it.	Lleva fuera del juego. Ábrelo solo si confías en quien lo envió.
 Careful: its address has letters that look like others.	Cuidado: su dirección tiene letras que se parecen a otras.
+League	Liga
+Amateur I	Aficionado I
+Amateur II	Aficionado II
+Skilled I	Hábil I
+Skilled II	Hábil II
+Professional I	Profesional I
+Professional II	Profesional II
+Master I	Maestro I
+Master II	Maestro II
+Grandmaster I	Gran maestro I
+Grandmaster II	Gran maestro II
+Reach the Amateur I league.	Alcanza la liga Aficionado I.
+Reach the Amateur II league.	Alcanza la liga Aficionado II.
+Reach the Skilled I league.	Alcanza la liga Hábil I.
+Reach the Skilled II league.	Alcanza la liga Hábil II.
+Reach the Professional I league.	Alcanza la liga Profesional I.
+Reach the Professional II league.	Alcanza la liga Profesional II.
+Reach the Master I league.	Alcanza la liga Maestro I.
+Reach the Master II league.	Alcanza la liga Maestro II.
+Reach the Grandmaster I league.	Alcanza la liga Gran maestro I.
+Reach the Grandmaster II league.	Alcanza la liga Gran maestro II.
+Reach the Legend league.	Alcanza la liga Leyenda.
+Amateur league frame	Marco de la liga Aficionado
+Amateur league cloth	Paño de la liga Aficionado
+Skilled league frame	Marco de la liga Hábil
+Skilled league cue	Taco de la liga Hábil
+Professional league frame	Marco de la liga Profesional
+Professional league cloth	Paño de la liga Profesional
+Master league frame	Marco de la liga Maestro
+Master league cue	Taco de la liga Maestro
+Grandmaster league frame	Marco de la liga Gran maestro
+Grandmaster league cloth	Paño de la liga Gran maestro
+Legend league frame	Marco de la liga Leyenda
+{n} to {tier}	Faltan {n} para {tier}
+The top league	La liga más alta
+Provisional games: {n} of {total}	Partidas provisionales: {n} de {total}
+New best: {n}	Nuevo récord: {n}
+New league	Nueva liga
++{n} coins	+{n} monedas
+New item: {name}	Objeto nuevo: {name}
+This league is yours for good: nobody goes back down.	Esta liga es tuya para siempre: nadie baja de liga.
+{n} in the lounge	{n} en el salón
+The road of the leagues	El camino de las ligas
+Your league is that of the highest rating you ever had: nobody goes back down.	Tu liga es la del rating más alto que has tenido: nadie baja de liga.
+You are here	Estás aquí
+{name} is here	{name} está aquí
+Nobody has got here yet	Nadie ha llegado aquí todavía
+nobody here now	nadie aquí ahora
+Play to level up: every level holds a surprise.	Juega para subir de nivel: cada nivel guarda una sorpresa.

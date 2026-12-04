@@ -115,8 +115,6 @@ Your friend left the table.	Din vän lämnade bordet.
 Your friend isn't playing right now.	Din vän spelar inte just nu.
 You can only watch your friends.	Du kan bara titta på dina vänner.
 You can't watch this game.	Du kan inte titta på det här partiet.
-{n} points to {tier}	{n} poäng till {tier}
-Top tier	Högsta ligan
 Reactions {n}/{total}	Reaktioner {n}/{total}
 Haunted table	Spökbordet
 Win a rated game during Halloween (Oct 24 – Nov 2).	Vinn ett rankat parti under halloween (24 okt – 2 nov).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Turnering
 There are too many tournaments right now. Join one!	Det finns för många turneringar just nu. Gå med i en!
 This is a LAN server: join as a guest.	Det här är en LAN-server: gå med som gäst.
 Fifteen rivals, a tour and ghosts of real players	Femton rivaler, en turné och spöken av riktiga spelare
-Tier	Liga
 Time per shot	Tid per stöt
 Too many failed attempts. Wait a few minutes and try again.	För många misslyckade försök. Vänta några minuter och försök igen.
 Too many messages.	För många meddelanden.
@@ -1707,7 +1704,6 @@ Back to the tournament	Tillbaka till turneringen
 Continue against {name}	Fortsätt mot {name}
 You left your game: it counts as a loss.	Du lämnade ditt parti: det räknas som förlust.
 new level	ny nivå
-Level {n} brings: {item}	Nivå {n} ger: {item}
 Level 5	Nivå 5
 Reach level 5.	Nå nivå 5.
 Level 10	Nivå 10
@@ -1729,27 +1725,19 @@ Lifer	Trotjänare
 Apprentice's chalk	Lärlingens krita
 Journeyman's chalk	Gesällens krita
 Achievements	Prestationer
-Leagues and levels	Ligor och nivåer
 Next league: {tier}	Nästa liga: {tier}
 The top league.	Den högsta ligan.
-Every prize of the levels is won.	Alla nivåpriser är vunna.
 None yet: the first is one game away.	Inga än: det första är ett parti bort.
 {coins} and {item}	{coins} och {item}
 Leagues	Ligor
-Levels	Nivåer
-By playing. Every level pays {n} coins.	Genom att spela. Varje nivå ger {n} mynt.
 where everyone starts	där alla börjar
 from {n}	från {n}
-The top level.	Högsta nivån.
-{n} XP to level {next}	{n} XP till nivå {next}
-{n} levels to go	{n} nivåer kvar
 new league	ny liga
 Old-timer's black	Veteranens svarta
 Expert league blue	Expertligans blå
 Master league violet	Mästarligans violetta
 Legend league gold	Legendligans guld
 Skilled league chalk	Skickligligans krita
-By rating. Each league pays once.	Genom rating. Varje liga ger en gång.
 cue	kö
 cloth	duk
 chalk	krita
@@ -1776,7 +1764,6 @@ Saturday Cup	Lördagscupen
 Something went wrong. Try again.	Något gick fel. Försök igen.
 member for 1 day	medlem i 1 dag
 Game in progress: 1 ball left	Pågående parti: 1 boll kvar
-1 level to go	1 nivå kvar
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	1 onlinevinst till med den här kön för nivå {n}. Nivåer lägger bara till märken på kön.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	ditt val
 {name} takes the cue ball in hand.	{name} tar vita bollen i hand.
 {next} has the cue ball in hand behind the head string.	{next} har vita bollen i hand bakom huvudlinjen.
 {next} has the cue ball in hand: anywhere on the table.	{next} har vita bollen i hand: var som helst på bordet.
-{n} points to {tier} ({rules})	{n} poäng till {tier} ({rules})
 {n} waiting	{n} väntar
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	En foul ger motståndaren bollar ur sin grupp. Vita bollen i hand bara på utslaget, och bara 8-bollens hål anmäls.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	En foul ger motståndaren vita bollen i hand, var som helst på bordet. Bara 8-bollens hål anmäls, vid varje stöt på den, och utslaget måste driva fyra bollar till en vall.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: klicka för att ansluta
 Ruby	Rubin
 Interface sounds	Gränssnittsljud
 A click when you press buttons, tabs and windows.	Ett klick när du trycker på knappar, flikar och fönster.
-Current level	Nuvarande nivå
 Daily game with {name}	Dagsparti med {name}
 Each of you plays a turn whenever you can: the game can last days.	Var och en spelar sin tur när det passar: partiet kan pågå i dagar.
 In the shop, for {n} coins	I butiken, för {n} mynt
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Länkar till andra webbplatser k
 Open this link?	Öppna den här länken?
 It leads out of the game. Open it only if you trust who sent it.	Den leder ut ur spelet. Öppna den bara om du litar på den som skickade den.
 Careful: its address has letters that look like others.	Se upp: adressen har bokstäver som liknar andra.
+League	Liga
+Amateur I	Amatör I
+Amateur II	Amatör II
+Skilled I	Skicklig I
+Skilled II	Skicklig II
+Professional I	Proffs I
+Professional II	Proffs II
+Master I	Mästare I
+Master II	Mästare II
+Grandmaster I	Stormästare I
+Grandmaster II	Stormästare II
+Reach the Amateur I league.	Nå ligan Amatör I.
+Reach the Amateur II league.	Nå ligan Amatör II.
+Reach the Skilled I league.	Nå ligan Skicklig I.
+Reach the Skilled II league.	Nå ligan Skicklig II.
+Reach the Professional I league.	Nå ligan Proffs I.
+Reach the Professional II league.	Nå ligan Proffs II.
+Reach the Master I league.	Nå ligan Mästare I.
+Reach the Master II league.	Nå ligan Mästare II.
+Reach the Grandmaster I league.	Nå ligan Stormästare I.
+Reach the Grandmaster II league.	Nå ligan Stormästare II.
+Reach the Legend league.	Nå ligan Legend.
+Amateur league frame	Amatörligans ram
+Amateur league cloth	Amatörligans duk
+Skilled league frame	Skickligligans ram
+Skilled league cue	Skickligligans kö
+Professional league frame	Proffsligans ram
+Professional league cloth	Proffsligans duk
+Master league frame	Mästarligans ram
+Master league cue	Mästarligans kö
+Grandmaster league frame	Stormästarligans ram
+Grandmaster league cloth	Stormästarligans duk
+Legend league frame	Legendligans ram
+{n} to {tier}	{n} kvar till {tier}
+The top league	Den högsta ligan
+Provisional games: {n} of {total}	Provisoriska partier: {n} av {total}
+New best: {n}	Nytt rekord: {n}
+New league	Ny liga
++{n} coins	+{n} mynt
+New item: {name}	Nytt föremål: {name}
+This league is yours for good: nobody goes back down.	Den här ligan är din för gott: ingen flyttas ner.
+{n} in the lounge	{n} i loungen
+The road of the leagues	Vägen genom ligorna
+Your league is that of the highest rating you ever had: nobody goes back down.	Din liga avgörs av den högsta rating du någonsin haft: ingen flyttas ner.
+You are here	Du är här
+{name} is here	{name} är här
+Nobody has got here yet	Ingen har nått hit än
+nobody here now	ingen här just nu
+Play to level up: every level holds a surprise.	Spela för att gå upp i nivå: varje nivå har en överraskning.

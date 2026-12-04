@@ -115,8 +115,6 @@ Your friend left the table.	Temanmu meninggalkan meja.
 Your friend isn't playing right now.	Temanmu sedang tidak bermain.
 You can only watch your friends.	Kamu hanya bisa menonton temanmu.
 You can't watch this game.	Kamu tidak bisa menonton game ini.
-{n} points to {tier}	{n} poin lagi ke {tier}
-Top tier	Tingkat tertinggi
 Reactions {n}/{total}	Reaksi {n}/{total}
 Haunted table	Meja berhantu
 Win a rated game during Halloween (Oct 24 – Nov 2).	Menangkan game ranked saat Halloween (24 Okt – 2 Nov).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Turnamen 
 There are too many tournaments right now. Join one!	Terlalu banyak turnamen saat ini. Ikuti salah satunya!
 This is a LAN server: join as a guest.	Ini server LAN: gabung sebagai tamu.
 Fifteen rivals, a tour and ghosts of real players	Lima belas rival, sebuah tur, dan hantu pemain sungguhan
-Tier	Tingkat
 Time per shot	Waktu per pukulan
 Too many failed attempts. Wait a few minutes and try again.	Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.
 Too many messages.	Terlalu banyak pesan.
@@ -1707,7 +1704,6 @@ Back to the tournament	Kembali ke turnamen
 Continue against {name}	Lanjut melawan {name}
 You left your game: it counts as a loss.	Kamu keluar dari game: dihitung kalah.
 new level	level baru
-Level {n} brings: {item}	Level {n} memberi: {item}
 Level 5	Level 5
 Reach level 5.	Capai level 5.
 Level 10	Level 10
@@ -1729,27 +1725,19 @@ Lifer	Seumur hidup
 Apprentice's chalk	Kapur murid
 Journeyman's chalk	Kapur pengrajin
 Achievements	Pencapaian
-Leagues and levels	Liga dan level
 Next league: {tier}	Liga berikutnya: {tier}
 The top league.	Liga tertinggi.
-Every prize of the levels is won.	Semua hadiah level sudah didapat.
 None yet: the first is one game away.	Belum ada: yang pertama tinggal satu game lagi.
 {coins} and {item}	{coins} dan {item}
 Leagues	Liga
-Levels	Level
-By playing. Every level pays {n} coins.	Dengan bermain. Setiap level memberi {n} koin.
 where everyone starts	tempat semua orang memulai
 from {n}	mulai {n}
-The top level.	Level tertinggi.
-{n} XP to level {next}	{n} XP lagi ke level {next}
-{n} levels to go	{n} level lagi
 new league	liga baru
 Old-timer's black	Hitam kawakan
 Expert league blue	Biru liga Ahli
 Master league violet	Violet liga Master
 Legend league gold	Emas liga Legenda
 Skilled league chalk	Kapur liga Terampil
-By rating. Each league pays once.	Berdasarkan rating. Setiap liga memberi hadiah sekali.
 cue	stik
 cloth	kain
 chalk	kapur
@@ -1776,7 +1764,6 @@ Saturday Cup	Piala Sabtu
 Something went wrong. Try again.	Terjadi kesalahan. Coba lagi.
 member for 1 day	anggota selama 1 hari
 Game in progress: 1 ball left	Game berjalan: sisa 1 bola
-1 level to go	1 level lagi
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	1 kemenangan online lagi dengan stik ini untuk level {n}. Level hanya menambah tanda pada stik.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	pilihanmu
 {name} takes the cue ball in hand.	{name} mengambil bola putih di tangan.
 {next} has the cue ball in hand behind the head string.	{next} mendapat bola putih di tangan di belakang garis kepala.
 {next} has the cue ball in hand: anywhere on the table.	{next} mendapat bola putih di tangan: di mana saja di meja.
-{n} points to {tier} ({rules})	{n} poin lagi ke {tier} ({rules})
 {n} waiting	{n} menunggu
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Foul memberi lawan bola dari grupnya. Bola putih di tangan hanya saat break, dan hanya lubang bola 8 yang dipilih.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Foul memberi lawan bola putih di tangan, di mana saja di meja. Hanya lubang bola 8 yang dipilih, di setiap pukulan ke bola 8, dan break harus membawa empat bola ke bantalan.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: klik untuk terhubung
 Ruby	Rubi
 Interface sounds	Suara antarmuka
 A click when you press buttons, tabs and windows.	Bunyi klik saat menekan tombol, tab, dan jendela.
-Current level	Level saat ini
 Daily game with {name}	Permainan harian dengan {name}
 Each of you plays a turn whenever you can: the game can last days.	Masing-masing bermain giliran kapan pun bisa: permainan bisa berlangsung berhari-hari.
 In the shop, for {n} coins	Di toko, seharga {n} koin
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Tautan ke situs lain tidak bisa 
 Open this link?	Buka tautan ini?
 It leads out of the game. Open it only if you trust who sent it.	Tautan ini membawamu keluar dari game. Buka hanya jika kamu memercayai pengirimnya.
 Careful: its address has letters that look like others.	Hati-hati: alamatnya punya huruf yang mirip huruf lain.
+League	Liga
+Amateur I	Amatir I
+Amateur II	Amatir II
+Skilled I	Terampil I
+Skilled II	Terampil II
+Professional I	Profesional I
+Professional II	Profesional II
+Master I	Master I
+Master II	Master II
+Grandmaster I	Grandmaster I
+Grandmaster II	Grandmaster II
+Reach the Amateur I league.	Capai liga Amatir I.
+Reach the Amateur II league.	Capai liga Amatir II.
+Reach the Skilled I league.	Capai liga Terampil I.
+Reach the Skilled II league.	Capai liga Terampil II.
+Reach the Professional I league.	Capai liga Profesional I.
+Reach the Professional II league.	Capai liga Profesional II.
+Reach the Master I league.	Capai liga Master I.
+Reach the Master II league.	Capai liga Master II.
+Reach the Grandmaster I league.	Capai liga Grandmaster I.
+Reach the Grandmaster II league.	Capai liga Grandmaster II.
+Reach the Legend league.	Capai liga Legenda.
+Amateur league frame	Bingkai liga Amatir
+Amateur league cloth	Kain liga Amatir
+Skilled league frame	Bingkai liga Terampil
+Skilled league cue	Stik liga Terampil
+Professional league frame	Bingkai liga Profesional
+Professional league cloth	Kain liga Profesional
+Master league frame	Bingkai liga Master
+Master league cue	Stik liga Master
+Grandmaster league frame	Bingkai liga Grandmaster
+Grandmaster league cloth	Kain liga Grandmaster
+Legend league frame	Bingkai liga Legenda
+{n} to {tier}	{n} lagi menuju {tier}
+The top league	Liga tertinggi
+Provisional games: {n} of {total}	Game penempatan: {n} dari {total}
+New best: {n}	Rekor baru: {n}
+New league	Liga baru
++{n} coins	+{n} koin
+New item: {name}	Item baru: {name}
+This league is yours for good: nobody goes back down.	Liga ini milikmu selamanya: tidak ada yang turun liga.
+{n} in the lounge	{n} di lobi
+The road of the leagues	Jalur liga
+Your league is that of the highest rating you ever had: nobody goes back down.	Liga-mu ditentukan oleh rating tertinggi yang pernah kamu capai: tidak ada yang turun liga.
+You are here	Kamu di sini
+{name} is here	{name} di sini
+Nobody has got here yet	Belum ada yang sampai di sini
+nobody here now	tidak ada orang di sini sekarang
+Play to level up: every level holds a surprise.	Bermain untuk naik level: setiap level menyimpan kejutan.

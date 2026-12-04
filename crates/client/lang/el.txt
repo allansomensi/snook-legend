@@ -115,8 +115,6 @@ Your friend left the table.	Ο φίλος σου έφυγε από το τραπ
 Your friend isn't playing right now.	Ο φίλος σου δεν παίζει αυτή τη στιγμή.
 You can only watch your friends.	Μπορείς να παρακολουθείς μόνο τους φίλους σου.
 You can't watch this game.	Δεν μπορείς να παρακολουθήσεις αυτή την παρτίδα.
-{n} points to {tier}	{n} πόντοι για {tier}
-Top tier	Ανώτατη κατηγορία
 Reactions {n}/{total}	Αντιδράσεις {n}/{total}
 Haunted table	Στοιχειωμένο τραπέζι
 Win a rated game during Halloween (Oct 24 – Nov 2).	Κέρδισε μια βαθμολογημένη παρτίδα το Halloween (24 Οκτ – 2 Νοε).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Το το
 There are too many tournaments right now. Join one!	Υπάρχουν πάρα πολλά τουρνουά αυτή τη στιγμή. Μπες σε ένα!
 This is a LAN server: join as a guest.	Αυτός είναι διακομιστής LAN: μπες ως επισκέπτης.
 Fifteen rivals, a tour and ghosts of real players	Δεκαπέντε αντίπαλοι, ένα τουρ και φαντάσματα πραγματικών παικτών
-Tier	Κατηγορία
 Time per shot	Χρόνος ανά χτύπημα
 Too many failed attempts. Wait a few minutes and try again.	Πάρα πολλές αποτυχημένες προσπάθειες. Περίμενε λίγα λεπτά και δοκίμασε ξανά.
 Too many messages.	Πάρα πολλά μηνύματα.
@@ -1707,7 +1704,6 @@ Back to the tournament	Πίσω στο τουρνουά
 Continue against {name}	Συνέχεια με {name}
 You left your game: it counts as a loss.	Έφυγες από την παρτίδα: μετράει ως ήττα.
 new level	νέο επίπεδο
-Level {n} brings: {item}	Το επίπεδο {n} φέρνει: {item}
 Level 5	Επίπεδο 5
 Reach level 5.	Φτάσε στο επίπεδο 5.
 Level 10	Επίπεδο 10
@@ -1729,27 +1725,19 @@ Lifer	Μια ζωή στο τραπέζι
 Apprentice's chalk	Κιμωλία του μαθητευόμενου
 Journeyman's chalk	Κιμωλία του τεχνίτη
 Achievements	Επιτεύγματα
-Leagues and levels	Λίγκες και επίπεδα
 Next league: {tier}	Επόμενη λίγκα: {tier}
 The top league.	Η κορυφαία λίγκα.
-Every prize of the levels is won.	Όλα τα έπαθλα των επιπέδων κερδήθηκαν.
 None yet: the first is one game away.	Κανένα ακόμα: το πρώτο απέχει μία παρτίδα.
 {coins} and {item}	{coins} και {item}
 Leagues	Λίγκες
-Levels	Επίπεδα
-By playing. Every level pays {n} coins.	Παίζοντας. Κάθε επίπεδο δίνει {n} νομίσματα.
 where everyone starts	εκεί που ξεκινούν όλοι
 from {n}	από {n}
-The top level.	Το ανώτατο επίπεδο.
-{n} XP to level {next}	{n} XP για το επίπεδο {next}
-{n} levels to go	Επίπεδα που απομένουν: {n}
 new league	νέα λίγκα
 Old-timer's black	Μαύρο του παλιού
 Expert league blue	Μπλε της λίγκας Ειδήμων
 Master league violet	Βιολετί της λίγκας Μάστερ
 Legend league gold	Χρυσό της λίγκας Θρύλος
 Skilled league chalk	Κιμωλία της λίγκας Ικανός
-By rating. Each league pays once.	Με βάση τη βαθμολογία. Κάθε λίγκα δίνει έπαθλο μία φορά.
 cue	στέκα
 cloth	τσόχα
 chalk	κιμωλία
@@ -1776,7 +1764,6 @@ Saturday Cup	Κύπελλο Σαββάτου
 Something went wrong. Try again.	Κάτι πήγε στραβά. Δοκίμασε ξανά.
 member for 1 day	μέλος εδώ και 1 ημέρα
 Game in progress: 1 ball left	Παρτίδα σε εξέλιξη: απομένει 1 μπάλα
-1 level to go	απομένει 1 επίπεδο
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Ακόμα 1 online νίκη με αυτή τη στέκα για το επίπεδο {n}. Τα επίπεδα απλώς προσθέτουν σημάδια στη στέκα.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	δική σου δήλωση
 {name} takes the cue ball in hand.	Ο/Η {name} παίρνει τη λευκή στο χέρι.
 {next} has the cue ball in hand behind the head string.	Ο/Η {next} έχει τη λευκή στο χέρι πίσω από τη γραμμή κεφαλής.
 {next} has the cue ball in hand: anywhere on the table.	Ο/Η {next} έχει τη λευκή στο χέρι: οπουδήποτε στο τραπέζι.
-{n} points to {tier} ({rules})	{n} πόντοι για {tier} ({rules})
 {n} waiting	Σε αναμονή: {n}
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Ένα φάουλ δίνει στον αντίπαλο μπάλες της ομάδας του. Μπάλα στο χέρι υπάρχει μόνο στο σπάσιμο, και δηλώνεται μόνο η τρύπα της 8.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Ένα φάουλ δίνει στον αντίπαλο μπάλα στο χέρι, οπουδήποτε στο τραπέζι. Δηλώνεται μόνο η τρύπα της 8, σε κάθε χτύπημα σε αυτήν, και το σπάσιμο πρέπει να στείλει τέσσερις μπάλες σε μπάντα.
@@ -2066,7 +2052,6 @@ offline: click to connect	εκτός σύνδεσης: πάτα για σύνδ�
 Ruby	Ρουμπίνι
 Interface sounds	Ήχοι διεπαφής
 A click when you press buttons, tabs and windows.	Ένα κλικ όταν πατάς κουμπιά, καρτέλες και παράθυρα.
-Current level	Τρέχον επίπεδο
 Daily game with {name}	Ημερήσια παρτίδα με {name}
 Each of you plays a turn whenever you can: the game can last days.	Ο καθένας παίζει τη σειρά του όποτε μπορεί: η παρτίδα μπορεί να κρατήσει μέρες.
 In the shop, for {n} coins	Στο κατάστημα, για {n} νομίσματα
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Σύνδεσμοι προς άλ
 Open this link?	Άνοιγμα αυτού του συνδέσμου;
 It leads out of the game. Open it only if you trust who sent it.	Οδηγεί έξω από το παιχνίδι. Άνοιξέ τον μόνο αν εμπιστεύεσαι αυτόν που τον έστειλε.
 Careful: its address has letters that look like others.	Προσοχή: η διεύθυνσή του έχει γράμματα που μοιάζουν με άλλα.
+League	Λίγκα
+Amateur I	Ερασιτέχνης I
+Amateur II	Ερασιτέχνης II
+Skilled I	Ικανός I
+Skilled II	Ικανός II
+Professional I	Επαγγελματίας I
+Professional II	Επαγγελματίας II
+Master I	Μάστερ I
+Master II	Μάστερ II
+Grandmaster I	Γκραν μάστερ I
+Grandmaster II	Γκραν μάστερ II
+Reach the Amateur I league.	Φτάσε στη λίγκα Ερασιτέχνης I.
+Reach the Amateur II league.	Φτάσε στη λίγκα Ερασιτέχνης II.
+Reach the Skilled I league.	Φτάσε στη λίγκα Ικανός I.
+Reach the Skilled II league.	Φτάσε στη λίγκα Ικανός II.
+Reach the Professional I league.	Φτάσε στη λίγκα Επαγγελματίας I.
+Reach the Professional II league.	Φτάσε στη λίγκα Επαγγελματίας II.
+Reach the Master I league.	Φτάσε στη λίγκα Μάστερ I.
+Reach the Master II league.	Φτάσε στη λίγκα Μάστερ II.
+Reach the Grandmaster I league.	Φτάσε στη λίγκα Γκραν μάστερ I.
+Reach the Grandmaster II league.	Φτάσε στη λίγκα Γκραν μάστερ II.
+Reach the Legend league.	Φτάσε στη λίγκα Θρύλος.
+Amateur league frame	Πλαίσιο της λίγκας Ερασιτέχνης
+Amateur league cloth	Τσόχα της λίγκας Ερασιτέχνης
+Skilled league frame	Πλαίσιο της λίγκας Ικανός
+Skilled league cue	Στέκα της λίγκας Ικανός
+Professional league frame	Πλαίσιο της λίγκας Επαγγελματίας
+Professional league cloth	Τσόχα της λίγκας Επαγγελματίας
+Master league frame	Πλαίσιο της λίγκας Μάστερ
+Master league cue	Στέκα της λίγκας Μάστερ
+Grandmaster league frame	Πλαίσιο της λίγκας Γκραν μάστερ
+Grandmaster league cloth	Τσόχα της λίγκας Γκραν μάστερ
+Legend league frame	Πλαίσιο της λίγκας Θρύλος
+{n} to {tier}	Ακόμα {n} για {tier}
+The top league	Η κορυφαία λίγκα
+Provisional games: {n} of {total}	Προσωρινές παρτίδες: {n} από {total}
+New best: {n}	Νέο ρεκόρ: {n}
+New league	Νέα λίγκα
++{n} coins	+{n} νομίσματα
+New item: {name}	Νέο αντικείμενο: {name}
+This league is yours for good: nobody goes back down.	Αυτή η λίγκα είναι δική σου για πάντα: κανείς δεν υποβιβάζεται.
+{n} in the lounge	Στο σαλόνι: {n}
+The road of the leagues	Ο δρόμος των λιγκών
+Your league is that of the highest rating you ever had: nobody goes back down.	Η λίγκα σου είναι αυτή της υψηλότερης βαθμολογίας που είχες ποτέ: κανείς δεν υποβιβάζεται.
+You are here	Είσαι εδώ
+{name} is here	Ο/Η {name} είναι εδώ
+Nobody has got here yet	Κανείς δεν έχει φτάσει ακόμα εδώ
+nobody here now	κανείς εδώ τώρα
+Play to level up: every level holds a surprise.	Παίξε για να ανεβείς επίπεδο: κάθε επίπεδο κρύβει μια έκπληξη.

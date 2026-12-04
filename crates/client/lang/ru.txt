@@ -115,8 +115,6 @@ Your friend left the table.	Ваш друг ушёл из-за стола.
 Your friend isn't playing right now.	Ваш друг сейчас не играет.
 You can only watch your friends.	Смотреть можно только партии друзей.
 You can't watch this game.	Эту партию нельзя смотреть.
-{n} points to {tier}	{n} очк. до лиги «{tier}»
-Top tier	Высшая лига
 Reactions {n}/{total}	Реакции {n}/{total}
 Haunted table	Стол с привидениями
 Win a rated game during Halloween (Oct 24 – Nov 2).	Выиграйте рейтинговую партию на Хеллоуин (24 окт. – 2 нояб.).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Турн�
 There are too many tournaments right now. Join one!	Сейчас слишком много турниров. Присоединяйтесь к одному из них!
 This is a LAN server: join as a guest.	Это LAN-сервер: войдите как гость.
 Fifteen rivals, a tour and ghosts of real players	Пятнадцать соперников, тур и призраки реальных игроков
-Tier	Лига
 Time per shot	Время на удар
 Too many failed attempts. Wait a few minutes and try again.	Слишком много неудачных попыток. Подождите несколько минут и попробуйте снова.
 Too many messages.	Слишком много сообщений.
@@ -1707,7 +1704,6 @@ Back to the tournament	К турниру
 Continue against {name}	Продолжить против игрока {name}
 You left your game: it counts as a loss.	Вы покинули партию: засчитано поражение.
 new level	новый уровень
-Level {n} brings: {item}	Уровень {n} даст: {item}
 Level 5	Уровень 5
 Reach level 5.	Достигните 5-го уровня.
 Level 10	Уровень 10
@@ -1729,27 +1725,19 @@ Lifer	Старожил
 Apprentice's chalk	Мел ученика
 Journeyman's chalk	Мел подмастерья
 Achievements	Достижения
-Leagues and levels	Лиги и уровни
 Next league: {tier}	Следующая лига: {tier}
 The top league.	Высшая лига.
-Every prize of the levels is won.	Все призы за уровни получены.
 None yet: the first is one game away.	Пока нет: первый — через одну партию.
 {coins} and {item}	{coins} и {item}
 Leagues	Лиги
-Levels	Уровни
-By playing. Every level pays {n} coins.	За игру. Каждый уровень приносит {n} мон.
 where everyone starts	здесь начинают все
 from {n}	от {n}
-The top level.	Высший уровень.
-{n} XP to level {next}	До уровня {next}: {n} опыта
-{n} levels to go	осталось уровней: {n}
 new league	новая лига
 Old-timer's black	Чёрный старожила
 Expert league blue	Синий лиги «Эксперт»
 Master league violet	Фиолетовый лиги «Мастер»
 Legend league gold	Золотой лиги «Легенда»
 Skilled league chalk	Мел лиги «Опытный»
-By rating. Each league pays once.	По рейтингу. Каждая лига награждает один раз.
 cue	кий
 cloth	сукно
 chalk	мел
@@ -1776,7 +1764,6 @@ Saturday Cup	Кубок субботы
 Something went wrong. Try again.	Что-то пошло не так. Попробуйте ещё раз.
 member for 1 day	с нами 1 день
 Game in progress: 1 ball left	Идёт партия: остался 1 шар
-1 level to go	остался 1 уровень
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Ещё 1 победа онлайн с этим кием до уровня {n}. Уровни лишь добавляют на кий отметки.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	ваш заказ
 {name} takes the cue ball in hand.	{name} берёт биток с руки.
 {next} has the cue ball in hand behind the head string.	{next}: биток с руки из дома.
 {next} has the cue ball in hand: anywhere on the table.	{next}: биток с руки, в любое место стола.
-{n} points to {tier} ({rules})	{n} очк. до лиги «{tier}» ({rules})
 {n} waiting	Ждут: {n}
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Фол отдаёт сопернику шары его группы. Биток с руки только на разбое, а заказывается только луза для восьмёрки.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Фол даёт сопернику биток с руки в любое место стола. Заказывают только лузу для восьмёрки, при каждом ударе по ней, а на разбое четыре шара должны коснуться борта.
@@ -2066,7 +2052,6 @@ offline: click to connect	не в сети: нажмите, чтобы подк�
 Ruby	Рубин
 Interface sounds	Звуки интерфейса
 A click when you press buttons, tabs and windows.	Щелчок при нажатии кнопок, вкладок и окон.
-Current level	Текущий уровень
 Daily game with {name}	Дневная партия с {name}
 Each of you plays a turn whenever you can: the game can last days.	Каждый ходит, когда может: партия может длиться днями.
 In the shop, for {n} coins	В магазине за {n} мон.
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Ссылки на другие �
 Open this link?	Открыть эту ссылку?
 It leads out of the game. Open it only if you trust who sent it.	Она ведёт за пределы игры. Открывайте, только если доверяете отправителю.
 Careful: its address has letters that look like others.	Осторожно: в адресе есть буквы, похожие на другие.
+League	Лига
+Amateur I	Любитель I
+Amateur II	Любитель II
+Skilled I	Опытный I
+Skilled II	Опытный II
+Professional I	Профессионал I
+Professional II	Профессионал II
+Master I	Мастер I
+Master II	Мастер II
+Grandmaster I	Гроссмейстер I
+Grandmaster II	Гроссмейстер II
+Reach the Amateur I league.	Достигните лиги «Любитель I».
+Reach the Amateur II league.	Достигните лиги «Любитель II».
+Reach the Skilled I league.	Достигните лиги «Опытный I».
+Reach the Skilled II league.	Достигните лиги «Опытный II».
+Reach the Professional I league.	Достигните лиги «Профессионал I».
+Reach the Professional II league.	Достигните лиги «Профессионал II».
+Reach the Master I league.	Достигните лиги «Мастер I».
+Reach the Master II league.	Достигните лиги «Мастер II».
+Reach the Grandmaster I league.	Достигните лиги «Гроссмейстер I».
+Reach the Grandmaster II league.	Достигните лиги «Гроссмейстер II».
+Reach the Legend league.	Достигните лиги «Легенда».
+Amateur league frame	Рамка лиги «Любитель»
+Amateur league cloth	Сукно лиги «Любитель»
+Skilled league frame	Рамка лиги «Опытный»
+Skilled league cue	Кий лиги «Опытный»
+Professional league frame	Рамка лиги «Профессионал»
+Professional league cloth	Сукно лиги «Профессионал»
+Master league frame	Рамка лиги «Мастер»
+Master league cue	Кий лиги «Мастер»
+Grandmaster league frame	Рамка лиги «Гроссмейстер»
+Grandmaster league cloth	Сукно лиги «Гроссмейстер»
+Legend league frame	Рамка лиги «Легенда»
+{n} to {tier}	{n} до лиги «{tier}»
+The top league	Высшая лига
+Provisional games: {n} of {total}	Калибровочные партии: {n} из {total}
+New best: {n}	Новый рекорд: {n}
+New league	Новая лига
++{n} coins	+{n} мон.
+New item: {name}	Новый предмет: {name}
+This league is yours for good: nobody goes back down.	Эта лига ваша навсегда: понижений не бывает.
+{n} in the lounge	В лобби: {n}
+The road of the leagues	Путь по лигам
+Your league is that of the highest rating you ever had: nobody goes back down.	Вашу лигу определяет ваш наивысший рейтинг за всё время: понижений не бывает.
+You are here	Вы здесь
+{name} is here	{name} здесь
+Nobody has got here yet	Сюда ещё никто не добрался
+nobody here now	сейчас здесь никого
+Play to level up: every level holds a surprise.	Играйте, чтобы повышать уровень: каждый уровень таит сюрприз.

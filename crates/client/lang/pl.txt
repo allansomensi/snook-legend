@@ -115,8 +115,6 @@ Your friend left the table.	Twój znajomy odszedł od stołu.
 Your friend isn't playing right now.	Twój znajomy teraz nie gra.
 You can only watch your friends.	Możesz oglądać tylko znajomych.
 You can't watch this game.	Nie możesz oglądać tej partii.
-{n} points to {tier}	Do ligi {tier}: {n} pkt
-Top tier	Najwyższa liga
 Reactions {n}/{total}	Reakcje {n}/{total}
 Haunted table	Nawiedzony stół
 Win a rated game during Halloween (Oct 24 – Nov 2).	Wygraj partię rankingową w Halloween (24 paź – 2 lis).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Turniej z
 There are too many tournaments right now. Join one!	Jest teraz za dużo turniejów. Dołącz do któregoś!
 This is a LAN server: join as a guest.	To serwer LAN: dołącz jako gość.
 Fifteen rivals, a tour and ghosts of real players	Piętnastu rywali, trasa i duchy prawdziwych graczy
-Tier	Liga
 Time per shot	Czas na uderzenie
 Too many failed attempts. Wait a few minutes and try again.	Za dużo nieudanych prób. Odczekaj kilka minut i spróbuj ponownie.
 Too many messages.	Za dużo wiadomości.
@@ -1707,7 +1704,6 @@ Back to the tournament	Wróć do turnieju
 Continue against {name}	Graj dalej z: {name}
 You left your game: it counts as a loss.	Opuszczono partię: liczy się jako porażka.
 new level	nowy poziom
-Level {n} brings: {item}	Poziom {n} daje: {item}
 Level 5	Poziom 5
 Reach level 5.	Osiągnij poziom 5.
 Level 10	Poziom 10
@@ -1729,27 +1725,19 @@ Lifer	Na całe życie
 Apprentice's chalk	Kreda ucznia
 Journeyman's chalk	Kreda czeladnika
 Achievements	Osiągnięcia
-Leagues and levels	Ligi i poziomy
 Next league: {tier}	Następna liga: {tier}
 The top league.	Najwyższa liga.
-Every prize of the levels is won.	Zdobyto wszystkie nagrody za poziomy.
 None yet: the first is one game away.	Jeszcze żadnego: pierwsze jest o jedną partię stąd.
 {coins} and {item}	{coins} i {item}
 Leagues	Ligi
-Levels	Poziomy
-By playing. Every level pays {n} coins.	Za grę. Każdy poziom daje monety: {n}.
 where everyone starts	tu wszyscy zaczynają
 from {n}	od {n}
-The top level.	Najwyższy poziom.
-{n} XP to level {next}	{n} XP do poziomu {next}
-{n} levels to go	poziomy do zdobycia: {n}
 new league	nowa liga
 Old-timer's black	Czerń weterana
 Expert league blue	Błękit ligi Ekspert
 Master league violet	Fiolet ligi Mistrz
 Legend league gold	Złoto ligi Legenda
 Skilled league chalk	Kreda ligi Zaawansowany
-By rating. Each league pays once.	Za ranking. Każda liga nagradza raz.
 cue	kij
 cloth	sukno
 chalk	kreda
@@ -1776,7 +1764,6 @@ Saturday Cup	Puchar Sobotni
 Something went wrong. Try again.	Coś poszło nie tak. Spróbuj ponownie.
 member for 1 day	z nami od 1 dnia
 Game in progress: 1 ball left	Trwająca partia · na stole została 1 bila
-1 level to go	do zdobycia został 1 poziom
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Jeszcze 1 wygrana online tym kijem do poziomu {n}. Poziomy dodają kijowi tylko zdobienia.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	twoja deklaracja
 {name} takes the cue ball in hand.	{name} bierze białą z ręki.
 {next} has the cue ball in hand behind the head string.	{next} ma białą z ręki za linią startową.
 {next} has the cue ball in hand: anywhere on the table.	{next} ma białą z ręki: w dowolnym miejscu stołu.
-{n} points to {tier} ({rules})	Do ligi {tier}: {n} pkt ({rules})
 {n} waiting	czekający: {n}
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Faul daje przeciwnikowi bile z jego grupy. Biała z ręki tylko przy rozbiciu, a deklaruje się tylko łuzę dla ósemki.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Faul daje przeciwnikowi białą z ręki w dowolnym miejscu stołu. Deklaruje się tylko łuzę ósemki, przy każdym uderzeniu na nią, a rozbicie musi doprowadzić cztery bile do band.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: kliknij, aby połączyć
 Ruby	Rubin
 Interface sounds	Dźwięki interfejsu
 A click when you press buttons, tabs and windows.	Kliknięcie przy naciskaniu przycisków, kart i okien.
-Current level	Obecny poziom
 Daily game with {name}	Gra dzienna z {name}
 Each of you plays a turn whenever you can: the game can last days.	Każde z was gra swoją turę, kiedy może: gra może trwać dni.
 In the shop, for {n} coins	W sklepie za {n} monet
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Tutaj nie można wysyłać link�
 Open this link?	Otworzyć ten link?
 It leads out of the game. Open it only if you trust who sent it.	Prowadzi poza grę. Otwórz go tylko, jeśli ufasz osobie, która go wysłała.
 Careful: its address has letters that look like others.	Uwaga: adres zawiera litery, które wyglądają jak inne.
+League	Liga
+Amateur I	Amator I
+Amateur II	Amator II
+Skilled I	Zaawansowany I
+Skilled II	Zaawansowany II
+Professional I	Zawodowiec I
+Professional II	Zawodowiec II
+Master I	Mistrz I
+Master II	Mistrz II
+Grandmaster I	Arcymistrz I
+Grandmaster II	Arcymistrz II
+Reach the Amateur I league.	Awansuj do ligi Amator I.
+Reach the Amateur II league.	Awansuj do ligi Amator II.
+Reach the Skilled I league.	Awansuj do ligi Zaawansowany I.
+Reach the Skilled II league.	Awansuj do ligi Zaawansowany II.
+Reach the Professional I league.	Awansuj do ligi Zawodowiec I.
+Reach the Professional II league.	Awansuj do ligi Zawodowiec II.
+Reach the Master I league.	Awansuj do ligi Mistrz I.
+Reach the Master II league.	Awansuj do ligi Mistrz II.
+Reach the Grandmaster I league.	Awansuj do ligi Arcymistrz I.
+Reach the Grandmaster II league.	Awansuj do ligi Arcymistrz II.
+Reach the Legend league.	Awansuj do ligi Legenda.
+Amateur league frame	Ramka ligi Amator
+Amateur league cloth	Sukno ligi Amator
+Skilled league frame	Ramka ligi Zaawansowany
+Skilled league cue	Kij ligi Zaawansowany
+Professional league frame	Ramka ligi Zawodowiec
+Professional league cloth	Sukno ligi Zawodowiec
+Master league frame	Ramka ligi Mistrz
+Master league cue	Kij ligi Mistrz
+Grandmaster league frame	Ramka ligi Arcymistrz
+Grandmaster league cloth	Sukno ligi Arcymistrz
+Legend league frame	Ramka ligi Legenda
+{n} to {tier}	Do ligi {tier}: {n} pkt
+The top league	Najwyższa liga
+Provisional games: {n} of {total}	Partie wstępne: {n} z {total}
+New best: {n}	Nowy rekord: {n}
+New league	Nowa liga
++{n} coins	Monety: +{n}
+New item: {name}	Nowy przedmiot: {name}
+This league is yours for good: nobody goes back down.	Ta liga jest twoja na zawsze: nikt nie spada.
+{n} in the lounge	W lobby: {n}
+The road of the leagues	Droga przez ligi
+Your league is that of the highest rating you ever had: nobody goes back down.	O twojej lidze decyduje najwyższy ranking, jaki udało ci się zdobyć: nikt nie spada.
+You are here	Jesteś tutaj
+{name} is here	{name} jest tutaj
+Nobody has got here yet	Nikt tu jeszcze nie dotarł
+nobody here now	teraz nikogo tu nie ma
+Play to level up: every level holds a surprise.	Graj, aby zdobywać poziomy: każdy kryje niespodziankę.

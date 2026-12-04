@@ -115,8 +115,6 @@ Your friend left the table.	Il tuo amico ha lasciato il tavolo.
 Your friend isn't playing right now.	Il tuo amico non sta giocando ora.
 You can only watch your friends.	Puoi guardare solo i tuoi amici.
 You can't watch this game.	Non puoi guardare questa partita.
-{n} points to {tier}	{n} punti per {tier}
-Top tier	Categoria massima
 Reactions {n}/{total}	Reazioni {n}/{total}
 Haunted table	Tavolo stregato
 Win a rated game during Halloween (Oct 24 – Nov 2).	Vinci una partita classificata ad Halloween (24 ott – 2 nov).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Il torneo
 There are too many tournaments right now. Join one!	Ci sono troppi tornei al momento. Unisciti a uno!
 This is a LAN server: join as a guest.	Questo è un server LAN: unisciti come ospite.
 Fifteen rivals, a tour and ghosts of real players	Quindici avversari, un circuito e i fantasmi di giocatori reali
-Tier	Categoria
 Time per shot	Tempo per tiro
 Too many failed attempts. Wait a few minutes and try again.	Troppi tentativi falliti. Attendi qualche minuto e riprova.
 Too many messages.	Troppi messaggi.
@@ -1707,7 +1704,6 @@ Back to the tournament	Torna al torneo
 Continue against {name}	Continua contro {name}
 You left your game: it counts as a loss.	Hai lasciato la partita: vale come sconfitta.
 new level	nuovo livello
-Level {n} brings: {item}	Il livello {n} porta: {item}
 Level 5	Livello 5
 Reach level 5.	Raggiungi il livello 5.
 Level 10	Livello 10
@@ -1729,27 +1725,19 @@ Lifer	Da una vita
 Apprentice's chalk	Gesso dell'apprendista
 Journeyman's chalk	Gesso del mestierante
 Achievements	Obiettivi
-Leagues and levels	Leghe e livelli
 Next league: {tier}	Prossima lega: {tier}
 The top league.	La lega più alta.
-Every prize of the levels is won.	Tutti i premi dei livelli sono stati vinti.
 None yet: the first is one game away.	Ancora nessuno: il primo è a una partita di distanza.
 {coins} and {item}	{coins} e {item}
 Leagues	Leghe
-Levels	Livelli
-By playing. Every level pays {n} coins.	Giocando. Ogni livello dà {n} monete.
 where everyone starts	dove iniziano tutti
 from {n}	da {n}
-The top level.	Il livello massimo.
-{n} XP to level {next}	{n} XP al livello {next}
-{n} levels to go	mancano {n} livelli
 new league	nuova lega
 Old-timer's black	Nero della vecchia guardia
 Expert league blue	Blu della lega Esperto
 Master league violet	Viola della lega Maestro
 Legend league gold	Oro della lega Leggenda
 Skilled league chalk	Gesso della lega Abile
-By rating. Each league pays once.	In base al punteggio. Ogni lega paga una sola volta.
 cue	stecca
 cloth	panno
 chalk	gesso
@@ -1776,7 +1764,6 @@ Saturday Cup	Coppa del Sabato
 Something went wrong. Try again.	Qualcosa è andato storto. Riprova.
 member for 1 day	membro da 1 giorno
 Game in progress: 1 ball left	Partita in corso: resta 1 palla
-1 level to go	manca 1 livello
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Ancora 1 vittoria online con questa stecca per il livello {n}. I livelli aggiungono solo tacche alla stecca.
 Home	Inizio
 End	Fine
@@ -2020,7 +2007,6 @@ your call	chiamata da te
 {name} takes the cue ball in hand.	{name} prende la bianca in mano.
 {next} has the cue ball in hand behind the head string.	{next} ha la bianca in mano dietro la linea di testa.
 {next} has the cue ball in hand: anywhere on the table.	{next} ha la bianca in mano: ovunque sul tavolo.
-{n} points to {tier} ({rules})	{n} punti per {tier} ({rules})
 {n} waiting	{n} in attesa
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Un fallo dà all'avversario palle del suo gruppo. La bianca è in mano solo alla spaccata, e si chiama solo la buca della 8.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Un fallo dà all'avversario la bianca in mano, ovunque sul tavolo. Si chiama solo la buca della 8, a ogni tiro su di lei, e la spaccata deve mandare quattro palle in sponda.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: clicca per connetterti
 Ruby	Rubino
 Interface sounds	Suoni dell'interfaccia
 A click when you press buttons, tabs and windows.	Un clic quando premi pulsanti, schede e finestre.
-Current level	Livello attuale
 Daily game with {name}	Partita giornaliera con {name}
 Each of you plays a turn whenever you can: the game can last days.	Ognuno gioca il suo turno quando può: la partita può durare giorni.
 In the shop, for {n} coins	Nel negozio, per {n} monete
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Qui non si possono inviare link 
 Open this link?	Aprire questo link?
 It leads out of the game. Open it only if you trust who sent it.	Porta fuori dal gioco. Aprilo solo se ti fidi di chi l'ha inviato.
 Careful: its address has letters that look like others.	Attenzione: il suo indirizzo ha lettere che somigliano ad altre.
+League	Lega
+Amateur I	Dilettante I
+Amateur II	Dilettante II
+Skilled I	Abile I
+Skilled II	Abile II
+Professional I	Professionista I
+Professional II	Professionista II
+Master I	Maestro I
+Master II	Maestro II
+Grandmaster I	Gran maestro I
+Grandmaster II	Gran maestro II
+Reach the Amateur I league.	Raggiungi la lega Dilettante I.
+Reach the Amateur II league.	Raggiungi la lega Dilettante II.
+Reach the Skilled I league.	Raggiungi la lega Abile I.
+Reach the Skilled II league.	Raggiungi la lega Abile II.
+Reach the Professional I league.	Raggiungi la lega Professionista I.
+Reach the Professional II league.	Raggiungi la lega Professionista II.
+Reach the Master I league.	Raggiungi la lega Maestro I.
+Reach the Master II league.	Raggiungi la lega Maestro II.
+Reach the Grandmaster I league.	Raggiungi la lega Gran maestro I.
+Reach the Grandmaster II league.	Raggiungi la lega Gran maestro II.
+Reach the Legend league.	Raggiungi la lega Leggenda.
+Amateur league frame	Cornice della lega Dilettante
+Amateur league cloth	Panno della lega Dilettante
+Skilled league frame	Cornice della lega Abile
+Skilled league cue	Stecca della lega Abile
+Professional league frame	Cornice della lega Professionista
+Professional league cloth	Panno della lega Professionista
+Master league frame	Cornice della lega Maestro
+Master league cue	Stecca della lega Maestro
+Grandmaster league frame	Cornice della lega Gran maestro
+Grandmaster league cloth	Panno della lega Gran maestro
+Legend league frame	Cornice della lega Leggenda
+{n} to {tier}	Ancora {n} per {tier}
+The top league	La lega più alta
+Provisional games: {n} of {total}	Partite provvisorie: {n} di {total}
+New best: {n}	Nuovo record: {n}
+New league	Nuova lega
++{n} coins	+{n} monete
+New item: {name}	Nuovo oggetto: {name}
+This league is yours for good: nobody goes back down.	Questa lega è tua per sempre: nessuno retrocede.
+{n} in the lounge	{n} nella sala
+The road of the leagues	Il cammino delle leghe
+Your league is that of the highest rating you ever had: nobody goes back down.	La tua lega è quella del punteggio più alto che hai mai avuto: nessuno retrocede.
+You are here	Sei qui
+{name} is here	{name} è qui
+Nobody has got here yet	Nessuno è ancora arrivato qui
+nobody here now	nessuno qui al momento
+Play to level up: every level holds a surprise.	Gioca per salire di livello: ogni livello riserva una sorpresa.

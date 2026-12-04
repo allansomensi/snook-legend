@@ -115,8 +115,6 @@ Your friend left the table.	Tvůj přítel odešel od stolu.
 Your friend isn't playing right now.	Tvůj přítel teď nehraje.
 You can only watch your friends.	Sledovat můžeš jen své přátele.
 You can't watch this game.	Tuto hru nemůžeš sledovat.
-{n} points to {tier}	Do úrovně {tier} zbývá bodů: {n}
-Top tier	Nejvyšší úroveň
 Reactions {n}/{total}	Reakce {n}/{total}
 Haunted table	Strašidelný stůl
 Win a rated game during Halloween (Oct 24 – Nov 2).	Vyhraj hodnocenou hru o Halloweenu (24. 10. – 2. 11.).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Turnaj za
 There are too many tournaments right now. Join one!	Právě běží příliš mnoho turnajů. Připoj se k některému!
 This is a LAN server: join as a guest.	Tohle je LAN server: připoj se jako host.
 Fifteen rivals, a tour and ghosts of real players	Patnáct soupeřů, turné a duchové skutečných hráčů
-Tier	Úroveň
 Time per shot	Čas na šťouch
 Too many failed attempts. Wait a few minutes and try again.	Příliš mnoho neúspěšných pokusů. Počkej pár minut a zkus to znovu.
 Too many messages.	Příliš mnoho zpráv.
@@ -1707,7 +1704,6 @@ Back to the tournament	Zpět do turnaje
 Continue against {name}	Pokračovat proti hráči {name}
 You left your game: it counts as a loss.	Opustil(a) jsi hru: počítá se jako prohra.
 new level	nová úroveň
-Level {n} brings: {item}	Úroveň {n} přináší: {item}
 Level 5	Úroveň 5
 Reach level 5.	Dosáhni úrovně 5.
 Level 10	Úroveň 10
@@ -1729,27 +1725,19 @@ Lifer	Doživotně
 Apprentice's chalk	Učňovská křída
 Journeyman's chalk	Tovaryšská křída
 Achievements	Úspěchy
-Leagues and levels	Ligy a úrovně
 Next league: {tier}	Další liga: {tier}
 The top league.	Nejvyšší liga.
-Every prize of the levels is won.	Všechny odměny za úrovně jsou získané.
 None yet: the first is one game away.	Zatím žádné: první je jen jednu hru daleko.
 {coins} and {item}	{coins} a {item}
 Leagues	Ligy
-Levels	Úrovně
-By playing. Every level pays {n} coins.	Hraním. Každá úroveň dává mince: {n}.
 where everyone starts	tady všichni začínají
 from {n}	od {n}
-The top level.	Nejvyšší úroveň.
-{n} XP to level {next}	{n} XP do úrovně {next}
-{n} levels to go	zbývá úrovní: {n}
 new league	nová liga
 Old-timer's black	Veteránova černá
 Expert league blue	Modrá ligy Expert
 Master league violet	Fialová ligy Mistr
 Legend league gold	Zlatá ligy Legenda
 Skilled league chalk	Křída ligy Zručný
-By rating. Each league pays once.	Podle ratingu. Každá liga odmění jednou.
 cue	tágo
 cloth	sukno
 chalk	křída
@@ -1776,7 +1764,6 @@ Saturday Cup	Sobotní pohár
 Something went wrong. Try again.	Něco se pokazilo. Zkus to znovu.
 member for 1 day	členem 1 den
 Game in progress: 1 ball left	Rozehraná hra: zbývá 1 koule
-1 level to go	zbývá 1 úroveň
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Do úrovně {n} zbývá 1 online výhra s tímto tágem. Úrovně tágu jen přidávají značky.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	tvoje ohlášení
 {name} takes the cue ball in hand.	{name} bere bílou do ruky.
 {next} has the cue ball in hand behind the head string.	{next} má bílou v ruce za čárou rozstřelu.
 {next} has the cue ball in hand: anywhere on the table.	{next} má bílou v ruce: kdekoli na stole.
-{n} points to {tier} ({rules})	Do úrovně {tier} zbývá bodů: {n} ({rules})
 {n} waiting	Čeká: {n}
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Faul dává soupeři koule z jeho skupiny. Bílá v ruce je jen při rozstřelu a ohlašuje se jen díra pro osmičku.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Faul dává soupeři bílou v ruce kdekoli na stole. Ohlašuje se jen díra pro osmičku, při každém šťouchu na ni, a rozstřel musí dostat čtyři koule k mantinelu.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: klikni pro připojení
 Ruby	Rubín
 Interface sounds	Zvuky rozhraní
 A click when you press buttons, tabs and windows.	Cvaknutí při stisku tlačítek, karet a oken.
-Current level	Aktuální úroveň
 Daily game with {name}	Denní hra s hráčem {name}
 Each of you plays a turn whenever you can: the game can last days.	Každý z vás táhne, kdy může: hra může trvat i dny.
 In the shop, for {n} coins	V obchodě za {n} mincí
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Odkazy na jiné weby sem nelze p
 Open this link?	Otevřít tento odkaz?
 It leads out of the game. Open it only if you trust who sent it.	Vede mimo hru. Otevři ho, jen pokud věříš tomu, kdo ho poslal.
 Careful: its address has letters that look like others.	Pozor: adresa obsahuje písmena, která vypadají jako jiná.
+League	Liga
+Amateur I	Amatér I
+Amateur II	Amatér II
+Skilled I	Zručný I
+Skilled II	Zručný II
+Professional I	Profesionál I
+Professional II	Profesionál II
+Master I	Mistr I
+Master II	Mistr II
+Grandmaster I	Velmistr I
+Grandmaster II	Velmistr II
+Reach the Amateur I league.	Dosáhni ligy Amatér I.
+Reach the Amateur II league.	Dosáhni ligy Amatér II.
+Reach the Skilled I league.	Dosáhni ligy Zručný I.
+Reach the Skilled II league.	Dosáhni ligy Zručný II.
+Reach the Professional I league.	Dosáhni ligy Profesionál I.
+Reach the Professional II league.	Dosáhni ligy Profesionál II.
+Reach the Master I league.	Dosáhni ligy Mistr I.
+Reach the Master II league.	Dosáhni ligy Mistr II.
+Reach the Grandmaster I league.	Dosáhni ligy Velmistr I.
+Reach the Grandmaster II league.	Dosáhni ligy Velmistr II.
+Reach the Legend league.	Dosáhni ligy Legenda.
+Amateur league frame	Rámeček ligy Amatér
+Amateur league cloth	Sukno ligy Amatér
+Skilled league frame	Rámeček ligy Zručný
+Skilled league cue	Tágo ligy Zručný
+Professional league frame	Rámeček ligy Profesionál
+Professional league cloth	Sukno ligy Profesionál
+Master league frame	Rámeček ligy Mistr
+Master league cue	Tágo ligy Mistr
+Grandmaster league frame	Rámeček ligy Velmistr
+Grandmaster league cloth	Sukno ligy Velmistr
+Legend league frame	Rámeček ligy Legenda
+{n} to {tier}	Ještě {n} do ligy {tier}
+The top league	Nejvyšší liga
+Provisional games: {n} of {total}	Provizorní hry: {n} z {total}
+New best: {n}	Nové maximum: {n}
+New league	Nová liga
++{n} coins	Mince +{n}
+New item: {name}	Nový předmět: {name}
+This league is yours for good: nobody goes back down.	Tato liga je tvoje napořád: nikdo nesestupuje.
+{n} in the lounge	V herně: {n}
+The road of the leagues	Cesta ligami
+Your league is that of the highest rating you ever had: nobody goes back down.	Tvoje liga se řídí tvým nejvyšším dosaženým ratingem: nikdo nesestupuje.
+You are here	Jsi tady
+{name} is here	{name} je tady
+Nobody has got here yet	Zatím se sem nikdo nedostal
+nobody here now	teď tu nikdo není
+Play to level up: every level holds a surprise.	Hraj a zvyšuj si úroveň: každá úroveň skrývá překvapení.

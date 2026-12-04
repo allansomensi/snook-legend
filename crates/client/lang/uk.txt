@@ -115,8 +115,6 @@ Your friend left the table.	Ваш друг пішов з-за столу.
 Your friend isn't playing right now.	Ваш друг зараз не грає.
 You can only watch your friends.	Дивитися можна лише партії друзів.
 You can't watch this game.	Ви не можете дивитися цю партію.
-{n} points to {tier}	Ще {n} оч. до ліги «{tier}»
-Top tier	Найвища ліга
 Reactions {n}/{total}	Реакції {n}/{total}
 Haunted table	Стіл із привидами
 Win a rated game during Halloween (Oct 24 – Nov 2).	Виграйте рейтингову партію на Гелловін (24 жовт. – 2 листоп.).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Турн�
 There are too many tournaments right now. Join one!	Зараз забагато турнірів. Приєднайтеся до одного з них!
 This is a LAN server: join as a guest.	Це LAN-сервер: приєднуйтеся як гість.
 Fifteen rivals, a tour and ghosts of real players	П’ятнадцять суперників, тур і привиди справжніх гравців
-Tier	Ліга
 Time per shot	Час на удар
 Too many failed attempts. Wait a few minutes and try again.	Забагато невдалих спроб. Зачекайте кілька хвилин і спробуйте ще раз.
 Too many messages.	Забагато повідомлень.
@@ -1707,7 +1704,6 @@ Back to the tournament	Назад до турніру
 Continue against {name}	Продовжити проти {name}
 You left your game: it counts as a loss.	Ви покинули партію: вам зараховано поразку.
 new level	новий рівень
-Level {n} brings: {item}	Рівень {n} дає: {item}
 Level 5	Рівень 5
 Reach level 5.	Досягніть 5-го рівня.
 Level 10	Рівень 10
@@ -1729,27 +1725,19 @@ Lifer	Довічний
 Apprentice's chalk	Крейда учня
 Journeyman's chalk	Крейда підмайстра
 Achievements	Досягнення
-Leagues and levels	Ліги та рівні
 Next league: {tier}	Наступна ліга: {tier}
 The top league.	Найвища ліга.
-Every prize of the levels is won.	Усі призи за рівні здобуто.
 None yet: the first is one game away.	Поки жодного: перший — за одну партію.
 {coins} and {item}	{coins} і {item}
 Leagues	Ліги
-Levels	Рівні
-By playing. Every level pays {n} coins.	За гру. Кожен рівень дає монети: {n}.
 where everyone starts	тут починають усі
 from {n}	від {n}
-The top level.	Найвищий рівень.
-{n} XP to level {next}	{n} XP до рівня {next}
-{n} levels to go	Залишилося рівнів: {n}
 new league	нова ліга
 Old-timer's black	Чорний старожила
 Expert league blue	Синій ліги «Експерт»
 Master league violet	Фіолетовий ліги «Майстер»
 Legend league gold	Золотий ліги «Легенда»
 Skilled league chalk	Крейда ліги «Вправний»
-By rating. Each league pays once.	За рейтингом. Кожна ліга дає приз один раз.
 cue	кий
 cloth	сукно
 chalk	крейда
@@ -1776,7 +1764,6 @@ Saturday Cup	Суботній кубок
 Something went wrong. Try again.	Щось пішло не так. Спробуйте ще раз.
 member for 1 day	з нами 1 день
 Game in progress: 1 ball left	Партія триває · лишилася 1 куля
-1 level to go	Залишився 1 рівень
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Ще 1 онлайн-перемога цим києм до рівня {n}. Рівні лише додають на кий позначки.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	ваше замовлення
 {name} takes the cue ball in hand.	{name} бере биток з руки.
 {next} has the cue ball in hand behind the head string.	{next}: биток з руки за лінією дому.
 {next} has the cue ball in hand: anywhere on the table.	{next}: биток з руки, будь-де на столі.
-{n} points to {tier} ({rules})	Ще {n} оч. до ліги «{tier}» ({rules})
 {n} waiting	Очікують: {n}
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Фол дає суперникові кулі його групи. Биток з руки лише на розбитті, і замовляють лише лузу для вісімки.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Фол дає суперникові биток з руки будь-де на столі. Замовляють лише лузу для вісімки, при кожному ударі по ній, а розбиття має довести чотири кулі до борту.
@@ -2066,7 +2052,6 @@ offline: click to connect	не в мережі: натисніть, щоб пі�
 Ruby	Рубін
 Interface sounds	Звуки інтерфейсу
 A click when you press buttons, tabs and windows.	Клацання під час натискання кнопок, вкладок і вікон.
-Current level	Поточний рівень
 Daily game with {name}	Щоденна партія з {name}
 Each of you plays a turn whenever you can: the game can last days.	Кожен ходить, коли може: партія може тривати днями.
 In the shop, for {n} coins	У крамниці за {n} монет
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Посилання на інші
 Open this link?	Відкрити це посилання?
 It leads out of the game. Open it only if you trust who sent it.	Воно веде за межі гри. Відкривайте, лише якщо довіряєте відправникові.
 Careful: its address has letters that look like others.	Обережно: в адресі є літери, схожі на інші.
+League	Ліга
+Amateur I	Аматор I
+Amateur II	Аматор II
+Skilled I	Вправний I
+Skilled II	Вправний II
+Professional I	Професіонал I
+Professional II	Професіонал II
+Master I	Майстер I
+Master II	Майстер II
+Grandmaster I	Гросмейстер I
+Grandmaster II	Гросмейстер II
+Reach the Amateur I league.	Досягніть ліги «Аматор I».
+Reach the Amateur II league.	Досягніть ліги «Аматор II».
+Reach the Skilled I league.	Досягніть ліги «Вправний I».
+Reach the Skilled II league.	Досягніть ліги «Вправний II».
+Reach the Professional I league.	Досягніть ліги «Професіонал I».
+Reach the Professional II league.	Досягніть ліги «Професіонал II».
+Reach the Master I league.	Досягніть ліги «Майстер I».
+Reach the Master II league.	Досягніть ліги «Майстер II».
+Reach the Grandmaster I league.	Досягніть ліги «Гросмейстер I».
+Reach the Grandmaster II league.	Досягніть ліги «Гросмейстер II».
+Reach the Legend league.	Досягніть ліги «Легенда».
+Amateur league frame	Рамка ліги «Аматор»
+Amateur league cloth	Сукно ліги «Аматор»
+Skilled league frame	Рамка ліги «Вправний»
+Skilled league cue	Кий ліги «Вправний»
+Professional league frame	Рамка ліги «Професіонал»
+Professional league cloth	Сукно ліги «Професіонал»
+Master league frame	Рамка ліги «Майстер»
+Master league cue	Кий ліги «Майстер»
+Grandmaster league frame	Рамка ліги «Гросмейстер»
+Grandmaster league cloth	Сукно ліги «Гросмейстер»
+Legend league frame	Рамка ліги «Легенда»
+{n} to {tier}	Ще {n} до ліги «{tier}»
+The top league	Найвища ліга
+Provisional games: {n} of {total}	Калібрувальні партії: {n} з {total}
+New best: {n}	Новий рекорд: {n}
+New league	Нова ліга
++{n} coins	Монети: +{n}
+New item: {name}	Новий предмет: {name}
+This league is yours for good: nobody goes back down.	Ця ліга ваша назавжди: понижень не буває.
+{n} in the lounge	У лобі: {n}
+The road of the leagues	Шлях лігами
+Your league is that of the highest rating you ever had: nobody goes back down.	Вашу лігу визначає ваш найвищий рейтинг за весь час: понижень не буває.
+You are here	Ви тут
+{name} is here	{name} тут
+Nobody has got here yet	Сюди ще ніхто не дістався
+nobody here now	зараз тут нікого
+Play to level up: every level holds a surprise.	Грайте, щоб підвищувати рівень: кожен рівень приховує сюрприз.

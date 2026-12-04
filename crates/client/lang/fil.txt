@@ -115,8 +115,6 @@ Your friend left the table.	Umalis sa mesa ang kaibigan mo.
 Your friend isn't playing right now.	Hindi naglalaro ang kaibigan mo ngayon.
 You can only watch your friends.	Mga kaibigan mo lang ang puwede mong panoorin.
 You can't watch this game.	Hindi mo puwedeng panoorin ang larong ito.
-{n} points to {tier}	{n} puntos para sa {tier}
-Top tier	Pinakamataas na tier
 Reactions {n}/{total}	Mga reaksyon {n}/{total}
 Haunted table	Mesang minumulto
 Win a rated game during Halloween (Oct 24 – Nov 2).	Manalo ng rated na laro sa Halloween (Okt 24 – Nob 2).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Magsisimu
 There are too many tournaments right now. Join one!	Masyadong marami ang torneo ngayon. Sumali sa isa!
 This is a LAN server: join as a guest.	LAN server ito: sumali bilang guest.
 Fifteen rivals, a tour and ghosts of real players	Labinlimang kalaban, isang tour at mga ghost ng totoong manlalaro
-Tier	Tier
 Time per shot	Oras bawat tira
 Too many failed attempts. Wait a few minutes and try again.	Masyadong maraming bigong pagtatangka. Maghintay nang ilang minuto at subukan ulit.
 Too many messages.	Masyadong maraming mensahe.
@@ -1707,7 +1704,6 @@ Back to the tournament	Bumalik sa torneo
 Continue against {name}	Ituloy laban kay {name}
 You left your game: it counts as a loss.	Iniwan mo ang laro mo: bilang itong talo.
 new level	bagong level
-Level {n} brings: {item}	Dala ng level {n}: {item}
 Level 5	Level 5
 Reach level 5.	Umabot sa level 5.
 Level 10	Level 10
@@ -1729,27 +1725,19 @@ Lifer	Habambuhay
 Apprentice's chalk	Chalk ng aprentis
 Journeyman's chalk	Chalk ng sanay
 Achievements	Mga Achievement
-Leagues and levels	Mga liga at level
 Next league: {tier}	Susunod na liga: {tier}
 The top league.	Pinakamataas na liga.
-Every prize of the levels is won.	Napanalunan na ang lahat ng premyo ng mga level.
 None yet: the first is one game away.	Wala pa: isang laro na lang ang una.
 {coins} and {item}	{coins} at {item}
 Leagues	Mga Liga
-Levels	Mga Level
-By playing. Every level pays {n} coins.	Sa paglalaro. Nagbabayad ng {n} coins ang bawat level.
 where everyone starts	kung saan nagsisimula ang lahat
 from {n}	mula {n}
-The top level.	Pinakamataas na level.
-{n} XP to level {next}	{n} XP papunta sa level {next}
-{n} levels to go	{n} level pa
 new league	bagong liga
 Old-timer's black	Itim ng datihan
 Expert league blue	Asul ng ligang Eksperto
 Master league violet	Violet ng ligang Maestro
 Legend league gold	Ginto ng ligang Alamat
 Skilled league chalk	Chalk ng ligang Bihasa
-By rating. Each league pays once.	Sa rating. Isang beses nagbabayad ang bawat liga.
 cue	cue
 cloth	tela
 chalk	chalk
@@ -1776,7 +1764,6 @@ Saturday Cup	Cup ng Sabado
 Something went wrong. Try again.	Nagkaproblema. Subukan ulit.
 member for 1 day	miyembro nang 1 araw
 Game in progress: 1 ball left	Kasalukuyang laro: 1 bola pa
-1 level to go	1 level pa
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	1 pang online na panalo gamit ang cue na ito para sa level {n}. Marka lang sa cue ang idinadagdag ng mga level.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	call mo
 {name} takes the cue ball in hand.	Kinuha ni {name} ang ball in hand.
 {next} has the cue ball in hand behind the head string.	May ball in hand si {next} sa likod ng head string.
 {next} has the cue ball in hand: anywhere on the table.	May ball in hand si {next}: kahit saan sa mesa.
-{n} points to {tier} ({rules})	{n} puntos para sa {tier} ({rules})
 {n} waiting	{n} naghihintay
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Ang foul ay nagbibigay sa kalaban ng mga bola ng grupo niya. Sa break lang may ball in hand, at ang pocket lang ng 8 ang kino-call.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Ang foul ay nagbibigay sa kalaban ng ball in hand, kahit saan sa mesa. Ang pocket lang ng 8 ang kino-call, sa bawat tira rito, at dapat magpaabot ng apat na bola sa cushion ang break.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: i-click para kumonekta
 Ruby	Rubi
 Interface sounds	Mga tunog ng interface
 A click when you press buttons, tabs and windows.	Isang click kapag pumindot ka ng mga button, tab at window.
-Current level	Kasalukuyang level
 Daily game with {name}	Pang-araw-araw na laro kasama si {name}
 Each of you plays a turn whenever you can: the game can last days.	Bawat isa ay titira kapag kaya niya: puwedeng tumagal nang ilang araw ang laro.
 In the shop, for {n} coins	Sa tindahan, sa halagang {n} coins
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Hindi maipapadala rito ang mga l
 Open this link?	Buksan ang link na ito?
 It leads out of the game. Open it only if you trust who sent it.	Dadalhin ka nito palabas ng laro. Buksan lang kung pinagkakatiwalaan mo ang nagpadala.
 Careful: its address has letters that look like others.	Ingat: may mga titik sa address nito na kamukha ng iba.
+League	Liga
+Amateur I	Amateur I
+Amateur II	Amateur II
+Skilled I	Bihasa I
+Skilled II	Bihasa II
+Professional I	Propesyonal I
+Professional II	Propesyonal II
+Master I	Maestro I
+Master II	Maestro II
+Grandmaster I	Grandmaster I
+Grandmaster II	Grandmaster II
+Reach the Amateur I league.	Umabot sa ligang Amateur I.
+Reach the Amateur II league.	Umabot sa ligang Amateur II.
+Reach the Skilled I league.	Umabot sa ligang Bihasa I.
+Reach the Skilled II league.	Umabot sa ligang Bihasa II.
+Reach the Professional I league.	Umabot sa ligang Propesyonal I.
+Reach the Professional II league.	Umabot sa ligang Propesyonal II.
+Reach the Master I league.	Umabot sa ligang Maestro I.
+Reach the Master II league.	Umabot sa ligang Maestro II.
+Reach the Grandmaster I league.	Umabot sa ligang Grandmaster I.
+Reach the Grandmaster II league.	Umabot sa ligang Grandmaster II.
+Reach the Legend league.	Umabot sa ligang Alamat.
+Amateur league frame	Frame ng ligang Amateur
+Amateur league cloth	Tela ng ligang Amateur
+Skilled league frame	Frame ng ligang Bihasa
+Skilled league cue	Cue ng ligang Bihasa
+Professional league frame	Frame ng ligang Propesyonal
+Professional league cloth	Tela ng ligang Propesyonal
+Master league frame	Frame ng ligang Maestro
+Master league cue	Cue ng ligang Maestro
+Grandmaster league frame	Frame ng ligang Grandmaster
+Grandmaster league cloth	Tela ng ligang Grandmaster
+Legend league frame	Frame ng ligang Alamat
+{n} to {tier}	{n} pa para sa {tier}
+The top league	Pinakamataas na liga
+Provisional games: {n} of {total}	Mga provisional na laro: {n} sa {total}
+New best: {n}	Bagong record: {n}
+New league	Bagong liga
++{n} coins	+{n} coins
+New item: {name}	Bagong item: {name}
+This league is yours for good: nobody goes back down.	Iyo na ang ligang ito magpakailanman: walang bumababa ng liga.
+{n} in the lounge	{n} sa lounge
+The road of the leagues	Ang daan ng mga liga
+Your league is that of the highest rating you ever had: nobody goes back down.	Ang liga mo ay ayon sa pinakamataas mong rating kailanman: walang bumababa ng liga.
+You are here	Nandito ka
+{name} is here	Nandito si {name}
+Nobody has got here yet	Wala pang nakarating dito
+nobody here now	walang tao rito ngayon
+Play to level up: every level holds a surprise.	Maglaro para mag-level up: may sorpresa sa bawat level.

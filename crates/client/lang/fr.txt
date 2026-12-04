@@ -115,8 +115,6 @@ Your friend left the table.	Votre ami a quitté la table.
 Your friend isn't playing right now.	Votre ami ne joue pas en ce moment.
 You can only watch your friends.	Vous ne pouvez regarder que vos amis.
 You can't watch this game.	Vous ne pouvez pas regarder cette partie.
-{n} points to {tier}	{n} points avant {tier}
-Top tier	Rang maximal
 Reactions {n}/{total}	Réactions {n}/{total}
 Haunted table	Table hantée
 Win a rated game during Halloween (Oct 24 – Nov 2).	Gagnez une partie classée pendant Halloween (24 oct. – 2 nov.).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Le tourno
 There are too many tournaments right now. Join one!	Il y a trop de tournois en ce moment. Rejoignez-en un !
 This is a LAN server: join as a guest.	C'est un serveur LAN : rejoignez-le en tant qu'invité.
 Fifteen rivals, a tour and ghosts of real players	Quinze adversaires, un circuit et des fantômes de vrais joueurs
-Tier	Rang
 Time per shot	Temps par coup
 Too many failed attempts. Wait a few minutes and try again.	Trop de tentatives échouées. Attendez quelques minutes et réessayez.
 Too many messages.	Trop de messages.
@@ -1707,7 +1704,6 @@ Back to the tournament	Retour au tournoi
 Continue against {name}	Continuer contre {name}
 You left your game: it counts as a loss.	Vous avez quitté votre partie : elle compte comme une défaite.
 new level	nouveau niveau
-Level {n} brings: {item}	Le niveau {n} apporte : {item}
 Level 5	Niveau 5
 Reach level 5.	Atteignez le niveau 5.
 Level 10	Niveau 10
@@ -1729,27 +1725,19 @@ Lifer	Pilier
 Apprentice's chalk	Craie de l'apprenti
 Journeyman's chalk	Craie du compagnon
 Achievements	Succès
-Leagues and levels	Ligues et niveaux
 Next league: {tier}	Ligue suivante : {tier}
 The top league.	La plus haute ligue.
-Every prize of the levels is won.	Toutes les récompenses des niveaux sont gagnées.
 None yet: the first is one game away.	Aucune pour l'instant : la première est à une partie.
 {coins} and {item}	{coins} et {item}
 Leagues	Ligues
-Levels	Niveaux
-By playing. Every level pays {n} coins.	En jouant. Chaque niveau rapporte {n} pièces.
 where everyone starts	là où tout le monde commence
 from {n}	dès {n}
-The top level.	Niveau maximal.
-{n} XP to level {next}	{n} XP avant le niveau {next}
-{n} levels to go	encore {n} niveaux
 new league	nouvelle ligue
 Old-timer's black	Noir de l'ancien
 Expert league blue	Bleu de la ligue Expert
 Master league violet	Violet de la ligue Maître
 Legend league gold	Or de la ligue Légende
 Skilled league chalk	Craie de la ligue Confirmé
-By rating. Each league pays once.	Selon le classement. Chaque ligue rapporte une fois.
 cue	queue
 cloth	tapis
 chalk	craie
@@ -1776,7 +1764,6 @@ Saturday Cup	Coupe du samedi
 Something went wrong. Try again.	Une erreur s'est produite. Réessayez.
 member for 1 day	membre depuis 1 jour
 Game in progress: 1 ball left	Partie en cours : 1 bille restante
-1 level to go	encore 1 niveau
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Encore 1 victoire en ligne avec cette queue pour le niveau {n}. Les niveaux ajoutent seulement des marques à la queue.
 Home	Début
 End	Fin
@@ -2020,7 +2007,6 @@ your call	votre annonce
 {name} takes the cue ball in hand.	{name} prend la blanche en main.
 {next} has the cue ball in hand behind the head string.	{next} a la blanche en main derrière la ligne de tête.
 {next} has the cue ball in hand: anywhere on the table.	{next} a la blanche en main : n'importe où sur la table.
-{n} points to {tier} ({rules})	{n} points avant {tier} ({rules})
 {n} waiting	{n} en attente
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Une faute donne à l'adversaire des billes de son groupe. La blanche n'est en main qu'à la casse, et seule la poche de la 8 est annoncée.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Une faute donne à l'adversaire la blanche en main, n'importe où sur la table. Seule la poche de la 8 s'annonce, à chaque coup sur elle, et la casse doit envoyer quatre billes en bande.
@@ -2066,7 +2052,6 @@ offline: click to connect	hors ligne : cliquez pour vous connecter
 Ruby	Rubis
 Interface sounds	Sons de l'interface
 A click when you press buttons, tabs and windows.	Un clic quand vous appuyez sur les boutons, onglets et fenêtres.
-Current level	Niveau actuel
 Daily game with {name}	Partie quotidienne avec {name}
 Each of you plays a turn whenever you can: the game can last days.	Chacun joue son tour quand il peut : la partie peut durer des jours.
 In the shop, for {n} coins	Dans la boutique, pour {n} pièces
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Les liens vers d'autres sites ne
 Open this link?	Ouvrir ce lien ?
 It leads out of the game. Open it only if you trust who sent it.	Il mène hors du jeu. Ne l'ouvrez que si vous faites confiance à la personne qui l'a envoyé.
 Careful: its address has letters that look like others.	Attention : son adresse contient des lettres qui ressemblent à d'autres.
+League	Ligue
+Amateur I	Amateur I
+Amateur II	Amateur II
+Skilled I	Confirmé I
+Skilled II	Confirmé II
+Professional I	Professionnel I
+Professional II	Professionnel II
+Master I	Maître I
+Master II	Maître II
+Grandmaster I	Grand maître I
+Grandmaster II	Grand maître II
+Reach the Amateur I league.	Atteignez la ligue Amateur I.
+Reach the Amateur II league.	Atteignez la ligue Amateur II.
+Reach the Skilled I league.	Atteignez la ligue Confirmé I.
+Reach the Skilled II league.	Atteignez la ligue Confirmé II.
+Reach the Professional I league.	Atteignez la ligue Professionnel I.
+Reach the Professional II league.	Atteignez la ligue Professionnel II.
+Reach the Master I league.	Atteignez la ligue Maître I.
+Reach the Master II league.	Atteignez la ligue Maître II.
+Reach the Grandmaster I league.	Atteignez la ligue Grand maître I.
+Reach the Grandmaster II league.	Atteignez la ligue Grand maître II.
+Reach the Legend league.	Atteignez la ligue Légende.
+Amateur league frame	Cadre de la ligue Amateur
+Amateur league cloth	Tapis de la ligue Amateur
+Skilled league frame	Cadre de la ligue Confirmé
+Skilled league cue	Queue de la ligue Confirmé
+Professional league frame	Cadre de la ligue Professionnel
+Professional league cloth	Tapis de la ligue Professionnel
+Master league frame	Cadre de la ligue Maître
+Master league cue	Queue de la ligue Maître
+Grandmaster league frame	Cadre de la ligue Grand maître
+Grandmaster league cloth	Tapis de la ligue Grand maître
+Legend league frame	Cadre de la ligue Légende
+{n} to {tier}	Encore {n} avant {tier}
+The top league	La plus haute ligue
+Provisional games: {n} of {total}	Parties provisoires : {n} sur {total}
+New best: {n}	Nouveau record : {n}
+New league	Nouvelle ligue
++{n} coins	+{n} pièces
+New item: {name}	Nouvel objet : {name}
+This league is yours for good: nobody goes back down.	Cette ligue est à vous pour toujours : personne ne redescend.
+{n} in the lounge	{n} au salon
+The road of the leagues	Le chemin des ligues
+Your league is that of the highest rating you ever had: nobody goes back down.	Votre ligue est celle de votre meilleur classement : personne ne redescend.
+You are here	Vous êtes ici
+{name} is here	{name} est ici
+Nobody has got here yet	Personne n'est encore arrivé ici
+nobody here now	personne ici pour le moment
+Play to level up: every level holds a surprise.	Jouez pour monter de niveau : chaque niveau réserve une surprise.

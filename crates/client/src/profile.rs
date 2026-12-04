@@ -805,11 +805,27 @@ fn left_height(width: f32) -> f32 {
     left_height_at(width, 1.0)
 }
 
+/// Whether a profile shows an achievement: all but those no longer won (the
+/// old rating medals, which the leagues replaced), kept for who has them.
+pub fn shows(p: &Profile, a: &snook_legend_proto::Achievement) -> bool {
+    !a.retired || p.achievements.iter().any(|(c, _)| c == a.code)
+}
+
+/// The achievements a profile shows, each with its place in the list.
+fn shown(p: &Profile) -> Vec<(usize, &'static snook_legend_proto::Achievement)> {
+    ACHIEVEMENTS.iter().enumerate().filter(|(_, a)| shows(p, a)).collect()
+}
+
+/// How many achievements there are to win now.
+fn to_win() -> usize {
+    ACHIEVEMENTS.iter().filter(|a| !a.retired).count()
+}
+
 /// [`left_height`] with the cells `scale` times their size.
 fn left_height_at(width: f32, scale: f32) -> f32 {
     let (medal, medal_gap) = (MEDAL * scale, MEDAL_GAP * scale);
     let (reaction, reaction_gap) = (REACTION * scale, REACTION_GAP * scale);
-    let (_, medal_rows) = balanced_grid(ACHIEVEMENTS.len(), medal, medal_gap, width);
+    let (_, medal_rows) = balanced_grid(to_win(), medal, medal_gap, width);
     let n = snook_legend_proto::REACTIONS.len();
     let (_, reaction_rows) = balanced_grid(n, reaction, reaction_gap, width);
     // Heading and medals; a gap, heading and reactions (as `achievements` draws them).
@@ -1691,18 +1707,17 @@ impl ProfileScreen {
             }
         }
         if !player.guest {
-            // The level: its bar (one's own: the XP is known).
+            // One's own level, with its bar (another player's is in the
+            // header, and that is all there is to say of it).
             let own = p.relation == Relation::Me;
-            let xp = online.xp.filter(|_| own);
-            let card_h = if xp.is_some() { 84.0 } else { 66.0 };
-            if y + card_h > bottom {
-                return go;
-            }
-            let card = Rect::new(area.x, y, area.w, card_h);
-            rrect(card, 8.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.07));
-            let level = tw("Level {n}", &[("n", &player.level.max(1))]);
-            ui.text(&level, card.x + 14.0, card.y + 10.0, 20.0, GOLD, true);
-            if let Some(xp) = xp {
+            if let Some(xp) = online.xp.filter(|_| own) {
+                let card = Rect::new(area.x, y, area.w, 84.0);
+                if card.y + card.h > bottom {
+                    return go;
+                }
+                rrect(card, 8.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.07));
+                let level = tw("Level {n}", &[("n", &player.level.max(1))]);
+                ui.text(&level, card.x + 14.0, card.y + 10.0, 20.0, GOLD, true);
                 let bar = Rect::new(card.x + 14.0, card.y + 40.0, card.w - 28.0, 6.0);
                 rrect(bar, 3.0, Color::new(1.0, 1.0, 1.0, 0.08));
                 let (_, into, span) = snook_legend_proto::xp::progress(xp);
@@ -1716,13 +1731,13 @@ impl ProfileScreen {
                     let tx = card.x + card.w - 14.0 - tw_;
                     ui.text(&text, tx, card.y + 16.0, 12.0, MUTED, false);
                 }
+                // (What a level brings, and how many there are, is not said:
+                // the next one is a surprise.)
+                let next = t("Play to level up: every level holds a surprise.");
+                let (next, size) = ui.fitted(next, 13.0, card.w - 28.0, false);
+                ui.text(&next, card.x + 14.0, card.y + card.h - 28.0, size, CREAM, false);
+                y += card.h + 10.0;
             }
-            // (What a level brings, and how many there are, is not said:
-            // the next one is a surprise.)
-            let next = t("Play to level up: every level holds a surprise.");
-            let (next, size) = ui.fitted(next, 13.0, card.w - 28.0, false);
-            ui.text(&next, card.x + 14.0, card.y + card.h - 28.0, size, CREAM, false);
-            y += card.h + 10.0;
             if y + 58.0 > bottom {
                 return go;
             }
@@ -1773,7 +1788,7 @@ impl ProfileScreen {
         let row = Rect::new(area.x, y, area.w, 22.0 + MEDAL);
         heading(
             ui,
-            &tw("Achievements {n}/{total}", &[("n", &won.len()), ("total", &ACHIEVEMENTS.len())]),
+            &tw("Achievements {n}/{total}", &[("n", &won.len()), ("total", &shown(p).len())]),
             area.x,
             y + 10.0,
         );
@@ -1839,11 +1854,12 @@ impl ProfileScreen {
         if crate::ui::short_page() {
             return self.achievements_paged(ui, p, area);
         }
+        let list = shown(p);
         let got =
-            ACHIEVEMENTS.iter().filter(|a| p.achievements.iter().any(|(c, _)| c == a.code)).count();
+            list.iter().filter(|(_, a)| p.achievements.iter().any(|(c, _)| c == a.code)).count();
         heading(
             ui,
-            &tw("Achievements {n}/{total}", &[("n", &got), ("total", &ACHIEVEMENTS.len())]),
+            &tw("Achievements {n}/{total}", &[("n", &got), ("total", &list.len())]),
             area.x,
             area.y + 10.0,
         );
@@ -1851,11 +1867,11 @@ impl ProfileScreen {
         let scale = achievements_scale(area);
         let (medal, medal_gap) = (MEDAL * scale, MEDAL_GAP * scale);
         let (reaction, reaction_gap) = (REACTION * scale, REACTION_GAP * scale);
-        let (cols, rows) = balanced_grid(ACHIEVEMENTS.len(), medal, medal_gap, area.w);
+        let (cols, rows) = balanced_grid(list.len(), medal, medal_gap, area.w);
         let mut tip = None;
         let top = area.y + 30.0;
-        for (k, a) in ACHIEVEMENTS.iter().enumerate() {
-            let (col, row) = (k % cols, k / cols);
+        for (at, (k, a)) in list.iter().copied().enumerate() {
+            let (col, row) = (at % cols, at / cols);
             let c = Rect::new(
                 area.x + col as f32 * (medal + medal_gap),
                 top + row as f32 * (medal + medal_gap),
@@ -1984,10 +2000,11 @@ impl ProfileScreen {
         let reactions = snook_legend_proto::REACTIONS;
         let all_medals = crate::dev::flag("SNOOK_LEGEND_ALL_MEDALS");
         let won = |code: &str| all_medals || codes.contains(&code);
-        let got = ACHIEVEMENTS.iter().filter(|a| won(a.code)).count();
+        let list = shown(p);
+        let got = list.iter().filter(|(_, a)| won(a.code)).count();
         let open = reactions.iter().filter(|r| r.available(&codes, &p.reactions, vip)).count();
         let labels = [
-            tw("Achievements {n}/{total}", &[("n", &got), ("total", &ACHIEVEMENTS.len())]),
+            tw("Achievements {n}/{total}", &[("n", &got), ("total", &list.len())]),
             tw("Reactions {n}/{total}", &[("n", &open), ("total", &reactions.len())]),
         ];
         let labels: Vec<&str> = labels.iter().map(String::as_str).collect();
@@ -2001,7 +2018,7 @@ impl ProfileScreen {
         let (cell, gap, n) = if self.achievements_reactions {
             (44.0, 8.0, reactions.len())
         } else {
-            (MEDAL * 1.25, MEDAL_GAP * 1.5, ACHIEVEMENTS.len())
+            (MEDAL * 1.25, MEDAL_GAP * 1.5, list.len())
         };
         let cols = (((grid.w - 12.0 + gap) / (cell + gap)).floor() as usize).max(1);
         let rows = n.div_ceil(cols);
@@ -2050,7 +2067,7 @@ impl ProfileScreen {
                     self.detail_fresh = true;
                 }
             } else {
-                let a = &ACHIEVEMENTS[k];
+                let (k, a) = list[k];
                 medal_cell(c, a.level, won(a.code), ui.hover_anim(c, hover));
                 if hover {
                     let hidden = a.hidden() && !won(a.code);

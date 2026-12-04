@@ -65,7 +65,17 @@ pub fn draw(ui: &mut Ui, detail: &mut Option<Detail>, p: &Profile, fresh: bool) 
     let mut go: Option<Option<Detail>> = None;
     let close_r = Rect::new(r.x + w - 12.0 - 32.0, r.y + 12.0, 32.0, 32.0);
     // Previous and next, at the panel's sides (and ← →).
-    let step = |k: usize, by: isize| (k as isize + by).rem_euclid(count as isize) as usize;
+    // (Past the achievements this profile doesn't show: see `profile::shows`.)
+    let step = |k: usize, by: isize| {
+        let mut k = k;
+        for _ in 0..count {
+            k = (k as isize + by).rem_euclid(count as isize) as usize;
+            if !matches!(d, Detail::Achievement(_)) || crate::profile::shows(p, &ACHIEVEMENTS[k]) {
+                break;
+            }
+        }
+        k
+    };
     let with = |k: usize| match d {
         Detail::Achievement(_) => Detail::Achievement(k),
         Detail::Reaction(_) => Detail::Reaction(k),

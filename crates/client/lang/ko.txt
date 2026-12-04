@@ -115,8 +115,6 @@ Your friend left the table.	친구가 테이블을 떠났어요.
 Your friend isn't playing right now.	친구가 지금 게임 중이 아니에요.
 You can only watch your friends.	친구의 게임만 관전할 수 있어요.
 You can't watch this game.	이 게임은 관전할 수 없어요.
-{n} points to {tier}	{tier}까지 {n}점
-Top tier	최고 티어
 Reactions {n}/{total}	리액션 {n}/{total}
 Haunted table	유령 테이블
 Win a rated game during Halloween (Oct 24 – Nov 2).	핼러윈 기간(10월 24일~11월 2일)에 레이팅 게임에서 승리하세요.
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	토너먼
 There are too many tournaments right now. Join one!	지금은 토너먼트가 너무 많아요. 기존 토너먼트에 참가해 보세요!
 This is a LAN server: join as a guest.	LAN 서버예요. 게스트로 참가하세요.
 Fifteen rivals, a tour and ghosts of real players	15명의 라이벌, 투어, 실제 플레이어의 고스트
-Tier	티어
 Time per shot	샷당 시간
 Too many failed attempts. Wait a few minutes and try again.	실패한 시도가 너무 많아요. 몇 분 기다린 후 다시 시도하세요.
 Too many messages.	메시지가 너무 많아요.
@@ -1707,7 +1704,6 @@ Back to the tournament	토너먼트로 돌아가기
 Continue against {name}	{name} 님과 계속하기
 You left your game: it counts as a loss.	게임을 나갔어요. 패배로 처리돼요.
 new level	새 레벨
-Level {n} brings: {item}	레벨 {n} 보상: {item}
 Level 5	레벨 5
 Reach level 5.	레벨 5에 도달하세요.
 Level 10	레벨 10
@@ -1729,27 +1725,19 @@ Lifer	평생 당구인
 Apprentice's chalk	견습생의 초크
 Journeyman's chalk	숙련공의 초크
 Achievements	업적
-Leagues and levels	리그와 레벨
 Next league: {tier}	다음 리그: {tier}
 The top league.	최고 리그예요.
-Every prize of the levels is won.	레벨 보상을 모두 받았어요.
 None yet: the first is one game away.	아직 없어요. 한 게임만 더 하면 첫 보상이에요.
 {coins} and {item}	{coins} + {item}
 Leagues	리그
-Levels	레벨
-By playing. Every level pays {n} coins.	플레이하면 올라요. 레벨마다 {n} 코인을 받아요.
 where everyone starts	모두가 시작하는 곳
 from {n}	{n}부터
-The top level.	최고 레벨이에요.
-{n} XP to level {next}	레벨 {next}까지 {n} XP
-{n} levels to go	{n}레벨 남음
 new league	새 리그
 Old-timer's black	고참의 블랙
 Expert league blue	전문가 리그 블루
 Master league violet	마스터 리그 바이올렛
 Legend league gold	레전드 리그 골드
 Skilled league chalk	숙련자 리그 초크
-By rating. Each league pays once.	레이팅으로 올라요. 리그마다 보상은 한 번만 받아요.
 cue	큐
 cloth	테이블 천
 chalk	초크
@@ -1776,7 +1764,6 @@ Saturday Cup	토요일 컵
 Something went wrong. Try again.	문제가 생겼어요. 다시 시도하세요.
 member for 1 day	가입 1일째
 Game in progress: 1 ball left	진행 중인 게임: 공 1개 남음
-1 level to go	1레벨 남음
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	레벨 {n}까지 이 큐로 온라인 1승이 더 필요해요. 레벨은 큐에 마크만 추가해요.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	내가 지정
 {name} takes the cue ball in hand.	{name} 님이 볼 인 핸드를 선택했어요.
 {next} has the cue ball in hand behind the head string.	{next} 님이 헤드 스트링 뒤 볼 인 핸드를 얻었어요.
 {next} has the cue ball in hand: anywhere on the table.	{next} 님이 볼 인 핸드를 얻었어요: 테이블 어디든 놓을 수 있어요.
-{n} points to {tier} ({rules})	{tier}까지 {n}점 ({rules})
 {n} waiting	{n}명 대기 중
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	파울하면 상대가 자기 그룹의 공을 받아요. 볼 인 핸드는 브레이크 때만 있고, 8번 공의 포켓만 지정해요.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	파울하면 상대가 볼 인 핸드로 테이블 어디든 수구를 놓아요. 8번 공을 칠 때마다 그 포켓만 지정하고, 브레이크에서는 공 4개가 쿠션에 닿아야 해요.
@@ -2066,7 +2052,6 @@ offline: click to connect	오프라인: 클릭해서 연결
 Ruby	루비
 Interface sounds	인터페이스 효과음
 A click when you press buttons, tabs and windows.	버튼, 탭, 창을 누를 때 나는 클릭 소리.
-Current level	현재 레벨
 Daily game with {name}	{name}님과 데일리 게임
 Each of you plays a turn whenever you can: the game can last days.	각자 가능할 때 자기 차례를 둬요. 게임이 며칠 이어질 수 있어요.
 In the shop, for {n} coins	상점에서 {n} 코인
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	여기서는 다른 사이트 �
 Open this link?	이 링크를 열까요?
 It leads out of the game. Open it only if you trust who sent it.	게임 밖으로 나가요. 보낸 사람을 믿을 수 있을 때만 여세요.
 Careful: its address has letters that look like others.	주의: 주소에 다른 글자와 비슷해 보이는 글자가 있어요.
+League	리그
+Amateur I	아마추어 I
+Amateur II	아마추어 II
+Skilled I	숙련자 I
+Skilled II	숙련자 II
+Professional I	프로 I
+Professional II	프로 II
+Master I	마스터 I
+Master II	마스터 II
+Grandmaster I	그랜드마스터 I
+Grandmaster II	그랜드마스터 II
+Reach the Amateur I league.	아마추어 I 리그에 도달하세요.
+Reach the Amateur II league.	아마추어 II 리그에 도달하세요.
+Reach the Skilled I league.	숙련자 I 리그에 도달하세요.
+Reach the Skilled II league.	숙련자 II 리그에 도달하세요.
+Reach the Professional I league.	프로 I 리그에 도달하세요.
+Reach the Professional II league.	프로 II 리그에 도달하세요.
+Reach the Master I league.	마스터 I 리그에 도달하세요.
+Reach the Master II league.	마스터 II 리그에 도달하세요.
+Reach the Grandmaster I league.	그랜드마스터 I 리그에 도달하세요.
+Reach the Grandmaster II league.	그랜드마스터 II 리그에 도달하세요.
+Reach the Legend league.	레전드 리그에 도달하세요.
+Amateur league frame	아마추어 리그 프레임
+Amateur league cloth	아마추어 리그 테이블 천
+Skilled league frame	숙련자 리그 프레임
+Skilled league cue	숙련자 리그 큐
+Professional league frame	프로 리그 프레임
+Professional league cloth	프로 리그 테이블 천
+Master league frame	마스터 리그 프레임
+Master league cue	마스터 리그 큐
+Grandmaster league frame	그랜드마스터 리그 프레임
+Grandmaster league cloth	그랜드마스터 리그 테이블 천
+Legend league frame	레전드 리그 프레임
+{n} to {tier}	{tier}까지 {n}점
+The top league	최고 리그
+Provisional games: {n} of {total}	배치 게임: {n}/{total}
+New best: {n}	최고 기록 경신: {n}
+New league	새 리그
++{n} coins	+{n} 코인
+New item: {name}	새 아이템: {name}
+This league is yours for good: nobody goes back down.	이 리그는 영원히 내 거예요. 강등은 없어요.
+{n} in the lounge	라운지에 {n}명
+The road of the leagues	리그의 길
+Your league is that of the highest rating you ever had: nobody goes back down.	리그는 역대 최고 레이팅으로 정해져요. 강등은 없어요.
+You are here	현재 위치
+{name} is here	{name} 님의 위치
+Nobody has got here yet	아직 아무도 도달하지 못했어요
+nobody here now	지금은 아무도 없어요
+Play to level up: every level holds a surprise.	플레이해서 레벨을 올리세요. 레벨마다 깜짝 선물이 있어요.

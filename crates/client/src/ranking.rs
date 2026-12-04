@@ -190,8 +190,12 @@ pub(crate) fn unreachable(online: &Online) -> Option<String> {
 
 /// The columns, from the right edge of the rows inwards: (width, header,
 /// right-aligned).
-const COLUMNS: [(f32, &str, bool); 4] =
-    [(60.0, "Win %", true), (76.0, "Games", true), (164.0, "Tier", false), (64.0, "Rating", true)];
+const COLUMNS: [(f32, &str, bool); 4] = [
+    (60.0, "Win %", true),
+    (76.0, "Games", true),
+    (164.0, "League", false),
+    (64.0, "Rating", true),
+];
 /// The league's column (its emblem leads the name), and the emblem's size.
 const LEAGUE_COLUMN: usize = 2;
 const EMBLEM: f32 = 30.0;

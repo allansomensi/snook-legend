@@ -115,8 +115,6 @@ Your friend left the table.	你的好友已离开球台。
 Your friend isn't playing right now.	你的好友当前不在对局中。
 You can only watch your friends.	你只能观看好友的对局。
 You can't watch this game.	你无法观看此对局。
-{n} points to {tier}	距离{tier}还差{n}分
-Top tier	最高段位
 Reactions {n}/{total}	表情{n}/{total}
 Haunted table	闹鬼球台
 Win a rated game during Halloween (Oct 24 – Nov 2).	在万圣节期间（10月24日–11月2日）赢得一局积分赛。
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	人满后
 There are too many tournaments right now. Join one!	当前锦标赛过多。加入一个吧！
 This is a LAN server: join as a guest.	这是LAN服务器：请以游客身份加入。
 Fifteen rivals, a tour and ghosts of real players	十五位对手、巡回赛和真实玩家的幽灵
-Tier	段位
 Time per shot	每杆限时
 Too many failed attempts. Wait a few minutes and try again.	失败次数过多。请等待几分钟后重试。
 Too many messages.	消息过多。
@@ -1707,7 +1704,6 @@ Back to the tournament	返回锦标赛
 Continue against {name}	继续对战{name}
 You left your game: it counts as a loss.	你离开了对局：判负。
 new level	新等级
-Level {n} brings: {item}	{n}级奖励：{item}
 Level 5	5级
 Reach level 5.	达到5级。
 Level 10	10级
@@ -1729,27 +1725,19 @@ Lifer	终身球友
 Apprentice's chalk	学徒巧粉
 Journeyman's chalk	熟手巧粉
 Achievements	成就
-Leagues and levels	段位与等级
 Next league: {tier}	下一段位：{tier}
 The top league.	已是最高段位。
-Every prize of the levels is won.	所有等级奖励均已获得。
 None yet: the first is one game away.	还没有：再打一局就能获得第一个。
 {coins} and {item}	{coins}和{item}
 Leagues	段位
-Levels	等级
-By playing. Every level pays {n} coins.	通过对局获得。每升一级奖励{n}金币。
 where everyone starts	所有人的起点
 from {n}	{n}起
-The top level.	已是最高等级。
-{n} XP to level {next}	距{next}级还差{n}经验
-{n} levels to go	还差{n}级
 new league	新段位
 Old-timer's black	元老黑
 Expert league blue	专家段位蓝
 Master league violet	大师段位紫
 Legend league gold	传奇段位金
 Skilled league chalk	熟练段位巧粉
-By rating. Each league pays once.	根据积分。每个段位奖励一次。
 cue	球杆
 cloth	台呢
 chalk	巧粉
@@ -1776,7 +1764,6 @@ Saturday Cup	周六杯
 Something went wrong. Try again.	出错了，请重试。
 member for 1 day	已加入1天
 Game in progress: 1 ball left	对局进行中：剩余1颗球
-1 level to go	还差1级
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	用这支球杆再赢1局在线对局即可升到{n}级。等级只会为球杆添加标记。
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	你的指定
 {name} takes the cue ball in hand.	{name}选择自由球。
 {next} has the cue ball in hand behind the head string.	{next}在开球线后获得自由球。
 {next} has the cue ball in hand: anywhere on the table.	{next}获得自由球：可放在球台任意位置。
-{n} points to {tier} ({rules})	距离{tier}还差{n}分（{rules}）
 {n} waiting	{n}人等待中
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	犯规时对手获得其球组的球。仅开球时有自由球，且只需为8号球指定球袋。
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	犯规时对手获得自由球，可放在球台任意位置。只需在每次打8号球时指定它的球袋，开球须至少让四颗球碰库。
@@ -2066,7 +2052,6 @@ offline: click to connect	离线：点击连接
 Ruby	红宝石
 Interface sounds	界面音效
 A click when you press buttons, tabs and windows.	按下按钮、标签页和窗口时的点击声。
-Current level	当前等级
 Daily game with {name}	与{name}的每日对局
 Each of you plays a turn whenever you can: the game can last days.	双方随时都可以走自己的回合：对局可能持续数天。
 In the shop, for {n} coins	商店有售，{n}金币
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	此处无法发送指向其他�
 Open this link?	打开此链接？
 It leads out of the game. Open it only if you trust who sent it.	它会带你离开游戏。只有信任发送者时才打开。
 Careful: its address has letters that look like others.	注意：该地址中有与其他字母相似的字母。
+League	段位
+Amateur I	业余 I
+Amateur II	业余 II
+Skilled I	熟练 I
+Skilled II	熟练 II
+Professional I	职业 I
+Professional II	职业 II
+Master I	大师 I
+Master II	大师 II
+Grandmaster I	宗师 I
+Grandmaster II	宗师 II
+Reach the Amateur I league.	达到业余 I 段位。
+Reach the Amateur II league.	达到业余 II 段位。
+Reach the Skilled I league.	达到熟练 I 段位。
+Reach the Skilled II league.	达到熟练 II 段位。
+Reach the Professional I league.	达到职业 I 段位。
+Reach the Professional II league.	达到职业 II 段位。
+Reach the Master I league.	达到大师 I 段位。
+Reach the Master II league.	达到大师 II 段位。
+Reach the Grandmaster I league.	达到宗师 I 段位。
+Reach the Grandmaster II league.	达到宗师 II 段位。
+Reach the Legend league.	达到传奇段位。
+Amateur league frame	业余段位头像框
+Amateur league cloth	业余段位台呢
+Skilled league frame	熟练段位头像框
+Skilled league cue	熟练段位球杆
+Professional league frame	职业段位头像框
+Professional league cloth	职业段位台呢
+Master league frame	大师段位头像框
+Master league cue	大师段位球杆
+Grandmaster league frame	宗师段位头像框
+Grandmaster league cloth	宗师段位台呢
+Legend league frame	传奇段位头像框
+{n} to {tier}	距{tier}还差{n}分
+The top league	已是最高段位
+Provisional games: {n} of {total}	定级赛：{n}/{total}
+New best: {n}	新纪录：{n}
+New league	新段位
++{n} coins	+{n}金币
+New item: {name}	新物品：{name}
+This league is yours for good: nobody goes back down.	这个段位永远属于你：段位只升不降。
+{n} in the lounge	大厅内{n}人
+The road of the leagues	段位之路
+Your league is that of the highest rating you ever had: nobody goes back down.	段位按你的历史最高积分确定：只升不降。
+You are here	你在这里
+{name} is here	{name}在这里
+Nobody has got here yet	还没有人到达这里
+nobody here now	当前无人
+Play to level up: every level holds a surprise.	对局即可升级：每一级都有惊喜。

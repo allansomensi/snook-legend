@@ -115,8 +115,6 @@ Your friend left the table.	A barátod elhagyta az asztalt.
 Your friend isn't playing right now.	A barátod most nem játszik.
 You can only watch your friends.	Csak a barátaidat nézheted.
 You can't watch this game.	Ezt a játszmát nem nézheted.
-{n} points to {tier}	Még {n} pont: {tier}
-Top tier	Legfelső szint
 Reactions {n}/{total}	Reakciók {n}/{total}
 Haunted table	Kísértetjárta asztal
 Win a rated game during Halloween (Oct 24 – Nov 2).	Nyerj egy értékelt játszmát halloweenkor (okt. 24. – nov. 2.).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	A verseny
 There are too many tournaments right now. Join one!	Most túl sok verseny van. Csatlakozz egyhez!
 This is a LAN server: join as a guest.	Ez egy LAN-szerver: csatlakozz vendégként.
 Fifteen rivals, a tour and ghosts of real players	Tizenöt rivális, egy körverseny és valódi játékosok szellemei
-Tier	Szint
 Time per shot	Idő lökésenként
 Too many failed attempts. Wait a few minutes and try again.	Túl sok sikertelen próbálkozás. Várj néhány percet, és próbáld újra.
 Too many messages.	Túl sok üzenet.
@@ -1707,7 +1704,6 @@ Back to the tournament	Vissza a versenyhez
 Continue against {name}	Folytatás ellene: {name}
 You left your game: it counts as a loss.	Elhagytad a játszmádat: vereségnek számít.
 new level	új szint
-Level {n} brings: {item}	A(z) {n}. szint jutalma: {item}
 Level 5	5. szint
 Reach level 5.	Érd el az 5. szintet.
 Level 10	10. szint
@@ -1729,27 +1725,19 @@ Lifer	Egy életen át
 Apprentice's chalk	Tanonckréta
 Journeyman's chalk	Mesterlegény-kréta
 Achievements	Teljesítmények
-Leagues and levels	Ligák és szintek
 Next league: {tier}	Következő liga: {tier}
 The top league.	A legfelső liga.
-Every prize of the levels is won.	Minden szintjutalmat megszereztél.
 None yet: the first is one game away.	Még egy sincs: az első egy játszmányira van.
 {coins} and {item}	{coins} és {item}
 Leagues	Ligák
-Levels	Szintek
-By playing. Every level pays {n} coins.	Játékkal. Minden szint {n} érmét ér.
 where everyone starts	ahol mindenki kezd
 from {n}	{n} ponttól
-The top level.	A legmagasabb szint.
-{n} XP to level {next}	{n} XP a(z) {next}. szintig
-{n} levels to go	még {n} szint
 new league	új liga
 Old-timer's black	Öreg motoros fekete
 Expert league blue	Szakértő liga kék
 Master league violet	Mester liga ibolya
 Legend league gold	Legenda liga arany
 Skilled league chalk	Ügyes liga kréta
-By rating. Each league pays once.	Értékszám alapján. Minden liga egyszer fizet.
 cue	dákó
 cloth	posztó
 chalk	kréta
@@ -1776,7 +1764,6 @@ Saturday Cup	Szombati Kupa
 Something went wrong. Try again.	Hiba történt. Próbáld újra.
 member for 1 day	1 napja tag
 Game in progress: 1 ball left	Folyamatban lévő játszma: még 1 golyó
-1 level to go	még 1 szint
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Még 1 online győzelem ezzel a dákóval a(z) {n}. szinthez. A szintek csak jeleket tesznek a dákóra.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	a te bemondásod
 {name} takes the cue ball in hand.	{name} kézbe veszi a fehér golyót.
 {next} has the cue ball in hand behind the head string.	{next}: golyó kézben a kezdővonal mögött.
 {next} has the cue ball in hand: anywhere on the table.	{next}: golyó kézben, bárhol az asztalon.
-{n} points to {tier} ({rules})	Még {n} pont: {tier} ({rules})
 {n} waiting	{n} vár
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	A szabálytalanságért az ellenfél a csoportjából golyókat kap. Golyó kézben csak a kezdőlökésnél van, és csak a 8-as lyukát kell bemondani.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	A szabálytalanságért az ellenfél golyót kap kézbe, bárhová az asztalon. Csak a 8-as lyukát kell bemondani, minden rá játszott lökésnél, és a kezdőlökésnek négy golyót falszélig kell juttatnia.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: kattints a csatlakozáshoz
 Ruby	Rubin
 Interface sounds	Kezelőfelület hangjai
 A click when you press buttons, tabs and windows.	Kattanás gombok, fülek és ablakok megnyomásakor.
-Current level	Jelenlegi szint
 Daily game with {name}	Napi játszma vele: {name}
 Each of you plays a turn whenever you can: the game can last days.	Mindenki akkor lép, amikor tud: a játszma napokig tarthat.
 In the shop, for {n} coins	A boltban, {n} érméért
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Más oldalakra mutató linkeket 
 Open this link?	Megnyitod ezt a linket?
 It leads out of the game. Open it only if you trust who sent it.	A játékon kívülre visz. Csak akkor nyisd meg, ha megbízol abban, aki küldte.
 Careful: its address has letters that look like others.	Vigyázz: a címben más betűkre hasonlító betűk vannak.
+League	Liga
+Amateur I	Amatőr I
+Amateur II	Amatőr II
+Skilled I	Ügyes I
+Skilled II	Ügyes II
+Professional I	Profi I
+Professional II	Profi II
+Master I	Mester I
+Master II	Mester II
+Grandmaster I	Nagymester I
+Grandmaster II	Nagymester II
+Reach the Amateur I league.	Érd el az Amatőr I ligát.
+Reach the Amateur II league.	Érd el az Amatőr II ligát.
+Reach the Skilled I league.	Érd el az Ügyes I ligát.
+Reach the Skilled II league.	Érd el az Ügyes II ligát.
+Reach the Professional I league.	Érd el a Profi I ligát.
+Reach the Professional II league.	Érd el a Profi II ligát.
+Reach the Master I league.	Érd el a Mester I ligát.
+Reach the Master II league.	Érd el a Mester II ligát.
+Reach the Grandmaster I league.	Érd el a Nagymester I ligát.
+Reach the Grandmaster II league.	Érd el a Nagymester II ligát.
+Reach the Legend league.	Érd el a Legenda ligát.
+Amateur league frame	Amatőr liga keret
+Amateur league cloth	Amatőr liga posztó
+Skilled league frame	Ügyes liga keret
+Skilled league cue	Ügyes liga dákó
+Professional league frame	Profi liga keret
+Professional league cloth	Profi liga posztó
+Master league frame	Mester liga keret
+Master league cue	Mester liga dákó
+Grandmaster league frame	Nagymester liga keret
+Grandmaster league cloth	Nagymester liga posztó
+Legend league frame	Legenda liga keret
+{n} to {tier}	{tier}: még {n} kell
+The top league	A legfelső liga
+Provisional games: {n} of {total}	Ideiglenes játszmák: {n}/{total}
+New best: {n}	Új csúcs: {n}
+New league	Új liga
++{n} coins	+{n} érme
+New item: {name}	Új tárgy: {name}
+This league is yours for good: nobody goes back down.	Ez a liga örökre a tiéd: senki sem esik vissza.
+{n} in the lounge	{n} fő a társalgóban
+The road of the leagues	A ligák útja
+Your league is that of the highest rating you ever had: nobody goes back down.	A ligádat a valaha elért legmagasabb értékszámod adja: senki sem esik vissza.
+You are here	Itt vagy
+{name} is here	{name} itt van
+Nobody has got here yet	Ide még senki sem jutott el
+nobody here now	most senki sincs itt
+Play to level up: every level holds a surprise.	Játssz, és lépj szintet: minden szint meglepetést tartogat.

@@ -116,6 +116,16 @@ fn entries(c: Category) -> Vec<Entry> {
     }
 }
 
+/// What a player can still get, or has: what came with an achievement no
+/// longer won (the old rating medals) is shown only to those who have it.
+fn offered(e: Entry, online: &Online) -> bool {
+    let retired = match e {
+        Entry::Item(i) => i.retired(),
+        Entry::Reaction(r) => r.achievement().is_some_and(|a| a.retired),
+    };
+    !retired || has(e, online)
+}
+
 /// A reaction's name: its item's, or its achievement's.
 fn reaction_name(r: &Reaction) -> &'static str {
     match r.achievement() {
@@ -440,7 +450,7 @@ impl CollectionScreen {
         let mut y = side.y - side_view.as_ref().map_or(0.0, |v| v.offset);
         let (mut had_all, mut total_all) = (0, 0);
         for c in Category::ALL {
-            let list = entries(c);
+            let list: Vec<Entry> = entries(c).into_iter().filter(|e| offered(*e, online)).collect();
             let had = list.iter().filter(|e| has(**e, online)).count();
             had_all += had;
             total_all += list.len();
@@ -557,6 +567,7 @@ impl CollectionScreen {
         let area = Rect::new(body.x, body.y + FILTERS, body.w, body.h - FILTERS);
         let mut list: Vec<(Entry, bool)> = entries(self.category)
             .into_iter()
+            .filter(|e| offered(*e, online))
             .map(|e| (e, has(e, online)))
             .filter(|(e, had)| {
                 (*had || self.missing || !signed_in) && self.rarity.is_none_or(|r| e.rarity() == r)

@@ -115,8 +115,6 @@ Your friend left the table.	Prietenul tău a părăsit masa.
 Your friend isn't playing right now.	Prietenul tău nu joacă acum.
 You can only watch your friends.	Poți urmări doar partidele prietenilor.
 You can't watch this game.	Nu poți urmări această partidă.
-{n} points to {tier}	{n} pct. până la {tier}
-Top tier	Liga maximă
 Reactions {n}/{total}	Reacții {n}/{total}
 Haunted table	Masa bântuită
 Win a rated game during Halloween (Oct 24 – Nov 2).	Câștigă o partidă cu rating de Halloween (24 oct. – 2 nov.).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Turneul �
 There are too many tournaments right now. Join one!	Sunt prea multe turnee acum. Intră într-unul!
 This is a LAN server: join as a guest.	Acesta e un server LAN: intră ca invitat.
 Fifteen rivals, a tour and ghosts of real players	Cincisprezece adversari, un circuit și fantomele unor jucători reali
-Tier	Ligă
 Time per shot	Timp pe lovitură
 Too many failed attempts. Wait a few minutes and try again.	Prea multe încercări eșuate. Așteaptă câteva minute și încearcă din nou.
 Too many messages.	Prea multe mesaje.
@@ -1707,7 +1704,6 @@ Back to the tournament	Înapoi la turneu
 Continue against {name}	Continuă cu {name}
 You left your game: it counts as a loss.	Ai părăsit partida: contează ca înfrângere.
 new level	nivel nou
-Level {n} brings: {item}	Nivelul {n} aduce: {item}
 Level 5	Nivelul 5
 Reach level 5.	Atinge nivelul 5.
 Level 10	Nivelul 10
@@ -1729,27 +1725,19 @@ Lifer	O viață la masă
 Apprentice's chalk	Creta ucenicului
 Journeyman's chalk	Creta calfei
 Achievements	Realizări
-Leagues and levels	Ligi și niveluri
 Next league: {tier}	Liga următoare: {tier}
 The top league.	Liga cea mai înaltă.
-Every prize of the levels is won.	Toate premiile nivelurilor au fost câștigate.
 None yet: the first is one game away.	Niciunul încă: primul e la o partidă distanță.
 {coins} and {item}	{coins} și {item}
 Leagues	Ligi
-Levels	Niveluri
-By playing. Every level pays {n} coins.	Jucând. Fiecare nivel aduce monede: {n}.
 where everyone starts	unde începe toată lumea
 from {n}	de la {n}
-The top level.	Nivelul maxim.
-{n} XP to level {next}	{n} XP până la nivelul {next}
-{n} levels to go	niveluri rămase: {n}
 new league	ligă nouă
 Old-timer's black	Negru de veteran
 Expert league blue	Albastru de liga Expert
 Master league violet	Violet de liga Maestru
 Legend league gold	Auriu de liga Legendă
 Skilled league chalk	Creta ligii Priceput
-By rating. Each league pays once.	După rating. Fiecare ligă plătește o singură dată.
 cue	tac
 cloth	postav
 chalk	cretă
@@ -1776,7 +1764,6 @@ Saturday Cup	Cupa de sâmbătă
 Something went wrong. Try again.	Ceva n-a mers bine. Încearcă din nou.
 member for 1 day	membru de 1 zi
 Game in progress: 1 ball left	Partidă în desfășurare (o bilă rămasă)
-1 level to go	încă 1 nivel
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Încă o victorie online cu acest tac până la nivelul {n}. Nivelurile doar adaugă semne pe tac.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	anunțat de tine
 {name} takes the cue ball in hand.	{name} ia bila albă în mână.
 {next} has the cue ball in hand behind the head string.	{next} are bila albă în mână în spatele liniei de start.
 {next} has the cue ball in hand: anywhere on the table.	{next} are bila albă în mână: oriunde pe masă.
-{n} points to {tier} ({rules})	{n} pct. până la {tier} ({rules})
 {n} waiting	în așteptare: {n}
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Un fault îi dă adversarului bile din grupa lui. Bila albă e în mână doar la spargere și se anunță doar buzunarul bilei 8.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Un fault îi dă adversarului bila albă în mână, oriunde pe masă. Se anunță doar buzunarul bilei 8, la fiecare lovitură la ea, iar spargerea trebuie să ducă patru bile la mante.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: apasă pentru a te conecta
 Ruby	Rubin
 Interface sounds	Sunetele interfeței
 A click when you press buttons, tabs and windows.	Un clic când apeși butoane, file și ferestre.
-Current level	Nivelul actual
 Daily game with {name}	Joc zilnic cu {name}
 Each of you plays a turn whenever you can: the game can last days.	Fiecare joacă tura lui când poate: jocul poate dura zile.
 In the shop, for {n} coins	În magazin, pentru {n} monede
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Linkurile către alte site-uri n
 Open this link?	Deschizi acest link?
 It leads out of the game. Open it only if you trust who sent it.	Te duce în afara jocului. Deschide-l doar dacă ai încredere în cine l-a trimis.
 Careful: its address has letters that look like others.	Atenție: adresa are litere care seamănă cu altele.
+League	Ligă
+Amateur I	Amator I
+Amateur II	Amator II
+Skilled I	Priceput I
+Skilled II	Priceput II
+Professional I	Profesionist I
+Professional II	Profesionist II
+Master I	Maestru I
+Master II	Maestru II
+Grandmaster I	Mare maestru I
+Grandmaster II	Mare maestru II
+Reach the Amateur I league.	Atinge liga Amator I.
+Reach the Amateur II league.	Atinge liga Amator II.
+Reach the Skilled I league.	Atinge liga Priceput I.
+Reach the Skilled II league.	Atinge liga Priceput II.
+Reach the Professional I league.	Atinge liga Profesionist I.
+Reach the Professional II league.	Atinge liga Profesionist II.
+Reach the Master I league.	Atinge liga Maestru I.
+Reach the Master II league.	Atinge liga Maestru II.
+Reach the Grandmaster I league.	Atinge liga Mare maestru I.
+Reach the Grandmaster II league.	Atinge liga Mare maestru II.
+Reach the Legend league.	Atinge liga Legendă.
+Amateur league frame	Rama ligii Amator
+Amateur league cloth	Postavul ligii Amator
+Skilled league frame	Rama ligii Priceput
+Skilled league cue	Tacul ligii Priceput
+Professional league frame	Rama ligii Profesionist
+Professional league cloth	Postavul ligii Profesionist
+Master league frame	Rama ligii Maestru
+Master league cue	Tacul ligii Maestru
+Grandmaster league frame	Rama ligii Mare maestru
+Grandmaster league cloth	Postavul ligii Mare maestru
+Legend league frame	Rama ligii Legendă
+{n} to {tier}	{n} până la {tier}
+The top league	Liga cea mai înaltă
+Provisional games: {n} of {total}	Partide provizorii: {n} din {total}
+New best: {n}	Record nou: {n}
+New league	Ligă nouă
++{n} coins	Monede +{n}
+New item: {name}	Obiect nou: {name}
+This league is yours for good: nobody goes back down.	Liga asta e a ta pentru totdeauna: nimeni nu retrogradează.
+{n} in the lounge	{n} în salon
+The road of the leagues	Drumul ligilor
+Your league is that of the highest rating you ever had: nobody goes back down.	Liga ta e cea a celui mai mare rating pe care l-ai avut: nimeni nu retrogradează.
+You are here	Ești aici
+{name} is here	{name} e aici
+Nobody has got here yet	Nimeni n-a ajuns încă aici
+nobody here now	nimeni aici acum
+Play to level up: every level holds a surprise.	Joacă pentru a urca în nivel: fiecare nivel ascunde o surpriză.

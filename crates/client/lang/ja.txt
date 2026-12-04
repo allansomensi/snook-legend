@@ -115,8 +115,6 @@ Your friend left the table.	フレンドがテーブルを離れました。
 Your friend isn't playing right now.	フレンドは現在プレイしていません。
 You can only watch your friends.	観戦できるのはフレンドだけです。
 You can't watch this game.	このゲームは観戦できません。
-{n} points to {tier}	{tier}まであと{n}ポイント
-Top tier	最上位リーグ
 Reactions {n}/{total}	リアクション{n}/{total}
 Haunted table	呪われたテーブル
 Win a rated game during Halloween (Oct 24 – Nov 2).	ハロウィン期間中（10月24日〜11月2日）にレート戦で勝つ。
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	トーナ
 There are too many tournaments right now. Join one!	現在、トーナメントが多すぎます。どれかに参加しましょう！
 This is a LAN server: join as a guest.	これはLANサーバーです。ゲストとして参加してください。
 Fifteen rivals, a tour and ghosts of real players	15人のライバル、ツアー、実在プレイヤーのゴースト
-Tier	リーグ
 Time per shot	1ショットの持ち時間
 Too many failed attempts. Wait a few minutes and try again.	失敗が多すぎます。数分待ってからもう一度お試しください。
 Too many messages.	メッセージが多すぎます。
@@ -1707,7 +1704,6 @@ Back to the tournament	トーナメントに戻る
 Continue against {name}	{name}との対戦を続ける
 You left your game: it counts as a loss.	ゲームから退出しました：負けとして扱われます。
 new level	新レベル
-Level {n} brings: {item}	レベル{n}の報酬：{item}
 Level 5	レベル5
 Reach level 5.	レベル5に到達する。
 Level 10	レベル10
@@ -1729,27 +1725,19 @@ Lifer	生涯プレイヤー
 Apprentice's chalk	見習いのチョーク
 Journeyman's chalk	職人のチョーク
 Achievements	実績
-Leagues and levels	リーグとレベル
 Next league: {tier}	次のリーグ：{tier}
 The top league.	最上位リーグです。
-Every prize of the levels is won.	レベル報酬をすべて獲得しました。
 None yet: the first is one game away.	まだありません：最初の1つはあと1ゲームで手に入ります。
 {coins} and {item}	{coins}と{item}
 Leagues	リーグ
-Levels	レベル
-By playing. Every level pays {n} coins.	プレイで上がります。レベルごとに{n}コイン。
 where everyone starts	全員のスタート地点
 from {n}	{n}から
-The top level.	最高レベルです。
-{n} XP to level {next}	レベル{next}まで{n} XP
-{n} levels to go	あと{n}レベル
 new league	新リーグ
 Old-timer's black	古参のブラック
 Expert league blue	エキスパートリーグのブルー
 Master league violet	マスターリーグのバイオレット
 Legend league gold	レジェンドリーグのゴールド
 Skilled league chalk	熟練者リーグのチョーク
-By rating. Each league pays once.	レートで決まります。各リーグの報酬は1回のみ。
 cue	キュー
 cloth	ラシャ
 chalk	チョーク
@@ -1776,7 +1764,6 @@ Saturday Cup	土曜カップ
 Something went wrong. Try again.	問題が発生しました。もう一度お試しください。
 member for 1 day	メンバー歴1日
 Game in progress: 1 ball left	ゲーム進行中：残り1球
-1 level to go	あと1レベル
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	このキューでオンライン対戦にあと1勝するとレベル{n}。レベルはキューに模様が増えるだけです。
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	あなたのコール
 {name} takes the cue ball in hand.	{name}はフリーボールを選びました。
 {next} has the cue ball in hand behind the head string.	{next}はヘッドストリングの後ろからフリーボールです。
 {next} has the cue ball in hand: anywhere on the table.	{next}にフリーボール：テーブルのどこにでも置けます。
-{n} points to {tier} ({rules})	{tier}まであと{n}ポイント（{rules}）
 {n} waiting	{n}人待機中
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	ファウルすると、相手のグループの球が相手に与えられます。フリーボールはブレイク時のみで、コールするのは8番のポケットだけです。
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	ファウルすると、相手にフリーボール（テーブルのどこでも）が与えられます。コールするのは8番を狙うショットのポケットだけで、ブレイクでは4球以上をクッションに届かせる必要があります。
@@ -2066,7 +2052,6 @@ offline: click to connect	オフライン：クリックで接続
 Ruby	ルビー
 Interface sounds	インターフェースの効果音
 A click when you press buttons, tabs and windows.	ボタン、タブ、ウィンドウを押したときのクリック音。
-Current level	現在のレベル
 Daily game with {name}	{name}とのデイリー対戦
 Each of you plays a turn whenever you can: the game can last days.	お互い都合のよいときに自分の番を打てます。対局は数日続くこともあります。
 In the shop, for {n} coins	ショップで{n}コイン
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	ここでは他のサイトへ�
 Open this link?	このリンクを開きますか？
 It leads out of the game. Open it only if you trust who sent it.	ゲームの外に移動します。送り主を信頼できる場合のみ開いてください。
 Careful: its address has letters that look like others.	注意：このアドレスには他の文字に似た文字が含まれています。
+League	リーグ
+Amateur I	アマチュア I
+Amateur II	アマチュア II
+Skilled I	熟練者 I
+Skilled II	熟練者 II
+Professional I	プロ I
+Professional II	プロ II
+Master I	マスター I
+Master II	マスター II
+Grandmaster I	グランドマスター I
+Grandmaster II	グランドマスター II
+Reach the Amateur I league.	リーグ「アマチュア I」に到達する。
+Reach the Amateur II league.	リーグ「アマチュア II」に到達する。
+Reach the Skilled I league.	リーグ「熟練者 I」に到達する。
+Reach the Skilled II league.	リーグ「熟練者 II」に到達する。
+Reach the Professional I league.	リーグ「プロ I」に到達する。
+Reach the Professional II league.	リーグ「プロ II」に到達する。
+Reach the Master I league.	リーグ「マスター I」に到達する。
+Reach the Master II league.	リーグ「マスター II」に到達する。
+Reach the Grandmaster I league.	リーグ「グランドマスター I」に到達する。
+Reach the Grandmaster II league.	リーグ「グランドマスター II」に到達する。
+Reach the Legend league.	レジェンドリーグに到達する。
+Amateur league frame	アマチュアリーグのフレーム
+Amateur league cloth	アマチュアリーグのラシャ
+Skilled league frame	熟練者リーグのフレーム
+Skilled league cue	熟練者リーグのキュー
+Professional league frame	プロリーグのフレーム
+Professional league cloth	プロリーグのラシャ
+Master league frame	マスターリーグのフレーム
+Master league cue	マスターリーグのキュー
+Grandmaster league frame	グランドマスターリーグのフレーム
+Grandmaster league cloth	グランドマスターリーグのラシャ
+Legend league frame	レジェンドリーグのフレーム
+{n} to {tier}	{tier}まであと{n}
+The top league	最上位リーグ
+Provisional games: {n} of {total}	暫定戦：{n}/{total}
+New best: {n}	自己ベスト更新：{n}
+New league	新リーグ
++{n} coins	+{n}コイン
+New item: {name}	新アイテム：{name}
+This league is yours for good: nobody goes back down.	このリーグはずっとあなたのものです。降格はありません。
+{n} in the lounge	ロビーに{n}人
+The road of the leagues	リーグの道のり
+Your league is that of the highest rating you ever had: nobody goes back down.	リーグはこれまでの最高レートで決まります。降格はありません。
+You are here	現在地
+{name} is here	{name}はここ
+Nobody has got here yet	まだ誰も到達していません
+nobody here now	現在は誰もいません
+Play to level up: every level holds a surprise.	プレイしてレベルアップ。レベルごとにサプライズがあります。

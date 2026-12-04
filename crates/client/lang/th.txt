@@ -115,8 +115,6 @@ Your friend left the table.	เพื่อน​ของ​คุณ​ออ�
 Your friend isn't playing right now.	ตอนนี้​เพื่อน​ของ​คุณ​ไม่​ได้​เล่น​อยู่
 You can only watch your friends.	คุณ​ดู​ได้​เฉพาะ​เกม​ของ​เพื่อน​เท่านั้น
 You can't watch this game.	คุณ​ดู​เกม​นี้​ไม่​ได้
-{n} points to {tier}	อีก {n} แต้ม​ถึง {tier}
-Top tier	ระดับสูงสุด
 Reactions {n}/{total}	รีแอ็กชัน {n}/{total}
 Haunted table	โต๊ะผีสิง
 Win a rated game during Halloween (Oct 24 – Nov 2).	ชนะ​เกม​จัดอันดับ​ใน​ช่วง​ฮาโลวีน (24 ต.ค. – 2 พ.ย.)
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	ทัว
 There are too many tournaments right now. Join one!	ตอนนี้​มี​ทัวร์นาเมนต์​มากเกินไป เข้าร่วม​สัก​รายการ​สิ!
 This is a LAN server: join as a guest.	นี่​คือ​เซิร์ฟเวอร์ LAN: เข้า​ร่วมใน​ฐานะ​ผู้เยี่ยมชม
 Fifteen rivals, a tour and ghosts of real players	คู่แข่ง​สิบห้า​คน ทัวร์​การแข่งขัน และ​โกสต์​ของ​ผู้เล่น​จริง
-Tier	ระดับ
 Time per shot	เวลา​ต่อ​ช็อต
 Too many failed attempts. Wait a few minutes and try again.	ลอง​ไม่​สำเร็จ​หลายครั้ง​เกินไป รอ​สัก​สอง​สาม​นาที​แล้ว​ลอง​ใหม่
 Too many messages.	ข้อความมากเกินไป
@@ -1707,7 +1704,6 @@ Back to the tournament	กลับ​ไป​ที่​ทัวร์นา
 Continue against {name}	เล่น​ต่อ​กับ {name}
 You left your game: it counts as a loss.	คุณ​ออกจาก​เกม: นับว่า​แพ้
 new level	เลเวลใหม่
-Level {n} brings: {item}	เลเวล {n} ได้รับ: {item}
 Level 5	เลเวล 5
 Reach level 5.	ไป​ให้​ถึง​เลเวล 5
 Level 10	เลเวล 10
@@ -1729,27 +1725,19 @@ Lifer	ชีวิต​นี้​เพื่อ​พูล
 Apprentice's chalk	ชอล์ก​มือ​ฝึกหัด
 Journeyman's chalk	ชอล์ก​มือ​ชำนาญ
 Achievements	ความสำเร็จ
-Leagues and levels	ลีก​และ​เลเวล
 Next league: {tier}	ลีกถัดไป: {tier}
 The top league.	ลีกสูงสุด
-Every prize of the levels is won.	ได้​รับรางวัล​เลเวล​ครบ​ทุก​รางวัล​แล้ว
 None yet: the first is one game away.	ยัง​ไม่​มี: อีก​แค่​เกม​เดียว​ก็ได้​รางวัล​แรก
 {coins} and {item}	{coins} และ {item}
 Leagues	ลีก
-Levels	เลเวล
-By playing. Every level pays {n} coins.	ได้​จาก​การ​เล่น ทุก​เลเวล​ให้ {n} เหรียญ
 where everyone starts	ทุกคน​เริ่ม​จาก​ตรงนี้
 from {n}	ตั้งแต่ {n}
-The top level.	เลเวลสูงสุด
-{n} XP to level {next}	อีก {n} XP ถึง​เลเวล {next}
-{n} levels to go	อีก {n} เลเวล
 new league	ลีกใหม่
 Old-timer's black	ดำรุ่นเดอะ
 Expert league blue	น้ำเงิน​ลีก​ผู้เชี่ยวชาญ
 Master league violet	ม่วง​ลีก​ปรมาจารย์
 Legend league gold	ทอง​ลีก​ตำนาน
 Skilled league chalk	ชอล์ก​ลีก​ฝีมือดี
-By rating. Each league pays once.	ได้​จาก​เรตติ้ง แต่ละ​ลีก​ให้รางวัล​ครั้ง​เดียว
 cue	ไม้คิว
 cloth	ผ้าโต๊ะ
 chalk	ชอล์ก
@@ -1776,7 +1764,6 @@ Saturday Cup	แซตเทอร์เดย์คัพ
 Something went wrong. Try again.	เกิด​ข้อผิดพลาด ลอง​อีกครั้ง
 member for 1 day	เป็นสมาชิก 1 วัน
 Game in progress: 1 ball left	เกม​ที่​เล่น​ค้าง​ไว้: เหลือ 1 ลูก
-1 level to go	อีก 1 เลเวล
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	ชนะ​ออนไลน์​ด้วย​ไม้คิว​นี้​อีก 1 ครั้ง​เพื่อ​ถึง​เลเวล {n} เลเวล​แค่​เพิ่ม​ลวดลาย​บน​ไม้คิว
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	คุณขาน
 {name} takes the cue ball in hand.	{name} รับ​ลูกขาว​ใน​มือ
 {next} has the cue ball in hand behind the head string.	{next} ได้​ลูกขาว​ใน​มือ​หลัง​เส้นหัวโต๊ะ
 {next} has the cue ball in hand: anywhere on the table.	{next} ได้​ลูกขาว​ใน​มือ: วาง​ได้​ทุกที่​บน​โต๊ะ
-{n} points to {tier} ({rules})	อีก {n} แต้ม​ถึง {tier} ({rules})
 {n} waiting	รอ {n} คน
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	ฟาวล์​จะ​ให้​ลูก​ใน​กลุ่ม​ของ​คู่แข่ง​แก่​คู่แข่ง ได้​ลูกขาว​ใน​มือ​เฉพาะตอน​เบรก และ​ขาน​หลุม​เฉพาะ​ลูก 8
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	ฟาวล์​จะ​ให้​คู่แข่ง​ได้​ลูกขาว​ใน​มือ วาง​ได้​ทุกที่​บน​โต๊ะ ขาน​แค่​หลุม​ของ​ลูก 8 ใน​ทุก​ช็อต​ที่​แทง​ลูก 8 และ​การ​เบรก​ต้อง​ให้​ลูก​ชน​ขอบโต๊ะ​สี่​ลูก
@@ -2066,7 +2052,6 @@ offline: click to connect	ออฟไลน์: คลิก​เพื่อ�
 Ruby	ทับทิม
 Interface sounds	เสียง​ของ​หน้าจอ
 A click when you press buttons, tabs and windows.	เสียง​คลิก​เมื่อ​กด​ปุ่ม แท็บ และ​หน้าต่าง
-Current level	เลเวล​ปัจจุบัน
 Daily game with {name}	เกม​รายวัน​กับ {name}
 Each of you plays a turn whenever you can: the game can last days.	แต่ละ​คน​เล่น​ตา​ของ​ตัวเอง​เมื่อ​สะดวก เกม​อาจ​ยาว​หลาย​วัน
 In the shop, for {n} coins	ใน​ร้านค้า ราคา {n} เหรียญ
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	ส่ง​ลิงก์​�
 Open this link?	เปิด​ลิงก์​นี้​ไหม?
 It leads out of the game. Open it only if you trust who sent it.	ลิงก์​นี้​พา​ออก​ไป​นอก​เกม เปิด​เฉพาะ​เมื่อ​คุณ​ไว้ใจ​ผู้ส่ง​เท่านั้น
 Careful: its address has letters that look like others.	ระวัง: ที่อยู่​นี้​มี​ตัวอักษร​ที่​ดู​คล้าย​ตัว​อื่น
+League	ลีก
+Amateur I	มือสมัครเล่น I
+Amateur II	มือสมัครเล่น II
+Skilled I	ฝีมือดี I
+Skilled II	ฝีมือดี II
+Professional I	มืออาชีพ I
+Professional II	มืออาชีพ II
+Master I	ปรมาจารย์ I
+Master II	ปรมาจารย์ II
+Grandmaster I	ปรมาจารย์ใหญ่ I
+Grandmaster II	ปรมาจารย์ใหญ่ II
+Reach the Amateur I league.	ไป​ให้​ถึง​ลีก​มือสมัครเล่น I
+Reach the Amateur II league.	ไป​ให้​ถึง​ลีก​มือสมัครเล่น II
+Reach the Skilled I league.	ไป​ให้​ถึง​ลีก​ฝีมือดี I
+Reach the Skilled II league.	ไป​ให้​ถึง​ลีก​ฝีมือดี II
+Reach the Professional I league.	ไป​ให้​ถึง​ลีก​มืออาชีพ I
+Reach the Professional II league.	ไป​ให้​ถึง​ลีก​มืออาชีพ II
+Reach the Master I league.	ไป​ให้​ถึง​ลีก​ปรมาจารย์ I
+Reach the Master II league.	ไป​ให้​ถึง​ลีก​ปรมาจารย์ II
+Reach the Grandmaster I league.	ไป​ให้​ถึง​ลีก​ปรมาจารย์ใหญ่ I
+Reach the Grandmaster II league.	ไป​ให้​ถึง​ลีก​ปรมาจารย์ใหญ่ II
+Reach the Legend league.	ไป​ให้​ถึง​ลีก​ตำนาน
+Amateur league frame	กรอบ​ลีก​มือสมัครเล่น
+Amateur league cloth	ผ้าโต๊ะ​ลีก​มือสมัครเล่น
+Skilled league frame	กรอบ​ลีก​ฝีมือดี
+Skilled league cue	ไม้คิว​ลีก​ฝีมือดี
+Professional league frame	กรอบ​ลีก​มืออาชีพ
+Professional league cloth	ผ้าโต๊ะ​ลีก​มืออาชีพ
+Master league frame	กรอบ​ลีก​ปรมาจารย์
+Master league cue	ไม้คิว​ลีก​ปรมาจารย์
+Grandmaster league frame	กรอบ​ลีก​ปรมาจารย์ใหญ่
+Grandmaster league cloth	ผ้าโต๊ะ​ลีก​ปรมาจารย์ใหญ่
+Legend league frame	กรอบ​ลีก​ตำนาน
+{n} to {tier}	อีก {n} ถึง {tier}
+The top league	ลีกสูงสุด
+Provisional games: {n} of {total}	เกม​วัดระดับ: {n} จาก {total}
+New best: {n}	สถิติ​ใหม่: {n}
+New league	ลีกใหม่
++{n} coins	+{n} เหรียญ
+New item: {name}	ไอเท็ม​ใหม่: {name}
+This league is yours for good: nobody goes back down.	ลีก​นี้​เป็น​ของ​คุณ​ตลอดไป: ไม่​มี​ใคร​ตก​ลีก
+{n} in the lounge	ใน​ล็อบบี้ {n} คน
+The road of the leagues	เส้นทาง​แห่ง​ลีก
+Your league is that of the highest rating you ever had: nobody goes back down.	ลีก​ของ​คุณ​ดู​จาก​เรตติ้ง​สูงสุด​ที่​เคย​ทำ​ได้: ไม่​มี​ใคร​ตก​ลีก
+You are here	คุณ​อยู่​ตรงนี้
+{name} is here	{name} อยู่​ตรงนี้
+Nobody has got here yet	ยัง​ไม่​มี​ใคร​มา​ถึง​ตรงนี้
+nobody here now	ตอนนี้​ไม่​มี​ใคร​อยู่
+Play to level up: every level holds a surprise.	เล่น​เพื่อ​อัป​เลเวล: ทุก​เลเวล​มี​เซอร์ไพรส์​รอ​อยู่

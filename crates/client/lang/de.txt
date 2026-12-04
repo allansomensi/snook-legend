@@ -115,8 +115,6 @@ Your friend left the table.	Dein Freund hat den Tisch verlassen.
 Your friend isn't playing right now.	Dein Freund spielt gerade nicht.
 You can only watch your friends.	Du kannst nur deinen Freunden zuschauen.
 You can't watch this game.	Dieser Partie kannst du nicht zuschauen.
-{n} points to {tier}	Noch {n} Punkte bis {tier}
-Top tier	Höchste Liga
 Reactions {n}/{total}	Reaktionen {n}/{total}
 Haunted table	Spuktisch
 Win a rated game during Halloween (Oct 24 – Nov 2).	Gewinne an Halloween (24. Okt. – 2. Nov.) eine gewertete Partie.
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Das Turni
 There are too many tournaments right now. Join one!	Gerade gibt es zu viele Turniere. Tritt einem bei!
 This is a LAN server: join as a guest.	Das ist ein LAN-Server: Tritt als Gast bei.
 Fifteen rivals, a tour and ghosts of real players	Fünfzehn Gegner, eine Tour und Geister echter Spieler
-Tier	Liga
 Time per shot	Zeit pro Stoß
 Too many failed attempts. Wait a few minutes and try again.	Zu viele Fehlversuche. Warte ein paar Minuten und versuch es noch einmal.
 Too many messages.	Zu viele Nachrichten.
@@ -1707,7 +1704,6 @@ Back to the tournament	Zurück zum Turnier
 Continue against {name}	Weiter gegen {name}
 You left your game: it counts as a loss.	Du hast deine Partie verlassen: Sie zählt als Niederlage.
 new level	neues Level
-Level {n} brings: {item}	Level {n} bringt: {item}
 Level 5	Level 5
 Reach level 5.	Erreiche Level 5.
 Level 10	Level 10
@@ -1729,27 +1725,19 @@ Lifer	Lebenslang
 Apprentice's chalk	Lehrlingskreide
 Journeyman's chalk	Gesellenkreide
 Achievements	Erfolge
-Leagues and levels	Ligen und Level
 Next league: {tier}	Nächste Liga: {tier}
 The top league.	Die höchste Liga.
-Every prize of the levels is won.	Alle Level-Preise gewonnen.
 None yet: the first is one game away.	Noch keine: Die erste ist nur eine Partie entfernt.
 {coins} and {item}	{coins} und {item}
 Leagues	Ligen
-Levels	Level
-By playing. Every level pays {n} coins.	Durchs Spielen. Jedes Level bringt {n} Münzen.
 where everyone starts	hier starten alle
 from {n}	ab {n}
-The top level.	Das höchste Level.
-{n} XP to level {next}	{n} XP bis Level {next}
-{n} levels to go	noch {n} Level
 new league	neue Liga
 Old-timer's black	Veteranen-Schwarz
 Expert league blue	Blau der Expertenliga
 Master league violet	Violett der Meisterliga
 Legend league gold	Gold der Legendenliga
 Skilled league chalk	Kreide der Könnerliga
-By rating. Each league pays once.	Nach Wertung. Jede Liga zahlt einmal aus.
 cue	Queue
 cloth	Tuch
 chalk	Kreide
@@ -1776,7 +1764,6 @@ Saturday Cup	Samstagspokal
 Something went wrong. Try again.	Etwas ist schiefgelaufen. Versuch es noch einmal.
 member for 1 day	seit 1 Tag dabei
 Game in progress: 1 ball left	Laufende Partie: noch 1 Kugel
-1 level to go	noch 1 Level
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Noch 1 Online-Sieg mit diesem Queue bis Level {n}. Level fügen dem Queue nur Markierungen hinzu.
 Home	Pos1
 End	Ende
@@ -2020,7 +2007,6 @@ your call	deine Ansage
 {name} takes the cue ball in hand.	{name} nimmt Ball in Hand.
 {next} has the cue ball in hand behind the head string.	{next} hat Ball in Hand hinter der Kopflinie.
 {next} has the cue ball in hand: anywhere on the table.	{next} hat Ball in Hand: überall auf dem Tisch.
-{n} points to {tier} ({rules})	Noch {n} Punkte bis {tier} ({rules})
 {n} waiting	{n} warten
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Ein Foul bringt dem Gegner Kugeln seiner Gruppe. Ball in Hand gibt es nur beim Anstoß, und nur die Tasche der 8 wird angesagt.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Ein Foul gibt dem Gegner Ball in Hand, überall auf dem Tisch. Nur die Tasche der 8 wird angesagt, bei jedem Stoß auf sie, und der Anstoß muss vier Kugeln an die Banden bringen.
@@ -2066,7 +2052,6 @@ offline: click to connect	offline: zum Verbinden klicken
 Ruby	Rubin
 Interface sounds	Oberflächen-Sounds
 A click when you press buttons, tabs and windows.	Ein Klick beim Drücken von Schaltflächen, Tabs und Fenstern.
-Current level	Aktuelles Level
 Daily game with {name}	Tagespartie mit {name}
 Each of you plays a turn whenever you can: the game can last days.	Jeder spielt seinen Zug, wann er kann: die Partie kann Tage dauern.
 In the shop, for {n} coins	Im Shop, für {n} Münzen
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Links zu anderen Seiten können 
 Open this link?	Diesen Link öffnen?
 It leads out of the game. Open it only if you trust who sent it.	Er führt aus dem Spiel hinaus. Öffne ihn nur, wenn du dem Absender vertraust.
 Careful: its address has letters that look like others.	Vorsicht: Die Adresse enthält Buchstaben, die anderen ähneln.
+League	Liga
+Amateur I	Amateur I
+Amateur II	Amateur II
+Skilled I	Könner I
+Skilled II	Könner II
+Professional I	Profi I
+Professional II	Profi II
+Master I	Meister I
+Master II	Meister II
+Grandmaster I	Großmeister I
+Grandmaster II	Großmeister II
+Reach the Amateur I league.	Erreiche die Liga Amateur I.
+Reach the Amateur II league.	Erreiche die Liga Amateur II.
+Reach the Skilled I league.	Erreiche die Liga Könner I.
+Reach the Skilled II league.	Erreiche die Liga Könner II.
+Reach the Professional I league.	Erreiche die Liga Profi I.
+Reach the Professional II league.	Erreiche die Liga Profi II.
+Reach the Master I league.	Erreiche die Liga Meister I.
+Reach the Master II league.	Erreiche die Liga Meister II.
+Reach the Grandmaster I league.	Erreiche die Liga Großmeister I.
+Reach the Grandmaster II league.	Erreiche die Liga Großmeister II.
+Reach the Legend league.	Erreiche die Legendenliga.
+Amateur league frame	Rahmen der Amateurliga
+Amateur league cloth	Tuch der Amateurliga
+Skilled league frame	Rahmen der Könnerliga
+Skilled league cue	Queue der Könnerliga
+Professional league frame	Rahmen der Profiliga
+Professional league cloth	Tuch der Profiliga
+Master league frame	Rahmen der Meisterliga
+Master league cue	Queue der Meisterliga
+Grandmaster league frame	Rahmen der Großmeisterliga
+Grandmaster league cloth	Tuch der Großmeisterliga
+Legend league frame	Rahmen der Legendenliga
+{n} to {tier}	Noch {n} bis {tier}
+The top league	Die höchste Liga
+Provisional games: {n} of {total}	Einstufungspartien: {n} von {total}
+New best: {n}	Neuer Bestwert: {n}
+New league	Neue Liga
++{n} coins	+{n} Münzen
+New item: {name}	Neuer Artikel: {name}
+This league is yours for good: nobody goes back down.	Diese Liga gehört dir für immer: Niemand steigt ab.
+{n} in the lounge	{n} in der Lounge
+The road of the leagues	Der Weg durch die Ligen
+Your league is that of the highest rating you ever had: nobody goes back down.	Deine Liga entspricht deiner bisher höchsten Wertung: Niemand steigt ab.
+You are here	Du bist hier
+{name} is here	{name} ist hier
+Nobody has got here yet	Noch hat es niemand hierher geschafft
+nobody here now	gerade niemand hier
+Play to level up: every level holds a surprise.	Spiele, um im Level aufzusteigen: Jedes Level birgt eine Überraschung.

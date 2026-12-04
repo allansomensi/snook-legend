@@ -115,8 +115,6 @@ Your friend left the table.	Arkadaşın masadan ayrıldı.
 Your friend isn't playing right now.	Arkadaşın şu anda oynamıyor.
 You can only watch your friends.	Yalnızca arkadaşlarını izleyebilirsin.
 You can't watch this game.	Bu oyunu izleyemezsin.
-{n} points to {tier}	{tier} için {n} puan
-Top tier	En üst kademe
 Reactions {n}/{total}	Tepkiler {n}/{total}
 Haunted table	Perili masa
 Win a rated game during Halloween (Oct 24 – Nov 2).	Cadılar Bayramı'nda (24 Eki – 2 Kas) puanlı bir oyun kazan.
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	Turnuva d
 There are too many tournaments right now. Join one!	Şu anda çok fazla turnuva var. Birine katıl!
 This is a LAN server: join as a guest.	Bu bir LAN sunucusu: misafir olarak katıl.
 Fifteen rivals, a tour and ghosts of real players	On beş rakip, bir turne ve gerçek oyuncuların hayaletleri
-Tier	Kademe
 Time per shot	Vuruş süresi
 Too many failed attempts. Wait a few minutes and try again.	Çok fazla başarısız deneme. Birkaç dakika bekleyip tekrar dene.
 Too many messages.	Çok fazla mesaj.
@@ -1707,7 +1704,6 @@ Back to the tournament	Turnuvaya dön
 Continue against {name}	Devam et: {name}
 You left your game: it counts as a loss.	Oyundan ayrıldın: mağlubiyet sayılır.
 new level	yeni seviye
-Level {n} brings: {item}	Seviye {n} ödülü: {item}
 Level 5	Seviye 5
 Reach level 5.	5. seviyeye ulaş.
 Level 10	Seviye 10
@@ -1729,27 +1725,19 @@ Lifer	Ömür boyu
 Apprentice's chalk	Çırak tebeşiri
 Journeyman's chalk	Kalfa tebeşiri
 Achievements	Başarımlar
-Leagues and levels	Ligler ve seviyeler
 Next league: {tier}	Sonraki lig: {tier}
 The top league.	En üst lig.
-Every prize of the levels is won.	Seviyelerin tüm ödülleri kazanıldı.
 None yet: the first is one game away.	Henüz yok: ilki bir oyun uzakta.
 {coins} and {item}	{coins} ve {item}
 Leagues	Ligler
-Levels	Seviyeler
-By playing. Every level pays {n} coins.	Oynayarak. Her seviye {n} jeton kazandırır.
 where everyone starts	herkesin başladığı yer
 from {n}	{n} puandan itibaren
-The top level.	En üst seviye.
-{n} XP to level {next}	Seviye {next} için {n} XP
-{n} levels to go	{n} seviye kaldı
 new league	yeni lig
 Old-timer's black	Emektar siyahı
 Expert league blue	Uzman ligi mavisi
 Master league violet	Usta ligi menekşesi
 Legend league gold	Efsane ligi altını
 Skilled league chalk	Yetenekli ligi tebeşiri
-By rating. Each league pays once.	Puana göre. Her lig bir kez ödeme yapar.
 cue	isteka
 cloth	çuha
 chalk	tebeşir
@@ -1776,7 +1764,6 @@ Saturday Cup	Cumartesi Kupası
 Something went wrong. Try again.	Bir sorun oluştu. Tekrar dene.
 member for 1 day	1 gündür üye
 Game in progress: 1 ball left	Süren oyun: 1 top kaldı
-1 level to go	1 seviye kaldı
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	Seviye {n} için bu istekayla 1 çevrim içi galibiyet daha. Seviyeler istekaya yalnızca işaret ekler.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	senin seçimin
 {name} takes the cue ball in hand.	{name} beyaz topu elde alıyor.
 {next} has the cue ball in hand behind the head string.	{next} için elde top, baş çizgisinin gerisinde.
 {next} has the cue ball in hand: anywhere on the table.	{next} için elde top: masanın herhangi bir yerinde.
-{n} points to {tier} ({rules})	{tier} için {n} puan ({rules})
 {n} waiting	{n} bekliyor
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	Faul, rakibe kendi grubundan top verir. Elde top yalnızca açılışta olur ve yalnızca 8'in cebi söylenir.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	Faul, rakibe masanın herhangi bir yerinde elde top verir. Yalnızca 8'in cebi söylenir, ona her vuruşta, ve açılışta dört top banda ulaşmalıdır.
@@ -2066,7 +2052,6 @@ offline: click to connect	çevrimdışı: bağlanmak için tıkla
 Ruby	Yakut
 Interface sounds	Arayüz sesleri
 A click when you press buttons, tabs and windows.	Düğmelere, sekmelere ve pencerelere basınca bir tık sesi.
-Current level	Mevcut seviye
 Daily game with {name}	{name} ile günlük oyun
 Each of you plays a turn whenever you can: the game can last days.	Herkes sırasını istediği zaman oynar: oyun günlerce sürebilir.
 In the shop, for {n} coins	Mağazada, {n} jetona
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	Başka sitelere bağlantılar bu
 Open this link?	Bu bağlantı açılsın mı?
 It leads out of the game. Open it only if you trust who sent it.	Oyunun dışına götürür. Yalnızca gönderene güveniyorsan aç.
 Careful: its address has letters that look like others.	Dikkat: adresinde başka harflere benzeyen harfler var.
+League	Lig
+Amateur I	Amatör I
+Amateur II	Amatör II
+Skilled I	Yetenekli I
+Skilled II	Yetenekli II
+Professional I	Profesyonel I
+Professional II	Profesyonel II
+Master I	Usta I
+Master II	Usta II
+Grandmaster I	Büyük usta I
+Grandmaster II	Büyük usta II
+Reach the Amateur I league.	Amatör I ligine ulaş.
+Reach the Amateur II league.	Amatör II ligine ulaş.
+Reach the Skilled I league.	Yetenekli I ligine ulaş.
+Reach the Skilled II league.	Yetenekli II ligine ulaş.
+Reach the Professional I league.	Profesyonel I ligine ulaş.
+Reach the Professional II league.	Profesyonel II ligine ulaş.
+Reach the Master I league.	Usta I ligine ulaş.
+Reach the Master II league.	Usta II ligine ulaş.
+Reach the Grandmaster I league.	Büyük usta I ligine ulaş.
+Reach the Grandmaster II league.	Büyük usta II ligine ulaş.
+Reach the Legend league.	Efsane ligine ulaş.
+Amateur league frame	Amatör ligi çerçevesi
+Amateur league cloth	Amatör ligi çuhası
+Skilled league frame	Yetenekli ligi çerçevesi
+Skilled league cue	Yetenekli ligi istekası
+Professional league frame	Profesyonel ligi çerçevesi
+Professional league cloth	Profesyonel ligi çuhası
+Master league frame	Usta ligi çerçevesi
+Master league cue	Usta ligi istekası
+Grandmaster league frame	Büyük usta ligi çerçevesi
+Grandmaster league cloth	Büyük usta ligi çuhası
+Legend league frame	Efsane ligi çerçevesi
+{n} to {tier}	{tier} için {n} puan
+The top league	En üst lig
+Provisional games: {n} of {total}	Yerleştirme oyunları: {n}/{total}
+New best: {n}	Yeni rekor: {n}
+New league	Yeni lig
++{n} coins	+{n} jeton
+New item: {name}	Yeni eşya: {name}
+This league is yours for good: nobody goes back down.	Bu lig artık hep senin: kimse lig düşmez.
+{n} in the lounge	Lobide {n} kişi
+The road of the leagues	Lig yolu
+Your league is that of the highest rating you ever had: nobody goes back down.	Ligini, bugüne kadarki en yüksek puanın belirler: kimse lig düşmez.
+You are here	Buradasın
+{name} is here	{name} burada
+Nobody has got here yet	Buraya henüz kimse ulaşmadı
+nobody here now	şu an burada kimse yok
+Play to level up: every level holds a surprise.	Seviye atlamak için oyna: her seviyede bir sürpriz var.

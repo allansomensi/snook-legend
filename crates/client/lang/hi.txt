@@ -115,8 +115,6 @@ Your friend left the table.	आपके दोस्त ने टेबल छ
 Your friend isn't playing right now.	आपका दोस्त अभी नहीं खेल रहा है।
 You can only watch your friends.	आप सिर्फ़ अपने दोस्तों का गेम देख सकते हैं।
 You can't watch this game.	आप यह गेम नहीं देख सकते।
-{n} points to {tier}	{tier} तक {n} पॉइंट
-Top tier	सबसे ऊँचा टियर
 Reactions {n}/{total}	रिएक्शन {n}/{total}
 Haunted table	भूतिया टेबल
 Win a rated game during Halloween (Oct 24 – Nov 2).	हैलोवीन के दौरान (24 अक्टू – 2 नवं) एक रेटेड गेम जीतें।
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	टूर
 There are too many tournaments right now. Join one!	अभी बहुत सारे टूर्नामेंट हैं। किसी एक में शामिल हों!
 This is a LAN server: join as a guest.	यह LAN सर्वर है: गेस्ट के रूप में जुड़ें।
 Fifteen rivals, a tour and ghosts of real players	पंद्रह विरोधी, एक टूर और असली खिलाड़ियों के घोस्ट
-Tier	टियर
 Time per shot	हर शॉट का समय
 Too many failed attempts. Wait a few minutes and try again.	बहुत सारी नाकाम कोशिशें। कुछ मिनट रुककर फिर कोशिश करें।
 Too many messages.	बहुत सारे मैसेज।
@@ -1707,7 +1704,6 @@ Back to the tournament	टूर्नामेंट पर वापस
 Continue against {name}	{name} के ख़िलाफ़ जारी रखें
 You left your game: it counts as a loss.	आपने अपना गेम छोड़ा: इसे हार माना जाएगा।
 new level	नया लेवल
-Level {n} brings: {item}	लेवल {n} पर मिलेगा: {item}
 Level 5	लेवल 5
 Reach level 5.	लेवल 5 तक पहुँचें।
 Level 10	लेवल 10
@@ -1729,27 +1725,19 @@ Lifer	उम्र भर का खिलाड़ी
 Apprentice's chalk	शागिर्द की चॉक
 Journeyman's chalk	कारीगर की चॉक
 Achievements	उपलब्धियाँ
-Leagues and levels	लीग और लेवल
 Next league: {tier}	अगली लीग: {tier}
 The top league.	सबसे ऊँची लीग।
-Every prize of the levels is won.	लेवल के सारे इनाम जीत लिए गए हैं।
 None yet: the first is one game away.	अभी कोई नहीं: पहला बस एक गेम दूर है।
 {coins} and {item}	{coins} और {item}
 Leagues	लीग
-Levels	लेवल
-By playing. Every level pays {n} coins.	खेलकर। हर लेवल पर {n} कॉइन मिलते हैं।
 where everyone starts	जहाँ से सब शुरू करते हैं
 from {n}	{n} से
-The top level.	सबसे ऊँचा लेवल।
-{n} XP to level {next}	लेवल {next} तक {n} XP
-{n} levels to go	{n} लेवल बाकी
 new league	नई लीग
 Old-timer's black	पुराने उस्ताद का काला
 Expert league blue	एक्सपर्ट लीग नीला
 Master league violet	मास्टर लीग जामुनी
 Legend league gold	लेजेंड लीग सुनहरा
 Skilled league chalk	कुशल लीग चॉक
-By rating. Each league pays once.	रेटिंग से। हर लीग एक बार इनाम देती है।
 cue	क्यू
 cloth	क्लॉथ
 chalk	चॉक
@@ -1776,7 +1764,6 @@ Saturday Cup	शनिवार कप
 Something went wrong. Try again.	कुछ गड़बड़ हो गई। फिर कोशिश करें।
 member for 1 day	1 दिन से सदस्य
 Game in progress: 1 ball left	चल रहा गेम: 1 बॉल बाकी
-1 level to go	1 लेवल बाकी
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	लेवल {n} के लिए इस क्यू से 1 और ऑनलाइन जीत चाहिए। लेवल सिर्फ़ क्यू पर निशान जोड़ते हैं।
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	आपकी कॉल
 {name} takes the cue ball in hand.	{name} बॉल इन हैंड लेते हैं।
 {next} has the cue ball in hand behind the head string.	{next} के पास हेड स्ट्रिंग के पीछे बॉल इन हैंड है।
 {next} has the cue ball in hand: anywhere on the table.	{next} के पास बॉल इन हैंड है: टेबल पर कहीं भी।
-{n} points to {tier} ({rules})	{tier} तक {n} पॉइंट ({rules})
 {n} waiting	{n} इंतज़ार में
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	फ़ाउल पर विरोधी को उसके ग्रुप की बॉल मिलती हैं। बॉल इन हैंड सिर्फ़ ब्रेक पर होता है, और सिर्फ़ 8 बॉल का पॉकेट कॉल किया जाता है।
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	फ़ाउल पर विरोधी को बॉल इन हैंड मिलता है, टेबल पर कहीं भी। सिर्फ़ 8 बॉल का पॉकेट कॉल होता है, उस पर हर शॉट में, और ब्रेक में चार बॉल कुशन तक पहुँचनी चाहिए।
@@ -2066,7 +2052,6 @@ offline: click to connect	ऑफ़लाइन: जुड़ने के ल�
 Ruby	माणिक
 Interface sounds	इंटरफ़ेस की आवाज़ें
 A click when you press buttons, tabs and windows.	बटन, टैब और विंडो दबाने पर एक क्लिक।
-Current level	मौजूदा लेवल
 Daily game with {name}	{name} के साथ डेली गेम
 Each of you plays a turn whenever you can: the game can last days.	आप दोनों जब चाहें अपनी बारी खेलें: गेम कई दिन चल सकता है।
 In the shop, for {n} coins	दुकान में, {n} कॉइन में
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	दूसरी साइटो�
 Open this link?	यह लिंक खोलें?
 It leads out of the game. Open it only if you trust who sent it.	यह गेम से बाहर ले जाता है। इसे तभी खोलें जब आपको भेजने वाले पर भरोसा हो।
 Careful: its address has letters that look like others.	सावधान: इसके पते में ऐसे अक्षर हैं जो दूसरे अक्षरों जैसे दिखते हैं।
+League	लीग
+Amateur I	शौकिया I
+Amateur II	शौकिया II
+Skilled I	कुशल I
+Skilled II	कुशल II
+Professional I	पेशेवर I
+Professional II	पेशेवर II
+Master I	मास्टर I
+Master II	मास्टर II
+Grandmaster I	ग्रैंडमास्टर I
+Grandmaster II	ग्रैंडमास्टर II
+Reach the Amateur I league.	शौकिया I लीग में पहुँचें।
+Reach the Amateur II league.	शौकिया II लीग में पहुँचें।
+Reach the Skilled I league.	कुशल I लीग में पहुँचें।
+Reach the Skilled II league.	कुशल II लीग में पहुँचें।
+Reach the Professional I league.	पेशेवर I लीग में पहुँचें।
+Reach the Professional II league.	पेशेवर II लीग में पहुँचें।
+Reach the Master I league.	मास्टर I लीग में पहुँचें।
+Reach the Master II league.	मास्टर II लीग में पहुँचें।
+Reach the Grandmaster I league.	ग्रैंडमास्टर I लीग में पहुँचें।
+Reach the Grandmaster II league.	ग्रैंडमास्टर II लीग में पहुँचें।
+Reach the Legend league.	लेजेंड लीग में पहुँचें।
+Amateur league frame	शौकिया लीग फ़्रेम
+Amateur league cloth	शौकिया लीग क्लॉथ
+Skilled league frame	कुशल लीग फ़्रेम
+Skilled league cue	कुशल लीग क्यू
+Professional league frame	पेशेवर लीग फ़्रेम
+Professional league cloth	पेशेवर लीग क्लॉथ
+Master league frame	मास्टर लीग फ़्रेम
+Master league cue	मास्टर लीग क्यू
+Grandmaster league frame	ग्रैंडमास्टर लीग फ़्रेम
+Grandmaster league cloth	ग्रैंडमास्टर लीग क्लॉथ
+Legend league frame	लेजेंड लीग फ़्रेम
+{n} to {tier}	{tier} तक {n} बाकी
+The top league	सबसे ऊँची लीग
+Provisional games: {n} of {total}	प्रोविज़नल गेम: {n}/{total}
+New best: {n}	नया रिकॉर्ड: {n}
+New league	नई लीग
++{n} coins	+{n} कॉइन
+New item: {name}	नया आइटम: {name}
+This league is yours for good: nobody goes back down.	यह लीग हमेशा के लिए आपकी है: कोई नीचे नहीं जाता।
+{n} in the lounge	लाउंज में {n}
+The road of the leagues	लीग का सफ़र
+Your league is that of the highest rating you ever had: nobody goes back down.	आपकी लीग आपकी अब तक की सबसे ऊँची रेटिंग से तय होती है: कोई नीचे नहीं जाता।
+You are here	आप यहाँ हैं
+{name} is here	{name} यहाँ हैं
+Nobody has got here yet	अभी तक कोई यहाँ नहीं पहुँचा
+nobody here now	अभी यहाँ कोई नहीं
+Play to level up: every level holds a surprise.	लेवल बढ़ाने के लिए खेलें: हर लेवल में एक सरप्राइज़ है।

@@ -115,8 +115,6 @@ Your friend left the table.	غادر صديقك الطاولة.
 Your friend isn't playing right now.	صديقك لا يلعب الآن.
 You can only watch your friends.	يمكنك مشاهدة أصدقائك فقط.
 You can't watch this game.	لا يمكنك مشاهدة هذه المباراة.
-{n} points to {tier}	{n} نقطة للوصول إلى {tier}
-Top tier	الفئة العليا
 Reactions {n}/{total}	التفاعلات {n}/{total}
 Haunted table	الطاولة المسكونة
 Win a rated game during Halloween (Oct 24 – Nov 2).	فز في مباراة مصنفة خلال الهالوين (24 أكتوبر – 2 نوفمبر).
@@ -391,7 +389,6 @@ The tournament starts when it is full (the host can start it earlier).	تبدأ 
 There are too many tournaments right now. Join one!	هناك بطولات كثيرة جدا الآن. انضم إلى إحداها!
 This is a LAN server: join as a guest.	هذا خادم LAN: انضم كضيف.
 Fifteen rivals, a tour and ghosts of real players	خمسة عشر منافسا وجولة احترافية وأشباح للاعبين حقيقيين
-Tier	الفئة
 Time per shot	الوقت لكل ضربة
 Too many failed attempts. Wait a few minutes and try again.	محاولات فاشلة كثيرة جدا. انتظر بضع دقائق ثم حاول مرة أخرى.
 Too many messages.	رسائل كثيرة جدا.
@@ -1707,7 +1704,6 @@ Back to the tournament	العودة إلى البطولة
 Continue against {name}	المتابعة ضد {name}
 You left your game: it counts as a loss.	غادرت مباراتك: تحتسب خسارة.
 new level	مستوى جديد
-Level {n} brings: {item}	المستوى {n} يمنحك: {item}
 Level 5	المستوى 5
 Reach level 5.	ابلغ المستوى 5.
 Level 10	المستوى 10
@@ -1729,27 +1725,19 @@ Lifer	مدى الحياة
 Apprentice's chalk	طباشير المتدرب
 Journeyman's chalk	طباشير الحرفي
 Achievements	الإنجازات
-Leagues and levels	الدوريات والمستويات
 Next league: {tier}	الدوري التالي: {tier}
 The top league.	أعلى دوري.
-Every prize of the levels is won.	تم الفوز بكل جوائز المستويات.
 None yet: the first is one game away.	لا شيء بعد: الأولى على بعد مباراة واحدة.
 {coins} and {item}	{coins} و{item}
 Leagues	الدوريات
-Levels	المستويات
-By playing. Every level pays {n} coins.	باللعب. كل مستوى يمنح {n} عملة.
 where everyone starts	حيث يبدأ الجميع
 from {n}	من {n}
-The top level.	أعلى مستوى.
-{n} XP to level {next}	{n} XP للمستوى {next}
-{n} levels to go	يتبقى {n} مستويات
 new league	دوري جديد
 Old-timer's black	أسود القدامى
 Expert league blue	أزرق دوري الخبير
 Master league violet	بنفسجي دوري الأستاذ
 Legend league gold	ذهبي دوري الأسطورة
 Skilled league chalk	طباشير دوري الماهر
-By rating. Each league pays once.	حسب التصنيف. كل دوري يمنح جائزته مرة واحدة.
 cue	عصا
 cloth	قماش
 chalk	طباشير
@@ -1776,7 +1764,6 @@ Saturday Cup	كأس السبت
 Something went wrong. Try again.	حدث خلل ما. حاول مرة أخرى.
 member for 1 day	عضو منذ يوم واحد
 Game in progress: 1 ball left	مباراة جارية: تبقت كرة واحدة
-1 level to go	يتبقى مستوى واحد
 1 more online win with this cue for level {n}. Levels only add marks to the cue.	فوز واحد إضافي عبر الإنترنت بهذه العصا للوصول إلى المستوى {n}. المستويات تضيف علامات على العصا فقط.
 Home	Home
 End	End
@@ -2020,7 +2007,6 @@ your call	إعلانك
 {name} takes the cue ball in hand.	{name} يأخذ الكرة البيضاء في اليد.
 {next} has the cue ball in hand behind the head string.	{next} لديه الكرة البيضاء في اليد خلف خط الرأس.
 {next} has the cue ball in hand: anywhere on the table.	{next} لديه الكرة البيضاء في اليد: في أي مكان على الطاولة.
-{n} points to {tier} ({rules})	{n} نقطة للوصول إلى {tier} ({rules})
 {n} waiting	{n} في الانتظار
 A foul gives the opponent balls of their group. The cue ball is in hand on the break only, and only the 8's pocket is called.	الخطأ يمنح الخصم كرات من مجموعته. الكرة البيضاء في اليد في الافتتاحية فقط، ولا يعلن إلا جيب الكرة 8.
 A foul gives the opponent the cue ball in hand, anywhere on the table. Only the 8's pocket is called, on each shot at it, and the break must drive four balls to a cushion.	الخطأ يمنح الخصم الكرة البيضاء في اليد، في أي مكان على الطاولة. لا يُعلن إلا جيب الكرة 8، في كل ضربة عليها، ويجب أن توصل الافتتاحية أربع كرات إلى الحواف.
@@ -2066,7 +2052,6 @@ offline: click to connect	غير متصل: انقر للاتصال
 Ruby	ياقوتي
 Interface sounds	أصوات الواجهة
 A click when you press buttons, tabs and windows.	نقرة عند الضغط على الأزرار وعلامات التبويب والنوافذ.
-Current level	المستوى الحالي
 Daily game with {name}	مباراة يومية مع {name}
 Each of you plays a turn whenever you can: the game can last days.	يلعب كل منكما دوره متى استطاع: قد تستمر المباراة أيامًا.
 In the shop, for {n} coins	في المتجر، مقابل {n} عملة
@@ -2690,3 +2675,52 @@ Links to other sites can't be sent here: {host}	لا يمكن إرسال روا�
 Open this link?	هل تريد فتح هذا الرابط؟
 It leads out of the game. Open it only if you trust who sent it.	يأخذك خارج اللعبة. لا تفتحه إلا إذا كنت تثق بمن أرسله.
 Careful: its address has letters that look like others.	انتبه: في عنوانه حروف تشبه حروفًا أخرى.
+League	الدوري
+Amateur I	هاو I
+Amateur II	هاو II
+Skilled I	ماهر I
+Skilled II	ماهر II
+Professional I	محترف I
+Professional II	محترف II
+Master I	أستاذ I
+Master II	أستاذ II
+Grandmaster I	أستاذ كبير I
+Grandmaster II	أستاذ كبير II
+Reach the Amateur I league.	ابلغ دوري هاو I.
+Reach the Amateur II league.	ابلغ دوري هاو II.
+Reach the Skilled I league.	ابلغ دوري ماهر I.
+Reach the Skilled II league.	ابلغ دوري ماهر II.
+Reach the Professional I league.	ابلغ دوري محترف I.
+Reach the Professional II league.	ابلغ دوري محترف II.
+Reach the Master I league.	ابلغ دوري أستاذ I.
+Reach the Master II league.	ابلغ دوري أستاذ II.
+Reach the Grandmaster I league.	ابلغ دوري أستاذ كبير I.
+Reach the Grandmaster II league.	ابلغ دوري أستاذ كبير II.
+Reach the Legend league.	ابلغ دوري الأسطورة.
+Amateur league frame	إطار دوري الهاوي
+Amateur league cloth	قماش دوري الهاوي
+Skilled league frame	إطار دوري الماهر
+Skilled league cue	عصا دوري الماهر
+Professional league frame	إطار دوري المحترف
+Professional league cloth	قماش دوري المحترف
+Master league frame	إطار دوري الأستاذ
+Master league cue	عصا دوري الأستاذ
+Grandmaster league frame	إطار دوري الأستاذ الكبير
+Grandmaster league cloth	قماش دوري الأستاذ الكبير
+Legend league frame	إطار دوري الأسطورة
+{n} to {tier}	بقي {n} لبلوغ {tier}
+The top league	أعلى دوري
+Provisional games: {n} of {total}	مباريات تمهيدية: {n} من {total}
+New best: {n}	رقم قياسي جديد: {n}
+New league	دوري جديد
++{n} coins	+{n} عملة
+New item: {name}	عنصر جديد: {name}
+This league is yours for good: nobody goes back down.	هذا الدوري لك إلى الأبد: لا أحد يهبط منه.
+{n} in the lounge	{n} في الصالة
+The road of the leagues	طريق الدوريات
+Your league is that of the highest rating you ever had: nobody goes back down.	دوريّك يحدده أعلى تصنيف بلغته يوما: لا أحد يهبط.
+You are here	أنت هنا
+{name} is here	{name} هنا
+Nobody has got here yet	لم يصل أحد إلى هنا بعد
+nobody here now	لا أحد هنا الآن
+Play to level up: every level holds a surprise.	العب لترفع مستواك: كل مستوى يخبئ مفاجأة.

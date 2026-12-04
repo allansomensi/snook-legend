@@ -67,7 +67,7 @@ pub fn bar(r: Rect, k: f32, tier: Tier) {
         }
     }
     // Where it stands: a bright end.
-    if k < 1.0 && r.h >= 5.0 {
+    if k < 1.0 && r.h >= 5.0 && fill.w > r.h * 2.5 {
         let c = vec2(fill.x + fill.w - radius, fill.y + radius);
         draw_circle(
             c.x,
@@ -87,9 +87,11 @@ pub fn glow(c: Vec2, size: f32, tier: Tier, strength: f32) {
     } else {
         1.0 + 0.06 * ((get_time() * 1.6) as f32).sin()
     };
-    for (k, a) in [(0.78, 0.035), (0.66, 0.05), (0.54, 0.07), (0.42, 0.09)] {
-        let alpha = a * strength * crate::paint::alpha();
-        draw_circle(c.x, c.y, size * k * breath, Color::new(col.r, col.g, col.b, alpha));
+    // Many thin layers: a soft light, not rings.
+    for k in 0..14 {
+        let r = size * (0.64 - 0.026 * k as f32) * breath;
+        let alpha = 0.02 * strength * crate::paint::alpha();
+        draw_poly(c.x, c.y, 48, r, 0.0, Color::new(col.r, col.g, col.b, alpha));
     }
 }
 

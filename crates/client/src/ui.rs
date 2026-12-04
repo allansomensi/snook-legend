@@ -1331,6 +1331,12 @@ impl Ui {
     }
 
     /// Text centred on `cx`; inside a panel it stays within the panel.
+    /// Text as it is, wherever it is: not kept inside the panel under it
+    /// (what covers the whole screen, over the panels, is written with it).
+    pub fn text_over(&self, text: &str, x: f32, y: f32, size: f32, color: Color, bold: bool) {
+        self.draw_text_raw(text, x, y, size, color, bold);
+    }
+
     pub fn text_centered(&self, text: &str, cx: f32, y: f32, size: f32, color: Color, bold: bool) {
         if let Some(r) = self.panel_at(vec2(cx, y + size * 0.5)) {
             let half = (cx - r.x).min(r.x + r.w - cx) - 8.0;
@@ -1446,6 +1452,73 @@ impl Ui {
         let y = r.y + (r.h - size) / 2.0 + p;
         self.text_centered(&label, r.x + r.w / 2.0, y, size, color, true);
         let clicked = enabled && self.activated(r, hover);
+        if clicked {
+            self.note_click();
+        }
+        clicked
+    }
+
+    /// The one thing a screen is for ("Play now"): a large green button,
+    /// glossy, with a light that breathes around it and passes over it now
+    /// and then, and `icon` before its label.
+    pub fn hero_button(&mut self, r: Rect, icon: Option<crate::icons::Icon>, label: &str) -> bool {
+        self.block(r);
+        let hover = self.hit(r, self.mouse);
+        let (a, p) = self.hover_press(r, hover, self.held(r));
+        let body = press_rect(r, p);
+        let radius = (r.h * 0.28).min(14.0);
+        let still = motion::reduced();
+        let time = get_time();
+        // The light around it.
+        let breath = if still { 0.5 } else { 0.5 + 0.5 * (time * 2.2).sin() as f32 };
+        for (grow, alpha) in [(7.0, 0.05), (4.0, 0.08), (2.0, 0.1)] {
+            let halo =
+                Rect::new(body.x - grow, body.y - grow, body.w + 2.0 * grow, body.h + 2.0 * grow);
+            let k = (0.45 + 0.55 * breath + 0.6 * a) * (1.0 - p);
+            rrect(halo, radius + grow, Color::new(0.25, 0.95, 0.5, alpha * k));
+        }
+        // Its foot (it stands out of the panel), then the body.
+        let foot = Rect::new(body.x, body.y + 3.0 - 2.0 * p, body.w, body.h);
+        rrect(foot, radius, Color::new(0.03, 0.2, 0.1, 1.0));
+        let top = mix(Color::new(0.24, 0.72, 0.4, 1.0), Color::new(0.32, 0.84, 0.48, 1.0), a);
+        let bottom = mix(Color::new(0.08, 0.44, 0.23, 1.0), Color::new(0.1, 0.52, 0.27, 1.0), a);
+        rrect_gradient(body, radius, shade(top, -0.12 * p), shade(bottom, -0.12 * p));
+        // Gloss over the top half.
+        let gloss = Rect::new(body.x + 2.0, body.y + 2.0, body.w - 4.0, body.h * 0.46);
+        rrect_gradient(
+            gloss,
+            radius - 2.0,
+            Color::new(1.0, 1.0, 1.0, 0.2),
+            Color::new(1.0, 1.0, 1.0, 0.03),
+        );
+        rrect_lines(body, radius, 1.2, Color::new(0.7, 1.0, 0.8, 0.5 + 0.4 * a));
+        // A light passing over it.
+        if !still {
+            let period = 4.2f64;
+            let phase = ((time % period) / period) as f32 * 3.0;
+            if phase < 1.0 {
+                let band = (body.w * 0.14).clamp(18.0, 60.0);
+                let x = body.x - band + (body.w + band) * phase;
+                let (x0, x1) = (x.max(body.x + radius), (x + band).min(body.x + body.w - radius));
+                if x1 > x0 {
+                    let lit = Rect::new(x0, body.y + 2.0, x1 - x0, body.h - 4.0);
+                    rrect(lit, 2.0, Color::new(1.0, 1.0, 1.0, 0.13));
+                }
+            }
+        }
+        let size = (r.h * 0.42).clamp(15.0, 24.0);
+        let icon_w = if icon.is_some() { size + 10.0 } else { 0.0 };
+        let (label, size) = self.fitted(label, size, r.w - 24.0 - icon_w, true);
+        let w = self.text_size(&label, size, true).x + icon_w;
+        let x = r.x + (r.w - w) / 2.0;
+        let y = r.y + (r.h - size) / 2.0 + p;
+        if let Some(icon) = icon {
+            let c = vec2(x + size / 2.0, r.y + r.h / 2.0 + p);
+            crate::icons::draw_filled(icon, c, size * 1.05, WHITE);
+        }
+        self.text(&label, x + icon_w + 1.0, y + 1.5, size, Color::new(0.0, 0.2, 0.08, 0.55), true);
+        self.text(&label, x + icon_w, y, size, WHITE, true);
+        let clicked = self.activated(r, hover);
         if clicked {
             self.note_click();
         }

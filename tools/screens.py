@@ -74,6 +74,10 @@ SCREENS = {
         True,
         200,
     ),
+    # A league reached: the ceremony, all in, and as the emblem lands.
+    "league-up": (["--screen", "players"], {"SNOOK_LEGEND_LEAGUE_UP": "professional_1@2.6"}, True, 200),
+    "league-up-legend": (["--screen", "players"], {"SNOOK_LEGEND_LEAGUE_UP": "legend@2.6"}, True, 200),
+    "league-up-landing": (["--screen", "players"], {"SNOOK_LEGEND_LEAGUE_UP": "master_2@0.62"}, True, 200),
     "lounge-tables": (["--screen", "tables"], {}, True, 200),
     "lounge-tournaments": (["--screen", "tournaments"], {}, True, 200),
     "lounge-friends": (["--screen", "friends"], {}, True, 200),

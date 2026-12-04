@@ -8,6 +8,7 @@ use std::collections::VecDeque;
 
 use macroquad::prelude::*;
 
+mod ceremony;
 pub mod doubles;
 mod gifts;
 mod inbox;
@@ -36,8 +37,8 @@ use crate::game::Match;
 use crate::icons::Icon;
 use crate::net::{Connection, NetEvent};
 use crate::ui::{
-    ALERT, BORDER, CREAM, FeedLine, GOLD, MUTED, Ui, name_color, rrect, rrect_gradient,
-    rrect_lines, shade,
+    ALERT, BORDER, CREAM, FeedLine, GOLD, MUTED, Ui, mix, name_color, rrect, rrect_gradient,
+    rrect_lines, shade, tier_color,
 };
 
 #[derive(Debug, Clone, PartialEq)]
@@ -219,6 +220,10 @@ pub struct Online {
     /// Achievements just unlocked, shown one at a time as a card with their
     /// medal (code, seconds shown).
     achievement_cards: VecDeque<(String, f32)>,
+    /// A league reached and not celebrated yet (see [`ceremony`]).
+    league_up: Option<ceremony::LeagueUp>,
+    /// Its ceremony is held at a moment (screenshots).
+    league_up_held: bool,
     freeze_cards: bool,
     /// A dialog was up when the card was to be drawn: it waits, unseen.
     cards_held: bool,
@@ -778,6 +783,8 @@ impl Online {
             error: None,
             toasts: VecDeque::new(),
             achievement_cards: VecDeque::new(),
+            league_up: None,
+            league_up_held: false,
             freeze_cards: false,
             cards_held: false,
             me: None,
@@ -1076,6 +1083,7 @@ impl Online {
                 self.achievement_cards.pop_front();
             }
         }
+        self.league_up_tick(dt, current.as_ref());
         self.tournaments_starting();
         let effects = self.store_shop.update(dt);
         self.store_effects(effects);
@@ -1784,9 +1792,13 @@ impl Online {
                 // would cover, as it keeps her pinned message off them.
                 let quiet = crate::dev::flag("SNOOK_LEGEND_QUIET_INBOX");
                 let known = snook_legend_proto::ACHIEVEMENTS.iter().any(|a| a.code == code);
-                if quiet {
+                if let Some(tier) = snook_legend_proto::Tier::of_achievement(&code) {
+                    // A league reached: its ceremony, not a card.
+                    self.league_reached(tier);
+                } else if quiet {
                     // (Only what it unlocks, below.)
                 } else if known {
+                    crate::audio::cue(crate::game::ImpactKind::Reward, 1.0);
                     if self.achievement_cards.len() < 6 {
                         self.achievement_cards.push_back((code.clone(), 0.0));
                     }
@@ -1963,6 +1975,10 @@ impl Online {
                 self.bought = Some((code, gift_to));
             }
             ServerMsg::CoinsEarned { amount, reason } => {
+                // A league's coins are said by its ceremony.
+                if reason == "league" && self.league_coins(amount) {
+                    return save;
+                }
                 let why = match reason.as_str() {
                     // Said with its streak (`ServerMsg::DailyStreak`, which
                     // the server sends with it since 0.12).
@@ -3688,38 +3704,8 @@ impl Online {
             crate::icons::draw(Icon::Coin, vec2(coins_r.x + 18.0, coins_r.y + 18.0), 18.0, GOLD);
             ui.text(&coins, coins_r.x + 32.0, coins_r.y + 10.0, 15.0, CREAM, true);
         }
-        // Who am I: as wide as the name needs, never into the title.
-        if let Some(me) = self.me.clone() {
-            let sub = if me.guest {
-                t("guest").to_string()
-            } else {
-                format!("{} · {}", me.rating_in(self.rules), t(me.tier_in(self.rules).name()))
-            };
-            // The league's emblem closes the chip, as tall as the two lines.
-            let lead = if me.guest { 0.0 } else { 30.0 };
-            let content = name_width(ui, &me, 14.0).max(ui.text_size(&sub, 12.0, false).x);
-            let room = right - gap - (title_end + 24.0 + online_w + 26.0);
-            let card_w = (content + 24.0 + lead).min(room).clamp(110.0, 310.0);
-            right -= gap + card_w;
-            let card = Rect::new(right, by, card_w, 36.0);
-            if header_chip(ui, card, !self.lan) {
-                ui.tooltip(t("Your profile"), card);
-                if ui.clicked(card) {
-                    action = OnlineAction::Profile(me.username.clone());
-                }
-            }
-            if !me.guest {
-                let c = vec2(card.x + card.w - 21.0, card.y + card.h / 2.0);
-                crate::league_art::draw(c, 34.0, me.tier_in(self.rules));
-            }
-            let x = card.x + 12.0;
-            ui.player_name(&me, x, card.y + 3.0, 14.0, card.w - 24.0 - lead);
-            ui.text(&sub, x, card.y + 20.0, 12.0, MUTED, false);
-            // Presents waiting: a dot (the profile shows them).
-            if self.gift_badge() {
-                draw_circle(card.x + card.w - 7.0, card.y + 7.0, 4.5, ALERT);
-            }
-        }
+        // (Who the player is, with their league: the hero of the left panel.)
+        let _ = title_end;
         // How many are here: a green "live" dot, a person and the number.
         self.draw_presence(ui, right - 16.0, header.y + 28.0, 14.0, &ping, 0.0, MUTED);
 
@@ -3755,7 +3741,15 @@ impl Online {
             .collect();
         let counts: Vec<&str> = counts.iter().map(String::as_str).collect();
         let picked = tabs.iter().position(|(tab, _)| *tab == self.tab).unwrap_or(0);
-        let row = Rect::new(left.x + pad, left.y + pad, left.w - pad * 2.0, 34.0);
+        // The player's own corner first: who they are, their league and
+        // the way up, and "Play now".
+        let (hero_h, hero_action) =
+            self.draw_hero(ui, left.x + pad, left.y + pad, left.w - pad * 2.0);
+        if let Some(a) = hero_action {
+            action = a;
+        }
+        let tabs_y = left.y + pad + hero_h;
+        let row = Rect::new(left.x + pad, tabs_y, left.w - pad * 2.0, 34.0);
         let (clicked, rects) = crate::tabrow::tabs(ui, row, &labels, &counts, picked, 6.0);
         if let Some(k) = clicked {
             let tab = tabs[k].0;
@@ -3792,7 +3786,9 @@ impl Online {
             }
         }
         let reserve = if self.outgoing.is_some() { 48.0 + 12.0 } else { 0.0 };
-        let top = left.y + pad + 34.0 + 14.0;
+        // A hairline under the tabs: one line of them, then the list.
+        crate::paint::draw_rectangle(row.x, row.y + 34.0 + 5.0, row.w, 1.0, crate::ui::HAIRLINE);
+        let top = tabs_y + 34.0 + 14.0;
         let area =
             Rect::new(left.x + pad, top, left.w - pad * 2.0, left.y + left.h - pad - top - reserve);
         // Another tab slides in from its side.
@@ -3851,18 +3847,26 @@ impl Online {
         } else {
             self.side_tabs(ui, right_panel, config);
         }
+        draw_rectangle(
+            inner_x,
+            right_panel.y + pad + 34.0 + 5.0,
+            inner_w,
+            1.0,
+            crate::ui::HAIRLINE,
+        );
         let mut log_top = right_panel.y + pad + 34.0 + 14.0;
         if !self.motd.is_empty() {
-            let lines = ui.wrap(&self.motd, inner_w - 20.0, 13.0);
+            // The server's word: a line with the megaphone, no box of its own.
+            let lines = ui.wrap(&self.motd, inner_w - 34.0, 13.0);
             let lines = &lines[..lines.len().min(3)];
-            let mh = lines.len() as f32 * 17.0 + 14.0;
-            let mr = Rect::new(inner_x, log_top, inner_w, mh);
-            rrect(mr, 6.0, Color::new(0.91, 0.75, 0.38, 0.08));
+            let mh = lines.len() as f32 * 17.0 + 6.0;
+            let mr = Rect::new(inner_x, log_top - 4.0, inner_w, mh);
+            crate::icons::draw(Icon::Megaphone, vec2(mr.x + 12.0, mr.y + 11.0), 15.0, GOLD);
             for (k, l) in lines.iter().enumerate() {
-                let color = Color::new(1.0, 0.9, 0.7, 0.9);
-                ui.text(l, mr.x + 10.0, mr.y + 7.0 + k as f32 * 17.0, 13.0, color, false);
+                let color = Color::new(1.0, 0.9, 0.7, 0.85);
+                ui.text(l, mr.x + 28.0, mr.y + 3.0 + k as f32 * 17.0, 13.0, color, false);
             }
-            log_top += mh + 8.0;
+            log_top += mh + 4.0;
         }
         // The server is about to restart (drawn under the events).
         // (Gone once the time is up: the next session says it again if the
@@ -3989,7 +3993,6 @@ impl Online {
         let log = Rect::new(inner_x, log_top, inner_w, input.y - 10.0 - log_top);
         // Toasts float above the chat field, not over it.
         self.toast_floor.set(Some(input.y - 10.0));
-        rrect(log, 6.0, Color::new(0.0, 0.0, 0.0, 0.25));
         let me = self.me.as_ref().map(|m| m.username.clone());
         let admin = self.me.as_ref().is_some_and(|m| m.role == snook_legend_proto::Role::Admin);
         let staff = self.me.as_ref().is_some_and(|m| m.role.is_staff()) && !self.lan;
@@ -4851,10 +4854,116 @@ impl Online {
         }
     }
 
+    /// The player's corner at the top of the lounge's left panel: their
+    /// league's emblem, their name, the league and the bar to the next one
+    /// (a click opens their profile), and under them "Play now" with the
+    /// rated switch. Returns its height (with the gap under it).
+    fn draw_hero(&mut self, ui: &mut Ui, x: f32, y: f32, w: f32) -> (f32, Option<OnlineAction>) {
+        let short = crate::ui::short_page();
+        let pad = if short { 8.0 } else { 12.0 };
+        let id_h = if short { 46.0 } else { 76.0 };
+        let play_h = if short { 42.0 } else { 54.0 };
+        let Some(me) = self.me.clone() else {
+            self.draw_play_now(ui, Rect::new(x, y, w, play_h));
+            return (play_h + 12.0, None);
+        };
+        let league = !me.guest && !self.lan;
+        let tier = me.tier_in(self.rules);
+        let color = if league { tier_color(tier) } else { GOLD };
+        let h = pad + id_h + 10.0 + play_h + pad;
+        let card = Rect::new(x, y, w, h);
+        let mut action = None;
+        // The card: dark, lit in the league's colour from the emblem's side.
+        let id = Rect::new(card.x, card.y, card.w, pad + id_h + 4.0);
+        let hover = league && ui.hovering(id);
+        let lit = ui.hover_anim(id, hover);
+        let base = Color::new(0.075, 0.05, 0.035, 1.0);
+        crate::ui::rrect_gradient(
+            card,
+            12.0,
+            mix(base, color, 0.13 + 0.05 * lit),
+            mix(base, color, 0.03),
+        );
+        crate::ui::top_light(card, 12.0, 0.08);
+        rrect_lines(card, 12.0, 1.0, Color::new(color.r, color.g, color.b, 0.3 + 0.3 * lit));
+        // The emblem (a guest, or a local game: the picture).
+        let size = if short { id_h + 8.0 } else { id_h + 18.0 };
+        let ec = vec2(card.x + pad + size * 0.44, card.y + pad + id_h / 2.0);
+        let text_x;
+        if league {
+            crate::league_ui::glow(ec, size, tier, 0.9 + 0.5 * lit);
+            crate::league_art::draw(ec, size * (1.0 + 0.04 * lit), tier);
+            text_x = card.x + pad + size * 0.88 + 8.0;
+        } else {
+            let pr = id_h * 0.42;
+            let pc = vec2(card.x + pad + pr + 2.0, card.y + pad + id_h / 2.0);
+            crate::avatars::draw(&me.avatar, pc, pr);
+            text_x = pc.x + pr + 12.0;
+        }
+        let right = card.x + card.w - pad - 2.0;
+        // The rating, at the right, level with the name.
+        let mut name_w = right - text_x;
+        if league {
+            let rating = me.rating_in(self.rules).to_string();
+            let rs = if short { 20.0 } else { 26.0 };
+            let rw = ui.text_size(&rating, rs, true).x;
+            ui.text(&rating, right - rw, card.y + pad - 1.0, rs, CREAM, true);
+            if !short {
+                let label = t("Rating").to_uppercase();
+                let lw = ui.text_size(&label, 10.5, true).x;
+                ui.text(&label, right - lw, card.y + pad + 28.0, 10.5, MUTED, true);
+            }
+            name_w -= rw.max(48.0) + 14.0;
+        }
+        let ns = if short { 16.0 } else { 19.0 };
+        ui.player_name_quiet(&me, text_x, card.y + pad, ns, name_w);
+        if league {
+            let standing = me.standing(self.rules);
+            let (name, size) =
+                fit_text(ui, t(tier.name()), if short { 13.0 } else { 15.0 }, name_w, true);
+            ui.text(&name, text_x, card.y + pad + ns + 6.0, size, color, true);
+            // The way to the next league.
+            let bar_y = card.y + pad + id_h - if short { 7.0 } else { 22.0 };
+            let bar = Rect::new(text_x, bar_y, right - text_x, if short { 6.0 } else { 8.0 });
+            crate::league_ui::bar(bar, standing.progress(), tier);
+            if !short {
+                let to = crate::league_ui::to_next(&standing);
+                let (to, size) = fit_text(ui, &to, 12.0, bar.w, false);
+                ui.text(&to, bar.x, bar.y + 11.0, size, MUTED, false);
+            }
+            if hover {
+                ui.clickable(id);
+                ui.tooltip(t("Your profile"), id);
+                if ui.clicked(id) {
+                    action = Some(OnlineAction::Profile(me.username.clone()));
+                }
+            }
+            // Presents waiting: a dot (the profile shows them).
+            if self.gift_badge() {
+                draw_circle(card.x + card.w - 8.0, card.y + 8.0, 4.5, ALERT);
+            }
+        } else {
+            let sub = if self.lan { t("LAN game") } else { t("guest") };
+            ui.text(sub, text_x, card.y + pad + ns + 6.0, 13.0, MUTED, false);
+        }
+        // "Play now", and what kind of game.
+        let py = card.y + pad + id_h + 10.0;
+        let toggle_w = if self.lan { 0.0 } else { (w * 0.36).clamp(140.0, 220.0) };
+        let gap = if self.lan { 0.0 } else { 10.0 };
+        let play = Rect::new(card.x + pad, py, card.w - pad * 2.0 - toggle_w - gap, play_h);
+        self.draw_play_now(ui, play);
+        if !self.lan {
+            let th = 34.0f32.min(play_h);
+            let toggle = Rect::new(play.x + play.w + gap, py + (play_h - th) / 2.0, toggle_w, th);
+            self.rated_toggle(ui, toggle);
+        }
+        (h + 12.0, action)
+    }
+
     fn draw_play_now(&mut self, ui: &mut Ui, r: Rect) {
         match self.queue {
             None => {
-                if ui.primary_button(r, t("Play now")) {
+                if ui.hero_button(r, Some(Icon::Play), t("Play now")) {
                     let rated = self.rated_games && !self.lan;
                     self.send(ClientMsg::QueueJoin { rated, rules: self.rules });
                 }
@@ -4916,18 +5025,7 @@ impl Online {
     }
 
     fn draw_players(&mut self, ui: &mut Ui, area: Rect) -> Option<OnlineAction> {
-        // A short page (a phone's): the rated switch beside "Play now", so
-        // the list keeps its room.
-        let beside = crate::ui::short_page().then(|| {
-            let w = (area.w * 0.4).min(240.0);
-            Rect::new(area.x + area.w - w, area.y + 6.0, w, 32.0)
-        });
-        let play_w = beside.map_or(area.w, |b| area.w - b.w - 10.0);
-        self.draw_play_now(ui, Rect::new(area.x, area.y, play_w, 44.0));
-        if let Some(b) = beside {
-            self.rated_toggle(ui, b);
-        }
-        let mut y = area.y + 44.0 + 12.0;
+        let mut y = area.y;
         let mut action = None;
         // Nobody yet after half a minute: a game against the computer while
         // the search goes on.
@@ -4952,19 +5050,22 @@ impl Online {
             }
             y += 36.0 + 12.0;
         }
-        // The rated switch, and beside it (while no note is up or being
-        // written) the way to post one: one quiet line under "Play now".
-        let toggle_w = area.w.min(280.0);
-        let beside_toggle = beside.is_none() && self.seek_idle() && area.w - toggle_w >= 150.0;
-        if beside.is_none() {
-            self.rated_toggle(ui, Rect::new(area.x, y, toggle_w, 32.0));
-            if beside_toggle {
-                let room = Rect::new(area.x + toggle_w + 12.0, y, area.w - toggle_w - 12.0, 32.0);
-                self.seek_button(ui, room);
+        // Who is here, and the way to post a note (a note up, or being
+        // written, takes a bar of its own).
+        if self.seek_idle() || self.lan {
+            let here = self.players.len().saturating_sub(1);
+            let label = if self.lan {
+                t("LAN games don't change ratings.").to_string()
+            } else {
+                tw("{n} in the lounge", &[("n", &here)]).to_uppercase()
+            };
+            let (label, size) = fit_text(ui, &label, 11.5, area.w * 0.55, true);
+            ui.text(&label, area.x + 4.0, y + (30.0 - size) / 2.0, size, MUTED, true);
+            if !self.lan {
+                self.seek_button(ui, Rect::new(area.x + area.w * 0.5, y, area.w * 0.5, 30.0));
             }
-            y += 32.0 + 12.0;
-        }
-        if !beside_toggle {
+            y += 30.0 + 8.0;
+        } else {
             y += self.draw_seek_bar(ui, Rect::new(area.x, y, area.w, 40.0));
         }
         let me = self.me.as_ref().map(|m| m.username.clone()).unwrap_or_default();
@@ -4995,7 +5096,7 @@ impl Online {
             }
             return action;
         }
-        let row_h = 50.0;
+        let row_h = 56.0;
         let view = ui.list_begin(list, &mut self.list_first, players.len(), row_h);
         let row_w = list.w - if view.scrolls() { 12.0 } else { 0.0 };
         let invite_label = t("Invite");
@@ -5030,22 +5131,12 @@ impl Online {
                 // Looking for a game: a gold edge.
                 rrect(Rect::new(r.x + 1.0, r.y + 6.0, 3.0, r.h - 12.0), 1.5, GOLD);
             }
-            // The picture, with the status dot on its edge.
-            let pic_r = ((r.h - 12.0) / 2.0).min(17.0);
+            // The picture, in a ring of what they are doing, with their
+            // league's emblem on its corner.
+            let pic_r = ((r.h - 10.0) / 2.0).min(20.0);
             let pic = vec2(r.x + 10.0 + pic_r, r.y + r.h / 2.0);
-            crate::avatars::draw(&p.avatar, pic, pic_r);
-            let dot = pic + vec2(pic_r * 0.72, pic_r * 0.72);
-            draw_circle(dot.x, dot.y, 6.5, Color::new(0.08, 0.05, 0.03, 1.0));
-            Self::status_dot(p, dot.x, dot.y);
-            let nx = pic.x + pic_r + 10.0;
-            let mut right = corr.map_or(if staff_x { x_r.x } else { button.x }, |c| c.x);
-            // The league's emblem: a column of its own before the buttons.
-            if !p.guest {
-                let size = (r.h - 4.0).min(40.0);
-                let c = vec2(right - 8.0 - size * 0.42, r.y + r.h / 2.0);
-                crate::league_art::draw(c, size, p.tier());
-                right -= (size * 0.84).round() + 6.0;
-            }
+            let nx = portrait(p, pic, pic_r) + 10.0;
+            let right = corr.map_or(if staff_x { x_r.x } else { button.x }, |c| c.x);
             let name_w = right - 12.0 - nx;
             ui.player_name_quiet(p, nx, r.y + 5.0, 15.0, name_w);
             match &note {
@@ -6372,6 +6463,24 @@ fn header_chip(ui: &mut Ui, r: Rect, active: bool) -> bool {
     rrect_gradient(r, 8.0, shade(bg, 0.06), shade(bg, -0.2));
     rrect_lines(r, 8.0, 1.2, if hover { GOLD } else { BORDER });
     hover
+}
+
+/// A player's picture in a list, `r` its radius: a ring in the colour of
+/// what they are doing, and their league's emblem on its lower corner (it
+/// belongs to them as a badge does). Returns where it ends at the right.
+pub(crate) fn portrait(p: &PlayerInfo, c: Vec2, r: f32) -> f32 {
+    crate::avatars::draw(&p.avatar, c, r - 2.0);
+    let ring = status_color(p);
+    crate::paint::draw_circle_lines(c.x, c.y, r, 2.0, ring);
+    if p.guest {
+        return c.x + r;
+    }
+    let size = (r * 1.5).round();
+    let at = c + vec2(r * 0.74, r * 0.62);
+    // (A dark disc under it parts it from the picture.)
+    draw_circle(at.x, at.y + size * 0.02, size * 0.36, Color::new(0.07, 0.045, 0.03, 1.0));
+    crate::league_art::draw(at, size, p.tier());
+    at.x + size * 0.36
 }
 
 /// A list row's card. Rows that open something get lighter under the

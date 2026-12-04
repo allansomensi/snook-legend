@@ -477,6 +477,11 @@ async fn game() {
         online.connect();
         screen = Screen::Online;
     }
+    // Development aid: SNOOK_LEGEND_LEAGUE_UP=master_1@2.4 holds a league's
+    // ceremony at a moment (seconds).
+    if let Some(v) = crate::dev::var("SNOOK_LEGEND_LEAGUE_UP") {
+        online.dev_league_up(&v);
+    }
     match options.screen.as_deref() {
         Some("lan") => {
             lan_screen = Some(LanScreen::new());
@@ -2599,6 +2604,8 @@ async fn game() {
                 android::move_to_back();
             }
         }
+        // A new league: its ceremony, over whatever is up.
+        ui.page(ui::PAGE_HEIGHT, |ui| online.draw_league_up(ui));
         online.draw_toasts(&ui, toast_bottom);
         if let Some(l) = &mut lan {
             l.net.draw_toasts(&ui, toast_bottom);

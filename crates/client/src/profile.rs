@@ -791,13 +791,42 @@ fn medal_cell(c: Rect, level: u8, unlocked: bool, lit: f32) {
     }
 }
 
+/// A grid's columns and rows, and its cells' size and gap (see [`fill_grid`]).
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Grid {
+    cols: usize,
+    rows: usize,
+    cell: f32,
+    gap: f32,
+}
+
+impl Grid {
+    /// The distance from a cell to the next.
+    fn step(&self) -> f32 {
+        self.cell + self.gap
+    }
+
+    /// The height of its rows.
+    fn height(&self) -> f32 {
+        self.rows as f32 * self.step() - self.gap
+    }
+}
+
+/// How much a grid's cells may grow to reach the edge (at most).
+const GRID_GROWTH: f32 = 1.35;
+
 /// A grid for `n` cells of `cell` (plus `gap`) in `width`: as many columns
-/// as fit, then evened out so the rows come out the same length (the last
-/// one no shorter than it must be). Returns (columns, rows).
-fn balanced_grid(n: usize, cell: f32, gap: f32, width: f32) -> (usize, usize) {
+/// as fit, evened out so the rows come out the same length (the last one no
+/// shorter than it must be), then the cells and gaps grown alike (up to
+/// [`GRID_GROWTH`]) so the rows reach across the whole width: 74 medals
+/// in room for 23 a row make 4 rows of 19, which would leave a fifth of the
+/// width empty at the right.
+fn fill_grid(n: usize, cell: f32, gap: f32, width: f32) -> Grid {
     let most = ((width + gap) / (cell + gap)).floor().max(1.0) as usize;
     let rows = n.div_ceil(most).max(1);
-    (n.div_ceil(rows).max(1), rows)
+    let cols = n.div_ceil(rows).max(1);
+    let grow = (width / (cols as f32 * (cell + gap) - gap)).clamp(1.0, GRID_GROWTH);
+    Grid { cols, rows, cell: cell * grow, gap: gap * grow }
 }
 
 /// The height of the achievements and reactions column for `width`, with
@@ -824,15 +853,11 @@ fn to_win() -> usize {
 
 /// [`left_height`] with the cells `scale` times their size.
 fn left_height_at(width: f32, scale: f32, medals: usize) -> f32 {
-    let (medal, medal_gap) = (MEDAL * scale, MEDAL_GAP * scale);
-    let (reaction, reaction_gap) = (REACTION * scale, REACTION_GAP * scale);
-    let (_, medal_rows) = balanced_grid(medals, medal, medal_gap, width);
+    let medals = fill_grid(medals, MEDAL * scale, MEDAL_GAP * scale, width);
     let n = snook_legend_proto::REACTIONS.len();
-    let (_, reaction_rows) = balanced_grid(n, reaction, reaction_gap, width);
+    let reactions = fill_grid(n, REACTION * scale, REACTION_GAP * scale, width);
     // Heading and medals; a gap, heading and reactions (as `achievements` draws them).
-    let medals = 30.0 + medal_rows as f32 * (medal + medal_gap) - medal_gap;
-    let reactions = 24.0 + 30.0 + reaction_rows as f32 * (reaction + reaction_gap) - reaction_gap;
-    medals + reactions
+    30.0 + medals.height() + 24.0 + 30.0 + reactions.height()
 }
 
 /// The size of the achievements' and reactions' cells (a share of their
@@ -1061,14 +1086,23 @@ impl ProfileScreen {
         // prizes, the medals and reactions won so far) and the pane on the
         // right, or a pane over the whole width.
         let under = Rect::new(body.x, body.y + TABS_H, body.w, body.h - TABS_H);
+        // The summary took this click (it opened a pane or a card): the pane
+        // drawn after it must not take it too, or a click on a reaction of
+        // the summary would open whatever lies at that place in the
+        // Achievements pane.
+        let mut switched = false;
         if !wide {
             // (Back from a pane over the whole width: it comes in again.)
             let fx = ui.come_in(motion::id("profile-summary"), vec2(-14.0, 0.0));
+            let detail_before = self.detail;
             if let Some(pane) =
                 self.summary(ui, online, &p, Rect::new(under.x, under.y, half, under.h))
             {
                 self.pane = pane;
+                switched = true;
             }
+            // (A card opened from the summary: this click was its.)
+            switched |= self.detail != detail_before;
             ui.pop_fx(fx);
         }
         let right = Rect::new(body.x + half + 24.0, body.y, half, body.h);
@@ -1117,6 +1151,7 @@ impl ProfileScreen {
         // Another pane slides in from the side of its tab.
         let index = panes.iter().position(|(pane, _)| *pane == self.pane).unwrap_or(0);
         let fx = ui.switch_in(motion::id("profile-pane"), index as i64, 18.0);
+        let quiet = switched.then(|| ui.suspend_input());
         match self.pane {
             Pane::Games => self.history(ui, online, &p, content),
             Pane::Rating => rating_chart(ui, &p, self.rules, content),
@@ -1151,6 +1186,9 @@ impl ProfileScreen {
                 &mut self.journey_placed,
             ),
             Pane::Renames => renames(ui, &p, content),
+        }
+        if let Some(quiet) = quiet {
+            ui.resume_input(quiet);
         }
         ui.pop_fx(fx);
         if let Some(saved) = saved {
@@ -1333,7 +1371,13 @@ impl ProfileScreen {
             );
         }
         let flag = Rect::new(x, mid - flag_h / 2.0, crate::flags::width(flag_h), flag_h);
-        let drawn = crate::flags::draw(&player.country, flag.x, flag.y, flag.h);
+        // (Someone else's says its country under the pointer; one's own
+        // says it too, over the way to change it.)
+        let drawn = if own {
+            crate::flags::draw(&player.country, flag.x, flag.y, flag.h)
+        } else {
+            ui.flag(&player.country, flag.x, flag.y, flag.h)
+        };
         if own {
             country_flag(ui, flag, drawn, &player.country);
         }
@@ -1747,11 +1791,13 @@ impl ProfileScreen {
             if y + 58.0 > bottom {
                 return go;
             }
-            // The next league and its prize (under the rules shown): the
-            // door to the road of the leagues.
+            // One's own: the next league and its prize (under the rules
+            // shown). Someone else's: the league they are in (what they
+            // are going for is theirs to know). Either way the door to the
+            // road of the leagues.
             let standing = player.standing(self.rules);
             let tier = standing.tier();
-            let next_tier = tier.next();
+            let next_tier = tier.next().filter(|_| own);
             let card = Rect::new(area.x, y, area.w, 58.0);
             let shown = next_tier.unwrap_or(tier);
             let color = tier_color(shown);
@@ -1765,7 +1811,13 @@ impl ProfileScreen {
             let tx = card.x + 66.0;
             let (title, line) = match next_tier {
                 Some(n) => (tw("Next league: {tier}", &[("tier", &t(n.name()))]), league_prize(n)),
-                None => (t(tier.name()).to_string(), t("The top league.").to_string()),
+                None if tier.next().is_none() => {
+                    (t(tier.name()).to_string(), t("The top league.").to_string())
+                }
+                None => (
+                    t(tier.name()).to_string(),
+                    format!("{} · {}", t("League"), crate::i18n::rules_name(self.rules)),
+                ),
             };
             let room = card.x + card.w - 34.0 - tx;
             let (title, ts) = ui.fitted(&title, 15.0, room, true);
@@ -1809,6 +1861,8 @@ impl ProfileScreen {
                 false,
             );
         }
+        // A click on a medal opens its card; beside them, the whole pane.
+        let mut opened = false;
         for (k, (a, _)) in won.iter().take(fit).enumerate() {
             let c = Rect::new(area.x + k as f32 * (MEDAL + MEDAL_GAP), y + 26.0, MEDAL, MEDAL);
             medal_cell(c, a.level, true, ui.hover_anim(c, ui.hovering(c)));
@@ -1817,9 +1871,16 @@ impl ProfileScreen {
                     format!("{} ({}): {}", t(a.title), medal_tier(a.level), achievement_text(a));
                 ui.tooltip(&tip, c);
             }
+            if ui.clicked(c)
+                && let Some(at) = ACHIEVEMENTS.iter().position(|x| x.code == a.code)
+            {
+                self.detail = Some(crate::medal_detail::Detail::Achievement(at));
+                self.detail_fresh = true;
+                opened = true;
+            }
         }
         ui.block(row);
-        if ui.clicked(row) {
+        if !opened && ui.clicked(row) {
             go = Some(Pane::Achievements);
         }
         y += row.h + 16.0;
@@ -1837,16 +1898,43 @@ impl ProfileScreen {
             );
             let fit =
                 ((area.w + REACTION_GAP) / (REACTION + REACTION_GAP)).floor().max(1.0) as usize;
+            // As the medals: a click on one opens its own card (its place in
+            // the whole list, not in this row of the ones they have).
+            let mut opened = false;
+            let mut tip = None;
             for (k, r) in open.iter().take(fit).enumerate() {
-                let c = vec2(
-                    area.x + k as f32 * (REACTION + REACTION_GAP) + REACTION / 2.0,
-                    y + 28.0 + REACTION / 2.0,
+                let cell = Rect::new(
+                    area.x + k as f32 * (REACTION + REACTION_GAP),
+                    y + 28.0,
+                    REACTION,
+                    REACTION,
                 );
+                let hover = ui.hovering(cell);
+                let lit = ui.hover_anim(cell, hover);
+                if lit > 0.01 {
+                    rrect(cell, 6.0, Color::new(1.0, 1.0, 1.0, 0.08 * lit));
+                }
+                let c = vec2(cell.x + cell.w / 2.0, cell.y + cell.h / 2.0);
                 crate::reactions::draw(r.code, c, 24.0, crate::paint::alpha());
+                if hover {
+                    tip = Some((crate::reactions::how(r, true), cell));
+                }
+                if ui.clicked(cell)
+                    && let Some(at) = reactions.iter().position(|x| x.code == r.code)
+                {
+                    self.detail = Some(crate::medal_detail::Detail::Reaction(at));
+                    self.detail_fresh = true;
+                    opened = true;
+                }
+            }
+            if let Some((text, c)) = tip
+                && !text.is_empty()
+            {
+                ui.tooltip(&text, c);
             }
             let row = Rect::new(area.x, y, area.w, 28.0 + REACTION);
             ui.block(row);
-            if ui.clicked(row) {
+            if !opened && ui.clicked(row) {
                 go = Some(Pane::Achievements);
             }
         }
@@ -1871,18 +1959,16 @@ impl ProfileScreen {
         );
         // Every cell shrinks alike when the window is too short for them.
         let scale = achievements_scale(area, list.len());
-        let (medal, medal_gap) = (MEDAL * scale, MEDAL_GAP * scale);
-        let (reaction, reaction_gap) = (REACTION * scale, REACTION_GAP * scale);
-        let (cols, rows) = balanced_grid(list.len(), medal, medal_gap, area.w);
+        let medals = fill_grid(list.len(), MEDAL * scale, MEDAL_GAP * scale, area.w);
         let mut tip = None;
         let top = area.y + 30.0;
         for (at, (k, a)) in list.iter().copied().enumerate() {
-            let (col, row) = (at % cols, at / cols);
+            let (col, row) = (at % medals.cols, at / medals.cols);
             let c = Rect::new(
-                area.x + col as f32 * (medal + medal_gap),
-                top + row as f32 * (medal + medal_gap),
-                medal,
-                medal,
+                area.x + col as f32 * medals.step(),
+                top + row as f32 * medals.step(),
+                medals.cell,
+                medals.cell,
             );
             // Development aid: SNOOK_LEGEND_ALL_MEDALS shows every medal won.
             let unlocked = p
@@ -1942,7 +2028,7 @@ impl ProfileScreen {
         }
 
         // The reactions this player has unlocked, under the medals.
-        let ry = top + rows as f32 * (medal + medal_gap) - medal_gap + 24.0;
+        let ry = top + medals.height() + 24.0;
         let codes: Vec<&str> = p.achievements.iter().map(|(c, _)| c.as_str()).collect();
         let vip = p.player.vip;
         let reactions = snook_legend_proto::REACTIONS;
@@ -1953,14 +2039,16 @@ impl ProfileScreen {
             area.x,
             ry + 10.0,
         );
-        let (cols, _) = balanced_grid(reactions.len(), reaction, reaction_gap, area.w);
+        let grid = fill_grid(reactions.len(), REACTION * scale, REACTION_GAP * scale, area.w);
+        // The pictures grow with their cells.
+        let scale = grid.cell / REACTION;
         let mut tip = None;
         for (k, r) in reactions.iter().enumerate() {
             let c = Rect::new(
-                area.x + (k % cols) as f32 * (reaction + reaction_gap),
-                ry + 30.0 + (k / cols) as f32 * (reaction + reaction_gap),
-                reaction,
-                reaction,
+                area.x + (k % grid.cols) as f32 * grid.step(),
+                ry + 30.0 + (k / grid.cols) as f32 * grid.step(),
+                grid.cell,
+                grid.cell,
             );
             let centre = vec2(c.x + c.w / 2.0, c.y + c.h / 2.0);
             let hover = ui.hovering(c);
@@ -2469,7 +2557,12 @@ fn country_flag(ui: &mut Ui, r: Rect, drawn: bool, country: &str) {
         rrect_lines(Rect::new(r.x - 2.0, r.y - 2.0, r.w + 4.0, r.h + 4.0), 4.0, 1.5, GOLD);
     }
     if hover {
-        ui.tooltip(t("Change country"), hit);
+        let name = if drawn { crate::flags::name(country) } else { "" };
+        if name.is_empty() {
+            ui.tooltip(t("Change country"), hit);
+        } else {
+            ui.tooltip(&format!("{name}\n{}", t("Change country")), hit);
+        }
         if ui.clicked(hit) {
             crate::countries::open_at(country);
         }
@@ -2904,4 +2997,29 @@ fn journey(
         }
     }
     ui.scroll_end(view, scroll);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_grid_reaches_across_the_width() {
+        // 74 medals in room for 23 a row: 4 rows of 19, grown to the edge.
+        let width = 23.0 * (MEDAL + MEDAL_GAP) - MEDAL_GAP + 20.0;
+        let g = fill_grid(74, MEDAL, MEDAL_GAP, width);
+        assert_eq!((g.cols, g.rows), (19, 4));
+        let right = g.cols as f32 * g.step() - g.gap;
+        assert!((right - width).abs() < 0.5, "{right} of {width}");
+        assert!(g.cell > MEDAL);
+        // Never past the edge, whatever the count.
+        for n in 1..120 {
+            for w in [300.0, 620.0, 900.0, 1240.0] {
+                let g = fill_grid(n, MEDAL, MEDAL_GAP, w);
+                assert!(g.cols as f32 * g.step() - g.gap <= w + 0.01 || g.cols == 1);
+                assert!(g.cols * g.rows >= n);
+                assert!(g.cell <= MEDAL * GRID_GROWTH + 1e-3);
+            }
+        }
+    }
 }

@@ -454,6 +454,9 @@ pub fn server_text(text: &str) -> String {
         let name = rest.split(". ").next().unwrap_or(rest).trim_end_matches('.');
         return tw("The staff changed your username to {name}. Sign in again.", &[("name", &name)]);
     }
+    if let Some(name) = text.strip_suffix(" is now VIP!").filter(|n| !n.contains(' ')) {
+        return tw("{name} is now VIP!", &[("name", &name)]);
+    }
     if let Some(rest) = text.strip_prefix("The chat was cleared by ") {
         let name = rest.trim_end_matches('.');
         return tw("The chat was cleared by {name}.", &[("name", &name)]);
@@ -938,6 +941,7 @@ mod tests {
             "Ana venceu o torneio \u{201c}Copa de Sexta\u{201d}!"
         );
         assert_eq!(tournament_name("Copa da Ana"), "Copa da Ana");
+        assert_eq!(server_text("ana_99 is now VIP!"), "ana_99 agora é VIP!");
         // What the staff write comes through as it is.
         assert_eq!(server_text("Maintenance at 3 am."), "Maintenance at 3 am.");
         set_lang(Lang::English);

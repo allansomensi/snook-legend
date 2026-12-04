@@ -2728,3 +2728,4 @@ You are here	Jesteś tutaj
 Nobody has got here yet	Nikt tu jeszcze nie dotarł
 nobody here now	teraz nikogo tu nie ma
 Play to level up: every level holds a surprise.	Graj, aby zdobywać poziomy: każdy kryje niespodziankę.
+{name} is now VIP!	{name} jest teraz VIP!

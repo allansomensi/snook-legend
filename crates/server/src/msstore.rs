@@ -786,6 +786,8 @@ async fn settle(server: &Server, ms: &MsStore, c: &MsConsume) -> Credited {
         let _ = server.store.ms_close(&c.tracking_id, MsState::Stuck, "no key to send", t).await;
         return nothing;
     }
+    let vip = c.pack == shop::VIP_MONTH;
+    let was_vip = vip && crate::shop::vip_now(server, c.user_id).await;
     match ms.consume(c).await {
         Consumed::Done(orders) => match server.store.ms_fulfil(&c.tracking_id, &orders, t).await {
             Ok(true) => {
@@ -795,7 +797,13 @@ async fn settle(server: &Server, ms: &MsStore, c: &MsConsume) -> Credited {
                     coins = c.coins,
                     "Store purchase credited"
                 );
-                Credited { coins: c.coins, vip: c.pack == shop::VIP_MONTH }
+                if vip
+                    && !was_vip
+                    && let Ok(Some(u)) = server.store.user_by_id(c.user_id).await
+                {
+                    crate::shop::became_vip(server, &u.username);
+                }
+                Credited { coins: c.coins, vip }
             }
             // Only when it was credited already (by another server).
             Ok(false) => {

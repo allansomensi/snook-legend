@@ -2728,3 +2728,4 @@ You are here	你在这里
 Nobody has got here yet	还没有人到达这里
 nobody here now	当前无人
 Play to level up: every level holds a surprise.	对局即可升级：每一级都有惊喜。
+{name} is now VIP!	{name} 成为了 VIP！

@@ -1972,7 +1972,10 @@ impl Match {
 
     /// The current player concedes the game (online: this player).
     pub fn resign(&mut self) {
-        if self.game.game_over().is_some() {
+        // (Against the clock, giving up is leaving the table: see the
+        // pause menu. A game over there would stop it with the clock still
+        // running and no panel to leave from.)
+        if self.game.game_over().is_some() || self.time_attack.is_some() {
             return;
         }
         if let Some(o) = self.online.as_mut() {
@@ -3199,6 +3202,8 @@ impl FeedLine {
             mentions: line.mentions.clone(),
             links: line.links.clone(),
             at: line.at,
+            vip: kind == FeedKind::Announcement
+                && line.highlight == snook_legend_proto::HIGHLIGHT_VIP,
             runs,
             poll: line.poll.as_ref().filter(|_| line.deleted.is_none()).map(|p| {
                 crate::ui::PollView {
@@ -3865,5 +3870,16 @@ mod ladder_tests {
         let run = m.time_attack.as_ref().expect("still against the clock");
         assert_eq!((run.attempt, run.seed), (0, m.seed()));
         assert!(run.strokes.is_empty() && run.finished.is_none());
+    }
+
+    /// Resigning against the clock doesn't end the game where it stands (a
+    /// table that can't be played, its clock running): the pause menu takes
+    /// the player away from it instead.
+    #[test]
+    fn against_the_clock_is_not_resigned() {
+        let mut m = Match::time_attack(42, 7, "ana", AimGuide::Full);
+        m.resign();
+        assert!(m.game.game_over().is_none());
+        assert!(!matches!(m.phase, Phase::GameOver));
     }
 }

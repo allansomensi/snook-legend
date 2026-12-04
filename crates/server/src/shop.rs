@@ -530,6 +530,18 @@ async fn notify(server: &Server, user: &User, text: &str) {
     push_wallet(server, user).await;
 }
 
+/// Whether `user_id` is VIP right now.
+pub async fn vip_now(server: &Server, user_id: i64) -> bool {
+    server.store.wallet(user_id).await.is_ok_and(|w| is_vip(&w, now()))
+}
+
+/// `name` became VIP (they weren't a moment before: a month renewed isn't
+/// news): "{name} is now VIP!" in the lounge's chat.
+pub fn became_vip(server: &Server, name: &str) {
+    tracing::info!(name, "became VIP: told in the lounge");
+    server.with(|l| l.announce_vip(name));
+}
+
 /// A VIP month was paid with `invoice`, for the period `start`..`end`:
 /// its time and its coins. Safe to run more than once for the same invoice.
 #[allow(clippy::too_many_arguments)]
@@ -570,6 +582,7 @@ async fn vip_paid(
     // grace, which a renewal on time carries over).
     let coins = if amount > 0 { VIP_MONTHLY_COINS as i64 } else { 0 };
     let secs = (end - start).clamp(0, 40 * 86_400);
+    let was_vip = vip_now(server, user.id).await;
     let vip = crate::store::VipChange::Add { from: start + VIP_GRACE, secs };
     // (A delivery that stopped after the payment was noted gives the month
     // when it comes again: the welcome goes with whichever gave it.)
@@ -584,6 +597,9 @@ async fn vip_paid(
     if applied {
         tracing::info!(user = user.id, until = end, "VIP paid");
         notify(server, user, "Welcome to VIP!").await;
+        if !was_vip {
+            became_vip(server, &user.username);
+        }
         offer_email(server, user).await;
         // A new month: VIP's item of the month, if it isn't theirs yet.
         crate::ops::vip_month_item(server, user).await;
@@ -645,6 +661,7 @@ async fn vip_gift_paid(
     // (Not from when the payment page was opened: a boleto is paid days
     // later.)
     let from = now();
+    let was_vip = vip_now(server, friend.id).await;
     let applied = server
         .store
         .credit_vip(
@@ -662,6 +679,9 @@ async fn vip_gift_paid(
     let _ = first;
     if applied {
         tracing::info!(from = giver.id, to = friend.id, "VIP given");
+        if !was_vip {
+            became_vip(server, &friend.username);
+        }
         let msg = ServerMsg::VipGift { from: giver.username.clone(), to: friend.username.clone() };
         server.with(|l| l.notify(&giver.username, msg.clone()));
         let gift = crate::store::NewGift {

@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Curto e sobre o que os
 # jogadores veem; todas as línguas têm as mesmas versões e o mesmo número de destaques.
 
+## 0.14.5
+
+### Um chat que fica
+O chat do salão já não se apaga quando o servidor é atualizado: mostra as últimas 200 mensagens, com a hora. E quando alguém passa a VIP, o salão inteiro fica a saber.
+
+### Pequenas correções
+Uma reação clicada no teu perfil abre essa reação, as conquistas voltam a ocupar a janela toda e apontar para uma bandeira mostra o país. Desistir de uma partida contra o relógio termina agora a tentativa.
+
 ## 0.14.4
 
 ### Doze ligas, para sempre

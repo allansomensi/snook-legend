@@ -363,7 +363,7 @@ impl Online {
                         crate::icons::draw(Icon::Crown, vec2(nx + 8.0, mid), 15.0, GOLD);
                     }
                     nx += 26.0;
-                    if crate::flags::draw(&s.country, nx, mid - 6.5, 13.0) {
+                    if ui.flag(&s.country, nx, mid - 6.5, 13.0) {
                         nx += crate::flags::width(13.0) + 8.0;
                     }
                     ui.text(&s.username, nx, text_y(mid, 15.0), 15.0, CREAM, true);

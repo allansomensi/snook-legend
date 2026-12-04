@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.5
+
+### 留得住的聊天
+服务器更新后，大厅聊天不再被清空：显示最近 200 条消息及其时间。有人成为 VIP 时，整个大厅都会知道。
+
+### 小修正
+在个人资料中点击的表情会打开对应的表情，成就重新铺满整个窗口，指向旗帜会显示国家名称。在计时挑战中放弃现在会结束本次尝试。
+
 ## 0.14.4
 
 ### 十二个段位，永久保留

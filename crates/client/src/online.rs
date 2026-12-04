@@ -1741,7 +1741,9 @@ impl Online {
                 if !self.friends.blocked.iter().any(|b| b.eq_ignore_ascii_case(&line.from)) {
                     self.mentioned(&line);
                     self.chat.push(FeedLine::chat(&line));
-                    if self.chat.len() > 200 {
+                    // (More than the server keeps for who arrives: a long
+                    // evening in the lounge scrolls back over all of it.)
+                    if self.chat.len() > 500 {
                         self.chat.remove(0);
                     }
                     if self.chat_scroll > 0 {
@@ -3195,7 +3197,7 @@ impl Online {
         ui.text(&title, x + 76.0, y + 4.0, size, GOLD, true);
         if let Some(p) = &them {
             let mut sx = x + 76.0;
-            if crate::flags::draw(&p.country, sx, y + 38.0, 14.0) {
+            if ui.flag(&p.country, sx, y + 38.0, 14.0) {
                 sx += crate::flags::width(14.0) + 8.0;
             }
             let standing = if p.guest {

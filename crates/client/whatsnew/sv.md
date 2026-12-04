@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.5
+
+### En chatt som stannar
+Loungechatten töms inte längre när servern uppdateras: den visar de senaste 200 meddelandena, med tid. Och när någon blir VIP får hela loungen veta det.
+
+### Små rättelser
+En reaktion du klickar på i din profil öppnar just den reaktionen, prestationerna fyller hela fönstret igen och när du pekar på en flagga visas landet. Att ge upp ett spel mot klockan avslutar nu försöket.
+
 ## 0.14.4
 
 ### Tolv ligor, för gott

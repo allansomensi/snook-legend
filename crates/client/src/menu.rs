@@ -735,10 +735,12 @@ impl Menu {
         ui.block(r);
         // The avatar: a disc with the person in it.
         let avatar = vec2(r.x + 34.0, r.y + 32.0);
+        // Signed in, the picture stands alone (no ring in the name's
+        // colour); signed out, a thin edge round the plain disc.
         let ring = match &online.me {
-            Some(me) => crate::ui::name_color(me),
-            None if online.outdated => GOLD,
-            None => BORDER,
+            Some(_) => None,
+            None if online.outdated => Some(GOLD),
+            None => Some(BORDER),
         };
         draw_circle(avatar.x, avatar.y, 21.0, Color::new(0.13, 0.09, 0.06, 1.0));
         // The picture of the account signed in (none signed in: the plain
@@ -752,7 +754,9 @@ impl Menu {
         if has_picture {
             crate::avatars::draw(&picture, avatar, 20.0);
         }
-        draw_circle_lines(avatar.x, avatar.y, 21.0, 1.5, ring);
+        if let Some(ring) = ring {
+            draw_circle_lines(avatar.x, avatar.y, 21.0, 1.5, ring);
+        }
         let text_x = r.x + 66.0;
         // The league's emblem stands at the right, over the chevron's place.
         let emblem = if league.is_some() { 54.0 } else { 0.0 };

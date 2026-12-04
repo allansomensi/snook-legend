@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.5
+
+### Chat yang tetap ada
+Chat lobi tidak lagi kosong saat server diperbarui: chat menampilkan 200 pesan terakhir beserta waktunya. Dan saat seseorang menjadi VIP, seluruh lobi tahu.
+
+### Perbaikan kecil
+Reaksi yang kamu klik di profil membuka reaksi itu, pencapaian kembali memenuhi seluruh jendela, dan menunjuk bendera menampilkan negaranya. Menyerah dalam permainan melawan waktu kini mengakhiri percobaan.
+
 ## 0.14.4
 
 ### Dua belas liga, selamanya

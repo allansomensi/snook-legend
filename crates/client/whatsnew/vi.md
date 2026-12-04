@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.5
+
+### Khung chat được giữ lại
+Chat sảnh không còn bị xóa sạch khi máy chủ cập nhật: hiển thị 200 tin nhắn gần nhất kèm thời gian. Và khi ai đó trở thành VIP, cả sảnh đều biết.
+
+### Những sửa lỗi nhỏ
+Bấm vào một biểu cảm trong hồ sơ sẽ mở đúng biểu cảm đó, thành tích lại lấp đầy cả cửa sổ, và trỏ chuột vào lá cờ sẽ hiện tên quốc gia. Bỏ cuộc trong chế độ đua với thời gian giờ sẽ kết thúc lượt thử.
+
 ## 0.14.4
 
 ### Mười hai hạng, giữ mãi mãi

@@ -4,7 +4,6 @@
 //! the line's text) and lives as long as the line is kept; the votes are
 //! counted by account.
 
-use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use snook_legend_proto::moderation::TextPlace;
@@ -56,10 +55,8 @@ impl Lounge {
             poll: Some(Poll { votes: vec![0; kept.len()], options: kept, closed: false }),
             ..Default::default()
         };
-        let line = self.push_chat(line);
-        self.chat_authors.insert(line.id, author);
+        let line = self.push_chat(line, Some(author));
         self.last_poll.insert(author, Instant::now());
-        self.poll_votes.insert(line.id, HashMap::new());
         tracing::info!(by = k, line = line.id, "poll started");
         let msg = ServerMsg::Chat { line };
         for (other, session) in &self.sessions {
@@ -103,6 +100,7 @@ impl Lounge {
         self.send(k, ServerMsg::PollVoted { id, option });
         if before != option {
             self.broadcast(&ServerMsg::PollVotes { id, votes: counts, closed: false });
+            self.keep_chat(&[id]);
         }
     }
 
@@ -124,6 +122,7 @@ impl Lounge {
         poll.closed = true;
         let votes = poll.votes.clone();
         self.broadcast(&ServerMsg::PollVotes { id, votes, closed: true });
+        self.keep_chat(&[id]);
     }
 
     /// `k`'s votes in the polls of the chat kept: (line, option).

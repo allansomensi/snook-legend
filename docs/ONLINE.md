@@ -30,7 +30,13 @@
    `leaderboard` and `profile` also work before signing in.
 3. The server sends `welcome`, `lounge`, `chat_history`, `tables` and
    `tournaments`, then keeps them current (`player_updated`, `chat`,
-   `table_opened`, `tournament_updated`…).
+   `table_opened`, `tournament_updated`…). `chat_history` is the lounge
+   chat's last 200 lines (the `chat_history` setting), kept in the
+   database since 0.14.5 (`lounge_chat`, 30 days): a restart of the server
+   doesn't empty the chat, and while an update runs two servers, the new
+   one takes in what is still written on the old one for its first
+   minutes. Line numbers come from each server's start time, so two
+   servers never give the same one.
 4. Games start from an invitation (`invite { to, rated, rules }` →
    `answer_invite`), by sitting at an open table (`open_table { rated,
    rules, password }` → `join_table`), or by a tournament pairing, all

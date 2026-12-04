@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.5
+
+### Chat, který zůstává
+Chat herny se už po aktualizaci serveru nevymaže: ukazuje posledních 200 zpráv i s časem. A když se někdo stane VIP, dozví se to celá herna.
+
+### Drobné opravy
+Reakce, na kterou klikneš ve svém profilu, otevře právě tu reakci, úspěchy zase vyplní celé okno a po najetí na vlajku se ukáže její země. Vzdání hry na čas teď pokus ukončí.
+
 ## 0.14.4
 
 ### Dvanáct lig navždy

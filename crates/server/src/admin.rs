@@ -77,6 +77,7 @@ pub fn router(server: Arc<Server>) -> Router<Arc<Server>> {
         .merge(modes::routes())
         .merge(ops::router())
         .merge(security::routes())
+        .layer(middleware::from_fn_with_state(server.clone(), gate))
         // The panel sends small JSON bodies (the longest a note on the
         // board); anyone can post to the sign-in.
         .layer(DefaultBodyLimit::max(MAX_BODY))
@@ -86,6 +87,53 @@ pub fn router(server: Arc<Server>) -> Router<Arc<Server>> {
 
 /// The largest request body the panel's API reads, in bytes.
 const MAX_BODY: usize = 16 * 1024;
+
+/// How many of the portal's requests the server answers at once: half of
+/// the database's connections (at least one), so the portal never takes
+/// those the players' games need, however many reports a dashboard asks
+/// for at once and however many staff members have it open.
+pub(crate) fn staff_requests(database_pool: u32) -> usize {
+    (database_pool as usize / 2).max(1)
+}
+
+/// How long a request of the portal waits for its turn before the server
+/// says it is busy (the portal asks again on its next refresh).
+const STAFF_WAIT: std::time::Duration = std::time::Duration::from_secs(20);
+
+/// The portal's requests one at a time per turn: see [`staff_requests`].
+async fn gate(State(server): State<Arc<Server>>, req: Request, next: Next) -> Response {
+    match tokio::time::timeout(STAFF_WAIT, server.staff_requests.acquire()).await {
+        Ok(Ok(_turn)) => next.run(req).await,
+        _ => err(StatusCode::SERVICE_UNAVAILABLE, "The server is busy. Try again in a moment.")
+            .into_response(),
+    }
+}
+
+/// How long a report of the portal (the metrics, the analytics) is served
+/// before it is read again: the same for everyone on the portal, so a
+/// dashboard open on several screens reads the database once.
+const REPORT_AGE: std::time::Duration = std::time::Duration::from_secs(30);
+/// How many reports are kept (each kind, with its period).
+const REPORTS: usize = 64;
+
+/// The report `key`, read by `read` unless it was a moment ago.
+pub(crate) async fn report<F>(server: &Server, key: &str, read: F) -> Result<Value, ApiError>
+where
+    F: std::future::Future<Output = crate::store::StoreResult<Value>>,
+{
+    let fresh = |at: &std::time::Instant| at.elapsed() < REPORT_AGE;
+    if let Some((_, v)) = server.staff_reports.lock().unwrap().get(key).filter(|(at, _)| fresh(at))
+    {
+        return Ok(v.clone());
+    }
+    let v = read.await?;
+    let mut kept = server.staff_reports.lock().unwrap();
+    kept.retain(|_, (at, _)| fresh(at));
+    if kept.len() < REPORTS {
+        kept.insert(key.to_string(), (std::time::Instant::now(), v.clone()));
+    }
+    Ok(v)
+}
 
 /// The staff portal calls the API from its own origin: the browser asks
 /// first (a preflight `OPTIONS`) and is answered only for that origin. The
@@ -225,6 +273,9 @@ fn private_audit(mut e: crate::store::AuditRow, admin: bool) -> crate::store::Au
 }
 
 fn user_json(u: &User, online: bool) -> Value {
+    // The account level, as the game shows it, and the way to the next
+    // (`level_span` 0: the top level).
+    let (level, level_xp, level_span) = snook_legend_proto::xp::progress(u.xp);
     json!({
         "id": u.id,
         "username": u.username,
@@ -253,6 +304,10 @@ fn user_json(u: &User, online: bool) -> Value {
         "status_message": u.status_message,
         "name_changes": u.name_changes,
         "avatar": u.avatar,
+        "xp": u.xp,
+        "level": level,
+        "level_xp": level_xp,
+        "level_span": level_span,
     })
 }
 
@@ -260,8 +315,12 @@ fn user_json(u: &User, online: bool) -> Value {
 /// and the queue: what to build next is a decision made on these.
 async fn metrics(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
-    let m = server.store.metrics(now()).await?;
-    let countries = server.store.active_countries(now() - 30 * 86_400).await?;
+    let read = report(&server, "metrics", async {
+        let m = server.store.metrics(now()).await?;
+        let countries = server.store.active_countries(now() - 30 * 86_400).await?;
+        Ok(json!({ "metrics": m, "countries": countries }))
+    })
+    .await?;
     let waits: Vec<u32> = server.with(|l| l.queue_waits.iter().copied().collect());
     let avg_wait =
         if waits.is_empty() { 0.0 } else { waits.iter().sum::<u32>() as f64 / waits.len() as f64 };
@@ -273,8 +332,8 @@ async fn metrics(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiRe
     // The latest waits, oldest first (each pairing counts both players).
     let recent: Vec<u32> = waits.iter().rev().take(60).rev().copied().collect();
     Ok(Json(json!({
-        "metrics": m,
-        "countries": countries,
+        "metrics": read["metrics"],
+        "countries": read["countries"],
         "queue": {
             "pairs": waits.len() / 2, "avg_wait_secs": avg_wait, "median_wait_secs": median,
             "size": waiting.len(),
@@ -2008,8 +2067,33 @@ async fn remove_seek(
 
 #[cfg(test)]
 mod tests {
+    use serde_json::json;
+
     use super::flag_outliers;
-    use crate::store::AimRow;
+    use crate::store::{AimRow, Store};
+    use crate::{Config, Server};
+
+    /// The portal never takes more than half of the database's connections.
+    #[test]
+    fn the_portal_leaves_the_database_to_the_players() {
+        assert_eq!(super::staff_requests(5), 2);
+        assert_eq!(super::staff_requests(20), 10);
+        assert_eq!(super::staff_requests(1), 1);
+        assert_eq!(super::staff_requests(0), 1);
+    }
+
+    /// A report asked for again a moment later is not read again.
+    #[tokio::test]
+    async fn reports_are_read_once_for_everyone() {
+        let server = Server::with_store(Config::default(), Store::memory()).await;
+        let first = super::report(&server, "metrics", async { Ok(json!(1)) }).await;
+        assert_eq!(first.ok(), Some(json!(1)));
+        let again = super::report(&server, "metrics", async { Ok(json!(2)) }).await;
+        assert_eq!(again.ok(), Some(json!(1)));
+        // Another report (or period) is its own.
+        let other = super::report(&server, "coins/7", async { Ok(json!(3)) }).await;
+        assert_eq!(other.ok(), Some(json!(3)));
+    }
 
     #[test]
     fn times_read_as_dates() {

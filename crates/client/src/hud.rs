@@ -1504,8 +1504,18 @@ impl Hud {
                 && m.drill.is_none()
                 && m.daily.is_none();
             if ui.button(Rect::new(bx, y, bw, BH), t("Resign this game"), can_resign) {
-                m.resign();
                 self.paused = false;
+                if m.time_attack.is_some() {
+                    // Against the clock there is nobody to resign to:
+                    // giving up ends the attempt (one the server dealt is
+                    // spent) and goes back to the clock's screen, instead
+                    // of a table that can't be played with its clock still
+                    // running.
+                    self.confirm_leave = false;
+                    action = HudAction::MainMenu;
+                } else {
+                    m.resign();
+                }
             }
             y += BH + GAP;
             if let Some(name) = reportable {

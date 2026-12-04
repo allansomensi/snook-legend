@@ -7,8 +7,8 @@ use sqlx::postgres::PgRow;
 use sqlx::{Row, query};
 
 use super::super::{
-    BannedWord, LinkedAccount, MatchRow, NewNotification, NotificationRow, ProfileChangeRow,
-    RatingAdjustment, ReportRow, StoreResult, User,
+    BannedWord, ChatRow, LinkedAccount, MatchRow, NewNotification, NotificationRow,
+    ProfileChangeRow, RatingAdjustment, ReportRow, StoreResult, User,
 };
 use super::{PgStore, USER_COLUMNS, record_columns, user};
 
@@ -93,7 +93,78 @@ async fn adjust_in(
     Ok(Some(fresh))
 }
 
+fn chat_row(r: &PgRow) -> ChatRow {
+    ChatRow {
+        id: r.get("id"),
+        line: r.get("line"),
+        author_id: r.get("author_id"),
+        deleted: r.get("deleted"),
+        removed: r.get("removed"),
+        votes: r.get("votes"),
+        pinned: r.get("pinned"),
+        at: r.get("at"),
+    }
+}
+
+const CHAT_COLUMNS: &str = "id, line, author_id, deleted, removed, votes, pinned, at";
+
 impl PgStore {
+    pub async fn keep_chat(&self, rows: &[ChatRow]) -> StoreResult<()> {
+        let mut tx = self.pool.begin().await?;
+        for r in rows {
+            if r.pinned {
+                query("UPDATE lounge_chat SET pinned = FALSE WHERE pinned AND id <> $1")
+                    .bind(r.id)
+                    .execute(&mut *tx)
+                    .await?;
+            }
+            // (An account gone since: the line stays, without its author.)
+            query(
+                "INSERT INTO lounge_chat (id, line, author_id, deleted, removed, votes, pinned, at)
+                 VALUES ($1, $2, (SELECT id FROM users WHERE id = $3), $4, $5, $6, $7, $8)
+                 ON CONFLICT (id) DO UPDATE SET line = EXCLUDED.line,
+                    deleted = EXCLUDED.deleted, removed = EXCLUDED.removed,
+                    votes = EXCLUDED.votes, pinned = EXCLUDED.pinned",
+            )
+            .bind(r.id)
+            .bind(&r.line)
+            .bind(r.author_id)
+            .bind(&r.deleted)
+            .bind(r.removed)
+            .bind(&r.votes)
+            .bind(r.pinned)
+            .bind(r.at)
+            .execute(&mut *tx)
+            .await?;
+        }
+        tx.commit().await?;
+        Ok(())
+    }
+
+    pub async fn kept_chat(&self, limit: u32) -> StoreResult<(Vec<ChatRow>, Option<ChatRow>)> {
+        let sql = format!(
+            "SELECT {CHAT_COLUMNS} FROM (SELECT {CHAT_COLUMNS} FROM lounge_chat
+                ORDER BY at DESC, id DESC LIMIT $1) newest ORDER BY at, id"
+        );
+        let rows = query(&sql).bind(limit as i64).fetch_all(&self.pool).await?;
+        let rows: Vec<ChatRow> = rows.iter().map(chat_row).collect();
+        let sql = format!("SELECT {CHAT_COLUMNS} FROM lounge_chat WHERE pinned LIMIT 1");
+        let pinned = query(&sql)
+            .fetch_optional(&self.pool)
+            .await?
+            .map(|r| chat_row(&r))
+            .filter(|p| !rows.iter().any(|r| r.id == p.id));
+        Ok((rows, pinned))
+    }
+
+    pub async fn purge_chat(&self, before: i64) -> StoreResult<()> {
+        query("DELETE FROM lounge_chat WHERE at < $1 AND NOT pinned")
+            .bind(before)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
+    }
+
     pub async fn add_notification(&self, n: &NewNotification<'_>, keep: usize) -> StoreResult<i64> {
         let mut tx = self.pool.begin().await?;
         let id: i64 = query(

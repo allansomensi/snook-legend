@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.5
+
+### Een chat die blijft
+De loungechat wordt niet meer leeggemaakt als de server wordt bijgewerkt: hij toont de laatste 200 berichten, met de tijd. En als iemand VIP wordt, hoort de hele lounge het.
+
+### Kleine verbeteringen
+Een reactie die je op je profiel aanklikt, opent die reactie, de prestaties vullen weer het hele venster en wijzen naar een vlag toont het land. Opgeven bij Tegen de klok beëindigt nu de poging.
+
 ## 0.14.4
 
 ### Twaalf klassen, voor altijd

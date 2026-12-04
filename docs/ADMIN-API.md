@@ -1,5 +1,14 @@
 # Staff API
 
+The staff API shares the database with the game, so it never takes more
+than its part (0.14.5): it answers a few requests at a time (half of the
+database's connections, `SNOOK_LEGEND_DB_POOL`, at least one) and the
+others wait their turn, or get 503 `The server is busy. Try again in a
+moment.` after 20 seconds. The metrics (`/admin/api/metrics`) and the
+analytics (`/admin/api/analytics/coins`, `sellers`, `countries`,
+`platforms`, `active`, `hours`, `vip`) are read at most every 30 seconds,
+the same answer for every staff member in that time.
+
 ## Signing in (0.12.3: two steps)
 
 Moderators and administrators sign in with the password and then a code
@@ -134,7 +143,7 @@ the defaults; a value set here wins until it is reset.
 | `shot_clock_secs` | int 10–120 | seconds per shot (the next shot clock) |
 | `reconnect_grace_secs` | int 15–600 | time to come back after losing the connection |
 | `motd` | text ≤300 | the lounge's message (`POST /admin/api/motd` sets this too) |
-| `chat_history` | int 10–500 | lounge chat lines kept |
+| `chat_history` | int 10–500 | lounge chat lines shown to who arrives (200; all kept 30 days, across restarts) |
 | `seek_lifetime_secs` | int 60–86400 | a "looking for a game" note's life |
 | `max_connections_per_ip` | int 1–1000 | connections at once from one address |
 | `messages_per_sec`, `message_burst` | int | one connection's message rate and burst (new connections) |
@@ -669,7 +678,10 @@ also those the player took out of their inbox (`deleted_at`):
 empty when the player made it) and `"rating_adjustments"`
 (`{"id", "user_id", "rules", "delta", "rating_after", "reason", "match_id", "staff", "at"}`).
 Player objects (lists, detail, `GET /admin/api/me`) carry `"avatar"` (a code
-from the game's avatars).
+from the game's avatars). Those of the player lists and the detail also carry
+the account level as the game shows it: `"xp"` (all of it), `"level"`,
+`"level_xp"` (the XP made into that level) and `"level_span"` (what the next
+level takes; 0 at the top level).
 
 ### Adjust a rating
 

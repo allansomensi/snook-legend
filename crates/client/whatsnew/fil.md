@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.5
+
+### Chat na nananatili
+Hindi na nabubura ang chat ng lounge kapag na-update ang server: ipinapakita nito ang huling 200 mensahe, kasama ang oras. At kapag may naging VIP, malalaman ito ng buong lounge.
+
+### Maliliit na ayos
+Ang reaksyong kini-click mo sa profile mo ay nagbubukas ng reaksyong iyon, muling pinupuno ng mga achievement ang buong window, at ipinapakita ng bandila ang bansa nito kapag itinuro mo. Ang pagsuko sa larong laban sa oras ay tinatapos na ngayon ang pagsubok.
+
 ## 0.14.4
 
 ### Labindalawang liga, panghabambuhay

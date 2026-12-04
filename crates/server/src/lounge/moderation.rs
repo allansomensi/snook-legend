@@ -22,7 +22,7 @@ pub struct Moderation {
     pub words: Filter,
     /// The line pinned at the top of the chat (a copy: it stays when older
     /// lines scroll away).
-    pinned: Option<ChatLine>,
+    pub(super) pinned: Option<ChatLine>,
     /// Why each muted player (by account) was muted, as the staff wrote it.
     mute_reasons: HashMap<i64, String>,
 }
@@ -181,17 +181,20 @@ impl Lounge {
                 !self.chat_removed.contains(&l.id) && !self.chat_deleted.contains_key(&l.id)
             })
             .cloned()?;
-        self.moderation.pinned = Some(line.clone());
+        let before = self.moderation.pinned.replace(line.clone());
         self.broadcast_pinned();
+        if let Some(before) = before.filter(|b| b.id != line.id) {
+            self.keep_unpinned(&before);
+        }
+        self.keep_chat(&[line.id]);
         Some(line)
     }
 
     /// Takes the pinned line down; false if none was pinned.
     pub fn unpin_chat(&mut self) -> bool {
-        if self.moderation.pinned.take().is_none() {
-            return false;
-        }
+        let Some(before) = self.moderation.pinned.take() else { return false };
         self.broadcast_pinned();
+        self.keep_unpinned(&before);
         true
     }
 
@@ -205,7 +208,9 @@ impl Lounge {
     pub(super) fn unpin_deleted(&mut self, id: Option<u64>) {
         let pinned = self.moderation.pinned.as_ref().map(|l| l.id);
         if pinned.is_some() && (id.is_none() || id == pinned) {
-            self.moderation.pinned = None;
+            if let Some(before) = self.moderation.pinned.take() {
+                self.keep_unpinned(&before);
+            }
             self.broadcast_pinned();
         }
     }

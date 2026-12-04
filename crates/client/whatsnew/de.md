@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.5
+
+### Ein Chat, der bleibt
+Der Lounge-Chat wird nicht mehr geleert, wenn der Server aktualisiert wird: Er zeigt die letzten 200 Nachrichten mit Uhrzeit. Und wenn jemand VIP wird, erfährt es die ganze Lounge.
+
+### Kleine Korrekturen
+Eine Reaktion, die du in deinem Profil anklickst, öffnet genau diese Reaktion, die Erfolge füllen wieder das ganze Fenster, und wenn du auf eine Flagge zeigst, siehst du ihr Land. Aufgeben bei Gegen die Uhr beendet jetzt den Versuch.
+
 ## 0.14.4
 
 ### Zwölf Ligen, für immer

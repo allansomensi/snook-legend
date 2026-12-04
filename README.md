@@ -120,8 +120,9 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
 - **Daily games**: correspondence games with up to 72 hours per turn, live
   notices and desktop notifications, several at once, rated or casual.
 - **Online lounge**: accounts with a country flag, players online with names
-  coloured by rating tier, lounge chat, **Play now** (a queue that pairs
-  players by rating, widening with time), invitations to **rated** or
+  coloured by rating tier, lounge chat (its last 200 lines kept across the
+  server's restarts, new VIP members announced), **Play now** (a queue that
+  pairs players by rating, widening with time), invitations to **rated** or
   **casual** games, **open tables** (public or **private with a password**),
   **tournaments** (4, 8 or 16 players, public or private, with a live
   bracket), **friends** (with "last seen"), blocking and reporting, chat with

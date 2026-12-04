@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.5
+
+### Czat, który zostaje
+Czat lobby nie znika już po aktualizacji serwera: pokazuje ostatnie 200 wiadomości, z godziną. A gdy ktoś zostaje VIP-em, całe lobby się o tym dowiaduje.
+
+### Drobne poprawki
+Reakcja kliknięta w profilu otwiera właśnie tę reakcję, osiągnięcia znów wypełniają całe okno, a wskazanie flagi pokazuje nazwę kraju. Poddanie gry na czas kończy teraz próbę.
+
 ## 0.14.4
 
 ### Dwanaście lig, na zawsze

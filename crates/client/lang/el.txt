@@ -2728,3 +2728,4 @@ You are here	Είσαι εδώ
 Nobody has got here yet	Κανείς δεν έχει φτάσει ακόμα εδώ
 nobody here now	κανείς εδώ τώρα
 Play to level up: every level holds a surprise.	Παίξε για να ανεβείς επίπεδο: κάθε επίπεδο κρύβει μια έκπληξη.
+{name} is now VIP!	{name}: πλέον VIP!

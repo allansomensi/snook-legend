@@ -20,7 +20,7 @@ Os números desta página foram informados pelo Allan (o dono do jogo) em
 02/12/2026, salvo quando a linha diz outra origem.
 
 - O jogo é público desde novembro de 2026: a primeira versão saiu no GitHub
-  em 12/11/2026, e a atual é a 0.14.4, de 04/12/2026.
+  em 12/11/2026, e a atual é a 0.14.5, de 04/12/2026.
 - Tem cerca de **20 jogadores**. A maior origem conhecida é a Microsoft
   Store: 6 dos 20.
 - No computador (Windows, macOS, Linux) o jogo está publicado. No Android
@@ -89,7 +89,7 @@ Três públicos, três conversas:
 |---|---|---|---|---|
 | Microsoft Store (Windows) | <https://apps.microsoft.com/detail/9NZ15BNMZPTG> | Publicado em 27 línguas, classificação Livre | 6 dos cerca de 20 jogadores vieram daqui | As compras com dinheiro estão desligadas de propósito, para manter a classificação Livre ([MSSTORE.md](MSSTORE.md)). Os textos da página estão em `store-listing/` e vão pelo workflow ([STORE-LISTING.md](STORE-LISTING.md)) |
 | Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
-| GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.4 em 04/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
+| GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.5 em 04/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
 | itch.io | <https://allansomensi.itch.io/snook-legend> | Publicado | 4 downloads, 60 impressões | |
 | IndieDB | (endereço a preencher) | Publicado | | |
 | AlternativeTo | (endereço a preencher) | Listado como alternativa aos principais jogos de sinuca | | |

@@ -8,6 +8,24 @@ use snook_legend_proto::Rules;
 
 use super::{ReportRow, Store, StoreResult, User};
 
+/// A line of the lounge's chat as kept (migration 0041): the chat outlives
+/// a restart of the server.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ChatRow {
+    pub id: i64,
+    /// The line as players get it (JSON of `snook_legend_proto::ChatLine`).
+    pub line: String,
+    pub author_id: Option<i64>,
+    /// "author" or "admin": deleted, shown as such.
+    pub deleted: Option<String>,
+    /// Taken away without a trace (or the chat cleared).
+    pub removed: bool,
+    /// A poll's votes (JSON: `[[account, option], ...]`).
+    pub votes: Option<String>,
+    pub pinned: bool,
+    pub at: i64,
+}
+
 /// A notification as stored. `kind` and `action` are JSON as the game reads
 /// them (see `snook_legend_proto::inbox`).
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
@@ -110,6 +128,23 @@ pub struct LinkedAccount {
 }
 
 impl Store {
+    // The lounge's chat (migration 0041).
+
+    /// Keeps these lines of the lounge's chat as they are now (a line
+    /// kept already is written over).
+    pub async fn keep_chat(&self, rows: &[ChatRow]) -> StoreResult<()> {
+        dispatch!(self, s => s.keep_chat(rows))
+    }
+    /// The newest `limit` lines of the lounge's chat, oldest first, and the
+    /// pinned one when it is older than those.
+    pub async fn kept_chat(&self, limit: u32) -> StoreResult<(Vec<ChatRow>, Option<ChatRow>)> {
+        dispatch!(self, s => s.kept_chat(limit))
+    }
+    /// Forgets the lines older than `before` (but the pinned one).
+    pub async fn purge_chat(&self, before: i64) -> StoreResult<()> {
+        dispatch!(self, s => s.purge_chat(before))
+    }
+
     /// Stores a notification; returns its id. Past `keep` in the player's
     /// inbox, the oldest read ones that aren't pinned go.
     pub async fn add_notification(&self, n: &NewNotification<'_>, keep: usize) -> StoreResult<i64> {

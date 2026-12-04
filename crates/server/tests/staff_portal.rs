@@ -182,6 +182,10 @@ async fn the_portal_manages_players() {
     assert_eq!(v["total"], 0);
     let (_, v) = get("/admin/api/users?q=AN&sort=rating-official").await;
     assert_eq!(names(&v), ["ana"]);
+    // Their level, as the game shows it, and the way to the next.
+    let ana_row = &v["users"][0];
+    assert_eq!((ana_row["level"].as_u64(), ana_row["level_xp"].as_u64()), (Some(1), Some(0)));
+    assert_eq!(ana_row["level_span"].as_u64(), Some(snook_legend_proto::xp::step(1)), "{v}");
 
     // A warning reaches a player online at once (in their inbox)…
     let (code, v) = post("/admin/api/users/ana/warn", r#"{"reason":"Mind your words."}"#).await;

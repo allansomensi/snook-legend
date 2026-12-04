@@ -109,6 +109,8 @@ pub struct FeedLine {
     /// The links of its text that light and open (as written; see
     /// [`snook_legend_proto::links`]): the server says which.
     pub links: Vec<String>,
+    /// A player became VIP (an announcement): told in gold, with crowns.
+    pub vip: bool,
 }
 
 /// A poll in a chat log, as this player sees it.
@@ -2661,8 +2663,15 @@ impl Ui {
                     }
                 }
                 _ => {
-                    let text = format!("{}{text}", notice_prefix(l.kind));
-                    let room = (inner.w - 24.0).max(60.0);
+                    // (A new VIP's line: crowns at its sides instead of the
+                    // star, in bold.)
+                    let vip = l.vip && l.kind == FeedKind::Announcement;
+                    let text = if vip {
+                        text.to_string()
+                    } else {
+                        format!("{}{text}", notice_prefix(l.kind))
+                    };
+                    let room = (inner.w - if vip { 80.0 } else { 24.0 }).max(60.0);
                     let mut from = 0;
                     for (k, w) in self.wrap(&text, room, NOTE).into_iter().enumerate() {
                         let start =
@@ -2920,6 +2929,23 @@ impl Ui {
                         self.tooltip(&crate::localtime::when_full(line.at, now), tr);
                     }
                 }
+            }
+            if row.centred && line.vip && line.kind == FeedKind::Announcement {
+                // Someone became VIP: a gold band, the text in gold between
+                // two crowns.
+                let band = Rect::new(inner.x + 2.0, y - 1.0, inner.w - 4.0, LINE);
+                rrect(band, 6.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.14));
+                rrect_lines(band, 6.0, 1.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.5));
+                let cx = inner.x + inner.w / 2.0;
+                let ty = y + (SIZE - NOTE) * 0.5 + 1.0;
+                let w = self.text_size(&row.text, NOTE, true).x;
+                self.text_centered(&row.text, cx, ty, NOTE, GOLD, true);
+                let mid = y + LINE / 2.0 - 1.0;
+                for side in [-1.0, 1.0] {
+                    let at = vec2(cx + side * (w / 2.0 + 13.0), mid);
+                    crate::icons::draw(crate::icons::Icon::Crown, at, NOTE + 2.0, GOLD);
+                }
+                continue;
             }
             if row.centred {
                 let color = match line.kind {
@@ -3237,7 +3263,7 @@ impl Ui {
             Some((a, b)) => {
                 let fh = (size * 0.78).round();
                 let mut used = 0.0;
-                if crate::flags::draw(&p.country, x, y + (size - fh) / 2.0 + 1.0, fh) {
+                if self.flag(&p.country, x, y + (size - fh) / 2.0 + 1.0, fh) {
                     used = crate::flags::width(fh) + 6.0;
                 }
                 let name = self.ellipsize(&p.username, max_w - crown - used, size);
@@ -3268,6 +3294,23 @@ impl Ui {
         w + crown
     }
 
+    /// A country's flag (see [`crate::flags::draw`]) that says the
+    /// country's name under the pointer: not every flag is known at a
+    /// glance. Whether there was one to draw.
+    pub fn flag(&self, code: &str, x: f32, y: f32, h: f32) -> bool {
+        let drawn = crate::flags::draw(code, x, y, h);
+        if drawn {
+            let r = Rect::new(x, y, crate::flags::width(h), h);
+            if self.hovering(r) {
+                let name = crate::flags::name(code);
+                if !name.is_empty() {
+                    self.tooltip(name, r);
+                }
+            }
+        }
+        drawn
+    }
+
     /// A flag and a name in `color`. Returns the width used.
     #[allow(clippy::too_many_arguments)]
     pub fn name_with_flag(
@@ -3282,7 +3325,7 @@ impl Ui {
     ) -> f32 {
         let fh = (size * 0.78).round();
         let mut used = 0.0;
-        if crate::flags::draw(country, x, y + (size - fh) / 2.0 + 1.0, fh) {
+        if self.flag(country, x, y + (size - fh) / 2.0 + 1.0, fh) {
             used = crate::flags::width(fh) + 6.0;
         }
         let name = self.ellipsize(name, max_w - used, size);

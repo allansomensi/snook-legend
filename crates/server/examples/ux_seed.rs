@@ -496,6 +496,8 @@ async fn main() {
     let listener = TcpListener::bind(addr).await.unwrap();
     tokio::spawn(serve(listener, server.clone()));
     snook_legend_server::spawn_background(server.clone());
+    // A player who just became VIP: the lounge's chat says it, in gold.
+    server.with(|l| l.announce_vip("Kenji"));
     println!("ux_seed: ws://{addr}/ws (tokens in {tokens_path})");
 
     // Some of them in the lounge: one opens a table, one a tournament.

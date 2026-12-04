@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.5
+
+### Kalıcı bir sohbet
+Lobi sohbeti artık sunucu güncellendiğinde boşalmıyor: son 200 mesajı saatleriyle gösteriyor. Biri VIP olduğunda da bütün lobi bunu duyuyor.
+
+### Küçük düzeltmeler
+Profilinde tıkladığın tepki o tepkiyi açıyor, başarımlar yeniden tüm pencereyi dolduruyor ve bir bayrağın üzerine gelince ülkesi görünüyor. Zamana karşı bir oyundan vazgeçmek artık denemeyi bitiriyor.
+
 ## 0.14.4
 
 ### On iki lig, kalıcı

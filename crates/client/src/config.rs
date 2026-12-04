@@ -331,7 +331,9 @@ impl Default for Config {
             graphics_checked: false,
             language: crate::i18n::Lang::system(),
             vignette: true,
-            focused_scene: true,
+            // The pool hall around the table at first; the dark room is a
+            // choice in Settings → Graphics.
+            focused_scene: false,
             show_fps: false,
             show_ping: false,
             shadows: true,

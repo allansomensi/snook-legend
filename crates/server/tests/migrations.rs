@@ -71,6 +71,7 @@ const APPLIED: &[(&str, &str)] = &[
         "045909ee829b2ca52dcc8756442bba9607cbd5138e146f1e8e9e8855ae3f3afc",
     ),
     ("0040_client_history.sql", "6e97133157cd4c75f2d17cf7eeb4cd82617d8941452ca7fb5c0af90582446ca6"),
+    ("0041_lounge_chat.sql", "f2486ef647147c177deb5634e556b67e29324ab5e5f0773d759703650412db0b"),
 ];
 
 #[test]

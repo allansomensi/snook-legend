@@ -124,6 +124,34 @@ async fn a_renewal_keeps_vip_from_elsewhere() {
     assert_eq!(after, first + 7 * 86_400 + month, "the week stays, the month is added once");
 }
 
+/// Who becomes VIP is told to the lounge ("alice is now VIP!", once, even
+/// when the invoice comes twice); a month renewed isn't news.
+#[tokio::test]
+async fn a_new_vip_is_told_in_the_lounge() {
+    let (server, id) = setup().await;
+    server.store.set_stripe_customer(id, "cus_9", true).await.unwrap();
+    let month = 30 * 86_400;
+    let start = now();
+    let invoice = |n: &str, start: i64| {
+        json!({
+            "type": "invoice.paid",
+            "data": { "object": {
+                "id": n, "customer": "cus_9", "subscription": "sub_1",
+                "amount_paid": 1490, "currency": "brl",
+                "lines": { "data": [ { "period": { "start": start, "end": start + month } } ] }
+            }}
+        })
+    };
+    let told = |server: &Server| {
+        server.with(|l| l.staff_chat()).iter().filter(|l| l["text"] == "alice is now VIP!").count()
+    };
+    apply_event(&server, &invoice("in_a", start)).await.unwrap();
+    apply_event(&server, &invoice("in_a", start)).await.unwrap(); // delivered twice
+    assert_eq!(told(&server), 1);
+    apply_event(&server, &invoice("in_b", start + month)).await.unwrap();
+    assert_eq!(told(&server), 1, "a renewal is not told");
+}
+
 #[tokio::test]
 async fn invoices_in_the_newer_api_find_the_player() {
     let (server, id) = setup().await;

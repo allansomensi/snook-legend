@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 use snook_legend_proto::clean_text;
 use snook_legend_proto::shop::{self, Category};
 
-use super::{ApiResult, EventBody, err, log, require_admin, staff, utc};
+use super::{ApiResult, EventBody, err, log, report, require_admin, staff, utc};
 use crate::store::{ClientSearch, ClientSort, EXPORT_PAGE, Export, NewAuction, NewPromotion};
 use crate::{Server, analytics, auction, maintenance, now, promotions, settings};
 
@@ -600,22 +600,23 @@ async fn coins(
     Query(q): Query<DaysQuery>,
 ) -> ApiResult {
     staff(&server, &headers).await?;
-    Ok(Json(analytics::coins(&server, q.days.unwrap_or(30)).await?))
+    let days = q.days.unwrap_or(30);
+    Ok(Json(report(&server, &format!("coins/{days}"), analytics::coins(&server, days)).await?))
 }
 
 async fn sellers(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
-    Ok(Json(analytics::sellers(&server).await?))
+    Ok(Json(report(&server, "sellers", analytics::sellers(&server)).await?))
 }
 
 async fn countries(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
-    Ok(Json(analytics::players_map(&server).await?))
+    Ok(Json(report(&server, "countries", analytics::players_map(&server)).await?))
 }
 
 async fn platforms(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     staff(&server, &headers).await?;
-    Ok(Json(analytics::platforms(&server).await?))
+    Ok(Json(report(&server, "platforms", analytics::platforms(&server)).await?))
 }
 
 #[derive(Deserialize)]
@@ -696,7 +697,8 @@ async fn active(
     staff(&server, &headers).await?;
     let days = q.days.unwrap_or(7).clamp(1, ACTIVE_DAYS);
     let limit = q.limit.unwrap_or(50).clamp(1, ACTIVE_PLAYERS);
-    Ok(Json(analytics::active(&server, days as i64, limit).await?))
+    let key = format!("active/{days}/{limit}");
+    Ok(Json(report(&server, &key, analytics::active(&server, days as i64, limit)).await?))
 }
 
 #[derive(Deserialize)]
@@ -715,13 +717,15 @@ async fn hours(
 ) -> ApiResult {
     staff(&server, &headers).await?;
     let tz = q.tz.unwrap_or(0).clamp(-720, 840);
-    Ok(Json(analytics::peak_hours(&server, q.weeks.unwrap_or(4), tz).await?))
+    let weeks = q.weeks.unwrap_or(4);
+    let key = format!("hours/{weeks}/{tz}");
+    Ok(Json(report(&server, &key, analytics::peak_hours(&server, weeks, tz)).await?))
 }
 
 async fn vip(State(server): State<Arc<Server>>, headers: HeaderMap) -> ApiResult {
     let s = staff(&server, &headers).await?;
     require_admin(&s)?;
-    Ok(Json(analytics::vip(&server).await?))
+    Ok(Json(report(&server, "vip", analytics::vip(&server)).await?))
 }
 
 #[derive(Deserialize)]

@@ -187,7 +187,7 @@ fn avatar(ui: &mut Ui, m: &Match, seat: usize, r: Rect, active: bool) {
     ui.text(&name, r.x + (r.w - w) / 2.0, r.y + r.h - size - 4.5, size, color, true);
     // Online: the country's flag in the top left corner.
     if let Some(o) = &m.online {
-        crate::flags::draw(&o.countries[seat], r.x + 4.0, r.y + 4.0, 10.0);
+        ui.flag(&o.countries[seat], r.x + 4.0, r.y + 4.0, 10.0);
     }
     // Balls made in a row this visit (from two): a little flame and the
     // count, by the picture, breathing while the run lasts.

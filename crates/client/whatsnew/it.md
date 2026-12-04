@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.5
+
+### Una chat che resta
+La chat della sala non si svuota più quando il server viene aggiornato: mostra gli ultimi 200 messaggi, con l'orario. E quando qualcuno diventa VIP, tutta la sala lo sa.
+
+### Piccole correzioni
+Una reazione cliccata nel tuo profilo apre proprio quella reazione, gli obiettivi riempiono di nuovo la finestra e puntando una bandiera si vede il suo paese. Arrendersi in una partita contro il tempo ora chiude il tentativo.
+
 ## 0.14.4
 
 ### Dodici leghe, per sempre

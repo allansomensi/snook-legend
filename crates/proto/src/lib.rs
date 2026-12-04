@@ -1175,7 +1175,15 @@ pub struct ChatLine {
     /// staff write. Filled in by the server; older servers send none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub links: Vec<String>,
+    /// An announcement told with a flourish (0.14.5): [`HIGHLIGHT_VIP`], a
+    /// player who became VIP (the game shows it in gold, with a crown).
+    /// Empty: none. A word an older game doesn't know is shown plainly.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub highlight: String,
 }
+
+/// [`ChatLine::highlight`] of "{name} is now VIP!".
+pub const HIGHLIGHT_VIP: &str = "vip";
 
 /// A poll in the lounge chat ([`ClientMsg::CreatePoll`]): its options and
 /// how many chose each. Its question is its line's text.

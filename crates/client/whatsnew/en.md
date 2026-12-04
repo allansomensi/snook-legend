@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.5
+
+### A chat that stays
+The lounge chat no longer empties when the server is updated: it shows the last 200 messages, with their times. And when a player becomes VIP, the whole lounge hears about it.
+
+### Small fixes
+A reaction clicked on your profile opens that reaction, the achievements fill the window again, and pointing at a flag shows its country. Giving up a game against the clock now ends the attempt.
+
 ## 0.14.4
 
 ### Twelve leagues, kept for good

@@ -328,6 +328,12 @@ pub struct Server {
     /// Staff signing in to the portal between their password and their
     /// code (see `admin::security`).
     pub(crate) staff_logins: admin::security::PendingLogins,
+    /// The staff portal's requests, a few at a time (see `admin::gate`):
+    /// the database is the players' first.
+    pub(crate) staff_requests: Semaphore,
+    /// The staff portal's reports read lately, the same for everyone on
+    /// it (see `admin::report`).
+    pub(crate) staff_reports: Mutex<HashMap<String, (Instant, serde_json::Value)>>,
 }
 
 /// Drops connections that send nothing (clients ping every ~15 s).
@@ -406,7 +412,16 @@ impl Server {
         if let Ok(notes) = board_notes(&store).await {
             lounge.set_board(notes);
         }
+        // The lounge's chat as the last server left it (an update restarts
+        // the server: the chat goes on where it was).
+        if !config.settings.lan {
+            match store.kept_chat(config.settings.chat_history as u32).await {
+                Ok((rows, pinned)) => lounge.restore_chat(rows, pinned),
+                Err(e) => tracing::warn!("the lounge's chat kept: {e}"),
+            }
+        }
         let ops = ops::Ops::new(&config);
+        let staff_requests = Semaphore::new(admin::staff_requests(config.database_pool));
         let server = Arc::new(Server {
             stripe,
             msstore,
@@ -432,6 +447,8 @@ impl Server {
             leagues: advanced::LeagueCache::default(),
             mail,
             staff_logins: Default::default(),
+            staff_requests,
+            staff_reports: Mutex::new(HashMap::new()),
         });
         // What the staff set in the portal is in force from the start.
         ops::init(&server).await;
@@ -828,6 +845,10 @@ pub async fn drain(server: Arc<Server>, secs: u64) {
     tracing::info!("drained");
 }
 
+/// How long a server that started takes in the lounge chat's lines another
+/// one (the one draining) still writes: the longest drain and a margin.
+const CHAT_CATCH_UP_SECS: u64 = maintenance::DRAIN_SECS + 120;
+
 /// The ticker (shot clocks, tournaments), the effect worker and housekeeping.
 pub fn spawn_background(server: Arc<Server>) {
     metrics::spawn(server.clone());
@@ -851,10 +872,26 @@ pub fn spawn_background(server: Arc<Server>) {
                     let _ = s.store.purge_old(store::day_of(now()) - 400, now()).await;
                     // Saved games nobody came back to within a day.
                     let _ = s.store.purge_live(now() - 86_400).await;
+                    let _ = s.store.purge_chat(now() - lounge::CHAT_KEPT_SECS).await;
                 });
             }
         }
     });
+    // During an update the server that drains still has players chatting
+    // for a few minutes: what they write is taken in here too.
+    if !server.config.settings.lan {
+        let chat = server.clone();
+        tokio::spawn(async move {
+            let until = Instant::now() + Duration::from_secs(CHAT_CATCH_UP_SECS);
+            while Instant::now() < until {
+                tokio::time::sleep(Duration::from_secs(10)).await;
+                let limit = chat.with(|l| l.settings.chat_history) as u32;
+                if let Ok((rows, _)) = chat.store.kept_chat(limit).await {
+                    chat.with(|l| l.merge_kept_chat(rows));
+                }
+            }
+        });
+    }
     // The banned words as the staff left them.
     let words = server.clone();
     tokio::spawn(async move { moderation::reload_words(&words).await });
@@ -1073,6 +1110,13 @@ async fn run_effect(server: &Arc<Server>, effect: Effect) {
         Effect::ShotTimes { room, times } => {
             if let Err(e) = server.store.save_shot_times(room, &times, now()).await {
                 tracing::warn!(room, "how long the shots took: {e}");
+            }
+        }
+        Effect::KeepChat(rows) => {
+            if let Err(e) =
+                retrying("keeping the lounge's chat", || server.store.keep_chat(&rows)).await
+            {
+                tracing::warn!("could not keep {} lines of the lounge's chat: {e}", rows.len());
             }
         }
         Effect::Pay { user_id, name, coins, reason, reference } => {

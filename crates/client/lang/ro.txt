@@ -2728,3 +2728,4 @@ You are here	Ești aici
 Nobody has got here yet	Nimeni n-a ajuns încă aici
 nobody here now	nimeni aici acum
 Play to level up: every level holds a surprise.	Joacă pentru a urca în nivel: fiecare nivel ascunde o surpriză.
+{name} is now VIP!	{name} este acum VIP!

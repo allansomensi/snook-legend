@@ -2728,3 +2728,4 @@ You are here	Bạn đang ở đây
 Nobody has got here yet	Chưa ai lên tới đây
 nobody here now	hiện không có ai ở đây
 Play to level up: every level holds a surprise.	Chơi để lên cấp: mỗi cấp đều có một bất ngờ.
+{name} is now VIP!	{name} giờ đã là VIP!

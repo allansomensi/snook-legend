@@ -2728,3 +2728,4 @@ You are here	Jsi tady
 Nobody has got here yet	Zatím se sem nikdo nedostal
 nobody here now	teď tu nikdo není
 Play to level up: every level holds a surprise.	Hraj a zvyšuj si úroveň: každá úroveň skrývá překvapení.
+{name} is now VIP!	{name} je teď VIP!

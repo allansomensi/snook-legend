@@ -109,3 +109,11 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   perfil tem o Caminho das Ligas. O que cada nível dá virou surpresa. Uma
   rodada de correções de segurança e estabilidade. No Android, o `.aab`
   fica como artefato do workflow para o dono enviar ao teste fechado à mão.
+- Versão 0.14.5 publicada: o chat do salão não se apaga mais quando o
+  servidor é atualizado (mostra as últimas 200 mensagens e guarda um mês),
+  e quem vira VIP é anunciado no salão. Correções no perfil (a reação
+  clicada abre a certa, as conquistas ocupam a largura toda, o perfil dos
+  outros mostra a liga atual), no contra o relógio (desistir encerra a
+  tentativa) e nas bandeiras (o nome do país ao passar o mouse). O
+  "Ambiente escuro" vem desligado para quem começa. No portal da equipe, o
+  nível dos jogadores e um portal que não pesa no servidor do jogo.

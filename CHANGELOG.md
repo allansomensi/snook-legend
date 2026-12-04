@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.14.5 (protocol 27)
+
+The lounge's chat is kept: an update of the server no longer empties it,
+it shows the last 200 lines and keeps a month of them. A new VIP member is
+told to the lounge. A round of fixes on the profile, the timed
+clear-the-table and the flags. For the staff: the players' level, and a
+portal that never holds up the players' games. The same protocol (27: the
+new field is left out for games that don't know it) and one migration
+(0041).
+
+### The lounge
+- **The chat outlives an update**: every line is kept in the database as
+  it is written, deleted, voted on or pinned (migration 0041), and a server
+  that starts reads the newest back, the pinned line too. During an update
+  the old server and the new one run together for a few minutes: the lines
+  written on the old one reach the new one, in order, and the numbers of
+  the two never meet.
+- **200 lines instead of 60**, kept for 30 days (for reports); the game
+  keeps up to 500 lines a session, with their times and days.
+- **"X is now VIP!"**: buying a month of VIP (by card, by coins, in the
+  Microsoft Store, or one given) for an account that wasn't VIP is
+  announced in the lounge, in gold between two crowns, in the player's
+  language.
+
+### The game
+- **The profile's summary opens what was clicked**: a reaction or a medal
+  clicked in the summary opens its own card (a click went through to the
+  item under it in the pane that opened: the scream opened the devil).
+  Each reaction has its tip.
+- **The achievements fill the pane's width** again, like the reactions:
+  the grid grows to the edge.
+- **Flags say their country**: the pointer over a flag (another player's
+  profile, the ranking, the lounge, the scoreboard) shows the country's
+  name.
+- **Another player's profile shows their league**, not the next one (the
+  player's own profile still shows the way to the next).
+- **The pool hall by default**: the "Dark room" setting is off for new
+  players (it stays where it was for the others).
+- The main menu's player card has no ring around the picture.
+
+### For the staff
+- **The level of every player**: a "Level" badge next to the name on the
+  player's page, with the experience to the next level, and a Level column
+  in the list of players and in Live → Players online (`level`, `xp`,
+  `level_xp`, `level_span` in the staff API's player objects).
+- **The portal never holds up the players**: the staff API answers a few
+  requests at a time (half of the database's connections), the metrics
+  and analytics are read once every 30 seconds for everyone on the portal,
+  and a portal left open with nobody at it stops refreshing until someone
+  is back.
+
+### Fixed
+
+- Giving up a timed clear-the-table (Esc → Resign) left the player at the
+  table with the clock running: it now ends the attempt and goes back, the
+  attempt spent.
+
 ## 0.14.4 (protocol 27)
 
 Leagues that are kept for good: twelve of them, by the highest rating a

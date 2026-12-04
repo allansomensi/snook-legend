@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.5" date="2026-12-04" type="stable">
+      <description>
+        <ul>
+          <li><em>A chat that stays.</em> The lounge chat no longer empties when the server is updated: it shows the last 200 messages, with their times. And when a player becomes VIP, the whole lounge hears about it.</li>
+          <li xml:lang="pt_BR"><em>Um chat que fica.</em> O chat do salão não se apaga mais quando o servidor é atualizado: ele mostra as últimas 200 mensagens, com o horário. E quando alguém vira VIP, o salão inteiro fica sabendo.</li>
+          <li xml:lang="es"><em>Un chat que se queda.</em> El chat del salón ya no se vacía cuando se actualiza el servidor: muestra los últimos 200 mensajes, con su hora. Y cuando alguien se hace VIP, todo el salón se entera.</li>
+          <li><em>Small fixes.</em> A reaction clicked on your profile opens that reaction, the achievements fill the window again, and pointing at a flag shows its country. Giving up a game against the clock now ends the attempt.</li>
+          <li xml:lang="pt_BR"><em>Pequenas correções.</em> Uma reação clicada no seu perfil abre essa reação, as conquistas voltaram a ocupar a janela toda e passar o mouse sobre uma bandeira mostra o país. Desistir de uma partida contra o relógio agora encerra a tentativa.</li>
+          <li xml:lang="es"><em>Pequeños arreglos.</em> Una reacción pulsada en tu perfil abre esa reacción, los logros vuelven a ocupar toda la ventana y al pasar el puntero sobre una bandera se ve su país. Rendirse en una partida contrarreloj ahora termina el intento.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.5</url>
+    </release>
     <release version="0.14.4" date="2026-12-04" type="stable">
       <description>
         <ul>
@@ -336,25 +349,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.3</url>
     </release>
     <release version="0.12.2" date="2026-11-26" type="stable">
-      <description>
-        <ul>
-          <li><em>Private messages.</em> Write to any player from the inbox or from their profile. Settings → Game decides who can write to you; under 18, friends only.</li>
-          <li xml:lang="pt_BR"><em>Mensagens privadas.</em> Escreva para qualquer jogador pela caixa de entrada ou pelo perfil dele. Em Configurações → Jogo você escolhe quem pode escrever para você; menores de 18 anos, só amigos.</li>
-          <li xml:lang="es"><em>Mensajes privados.</em> Escribe a cualquier jugador desde el buzón o desde su perfil. En Ajustes → Juego eliges quién puede escribirte; los menores de 18, solo amigos.</li>
-          <li><em>A quieter chat.</em> In online games the chat keeps to what the players say; what happens at the table is in the game's history, at the top. Want it all together? Settings → Game.</li>
-          <li xml:lang="pt_BR"><em>Um chat mais tranquilo.</em> Nas partidas online o chat mostra só o que os jogadores escrevem; o que acontece na mesa fica no histórico da partida, lá em cima. Quer tudo junto? Configurações → Jogo.</li>
-          <li xml:lang="es"><em>Un chat más tranquilo.</em> En las partidas online el chat muestra solo lo que escriben los jugadores; lo que pasa en la mesa está en el historial de la partida, arriba. ¿Lo quieres todo junto? Ajustes → Juego.</li>
-          <li><em>Harder achievements.</em> Wins in a row now go 5, 10, 15 and 30, and each achievement's XP follows its medal: the easy ones are worth less.</li>
-          <li xml:lang="pt_BR"><em>Conquistas mais difíceis.</em> As sequências de vitórias agora são de 5, 10, 15 e 30, e o XP de cada conquista acompanha a medalha: as fáceis valem menos.</li>
-          <li xml:lang="es"><em>Logros más difíciles.</em> Las rachas de victorias ahora son de 5, 10, 15 y 30, y la XP de cada logro sigue a su medalla: los fáciles valen menos.</li>
-          <li><em>The analysis, for VIP.</em> Your shot analysis and the advanced statistics are one page for VIP members: how you pot, week by week and against your league.</li>
-          <li xml:lang="pt_BR"><em>A análise, para VIP.</em> A análise das suas tacadas e as estatísticas avançadas viraram uma página só, para membros VIP: como você encaçapa, semana a semana e contra a sua liga.</li>
-          <li xml:lang="es"><em>El análisis, para VIP.</em> El análisis de tus tiros y las estadísticas avanzadas son una sola página para los miembros VIP: cómo embocas, semana a semana y frente a tu liga.</li>
-          <li><em>Smoother screens.</em> The shop and the collection scroll down, windows fade out, the mouse's back button goes back and the keyboard reaches every button.</li>
-          <li xml:lang="pt_BR"><em>Telas mais fluidas.</em> A loja e a coleção rolam para baixo, as janelas somem suavemente, o botão de voltar do mouse volta e o teclado chega a todos os botões.</li>
-          <li xml:lang="es"><em>Pantallas más fluidas.</em> La tienda y la colección se desplazan hacia abajo, las ventanas se desvanecen, el botón de retroceso del ratón vuelve atrás y el teclado llega a todos los botones.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.2</url>
     </release>
     <release version="0.12.1" date="2026-11-26" type="stable">

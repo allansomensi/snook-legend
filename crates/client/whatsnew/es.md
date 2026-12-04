@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.5
+
+### Un chat que se queda
+El chat del salón ya no se vacía cuando se actualiza el servidor: muestra los últimos 200 mensajes, con su hora. Y cuando alguien se hace VIP, todo el salón se entera.
+
+### Pequeños arreglos
+Una reacción pulsada en tu perfil abre esa reacción, los logros vuelven a ocupar toda la ventana y al pasar el puntero sobre una bandera se ve su país. Rendirse en una partida contrarreloj ahora termina el intento.
+
 ## 0.14.4
 
 ### Doce ligas, para siempre

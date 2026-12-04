@@ -31,7 +31,9 @@ use crate::limits::Bucket;
 use crate::now;
 use crate::store::{LiveMatch, MatchRecord, Record, TournamentRecord, User};
 
+mod chat_keep;
 mod doubles;
+pub use chat_keep::{CHAT_KEPT_SECS, first_chat_id};
 pub use doubles::LiveDoubles;
 mod match_social;
 mod moderation;
@@ -90,7 +92,9 @@ impl Default for Settings {
         Settings {
             shot_clock: Duration::from_secs(30),
             reconnect_grace: Duration::from_secs(60),
-            chat_history: 60,
+            // The chat's last 200 lines (kept across restarts: see
+            // `chat_keep`), as much as a busy evening says.
+            chat_history: 200,
             motd: format!("Welcome to {}! Be kind, play fair.", snook_legend_proto::GAME_NAME),
             lan: false,
             lan_code: String::new(),
@@ -161,6 +165,8 @@ pub enum Effect {
         room: i64,
         times: Vec<Option<u32>>,
     },
+    /// Keep lines of the lounge's chat as they are now (see `chat_keep`).
+    KeepChat(Vec<crate::store::ChatRow>),
     /// Give (or give back) coins: a tournament prize or refund.
     Pay {
         user_id: i64,
@@ -655,6 +661,8 @@ impl Lounge {
             // Ids from different runs of the server never meet (saved games
             // keep theirs across a restart).
             next_id: (now().max(0) as u64) << 16,
+            // (So do the chat's lines, kept across restarts too.)
+            chat_id: first_chat_id(now()),
             effects: Some(effects),
             next_guest_id: -1,
             ..Default::default()
@@ -1309,7 +1317,23 @@ impl Lounge {
             mentions,
             ..Default::default()
         };
-        let line = self.push_chat(line);
+        let line = self.push_chat(line, None);
+        self.broadcast(&ServerMsg::Chat { line });
+    }
+
+    /// `name` became VIP: the lounge is told, in gold (see
+    /// [`ChatLine::highlight`]). The line mentions them (their own lights).
+    pub fn announce_vip(&mut self, name: &str) {
+        let line = ChatLine {
+            from: snook_legend_proto::GAME_NAME.into(),
+            text: format!("{name} is now VIP!"),
+            at: now(),
+            kind: ChatKind::Announcement,
+            mentions: vec![name.to_string()],
+            highlight: snook_legend_proto::HIGHLIGHT_VIP.into(),
+            ..Default::default()
+        };
+        let line = self.push_chat(line, None);
         self.broadcast(&ServerMsg::Chat { line });
     }
 
@@ -1323,19 +1347,22 @@ impl Lounge {
         self.settings.motd = clean_text(motd, 300);
     }
 
-    /// Adds a line to the lounge chat (numbered); returns it.
-    fn push_chat(&mut self, mut line: ChatLine) -> ChatLine {
+    /// Adds a line to the lounge chat (numbered), written by account
+    /// `author` (none: the game's own), and keeps it; returns it.
+    fn push_chat(&mut self, mut line: ChatLine, author: Option<i64>) -> ChatLine {
         self.chat_id += 1;
         line.id = self.chat_id;
         self.chat.push_back(line.clone());
-        while self.chat.len() > self.settings.chat_history {
-            if let Some(old) = self.chat.pop_front() {
-                self.chat_deleted.remove(&old.id);
-                self.chat_removed.remove(&old.id);
-                self.chat_authors.remove(&old.id);
-                self.poll_votes.remove(&old.id);
-            }
+        if let Some(author) = author {
+            self.chat_authors.insert(line.id, author);
         }
+        if line.poll.is_some() {
+            self.poll_votes.insert(line.id, HashMap::new());
+        }
+        while self.chat.len() > self.settings.chat_history {
+            self.drop_oldest_chat();
+        }
+        self.keep_chat(&[line.id]);
         line
     }
 
@@ -1387,6 +1414,7 @@ impl Lounge {
             self.broadcast(&ServerMsg::ChatDeleted { id, by });
         }
         self.unpin_deleted(Some(id));
+        self.keep_chat(&[id]);
     }
 
     /// The lounge chat as the staff see it: every line still kept, with its
@@ -1441,14 +1469,16 @@ impl Lounge {
             self.broadcast(&ServerMsg::ChatDeleted { id, by });
         }
         self.unpin_deleted(Some(id));
+        self.keep_chat(&[id]);
         true
     }
 
     /// An administrator clears the lounge chat (the lines stay for reports).
     pub fn clear_chat(&mut self, by: &str) {
         let ids: Vec<u64> = self.chat.iter().map(|l| l.id).collect();
-        self.chat_removed.extend(ids);
+        self.chat_removed.extend(ids.iter().copied());
         self.chat_deleted.clear();
+        self.keep_chat(&ids);
         self.broadcast(&ServerMsg::ChatCleared { by: by.to_string() });
         let line = ChatLine {
             from: snook_legend_proto::GAME_NAME.into(),
@@ -1457,7 +1487,7 @@ impl Lounge {
             kind: ChatKind::System,
             ..Default::default()
         };
-        self.push_chat(line);
+        self.push_chat(line, None);
         self.unpin_deleted(None);
     }
 
@@ -1907,8 +1937,7 @@ impl Lounge {
             mentions,
             ..Default::default()
         };
-        let line = self.push_chat(line);
-        self.chat_authors.insert(line.id, sender);
+        let line = self.push_chat(line, Some(sender));
         let msg = ServerMsg::Chat { line };
         for (other, session) in &self.sessions {
             if !session.blocked.contains(&sender) && !self.chat_off(session) {

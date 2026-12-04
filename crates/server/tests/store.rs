@@ -8,7 +8,7 @@ use snook_legend_core::{GameOverReason, Shot};
 use snook_legend_proto::replay::{Replay, Stroke};
 use snook_legend_proto::{PerRules, Role, Rules};
 use snook_legend_server::store::{
-    AuditSearch, BuyOutcome, FriendOutcome, FriendState, LiveMatch, MatchRecord, NewNote,
+    AuditSearch, BuyOutcome, ChatRow, FriendOutcome, FriendState, LiveMatch, MatchRecord, NewNote,
     NewReport, NewUser, Payment, Rename, SessionKind, Store, TournamentRecord, User, UserFilter,
     UserSearch, UserSort, day_of,
 };
@@ -681,6 +681,7 @@ async fn memory_store() {
     clients(&Store::memory()).await;
     addresses_and_countries(&Store::memory()).await;
     most_active(&Store::memory()).await;
+    lounge_chat(&Store::memory()).await;
 }
 
 #[tokio::test]
@@ -711,6 +712,56 @@ async fn postgres_store() {
     clients(&Store::postgres(&url, 3).await.unwrap()).await;
     addresses_and_countries(&Store::postgres(&url, 3).await.unwrap()).await;
     most_active(&Store::postgres(&url, 3).await.unwrap()).await;
+    lounge_chat(&Store::postgres(&url, 3).await.unwrap()).await;
+}
+
+/// The lounge's chat kept (0.14.5): a line written again takes its new
+/// state, the newest come back oldest first, the pinned one even when
+/// older, one pinned at a time, and old lines go (but the pinned one).
+async fn lounge_chat(store: &Store) {
+    let author = store.create_user(&new_user("chatter")).await.unwrap().unwrap().id;
+    let row = |id: i64, at: i64| ChatRow {
+        id,
+        line: format!("{{\"from\":\"chatter\",\"text\":\"line {id}\",\"at\":{at}}}"),
+        author_id: Some(author),
+        at,
+        ..Default::default()
+    };
+    let base = 9_000_000_000_i64;
+    let rows: Vec<ChatRow> = (1..=5).map(|k| row(base + k, 1_000 + k)).collect();
+    store.keep_chat(&rows).await.unwrap();
+    // Deleted, then pinned; an account that doesn't exist leaves no author.
+    let mut deleted = rows[1].clone();
+    deleted.deleted = Some("author".into());
+    let mut pinned = rows[0].clone();
+    pinned.pinned = true;
+    let mut orphan = row(base + 6, 1_006);
+    orphan.author_id = Some(-5);
+    store.keep_chat(&[deleted, pinned, orphan]).await.unwrap();
+
+    let (newest, pin) = store.kept_chat(3).await.unwrap();
+    let ids: Vec<i64> = newest.iter().map(|r| r.id).collect();
+    assert_eq!(ids, [base + 4, base + 5, base + 6]);
+    assert_eq!(newest[2].author_id, None);
+    assert_eq!(pin.as_ref().map(|p| p.id), Some(base + 1), "pinned, older than the newest");
+    let (all, pin) = store.kept_chat(10).await.unwrap();
+    assert!(pin.is_none(), "among the newest already");
+    assert_eq!(all.iter().filter(|r| r.pinned).count(), 1);
+    assert_eq!(all[1].deleted.as_deref(), Some("author"));
+    assert_eq!(all[0].author_id, Some(author));
+
+    // Another line pinned: the first no longer is.
+    let mut other = all[3].clone();
+    other.pinned = true;
+    store.keep_chat(&[other]).await.unwrap();
+    let (all, _) = store.kept_chat(10).await.unwrap();
+    let pins: Vec<i64> = all.iter().filter(|r| r.pinned).map(|r| r.id).collect();
+    assert_eq!(pins, [base + 4]);
+
+    store.purge_chat(1_005).await.unwrap();
+    let (all, _) = store.kept_chat(10).await.unwrap();
+    let ids: Vec<i64> = all.iter().map(|r| r.id).collect();
+    assert_eq!(ids, [base + 4, base + 5, base + 6]);
 }
 
 /// The staff's list of the most active players of a period (0.14.4): the

@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.5
+
+### Un chat qui reste
+Le chat du salon ne se vide plus quand le serveur est mis à jour : il affiche les 200 derniers messages, avec leur heure. Et quand un joueur devient VIP, tout le salon l'apprend.
+
+### Petites corrections
+Une réaction cliquée sur ton profil ouvre cette réaction, les succès remplissent de nouveau la fenêtre et pointer un drapeau affiche son pays. Abandonner une partie contre la montre met désormais fin à la tentative.
+
 ## 0.14.4
 
 ### Douze ligues, pour toujours

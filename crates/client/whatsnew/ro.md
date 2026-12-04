@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.5
+
+### Un chat care rămâne
+Chatul salonului nu se mai golește când serverul e actualizat: arată ultimele 200 de mesaje, cu ora lor. Iar când cineva devine VIP, tot salonul află.
+
+### Mici reparații
+O reacție apăsată în profilul tău deschide chiar acea reacție, realizările umplu din nou toată fereastra, iar indicând un steag vezi țara lui. Renunțarea la un joc contra cronometru încheie acum încercarea.
+
 ## 0.14.4
 
 ### Douăsprezece ligi, pentru totdeauna

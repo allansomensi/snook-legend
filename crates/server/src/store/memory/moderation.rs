@@ -5,8 +5,8 @@ use std::collections::{BTreeMap, HashMap};
 use snook_legend_proto::Rules;
 
 use super::super::{
-    BannedWord, LinkedAccount, MatchRow, NewNotification, NotificationRow, ProfileChangeRow,
-    RatingAdjustment, ReportRow, StoreResult, User,
+    BannedWord, ChatRow, LinkedAccount, MatchRow, NewNotification, NotificationRow,
+    ProfileChangeRow, RatingAdjustment, ReportRow, StoreResult, User,
 };
 use super::{Inner, MemoryStore};
 
@@ -24,6 +24,8 @@ pub(super) struct State {
     pub(super) voided: HashMap<i64, i64>,
     /// room -> shot times
     shot_times: HashMap<i64, Vec<Option<u32>>>,
+    /// The lounge's chat kept, by line.
+    chat: BTreeMap<i64, ChatRow>,
 }
 
 impl Default for State {
@@ -40,6 +42,7 @@ impl Default for State {
             adjustments: Vec::new(),
             voided: HashMap::new(),
             shot_times: HashMap::new(),
+            chat: BTreeMap::new(),
         }
     }
 }
@@ -112,6 +115,37 @@ impl Inner {
 }
 
 impl MemoryStore {
+    pub fn keep_chat(&self, rows: &[ChatRow]) -> StoreResult<()> {
+        let mut s = self.lock();
+        for r in rows {
+            if r.pinned {
+                for other in s.moderation.chat.values_mut() {
+                    other.pinned = false;
+                }
+            }
+            // (An account that isn't there: no author, as in the database.)
+            let mut r = r.clone();
+            r.author_id = r.author_id.filter(|a| s.users.contains_key(a));
+            s.moderation.chat.insert(r.id, r);
+        }
+        Ok(())
+    }
+
+    pub fn kept_chat(&self, limit: u32) -> StoreResult<(Vec<ChatRow>, Option<ChatRow>)> {
+        let s = self.lock();
+        let chat = &s.moderation.chat;
+        let mut rows: Vec<ChatRow> = chat.values().rev().take(limit as usize).cloned().collect();
+        rows.sort_by_key(|r| (r.at, r.id));
+        let pinned =
+            chat.values().find(|r| r.pinned && !rows.iter().any(|k| k.id == r.id)).cloned();
+        Ok((rows, pinned))
+    }
+
+    pub fn purge_chat(&self, before: i64) -> StoreResult<()> {
+        self.lock().moderation.chat.retain(|_, r| r.at >= before || r.pinned);
+        Ok(())
+    }
+
     pub fn add_notification(&self, n: &NewNotification<'_>, keep: usize) -> StoreResult<i64> {
         let mut s = self.lock();
         let m = &mut s.moderation;

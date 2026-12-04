@@ -2139,8 +2139,8 @@ pub fn day_of(t: i64) -> i64 {
 
 mod moderation;
 pub use moderation::{
-    BannedWord, LinkedAccount, MatchRow, NewNotification, NotificationRow, ProfileChangeRow,
-    RatingAdjustment,
+    BannedWord, ChatRow, LinkedAccount, MatchRow, NewNotification, NotificationRow,
+    ProfileChangeRow, RatingAdjustment,
 };
 mod ops;
 pub use ops::*;

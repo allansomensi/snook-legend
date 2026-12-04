@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.5
+
+### Egy csevegés, ami megmarad
+A társalgó csevegése már nem ürül ki a szerver frissítésekor: az utolsó 200 üzenetet mutatja, időponttal. És amikor valaki VIP lesz, az egész társalgó értesül róla.
+
+### Apró javítások
+A profilodon rákattintott reakció azt a reakciót nyitja meg, a teljesítmények újra kitöltik az ablakot, és egy zászlóra mutatva látszik az ország neve. Az időre játszott játék feladása most lezárja a próbálkozást.
+
 ## 0.14.4
 
 ### Tizenkét liga, örökre

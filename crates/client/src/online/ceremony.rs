@@ -189,9 +189,10 @@ impl Online {
                 draw_triangle(c, p, q, Color::new(color.r, color.g, color.b, lit * rays * a));
             }
             // The middle stays dark enough for the emblem to stand out.
-            for k in 0..18 {
-                let r = size * (0.8 - 0.026 * k as f32);
-                disc(c, r, Color::new(0.02, 0.012, 0.008, 0.045 * a));
+            // (Thin layers: steps too small to show as rings.)
+            for k in 0..36 {
+                let r = size * (0.8 - 0.013 * k as f32);
+                disc(c, r, Color::new(0.02, 0.012, 0.008, 0.0225 * a));
             }
         }
         // The ring the landing sends out.

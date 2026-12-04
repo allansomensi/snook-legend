@@ -843,7 +843,7 @@ fn drawing(place: usize) -> Vec<Group> {
     let (family, division) = match place {
         0 => (0, 0),
         11.. => (6, 0),
-        n => ((n + 1) / 2, 2 - (n % 2) as u8),
+        n => (n.div_ceil(2), 2 - (n % 2) as u8),
     };
     let field = |top: Vec3, bottom: Vec3| [top, bottom];
     let b = match family {

@@ -4904,17 +4904,16 @@ impl Online {
         // The emblem (a guest, or a local game: the picture).
         let size = if short { id_h + 8.0 } else { id_h + 18.0 };
         let ec = vec2(card.x + pad + size * 0.44, card.y + pad + id_h / 2.0);
-        let text_x;
-        if league {
+        let text_x = if league {
             crate::league_ui::glow(ec, size, tier, 0.9 + 0.5 * lit);
             crate::league_art::draw(ec, size * (1.0 + 0.04 * lit), tier);
-            text_x = card.x + pad + size * 0.88 + 8.0;
+            card.x + pad + size * 0.88 + 8.0
         } else {
             let pr = id_h * 0.42;
             let pc = vec2(card.x + pad + pr + 2.0, card.y + pad + id_h / 2.0);
             crate::avatars::draw(&me.avatar, pc, pr);
-            text_x = pc.x + pr + 12.0;
-        }
+            pc.x + pr + 12.0
+        };
         let right = card.x + card.w - pad - 2.0;
         // The rating, at the right, level with the name.
         let mut name_w = right - text_x;

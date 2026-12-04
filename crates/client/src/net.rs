@@ -300,7 +300,8 @@ mod tests {
         let mut b = Connection::open(&url, snook_legend_core::Rules::Official);
         for (c, name) in [(&mut a, "alpha"), (&mut b, "bravo")] {
             // The hello is queued first, so the sign-in can go at once.
-            c.send(ClientMsg::Guest { name: name.into(), code: String::new() });
+            // (With the game's code, from its host.)
+            c.send(ClientMsg::Guest { name: name.into(), code: host.code.clone() });
             wait_for(c, "auth", |m| matches!(m, ServerMsg::AuthOk { .. }));
         }
         let mut times = Vec::new();

@@ -805,16 +805,16 @@ impl Menu {
                     let k = if span == 0 { 1.0 } else { into as f32 / span as f32 };
                     crate::ui::rrect(Rect::new(bar.x, bar.y, bar.w * k, bar.h), 1.5, GOLD);
                     if hover {
-                        let mut tip = tw(
-                            "Level {n} · {into} / {span} XP to the next",
-                            &[("n", &level), ("into", &into), ("span", &span)],
-                        );
-                        // What the level is for: coins at each one, an item
-                        // of its own at some.
-                        if let Some(next) = crate::profile::next_reward(level) {
-                            tip.push('\n');
-                            tip.push_str(&next);
-                        }
+                        // (What the next level brings is for the player to
+                        // find out.)
+                        let tip = if span == 0 {
+                            tw("Level {n}", &[("n", &level)])
+                        } else {
+                            tw(
+                                "Level {n} · {into} / {span} XP to the next",
+                                &[("n", &level), ("into", &into), ("span", &span)],
+                            )
+                        };
                         ui.tooltip(&tip, r);
                     }
                 }
@@ -837,7 +837,7 @@ impl Menu {
                     crate::league_ui::glow(c, emblem, tier, 0.7 + 0.5 * lit);
                     crate::league_art::draw(c, emblem * (1.0 + 0.04 * lit), tier);
                     let bar = Rect::new(r.x + 14.0, r.y + 64.0, r.w - 28.0, 6.0);
-                    crate::league_ui::bar(bar, standing.progress(), tier);
+                    crate::league_ui::bar(bar, crate::league_ui::progress(&standing), tier);
                     let to = crate::league_ui::to_next(&standing);
                     let (to, size) = ui.fitted(&to, 11.5, bar.w, false);
                     ui.text(&to, bar.x, bar.y + 9.0, size, MUTED, false);

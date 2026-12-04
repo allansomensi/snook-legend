@@ -80,6 +80,10 @@ pub struct ProfileScreen {
     /// medals, and how far the grid is scrolled.
     achievements_reactions: bool,
     achievements_scroll: crate::ui::Scroll,
+    /// The road of the leagues: how far it is scrolled, and the rules it
+    /// was opened at the player's league for.
+    journey_scroll: crate::ui::Scroll,
+    journey_placed: Option<Rules>,
     /// The trophy group opened to show each one (kind, tournament's name).
     trophies_open: Option<(snook_legend_proto::TrophyKind, String)>,
     /// The achievement or reaction looked at closely (a card over the
@@ -1056,7 +1060,7 @@ impl ProfileScreen {
             panes.push((Pane::Analysis, t("Analysis")));
         }
         panes.push((Pane::Achievements, t("Achievements")));
-        panes.push((Pane::Journey, t("Leagues and levels")));
+        panes.push((Pane::Journey, t("Leagues")));
         if own {
             panes.push((Pane::Gifts, t("Gifts")));
         } else if matches!(self.pane, Pane::Gifts | Pane::Analysis) && online.me.is_some() {
@@ -1116,7 +1120,14 @@ impl ProfileScreen {
             }
             Pane::Gifts => online.draw_gift_history(ui, content, &mut self.gifts_first),
             Pane::Achievements => self.achievements(ui, &p, under),
-            Pane::Journey => journey(ui, online, &p, self.rules, under),
+            Pane::Journey => journey(
+                ui,
+                &p,
+                self.rules,
+                under,
+                &mut self.journey_scroll,
+                &mut self.journey_placed,
+            ),
             Pane::Renames => renames(ui, &p, content),
         }
         ui.pop_fx(fx);
@@ -1155,7 +1166,6 @@ impl ProfileScreen {
     /// record under them and the way to the next league, lit when `shown`;
     /// whether it was clicked.
     fn rating_card(&self, ui: &mut Ui, p: &Profile, rules: Rules, shown: bool, c: Rect) -> bool {
-        use snook_legend_proto::Tier;
         let standing = p.player.standing(rules);
         let a = crate::rulesui::accent(rules);
         let hover = ui.hovering(c);
@@ -1202,44 +1212,14 @@ impl ProfileScreen {
             let pw = ui.text_size(&peak, 12.0, false).x;
             ui.text(&peak, right - pw, c.y + 33.0, 12.0, MUTED, false);
         }
-        // The way to the next league.
-        let next = Tier::ALL.into_iter().find(|t| t.min_rating() > standing.rating);
-        let bar = Rect::new(x, c.y + c.h - 14.0, c.w - 32.0, 4.0);
-        rrect(bar, 2.0, Color::new(1.0, 1.0, 1.0, 0.08));
-        match next {
-            Some(next) => {
-                let from = if tier == Tier::Rookie {
-                    snook_legend_core::rating::EloConfig::default()
-                        .initial_rating
-                        .min(standing.rating)
-                } else {
-                    tier.min_rating()
-                };
-                let span = (next.min_rating() - from).max(1) as f32;
-                let k = ((standing.rating - from) as f32 / span).clamp(0.0, 1.0);
-                if k > 0.0 {
-                    rrect(
-                        Rect::new(bar.x, bar.y, (bar.w * k).max(4.0), bar.h),
-                        2.0,
-                        tier_color(next),
-                    );
-                }
-                let to = tw(
-                    "{n} points to {tier}",
-                    &[("n", &(next.min_rating() - standing.rating)), ("tier", &t(next.name()))],
-                );
-                let (to, size) = ui.fitted(&to, 12.0, right - league_end - 12.0, false);
-                let tw_ = ui.text_size(&to, size, false).x;
-                ui.text(&to, right - tw_, c.y + 54.0 + (12.0 - size) * 0.8, size, MUTED, false);
-            }
-            None => {
-                rrect(bar, 2.0, tier_color(tier));
-                let (top, size) = ui.fitted(t("Top tier"), 12.0, right - league_end - 12.0, false);
-                let tw_ = ui.text_size(&top, size, false).x;
-                let y = c.y + 54.0 + (12.0 - size) * 0.8;
-                ui.text(&top, right - tw_, y, size, tier_color(tier), false);
-            }
-        }
+        // The way to the next league (as everywhere: by the highest rating
+        // there was, and the first games provisional).
+        let bar = Rect::new(x, c.y + c.h - 15.0, c.w - 32.0, 5.0);
+        crate::league_ui::bar(bar, crate::league_ui::progress(&standing), tier);
+        let to = crate::league_ui::to_next(&standing);
+        let (to, size) = ui.fitted(&to, 12.0, right - league_end - 12.0, false);
+        let tw_ = ui.text_size(&to, size, false).x;
+        ui.text(&to, right - tw_, c.y + 54.0 + (12.0 - size) * 0.8, size, MUTED, false);
         if hover {
             // The one shown says what the two ratings mean; the other how
             // to show it.
@@ -1711,8 +1691,7 @@ impl ProfileScreen {
             }
         }
         if !player.guest {
-            // The level: its bar (one's own: the XP is known), and what the
-            // next one with an item brings.
+            // The level: its bar (one's own: the XP is known).
             let own = p.relation == Relation::Me;
             let xp = online.xp.filter(|_| own);
             let card_h = if xp.is_some() { 84.0 } else { 66.0 };
@@ -1721,11 +1700,6 @@ impl ProfileScreen {
             }
             let card = Rect::new(area.x, y, area.w, card_h);
             rrect(card, 8.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.07));
-            let hover = ui.hovering(card);
-            let lit = ui.hover_anim(card, hover);
-            if lit > 0.01 {
-                rrect_lines(card, 8.0, 1.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.6 * lit));
-            }
             let level = tw("Level {n}", &[("n", &player.level.max(1))]);
             ui.text(&level, card.x + 14.0, card.y + 10.0, 20.0, GOLD, true);
             if let Some(xp) = xp {
@@ -1736,40 +1710,49 @@ impl ProfileScreen {
                 if k > 0.0 {
                     rrect(Rect::new(bar.x, bar.y, (bar.w * k).max(6.0), bar.h), 3.0, GOLD);
                 }
-                let text = format!("{into} / {span} XP");
-                let tw_ = ui.text_size(&text, 12.0, false).x;
-                ui.text(&text, card.x + card.w - 14.0 - tw_, card.y + 16.0, 12.0, MUTED, false);
+                if span > 0 {
+                    let text = format!("{into} / {span} XP");
+                    let tw_ = ui.text_size(&text, 12.0, false).x;
+                    let tx = card.x + card.w - 14.0 - tw_;
+                    ui.text(&text, tx, card.y + 16.0, 12.0, MUTED, false);
+                }
             }
-            let next = next_reward(player.level.max(1))
-                .unwrap_or_else(|| t("Every prize of the levels is won.").to_string());
-            let (next, size) = ui.fitted(&next, 13.0, card.w - 28.0, false);
+            // (What a level brings, and how many there are, is not said:
+            // the next one is a surprise.)
+            let next = t("Play to level up: every level holds a surprise.");
+            let (next, size) = ui.fitted(next, 13.0, card.w - 28.0, false);
             ui.text(&next, card.x + 14.0, card.y + card.h - 28.0, size, CREAM, false);
-            ui.block(card);
-            if ui.clicked(card) {
-                go = Some(Pane::Journey);
-            }
             y += card.h + 10.0;
             if y + 58.0 > bottom {
                 return go;
             }
-            // The next league and its prize (under the rules shown).
-            let tier = player.tier_in(self.rules);
-            let rating = player.rating_in(self.rules);
-            let next_tier =
-                snook_legend_proto::Tier::ALL.into_iter().find(|t| t.min_rating() > rating);
+            // The next league and its prize (under the rules shown): the
+            // door to the road of the leagues.
+            let standing = player.standing(self.rules);
+            let tier = standing.tier();
+            let next_tier = tier.next();
             let card = Rect::new(area.x, y, area.w, 58.0);
-            let color = tier_color(next_tier.unwrap_or(tier));
-            rrect(card, 8.0, Color::new(color.r, color.g, color.b, 0.07));
-            if ui.hovering(card) {
-                rrect_lines(card, 8.0, 1.0, Color::new(color.r, color.g, color.b, 0.6));
+            let shown = next_tier.unwrap_or(tier);
+            let color = tier_color(shown);
+            let lit = ui.hover_anim(card, ui.hovering(card));
+            rrect(card, 8.0, Color::new(color.r, color.g, color.b, 0.07 + 0.04 * lit));
+            if lit > 0.01 {
+                rrect_lines(card, 8.0, 1.0, Color::new(color.r, color.g, color.b, 0.6 * lit));
             }
+            let ec = vec2(card.x + 34.0, card.y + card.h / 2.0);
+            crate::league_art::draw(ec, 50.0, shown);
+            let tx = card.x + 66.0;
             let (title, line) = match next_tier {
                 Some(n) => (tw("Next league: {tier}", &[("tier", &t(n.name()))]), league_prize(n)),
                 None => (t(tier.name()).to_string(), t("The top league.").to_string()),
             };
-            ui.text(&title, card.x + 14.0, card.y + 9.0, 15.0, color, true);
-            let (line, size) = ui.fitted(&line, 13.0, card.w - 28.0, false);
-            ui.text(&line, card.x + 14.0, card.y + 32.0, size, CREAM, false);
+            let room = card.x + card.w - 34.0 - tx;
+            let (title, ts) = ui.fitted(&title, 15.0, room, true);
+            ui.text(&title, tx, card.y + 9.0 + (15.0 - ts) * 0.8, ts, color, true);
+            let (line, size) = ui.fitted(&line, 13.0, room, false);
+            ui.text(&line, tx, card.y + 32.0, size, CREAM, false);
+            let chev = vec2(card.x + card.w - 18.0, card.y + card.h / 2.0);
+            crate::icons::draw(Icon::ChevronRight, chev, 14.0, MUTED);
             ui.block(card);
             if ui.clicked(card) {
                 go = Some(Pane::Journey);
@@ -1902,7 +1885,7 @@ impl ProfileScreen {
         if let Some((a, at, c)) = tip {
             let level = a.level;
             // A secret stays one until it is won.
-            let hidden = a.secret && at.is_none();
+            let hidden = a.hidden() && at.is_none();
             let title = if hidden { "???" } else { t(a.title) };
             let desc = if hidden {
                 t("A secret achievement: play to find it.").to_string()
@@ -2070,7 +2053,7 @@ impl ProfileScreen {
                 let a = &ACHIEVEMENTS[k];
                 medal_cell(c, a.level, won(a.code), ui.hover_anim(c, hover));
                 if hover {
-                    let hidden = a.secret && !won(a.code);
+                    let hidden = a.hidden() && !won(a.code);
                     let title = if hidden { "???" } else { t(a.title) };
                     ui.tooltip(title, c);
                 }
@@ -2711,16 +2694,6 @@ fn cue_card(ui: &mut Ui, p: &Profile, r: Rect) {
     }
 }
 
-/// "Level 10 brings: Regular's teal": the next level with an item of its
-/// own (none past the last).
-pub fn next_reward(level: u32) -> Option<String> {
-    let (at, achievement) = snook_legend_proto::xp::next_milestone(level)?;
-    let item = snook_legend_proto::shop::ITEMS.iter().find(
-        |i| matches!(i.price, snook_legend_proto::shop::Price::Achievement(a) if a == achievement),
-    )?;
-    Some(tw("Level {n} brings: {item}", &[("n", &at), ("item", &item_label(item))]))
-}
-
 /// "50 coins" or "100 coins and Skilled league chalk": what reaching a
 /// league for the first time brings.
 fn league_prize(tier: snook_legend_proto::Tier) -> String {
@@ -2748,224 +2721,164 @@ fn item_label(item: &snook_legend_proto::shop::Item) -> String {
     format!("{} ({kind})", t(item.name))
 }
 
-/// The leagues and the levels, each with what it brings: where the player
-/// stands on both roads and everything still ahead.
-fn journey(ui: &mut Ui, online: &Online, p: &Profile, rules: Rules, area: Rect) {
-    use snook_legend_proto::{Tier, xp};
+/// The road of the leagues: every league on one way up, the highest at the
+/// top, each with where it starts, what reaching it brings and how many
+/// players are in it; the player stands at their own (with the bar to the
+/// next one) and the leagues above are still dark. It opens on the player's
+/// league.
+fn journey(
+    ui: &mut Ui,
+    p: &Profile,
+    rules: Rules,
+    area: Rect,
+    scroll: &mut crate::ui::Scroll,
+    placed: &mut Option<Rules>,
+) {
+    use snook_legend_proto::Tier;
     let player = &p.player;
-    let col_w = (area.w - 24.0) / 2.0;
     let own = p.relation == Relation::Me;
-    let state = |r: Rect, done: bool, here: bool| {
-        let mid = r.y + r.h / 2.0;
-        let c = vec2(r.x + r.w - 16.0, mid);
-        if done {
-            crate::icons::draw(Icon::Check, c, 14.0, WIN);
-        } else if !here {
-            crate::icons::draw(Icon::Lock, c, 12.0, Color::new(MUTED.r, MUTED.g, MUTED.b, 0.8));
-        }
-    };
-
-    // The leagues, the highest at the top.
-    let x = area.x;
-    heading(ui, t("Leagues"), x, area.y + 10.0);
-    let note = t("By rating. Each league pays once.");
-    let (note, size) = ui.fitted(note, 12.0, col_w - 90.0, false);
-    let nw = ui.text_size(&note, size, false).x;
-    ui.text(&note, x + col_w - nw, area.y + 4.0, size, MUTED, false);
-    let tiers: Vec<Tier> = Tier::ALL.into_iter().rev().collect();
-    let top = area.y + 30.0;
-    let row_h = ((area.h - 30.0) / tiers.len() as f32).min(50.0);
-    // The leagues under the rules shown (each league pays once, under
-    // either of the rules).
+    let standing = player.standing(rules);
     let current = player.tier_in(rules);
-    let peak = (*p.peaks.get(rules)).max(player.rating_in(rules));
+    let counts = p.league_players.get(rules);
+    // What it is, in a line over the road.
+    heading(ui, t("The road of the leagues"), area.x, area.y + 10.0);
+    let note = t("Your league is that of the highest rating you ever had: nobody goes back down.");
+    let (note, size) = ui.fitted(note, 12.0, area.w - 230.0, false);
+    let nw = ui.text_size(&note, size, false).x;
+    ui.text(&note, area.x + area.w - nw, area.y + 5.0, size, MUTED, false);
+    let list = Rect::new(area.x, area.y + 32.0, area.w, area.h - 32.0);
+    let tiers: Vec<Tier> = Tier::ALL.into_iter().rev().collect();
+    // The player's league stands taller than the others (it has the way
+    // to the next one).
+    let height = |tier: Tier| if tier == current && !player.guest { 100.0 } else { 70.0 };
+    let mut tops = Vec::with_capacity(tiers.len());
+    let mut content_h = 4.0;
+    for tier in &tiers {
+        tops.push(content_h);
+        content_h += height(*tier);
+    }
+    content_h += 6.0;
+    // The first time (and under other rules): at the player's league.
+    if *placed != Some(rules) {
+        *placed = Some(rules);
+        let k = tiers.iter().position(|t| *t == current).unwrap_or(0);
+        let at = tops[k] - (list.h - height(tiers[k])) / 2.0;
+        scroll.jump_to(at.clamp(0.0, (content_h - list.h).max(0.0)));
+    }
+    let view = ui.scroll_begin(list, scroll, content_h);
+    let w = list.w - if view.scrolls() { 14.0 } else { 0.0 };
+    let width = w.min(820.0);
+    let x = list.x + (w - width) / 2.0;
+    let rail = x + 52.0;
+    let top = view.top();
     for (k, tier) in tiers.iter().enumerate() {
-        let r = Rect::new(x, top + k as f32 * row_h, col_w, row_h - 5.0);
+        let (y, row_h) = (top + tops[k], height(*tier));
+        if !view.visible(y, row_h) {
+            continue;
+        }
         let color = tier_color(*tier);
         let here = *tier == current && !player.guest;
-        let reached = !player.guest && peak >= tier.min_rating();
-        let fade = if reached || here { 1.0 } else { 0.55 };
-        rrect(r, 8.0, Color::new(color.r, color.g, color.b, if here { 0.16 } else { 0.05 }));
-        if here {
-            rrect_lines(r, 8.0, 1.2, Color::new(color.r, color.g, color.b, 0.8));
+        let reached = !player.guest && *tier <= current;
+        let mid = y + row_h / 2.0;
+        // The road: lit up to the player's league, dark above it.
+        let lit = Color::new(GOLD.r, GOLD.g, GOLD.b, 0.75);
+        let dark = Color::new(1.0, 1.0, 1.0, 0.09);
+        if k > 0 {
+            let c = if reached && !here { lit } else { dark };
+            draw_rectangle(rail - 2.0, y, 4.0, row_h / 2.0, c);
         }
-        let mid = r.y + r.h / 2.0;
-        // The league's name with where it starts under it, its prize at the
-        // right (on one line it was cut short).
-        let two = r.h >= 30.0;
-        let name_y = if two { r.y + (r.h - 30.0) / 2.0 + 1.0 } else { text_y(mid, 14.0) };
-        ui.text(
-            t(tier.name()),
-            r.x + 12.0,
-            name_y,
-            14.0,
-            Color::new(color.r, color.g, color.b, fade),
-            true,
-        );
+        if k + 1 < tiers.len() {
+            draw_rectangle(rail - 2.0, mid, 4.0, row_h / 2.0, if reached { lit } else { dark });
+        }
+        // The league's card.
+        let card = Rect::new(rail + 56.0, y + 4.0, x + width - (rail + 56.0), row_h - 8.0);
+        let fade: f32 = if reached { 1.0 } else { 0.5 };
+        let tint = if here {
+            0.17
+        } else if reached {
+            0.07
+        } else {
+            0.03
+        };
+        rrect(card, 10.0, Color::new(color.r, color.g, color.b, tint));
+        if here {
+            rrect_lines(card, 10.0, 1.4, Color::new(color.r, color.g, color.b, 0.85));
+        }
+        // The emblem on the road (grey until it is reached).
+        let size = if here { 92.0 } else { 62.0 };
+        let ec = vec2(rail, mid);
+        draw_circle(ec.x, ec.y, size * 0.36, Color::new(0.07, 0.045, 0.03, 1.0));
+        if here {
+            crate::league_ui::glow(ec, size, *tier, 1.2);
+        }
+        crate::league_art::draw_faded(ec, size, *tier, !reached, if reached { 1.0 } else { 0.85 });
+        // Its name, and at the right who is there.
+        let tx = card.x + 16.0;
+        let right = card.x + card.w - 16.0;
+        let name_color = Color::new(color.r, color.g, color.b, fade.max(0.62));
+        ui.text(t(tier.name()), tx, card.y + 10.0, 18.0, name_color, true);
+        let name_w = ui.text_size(t(tier.name()), 18.0, true).x;
+        if here {
+            let tag = if own {
+                t("You are here").to_string()
+            } else {
+                tw("{name} is here", &[("name", &player.username)])
+            };
+            let (tag, ts) = ui.fitted(&tag.to_uppercase(), 10.5, 200.0, true);
+            let tw_ = ui.text_size(&tag, ts, true).x + 14.0;
+            let pill = Rect::new(tx + name_w + 10.0, card.y + 12.0, tw_, 18.0);
+            if pill.x + pill.w < right - 120.0 {
+                rrect(pill, 9.0, Color::new(color.r, color.g, color.b, 0.9));
+                let ink = Color::new(0.06, 0.04, 0.03, 1.0);
+                ui.text(&tag, pill.x + 7.0, text_y(pill.y + 9.0, ts), ts, ink, true);
+            }
+        }
+        let n = counts.get(tier.index()).copied();
+        let who = match n {
+            Some(0) if *tier == Tier::Legend => t("Nobody has got here yet").to_string(),
+            Some(0) => t("nobody here now").to_string(),
+            Some(1) => t("1 player").to_string(),
+            Some(n) => tw("{n} players", &[("n", &n)]),
+            None => String::new(),
+        };
+        if !who.is_empty() {
+            let empty_top = n == Some(0) && *tier == Tier::Legend;
+            let (who, ws) = ui.fitted(&who, 12.5, (card.w * 0.42).max(120.0), empty_top);
+            let ww = ui.text_size(&who, ws, empty_top).x;
+            let c = if empty_top { GOLD } else { Color::new(MUTED.r, MUTED.g, MUTED.b, 0.9) };
+            if !empty_top {
+                let at = vec2(right - ww - 12.0, card.y + 19.0);
+                crate::icons::draw(Icon::People, at, 13.0, c);
+            }
+            ui.text(&who, right - ww, card.y + 13.0, ws, c, empty_top);
+        }
+        // Where it starts and what reaching it brings.
         let from = if *tier == Tier::Rookie {
             t("where everyone starts").to_string()
         } else {
             tw("from {n}", &[("n", &tier.min_rating())])
         };
         let prize = if tier.prize() > 0 { league_prize(*tier) } else { String::new() };
-        let muted = Color::new(MUTED.r, MUTED.g, MUTED.b, fade);
-        let cream = Color::new(CREAM.r, CREAM.g, CREAM.b, fade);
-        if two {
-            ui.text(&from, r.x + 12.0, name_y + 18.0, 11.0, muted, false);
-            let (prize, size) = ui.fitted(&prize, 12.5, r.w - 150.0, false);
-            let pw = ui.text_size(&prize, size, false).x;
-            ui.text(&prize, r.x + r.w - 34.0 - pw, text_y(mid, size), size, cream, false);
-        } else {
-            let line = if prize.is_empty() { from } else { format!("{from}  ·  {prize}") };
-            let (line, size) = ui.fitted(&line, 12.0, r.w - 170.0, false);
-            let lw = ui.text_size(&line, size, false).x;
-            ui.text(&line, r.x + r.w - 34.0 - lw, text_y(mid, size), size, cream, false);
-        }
-        state(r, reached && tier.prize() > 0, here);
-    }
-
-    // The levels: the bar, what every level pays, and the levels that
-    // bring an item.
-    let x = area.x + col_w + 24.0;
-    let level = player.level.max(1);
-    heading(ui, t("Levels"), x, area.y + 10.0);
-    let note = tw("By playing. Every level pays {n} coins.", &[("n", &xp::LEVEL_COINS)]);
-    let (note, size) = ui.fitted(&note, 12.0, col_w - 90.0, false);
-    let nw = ui.text_size(&note, size, false).x;
-    ui.text(&note, x + col_w - nw, area.y + 4.0, size, MUTED, false);
-    // One ladder, the highest level at the top like the leagues': the
-    // levels that bring an item, and the player's own level in its place
-    // among them (lit, with the way to the next level), not on a card of
-    // its own.
-    #[derive(Clone, Copy)]
-    enum Step {
-        /// A level that brings an item (and its achievement).
-        Milestone(u32, &'static str),
-        /// Where the player is (on a milestone: that milestone).
-        Here(Option<&'static str>),
-    }
-    let mut steps: Vec<Step> = Vec::new();
-    let mut placed = false;
-    for &(at, achievement) in xp::MILESTONES.iter() {
-        if !placed && level <= at {
-            placed = true;
-            if level == at {
-                steps.push(Step::Here(Some(achievement)));
-                continue;
-            }
-            steps.push(Step::Here(None));
-        }
-        steps.push(Step::Milestone(at, achievement));
-    }
-    if !placed {
-        steps.push(Step::Here(None));
-    }
-    steps.reverse();
-    let xp_known = online.xp.filter(|_| own);
-    let item_of = |achievement: &str| {
-        snook_legend_proto::shop::ITEMS
-            .iter()
-            .find(|i| {
-                matches!(i.price, snook_legend_proto::shop::Price::Achievement(a) if a == achievement)
-            })
-            .map(item_label)
-            .unwrap_or_default()
-    };
-    let row_h = ((area.y + area.h - top) / steps.len() as f32).min(50.0);
-    for (k, step) in steps.iter().enumerate() {
-        let r = Rect::new(x, top + k as f32 * row_h, col_w, row_h - 5.0);
-        let mid = r.y + r.h / 2.0;
-        match *step {
-            Step::Here(milestone) => {
-                rrect(r, 8.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.16));
-                rrect_lines(r, 8.0, 1.4, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.85));
-                let with_bar = xp_known.is_some() && r.h >= 34.0;
-                let line_mid = if with_bar { r.y + (r.h - 9.0) / 2.0 } else { mid };
-                let title = tw("Level {n}", &[("n", &level)]);
-                ui.text(&title, r.x + 14.0, text_y(line_mid, 16.0), 16.0, GOLD, true);
-                let title_w = ui.text_size(&title, 16.0, true).x;
-                // What the right side says: the milestone's item (won), or
-                // the way to the next level, or (another's) where they are.
-                let mut tip = None;
-                let what = match (milestone, xp_known) {
-                    (Some(a), Some(xp_now)) => {
-                        tip = Some(xp_line(xp_now, level));
-                        item_of(a)
-                    }
-                    (Some(a), None) => item_of(a),
-                    (None, Some(xp_now)) => xp_line(xp_now, level),
-                    (None, None) => t("Current level").to_string(),
-                };
-                let right = r.x + r.w - if milestone.is_some() { 34.0 } else { 14.0 };
-                let room = right - (r.x + 14.0 + title_w + 16.0);
-                let (what, size) = ui.fitted(&what, 13.0, room, false);
-                let ww = ui.text_size(&what, size, false).x;
-                ui.text(&what, right - ww, text_y(line_mid, size), size, CREAM, false);
-                if milestone.is_some() {
-                    state(Rect::new(r.x, r.y, r.w, line_mid * 2.0 - 2.0 * r.y), true, true);
-                }
-                if let (true, Some(xp_now)) = (with_bar, xp_known) {
-                    let bar = Rect::new(r.x + 14.0, r.y + r.h - 11.0, r.w - 28.0, 4.0);
-                    rrect(bar, 2.0, Color::new(1.0, 1.0, 1.0, 0.1));
-                    let (_, into, span) = xp::progress(xp_now);
-                    let k = if span == 0 { 1.0 } else { into as f32 / span as f32 };
-                    if k > 0.0 {
-                        rrect(Rect::new(bar.x, bar.y, (bar.w * k).max(4.0), bar.h), 2.0, GOLD);
-                    }
-                }
-                if let Some(tip) = tip
-                    && ui.hovering(r)
-                {
-                    ui.tooltip(&tip, r);
-                }
-            }
-            Step::Milestone(at, achievement) => {
-                let done = level >= at;
-                let next = !done && xp::next_milestone(level).is_some_and(|(l, _)| l == at);
-                let fade = if done || next { 1.0 } else { 0.55 };
-                rrect(r, 8.0, Color::new(GOLD.r, GOLD.g, GOLD.b, if next { 0.08 } else { 0.04 }));
-                let label = tw("Level {n}", &[("n", &at)]);
-                ui.text(
-                    &label,
-                    r.x + 12.0,
-                    text_y(mid, 14.0),
-                    14.0,
-                    Color::new(GOLD.r, GOLD.g, GOLD.b, fade),
-                    true,
-                );
-                let mut what = item_of(achievement);
-                if next {
-                    what = format!(
-                        "{what}  ·  {}",
-                        if at - level == 1 {
-                            t("1 level to go").to_string()
-                        } else {
-                            tw("{n} levels to go", &[("n", &(at - level))])
-                        }
-                    );
-                }
-                let (what, size) = ui.fitted(&what, 13.0, r.w - 130.0, false);
-                let ww = ui.text_size(&what, size, false).x;
-                ui.text(
-                    &what,
-                    r.x + r.w - 34.0 - ww,
-                    text_y(mid, size),
-                    size,
-                    Color::new(CREAM.r, CREAM.g, CREAM.b, fade),
-                    false,
-                );
-                state(r, done, false);
-            }
+        let line = if prize.is_empty() { from } else { format!("{from}  ·  {prize}") };
+        let state_w = if reached && tier.prize() > 0 || !reached { 24.0 } else { 0.0 };
+        let (line, ls) = ui.fitted(&line, 13.0, right - tx - state_w, false);
+        let cream = Color::new(CREAM.r, CREAM.g, CREAM.b, 0.9 * fade);
+        ui.text(&line, tx, card.y + 35.0, ls, cream, false);
+        // Reached: a tick; ahead: a lock.
+        let sc = vec2(right - 7.0, card.y + 42.0);
+        if here {
+            // The way to the next league.
+            let bar = Rect::new(tx, card.y + card.h - 24.0, right - tx, 8.0);
+            crate::league_ui::bar(bar, crate::league_ui::progress(&standing), *tier);
+            let to = crate::league_ui::to_next(&standing);
+            let (to, ts) = ui.fitted(&to, 11.5, bar.w, false);
+            let tw_ = ui.text_size(&to, ts, false).x;
+            ui.text(&to, right - tw_, bar.y - 15.0, ts, MUTED, false);
+        } else if reached && tier.prize() > 0 {
+            crate::icons::draw(Icon::Check, sc, 15.0, WIN);
+        } else if !reached {
+            crate::icons::draw(Icon::Lock, sc, 13.0, Color::new(MUTED.r, MUTED.g, MUTED.b, 0.7));
         }
     }
-}
-
-/// The way to the next level ("120 XP to level 8"), or the top reached.
-fn xp_line(xp_now: i64, level: u32) -> String {
-    let (_, into, span) = snook_legend_proto::xp::progress(xp_now);
-    if span == 0 {
-        t("The top level.").to_string()
-    } else {
-        tw("{n} XP to level {next}", &[("n", &(span - into)), ("next", &(level + 1))])
-    }
+    ui.scroll_end(view, scroll);
 }

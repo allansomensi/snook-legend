@@ -231,7 +231,7 @@ fn how_item(i: &Item, online: &Online) -> String {
         Price::Earned => earned_hint(i.code).to_string(),
         Price::Achievement(a) => {
             match snook_legend_proto::ACHIEVEMENTS.iter().find(|x| x.code == a) {
-                Some(x) if x.secret && !online.has_achievement(a) => {
+                Some(x) if x.hidden() && !online.has_achievement(a) => {
                     t("A secret achievement").to_string()
                 }
                 Some(x) => tw(
@@ -646,9 +646,9 @@ impl CollectionScreen {
                 Entry::Item(Item { price: Price::Achievement(a), .. }) => {
                     !had && snook_legend_proto::ACHIEVEMENTS
                         .iter()
-                        .any(|x| x.code == *a && x.secret)
+                        .any(|x| x.code == *a && x.hidden())
                 }
-                Entry::Reaction(r) => !had && r.achievement().is_some_and(|a| a.secret),
+                Entry::Reaction(r) => !had && r.achievement().is_some_and(|a| a.hidden()),
                 _ => false,
             };
             let name = if secret { "???" } else { e.name() };

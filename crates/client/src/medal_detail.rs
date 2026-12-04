@@ -116,7 +116,7 @@ pub fn draw(ui: &mut Ui, detail: &mut Option<Detail>, p: &Profile, fresh: bool) 
 /// measured by a number).
 fn progress(p: &Profile, a: &Achievement) -> Option<(i64, i64)> {
     use snook_legend_proto::Stat;
-    if a.secret || a.stat.is_event() || a.stat == Stat::Awarded || a.goal <= 1 {
+    if a.hidden() || a.stat.is_event() || a.stat == Stat::Awarded || a.goal <= 1 {
         return None;
     }
     Some((p.stats.get(a.stat).clamp(0, a.goal), a.goal))
@@ -142,7 +142,7 @@ const CAPTION: f32 = 22.0;
 
 /// The achievement card's height.
 fn achievement_height(ui: &Ui, p: &Profile, a: &Achievement, inner: f32) -> f32 {
-    let hidden = a.secret && unlocked_at(p, a).is_none();
+    let hidden = a.hidden() && unlocked_at(p, a).is_none();
     let desc = if hidden {
         t("A secret achievement: play to find it.").to_string()
     } else {
@@ -188,7 +188,7 @@ fn draw_achievement(
     inner: f32,
 ) -> Option<Detail> {
     let at = unlocked_at(p, a);
-    let hidden = a.secret && at.is_none();
+    let hidden = a.hidden() && at.is_none();
     let metal = medal_color(a.level);
     let cx = r.x + r.w / 2.0;
     let x = r.x + PAD;
@@ -352,7 +352,7 @@ fn source(r: &Reaction, have: bool) -> Option<(usize, &'static Achievement)> {
     let code = r.unlock?;
     let k = ACHIEVEMENTS.iter().position(|a| a.code == code)?;
     let a = &ACHIEVEMENTS[k];
-    (!a.secret || have).then_some((k, a))
+    (!a.hidden() || have).then_some((k, a))
 }
 
 /// How rare a reaction is (the shop's colours).

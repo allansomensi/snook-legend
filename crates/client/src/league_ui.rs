@@ -24,9 +24,10 @@ pub fn to_next(s: &Standing) -> String {
     }
 }
 
-/// The league and the way to the next: "Amateur II · 38 to Skilled I".
-pub fn line(s: &Standing) -> String {
-    format!("{} · {}", t(s.tier().name()), to_next(s))
+/// How full a player's bar is, 0..=1: the way from their league to the next,
+/// or, while their games are provisional, how many of those are played.
+pub fn progress(s: &Standing) -> f32 {
+    if s.provisional() { s.games as f32 / Tier::PROVISIONAL_GAMES as f32 } else { s.progress() }
 }
 
 /// The bar of a league: `k` (0..=1) of the way from `tier` to the next,
@@ -149,14 +150,14 @@ pub fn climb_strip(ui: &Ui, r: Rect, c: &Climbed, age: f32) {
         let turn = 0.55;
         if k < turn {
             let e = ease_out(k / turn);
-            (was, c.before.progress() + (1.0 - c.before.progress()) * e, None)
+            (was, progress(&c.before) + (1.0 - progress(&c.before)) * e, None)
         } else {
             let e = ease_out((k - turn) / (1.0 - turn));
-            (now, c.after.progress() * e, Some((k - turn) * (CLIMB_SECS - 0.25)))
+            (now, progress(&c.after) * e, Some((k - turn) * (CLIMB_SECS - 0.25)))
         }
     } else {
         let e = ease_out(k);
-        (now, c.before.progress() + (c.after.progress() - c.before.progress()) * e, None)
+        (now, progress(&c.before) + (progress(&c.after) - progress(&c.before)) * e, None)
     };
     let color = tier_color(tier);
     // The emblem, landing with a bounce in a new league.

@@ -174,6 +174,13 @@ pub const GOLDEN_BREAK: &str = "golden_break";
 pub const RUBY: u8 = 4;
 
 impl Achievement {
+    /// Kept dark until it is won: the secrets, and the levels that bring
+    /// an item (what a level brings, and how many there are, is for the
+    /// player to find out).
+    pub fn hidden(&self) -> bool {
+        self.secret || crate::xp::MILESTONES.iter().any(|(_, code)| *code == self.code)
+    }
+
     /// The rules it can only be won under (None: either). Only the
     /// Brazilian rules end a game with the 8 alone on the break: the
     /// official ones spot it again.

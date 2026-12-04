@@ -3664,13 +3664,11 @@ impl Online {
             config.set_rules(self.rules.other());
             self.rules = config.rules();
         }
-        let title_end = pill_r.x + pill_r.w;
         // The ping, when asked for, beside the count.
         let ping = match self.rtt.filter(|_| config.show_ping) {
             Some(rtt) => tw("ping {ms} ms", &[("ms", &rtt.as_millis())]),
             None => String::new(),
         };
-        let online_w = presence_width(ui, self.players.len(), 14.0, &ping);
         let mut right = header.x + header.w - 10.0;
         if !self.lan {
             // (Signing out is seldom wanted: it is in the account's dialog,
@@ -3705,7 +3703,6 @@ impl Online {
             ui.text(&coins, coins_r.x + 32.0, coins_r.y + 10.0, 15.0, CREAM, true);
         }
         // (Who the player is, with their league: the hero of the left panel.)
-        let _ = title_end;
         // How many are here: a green "live" dot, a person and the number.
         self.draw_presence(ui, right - 16.0, header.y + 28.0, 14.0, &ping, 0.0, MUTED);
 
@@ -4925,7 +4922,7 @@ impl Online {
             // The way to the next league.
             let bar_y = card.y + pad + id_h - if short { 7.0 } else { 22.0 };
             let bar = Rect::new(text_x, bar_y, right - text_x, if short { 6.0 } else { 8.0 });
-            crate::league_ui::bar(bar, standing.progress(), tier);
+            crate::league_ui::bar(bar, crate::league_ui::progress(&standing), tier);
             if !short {
                 let to = crate::league_ui::to_next(&standing);
                 let (to, size) = fit_text(ui, &to, 12.0, bar.w, false);
@@ -5131,11 +5128,10 @@ impl Online {
                 // Looking for a game: a gold edge.
                 rrect(Rect::new(r.x + 1.0, r.y + 6.0, 3.0, r.h - 12.0), 1.5, GOLD);
             }
-            // The picture, in a ring of what they are doing, with their
-            // league's emblem on its corner.
+            // The picture, with their level on its corner.
             let pic_r = ((r.h - 10.0) / 2.0).min(20.0);
             let pic = vec2(r.x + 10.0 + pic_r, r.y + r.h / 2.0);
-            let nx = portrait(p, pic, pic_r) + 10.0;
+            let nx = portrait(ui, p, pic, pic_r) + 10.0;
             let right = corr.map_or(if staff_x { x_r.x } else { button.x }, |c| c.x);
             let name_w = right - 12.0 - nx;
             ui.player_name_quiet(p, nx, r.y + 5.0, 15.0, name_w);
@@ -5409,9 +5405,8 @@ impl Online {
             px += crate::rulesui::tag(ui, table.rules, px, r.y + 33.5, 12.0) + 10.0;
             let tier = table.host.tier_in(table.rules);
             let name = t(tier.name());
-            if px + 26.0 + ui.text_size(name, 12.0, false).x < text_right - lock_w {
-                crate::league_art::draw(vec2(px + 9.0, r.y + 33.0), 22.0, tier);
-                ui.text(name, px + 22.0, r.y + 26.0, 12.0, MUTED, false);
+            if px + ui.text_size(name, 12.0, false).x < text_right - lock_w {
+                ui.text(name, px, r.y + 26.0, 12.0, MUTED, false);
             }
             if table.private && !joining {
                 let c = vec2(text_right - 8.0, r.y + r.h / 2.0);
@@ -6006,17 +6001,7 @@ impl Online {
                         let grey = Color::new(0.4, 0.4, 0.4, 1.0);
                         draw_circle(r.x + 14.0, r.y + r.h / 2.0, 4.5, grey);
                     }
-                    // The league's emblem: a column of its own before the buttons.
-                    let size = (r.h - 4.0).min(40.0);
-                    let ec = vec2(dm_r.x - 8.0 - size * 0.42, r.y + r.h / 2.0);
-                    crate::league_art::draw_faded(
-                        ec,
-                        size,
-                        f.player.tier(),
-                        false,
-                        if f.online { 1.0 } else { 0.55 },
-                    );
-                    let name_w = dm_r.x - 12.0 - (size * 0.84).round() - 6.0 - (r.x + 28.0);
+                    let name_w = dm_r.x - 12.0 - (r.x + 28.0);
                     ui.player_name_quiet(&f.player, r.x + 28.0, r.y + 5.0, 15.0, name_w);
                     // What they are doing, in detail ("Playing against Ana").
                     let sub = if f.online {
@@ -6465,22 +6450,30 @@ fn header_chip(ui: &mut Ui, r: Rect, active: bool) -> bool {
     hover
 }
 
-/// A player's picture in a list, `r` its radius: a ring in the colour of
-/// what they are doing, and their league's emblem on its lower corner (it
-/// belongs to them as a badge does). Returns where it ends at the right.
-pub(crate) fn portrait(p: &PlayerInfo, c: Vec2, r: f32) -> f32 {
-    crate::avatars::draw(&p.avatar, c, r - 2.0);
-    let ring = status_color(p);
-    crate::paint::draw_circle_lines(c.x, c.y, r, 2.0, ring);
-    if p.guest {
+/// A player's picture in a list, `r` its radius, with their level on its
+/// lower corner (as on the main menu's card; what they are doing is
+/// written under their name). Returns where it ends at the right.
+pub(crate) fn portrait(ui: &Ui, p: &PlayerInfo, c: Vec2, r: f32) -> f32 {
+    crate::avatars::draw(&p.avatar, c, r);
+    if p.guest || p.level == 0 {
         return c.x + r;
     }
-    let size = (r * 1.5).round();
-    let at = c + vec2(r * 0.74, r * 0.62);
-    // (A dark disc under it parts it from the picture.)
-    draw_circle(at.x, at.y + size * 0.02, size * 0.36, Color::new(0.07, 0.045, 0.03, 1.0));
-    crate::league_art::draw(at, size, p.tier());
-    at.x + size * 0.36
+    let at = c + vec2(r * 0.74, r * 0.7);
+    let br = (r * 0.46).max(8.0);
+    draw_circle(at.x, at.y, br + 1.5, Color::new(0.07, 0.045, 0.03, 1.0));
+    draw_circle(at.x, at.y, br, GOLD);
+    let n = p.level.to_string();
+    let size = if p.level >= 100 {
+        br * 0.95
+    } else if p.level >= 10 {
+        br * 1.15
+    } else {
+        br * 1.35
+    };
+    let w = ui.text_size(&n, size, true).x;
+    let ink = Color::new(0.1, 0.06, 0.02, 1.0);
+    ui.text(&n, at.x - w / 2.0, at.y - size / 2.0 - 1.0, size, ink, true);
+    at.x + br
 }
 
 /// A list row's card. Rows that open something get lighter under the

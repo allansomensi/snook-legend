@@ -1603,7 +1603,7 @@ impl ShopScreen {
                 let (title, desc) = achievement_of(a).unwrap_or((a, ""));
                 // A secret stays one until it is won.
                 let secret =
-                    snook_legend_proto::ACHIEVEMENTS.iter().any(|x| x.code == a && x.secret)
+                    snook_legend_proto::ACHIEVEMENTS.iter().any(|x| x.code == a && x.hidden())
                         && !online.has_achievement(a);
                 let (title, desc) =
                     if secret { ("???", t("A secret achievement")) } else { (title, desc) };

@@ -83,11 +83,6 @@ impl Online {
         }
     }
 
-    /// A ceremony is on the screen (what is under it waits).
-    pub fn league_up_open(&self) -> bool {
-        self.league_up.as_ref().is_some_and(|up| up.age > 0.0)
-    }
-
     /// Development aid (screenshots, `SNOOK_LEGEND_LEAGUE_UP=<code>[@secs]`):
     /// the ceremony of a league, held at a moment.
     pub fn dev_league_up(&mut self, spec: &str) {

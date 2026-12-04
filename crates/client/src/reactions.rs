@@ -48,7 +48,7 @@ pub fn how(r: &snook_legend_proto::Reaction, have: bool) -> String {
     }
     match r.unlock.and_then(|a| snook_legend_proto::ACHIEVEMENTS.iter().find(|x| x.code == a)) {
         // A secret stays one until it is won.
-        Some(a) if a.secret && !have => t("A secret achievement").to_string(),
+        Some(a) if a.hidden() && !have => t("A secret achievement").to_string(),
         Some(a) => tw(
             "{title}: {how}",
             &[("title", &t(a.title)), ("how", &crate::profile::achievement_text(a))],

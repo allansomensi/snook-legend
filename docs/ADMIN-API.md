@@ -415,6 +415,46 @@ it was last seen with, and gains the others as it signs in with them.
 (`[{platform, channel, version, arch, first_seen, last_seen, sign_ins}]`,
 the latest first; empty before any).
 
+`GET /admin/api/analytics/active?days=7&limit=50` — staff (0.14.4). The
+most active players of the last `days` days: the accounts (not deleted)
+that finished a game against another player or signed in during them, the
+most games first:
+
+```json
+{"days": 7, "since": …, "hours_days": 7, "total": 212,
+ "players": [{"username": "ana", "country": "BR", "role": "player",
+   "online": true, "games": 96, "rated_games": 71, "wins": 58,
+   "days_active": 7, "hours_online": 31, "last_game_at": …, "last_seen": …,
+   "platforms": ["windows", "android"]}]}
+```
+
+Query: `days` (1 to 90; 7 when not given: the portal asks for 7, 30 and 90)
+and `limit` (1 to 200 players; 50 when not given). The period is whole days
+in UTC, today included: `since` is the first second of the first. `total`
+counts every account active in it, however many are listed. The order: the
+most `games`, then the most `days_active`, then the most `hours_online`
+(when given), then seen last. What each number is:
+
+- `games`: games of one player against one (casual, rated, a tournament's
+  and by correspondence) that ended in the period, for both players of
+  each. Doubles, games against the computer and against the clock are not
+  counted. `rated_games` and `wins` are among them; `last_game_at` is when
+  the last ended (`null`: none).
+- `days_active`: days of the period on which the account signed in to the
+  game (once or more; the days are kept for 400).
+- `hours_online`: hours of the clock (UTC) in which the account was online
+  at one of the server's looks, one a minute. An hour counts once however
+  long they stayed in it, so it is not time played: an hour and a half
+  across two hours is 2, and five minutes are 1. Who was online in which
+  hour is kept for `hours_days` days (7), so the field is only there when
+  `days` is at most that; over a longer period it is left out, for
+  everybody.
+- `platforms`: those of the games (0.14.0 on, which say what they run on)
+  that signed in during the period, Windows first; a platform played on
+  only before it is not there (see `/admin/api/analytics/platforms/players`
+  for all of an account's).
+- `last_seen` is the account's latest, whatever the period; `online`, now.
+
 `GET /admin/api/analytics/vip` — administrators.
 
 ```json

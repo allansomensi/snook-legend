@@ -716,6 +716,134 @@ async fn the_portal_counts_players_by_platform_and_channel() {
     ana.send(ClientMsg::Logout).await;
 }
 
+/// The staff's portal lists the most active players of the last days
+/// (0.14.4): their games, the days they signed in, the hours they were
+/// online (only over a period those are kept for) and what they play on.
+#[tokio::test]
+async fn the_portal_lists_the_most_active_players() {
+    use snook_legend_core::GameOverReason;
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    use snook_legend_server::store::{MatchRecord, day_of};
+    let s = start().await;
+    let moderator = token(&s.host, "mod").await;
+    let ana = user(&s.server, "ana", Role::Player).await;
+    let bia = user(&s.server, "bia", Role::Player).await;
+    user(&s.server, "cid", Role::Player).await;
+    let t = now();
+    // Ana beat Bia twice today (one rated) and lost to her forty days ago.
+    for (winner, rated, ended_at) in [(0, true, t), (0, false, t), (1, true, t - 40 * 86_400)] {
+        let m = MatchRecord {
+            players: [ana, bia],
+            winner,
+            reason: GameOverReason::PocketedEight,
+            rated,
+            rules: Rules::Brazilian,
+            delta: [0, 0],
+            ratings_after: [1200, 1200],
+            shots: 20,
+            tournament: None,
+            eight_win: true,
+            runout: false,
+            shutout: false,
+            break_win: false,
+            ended_at,
+            replay: None,
+            stats: Default::default(),
+            abandoned: None,
+            room: None,
+            counts: true,
+        };
+        s.server.store.record_match(&m).await.unwrap().expect("stored");
+    }
+    // Ana is online, on her phone: signing in marks the day, and the
+    // server sees her when it looks. Bia signed in on two other days.
+    let _ana = {
+        let (ws, _) = connect_async(&s.url).await.unwrap();
+        let mut c = Client { ws };
+        c.send(ClientMsg::Hello {
+            version: PROTOCOL_VERSION,
+            rules: Rules::Brazilian,
+            client: ClientInfo {
+                platform: Platform::Android,
+                channel: Channel::GooglePlay,
+                version: "0.14.4".into(),
+                arch: "aarch64".into(),
+            },
+        })
+        .await;
+        c.send(ClientMsg::Login { username: "ana".into(), password: PASSWORD.into() }).await;
+        c.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
+        c
+    };
+    snook_legend_server::metrics::sample(&s.server, t).await;
+    for day in [day_of(t), day_of(t) - 20] {
+        s.server.store.mark_active(bia, day).await.unwrap();
+    }
+
+    let list = "/admin/api/analytics/active";
+    let (code, _) = request(&s.host, "GET", list, "", "").await;
+    assert_eq!(code, 401, "staff only");
+    // The last 7 days when nothing is said, for moderators too.
+    let (code, v) = request(&s.host, "GET", list, &moderator, "").await;
+    assert_eq!(code, 200, "{v}");
+    assert_eq!(
+        (v["days"].clone(), v["since"].clone(), v["hours_days"].clone(), v["total"].clone()),
+        (json!(7), json!((day_of(t) - 6) * 86_400), json!(7), json!(2)),
+        "{v}"
+    );
+    let names = |v: &Value| -> Vec<String> {
+        v["players"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| p["username"].as_str().unwrap().to_string())
+            .collect()
+    };
+    // Cid did nothing, and signing in to the portal (the moderator) is no
+    // day in the game. Ana and Bia played the same games and signed in on
+    // as many days, and Ana was seen online.
+    assert_eq!(names(&v), ["ana", "bia"], "{v}");
+    let ana = &v["players"][0];
+    assert_eq!(
+        *ana,
+        json!({
+            "username": "ana", "country": "BR", "role": "player", "online": true,
+            "games": 2, "rated_games": 1, "wins": 2, "days_active": 1, "hours_online": 1,
+            "last_game_at": t, "last_seen": ana["last_seen"], "platforms": ["android"],
+        })
+    );
+    assert!(ana["last_seen"].as_i64() > Some(0));
+    let bia = &v["players"][1];
+    assert_eq!(
+        (bia["games"].clone(), bia["wins"].clone(), bia["days_active"].clone()),
+        (json!(2), json!(0), json!(1))
+    );
+    assert_eq!((bia["online"].clone(), bia["hours_online"].clone()), (json!(false), json!(0)));
+    assert_eq!(bia["platforms"], json!([]));
+    // A longer period: the earlier days, and nobody's hours, which are
+    // kept for a week.
+    let (code, v) = request(&s.host, "GET", &format!("{list}?days=30"), &moderator, "").await;
+    assert_eq!(code, 200, "{v}");
+    assert_eq!((v["days"].clone(), v["hours_days"].clone()), (json!(30), json!(7)));
+    assert_eq!(names(&v), ["bia", "ana"], "the same games, a day more: {v}");
+    assert_eq!(v["players"][0]["days_active"], 2);
+    assert!(v["players"].as_array().unwrap().iter().all(|p| p.get("hours_online").is_none()));
+    // The longest, 90 days, whatever is asked for; and only so many.
+    let (code, v) =
+        request(&s.host, "GET", &format!("{list}?days=5000&limit=1"), &moderator, "").await;
+    assert_eq!(code, 200, "{v}");
+    assert_eq!((v["days"].clone(), v["total"].clone()), (json!(90), json!(2)));
+    assert_eq!(names(&v), ["bia"]);
+    assert_eq!(
+        (v["players"][0]["games"].clone(), v["players"][0]["wins"].clone()),
+        (json!(3), json!(1))
+    );
+    let (code, v) =
+        request(&s.host, "GET", &format!("{list}?days=0&limit=0"), &moderator, "").await;
+    assert_eq!((code, v["days"].clone()), (200, json!(1)), "{v}");
+    assert_eq!(names(&v).len(), 1);
+}
+
 /// The staff's portal lists who plays where (0.14.4): every platform and
 /// way of installing an account has signed in with, not only the last, who
 /// plays in more than one place, and the totals; a player's page has all of

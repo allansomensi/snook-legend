@@ -225,6 +225,10 @@ async fn main() {
                 ids.iter().cycle().skip(h as usize % ids.len()).take(n).copied().collect();
             let players = n as u32 + (h % 4) as u32;
             store.sample_online(h, &users, players, players / 2).await.unwrap();
+            // Online that hour, so signed in that day (the most active).
+            for &user in &users {
+                store.mark_active(user, h.div_euclid(24)).await.unwrap();
+            }
         }
     }
     // Reports waiting for the staff.

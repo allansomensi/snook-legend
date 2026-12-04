@@ -6,7 +6,7 @@
 
 use snook_legend_proto::Rules;
 
-use super::{HourRow, Store, StoreResult};
+use super::{HourRow, Store, StoreResult, day_of, hour_of};
 
 /// A setting changed from the portal.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
@@ -347,6 +347,74 @@ impl ClientTotals {
         }
         totals.combinations.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
         totals
+    }
+}
+
+/// An account in the staff's list of the most active players over a period
+/// of whole days (UTC): what it did in it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ActivePlayer {
+    pub user_id: i64,
+    pub username: String,
+    pub country: String,
+    pub role: snook_legend_proto::Role,
+    /// Games against another player (one against one: casual, rated, a
+    /// tournament's, by correspondence) that ended in the period; those of
+    /// them that were rated; those of them the account won.
+    pub games: i64,
+    pub rated_games: i64,
+    pub wins: i64,
+    /// Days of the period on which the account signed in.
+    pub days_active: i64,
+    /// Hours of the clock, in the period, in which the account was online
+    /// when the server looked (it looks every minute). Zero when the period
+    /// starts before what is kept of them (see [`ActivePeriod::first_hour`]).
+    pub hours_online: i64,
+    /// When the last of those games ended.
+    pub last_game_at: Option<i64>,
+    /// When the account was last seen (ever, not only in the period).
+    pub last_seen: i64,
+    /// The platforms ([`snook_legend_proto::Platform::code`], in the
+    /// alphabet's order) of the games that signed in during the period.
+    pub platforms: Vec<String>,
+}
+
+impl ActivePlayer {
+    /// The order of the list: the most games first, then the most days,
+    /// then the most hours, then seen last (the database's order).
+    pub(super) fn order(&self) -> impl Ord + use<> {
+        use std::cmp::Reverse;
+        (
+            Reverse(self.games),
+            Reverse(self.days_active),
+            Reverse(self.hours_online),
+            Reverse(self.last_seen),
+            self.user_id,
+        )
+    }
+}
+
+/// The period of the staff's list of the most active players: from a
+/// moment on (the first second of a day, UTC).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ActivePeriod {
+    /// Games that ended, and games that signed in, from this second on.
+    pub since: i64,
+    /// Days from this one on ([`day_of`]).
+    pub first_day: i64,
+    /// Hours online from this one on ([`hour_of`]); `None` when the period
+    /// starts before what is kept of who was online (nobody's are counted).
+    pub first_hour: Option<i64>,
+}
+
+impl ActivePeriod {
+    /// The last `days` days (UTC) up to the one of `now`, today included;
+    /// with the hours online only when all of the period's are still kept
+    /// (`hours_kept` days of them are).
+    pub fn last_days(now: i64, days: i64, hours_kept: i64) -> ActivePeriod {
+        let first_day = day_of(now) - (days.max(1) - 1);
+        let since = first_day * 86_400;
+        ActivePeriod { since, first_day, first_hour: (days <= hours_kept).then(|| hour_of(since)) }
     }
 }
 
@@ -694,6 +762,16 @@ impl Store {
     /// platforms together.
     pub async fn client_totals(&self) -> StoreResult<ClientTotals> {
         dispatch!(self, s => s.client_totals())
+    }
+    /// The accounts (not deleted) that finished a game or signed in during
+    /// a period, the most active first (`limit` of them), and how many
+    /// there are.
+    pub async fn active_players(
+        &self,
+        period: ActivePeriod,
+        limit: u32,
+    ) -> StoreResult<(Vec<ActivePlayer>, i64)> {
+        dispatch!(self, s => s.active_players(period, limit))
     }
     /// Who was online hour by hour since hour `from`, oldest first.
     pub async fn hour_samples(&self, from: i64) -> StoreResult<Vec<HourRow>> {

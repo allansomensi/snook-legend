@@ -680,6 +680,7 @@ async fn memory_store() {
     account_security(&Store::memory()).await;
     clients(&Store::memory()).await;
     addresses_and_countries(&Store::memory()).await;
+    most_active(&Store::memory()).await;
 }
 
 #[tokio::test]
@@ -709,6 +710,193 @@ async fn postgres_store() {
     account_security(&Store::postgres(&url, 3).await.unwrap()).await;
     clients(&Store::postgres(&url, 3).await.unwrap()).await;
     addresses_and_countries(&Store::postgres(&url, 3).await.unwrap()).await;
+    most_active(&Store::postgres(&url, 3).await.unwrap()).await;
+}
+
+/// The staff's list of the most active players of a period (0.14.4): the
+/// games each account finished in it (those rated, those won, the last),
+/// the days it signed in, the hours it was online when they are still kept,
+/// the platforms it signed in with, the most games first. In a week far
+/// from everything else these tests keep (the days 60 000 to 60 006).
+async fn most_active(store: &Store) {
+    use snook_legend_proto::{Channel, ClientInfo, Platform};
+    use snook_legend_server::store::{ActivePeriod, ActivePlayer, hour_of};
+    const DAY: i64 = 60_000;
+    // `hour` o'clock on the week's day `day` (0 to 6; before 0: earlier).
+    let at = |day: i64, hour: i64| (DAY + day) * 86_400 + hour * 3_600;
+    let now = at(6, 12);
+    // The periods: whole days up to today, and the hours only when kept.
+    let week = ActivePeriod::last_days(now, 7, 7);
+    assert_eq!(week, ActivePeriod { since: at(0, 0), first_day: DAY, first_hour: Some(DAY * 24) });
+    let month = ActivePeriod::last_days(now, 30, 7);
+    assert_eq!(month, ActivePeriod { since: at(-23, 0), first_day: DAY - 23, first_hour: None });
+    let today = ActivePeriod::last_days(now, 1, 7);
+    assert_eq!((today.since, today.first_hour), (at(6, 0), Some(hour_of(at(6, 0)))));
+    assert_eq!(store.active_players(week, 50).await.unwrap(), (vec![], 0), "nobody yet");
+
+    let mut ids = Vec::new();
+    for name in ["act_a", "act_b", "act_c", "act_d", "act_e", "act_f", "act_g"] {
+        ids.push(store.create_user(&new_user(name)).await.unwrap().unwrap().id);
+    }
+    let [a, b, c, d, e, f, g] = ids[..] else { unreachable!() };
+    store.set_role(b, Role::Moderator).await.unwrap();
+    // The games: (seat 0, seat 1, the winner's seat, rated, when it ended).
+    for (p0, p1, winner, rated, ended_at) in [
+        (a, g, 0, true, at(-10, 20)),
+        (a, b, 0, true, at(0, 10)),
+        (a, b, 1, false, at(2, 21)),
+        (e, c, 1, false, at(3, 9)),
+        (b, a, 1, false, at(5, 22)),
+        (a, c, 1, true, at(6, 9)),
+    ] {
+        let m = MatchRecord {
+            players: [p0, p1],
+            winner,
+            reason: GameOverReason::PocketedEight,
+            rated,
+            rules: Rules::Brazilian,
+            delta: [0, 0],
+            ratings_after: [1200, 1200],
+            shots: 20,
+            tournament: None,
+            eight_win: true,
+            runout: false,
+            shutout: false,
+            break_win: false,
+            ended_at,
+            replay: None,
+            stats: Default::default(),
+            abandoned: None,
+            room: None,
+            counts: true,
+        };
+        store.record_match(&m).await.unwrap().expect("stored");
+    }
+    // The days they signed in (twice on one is one day).
+    for (id, days) in [
+        (a, &[-10, 0, 0, 2, 5, 6][..]),
+        (b, &[0, 1, 2, 5]),
+        (c, &[3, 6]),
+        (d, &[0, 1, 2, 3, 4]),
+        (e, &[3]),
+        (g, &[-10]),
+    ] {
+        for day in days {
+            store.mark_active(id, DAY + day).await.unwrap();
+        }
+    }
+    // Who was online when the server looked (twice in an hour is one hour).
+    for (hour, online) in [
+        (at(-1, 23), &[a, d][..]),
+        (at(0, 10), &[a, b]),
+        (at(0, 10), &[a]),
+        (at(0, 11), &[a]),
+        (at(1, 14), &[d]),
+        (at(1, 15), &[d]),
+        (at(1, 16), &[d]),
+        (at(1, 17), &[d]),
+        (at(6, 9), &[a]),
+    ] {
+        store.sample_online(hour_of(hour), online, online.len() as u32, 0).await.unwrap();
+    }
+    // What their games run on, and when each signed in last.
+    let game = |platform, channel| ClientInfo {
+        platform,
+        channel,
+        version: "0.14.4".into(),
+        arch: "x86_64".into(),
+    };
+    for (id, platform, channel, when) in [
+        (a, Platform::Windows, Channel::Msi, at(0, 10)),
+        (a, Platform::Android, Channel::GooglePlay, at(6, 9)),
+        (b, Platform::Linux, Channel::Flatpak, at(-10, 8)),
+        (d, Platform::Macos, Channel::Archive, at(2, 0)),
+        (d, Platform::Windows, Channel::Archive, at(3, 0)),
+        (d, Platform::Windows, Channel::Msi, at(4, 0)),
+    ] {
+        store.record_client(id, &game(platform, channel), when).await.unwrap();
+    }
+    // When each was last seen.
+    for (id, when) in [(a, at(6, 9)), (b, at(5, 22)), (c, at(6, 10)), (d, at(4, 1))] {
+        store.touch(id, when).await.unwrap();
+    }
+    store.delete_account(e, at(6, 0)).await.unwrap();
+
+    // (name, games, rated, wins, days, hours, the last game, platforms)
+    type Line = (String, i64, i64, i64, i64, i64, Option<i64>, Vec<String>);
+    let lines = |list: Vec<ActivePlayer>| -> Vec<Line> {
+        list.into_iter()
+            .map(|p| {
+                (
+                    p.username,
+                    p.games,
+                    p.rated_games,
+                    p.wins,
+                    p.days_active,
+                    p.hours_online,
+                    p.last_game_at,
+                    p.platforms,
+                )
+            })
+            .collect()
+    };
+    let line = |name: &str, n: [i64; 5], last: Option<i64>, platforms: &[&str]| -> Line {
+        let platforms = platforms.iter().map(|p| p.to_string()).collect();
+        (name.into(), n[0], n[1], n[2], n[3], n[4], last, platforms)
+    };
+    // The week: the most games first, then the most days. `d` only signed
+    // in; `e` is deleted (its game still counts for `c`); `f` did nothing
+    // and `g` played before it.
+    let (list, total) = store.active_players(week, 50).await.unwrap();
+    assert_eq!(total, 4);
+    let first = &list[0];
+    assert_eq!(
+        (first.user_id, first.country.as_str(), first.role, first.last_seen),
+        (a, "BR", Role::Player, at(6, 9))
+    );
+    assert_eq!(list[1].role, Role::Moderator);
+    assert_eq!(
+        lines(list),
+        vec![
+            line("act_a", [4, 2, 2, 4, 3], Some(at(6, 9)), &["android", "windows"]),
+            line("act_b", [3, 1, 1, 4, 1], Some(at(5, 22)), &[]),
+            line("act_c", [2, 1, 2, 2, 0], Some(at(6, 9)), &[]),
+            line("act_d", [0, 0, 0, 5, 4], None, &["macos", "windows"]),
+        ]
+    );
+    // Only so many, of all of them.
+    let (list, total) = store.active_players(week, 2).await.unwrap();
+    assert_eq!(total, 4);
+    assert_eq!(list.iter().map(|p| p.username.as_str()).collect::<Vec<_>>(), ["act_a", "act_b"]);
+    // The month: the earlier game and days too, and nobody's hours (they
+    // are not kept that long).
+    let (list, total) = store.active_players(month, 50).await.unwrap();
+    assert_eq!(total, 5);
+    assert_eq!(
+        lines(list),
+        vec![
+            line("act_a", [5, 3, 3, 5, 0], Some(at(6, 9)), &["android", "windows"]),
+            line("act_b", [3, 1, 1, 4, 0], Some(at(5, 22)), &["linux"]),
+            line("act_c", [2, 1, 2, 2, 0], Some(at(6, 9)), &[]),
+            line("act_g", [1, 1, 0, 1, 0], Some(at(-10, 20)), &[]),
+            line("act_d", [0, 0, 0, 5, 0], None, &["macos", "windows"]),
+        ]
+    );
+    // Today: a game and a day each; `a` was seen online, so comes first
+    // (though `c` was seen last).
+    let (list, total) = store.active_players(today, 50).await.unwrap();
+    assert_eq!(total, 2);
+    assert_eq!(
+        lines(list),
+        vec![
+            line("act_a", [1, 1, 0, 1, 1], Some(at(6, 9)), &["android"]),
+            line("act_c", [1, 1, 1, 1, 0], Some(at(6, 9)), &[]),
+        ]
+    );
+    // And a week in which nothing happened.
+    let later = ActivePeriod::last_days(at(40, 0), 7, 7);
+    assert_eq!(store.active_players(later, 50).await.unwrap(), (vec![], 0));
+    let _ = f;
 }
 
 /// The address an account was made from, the accounts made from one

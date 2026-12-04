@@ -8,10 +8,11 @@ use sqlx::postgres::PgRow;
 use sqlx::{Row, query};
 
 use super::super::{
-    AuctionRow, BidOutcome, ClientPlayer, ClientRow, ClientSearch, ClientSort, ClientTotals,
-    CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales, MS_CURRENCY,
-    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
-    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item, streak_coins,
+    ActivePeriod, ActivePlayer, AuctionRow, BidOutcome, ClientPlayer, ClientRow, ClientSearch,
+    ClientSort, ClientTotals, CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales,
+    MS_CURRENCY, MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow,
+    PromotionRow, SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, sold_item,
+    streak_coins,
 };
 use super::{PgStore, like_pattern};
 
@@ -1035,6 +1036,80 @@ impl PgStore {
                 players: r.get("players"),
             })
             .collect())
+    }
+
+    pub async fn active_players(
+        &self,
+        period: ActivePeriod,
+        limit: u32,
+    ) -> StoreResult<(Vec<ActivePlayer>, i64)> {
+        // Each account's games (a game counts for both of its players),
+        // days and hours in the period, then the accounts with any game or
+        // day, in the order of [`ActivePlayer::order`]. No hour is as late
+        // as the one asked for when the hours aren't to be counted.
+        let rows = query(
+            "SELECT u.id, u.username, u.country, u.role, u.last_seen,
+                    COALESCE(g.games, 0) AS games, COALESCE(g.rated_games, 0) AS rated_games,
+                    COALESCE(g.wins, 0) AS wins, g.last_game_at,
+                    COALESCE(d.days, 0) AS days_active, COALESCE(h.hours, 0) AS hours_online,
+                    COALESCE(c.platforms, '{}') AS platforms,
+                    COUNT(*) OVER () AS total
+             FROM users u
+             LEFT JOIN (
+                SELECT user_id, COUNT(*) AS games, COUNT(*) FILTER (WHERE rated) AS rated_games,
+                       COUNT(*) FILTER (WHERE won) AS wins, MAX(ended_at) AS last_game_at
+                FROM (
+                    SELECT player0 AS user_id, rated, winner_seat = 0 AS won, ended_at
+                    FROM matches WHERE ended_at >= $1
+                    UNION ALL
+                    SELECT player1, rated, winner_seat = 1, ended_at
+                    FROM matches WHERE ended_at >= $1
+                ) m GROUP BY user_id
+             ) g ON g.user_id = u.id
+             LEFT JOIN (
+                SELECT user_id, COUNT(*) AS days FROM activity WHERE day >= $2 GROUP BY user_id
+             ) d ON d.user_id = u.id
+             LEFT JOIN (
+                SELECT user_id, COUNT(*) AS hours FROM active_hours WHERE hour >= $3
+                GROUP BY user_id
+             ) h ON h.user_id = u.id
+             LEFT JOIN (
+                SELECT user_id, array_agg(DISTINCT platform) AS platforms
+                FROM client_history WHERE last_seen >= $1 GROUP BY user_id
+             ) c ON c.user_id = u.id
+             WHERE u.deleted_at IS NULL AND (g.games > 0 OR d.days > 0)
+             ORDER BY games DESC, days_active DESC, hours_online DESC, u.last_seen DESC, u.id
+             LIMIT $4",
+        )
+        .bind(period.since)
+        .bind(period.first_day)
+        .bind(period.first_hour.unwrap_or(i64::MAX))
+        .bind(limit as i64)
+        .fetch_all(&self.pool)
+        .await?;
+        let total = rows.first().map_or(0, |r| r.get("total"));
+        let players = rows
+            .iter()
+            .map(|r| ActivePlayer {
+                user_id: r.get("id"),
+                username: r.get("username"),
+                country: r.get("country"),
+                role: snook_legend_proto::Role::from_i16(r.get("role")),
+                games: r.get("games"),
+                rated_games: r.get("rated_games"),
+                wins: r.get("wins"),
+                days_active: r.get("days_active"),
+                hours_online: r.get("hours_online"),
+                last_game_at: r.get("last_game_at"),
+                last_seen: r.get("last_seen"),
+                platforms: {
+                    let mut platforms: Vec<String> = r.get("platforms");
+                    platforms.sort();
+                    platforms
+                },
+            })
+            .collect();
+        Ok((players, total))
     }
 
     pub async fn hour_samples(&self, from: i64) -> StoreResult<Vec<HourRow>> {

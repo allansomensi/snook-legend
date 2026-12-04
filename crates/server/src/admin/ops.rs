@@ -39,6 +39,7 @@ pub fn router() -> Router<Arc<Server>> {
         .route("/admin/api/analytics/countries", get(countries))
         .route("/admin/api/analytics/platforms", get(platforms))
         .route("/admin/api/analytics/platforms/players", get(platform_players))
+        .route("/admin/api/analytics/active", get(active))
         .route("/admin/api/analytics/hours", get(hours))
         .route("/admin/api/analytics/vip", get(vip))
         .route("/admin/api/export/{kind}", get(export))
@@ -668,6 +669,34 @@ async fn platform_players(
     };
     let page = q.page.min(10_000);
     Ok(Json(analytics::platform_players(&server, &search, page, PLATFORM_PLAYERS_PER_PAGE).await?))
+}
+
+#[derive(Deserialize)]
+struct ActiveQuery {
+    /// The period: the last 7 (as when not said), 30 or 90 days.
+    #[serde(default)]
+    days: Option<u32>,
+    /// How many players, the most active first (50 when not said).
+    #[serde(default)]
+    limit: Option<u32>,
+}
+
+/// The longest period of the list of the most active players, in days, and
+/// the most players it gives.
+const ACTIVE_DAYS: u32 = 90;
+const ACTIVE_PLAYERS: u32 = 200;
+
+/// `GET /admin/api/analytics/active`: the most active players of the last
+/// days (staff).
+async fn active(
+    State(server): State<Arc<Server>>,
+    headers: HeaderMap,
+    Query(q): Query<ActiveQuery>,
+) -> ApiResult {
+    staff(&server, &headers).await?;
+    let days = q.days.unwrap_or(7).clamp(1, ACTIVE_DAYS);
+    let limit = q.limit.unwrap_or(50).clamp(1, ACTIVE_PLAYERS);
+    Ok(Json(analytics::active(&server, days as i64, limit).await?))
 }
 
 #[derive(Deserialize)]

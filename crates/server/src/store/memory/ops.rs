@@ -6,10 +6,10 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use snook_legend_proto::shop::{VIP_GIFT, VIP_MONTH_SECS};
 
 use super::super::{
-    AuctionRow, BidOutcome, ClientPlayer, ClientRow, ClientSearch, ClientSort, ClientTotals,
-    CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales, MaintenanceRow,
-    NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow, SettingRow, StoreResult,
-    StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
+    ActivePeriod, ActivePlayer, AuctionRow, BidOutcome, ClientPlayer, ClientRow, ClientSearch,
+    ClientSort, ClientTotals, CoinDay, CountryPlatformRow, CountryRow, Export, HourRow, ItemSales,
+    MaintenanceRow, NewAuction, NewPromotion, OfficialRecord, PlatformRow, PromotionRow,
+    SettingRow, StoreResult, StreakClaim, SupporterRow, VipMember, day_of, hour_of, streak_coins,
 };
 use super::MemoryStore;
 
@@ -699,6 +699,73 @@ impl MemoryStore {
                 players,
             })
             .collect())
+    }
+
+    pub fn active_players(
+        &self,
+        period: ActivePeriod,
+        limit: u32,
+    ) -> StoreResult<(Vec<ActivePlayer>, i64)> {
+        let s = self.lock();
+        // account -> (games, rated, wins, the last one's end)
+        let mut games: HashMap<i64, (i64, i64, i64, i64)> = HashMap::new();
+        for m in s.matches.iter().filter(|m| m.ended_at >= period.since) {
+            for (seat, id) in m.players.iter().enumerate() {
+                let g = games.entry(*id).or_default();
+                g.0 += 1;
+                g.1 += i64::from(m.rated);
+                g.2 += i64::from(m.winner == seat);
+                g.3 = g.3.max(m.ended_at);
+            }
+        }
+        let mut days: HashMap<i64, i64> = HashMap::new();
+        for (_, id) in s.activity.iter().filter(|(day, _)| *day >= period.first_day) {
+            *days.entry(*id).or_default() += 1;
+        }
+        let mut hours: HashMap<i64, i64> = HashMap::new();
+        if let Some(first) = period.first_hour {
+            for (_, id) in s.active_hours.iter().filter(|(hour, _)| *hour >= first) {
+                *hours.entry(*id).or_default() += 1;
+            }
+        }
+        let mut all: Vec<ActivePlayer> = s
+            .users
+            .values()
+            .filter(|u| u.deleted_at.is_none())
+            .filter_map(|u| {
+                let played = games.get(&u.id).copied();
+                let days_active = days.get(&u.id).copied().unwrap_or(0);
+                (played.is_some() || days_active > 0).then(|| {
+                    let (games, rated_games, wins, last) = played.unwrap_or_default();
+                    let platforms: BTreeSet<String> = s
+                        .client_history
+                        .get(&u.id)
+                        .into_iter()
+                        .flatten()
+                        .filter(|g| g.last_seen >= period.since)
+                        .map(|g| g.platform.clone())
+                        .collect();
+                    ActivePlayer {
+                        user_id: u.id,
+                        username: u.username.clone(),
+                        country: u.country.clone(),
+                        role: u.role,
+                        games,
+                        rated_games,
+                        wins,
+                        days_active,
+                        hours_online: hours.get(&u.id).copied().unwrap_or(0),
+                        last_game_at: played.map(|_| last),
+                        last_seen: u.last_seen,
+                        platforms: platforms.into_iter().collect(),
+                    }
+                })
+            })
+            .collect();
+        all.sort_by_key(ActivePlayer::order);
+        let total = all.len() as i64;
+        all.truncate(limit as usize);
+        Ok((all, total))
     }
 
     pub fn hour_samples(&self, from: i64) -> StoreResult<Vec<HourRow>> {

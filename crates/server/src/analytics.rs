@@ -9,8 +9,8 @@ use serde_json::{Value, json};
 use snook_legend_proto::Platform;
 use snook_legend_proto::shop::{self, ITEMS, Price};
 
-use crate::store::{ClientSearch, StoreResult, day_of};
-use crate::{Server, now};
+use crate::store::{ActivePeriod, ClientSearch, StoreResult, day_of};
+use crate::{Server, metrics, now};
 
 /// A time as a date, `YYYY-MM-DD` (UTC).
 pub fn date(t: i64) -> String {
@@ -370,6 +370,53 @@ pub async fn platform_players(
             "multi_channel": totals.multi_channel,
             "combinations": combinations,
         },
+    }))
+}
+
+/// The most active players of the last `days` days (UTC, today included;
+/// `since` is the first second of the first): the accounts, not deleted,
+/// that finished a game against another player or signed in during them,
+/// the `limit` with the most games first (then the most days, the most
+/// hours, seen last), and how many there are in all (`total`). Each with
+/// `games` (one against one, casual or rated, a tournament's and by
+/// correspondence too, that ended in the period; doubles, games against the
+/// computer and against the clock are not games here), `rated_games` and
+/// `wins` among them, `last_game_at` (null without one), `days_active`
+/// (days on which it signed in), `platforms` (of the games that signed in
+/// during the period, since 0.14.0), `last_seen` and whether it is online.
+/// `hours_online` (hours of the clock in which it was online when the
+/// server looked, every minute: an hour counts once, however long they
+/// stayed in it) only when the period is within the `hours_days` days that
+/// who was online is kept for; over a longer one nobody has it.
+pub async fn active(server: &Server, days: i64, limit: u32) -> StoreResult<Value> {
+    let hours_days = metrics::KEEP_ACTIVE_HOURS / 24;
+    let period = ActivePeriod::last_days(now(), days, hours_days);
+    let (players, total) = server.store.active_players(period, limit).await?;
+    let players: Vec<Value> = server.with(|l| {
+        players
+            .iter()
+            .map(|p| {
+                // In the platforms' own order (Windows first).
+                let mut platforms: Vec<Platform> =
+                    p.platforms.iter().map(|c| Platform::from_code(c)).collect();
+                platforms.sort();
+                let mut v = json!({
+                    "username": p.username, "country": p.country, "role": p.role,
+                    "online": l.is_online(&p.username),
+                    "games": p.games, "rated_games": p.rated_games, "wins": p.wins,
+                    "days_active": p.days_active, "last_game_at": p.last_game_at,
+                    "last_seen": p.last_seen, "platforms": platforms,
+                });
+                if period.first_hour.is_some() {
+                    v["hours_online"] = json!(p.hours_online);
+                }
+                v
+            })
+            .collect()
+    });
+    Ok(json!({
+        "days": days, "since": period.since, "hours_days": hours_days,
+        "total": total, "players": players,
     }))
 }
 

@@ -10,7 +10,7 @@ use crate::{Server, now};
 
 pub const SAMPLE_EVERY: Duration = Duration::from_secs(60);
 /// Who was online in which hour is kept this long (the peaks stay).
-const KEEP_ACTIVE_HOURS: i64 = 7 * 24;
+pub const KEEP_ACTIVE_HOURS: i64 = 7 * 24;
 
 /// Samples now and then every [`SAMPLE_EVERY`].
 pub fn spawn(server: Arc<Server>) {

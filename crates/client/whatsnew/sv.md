@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.4
+
+### Tolv ligor, för gott
+Din liga kommer nu från den högsta rating du någonsin haft: tolv stycken, från Nybörjare till Legend, var och en med sitt emblem och ett pris första gången du når den. En rating som sjunker tar aldrig ifrån dig en liga.
+
+### Varje ny liga firas
+Slutet på ett rankat parti visar hur långt du klättrat, en ceremoni hälsar varje ny liga och din profil har Vägen genom ligorna. Loungen är byggd runt dig, och spelet är säkrare och lättare.
+
 ## 0.14.3
 
 ### Länkar i chatten

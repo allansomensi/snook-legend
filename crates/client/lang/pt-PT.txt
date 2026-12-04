@@ -311,7 +311,10 @@ Only the host can start the tournament.	Só o anfitrião pode iniciar o torneio.
 Open a table	Abrir uma mesa
 Or join by address	Ou entra pelo endereço
 Other	Outro
-Others can join at {ip}:{port}	Os outros podem entrar em {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Os outros podem entrar em {ip}:{port} com o código {code}
+Game code	Código da partida
+It's on the host's screen.	Está no ecrã de quem criou a partida.
+Wrong code: ask the host for the game's code.	Código errado: pede o código da partida a quem a criou.
 Passwords need at least 8 characters (not only digits).	A palavra-passe precisa de pelo menos 8 caracteres (não só algarismos).
 Play 1,000 rated games.	Joga 1000 partidas com rating.
 Play 10 rated games.	Joga 10 partidas com rating.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Não foi possível entrar na partida LAN
-LAN game · others join at {address}	Partida LAN · os outros entram em {address}
+LAN game · others join at {address} with the code {code}	Partida LAN · os outros entram em {address} com o código {code}
 Click to copy	Clica para copiar
 Copied.	Copiado.
 Start a new game?	Começar outra partida?
@@ -2530,6 +2533,7 @@ Send again	Enviar novamente
 Enter the 6-digit code from your authenticator app.	Introduz o código de 6 dígitos da tua aplicação de autenticação.
 Wrong code. Try the app's newest one.	Código errado. Experimenta o mais recente da aplicação.
 Too many wrong codes. Wait a few minutes and try again.	Demasiados códigos errados. Espera uns minutos e tenta novamente.
+Too many wrong codes today. Try again tomorrow.	Demasiados códigos errados hoje. Tenta outra vez amanhã.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	E-mail de recuperação guardado. Para o confirmares, abre o link que enviámos para esse endereço (vê também a pasta de spam).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Enviámos o link novamente. Abre-o para confirmares o teu e-mail de recuperação (vê também a pasta de spam).
 Your recovery e-mail is confirmed.	O teu e-mail de recuperação está confirmado.

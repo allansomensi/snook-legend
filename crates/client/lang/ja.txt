@@ -311,7 +311,10 @@ Only the host can start the tournament.	トーナメントを開始できるの�
 Open a table	テーブルを開く
 Or join by address	またはアドレスで参加
 Other	その他
-Others can join at {ip}:{port}	ほかのプレイヤーは{ip}:{port}で参加できます
+Others can join at {ip}:{port} with the code {code}	ほかのプレイヤーは{ip}:{port}でコード{code}を入力して参加できます
+Game code	ゲームコード
+It's on the host's screen.	ホストの画面に表示されています。
+Wrong code: ask the host for the game's code.	コードが違います。ホストにゲームのコードを聞いてください。
 Passwords need at least 8 characters (not only digits).	パスワードは8文字以上必要です（数字だけは不可）。
 Play 1,000 rated games.	レート戦を1,000回プレイする。
 Play 10 rated games.	レート戦を10回プレイする。
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	LANゲームに参加できませんでした
-LAN game · others join at {address}	LANゲーム · ほかのプレイヤーは{address}で参加
+LAN game · others join at {address} with the code {code}	LANゲーム · ほかのプレイヤーは{address}でコード{code}を入力して参加
 Click to copy	クリックでコピー
 Copied.	コピーしました。
 Start a new game?	新しいゲームを始めますか？
@@ -2530,6 +2533,7 @@ Send again	再送信
 Enter the 6-digit code from your authenticator app.	認証アプリに表示される6桁のコードを入力してください。
 Wrong code. Try the app's newest one.	コードが違います。アプリの最新のコードを入力してください。
 Too many wrong codes. Wait a few minutes and try again.	コードの誤りが多すぎます。数分待ってからもう一度お試しください。
+Too many wrong codes today. Try again tomorrow.	今日は間違ったコードが多すぎます。明日もう一度お試しください。
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	復旧用メールを保存しました。確認のため、このアドレスに送ったリンクを開いてください（迷惑メールフォルダーもご確認ください）。
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	リンクを再送信しました。開いて復旧用メールを確認してください（迷惑メールフォルダーもご確認ください）。
 Your recovery e-mail is confirmed.	復旧用メールの確認が完了しました。

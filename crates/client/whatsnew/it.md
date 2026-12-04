@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.4
+
+### Dodici leghe, per sempre
+La tua lega ora dipende dal punteggio più alto che tu abbia mai avuto: sono dodici, da Esordiente a Leggenda, ognuna con il suo emblema e un premio la prima volta che la raggiungi. Un punteggio che scende non ti toglie mai una lega.
+
+### Ogni nuova lega, festeggiata
+La fine di una partita classificata mostra quanto sei salito, una cerimonia accoglie ogni nuova lega e il tuo profilo ha Il cammino delle leghe. La sala è costruita intorno a te, e il gioco è più sicuro e più leggero.
+
 ## 0.14.3
 
 ### Link nella chat

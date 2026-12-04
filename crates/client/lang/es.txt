@@ -311,7 +311,10 @@ Only the host can start the tournament.	Solo el anfitrión puede empezar el torn
 Open a table	Abrir una mesa
 Or join by address	O únete por dirección
 Other	Otro
-Others can join at {ip}:{port}	Otros pueden unirse en {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Otros pueden unirse en {ip}:{port} con el código {code}
+Game code	Código de la partida
+It's on the host's screen.	Está en la pantalla de quien creó la partida.
+Wrong code: ask the host for the game's code.	Código incorrecto: pídele el código de la partida a quien la creó.
 Passwords need at least 8 characters (not only digits).	La contraseña necesita al menos 8 caracteres (no solo números).
 Play 1,000 rated games.	Juega 1.000 partidas con rating.
 Play 10 rated games.	Juega 10 partidas con rating.
@@ -1771,7 +1774,7 @@ PgUp	Re Pág
 PgDn	Av Pág
 Ins	Insert
 Could not join the LAN game	No se pudo entrar en la partida de la red local
-LAN game · others join at {address}	Partida LAN · los demás entran en {address}
+LAN game · others join at {address} with the code {code}	Partida LAN · los demás entran en {address} con el código {code}
 Click to copy	Haz clic para copiar
 Copied.	Copiado.
 Start a new game?	¿Empezar otra partida?
@@ -2530,6 +2533,7 @@ Send again	Enviar de nuevo
 Enter the 6-digit code from your authenticator app.	Escribe el código de 6 dígitos de tu app de autenticación.
 Wrong code. Try the app's newest one.	Código incorrecto. Prueba el más reciente de la app.
 Too many wrong codes. Wait a few minutes and try again.	Demasiados códigos incorrectos. Espera unos minutos e inténtalo de nuevo.
+Too many wrong codes today. Try again tomorrow.	Demasiados códigos incorrectos hoy. Vuelve a intentarlo mañana.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Correo de recuperación guardado. Para confirmarlo, abre el enlace que te enviamos (revisa también la carpeta de spam).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Te enviamos el enlace de nuevo. Ábrelo para confirmar tu correo de recuperación (revisa también la carpeta de spam).
 Your recovery e-mail is confirmed.	Tu correo de recuperación está confirmado.

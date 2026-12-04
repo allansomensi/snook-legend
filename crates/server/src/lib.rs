@@ -335,6 +335,9 @@ const IDLE_TIMEOUT: Duration = Duration::from_secs(75);
 /// Room for the longest message: a whole game sent to claim the ladder's
 /// reward (a few hundred strokes).
 const MAX_MESSAGE_BYTES: usize = 128 * 1024;
+/// The name wrong LAN codes are counted under (as wrong passwords are
+/// under an account's).
+const LAN_CODE_KEY: &str = "lan-code";
 /// How long a country's ranking is served before it is read again.
 const COUNTRY_BOARD_AGE: Duration = Duration::from_secs(30);
 /// How many countries' rankings are kept (every country, in every rules).
@@ -1099,6 +1102,12 @@ async fn ws_handler(
     headers: HeaderMap,
     ws: WebSocketUpgrade,
 ) -> Response {
+    // A game on the local network is joined by the game, never by a web
+    // page (a browser always says which page asks; the game says none):
+    // a site open on a guest's computer can't reach the host's server.
+    if server.config.settings.lan && headers.contains_key(header::ORIGIN) {
+        return (axum::http::StatusCode::FORBIDDEN, "not from a web page").into_response();
+    }
     let ip = server.client_ip(peer, &headers);
     {
         let mut conns = server.connections.lock().unwrap_or_else(|e| e.into_inner());
@@ -1382,9 +1391,25 @@ async fn authenticate(server: &Arc<Server>, msg: ClientMsg, ip: &str) -> Auth {
                 }
             }
         }
-        ClientMsg::Guest { name } => {
+        ClientMsg::Guest { name, code } => {
             if !server.config.settings.lan {
                 return fail("Guests can only join LAN games. Create an account.");
+            }
+            // Only who has the code from the host's screen: anyone else on
+            // the network (a café's, a school's) can't walk in. Wrong codes
+            // are counted as wrong passwords are (from one address, and
+            // for the game).
+            let wanted = &server.config.settings.lan_code;
+            if !wanted.is_empty() {
+                if !server.auth().try_password(ip, LAN_CODE_KEY) {
+                    return fail(snook_legend_proto::AUTH_CODES_WAIT);
+                }
+                if code.trim() != wanted {
+                    return fail(snook_legend_proto::LAN_CODE_WRONG);
+                }
+                // (A right code isn't a wrong one; the game's count of wrong
+                // codes stays, so a guest coming in doesn't wipe a stranger's.)
+                server.auth().not_tried(ip, LAN_CODE_KEY);
             }
             let name = name.trim().to_string();
             if !valid_username(&name) {

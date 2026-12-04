@@ -205,8 +205,40 @@ impl Online {
         let color = tier_color(tier);
         // The dark, with the league's colour rising from the middle.
         draw_rectangle(0.0, 0.0, sw, sh, Color::new(0.015, 0.01, 0.008, 0.9 * a));
-        let size = (sh * 0.42).clamp(150.0, 320.0).min(sw * 0.6);
-        let c = vec2(sw / 2.0, sh * 0.41);
+        // What it brought: one pill for each, side by side (stacked when
+        // too wide).
+        let item = snook_legend_proto::shop::league_item(tier).filter(|_| prize);
+        let coins_text = (coins > 0).then(|| tw("+{n} coins", &[("n", &coins)]));
+        let item_text = item.map(|i| tw("New item: {name}", &[("name", &t(i.name))]));
+        let pills: Vec<(Option<Icon>, String, Color)> = [
+            coins_text.map(|text| (Some(Icon::Coin), text, GOLD)),
+            item_text.map(|text| (Some(Icon::Gift), text, CREAM)),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        let widths: Vec<f32> =
+            pills.iter().map(|(_, text, _)| ui.text_size(text, 16.0, true).x + 54.0).collect();
+        let total: f32 = widths.iter().sum::<f32>() + 12.0 * (pills.len().max(1) - 1) as f32;
+        let stacked = total > sw - 32.0;
+        // The page held sideways on a phone is short: a smaller name, and
+        // the emblem as large as what goes under it leaves room for (the
+        // button always on the page, nothing over anything).
+        let short = crate::ui::short_page();
+        let (name_size, name_h) = if short { (34.0, 46.0) } else { (44.0, 58.0) };
+        let pills_h = match pills.len() {
+            0 => 0.0,
+            n if stacked => 46.0 * n as f32,
+            _ => 46.0,
+        };
+        // Under the emblem's middle: its lower half, the name, the pills,
+        // the line under them, the button and a margin.
+        let below = |size: f32| size * 0.56 + name_h + pills_h + 8.0 + 34.0 + 46.0 + 16.0;
+        // Over it: the label "new league" and a margin.
+        let above = |size: f32| size * 0.6 + 30.0 + 12.0;
+        let fits = (sh - 42.0 - name_h - pills_h - 8.0 - 34.0 - 62.0) / 1.16;
+        let size = (sh * 0.42).clamp(150.0, 320.0).min(sw * 0.6).min(fits).max(90.0);
+        let c = vec2(sw / 2.0, (sh * 0.41).min(sh - below(size)).max(above(size)));
         crate::aa::soft_disc(c, size * 2.0, size * 0.2, 30, 0.0075 * a, color);
         // Rays turning behind the emblem.
         let rays = smooth(LAND - 0.1, LAND + 0.5, age_in);
@@ -291,7 +323,7 @@ impl Online {
         let mut y = c.y + size * 0.56;
         if named > 0.0 {
             let pop = if still { 1.0 } else { back(named, 1.6) };
-            let (name, ns) = ui.fitted(t(tier.name()), 44.0 * pop, sw - 40.0, true);
+            let (name, ns) = ui.fitted(t(tier.name()), name_size * pop, sw - 40.0, true);
             // (A dark copy under it: the name stands out of the rays. Written
             // with `text_over`: the panels under the ceremony don't hold it.)
             let x = sw / 2.0 - ui.text_size(&name, ns, true).x / 2.0;
@@ -299,25 +331,10 @@ impl Online {
             let top = mix(color, WHITE, 0.35);
             ui.text_over(&name, x, y, ns, Color { a: named, ..top }, true);
         }
-        y += 58.0;
+        y += name_h;
         let prizes = smooth(LAND + 0.5, LAND + 0.85, age_in);
         if prizes > 0.0 {
             let rise = (1.0 - ease_out(prizes)) * 10.0;
-            let item = snook_legend_proto::shop::league_item(tier).filter(|_| prize);
-            let coins_text = (coins > 0).then(|| tw("+{n} coins", &[("n", &coins)]));
-            let item_text = item.map(|i| tw("New item: {name}", &[("name", &t(i.name))]));
-            // One pill for each, side by side (stacked when too wide).
-            let pills: Vec<(Option<Icon>, String, Color)> = [
-                coins_text.map(|text| (Some(Icon::Coin), text, GOLD)),
-                item_text.map(|text| (Some(Icon::Gift), text, CREAM)),
-            ]
-            .into_iter()
-            .flatten()
-            .collect();
-            let widths: Vec<f32> =
-                pills.iter().map(|(_, text, _)| ui.text_size(text, 16.0, true).x + 54.0).collect();
-            let total: f32 = widths.iter().sum::<f32>() + 12.0 * (pills.len().max(1) - 1) as f32;
-            let stacked = total > sw - 32.0;
             let mut x = sw / 2.0 - total / 2.0;
             for ((icon, text, col), w) in pills.iter().zip(&widths) {
                 let w = if stacked { w.min(sw - 32.0) } else { *w };

@@ -2149,7 +2149,7 @@ dependencies = [
 
 [[package]]
 name = "snook-legend"
-version = "0.14.3"
+version = "0.14.4"
 dependencies = [
  "embed-resource",
  "flate2",
@@ -2182,14 +2182,14 @@ dependencies = [
 
 [[package]]
 name = "snook-legend-android"
-version = "0.14.3"
+version = "0.14.4"
 dependencies = [
  "snook-legend",
 ]
 
 [[package]]
 name = "snook_legend_core"
-version = "0.14.3"
+version = "0.14.4"
 dependencies = [
  "glam 0.33.12",
  "libm",
@@ -2199,7 +2199,7 @@ dependencies = [
 
 [[package]]
 name = "snook_legend_proto"
-version = "0.14.3"
+version = "0.14.4"
 dependencies = [
  "glam 0.33.12",
  "serde",
@@ -2209,7 +2209,7 @@ dependencies = [
 
 [[package]]
 name = "snook_legend_server"
-version = "0.14.3"
+version = "0.14.4"
 dependencies = [
  "argon2",
  "axum",

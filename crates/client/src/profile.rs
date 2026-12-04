@@ -800,9 +800,10 @@ fn balanced_grid(n: usize, cell: f32, gap: f32, width: f32) -> (usize, usize) {
     (n.div_ceil(rows).max(1), rows)
 }
 
-/// The height of the achievements and reactions column for `width`.
-fn left_height(width: f32) -> f32 {
-    left_height_at(width, 1.0)
+/// The height of the achievements and reactions column for `width`, with
+/// `medals` achievements shown.
+fn left_height(width: f32, medals: usize) -> f32 {
+    left_height_at(width, 1.0, medals)
 }
 
 /// Whether a profile shows an achievement: all but those no longer won (the
@@ -822,10 +823,10 @@ fn to_win() -> usize {
 }
 
 /// [`left_height`] with the cells `scale` times their size.
-fn left_height_at(width: f32, scale: f32) -> f32 {
+fn left_height_at(width: f32, scale: f32, medals: usize) -> f32 {
     let (medal, medal_gap) = (MEDAL * scale, MEDAL_GAP * scale);
     let (reaction, reaction_gap) = (REACTION * scale, REACTION_GAP * scale);
-    let (_, medal_rows) = balanced_grid(to_win(), medal, medal_gap, width);
+    let (_, medal_rows) = balanced_grid(medals, medal, medal_gap, width);
     let n = snook_legend_proto::REACTIONS.len();
     let (_, reaction_rows) = balanced_grid(n, reaction, reaction_gap, width);
     // Heading and medals; a gap, heading and reactions (as `achievements` draws them).
@@ -837,9 +838,9 @@ fn left_height_at(width: f32, scale: f32) -> f32 {
 /// The size of the achievements' and reactions' cells (a share of their
 /// full size) that fits them all in `area`: smaller on short windows, so
 /// nothing runs out of the profile's panel.
-fn achievements_scale(area: Rect) -> f32 {
+fn achievements_scale(area: Rect, medals: usize) -> f32 {
     let mut scale = 1.0;
-    while scale > 0.5 && left_height_at(area.w, scale) > area.h {
+    while scale > 0.5 && left_height_at(area.w, scale, medals) > area.h {
         scale -= 0.04;
     }
     scale
@@ -978,7 +979,10 @@ impl ProfileScreen {
         let body_h = TABS_H
             + match self.pane {
                 Pane::Analysis => ANALYSIS_H,
-                Pane::Achievements => left_height(w - 2.0 * PAD),
+                // (The old medals of who has them count: a row more, at times.)
+                Pane::Achievements => {
+                    left_height(w - 2.0 * PAD, loaded.as_ref().map_or(to_win(), |p| shown(p).len()))
+                }
                 _ => BODY_H - TABS_H,
             }
             .max(BODY_H - TABS_H);
@@ -1866,7 +1870,7 @@ impl ProfileScreen {
             area.y + 10.0,
         );
         // Every cell shrinks alike when the window is too short for them.
-        let scale = achievements_scale(area);
+        let scale = achievements_scale(area, list.len());
         let (medal, medal_gap) = (MEDAL * scale, MEDAL_GAP * scale);
         let (reaction, reaction_gap) = (REACTION * scale, REACTION_GAP * scale);
         let (cols, rows) = balanced_grid(list.len(), medal, medal_gap, area.w);

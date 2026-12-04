@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.4" date="2026-12-04" type="stable">
+      <description>
+        <ul>
+          <li><em>Twelve leagues, kept for good.</em> Your league now comes from the highest rating you ever had: twelve of them, from Rookie to Legend, each with its emblem and a prize the first time you reach it. A rating that falls never takes a league away.</li>
+          <li xml:lang="pt_BR"><em>Doze ligas, para sempre.</em> Sua liga agora vem do maior rating que você já teve: são doze, de Novato a Lenda, cada uma com seu emblema e um prêmio na primeira vez que você chega nela. Um rating que cai nunca tira uma liga de você.</li>
+          <li xml:lang="es"><em>Doce ligas, para siempre.</em> Tu liga ahora sale del rating más alto que hayas tenido: son doce, de Novato a Leyenda, cada una con su emblema y un premio la primera vez que llegas a ella. Un rating que baja nunca te quita una liga.</li>
+          <li><em>Every new league, celebrated.</em> The end of a rated game shows how far you climbed, a ceremony greets every new league, and your profile has the road of the leagues. The lounge is built around you, and the game is safer and lighter.</li>
+          <li xml:lang="pt_BR"><em>Cada liga nova, comemorada.</em> O fim de uma partida valendo rating mostra o quanto você subiu, uma cerimônia celebra cada liga nova e o seu perfil ganhou o Caminho das Ligas. O salão foi refeito em volta de você, e o jogo está mais seguro e mais leve.</li>
+          <li xml:lang="es"><em>Cada liga nueva, celebrada.</em> El final de una partida con rating muestra cuánto subiste, una ceremonia celebra cada liga nueva y tu perfil tiene El camino de las ligas. El salón se rehízo a tu alrededor, y el juego es más seguro y más ligero.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.4</url>
+    </release>
     <release version="0.14.3" date="2026-12-02" type="stable">
       <description>
         <ul>
@@ -345,25 +358,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.2</url>
     </release>
     <release version="0.12.1" date="2026-11-26" type="stable">
-      <description>
-        <ul>
-          <li><em>Smoother everywhere.</em> Lists scroll smoothly (drag them, too), screens and windows glide in and tabs slide. Prefer things still? Settings → Game → Reduce motion.</li>
-          <li xml:lang="pt_BR"><em>Tudo mais fluido.</em> As listas rolam suavemente (dá para arrastar), telas e janelas entram deslizando e as abas também. Prefere sem animação? Configurações → Jogo → Reduzir movimento.</li>
-          <li xml:lang="es"><em>Más fluido en todas partes.</em> Las listas se desplazan con suavidad (también al arrastrarlas), las pantallas y ventanas se deslizan y las pestañas se mueven. ¿Prefieres que todo quede quieto? Ajustes → Juego → Reducir movimiento.</li>
-          <li><em>Face to face with the computer.</em> Games against the computer open like online ones: you and your rival, their style and strength, and where the game is played.</li>
-          <li xml:lang="pt_BR"><em>Frente a frente com o computador.</em> As partidas contra o computador começam como as online: você e o rival, o estilo e a força dele e onde a partida é jogada.</li>
-          <li xml:lang="es"><em>Cara a cara con el ordenador.</em> Las partidas contra el ordenador empiezan como las online: tú y tu rival, su estilo y su nivel, y dónde se juega la partida.</li>
-          <li><em>Achievements up close.</em> Click a medal or a reaction in your profile to see it large: what it takes, how far along you are, when you won it and what comes with it.</li>
-          <li xml:lang="pt_BR"><em>Conquistas de perto.</em> Clique numa medalha ou reação do seu perfil para vê-la grande: o que é preciso, quanto falta, quando você ganhou e o que vem junto.</li>
-          <li xml:lang="es"><em>Los logros de cerca.</em> Haz clic en una medalla o una reacción de tu perfil para verla en grande: qué hace falta, cuánto llevas, cuándo la ganaste y qué incluye.</li>
-          <li><em>Shop and profile.</em> Auctions and supporters are now in the shop, the collection shows what you have first, and trophies of the same kind stack with how many.</li>
-          <li xml:lang="pt_BR"><em>Loja e perfil.</em> Leilões e apoiadores agora ficam na loja, a coleção mostra primeiro o que você tem e troféus repetidos se agrupam mostrando quantos são.</li>
-          <li xml:lang="es"><em>Tienda y perfil.</em> Las subastas y los mecenas ya están en la tienda, la colección muestra primero lo que tienes y los trofeos del mismo tipo se apilan con su cantidad.</li>
-          <li><em>Fixes.</em> Faster screens and server, safer connections, and many fixes in doubles, ratings and weekly prizes.</li>
-          <li xml:lang="pt_BR"><em>Correções.</em> Telas e servidor mais rápidos, conexões mais seguras e várias correções nas duplas, no rating e nos prêmios da semana.</li>
-          <li xml:lang="es"><em>Correcciones.</em> Pantallas y servidor más rápidos, conexiones más seguras y muchas correcciones en los dobles, el rating y los premios semanales.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.1</url>
     </release>
     <release version="0.12.0" date="2026-11-25" type="stable">

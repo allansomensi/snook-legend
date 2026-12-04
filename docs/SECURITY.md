@@ -71,6 +71,9 @@ without consequence, take over accounts, or take the server down cheaply.
 | 50 | The staff could rename or delete an account in the middle of a game, a table, the queue or a tournament (whoever then took the freed name took the seat); a player could delete their account from a tournament. | Low | Refused until they are out. |
 | 51 | The house's prize of a themed tournament went to the champion whatever happened: two accounts of one person could meet in a final by walkover. | Low | It needs four players or more, and wins at the table (points in games played, in an arena). |
 | 52 | A finished game whose saved state couldn't be deleted (the database busy for a moment) came back when one of its players signed in; a server going away rebuilt games it had just handed over. | Low | The delete is tried again; a server going away rebuilds none. |
+| 53 | Coins bought and spent on a present for another account stayed with that account after the purchase was refunded or disputed (the buyer's balance went negative, the item stayed given). | Medium | A refund or dispute takes back presents the buyer sent since that purchase, paid with coins, newest first, crediting their price against what is owed (0.14.4). |
+| 54 | The staff's code step allowed ten wrong codes every quarter hour without end: a password that leaked could be followed by guessing codes for days. | Medium | Thirty wrong codes in a day shut the step until the next day; the first refusal is written in the audit log and told to the account's confirmed e-mail (0.14.4). |
+| 55 | Anyone on a local network could join a game hosted there: watch, chat and play under any free name; a web page open on a guest's computer could connect to the host's server too. | Medium | A four-digit code on the host's screen is needed to join (wrong codes counted like wrong passwords); sockets from web pages (which say their origin) are refused; one machine shows at most two games in the list (0.14.4). |
 
 Open, for the operator to decide:
 
@@ -143,7 +146,9 @@ Open, for the operator to decide:
 - **Staff accounts (addressed in 0.12.3).** The portal used to open on the
   game password alone. Moderators and administrators now also give a TOTP
   code (RFC 6238, each step once, ten wrong codes per account per quarter
-  hour), set up on their first sign-in, with ten single-use recovery codes
+  hour; since 0.14.4, 30 wrong codes in a day shut the code step until the
+  next day, in the audit log and told to the account's confirmed e-mail
+  once), set up on their first sign-in, with ten single-use recovery codes
   (kept as hashes). The TOTP secret itself is kept in the database as it is
   (it has to be read to check a code): someone who read the database and
   cracked a staff password could make codes. A device kept signed in holds

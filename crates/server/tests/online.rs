@@ -1131,6 +1131,35 @@ async fn tournament_runs_to_a_champion() {
     }
 }
 
+/// A game on the local network asks for its code: a wrong one is refused,
+/// and a web page (whose socket says where it comes from) is never let in.
+#[tokio::test]
+async fn lan_games_ask_for_their_code() {
+    use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+    let settings = Settings { lan: true, lan_code: "4821".into(), ..Settings::default() };
+    let url = start(settings).await;
+    let mut a = Client::connect(&url).await;
+    a.send(ClientMsg::Guest { name: "visitor".into(), code: String::new() }).await;
+    let ServerMsg::AuthError { reason } =
+        a.expect("no code", |m| matches!(m, ServerMsg::AuthError { .. })).await
+    else {
+        unreachable!()
+    };
+    assert_eq!(reason, snook_legend_proto::LAN_CODE_WRONG);
+    a.send(ClientMsg::Guest { name: "visitor".into(), code: "1234".into() }).await;
+    a.expect("wrong code", |m| matches!(m, ServerMsg::AuthError { .. })).await;
+    a.send(ClientMsg::Guest { name: "visitor".into(), code: "4821".into() }).await;
+    let ServerMsg::AuthOk { player, .. } =
+        a.expect("right code", |m| matches!(m, ServerMsg::AuthOk { .. })).await
+    else {
+        unreachable!()
+    };
+    assert!(player.guest);
+    let mut page = url.as_str().into_client_request().unwrap();
+    page.headers_mut().insert("origin", "http://example.com".parse().unwrap());
+    assert!(connect_async(page).await.is_err(), "a web page joined a LAN game");
+}
+
 #[tokio::test]
 async fn lan_guests_play_casual_games() {
     let settings = Settings { lan: true, ..Settings::default() };
@@ -1144,7 +1173,7 @@ async fn lan_guests_play_casual_games() {
     })
     .await;
     a.expect("no accounts", |m| matches!(m, ServerMsg::AuthError { .. })).await;
-    a.send(ClientMsg::Guest { name: "host".into() }).await;
+    a.send(ClientMsg::Guest { name: "host".into(), code: String::new() }).await;
     let ServerMsg::AuthOk { player, .. } =
         a.expect("guest", |m| matches!(m, ServerMsg::AuthOk { .. })).await
     else {
@@ -1152,9 +1181,9 @@ async fn lan_guests_play_casual_games() {
     };
     assert!(player.guest);
     let mut b = Client::connect(&url).await;
-    b.send(ClientMsg::Guest { name: "HOST".into() }).await;
+    b.send(ClientMsg::Guest { name: "HOST".into(), code: String::new() }).await;
     b.expect("name taken", |m| matches!(m, ServerMsg::AuthError { .. })).await;
-    b.send(ClientMsg::Guest { name: "visitor".into() }).await;
+    b.send(ClientMsg::Guest { name: "visitor".into(), code: String::new() }).await;
     b.expect("guest", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
     a.send(ClientMsg::Invite { to: "visitor".into(), rated: true, rules: Rules::Brazilian }).await;
     let ServerMsg::Invited { rated, .. } =
@@ -2615,10 +2644,10 @@ async fn a_guest_leaving_during_a_restart_is_gone() {
     tokio::spawn(serve(listener, server.clone()));
     let url = format!("ws://{addr}/ws");
     let mut a = Client::connect(&url).await;
-    a.send(ClientMsg::Guest { name: "host".into() }).await;
+    a.send(ClientMsg::Guest { name: "host".into(), code: String::new() }).await;
     a.expect("guest", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
     let mut b = Client::connect(&url).await;
-    b.send(ClientMsg::Guest { name: "visitor".into() }).await;
+    b.send(ClientMsg::Guest { name: "visitor".into(), code: String::new() }).await;
     b.expect("guest", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
     start_match(&mut a, &mut b, "visitor", "host", false).await;
     let _drain = tokio::spawn(snook_legend_server::drain(server.clone(), 60));

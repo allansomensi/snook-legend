@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.4
+
+### Dvanáct lig navždy
+Tvoje liga se teď řídí nejvyšším ratingem, jaký jsi kdy měl: je jich dvanáct, od Nováčka po Legendu, každá se svým znakem a odměnou, když ji poprvé dosáhneš. Rating, který klesne, ti ligu nikdy nevezme.
+
+### Každá nová liga oslavena
+Konec hodnocené hry ukáže, jak vysoko jsi vystoupal, každou novou ligu přivítá slavnost a tvůj profil má Cestu ligami. Salonek je postavený kolem tebe a hra je bezpečnější a lehčí.
+
 ## 0.14.3
 
 ### Odkazy v chatu

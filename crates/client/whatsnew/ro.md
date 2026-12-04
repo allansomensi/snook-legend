@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.4
+
+### Douăsprezece ligi, pentru totdeauna
+Liga ta vine acum din cel mai mare rating pe care l-ai avut vreodată: sunt douăsprezece, de la Începător la Legendă, fiecare cu emblema ei și un premiu prima dată când ajungi în ea. Un rating care scade nu-ți ia niciodată o ligă.
+
+### Fiecare ligă nouă, sărbătorită
+Sfârșitul unei partide cu rating arată cât ai urcat, o ceremonie întâmpină fiecare ligă nouă, iar profilul tău are Drumul ligilor. Salonul e construit în jurul tău, iar jocul e mai sigur și mai ușor.
+
 ## 0.14.3
 
 ### Linkuri în chat

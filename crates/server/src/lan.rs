@@ -14,6 +14,9 @@ use crate::{Config, Server};
 /// A LAN server running in the background. Dropping it stops the server.
 pub struct LanHost {
     pub port: u16,
+    /// The four digits a guest types to join: anyone on the network sees
+    /// the game, only those the host tells the code to come in.
+    pub code: String,
     stop: Arc<AtomicBool>,
     shutdown: Option<tokio::sync::oneshot::Sender<()>>,
 }
@@ -33,8 +36,10 @@ impl LanHost {
             .enable_all()
             .thread_name("snook-legend-lan")
             .build()?;
+        let code = new_code();
         let settings = Settings {
             lan: true,
+            lan_code: code.clone(),
             motd: format!("LAN game hosted by {host}."),
             max_connections_per_ip: 64,
             reconnect_grace: Duration::from_secs(90),
@@ -74,8 +79,14 @@ impl LanHost {
                 std::thread::sleep(Duration::from_millis(1000));
             }
         })?;
-        Ok(LanHost { port, stop, shutdown: Some(tx) })
+        Ok(LanHost { port, code, stop, shutdown: Some(tx) })
     }
+}
+
+/// A game's code: four digits, from the system's random source.
+fn new_code() -> String {
+    use rand::Rng;
+    format!("{:04}", rand::thread_rng().gen_range(0..10_000))
 }
 
 impl Drop for LanHost {
@@ -103,6 +114,8 @@ impl FoundGame {
 
 /// The most games the list of the local network shows.
 const MAX_FOUND: usize = 32;
+/// The most games one machine can show in the list.
+const MAX_FOUND_PER_MACHINE: usize = 2;
 
 /// Listens for LAN beacons (non-blocking; call [`Discovery::poll`] each frame).
 pub struct Discovery {
@@ -142,7 +155,9 @@ impl Discovery {
                 continue;
             }
             let address = SocketAddr::new(from.ip(), b.port);
-            let room = self.games.len() < MAX_FOUND;
+            let room = self.games.len() < MAX_FOUND
+                && self.games.iter().filter(|g| g.address.ip() == from.ip()).count()
+                    < MAX_FOUND_PER_MACHINE;
             match self.games.iter_mut().find(|g| g.address == address) {
                 Some(g) => {
                     g.seen = Instant::now();

@@ -24,7 +24,9 @@
    channel, version, arch }` (the staff portal counts the players on each;
    an older game leaves it out, an older server leaves it aside).
 2. `register { username, password, country }`, `login`, `resume { token }`
-   or, on a LAN server, `guest { name }` → `auth_ok { player, token }`.
+   or, on a LAN server, `guest { name, code }` → `auth_ok { player, token }`
+   (`code`, since 0.14.4: the four digits on the host's screen; a wrong one
+   is refused, and counted as a wrong password is).
    `leaderboard` and `profile` also work before signing in.
 3. The server sends `welcome`, `lounge`, `chat_history`, `tables` and
    `tournaments`, then keeps them current (`player_updated`, `chat`,

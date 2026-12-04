@@ -311,7 +311,10 @@ Only the host can start the tournament.	Turnaj může spustit jen hostitel.
 Open a table	Otevřít stůl
 Or join by address	Nebo se připoj přes adresu
 Other	Jiné
-Others can join at {ip}:{port}	Ostatní se můžou připojit na {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Ostatní se můžou připojit na {ip}:{port} s kódem {code}
+Game code	Kód hry
+It's on the host's screen.	Najdeš ho na obrazovce toho, kdo hru založil.
+Wrong code: ask the host for the game's code.	Špatný kód: zeptej se na kód toho, kdo hru založil.
 Passwords need at least 8 characters (not only digits).	Heslo musí mít aspoň 8 znaků (ne jen číslice).
 Play 1,000 rated games.	Odehraj 1 000 hodnocených her.
 Play 10 rated games.	Odehraj 10 hodnocených her.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	K LAN hře se nepodařilo připojit
-LAN game · others join at {address}	LAN hra · ostatní se připojí na {address}
+LAN game · others join at {address} with the code {code}	LAN hra · ostatní se připojí na {address} s kódem {code}
 Click to copy	Klikni pro zkopírování
 Copied.	Zkopírováno.
 Start a new game?	Začít novou hru?
@@ -2530,6 +2533,7 @@ Send again	Poslat znovu
 Enter the 6-digit code from your authenticator app.	Zadej šestimístný kód z ověřovací aplikace.
 Wrong code. Try the app's newest one.	Špatný kód. Zkus ten nejnovější z aplikace.
 Too many wrong codes. Wait a few minutes and try again.	Příliš mnoho špatných kódů. Počkej pár minut a zkus to znovu.
+Too many wrong codes today. Try again tomorrow.	Dnes příliš mnoho špatných kódů. Zkus to zase zítra.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	E-mail pro obnovení uložen. Potvrď ho otevřením odkazu, který jsme na něj poslali (podívej se i do spamu).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Odkaz jsme poslali znovu. Otevři ho a potvrď tak svůj e-mail pro obnovení (podívej se i do spamu).
 Your recovery e-mail is confirmed.	Tvůj e-mail pro obnovení je potvrzený.

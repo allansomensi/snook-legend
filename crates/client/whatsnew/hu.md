@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.4
+
+### Tizenkét liga, örökre
+A ligád mostantól a valaha elért legmagasabb értékszámodtól függ: tizenkét liga van, Újonctól Legendáig, mindegyik saját címerrel és jutalommal, amikor először eléred. Ha az értékszámod csökken, a ligádat akkor sem veszíted el.
+
+### Minden új liga ünnep
+Egy értékelt játszma végén látod, mennyit léptél előre, minden új ligát ünnepség köszönt, és a profilodban ott van A ligák útja. A társalgó köréd épül, a játék pedig biztonságosabb és könnyebb.
+
 ## 0.14.3
 
 ### Linkek a chatben

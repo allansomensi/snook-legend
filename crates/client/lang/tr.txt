@@ -311,7 +311,10 @@ Only the host can start the tournament.	Turnuvayı yalnızca kurucusu başlatabi
 Open a table	Masa aç
 Or join by address	Ya da adresle katıl
 Other	Diğer
-Others can join at {ip}:{port}	Diğerleri şu adresten katılabilir: {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Diğerleri {code} koduyla şu adresten katılabilir: {ip}:{port}
+Game code	Oyun kodu
+It's on the host's screen.	Oyunu kuranın ekranında yazıyor.
+Wrong code: ask the host for the game's code.	Kod yanlış: oyunun kodunu oyunu kurana sor.
 Passwords need at least 8 characters (not only digits).	Şifre en az 8 karakter olmalı (yalnızca rakamlardan oluşmamalı).
 Play 1,000 rated games.	1.000 puanlı oyun oyna.
 Play 10 rated games.	10 puanlı oyun oyna.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	LAN oyununa katılınamadı
-LAN game · others join at {address}	LAN oyunu · diğerleri şu adresten katılır: {address}
+LAN game · others join at {address} with the code {code}	LAN oyunu · diğerleri {code} koduyla şu adresten katılır: {address}
 Click to copy	Kopyalamak için tıkla
 Copied.	Kopyalandı.
 Start a new game?	Yeni bir oyun başlatılsın mı?
@@ -2530,6 +2533,7 @@ Send again	Tekrar gönder
 Enter the 6-digit code from your authenticator app.	Doğrulama uygulamandaki 6 haneli kodu gir.
 Wrong code. Try the app's newest one.	Kod yanlış. Uygulamadaki en yeni kodu dene.
 Too many wrong codes. Wait a few minutes and try again.	Çok fazla yanlış kod. Birkaç dakika bekleyip tekrar dene.
+Too many wrong codes today. Try again tomorrow.	Bugün çok fazla yanlış kod girildi. Yarın tekrar dene.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Kurtarma e-postası kaydedildi. Onaylamak için bu adrese gönderdiğimiz bağlantıyı aç (spam klasörüne de bak).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Bağlantıyı tekrar gönderdik. Kurtarma e-postanı onaylamak için bağlantıyı aç (spam klasörüne de bak).
 Your recovery e-mail is confirmed.	Kurtarma e-postan onaylandı.

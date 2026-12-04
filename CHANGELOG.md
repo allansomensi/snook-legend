@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 0.14.4 (protocol 27)
 
 Leagues that are kept for good: twelve of them, by the highest rating a
 player ever had, each with its emblem, a prize the first time it is reached
@@ -9,7 +9,8 @@ the lounge is built around the player, and the profile has the road of the
 leagues. What a level brings is now a surprise. For the staff: every
 platform an account has played on, and the most active players. The same
 protocol (27: the new fields are left out for games that don't know them)
-and one migration (0040); the ratings and how they move are unchanged.
+and one migration (0040); the ratings and how they move are unchanged. A
+round of security and stability fixes, and a lighter ceremony.
 
 ### Leagues
 - **Twelve leagues, never lost**: Rookie (1200), Amateur I (1250) and II
@@ -93,6 +94,22 @@ and one migration (0040); the ratings and how they move are unchanged.
 - The staff's calendar refuses dates far from any real one, which could
   keep the server busy walking weeks and months for hours.
 - Style tags no longer hide a site's address from the link rules.
+- **A refund takes back the presents it paid for**: coins bought, spent
+  on a present for another account and then refunded or disputed no
+  longer leave the item with that account. The present is taken back and
+  its price counts against what the refund owes; presents paid for with
+  coins that were not refunded stay.
+- **Wrong codes of the staff's two-step verification lock the day**:
+  after 30 wrong codes in a day the code step is shut until the next one
+  (on top of the wait of a few minutes after a few wrong ones), it is
+  written in the audit log and the account's confirmed e-mail is told
+  once. Resetting the password lifts it.
+- **A game on the local network has a code**: four digits on the host's
+  screen (in the lounge and in Local network) that a guest types to come
+  in. Anyone on the network still sees the game; only who has the code
+  joins, watches and chats. Wrong codes are counted like wrong passwords;
+  a web page can't reach the host's server, and one machine shows at most
+  two games in the list.
 
 ### Fixed
 
@@ -106,6 +123,13 @@ and one migration (0040); the ratings and how they move are unchanged.
 - The advanced statistics name the player's own league (division II was
   shown as I); games the staff annulled no longer count among the most
   active players; a failed read no longer empties a session's achievements.
+- On a phone held sideways, the league's ceremony fits the screen (a
+  smaller emblem and name, the button never over the prizes) and the
+  lounge's card of the player is lower, leaving the list more rows.
+- An achievement's sound plays when its card shows (not when the card is
+  held behind a dialog or not shown); the achievements' pane is tall
+  enough for the old medals of who has them; the emblems are drawn at the
+  resolution of a page drawn larger (a phone's) instead of enlarged.
 
 ### Performance
 

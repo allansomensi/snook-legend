@@ -311,7 +311,10 @@ Only the host can start the tournament.	শুধু হোস্ট টুর�
 Open a table	টেবিল খুলুন
 Or join by address	অথবা ঠিকানা দিয়ে যোগ দিন
 Other	অন্যান্য
-Others can join at {ip}:{port}	অন্যরা {ip}:{port} ঠিকানায় যোগ দিতে পারবেন
+Others can join at {ip}:{port} with the code {code}	অন্যরা {code} কোড দিয়ে {ip}:{port} ঠিকানায় যোগ দিতে পারবেন
+Game code	গেমের কোড
+It's on the host's screen.	হোস্টের স্ক্রিনে আছে।
+Wrong code: ask the host for the game's code.	কোড ভুল: গেমের কোড হোস্টের কাছ থেকে জেনে নিন।
 Passwords need at least 8 characters (not only digits).	পাসওয়ার্ডে কমপক্ষে 8টি অক্ষর লাগবে (শুধু সংখ্যা নয়)।
 Play 1,000 rated games.	1,000টি রেটেড গেম খেলুন।
 Play 10 rated games.	10টি রেটেড গেম খেলুন।
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	LAN গেমে যোগ দেওয়া গেল না
-LAN game · others join at {address}	LAN গেম · অন্যরা {address} ঠিকানায় যোগ দেবেন
+LAN game · others join at {address} with the code {code}	LAN গেম · অন্যরা {code} কোড দিয়ে {address} ঠিকানায় যোগ দেবেন
 Click to copy	কপি করতে ক্লিক করুন
 Copied.	কপি হয়েছে।
 Start a new game?	নতুন গেম শুরু করবেন?
@@ -2530,6 +2533,7 @@ Send again	আবার পাঠান
 Enter the 6-digit code from your authenticator app.	আপনার অথেন্টিকেটর অ্যাপ থেকে 6 সংখ্যার কোডটি লিখুন।
 Wrong code. Try the app's newest one.	কোড ভুল। অ্যাপের সবচেয়ে নতুন কোডটি দিন।
 Too many wrong codes. Wait a few minutes and try again.	অনেকবার ভুল কোড। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।
+Too many wrong codes today. Try again tomorrow.	আজ অনেকবার ভুল কোড দেওয়া হয়েছে। আগামীকাল আবার চেষ্টা করুন।
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	রিকভারি ই-মেইল সেভ হয়েছে। নিশ্চিত করতে সেখানে পাঠানো লিংকটি খুলুন (স্প্যাম ফোল্ডারও দেখুন)।
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	আমরা লিংকটি আবার পাঠিয়েছি। আপনার রিকভারি ই-মেইল নিশ্চিত করতে এটি খুলুন (স্প্যাম ফোল্ডারও দেখুন)।
 Your recovery e-mail is confirmed.	আপনার রিকভারি ই-মেইল নিশ্চিত হয়েছে।

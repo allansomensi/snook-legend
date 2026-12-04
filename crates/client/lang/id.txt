@@ -311,7 +311,10 @@ Only the host can start the tournament.	Hanya host yang bisa memulai turnamen.
 Open a table	Buka meja
 Or join by address	Atau gabung lewat alamat
 Other	Lainnya
-Others can join at {ip}:{port}	Pemain lain bisa gabung di {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Pemain lain bisa gabung di {ip}:{port} dengan kode {code}
+Game code	Kode game
+It's on the host's screen.	Ada di layar pembuat game.
+Wrong code: ask the host for the game's code.	Kode salah: minta kode game ke pembuat game.
 Passwords need at least 8 characters (not only digits).	Kata sandi minimal 8 karakter (tidak hanya angka).
 Play 1,000 rated games.	Mainkan 1.000 game ranked.
 Play 10 rated games.	Mainkan 10 game ranked.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Tidak bisa bergabung ke game LAN
-LAN game · others join at {address}	Game LAN · pemain lain gabung di {address}
+LAN game · others join at {address} with the code {code}	Game LAN · pemain lain gabung di {address} dengan kode {code}
 Click to copy	Klik untuk menyalin
 Copied.	Disalin.
 Start a new game?	Mulai game baru?
@@ -2530,6 +2533,7 @@ Send again	Kirim lagi
 Enter the 6-digit code from your authenticator app.	Masukkan kode 6 digit dari aplikasi autentikatormu.
 Wrong code. Try the app's newest one.	Kode salah. Coba kode terbaru dari aplikasi.
 Too many wrong codes. Wait a few minutes and try again.	Terlalu banyak kode salah. Tunggu beberapa menit lalu coba lagi.
+Too many wrong codes today. Try again tomorrow.	Terlalu banyak kode salah hari ini. Coba lagi besok.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	E-mail pemulihan disimpan. Buka tautan yang kami kirim ke e-mail itu untuk mengonfirmasinya (cek juga folder spam).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Kami sudah mengirim tautannya lagi. Buka tautan itu untuk mengonfirmasi e-mail pemulihanmu (cek juga folder spam).
 Your recovery e-mail is confirmed.	E-mail pemulihanmu sudah dikonfirmasi.

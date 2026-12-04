@@ -311,7 +311,10 @@ Only the host can start the tournament.	Csak a házigazda indíthatja el a verse
 Open a table	Asztal nyitása
 Or join by address	Vagy csatlakozz cím alapján
 Other	Egyéb
-Others can join at {ip}:{port}	Mások itt csatlakozhatnak: {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Mások itt csatlakozhatnak: {ip}:{port} · kód: {code}
+Game code	Játszmakód
+It's on the host's screen.	A házigazda képernyőjén látható.
+Wrong code: ask the host for the game's code.	Hibás kód: kérd el a házigazdától a játszma kódját.
 Passwords need at least 8 characters (not only digits).	A jelszó legalább 8 karakter legyen (ne csak számjegy).
 Play 1,000 rated games.	Játssz 1000 értékelt játszmát.
 Play 10 rated games.	Játssz 10 értékelt játszmát.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Nem sikerült csatlakozni a LAN-játszmához
-LAN game · others join at {address}	LAN-játszma · mások itt csatlakozhatnak: {address}
+LAN game · others join at {address} with the code {code}	LAN-játszma · mások itt csatlakozhatnak: {address} · kód: {code}
 Click to copy	Kattints a másoláshoz
 Copied.	Kimásolva.
 Start a new game?	Új játszmát kezdesz?
@@ -2530,6 +2533,7 @@ Send again	Újraküldés
 Enter the 6-digit code from your authenticator app.	Írd be a hitelesítő alkalmazásod 6 jegyű kódját.
 Wrong code. Try the app's newest one.	Hibás kód. Próbáld az alkalmazás legújabb kódjával.
 Too many wrong codes. Wait a few minutes and try again.	Túl sok hibás kód. Várj néhány percet, és próbáld újra.
+Too many wrong codes today. Try again tomorrow.	Ma túl sok hibás kód. Próbáld újra holnap.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Helyreállítási e-mail mentve. A megerősítéshez nyisd meg a linket, amit erre a címre küldtünk (a spam mappát is nézd meg).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Újra elküldtük a linket. Nyisd meg, hogy megerősítsd a helyreállítási e-mailedet (a spam mappát is nézd meg).
 Your recovery e-mail is confirmed.	A helyreállítási e-mailed megerősítve.

@@ -311,7 +311,10 @@ Only the host can start the tournament.	Μόνο ο οικοδεσπότης μ�
 Open a table	Άνοιξε τραπέζι
 Or join by address	Ή μπες με διεύθυνση
 Other	Άλλο
-Others can join at {ip}:{port}	Άλλοι μπορούν να μπουν στο {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Άλλοι μπορούν να μπουν στο {ip}:{port} με τον κωδικό {code}
+Game code	Κωδικός παρτίδας
+It's on the host's screen.	Φαίνεται στην οθόνη αυτού που φιλοξενεί την παρτίδα.
+Wrong code: ask the host for the game's code.	Λάθος κωδικός: ζήτα τον κωδικό της παρτίδας από αυτόν που τη φιλοξενεί.
 Passwords need at least 8 characters (not only digits).	Ο κωδικός χρειάζεται τουλάχιστον 8 χαρακτήρες (όχι μόνο ψηφία).
 Play 1,000 rated games.	Παίξε 1.000 βαθμολογημένες παρτίδες.
 Play 10 rated games.	Παίξε 10 βαθμολογημένες παρτίδες.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Δεν ήταν δυνατή η είσοδος στην παρτίδα LAN
-LAN game · others join at {address}	Παρτίδα LAN · οι άλλοι μπαίνουν στο {address}
+LAN game · others join at {address} with the code {code}	Παρτίδα LAN · οι άλλοι μπαίνουν στο {address} με τον κωδικό {code}
 Click to copy	Κλικ για αντιγραφή
 Copied.	Αντιγράφηκε.
 Start a new game?	Νέα παρτίδα;
@@ -2530,6 +2533,7 @@ Send again	Αποστολή ξανά
 Enter the 6-digit code from your authenticator app.	Γράψε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας.
 Wrong code. Try the app's newest one.	Λάθος κωδικός. Δοκίμασε τον πιο πρόσφατο της εφαρμογής.
 Too many wrong codes. Wait a few minutes and try again.	Πάρα πολλοί λάθος κωδικοί. Περίμενε λίγα λεπτά και δοκίμασε ξανά.
+Too many wrong codes today. Try again tomorrow.	Πάρα πολλοί λάθος κωδικοί σήμερα. Δοκίμασε ξανά αύριο.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Το email ανάκτησης αποθηκεύτηκε. Άνοιξε τον σύνδεσμο που στείλαμε εκεί για να το επιβεβαιώσεις (κοίτα και στα ανεπιθύμητα).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Στείλαμε ξανά τον σύνδεσμο. Άνοιξέ τον για να επιβεβαιώσεις το email ανάκτησης (κοίτα και στα ανεπιθύμητα).
 Your recovery e-mail is confirmed.	Το email ανάκτησής σου επιβεβαιώθηκε.

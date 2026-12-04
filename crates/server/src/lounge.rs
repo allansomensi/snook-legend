@@ -63,6 +63,9 @@ pub struct Settings {
     pub motd: String,
     /// LAN server: guests without accounts, no ratings.
     pub lan: bool,
+    /// LAN server: the code a guest gives to join (its host's screen shows
+    /// it). Empty: none asked.
+    pub lan_code: String,
     /// Simultaneous connections from one address.
     pub max_connections_per_ip: usize,
     /// A tournament player who is not online (or not free) this long after
@@ -90,6 +93,7 @@ impl Default for Settings {
             chat_history: 60,
             motd: format!("Welcome to {}! Be kind, play fair.", snook_legend_proto::GAME_NAME),
             lan: false,
+            lan_code: String::new(),
             max_connections_per_ip: 12,
             tournament_no_show: Duration::from_secs(120),
             tournament_pause: Duration::from_secs(15),

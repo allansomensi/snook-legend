@@ -311,7 +311,10 @@ Only the host can start the tournament.	Ang host lang ang puwedeng magsimula ng 
 Open a table	Magbukas ng mesa
 Or join by address	O sumali gamit ang address
 Other	Iba pa
-Others can join at {ip}:{port}	Puwedeng sumali ang iba sa {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Puwedeng sumali ang iba sa {ip}:{port} gamit ang code na {code}
+Game code	Code ng laro
+It's on the host's screen.	Nasa screen ito ng host.
+Wrong code: ask the host for the game's code.	Maling code: hingin sa host ang code ng laro.
 Passwords need at least 8 characters (not only digits).	Kailangan ng password na may hindi bababa sa 8 character (hindi puro numero).
 Play 1,000 rated games.	Maglaro ng 1,000 rated na laro.
 Play 10 rated games.	Maglaro ng 10 rated na laro.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Hindi makasali sa LAN game
-LAN game · others join at {address}	LAN game · sumasali ang iba sa {address}
+LAN game · others join at {address} with the code {code}	LAN game · sumasali ang iba sa {address} gamit ang code na {code}
 Click to copy	I-click para kopyahin
 Copied.	Nakopya.
 Start a new game?	Magsimula ng bagong laro?
@@ -2530,6 +2533,7 @@ Send again	Ipadala ulit
 Enter the 6-digit code from your authenticator app.	Ilagay ang 6-digit na code mula sa iyong authenticator app.
 Wrong code. Try the app's newest one.	Maling code. Subukan ang pinakabago sa app.
 Too many wrong codes. Wait a few minutes and try again.	Masyadong maraming maling code. Maghintay nang ilang minuto at subukan ulit.
+Too many wrong codes today. Try again tomorrow.	Masyadong maraming maling code ngayong araw. Subukan ulit bukas.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Na-save ang recovery e-mail. Buksan ang link na ipinadala namin dito para makumpirma ito (tingnan din ang spam folder).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Ipinadala namin ulit ang link. Buksan ito para makumpirma ang recovery e-mail mo (tingnan din ang spam folder).
 Your recovery e-mail is confirmed.	Kumpirmado na ang recovery e-mail mo.

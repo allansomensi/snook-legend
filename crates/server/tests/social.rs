@@ -598,7 +598,7 @@ async fn recent_opponents_latest_first_with_their_status() {
 async fn lan_guests_have_none_of_it() {
     let url = start(Settings { lan: true, ..Settings::default() }).await;
     let mut a = Client::connect_as(&url, PROTOCOL_VERSION).await;
-    a.send(ClientMsg::Guest { name: "host".into() }).await;
+    a.send(ClientMsg::Guest { name: "host".into(), code: String::new() }).await;
     a.expect("guest", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
     a.send(ClientMsg::SetStatusMessage { text: "oi".into() }).await;
     a.expect("refused", |m| is_error(m, "Guests don't have this.")).await;

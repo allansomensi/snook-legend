@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.14.4
+
+### Doze ligas, para sempre
+Sua liga agora vem do maior rating que você já teve: são doze, de Novato a Lenda, cada uma com seu emblema e um prêmio na primeira vez que você chega nela. Um rating que cai nunca tira uma liga de você.
+
+### Cada liga nova, comemorada
+O fim de uma partida valendo rating mostra o quanto você subiu, uma cerimônia celebra cada liga nova e o seu perfil ganhou o Caminho das Ligas. O salão foi refeito em volta de você, e o jogo está mais seguro e mais leve.
+
 ## 0.14.3
 
 ### Links no chat

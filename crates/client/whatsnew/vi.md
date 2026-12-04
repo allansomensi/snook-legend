@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.4
+
+### Mười hai hạng, giữ mãi mãi
+Hạng của bạn giờ dựa trên điểm cao nhất bạn từng đạt: có mười hai hạng, từ Tân binh đến Huyền thoại, mỗi hạng có huy hiệu riêng và một phần thưởng khi bạn lần đầu đạt tới. Điểm giảm không bao giờ lấy mất hạng của bạn.
+
+### Mỗi hạng mới đều được ăn mừng
+Cuối trận xếp hạng cho thấy bạn đã leo bao xa, một buổi lễ chào đón mỗi hạng mới, và hồ sơ của bạn có Con đường thăng hạng. Sảnh được xây quanh bạn, và trò chơi an toàn hơn, nhẹ hơn.
+
 ## 0.14.3
 
 ### Liên kết trong chat

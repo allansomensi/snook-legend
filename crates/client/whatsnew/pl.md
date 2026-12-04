@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.4
+
+### Dwanaście lig, na zawsze
+Twoja liga zależy teraz od najwyższego rankingu, jaki kiedykolwiek miałeś: jest ich dwanaście, od Nowicjusza do Legendy, każda ze swoim emblematem i nagrodą przy pierwszym jej osiągnięciu. Spadek rankingu nigdy nie odbiera ligi.
+
+### Każda nowa liga świętowana
+Koniec rankingowej partii pokazuje, jak wysoko się wspiąłeś, ceremonia wita każdą nową ligę, a twój profil ma Drogę przez ligi. Salon jest zbudowany wokół ciebie, a gra jest bezpieczniejsza i lżejsza.
+
 ## 0.14.3
 
 ### Linki na czacie

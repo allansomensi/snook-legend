@@ -311,7 +311,10 @@ Only the host can start the tournament.	Tylko gospodarz może rozpocząć turnie
 Open a table	Otwórz stół
 Or join by address	Lub dołącz przez adres
 Other	Inne
-Others can join at {ip}:{port}	Inni mogą dołączyć pod adresem {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Inni mogą dołączyć pod adresem {ip}:{port} z kodem {code}
+Game code	Kod gry
+It's on the host's screen.	Jest na ekranie gospodarza.
+Wrong code: ask the host for the game's code.	Błędny kod: poproś gospodarza o kod gry.
 Passwords need at least 8 characters (not only digits).	Hasło musi mieć co najmniej 8 znaków (nie same cyfry).
 Play 1,000 rated games.	Rozegraj 1000 partii rankingowych.
 Play 10 rated games.	Rozegraj 10 partii rankingowych.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Nie udało się dołączyć do gry LAN
-LAN game · others join at {address}	Gra LAN · inni dołączają pod adresem {address}
+LAN game · others join at {address} with the code {code}	Gra LAN · inni dołączają pod adresem {address} z kodem {code}
 Click to copy	Kliknij, aby skopiować
 Copied.	Skopiowano.
 Start a new game?	Zacząć nową partię?
@@ -2530,6 +2533,7 @@ Send again	Wyślij ponownie
 Enter the 6-digit code from your authenticator app.	Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.
 Wrong code. Try the app's newest one.	Błędny kod. Wpisz najnowszy z aplikacji.
 Too many wrong codes. Wait a few minutes and try again.	Za dużo błędnych kodów. Odczekaj kilka minut i spróbuj ponownie.
+Too many wrong codes today. Try again tomorrow.	Dziś za dużo błędnych kodów. Spróbuj ponownie jutro.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Zapisano e-mail do odzyskiwania. Aby go potwierdzić, otwórz link, który na niego wysłaliśmy (zajrzyj też do folderu spam).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Wysłaliśmy link ponownie. Otwórz go, aby potwierdzić e-mail do odzyskiwania (zajrzyj też do folderu spam).
 Your recovery e-mail is confirmed.	Twój e-mail do odzyskiwania jest potwierdzony.

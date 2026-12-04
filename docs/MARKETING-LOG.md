@@ -100,3 +100,12 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   (sem isso a etapa final não acha o executável e a composição do AppStream
   é pulada). O robô do envio apontou que o histórico público tem 22 dias e
   o Flathub pede dois meses: a retomar por volta de 10/01/2027.
+
+### 2026-12-04
+
+- Versão 0.14.4 publicada: doze ligas pelo maior rating que o jogador já
+  teve (de Novato a Lenda), cada uma com emblema, prêmio na primeira vez e
+  uma cerimônia; o fim da partida valendo rating mostra o quanto subiu, e o
+  perfil tem o Caminho das Ligas. O que cada nível dá virou surpresa. Uma
+  rodada de correções de segurança e estabilidade. No Android, o `.aab`
+  fica como artefato do workflow para o dono enviar ao teste fechado à mão.

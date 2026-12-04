@@ -757,6 +757,58 @@ async fn welcome_paid(server: &Server, user: &User, obj: &Value) -> Result<(), S
 
 /// Whether the player has a welcome pack paid (and not refunded) other than
 /// `payment`.
+/// A payment `p` taken back: while its buyer's coins are below zero, the
+/// items they gave since it (bought with those coins) go back, the newest
+/// first, and each one's price comes off what they owe (never more than
+/// that: nobody gains coins by it). Otherwise coins bought, given away as
+/// items to another account and then disputed would stay given.
+///
+/// Safe to run again for the same payment (the event comes back after a
+/// failure): each price is credited once (by the present's id), before the
+/// item is taken, and an item already taken is not counted again.
+async fn take_back_gifts(server: &Server, p: &crate::store::Payment) -> Result<(), String> {
+    let err = |e: crate::store::StoreError| e.to_string();
+    let mut owed = -server.store.wallet(p.user_id).await.map_err(err)?.coins;
+    if owed <= 0 {
+        return Ok(());
+    }
+    let gifts = server.store.gifts_of(p.user_id, 500).await.map_err(err)?;
+    let given = gifts
+        .iter()
+        .filter(|g| g.from_id == Some(p.user_id) && g.to_id != p.user_id && g.at >= p.at);
+    for g in given {
+        if owed <= 0 {
+            break;
+        }
+        // Items only: a month of VIP given is a payment of its own.
+        let Some(price) = shop::item(&g.code).and_then(|i| i.coins()) else { continue };
+        let back = (price as i64).min(owed);
+        let reference = format!("giftback:{}", g.id);
+        let credited = server
+            .store
+            .credit(p.user_id, back, "gift taken back", Some(&reference), now())
+            .await
+            .map_err(err)?;
+        let taken = server.store.revoke_items(g.to_id, &[g.code.as_str()]).await.map_err(err)?;
+        if credited {
+            owed -= back;
+        }
+        if taken > 0 {
+            tracing::warn!(
+                from = p.user_id,
+                to = g.to_id,
+                item = %g.code,
+                payment = %p.id,
+                "a present paid with reversed coins was taken back"
+            );
+            if let Ok(Some(friend)) = server.store.user_by_id(g.to_id).await {
+                push_wallet(server, &friend).await;
+            }
+        }
+    }
+    Ok(())
+}
+
 async fn welcome_paid_elsewhere(server: &Server, user: i64, payment: &str) -> Result<bool, String> {
     let payments = server.store.payments_of(user, 200).await.map_err(|e| e.to_string())?;
     Ok(payments.iter().any(|p| p.kind == "welcome" && !p.refunded && p.id != payment))
@@ -1062,6 +1114,8 @@ async fn apply(server: &Server, event: &Value) -> Result<(), String> {
                     .await
                     .map_err(err)?;
             }
+            // What the coins were turned into for others goes back too.
+            take_back_gifts(server, &p).await?;
             if first || taken {
                 tracing::warn!(user = p.user_id, payment = %p.id, "payment reversed ({kind})");
                 if let Ok(Some(user)) = server.store.user_by_id(p.user_id).await {

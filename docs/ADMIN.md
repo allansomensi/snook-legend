@@ -32,7 +32,9 @@ Authenticator, 1Password, Authy…).
   shown once; "I saved my recovery codes" comes before the portal.
 - **Then**, every sign-in asks for the code (or a recovery code). A code is
   used once, and a wrong one counts against the account (ten in fifteen
-  minutes stop it for a while).
+  minutes stop it for a while; thirty in a day stop it until the next day,
+  write it in the audit log and tell the account's e-mail: someone has its
+  password. Resetting the password lifts it).
 - **Keep me signed in on this device** (ticked by default in the installed
   app): the device stays signed in without the password or the code until
   it goes 30 days unused. A new 8-hour session is made from it whenever the

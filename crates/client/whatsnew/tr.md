@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.4
+
+### On iki lig, kalıcı
+Ligin artık sahip olduğun en yüksek puana göre belirleniyor: Çaylak'tan Efsane'ye on iki lig var, her birinin kendi amblemi ve ilk ulaştığında bir ödülü var. Düşen puan sana ait bir ligi asla geri almaz.
+
+### Her yeni lig kutlanır
+Puanlı bir maçın sonu ne kadar yükseldiğini gösterir, her yeni lig bir törenle karşılanır ve profilinde Lig yolu var. Salon senin etrafında kuruldu, oyun daha güvenli ve daha hafif.
+
 ## 0.14.3
 
 ### Sohbette bağlantılar

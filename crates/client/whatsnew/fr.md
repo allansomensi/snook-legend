@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.4
+
+### Douze ligues, pour toujours
+Ta ligue vient désormais du meilleur classement que tu aies jamais eu : il y en a douze, de Débutant à Légende, chacune avec son emblème et une récompense la première fois que tu l'atteins. Un classement qui baisse ne t'enlève jamais une ligue.
+
+### Chaque nouvelle ligue, fêtée
+La fin d'une partie classée montre jusqu'où tu es monté, une cérémonie accueille chaque nouvelle ligue et ton profil a Le chemin des ligues. Le salon est construit autour de toi, et le jeu est plus sûr et plus léger.
+
 ## 0.14.3
 
 ### Des liens dans le chat

@@ -170,6 +170,8 @@ pub struct Online {
     leave_armed: Option<f64>,
     /// Hosting a game on the local network: where others join it.
     pub host_address: Option<String>,
+    /// The code of the LAN game (sent with the name; shown to its host).
+    lan_code: String,
     /// This connection has signed in (a new one hasn't yet, even while the
     /// player still counts as signed in, reconnecting).
     authed: bool,
@@ -232,6 +234,9 @@ pub struct Online {
     freeze_cards: bool,
     /// A dialog was up when the card was to be drawn: it waits, unseen.
     cards_held: bool,
+    /// The card in front has played its sound (it plays once the card shows,
+    /// not when it is queued: one dropped or held behind a dialog is quiet).
+    card_cued: bool,
     pub me: Option<PlayerInfo>,
     players: Vec<PlayerInfo>,
     chat: Vec<FeedLine>,
@@ -765,10 +770,11 @@ impl Online {
         o
     }
 
-    /// A LAN server, joined as the guest `name`.
-    pub fn lan(url: &str, name: &str) -> Online {
+    /// A LAN server, joined as the guest `name` with the game's `code`.
+    pub fn lan(url: &str, name: &str, code: &str) -> Online {
         let mut o = Online::empty(url, true);
         o.username = name.to_string();
+        o.lan_code = code.to_string();
         o.rated_games = false;
         o.connect();
         o
@@ -779,6 +785,7 @@ impl Online {
             conn: None,
             leave_armed: None,
             host_address: None,
+            lan_code: String::new(),
             authed: false,
             held: Default::default(),
             stage: Stage::Idle,
@@ -800,6 +807,7 @@ impl Online {
             league_up_held: false,
             freeze_cards: false,
             cards_held: false,
+            card_cued: false,
             me: None,
             players: Vec::new(),
             chat: Vec::new(),
@@ -1105,6 +1113,7 @@ impl Online {
             card.1 += if self.freeze_cards || self.cards_held { 0.0 } else { dt };
             if card.1 >= ACHIEVEMENT_CARD_SECS {
                 self.achievement_cards.pop_front();
+                self.card_cued = false;
             }
         }
         self.league_up_tick(dt, current.as_ref(), self.playing_elsewhere);
@@ -1204,7 +1213,10 @@ impl Online {
                     self.connected = true;
                     self.authed = false;
                     if self.lan {
-                        self.send(ClientMsg::Guest { name: self.username.clone() });
+                        self.send(ClientMsg::Guest {
+                            name: self.username.clone(),
+                            code: self.lan_code.clone(),
+                        });
                         // Reconnecting stays so (its count of attempts and
                         // "Reconnected." once back), as on the global server.
                         if !matches!(self.stage, Stage::Reconnecting { .. }) {
@@ -1828,7 +1840,6 @@ impl Online {
                 } else if quiet {
                     // (Only what it unlocks, below.)
                 } else if known {
-                    crate::audio::cue(crate::game::ImpactKind::Reward, 1.0);
                     if self.achievement_cards.len() < 6 {
                         self.achievement_cards.push_back((code.clone(), 0.0));
                     }
@@ -2880,8 +2891,13 @@ impl Online {
         }
         let Some(a) = snook_legend_proto::ACHIEVEMENTS.iter().find(|a| a.code == code) else {
             self.achievement_cards.pop_front();
+            self.card_cued = false;
             return;
         };
+        if !self.card_cued {
+            self.card_cued = true;
+            crate::audio::cue(crate::game::ImpactKind::Reward, 1.0);
+        }
         let sw = crate::ui::vw();
         // On the main menu: right of its title, under the player's card
         // (narrower if need be, not over the game's name); elsewhere at the
@@ -3281,6 +3297,12 @@ impl Online {
             Stage::Authenticating => self.waiting(ui, t("Signing in…")),
             Stage::SignIn => self.draw_sign_in(ui, config),
         }
+    }
+
+    /// A LAN game that refused this player (a wrong code, a name taken):
+    /// leaving goes back to the list of the network's games.
+    pub fn join_refused(&self) -> bool {
+        self.lan && !self.authed && self.error.is_some()
     }
 
     fn draw_join_failed(&mut self, ui: &mut Ui) -> OnlineAction {
@@ -3689,9 +3711,35 @@ impl Online {
         // The host of a game on the local network sees where others join
         // (when they don't find it on their own: a firewall, isolated
         // Wi-Fi); a click copies it.
+        // The rules' pill goes after it, and the count of players at the
+        // right end: where the address doesn't fit, the code alone (the
+        // game is found on the network; the code must be typed).
+        let wide = header.w > 1150.0;
+        let label = if wide {
+            crate::i18n::rules_name(self.rules)
+        } else {
+            crate::i18n::rules_short(self.rules)
+        };
+        let pill_w = 32.0 * 0.62 + ui.text_size(label, 13.5, true).x + 60.0;
+        let room = header.x + header.w
+            - 10.0
+            - 16.0
+            - presence_width(ui, self.players.len(), 14.0, "")
+            - (title_x + title_w + 10.0)
+            - 16.0
+            - pill_w
+            - 24.0;
         let subtitle = match (&self.host_address, self.lan) {
             (Some(address), true) => {
-                tw("LAN game · others join at {address}", &[("address", address)])
+                let full = tw(
+                    "LAN game · others join at {address} with the code {code}",
+                    &[("address", address), ("code", &self.lan_code)],
+                );
+                if ui.text_size(&full, 15.0, false).x <= room {
+                    full
+                } else {
+                    format!("{} · {}: {}", t("LAN game"), t("Game code"), self.lan_code)
+                }
             }
             (None, true) => t("LAN game").to_string(),
             _ => t("lounge").to_string(),
@@ -3711,12 +3759,6 @@ impl Online {
         }
         // The rules this player plays, beside the title: a click switches
         // them ("Play now", tables and invitations follow).
-        let wide = header.w > 1150.0;
-        let label = if wide {
-            crate::i18n::rules_name(self.rules)
-        } else {
-            crate::i18n::rules_short(self.rules)
-        };
         let pill_x = title_x + title_w + 10.0 + sub_w + 16.0;
         let (pill_r, switch) =
             crate::rulesui::pill(ui, pill_x, by + 2.0, 32.0, self.rules, label, true);
@@ -4919,18 +4961,22 @@ impl Online {
     /// (a click opens their profile), and under them "Play now" with the
     /// rated switch. Returns its height (with the gap under it).
     fn draw_hero(&mut self, ui: &mut Ui, x: f32, y: f32, w: f32) -> (f32, Option<OnlineAction>) {
+        // (A phone held sideways: tighter, for the list under it to keep
+        // a few rows.)
         let short = crate::ui::short_page();
-        let pad = if short { 8.0 } else { 12.0 };
-        let id_h = if short { 46.0 } else { 76.0 };
-        let play_h = if short { 42.0 } else { 54.0 };
+        let pad = if short { 6.0 } else { 12.0 };
+        let id_h = if short { 40.0 } else { 76.0 };
+        let play_h = if short { 38.0 } else { 54.0 };
+        let between = if short { 8.0 } else { 10.0 };
+        let after = if short { 8.0 } else { 12.0 };
         let Some(me) = self.me.clone() else {
             self.draw_play_now(ui, Rect::new(x, y, w, play_h));
-            return (play_h + 12.0, None);
+            return (play_h + after, None);
         };
         let league = !me.guest && !self.lan;
         let tier = me.tier_in(self.rules);
         let color = if league { tier_color(tier) } else { GOLD };
-        let h = pad + id_h + 10.0 + play_h + pad;
+        let h = pad + id_h + between + play_h + pad;
         let card = Rect::new(x, y, w, h);
         let mut action = None;
         // The card: dark, lit in the league's colour from the emblem's side.
@@ -4974,16 +5020,17 @@ impl Online {
             }
             name_w -= rw.max(48.0) + 14.0;
         }
-        let ns = if short { 16.0 } else { 19.0 };
+        let ns = if short { 15.0 } else { 19.0 };
+        let under = if short { 4.0 } else { 6.0 };
         ui.player_name_quiet(&me, text_x, card.y + pad, ns, name_w);
         if league {
             let standing = me.standing(self.rules);
             let (name, size) =
-                fit_text(ui, t(tier.name()), if short { 13.0 } else { 15.0 }, name_w, true);
-            ui.text(&name, text_x, card.y + pad + ns + 6.0, size, color, true);
+                fit_text(ui, t(tier.name()), if short { 12.0 } else { 15.0 }, name_w, true);
+            ui.text(&name, text_x, card.y + pad + ns + under, size, color, true);
             // The way to the next league.
-            let bar_y = card.y + pad + id_h - if short { 7.0 } else { 22.0 };
-            let bar = Rect::new(text_x, bar_y, right - text_x, if short { 6.0 } else { 8.0 });
+            let bar_y = card.y + pad + id_h - if short { 1.0 } else { 22.0 };
+            let bar = Rect::new(text_x, bar_y, right - text_x, if short { 4.0 } else { 8.0 });
             crate::league_ui::bar(bar, crate::league_ui::progress(&standing), tier);
             if !short {
                 let to = crate::league_ui::to_next(&standing);
@@ -5003,10 +5050,10 @@ impl Online {
             }
         } else {
             let sub = if self.lan { t("LAN game") } else { t("guest") };
-            ui.text(sub, text_x, card.y + pad + ns + 6.0, 13.0, MUTED, false);
+            ui.text(sub, text_x, card.y + pad + ns + under, 13.0, MUTED, false);
         }
         // "Play now", and what kind of game.
-        let py = card.y + pad + id_h + 10.0;
+        let py = card.y + pad + id_h + between;
         let toggle_w = if self.lan { 0.0 } else { (w * 0.36).clamp(140.0, 220.0) };
         let gap = if self.lan { 0.0 } else { 10.0 };
         let play = Rect::new(card.x + pad, py, card.w - pad * 2.0 - toggle_w - gap, play_h);
@@ -5016,7 +5063,7 @@ impl Online {
             let toggle = Rect::new(play.x + play.w + gap, py + (play_h - th) / 2.0, toggle_w, th);
             self.rated_toggle(ui, toggle);
         }
-        (h + 12.0, action)
+        (h + after, action)
     }
 
     fn draw_play_now(&mut self, ui: &mut Ui, r: Rect) {

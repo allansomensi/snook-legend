@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.4
+
+### Twelve leagues, kept for good
+Your league now comes from the highest rating you ever had: twelve of them, from Rookie to Legend, each with its emblem and a prize the first time you reach it. A rating that falls never takes a league away.
+
+### Every new league, celebrated
+The end of a rated game shows how far you climbed, a ceremony greets every new league, and your profile has the road of the leagues. The lounge is built around you, and the game is safer and lighter.
+
 ## 0.14.3
 
 ### Links in the chat

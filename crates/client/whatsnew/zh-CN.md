@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.4
+
+### 十二个段位，永久保留
+你的段位现在取决于你曾经达到的最高积分：从新手到传奇共十二个段位，每个都有自己的徽章，首次达到时还有奖励。积分下降永远不会让你失去段位。
+
+### 每个新段位都值得庆祝
+积分对局结束时会显示你上升了多少，每到一个新段位都有庆典，个人资料里还新增了段位之路。大厅围绕你重新打造，游戏也更安全、更流畅。
+
 ## 0.14.3
 
 ### 聊天中的链接

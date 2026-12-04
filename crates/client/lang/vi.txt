@@ -311,7 +311,10 @@ Only the host can start the tournament.	Chỉ người tạo giải mới có th
 Open a table	Mở bàn
 Or join by address	Hoặc tham gia bằng địa chỉ
 Other	Khác
-Others can join at {ip}:{port}	Người khác có thể tham gia tại {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Người khác có thể tham gia tại {ip}:{port} với mã {code}
+Game code	Mã ván
+It's on the host's screen.	Mã hiện trên màn hình của người tạo ván.
+Wrong code: ask the host for the game's code.	Sai mã: hãy hỏi người tạo ván mã của ván.
 Passwords need at least 8 characters (not only digits).	Mật khẩu cần ít nhất 8 ký tự (không chỉ gồm chữ số).
 Play 1,000 rated games.	Chơi 1.000 ván xếp hạng.
 Play 10 rated games.	Chơi 10 ván xếp hạng.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Không thể tham gia ván LAN
-LAN game · others join at {address}	Ván LAN · người khác tham gia tại {address}
+LAN game · others join at {address} with the code {code}	Ván LAN · người khác tham gia tại {address} với mã {code}
 Click to copy	Bấm để sao chép
 Copied.	Đã sao chép.
 Start a new game?	Bắt đầu ván mới?
@@ -2530,6 +2533,7 @@ Send again	Gửi lại
 Enter the 6-digit code from your authenticator app.	Nhập mã 6 chữ số từ ứng dụng xác thực của bạn.
 Wrong code. Try the app's newest one.	Sai mã. Hãy thử mã mới nhất trong ứng dụng.
 Too many wrong codes. Wait a few minutes and try again.	Nhập sai mã quá nhiều lần. Hãy đợi vài phút rồi thử lại.
+Too many wrong codes today. Try again tomorrow.	Hôm nay nhập sai mã quá nhiều lần. Hãy thử lại vào ngày mai.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Đã lưu email khôi phục. Hãy mở liên kết chúng tôi đã gửi đến email đó để xác nhận (kiểm tra cả thư mục thư rác).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Chúng tôi đã gửi lại liên kết. Hãy mở liên kết để xác nhận email khôi phục của bạn (kiểm tra cả thư mục thư rác).
 Your recovery e-mail is confirmed.	Email khôi phục của bạn đã được xác nhận.

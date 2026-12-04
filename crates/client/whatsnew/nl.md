@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.4
+
+### Twaalf klassen, voor altijd
+Je klasse komt nu van de hoogste rating die je ooit had: twaalf in totaal, van Groentje tot Legende, elk met een embleem en een prijs de eerste keer dat je hem haalt. Een rating die daalt, neemt je nooit een klasse af.
+
+### Elke nieuwe klasse gevierd
+Het einde van een spel met rating laat zien hoe ver je bent gestegen, een ceremonie viert elke nieuwe klasse en je profiel heeft De weg door de klassen. De lounge draait om jou, en het spel is veiliger en lichter.
+
 ## 0.14.3
 
 ### Links in de chat

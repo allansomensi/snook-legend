@@ -47,7 +47,8 @@ thread_local! {
 }
 
 fn step_for(size: f32) -> u32 {
-    let pixels = size * crate::ui::ui_scale();
+    // (In the screen's pixels: a page drawn larger, a phone's, counts.)
+    let pixels = size * crate::ui::raster_scale();
     STEPS.iter().copied().find(|s| *s as f32 >= pixels * 0.95).unwrap_or(STEPS[STEPS.len() - 1])
 }
 

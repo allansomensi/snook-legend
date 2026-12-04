@@ -162,9 +162,12 @@ wss://snook-server.onrender.com/ws
 Não precisa de servidor nenhum: em **Rede local**, um jogador clica em
 **Hospedar uma partida neste computador** e os outros veem a partida na lista
 (descoberta automática por broadcast UDP na porta 47878) ou entram pelo IP
-mostrado na tela (porta 47879). Na primeira vez o Windows pergunta sobre o
-firewall: permita em **redes privadas**. Na LAN não há contas nem rating; há
-salão, chat, mesas, torneios e partidas como no online.
+mostrado na tela (porta 47879). Para entrar, cada um digita o **código da
+partida**: quatro dígitos que aparecem na tela de quem hospeda (no salão e em
+Rede local); quem está na rede vê a partida, só quem tem o código entra. Na
+primeira vez o Windows pergunta sobre o firewall: permita em **redes
+privadas**. Na LAN não há contas nem rating; há salão, chat, mesas, torneios e
+partidas como no online.
 
 ## 6. Publicar versões (GitHub Actions)
 

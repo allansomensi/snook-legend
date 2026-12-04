@@ -2083,13 +2083,15 @@ async fn game() {
                         },
                         Screen::Lan => {
                             let ls = lan_screen.get_or_insert_with(LanScreen::new);
-                            let hosting =
-                                lan.as_ref().and_then(|l| l.host.as_ref()).map(|h| h.port);
+                            let hosting = lan
+                                .as_ref()
+                                .and_then(|l| l.host.as_ref())
+                                .map(|h| (h.port, h.code.as_str()));
                             match ui.page(ui::PAGE_HEIGHT, |ui| ls.draw(ui, &mut config, hosting)) {
                                 LanAction::Back => next = Some(Screen::Menu),
                                 LanAction::Host(name) => {
                                     if let Some((host, url)) = ls.host(&name) {
-                                        let mut net = Online::lan(&url, &name);
+                                        let mut net = Online::lan(&url, &name, &host.code);
                                         net.host_address =
                                             lan::local_ip().map(|ip| format!("{ip}:{}", host.port));
                                         lan = Some(LanSession { host: Some(host), net });
@@ -2097,10 +2099,10 @@ async fn game() {
                                         next = Some(Screen::LanLounge);
                                     }
                                 }
-                                LanAction::Join(url, name) => {
+                                LanAction::Join(url, name, code) => {
                                     lan = Some(LanSession {
                                         host: None,
-                                        net: Online::lan(&url, &name),
+                                        net: Online::lan(&url, &name, &code),
                                     });
                                     config.save();
                                     next = Some(Screen::LanLounge);
@@ -2109,17 +2111,22 @@ async fn game() {
                             }
                         }
                         Screen::LanLounge => match lan.as_mut() {
-                            Some(l) => match l.net.draw(&mut ui, &mut config) {
-                                OnlineAction::Leave => {
-                                    // Leaving a LAN game closes it (and stops hosting).
-                                    lan = None;
-                                    next = Some(Screen::Menu);
+                            Some(l) => {
+                                match (l.net.join_refused(), l.net.draw(&mut ui, &mut config)) {
+                                    (refused, OnlineAction::Leave) => {
+                                        // Leaving a LAN game closes it (and stops hosting);
+                                        // a game that wouldn't let this player in goes
+                                        // back to the network's games (a code to fix).
+                                        lan = None;
+                                        next =
+                                            Some(if refused { Screen::Lan } else { Screen::Menu });
+                                    }
+                                    (_, OnlineAction::Profile(name)) => {
+                                        l.net.request_profile(&name);
+                                    }
+                                    _ => {}
                                 }
-                                OnlineAction::Profile(name) => {
-                                    l.net.request_profile(&name);
-                                }
-                                _ => {}
-                            },
+                            }
                             None => next = Some(Screen::Lan),
                         },
                         Screen::Ranking => match ui

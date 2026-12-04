@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.4
+
+### Dua belas liga, selamanya
+Ligamu kini ditentukan oleh rating tertinggi yang pernah kamu capai: ada dua belas, dari Pemula sampai Legenda, masing-masing dengan lambangnya dan hadiah saat pertama kali kamu mencapainya. Rating yang turun tidak pernah mengambil ligamu.
+
+### Setiap liga baru dirayakan
+Akhir pertandingan ber-rating menunjukkan seberapa jauh kamu naik, sebuah upacara menyambut setiap liga baru, dan profilmu punya Jalur liga. Lounge dibangun di sekitarmu, dan game lebih aman dan lebih ringan.
+
 ## 0.14.3
 
 ### Tautan di chat

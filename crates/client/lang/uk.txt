@@ -311,7 +311,10 @@ Only the host can start the tournament.	Лише організатор може
 Open a table	Відкрити стіл
 Or join by address	Або приєднайтеся за адресою
 Other	Інше
-Others can join at {ip}:{port}	Інші можуть приєднатися за адресою {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Інші можуть приєднатися за адресою {ip}:{port} з кодом {code}
+Game code	Код гри
+It's on the host's screen.	Він на екрані організатора гри.
+Wrong code: ask the host for the game's code.	Неправильний код: попросіть код гри в організатора.
 Passwords need at least 8 characters (not only digits).	Пароль має містити щонайменше 8 символів (не лише цифри).
 Play 1,000 rated games.	Зіграйте 1000 рейтингових партій.
 Play 10 rated games.	Зіграйте 10 рейтингових партій.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Не вдалося приєднатися до гри в LAN
-LAN game · others join at {address}	Гра в LAN · інші приєднуються за адресою {address}
+LAN game · others join at {address} with the code {code}	Гра в LAN · інші приєднуються за адресою {address} з кодом {code}
 Click to copy	Клацніть, щоб скопіювати
 Copied.	Скопійовано.
 Start a new game?	Почати нову партію?
@@ -2530,6 +2533,7 @@ Send again	Надіслати ще раз
 Enter the 6-digit code from your authenticator app.	Введіть 6-значний код із застосунку для автентифікації.
 Wrong code. Try the app's newest one.	Неправильний код. Введіть найновіший із застосунку.
 Too many wrong codes. Wait a few minutes and try again.	Забагато неправильних кодів. Зачекайте кілька хвилин і спробуйте ще раз.
+Too many wrong codes today. Try again tomorrow.	Сьогодні забагато неправильних кодів. Спробуйте завтра.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Пошту для відновлення збережено. Щоб підтвердити її, відкрийте посилання, яке ми туди надіслали (перегляньте й папку «Спам»).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Ми надіслали посилання ще раз. Відкрийте його, щоб підтвердити пошту для відновлення (перегляньте й папку «Спам»).
 Your recovery e-mail is confirmed.	Пошту для відновлення підтверджено.

@@ -311,7 +311,10 @@ Only the host can start the tournament.	Nur der Gastgeber kann das Turnier start
 Open a table	Tisch eröffnen
 Or join by address	Oder per Adresse beitreten
 Other	Sonstiges
-Others can join at {ip}:{port}	Andere können unter {ip}:{port} beitreten
+Others can join at {ip}:{port} with the code {code}	Andere können unter {ip}:{port} mit dem Code {code} beitreten
+Game code	Spielcode
+It's on the host's screen.	Er steht auf dem Bildschirm des Gastgebers.
+Wrong code: ask the host for the game's code.	Falscher Code: Frag den Gastgeber nach dem Code der Partie.
 Passwords need at least 8 characters (not only digits).	Passwörter brauchen mindestens 8 Zeichen (nicht nur Ziffern).
 Play 1,000 rated games.	Spiele 1.000 gewertete Partien.
 Play 10 rated games.	Spiele 10 gewertete Partien.
@@ -1771,7 +1774,7 @@ PgUp	Bild↑
 PgDn	Bild↓
 Ins	Einfg
 Could not join the LAN game	Beitritt zur LAN-Partie fehlgeschlagen
-LAN game · others join at {address}	LAN-Partie · andere treten unter {address} bei
+LAN game · others join at {address} with the code {code}	LAN-Partie · andere treten unter {address} mit dem Code {code} bei
 Click to copy	Zum Kopieren klicken
 Copied.	Kopiert.
 Start a new game?	Neue Partie starten?
@@ -2530,6 +2533,7 @@ Send again	Erneut senden
 Enter the 6-digit code from your authenticator app.	Gib den 6-stelligen Code aus deiner Authenticator-App ein.
 Wrong code. Try the app's newest one.	Falscher Code. Versuch den neuesten aus der App.
 Too many wrong codes. Wait a few minutes and try again.	Zu viele falsche Codes. Warte ein paar Minuten und versuch es noch einmal.
+Too many wrong codes today. Try again tomorrow.	Heute zu viele falsche Codes. Versuch es morgen wieder.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Wiederherstellungs-E-Mail gespeichert. Öffne den Link, den wir dorthin geschickt haben, um sie zu bestätigen (schau auch im Spam-Ordner nach).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Wir haben den Link noch einmal geschickt. Öffne ihn, um deine Wiederherstellungs-E-Mail zu bestätigen (schau auch im Spam-Ordner nach).
 Your recovery e-mail is confirmed.	Deine Wiederherstellungs-E-Mail ist bestätigt.

@@ -265,7 +265,7 @@ async fn guests_of_a_lan_server_chat() {
                 client: Default::default(),
             })
             .await;
-            c.send(ClientMsg::Guest { name: name.into() }).await;
+            c.send(ClientMsg::Guest { name: name.into(), code: String::new() }).await;
             c.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
             c
         }

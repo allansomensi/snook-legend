@@ -311,7 +311,10 @@ Only the host can start the tournament.	المضيف وحده يمكنه بدء 
 Open a table	فتح طاولة
 Or join by address	أو انضم بالعنوان
 Other	أخرى
-Others can join at {ip}:{port}	يمكن للآخرين الانضمام عبر {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	يمكن للآخرين الانضمام عبر {ip}:{port} بالرمز {code}
+Game code	رمز المباراة
+It's on the host's screen.	تجده على شاشة المضيف.
+Wrong code: ask the host for the game's code.	رمز خاطئ: اطلب رمز المباراة من المضيف.
 Passwords need at least 8 characters (not only digits).	يجب أن تتكون كلمة المرور من 8 أحرف على الأقل (لا أرقام فقط).
 Play 1,000 rated games.	العب 1000 مباراة مصنفة.
 Play 10 rated games.	العب 10 مباريات مصنفة.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	تعذر الانضمام إلى مباراة LAN
-LAN game · others join at {address}	مباراة LAN · ينضم الآخرون عبر {address}
+LAN game · others join at {address} with the code {code}	مباراة LAN · ينضم الآخرون عبر {address} بالرمز {code}
 Click to copy	انقر للنسخ
 Copied.	تم النسخ.
 Start a new game?	بدء مباراة جديدة؟
@@ -2530,6 +2533,7 @@ Send again	إعادة الإرسال
 Enter the 6-digit code from your authenticator app.	أدخل الرمز المكون من 6 أرقام من تطبيق المصادقة.
 Wrong code. Try the app's newest one.	رمز خاطئ. جرب أحدث رمز في التطبيق.
 Too many wrong codes. Wait a few minutes and try again.	رموز خاطئة كثيرة جدا. انتظر بضع دقائق ثم حاول مرة أخرى.
+Too many wrong codes today. Try again tomorrow.	رموز خاطئة كثيرة اليوم. حاول مجددًا غدًا.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	تم حفظ بريد الاسترداد. افتح الرابط الذي أرسلناه إليه لتأكيده (تحقق من مجلد الرسائل المزعجة أيضا).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	أرسلنا الرابط مرة أخرى. افتحه لتأكيد بريد الاسترداد (تحقق من مجلد الرسائل المزعجة أيضا).
 Your recovery e-mail is confirmed.	تم تأكيد بريد الاسترداد.

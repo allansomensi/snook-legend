@@ -311,7 +311,10 @@ Only the host can start the tournament.	Начать турнир может т�
 Open a table	Открыть стол
 Or join by address	Или подключитесь по адресу
 Other	Другое
-Others can join at {ip}:{port}	Другие могут подключиться по адресу {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Другие могут подключиться по адресу {ip}:{port} с кодом {code}
+Game code	Код партии
+It's on the host's screen.	Он на экране того, кто создал партию.
+Wrong code: ask the host for the game's code.	Неверный код: спросите код партии у того, кто её создал.
 Passwords need at least 8 characters (not only digits).	Пароль: не менее 8 символов (не только цифры).
 Play 1,000 rated games.	Сыграйте 1000 рейтинговых партий.
 Play 10 rated games.	Сыграйте 10 рейтинговых партий.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Не удалось подключиться к LAN-партии
-LAN game · others join at {address}	LAN-партия · подключение по адресу {address}
+LAN game · others join at {address} with the code {code}	LAN-партия · подключение по адресу {address} с кодом {code}
 Click to copy	Нажмите, чтобы скопировать
 Copied.	Скопировано.
 Start a new game?	Начать новую партию?
@@ -2530,6 +2533,7 @@ Send again	Отправить ещё раз
 Enter the 6-digit code from your authenticator app.	Введите 6-значный код из приложения-аутентификатора.
 Wrong code. Try the app's newest one.	Неверный код. Введите самый новый из приложения.
 Too many wrong codes. Wait a few minutes and try again.	Слишком много неверных кодов. Подождите несколько минут и попробуйте снова.
+Too many wrong codes today. Try again tomorrow.	Сегодня слишком много неверных кодов. Попробуйте завтра.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Почта для восстановления сохранена. Чтобы подтвердить её, откройте ссылку, которую мы туда отправили (загляните и в папку «Спам»).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Мы отправили ссылку ещё раз. Откройте её, чтобы подтвердить почту для восстановления (загляните и в папку «Спам»).
 Your recovery e-mail is confirmed.	Почта для восстановления подтверждена.

@@ -293,6 +293,8 @@ async fn reset(
     tracing::info!(user = user.id, "password reset by e-mail");
     // The password's own limits start over: the owner is back.
     server.auth().forget_failures(&user.username);
+    // (And the wrong codes: the owner took the account back.)
+    server.auth().code_ok(user.id);
     let lang = lang_of(&headers);
     notify_password_changed(&server, &user, lang);
     (StatusCode::OK, Json(json!({ "ok": true, "username": user.username }))).into_response()
@@ -305,6 +307,23 @@ pub async fn signed_out_everywhere(server: &Server, user: &User, why: &str) {
         tracing::error!("signing {} out: {e}", user.username);
     }
     server.with(|l| l.kick(&user.username, why));
+}
+
+/// Tells the account's confirmed recovery e-mail that its two-step codes
+/// are locked for the day (wrong ones, again and again: someone has the
+/// password). In the account's language as far as its country says.
+pub async fn tell_codes_locked(server: &Server, user_id: i64) {
+    if !server.mail.enabled() {
+        return;
+    }
+    let Ok(Some(user)) = server.store.user_by_id(user_id).await else { return };
+    let confirmed = server.store.confirmed_email(user.id).await.ok().flatten();
+    if !email_confirmed(&user, confirmed.as_deref()) {
+        return;
+    }
+    let Some(email) = user.recovery_email.as_deref() else { return };
+    let lang = Lang::of_country(&user.country);
+    server.mail.send(email, mail::codes_locked(lang, &user.username)).await;
 }
 
 /// Tells the account's confirmed recovery e-mail that its password changed

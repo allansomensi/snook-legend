@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.4
+
+### Labindalawang liga, panghabambuhay
+Ang liga mo ngayon ay galing sa pinakamataas na rating na naabot mo: labindalawa sila, mula Baguhan hanggang Alamat, bawat isa may sariling emblema at premyo sa unang beses mong maabot ito. Hindi ka kailanman mawawalan ng liga kapag bumaba ang rating mo.
+
+### Bawat bagong liga, ipinagdiriwang
+Ipinapakita ng dulo ng rated na laro kung gaano ka kataas umakyat, may seremonya para sa bawat bagong liga, at may Ang daan ng mga liga sa profile mo. Ang lounge ay binuo sa paligid mo, at mas ligtas at mas magaan ang laro.
+
 ## 0.14.3
 
 ### Mga link sa chat

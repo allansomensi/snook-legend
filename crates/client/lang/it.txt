@@ -311,7 +311,10 @@ Only the host can start the tournament.	Solo l'organizzatore può avviare il tor
 Open a table	Apri un tavolo
 Or join by address	Oppure unisciti tramite indirizzo
 Other	Altro
-Others can join at {ip}:{port}	Gli altri possono unirsi su {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Gli altri possono unirsi su {ip}:{port} con il codice {code}
+Game code	Codice della partita
+It's on the host's screen.	È sullo schermo di chi la ospita.
+Wrong code: ask the host for the game's code.	Codice errato: chiedi il codice della partita a chi la ospita.
 Passwords need at least 8 characters (not only digits).	La password deve avere almeno 8 caratteri (non solo cifre).
 Play 1,000 rated games.	Gioca 1.000 partite classificate.
 Play 10 rated games.	Gioca 10 partite classificate.
@@ -1771,7 +1774,7 @@ PgUp	Pag↑
 PgDn	Pag↓
 Ins	Ins
 Could not join the LAN game	Impossibile entrare nella partita LAN
-LAN game · others join at {address}	Partita LAN · gli altri entrano su {address}
+LAN game · others join at {address} with the code {code}	Partita LAN · gli altri entrano su {address} con il codice {code}
 Click to copy	Clicca per copiare
 Copied.	Copiato.
 Start a new game?	Iniziare una nuova partita?
@@ -2530,6 +2533,7 @@ Send again	Invia di nuovo
 Enter the 6-digit code from your authenticator app.	Inserisci il codice a 6 cifre della tua app di autenticazione.
 Wrong code. Try the app's newest one.	Codice errato. Prova il più recente dell'app.
 Too many wrong codes. Wait a few minutes and try again.	Troppi codici errati. Attendi qualche minuto e riprova.
+Too many wrong codes today. Try again tomorrow.	Troppi codici errati oggi. Riprova domani.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	E-mail di recupero salvata. Apri il link che ti abbiamo inviato per confermarla (controlla anche nella cartella spam).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Ti abbiamo inviato di nuovo il link. Aprilo per confermare la tua e-mail di recupero (controlla anche nella cartella spam).
 Your recovery e-mail is confirmed.	La tua e-mail di recupero è confermata.

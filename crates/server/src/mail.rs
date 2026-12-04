@@ -420,6 +420,59 @@ pub fn confirm_email(lang: Lang, username: &str, email: &str, url: &str, days: i
     layout(w)
 }
 
+/// The staff account's two-step codes are shut for the day: too many
+/// wrong ones were tried.
+pub fn codes_locked(lang: Lang, username: &str) -> Mail {
+    let w = match lang {
+        Lang::Pt => Words {
+            subject: "Códigos errados demais na conta do Snook Legend".into(),
+            before: vec![
+                format!("Olá, {username}!"),
+                format!(
+                    "Alguém digitou a senha certa da conta {username} e depois errou o código de verificação em duas etapas muitas vezes hoje. Para proteger a conta, os códigos ficam bloqueados até amanhã."
+                ),
+            ],
+            button: None,
+            after: vec![
+                "Se não foi você, troque a senha agora: quem tentou sabe qual é. Um aparelho mantido conectado continua entrando normalmente.".into(),
+                "Foi você? Espere até amanhã e tente de novo, com o código do app.".into(),
+            ],
+            footer: footer(lang, username),
+        },
+        Lang::Es => Words {
+            subject: "Demasiados códigos incorrectos en la cuenta de Snook Legend".into(),
+            before: vec![
+                format!("¡Hola, {username}!"),
+                format!(
+                    "Alguien escribió la contraseña correcta de la cuenta {username} y luego se equivocó muchas veces hoy con el código de la verificación en dos pasos. Para proteger la cuenta, los códigos quedan bloqueados hasta mañana."
+                ),
+            ],
+            button: None,
+            after: vec![
+                "Si no fuiste tú, cambia la contraseña ahora: quien lo intentó la conoce. Un dispositivo que mantiene la sesión sigue entrando con normalidad.".into(),
+                "¿Fuiste tú? Espera hasta mañana y vuelve a intentarlo con el código de la app.".into(),
+            ],
+            footer: footer(lang, username),
+        },
+        Lang::En => Words {
+            subject: "Too many wrong codes on your Snook Legend account".into(),
+            before: vec![
+                format!("Hi {username},"),
+                format!(
+                    "Someone typed the right password of the account {username} and then got the two-step verification code wrong many times today. To protect the account, codes are locked until tomorrow."
+                ),
+            ],
+            button: None,
+            after: vec![
+                "If it wasn't you, change the password now: whoever tried knows it. A device kept signed in still gets in as usual.".into(),
+                "Was it you? Wait until tomorrow and try again with the app's code.".into(),
+            ],
+            footer: footer(lang, username),
+        },
+    };
+    layout(w)
+}
+
 /// The account's password changed (by a link or in the game).
 pub fn password_changed(lang: Lang, username: &str) -> Mail {
     let w = match lang {

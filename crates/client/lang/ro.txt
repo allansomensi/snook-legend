@@ -311,7 +311,10 @@ Only the host can start the tournament.	Doar gazda poate începe turneul.
 Open a table	Deschide o masă
 Or join by address	Sau intră după adresă
 Other	Altceva
-Others can join at {ip}:{port}	Alții pot intra la {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Alții pot intra la {ip}:{port} cu codul {code}
+Game code	Codul jocului
+It's on the host's screen.	Apare pe ecranul gazdei.
+Wrong code: ask the host for the game's code.	Cod greșit: cere-i gazdei codul jocului.
 Passwords need at least 8 characters (not only digits).	Parola trebuie să aibă cel puțin 8 caractere (nu doar cifre).
 Play 1,000 rated games.	Joacă 1.000 de partide cu rating.
 Play 10 rated games.	Joacă 10 partide cu rating.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Nu s-a putut intra în partida LAN
-LAN game · others join at {address}	Partidă LAN · ceilalți intră la {address}
+LAN game · others join at {address} with the code {code}	Partidă LAN · ceilalți intră la {address} cu codul {code}
 Click to copy	Dă clic ca să copiezi
 Copied.	Copiat.
 Start a new game?	Începi o partidă nouă?
@@ -2530,6 +2533,7 @@ Send again	Trimite din nou
 Enter the 6-digit code from your authenticator app.	Introdu codul de 6 cifre din aplicația de autentificare.
 Wrong code. Try the app's newest one.	Cod greșit. Încearcă cel mai nou cod din aplicație.
 Too many wrong codes. Wait a few minutes and try again.	Prea multe coduri greșite. Așteaptă câteva minute și încearcă din nou.
+Too many wrong codes today. Try again tomorrow.	Prea multe coduri greșite azi. Încearcă din nou mâine.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	E-mailul de recuperare a fost salvat. Deschide linkul pe care l-am trimis la această adresă ca să-l confirmi (verifică și dosarul de spam).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Am trimis din nou linkul. Deschide-l ca să confirmi e-mailul de recuperare (verifică și dosarul de spam).
 Your recovery e-mail is confirmed.	E-mailul de recuperare este confirmat.

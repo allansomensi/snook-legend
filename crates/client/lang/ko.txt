@@ -311,7 +311,10 @@ Only the host can start the tournament.	호스트만 토너먼트를 시작할 �
 Open a table	테이블 열기
 Or join by address	또는 주소로 참가
 Other	기타
-Others can join at {ip}:{port}	다른 사람은 {ip}:{port}로 참가할 수 있어요
+Others can join at {ip}:{port} with the code {code}	다른 사람은 {ip}:{port}에서 코드 {code}로 참가할 수 있어요
+Game code	게임 코드
+It's on the host's screen.	게임을 연 사람의 화면에 있어요.
+Wrong code: ask the host for the game's code.	코드가 틀렸어요. 게임을 연 사람에게 코드를 물어보세요.
 Passwords need at least 8 characters (not only digits).	비밀번호는 8자 이상이어야 해요(숫자만은 안 돼요).
 Play 1,000 rated games.	레이팅 게임을 1,000판 플레이하세요.
 Play 10 rated games.	레이팅 게임을 10판 플레이하세요.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	LAN 게임에 참가할 수 없어요
-LAN game · others join at {address}	LAN 게임 · 다른 사람은 {address}로 참가
+LAN game · others join at {address} with the code {code}	LAN 게임 · 다른 사람은 {address}에서 코드 {code}로 참가
 Click to copy	클릭해서 복사
 Copied.	복사했어요.
 Start a new game?	새 게임을 시작할까요?
@@ -2530,6 +2533,7 @@ Send again	다시 보내기
 Enter the 6-digit code from your authenticator app.	인증 앱에 표시된 6자리 코드를 입력하세요.
 Wrong code. Try the app's newest one.	코드가 틀렸어요. 앱의 가장 최근 코드를 입력하세요.
 Too many wrong codes. Wait a few minutes and try again.	잘못된 코드를 너무 많이 입력했어요. 몇 분 기다린 후 다시 시도하세요.
+Too many wrong codes today. Try again tomorrow.	오늘 틀린 코드가 너무 많아요. 내일 다시 시도하세요.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	복구 이메일을 저장했어요. 확인하려면 이 주소로 보낸 링크를 열어 주세요(스팸함도 확인하세요).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	링크를 다시 보냈어요. 링크를 열어 복구 이메일을 확인해 주세요(스팸함도 확인하세요).
 Your recovery e-mail is confirmed.	복구 이메일이 확인됐어요.

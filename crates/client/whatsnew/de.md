@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.4
+
+### Zwölf Ligen, für immer
+Deine Liga richtet sich jetzt nach der höchsten Wertung, die du je hattest: zwölf Stück, von Neuling bis Legende, jede mit ihrem Emblem und einem Preis, wenn du sie zum ersten Mal erreichst. Eine Wertung, die fällt, nimmt dir nie eine Liga weg.
+
+### Jede neue Liga wird gefeiert
+Das Ende eines gewerteten Spiels zeigt, wie weit du aufgestiegen bist, eine Zeremonie begrüßt jede neue Liga, und dein Profil hat Der Weg durch die Ligen. Die Lounge dreht sich um dich, und das Spiel ist sicherer und leichter.
+
 ## 0.14.3
 
 ### Links im Chat

@@ -18,13 +18,15 @@ pub enum LanAction {
     Back,
     /// Host a game as `name`.
     Host(String),
-    /// Join the server at this address as `name`.
-    Join(String, String),
+    /// Join the server at this address as `name`, with the game's code.
+    Join(String, String, String),
 }
 
 pub struct LanScreen {
     discovery: Discovery,
     address: String,
+    /// The code of the game to join (from its host's screen).
+    code: String,
     error: Option<String>,
     first: crate::ui::Scroll,
     /// The name field was filled in once (emptying it must not refill it).
@@ -43,19 +45,23 @@ const HINT: f32 = 12.0;
 /// A game in the list, and how many show without scrolling.
 const ROW_H: f32 = 48.0;
 const ROWS: usize = 3;
+/// The field of a game's code (four digits).
+const CODE_W: f32 = 96.0;
 
 impl LanScreen {
     pub fn new() -> LanScreen {
         LanScreen {
             discovery: Discovery::new(),
             address: String::new(),
+            code: String::new(),
             error: None,
             first: Default::default(),
             named: false,
         }
     }
 
-    /// Starts hosting; returns the address to join.
+    /// Starts hosting; returns the address to join (the host's code is
+    /// in [`LanHost::code`]).
     pub fn host(&mut self, name: &str) -> Option<(LanHost, String)> {
         match LanHost::start(name) {
             Ok(host) => {
@@ -69,7 +75,13 @@ impl LanScreen {
         }
     }
 
-    pub fn draw(&mut self, ui: &mut Ui, config: &mut Config, hosting: Option<u16>) -> LanAction {
+    /// `hosting`: the port and the code of the game this computer hosts.
+    pub fn draw(
+        &mut self,
+        ui: &mut Ui,
+        config: &mut Config,
+        hosting: Option<(u16, &str)>,
+    ) -> LanAction {
         self.discovery.poll();
         let sw = crate::ui::vw();
         let sh = crate::ui::vh();
@@ -108,10 +120,14 @@ impl LanScreen {
             }
         };
         let note_lines = ui.wrap(note, inner, HINT);
-        let hosting_line = hosting.map(|port| {
+        let hosting_line = hosting.map(|(port, code)| {
             let ip = local_ip().unwrap_or_else(|| "?".into());
-            tw("Others can join at {ip}:{port}", &[("ip", &ip), ("port", &port)])
+            tw(
+                "Others can join at {ip}:{port} with the code {code}",
+                &[("ip", &ip), ("port", &port), ("code", &code)],
+            )
         });
+        let code_hint = ui.wrap(t("It's on the host's screen."), inner - CODE_W - 12.0, HINT);
         // Everything but the list, which gets what the window leaves (up to
         // a few rows, at least one).
         let heading = if two { 0.0 } else { 28.0 + 15.0 + 12.0 }; // the games' (on the right)
@@ -119,6 +135,7 @@ impl LanScreen {
             + LABEL_H + CONTROL_H + 6.0 + HINT   // name and its rule
             + 20.0 + 44.0                        // host button
             + if hosting_line.is_some() { 26.0 } else { 0.0 }
+            + LABEL_H + CONTROL_H + 20.0         // the code to join with
             + heading
             + 20.0 + LABEL_H + CONTROL_H         // by address
             + 12.0 + note_lines.len() as f32 * (HINT + 3.0)
@@ -181,6 +198,27 @@ impl LanScreen {
             }
         }
         y += 44.0 + if two { 20.0 } else { 28.0 };
+
+        // The code of the game to join: four digits, from its host's screen
+        // (who is on the network sees the games, who has the code comes in).
+        ui.text(t("Game code"), x, y, 13.0, MUTED, true);
+        let code_r = Rect::new(x, y + LABEL_H, CODE_W, CONTROL_H);
+        let code_enter = ui.text_input(52, code_r, &mut self.code, 4);
+        self.code.retain(|c| c.is_ascii_digit());
+        if self.code.is_empty() && ui.focus != Some(52) {
+            let size = (CONTROL_H * 0.5).clamp(12.0, 18.0);
+            let ty = code_r.y + (CONTROL_H - size) / 2.0;
+            let faint = Color::new(MUTED.r, MUTED.g, MUTED.b, 0.6);
+            ui.text("0000", code_r.x + 8.0, ty, size, faint, false);
+        }
+        let hint_h = code_hint.len() as f32 * (HINT + 3.0) - 3.0;
+        let mut hy = code_r.y + (CONTROL_H - hint_h) / 2.0;
+        for line in &code_hint {
+            ui.text(line, code_r.x + CODE_W + 12.0, hy, HINT, MUTED, false);
+            hy += HINT + 3.0;
+        }
+        let code_ok = self.code.len() == 4;
+        y += LABEL_H + CONTROL_H + 20.0;
         let left_y = y;
 
         // Games found (on a phone, in the right column).
@@ -248,8 +286,9 @@ impl LanScreen {
             );
             ui.text(&name, row.x + 44.0, row.y + 6.0, 15.0, CREAM, true);
             ui.text(&g.address.to_string(), row.x + 44.0, row.y + 25.0, 12.0, MUTED, false);
-            if ui.button(button, t("Join"), name_ok) {
-                action = LanAction::Join(g.url(), config.lan_name.trim().to_string());
+            if ui.button(button, t("Join"), name_ok && code_ok) {
+                action =
+                    LanAction::Join(g.url(), config.lan_name.trim().to_string(), self.code.clone());
             }
         }
         ui.scroll_end(view, &mut self.first);
@@ -276,11 +315,14 @@ impl LanScreen {
                 false,
             );
         }
-        let can = name_ok && !self.address.trim().is_empty();
+        let can = name_ok && code_ok && !self.address.trim().is_empty();
         let join = Rect::new(x + inner - 100.0, y + LABEL_H, 100.0, CONTROL_H);
-        if (ui.button(join, t("Join"), can) || enter) && can {
-            action =
-                LanAction::Join(address_url(&self.address), config.lan_name.trim().to_string());
+        if (ui.button(join, t("Join"), can) || enter || code_enter) && can {
+            action = LanAction::Join(
+                address_url(&self.address),
+                config.lan_name.trim().to_string(),
+                self.code.clone(),
+            );
         }
         y += LABEL_H + CONTROL_H + 12.0;
         for (k, line) in note_lines.iter().enumerate() {

@@ -311,7 +311,10 @@ Only the host can start the tournament.	Alleen de host kan het toernooi starten.
 Open a table	Tafel openen
 Or join by address	Of doe mee via een adres
 Other	Anders
-Others can join at {ip}:{port}	Anderen kunnen meedoen via {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Anderen kunnen meedoen via {ip}:{port} met de code {code}
+Game code	Spelcode
+It's on the host's screen.	Die staat op het scherm van de host.
+Wrong code: ask the host for the game's code.	Verkeerde code: vraag de host om de code van de partij.
 Passwords need at least 8 characters (not only digits).	Wachtwoorden hebben minstens 8 tekens nodig (niet alleen cijfers).
 Play 1,000 rated games.	Speel 1.000 ratingpartijen.
 Play 10 rated games.	Speel 10 ratingpartijen.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Ins
 Could not join the LAN game	Meedoen aan de LAN-partij is mislukt
-LAN game · others join at {address}	LAN-partij · anderen doen mee via {address}
+LAN game · others join at {address} with the code {code}	LAN-partij · anderen doen mee via {address} met de code {code}
 Click to copy	Klik om te kopiëren
 Copied.	Gekopieerd.
 Start a new game?	Nieuwe partij starten?
@@ -2530,6 +2533,7 @@ Send again	Opnieuw sturen
 Enter the 6-digit code from your authenticator app.	Voer de 6-cijferige code uit je authenticator-app in.
 Wrong code. Try the app's newest one.	Verkeerde code. Probeer de nieuwste uit de app.
 Too many wrong codes. Wait a few minutes and try again.	Te veel verkeerde codes. Wacht een paar minuten en probeer het opnieuw.
+Too many wrong codes today. Try again tomorrow.	Vandaag te veel verkeerde codes. Probeer het morgen opnieuw.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	Herstel-e-mailadres opgeslagen. Open de link die we ernaartoe hebben gestuurd om het te bevestigen (kijk ook in je spammap).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	We hebben de link opnieuw gestuurd. Open hem om je herstel-e-mailadres te bevestigen (kijk ook in je spammap).
 Your recovery e-mail is confirmed.	Je herstel-e-mailadres is bevestigd.

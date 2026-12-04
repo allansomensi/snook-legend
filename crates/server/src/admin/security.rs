@@ -199,6 +199,33 @@ enum CodeOk {
     Recovery(u32),
 }
 
+/// Whether a code may be checked for account `user_id` now, or what to
+/// answer. The first refusal of a day locked for wrong codes is written in
+/// the audit log and told to the account's confirmed e-mail: someone has
+/// its password.
+async fn may_try_code(server: &Server, user_id: i64) -> Result<(), &'static str> {
+    let tried = server.auth().try_code(user_id);
+    match tried {
+        crate::limits::CodeTry::Go => Ok(()),
+        crate::limits::CodeTry::Wait => Err(snook_legend_proto::AUTH_CODES_WAIT),
+        crate::limits::CodeTry::Locked { tell } => {
+            if tell {
+                tracing::warn!(user = user_id, "two-step verification locked for the day");
+                let details = "too many wrong codes in a day: the code step is shut until tomorrow";
+                if let Err(e) = server
+                    .store
+                    .audit(user_id, "codes locked", &user_id.to_string(), details, now())
+                    .await
+                {
+                    tracing::error!("audit: {e}");
+                }
+                crate::recovery::tell_codes_locked(server, user_id).await;
+            }
+            Err(snook_legend_proto::AUTH_CODES_LOCKED)
+        }
+    }
+}
+
 /// Checks a code of the account's app (or one of its recovery codes) and
 /// uses it up. `Err` carries what to answer.
 async fn check_code(
@@ -208,9 +235,7 @@ async fn check_code(
     code: &str,
     recovery_allowed: bool,
 ) -> Result<CodeOk, &'static str> {
-    if !server.auth().try_code(user_id) {
-        return Err("Too many wrong codes. Wait a few minutes and try again.");
-    }
+    may_try_code(server, user_id).await?;
     let t = now();
     if totp::looks_like_totp(code) {
         let Some(step) = totp::verify(&totp.secret, code, t) else { return Err(AUTH_CODE_WRONG) };
@@ -327,8 +352,8 @@ async fn login_code(State(server): State<Arc<Server>>, Json(body): Json<CodeBody
     let checked = match &pending.setup_secret {
         // The first time: the code proves the app has the secret.
         Some(secret) => {
-            if !server.auth().try_code(user.id) {
-                Err("Too many wrong codes. Wait a few minutes and try again.")
+            if let Err(e) = may_try_code(&server, user.id).await {
+                Err(e)
             } else {
                 match totp::verify(secret, code, now()) {
                     Some(step) => {

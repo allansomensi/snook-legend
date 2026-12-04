@@ -187,6 +187,10 @@ pub struct AuthLimiter {
     tokens_ip: Window,
     /// Wrong codes of the authenticator app, per account.
     codes_user: Window,
+    /// Wrong codes for an account over a day (see [`MAX_CODE_FAILURES_PER_DAY`]).
+    codes_day: Window,
+    /// Accounts whose owner was told their codes are locked (once a day).
+    codes_told: Window,
 }
 
 pub const AUTH_WINDOW: Duration = Duration::from_secs(15 * 60);
@@ -216,6 +220,24 @@ const MAX_TOKENS_PER_IP: usize = 30;
 /// Wrong codes for an account in [`AUTH_WINDOW`]: six digits are a million
 /// guesses, and a code changes every 30 seconds.
 const MAX_CODE_FAILURES: usize = 10;
+/// Wrong codes for an account in a day, whatever the windows: past it the
+/// code step stays shut for the rest of the day (about 90 guesses of a
+/// million a day at most, where the windows alone allowed some 2,900), and
+/// the account's e-mail is told. A device kept signed in is never asked.
+const MAX_CODE_FAILURES_PER_DAY: usize = 30;
+const CODE_DAY: Duration = Duration::from_secs(24 * 60 * 60);
+
+/// What [`AuthLimiter::try_code`] answers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CodeTry {
+    /// The code may be checked (counted as a failure until it is right).
+    Go,
+    /// Too many wrong codes lately: a few minutes.
+    Wait,
+    /// Too many wrong codes today; `tell`: the first refusal of the day
+    /// (the account's owner is told).
+    Locked { tell: bool },
+}
 
 impl AuthLimiter {
     /// Whether another password may be tried for `username` from `ip`. If
@@ -324,18 +346,30 @@ impl AuthLimiter {
 
     /// Whether another code may be tried for account `id`. Counted as a
     /// failure straight away; [`AuthLimiter::code_ok`] forgets them.
-    pub fn try_code(&mut self, id: i64) -> bool {
+    pub fn try_code(&mut self, id: i64) -> CodeTry {
         let key = id.to_string();
+        if self.codes_day.count(&key, CODE_DAY) >= MAX_CODE_FAILURES_PER_DAY {
+            let tell = self.codes_told.count(&key, CODE_DAY) == 0;
+            if tell {
+                self.codes_told.add(&key);
+            }
+            return CodeTry::Locked { tell };
+        }
         if self.codes_user.count(&key, AUTH_WINDOW) >= MAX_CODE_FAILURES {
-            return false;
+            return CodeTry::Wait;
         }
         self.codes_user.add(&key);
-        true
+        self.codes_day.add(&key);
+        CodeTry::Go
     }
 
-    /// The code was right: the account's wrong ones are forgotten.
+    /// The code was right (or the password was chosen again): the
+    /// account's wrong ones are forgotten.
     pub fn code_ok(&mut self, id: i64) {
-        self.codes_user.clear(&id.to_string());
+        let key = id.to_string();
+        self.codes_user.clear(&key);
+        self.codes_day.clear(&key);
+        self.codes_told.clear(&key);
     }
 
     /// The account's owner chose a new password by e-mail: the wrong
@@ -350,6 +384,8 @@ impl AuthLimiter {
         self.mails_user.sweep(MAIL_WINDOW);
         self.tokens_ip.sweep(AUTH_WINDOW);
         self.codes_user.sweep(AUTH_WINDOW);
+        self.codes_day.sweep(CODE_DAY);
+        self.codes_told.sweep(CODE_DAY);
         self.failures_ip.sweep(AUTH_WINDOW);
         self.failures_pair.sweep(AUTH_WINDOW);
         self.failures_user.sweep(AUTH_WINDOW);
@@ -384,6 +420,31 @@ mod tests {
         assert!(b.take() && b.take() && b.take());
         assert!(!b.has_token());
         assert!(!b.take());
+    }
+
+    #[test]
+    fn wrong_codes_lock_the_day_and_tell_once() {
+        let mut l = AuthLimiter::default();
+        let (mut tried, mut locked) = (0, None);
+        for _ in 0..MAX_CODE_FAILURES_PER_DAY + 20 {
+            match l.try_code(7) {
+                CodeTry::Go => tried += 1,
+                // (The few minutes' wait, here without waiting: its window
+                // is emptied as time would.)
+                CodeTry::Wait => l.codes_user.clear("7"),
+                refused => {
+                    locked = Some(refused);
+                    break;
+                }
+            }
+        }
+        assert_eq!(tried, MAX_CODE_FAILURES_PER_DAY, "a day's worth, then shut");
+        assert_eq!(locked, Some(CodeTry::Locked { tell: true }), "said once");
+        assert_eq!(l.try_code(7), CodeTry::Locked { tell: false });
+        assert_eq!(l.try_code(8), CodeTry::Go, "another account is its own");
+        // A right code (a new password) opens it again.
+        l.code_ok(7);
+        assert_eq!(l.try_code(7), CodeTry::Go);
     }
 
     #[test]

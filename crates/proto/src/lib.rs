@@ -188,6 +188,19 @@ pub const AUTH_CODE_REQUIRED: &str = "Enter the 6-digit code from your authentic
 /// used) code: the code's field stays.
 pub const AUTH_CODE_WRONG: &str = "Wrong code. Try the app's newest one.";
 
+/// The reason for a code refused after several wrong ones in a few minutes
+/// (a staff member's, or the code of a game on the local network).
+pub const AUTH_CODES_WAIT: &str = "Too many wrong codes. Wait a few minutes and try again.";
+
+/// The reason for a staff member's code refused after too many wrong ones
+/// in a day (0.14.4): the code step is shut until the next day, and the
+/// account's e-mail is told.
+pub const AUTH_CODES_LOCKED: &str = "Too many wrong codes today. Try again tomorrow.";
+
+/// The reason for a wrong code (or none) when joining a game on the local
+/// network (0.14.4): its host's screen shows the code.
+pub const LAN_CODE_WRONG: &str = "Wrong code: ask the host for the game's code.";
+
 /// Username rules: 3–16 characters, letters, digits and underscores.
 pub fn valid_username(name: &str) -> bool {
     (3..=16).contains(&name.chars().count())
@@ -1816,6 +1829,10 @@ pub enum ClientMsg {
     /// Join a LAN server without an account (only where the server allows it).
     Guest {
         name: String,
+        /// The game's code, which its host's screen shows (a server
+        /// before 0.14.4 asks none).
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        code: String,
     },
     Logout,
     /// Lounge chat.

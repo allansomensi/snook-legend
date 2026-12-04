@@ -311,7 +311,10 @@ Only the host can start the tournament.	Bara värden kan starta turneringen.
 Open a table	Öppna ett bord
 Or join by address	Eller anslut via adress
 Other	Annat
-Others can join at {ip}:{port}	Andra kan ansluta på {ip}:{port}
+Others can join at {ip}:{port} with the code {code}	Andra kan ansluta på {ip}:{port} med koden {code}
+Game code	Partiets kod
+It's on the host's screen.	Den syns på värdens skärm.
+Wrong code: ask the host for the game's code.	Fel kod: be värden om partiets kod.
 Passwords need at least 8 characters (not only digits).	Lösenord behöver minst 8 tecken (inte bara siffror).
 Play 1,000 rated games.	Spela 1 000 rankade partier.
 Play 10 rated games.	Spela 10 rankade partier.
@@ -1771,7 +1774,7 @@ PgUp	PgUp
 PgDn	PgDn
 Ins	Insert
 Could not join the LAN game	Kunde inte gå med i LAN-partiet
-LAN game · others join at {address}	LAN-parti · andra ansluter på {address}
+LAN game · others join at {address} with the code {code}	LAN-parti · andra ansluter på {address} med koden {code}
 Click to copy	Klicka för att kopiera
 Copied.	Kopierat.
 Start a new game?	Starta ett nytt parti?
@@ -2530,6 +2533,7 @@ Send again	Skicka igen
 Enter the 6-digit code from your authenticator app.	Ange den 6-siffriga koden från din autentiseringsapp.
 Wrong code. Try the app's newest one.	Fel kod. Prova den senaste i appen.
 Too many wrong codes. Wait a few minutes and try again.	För många felaktiga koder. Vänta några minuter och försök igen.
+Too many wrong codes today. Try again tomorrow.	För många felaktiga koder i dag. Försök igen i morgon.
 Recovery e-mail saved. Open the link we sent to it to confirm it (look in the spam folder too).	E-post för återställning sparad. Öppna länken vi skickade dit för att bekräfta den (titta även i skräpposten).
 We sent the link again. Open it to confirm your recovery e-mail (look in the spam folder too).	Vi skickade länken igen. Öppna den för att bekräfta din e-post för återställning (titta även i skräpposten).
 Your recovery e-mail is confirmed.	Din e-post för återställning är bekräftad.

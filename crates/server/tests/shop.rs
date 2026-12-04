@@ -336,3 +336,72 @@ async fn unknown_packs_are_answered_and_a_refunded_welcome_pack_goes_back() {
     assert!(WELCOME_ITEMS.iter().all(|i| !w.owned.iter().any(|o| o == i)), "{:?}", w.owned);
     assert_eq!(w.coins, 0);
 }
+
+/// Coins bought, turned into presents for a friend and then disputed: the
+/// presents go back, newest first, as far as the buyer owes coins, and
+/// what each cost comes off the debt (never past zero). Coins the buyer had
+/// anyway keep their presents. Running the event again changes nothing.
+#[tokio::test]
+async fn presents_paid_with_refunded_coins_go_back() {
+    use snook_legend_proto::shop::{ITEMS, bound};
+    let (server, alice) = setup().await;
+    let bob = server
+        .store
+        .create_user(&NewUser {
+            username: "bob",
+            password_hash: "h",
+            country: "BR",
+            rating: 1200,
+            role: Role::Player,
+            ip: "1.2.3.6",
+            minor: None,
+        })
+        .await
+        .unwrap()
+        .unwrap()
+        .id;
+    // Two items any player can give, cheap enough for the pack.
+    let mut giftable: Vec<_> =
+        ITEMS.iter().filter(|i| !bound(i)).filter_map(|i| Some((i.coins()?, i.code))).collect();
+    giftable.sort();
+    let [(p1, c1), (p2, c2)] = [giftable[0], giftable[1]];
+    assert!((p1 + p2) as i64 <= 1300);
+    apply_event(&server, &checkout(alice, "paid", "checkout.session.completed")).await.unwrap();
+    assert_eq!(server.store.wallet(alice).await.unwrap().coins, 1300);
+    let t = now();
+    server.store.gift_item(alice, bob, c1, p1 as i64, t).await.unwrap();
+    server.store.gift_item(alice, bob, c2, p2 as i64, t + 1).await.unwrap();
+    let owned = |w: &snook_legend_server::store::Wallet, c: &str| w.owned.iter().any(|o| o == c);
+    let w = server.store.wallet(bob).await.unwrap();
+    assert!(owned(&w, c1) && owned(&w, c2));
+    let dispute = json!({ "type": "charge.dispute.created", "data": { "object": { "payment_intent": "pi_7" } } });
+    apply_event(&server, &dispute).await.unwrap();
+    apply_event(&server, &dispute).await.unwrap(); // delivered twice
+    let w = server.store.wallet(bob).await.unwrap();
+    assert!(!owned(&w, c1) && !owned(&w, c2), "both presents went back");
+    assert_eq!(server.store.wallet(alice).await.unwrap().coins, 0, "and nothing is owed");
+
+    // Coins of her own: the present she gave stays with him.
+    let (server, alice) = setup().await;
+    let bob = server
+        .store
+        .create_user(&NewUser {
+            username: "bob",
+            password_hash: "h",
+            country: "BR",
+            rating: 1200,
+            role: Role::Player,
+            ip: "1.2.3.6",
+            minor: None,
+        })
+        .await
+        .unwrap()
+        .unwrap()
+        .id;
+    server.store.credit(alice, 1000, "won", Some("won:1"), now()).await.unwrap();
+    apply_event(&server, &checkout(alice, "paid", "checkout.session.completed")).await.unwrap();
+    server.store.gift_item(alice, bob, c1, p1 as i64, now()).await.unwrap();
+    apply_event(&server, &dispute).await.unwrap();
+    assert!(owned(&server.store.wallet(bob).await.unwrap(), c1), "paid with her own coins");
+    assert_eq!(server.store.wallet(alice).await.unwrap().coins, 1000 - p1 as i64);
+}

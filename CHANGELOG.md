@@ -112,8 +112,6 @@ and one migration (0040); the ratings and how they move are unchanged.
 - The soft lights behind the emblems and the ceremony's background are one
   gradient each instead of dozens of translucent discs over each other
   (about six times less blending during the ceremony).
-- Larger index batches for the interface: far fewer draw calls on pages
-  full of rounded shapes.
 
 ## 0.14.3 (protocol 27)
 

@@ -276,14 +276,10 @@ fn window_conf() -> macroquad::conf::Conf {
         miniquad_conf: window,
         update_on: None,
         default_filter_mode: FilterMode::Linear,
-        // macroquad's default for the vertices: large per-draw-call buffers
-        // cost a lot of video memory and upset some drivers (big meshes are
-        // split instead). More room for the indices, which are small: the
-        // interface's rounded shapes use four or five for every vertex, and
-        // at the default a batch was cut after two panels, its vertex
-        // buffer nine tenths empty.
+        // macroquad's defaults: large per-draw-call buffers cost a lot of
+        // video memory and upset some drivers (big meshes are split instead).
         draw_call_vertex_capacity: 10_000,
-        draw_call_index_capacity: 20_000,
+        draw_call_index_capacity: 5_000,
     }
 }
 

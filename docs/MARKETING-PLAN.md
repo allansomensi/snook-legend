@@ -114,8 +114,9 @@ dinheiro, o alcance varia muito de um vídeo para outro.
 | Item | Valor | Quando |
 |---|---|---|
 | Anúncio pago durante o teste | R$ 0 | Entrar no teste tem três passos; visita paga só rende quando instalar for um toque |
+| Testadores pagos no Testers Community | US$ 15 (em reais: a preencher) | 05/12. Decisão do dono, para chegar aos 12 testadores sem esperar: sai da reserva do lançamento |
 | Cartazes com QR para bares e salões de sinuca (opcional) | até R$ 20 | 12/12 |
-| Reserva para o lançamento na Play | R$ 130 | Depois da aprovação: impulsionar o vídeo que mais rendeu, só para Android, no Brasil, para maiores de 18. O mínimo da Meta fica perto de R$ 6 por dia |
+| Reserva para o lançamento na Play | R$ 130, menos o que os testadores pagos custaram | Depois da aprovação: impulsionar o vídeo que mais rendeu, só para Android, no Brasil, para maiores de 18. O mínimo da Meta fica perto de R$ 6 por dia |
 | **Total** | **R$ 150** | |
 
 ## Rotina de todo dia (30 a 45 minutos)

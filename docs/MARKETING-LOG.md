@@ -136,6 +136,12 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - Mensagem privada pelo portal a cada um dos 30 jogadores, convidando para
   o teste no Android, e a mesma chamada fixada no Mural do salão.
 - Testadores inscritos na Play: 5 (de 4 em 02/12). Faltam 7 para os 12.
+- O dono decidiu pagar US$ 15 ao Testers Community por testadores pagos (o
+  número que o plano dá e o valor em reais: a preencher). O serviço diz que
+  devolve o dinheiro se a Play recusar a produção depois do teste.
+- Um vídeo 1 feito pelo próprio jogo (posição e tacada encenadas, câmera de
+  transmissão) foi descartado pelo dono: não ficou bom. Os vídeos voltam a
+  ser gravados de partidas de verdade.
 - Versão 0.14.6 publicada: o Backspace dos chats volta a apagar uma letra
   só, no celular o dedo escolhe a caçapa da 8, a tela cheia no Windows com
   tela ampliada não fica mais com zoom, e uma rodada de correções no jogo,

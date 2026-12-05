@@ -53,7 +53,10 @@ Cuidados que os banimentos e as regras das plataformas ensinaram:
   plataforma. Criar conta nova para voltar a um lugar que baniu é burlar o
   banimento, e costuma derrubar as duas.
 - Nada de comprar seguidores, visualizações ou avaliações, nem de pedir
-  avaliação em troca de prêmio.
+  avaliação em troca de prêmio. Testadores para o teste fechado da Play são
+  outra coisa: o formulário de produção do Google pergunta como foram
+  recrutados e aceita um serviço pago de testes. Em 05/12/2026 o dono
+  decidiu pagar o Testers Community por eles.
 - Nada de nome ou imagem de jogadores de sinuca conhecidos, nem de marcas de
   outros jogos, como chamariz.
 - O manifesto e o envio ao Flathub são escritos à mão: a política do Flathub

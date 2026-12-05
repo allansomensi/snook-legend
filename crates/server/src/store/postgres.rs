@@ -1039,7 +1039,8 @@ impl PgStore {
                AND ($2::INT IS NULL OR name_changes < $2) FOR UPDATE",
         )
         .bind(user_id)
-        .bind(limit.map(|l| l as i32))
+        // (A paid change has no limit: u32::MAX, which `as i32` would make -1.)
+        .bind(limit.map(|l| l.min(i32::MAX as u32) as i32))
         .fetch_optional(&mut *tx)
         .await?
         .map(|r| r.get("username"));

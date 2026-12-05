@@ -2729,3 +2729,5 @@ Nobody has got here yet	Ide még senki sem jutott el
 nobody here now	most senki sincs itt
 Play to level up: every level holds a surprise.	Játssz, és lépj szintet: minden szint meglepetést tartogat.
 {name} is now VIP!	{name} mostantól VIP!
+The shot	A lökés
+Pocket	Lyuk

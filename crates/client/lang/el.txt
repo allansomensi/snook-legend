@@ -2729,3 +2729,5 @@ Nobody has got here yet	Κανείς δεν έχει φτάσει ακόμα ε�
 nobody here now	κανείς εδώ τώρα
 Play to level up: every level holds a surprise.	Παίξε για να ανεβείς επίπεδο: κάθε επίπεδο κρύβει μια έκπληξη.
 {name} is now VIP!	{name}: πλέον VIP!
+The shot	Η βολή
+Pocket	Τρύπα

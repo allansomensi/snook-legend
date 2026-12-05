@@ -2729,3 +2729,5 @@ Nobody has got here yet	Belum ada yang sampai di sini
 nobody here now	tidak ada orang di sini sekarang
 Play to level up: every level holds a surprise.	Bermain untuk naik level: setiap level menyimpan kejutan.
 {name} is now VIP!	{name} sekarang VIP!
+The shot	Pukulan
+Pocket	Lubang

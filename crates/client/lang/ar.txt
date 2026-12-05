@@ -2729,3 +2729,5 @@ Nobody has got here yet	لم يصل أحد إلى هنا بعد
 nobody here now	لا أحد هنا الآن
 Play to level up: every level holds a surprise.	العب لترفع مستواك: كل مستوى يخبئ مفاجأة.
 {name} is now VIP!	{name} الآن VIP!
+The shot	الضربة
+Pocket	الجيب

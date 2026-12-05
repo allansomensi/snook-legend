@@ -2729,3 +2729,5 @@ Nobody has got here yet	Ainda ninguém chegou aqui
 nobody here now	ninguém aqui agora
 Play to level up: every level holds a surprise.	Joga para subir de nível: cada nível guarda uma surpresa.
 {name} is now VIP!	{name} agora é VIP!
+The shot	A tacada
+Pocket	Buraco

@@ -2729,3 +2729,5 @@ Nobody has got here yet	Buraya henüz kimse ulaşmadı
 nobody here now	şu an burada kimse yok
 Play to level up: every level holds a surprise.	Seviye atlamak için oyna: her seviyede bir sürpriz var.
 {name} is now VIP!	{name} artık VIP!
+The shot	Vuruş
+Pocket	Cep

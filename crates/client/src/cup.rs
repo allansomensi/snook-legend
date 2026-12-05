@@ -126,7 +126,11 @@ impl Cup {
                     && g.a != g.b
                     && (g.winner == g.a || g.winner == g.b)
             });
-        // The rounds must be the ones this draw gives.
+        if !sound {
+            return None;
+        }
+        // The rounds must be the ones this draw gives (played again only
+        // once their numbers are known to be in range).
         let mut replay = Cup { rounds: Vec::new(), ..cup.clone() };
         for round in &cup.rounds {
             let mut expected = replay.pairings();
@@ -138,7 +142,7 @@ impl Cup {
             }
             replay.rounds.push(round.clone());
         }
-        sound.then_some(cup)
+        Some(cup)
     }
 
     pub fn save(&self) {

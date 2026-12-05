@@ -2729,3 +2729,5 @@ Nobody has got here yet	Personne n'est encore arrivé ici
 nobody here now	personne ici pour le moment
 Play to level up: every level holds a surprise.	Jouez pour monter de niveau : chaque niveau réserve une surprise.
 {name} is now VIP!	{name} est maintenant VIP !
+The shot	Le coup
+Pocket	Poche

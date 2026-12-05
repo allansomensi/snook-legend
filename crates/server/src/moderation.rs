@@ -61,12 +61,11 @@ pub async fn chat(server: &Server, me: &User, text: String) {
     use snook_legend_proto::moderation::{MAX_MENTIONS, mention_candidates};
     // A line past the chat's limit is refused by the lounge anyway: its
     // mentions cost no database requests (a flood of lines full of @names).
+    // (Looked for in what the line keeps, not in a message of any length;
+    // the lounge asked once for them all.)
     let candidates: Vec<String> = if server.with(|l| l.may_chat_now(&me.username)) {
-        mention_candidates(&text)
-            .into_iter()
-            .filter(|c| !server.with(|l| l.is_online(c)))
-            .take(MAX_MENTIONS)
-            .collect()
+        let found = mention_candidates(&snook_legend_proto::clean_chat(&text));
+        server.with(|l| found.into_iter().filter(|c| !l.is_online(c)).take(MAX_MENTIONS).collect())
     } else {
         Vec::new()
     };

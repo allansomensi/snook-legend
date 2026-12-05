@@ -2729,3 +2729,5 @@ Nobody has got here yet	Noch hat es niemand hierher geschafft
 nobody here now	gerade niemand hier
 Play to level up: every level holds a surprise.	Spiele, um im Level aufzusteigen: Jedes Level birgt eine Überraschung.
 {name} is now VIP!	{name} ist jetzt VIP!
+The shot	Der Stoß
+Pocket	Tasche

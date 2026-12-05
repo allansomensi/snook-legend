@@ -49,6 +49,60 @@
   near it, the nearest one in reach, before the balls around it) calls it
   for the 8-ball; the finger no longer moves the cue on the way and the
   tap isn't taken for a drag.
+- **Ball in hand, where it was put**: the opponent and the spectators see
+  the cue ball where it was let go (a quick drag sent only where it was a
+  moment before, until the shot).
+- **Rematch**: asking for one no longer gets cancelled on the screen by an
+  unrelated message long after (the server still had it).
+- **Z takes back a practice shot** only when no control uses Z.
+- **Against the clock**: a double click on "Start an attempt" (or "Try
+  again") uses one attempt, not two, and "Try again" with no attempts left
+  today says so instead of doing nothing.
+- **Signing out (or in as someone else)** forgets the doubles partner, the
+  partner invitations, the collection and the week against the clock of
+  the account before.
+- **A present whose message is refused** no longer leaves the shop's
+  dialog stuck on "Buying…": it says why.
+- **The main menu with a gamepad or the keyboard**: Ranking, Profile,
+  Inbox, Shop, Settings and Quit take the focus too, as do the pictures of
+  the profile and the languages.
+- **On a phone, "Reset to defaults"** no longer brings back the system's
+  bars over the game.
+- **Settings closed by an online game** that starts are kept, as with Done.
+- **The showroom's views** ("The shot", "Pocket") are translated.
+- **A damaged saved cup** is put aside instead of closing the game at
+  start.
+- **Spectators**: a ball lying against a cushion and cut along it is no
+  longer called a bank shot.
+
+### The server
+- **Paid username changes** work (the server's database refused every
+  one, and gave the coins back).
+- **Doubles and tournaments**: a pair waiting for a doubles game (or at a
+  doubles table) is taken out of it when one of them goes into a running
+  tournament, and no doubles game starts with someone due at a tournament
+  match. A player can't change their username while their pair waits for
+  a game.
+- **Resigning**: when both players resign during the same shot, the first
+  one resigns.
+- **A player who blocked someone** stays blocked by them while away from
+  their game: the blocked player can't start watching it then.
+- **Presents taken back after a refund** count the price that was paid (a
+  sale's), and the item goes back before the coins are given back (a
+  failure halfway no longer leaves both).
+- **Auctions** that ended while the server was down for days are settled
+  (the leader's coins were held).
+- **The chat**: a message of any length no longer makes the server look up
+  thousands of names, and a poll with hundreds of options is refused
+  without reading them all.
+- **Words the chat doesn't allow**: a letter the listed word has twice is
+  wanted twice, so "Niger" or the German "Fagott" are no longer refused;
+  accents written as separate marks, and a few more accented letters, no
+  longer hide a word.
+- **Addresses** written with the dots of other scripts ("．", "。") are
+  seen as links.
+- **Maintenance**: the notice that the server stops stays on the players'
+  screens while it stops (it went away a few seconds in).
 
 ## 0.14.5 (protocol 27)
 

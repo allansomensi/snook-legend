@@ -2729,3 +2729,5 @@ Nobody has got here yet	Nessuno è ancora arrivato qui
 nobody here now	nessuno qui al momento
 Play to level up: every level holds a surprise.	Gioca per salire di livello: ogni livello riserva una sorpresa.
 {name} is now VIP!	{name} ora è VIP!
+The shot	Il tiro
+Pocket	Buca

@@ -1109,7 +1109,8 @@ fn key_cap(ui: &mut Ui, r: Rect, label: &str, waiting: bool, enabled: bool) -> b
 /// the game remembers for the player (the last opponent, notes seen).
 fn reset_defaults(config: &mut Config) {
     *config = defaults_keeping(config);
-    set_fullscreen(config.fullscreen);
+    // (A phone's game is always full screen: its system bars stay hidden.)
+    set_fullscreen(config.fullscreen || cfg!(target_os = "android"));
 }
 
 fn defaults_keeping(config: &Config) -> Config {

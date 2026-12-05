@@ -239,6 +239,10 @@ pub fn disguised(text: &str) -> Option<String> {
         ("(punto)", "."),
         ("[punto]", "."),
         (" dot ", "."),
+        // (Dots of other scripts: a browser reads them as ".".)
+        ("．", "."),
+        ("。", "."),
+        ("｡", "."),
     ] {
         plain = plain.replace(from, to);
     }
@@ -450,6 +454,9 @@ mod tests {
         assert_eq!(disguised("um ponto com essa tacada"), None);
         assert_eq!(disguised("snooklegend(.)app"), None);
         assert_eq!(disguised("nothing here"), None);
+        assert_eq!(disguised("spam．com/x"), Some("spam.com".into()));
+        assert_eq!(disguised("go to spam。com"), Some("spam.com".into()));
+        assert_eq!(disguised("いい試合でした。ありがとう"), None);
     }
 
     #[test]

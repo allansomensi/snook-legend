@@ -494,6 +494,9 @@ pub struct Lounge {
     /// The rate limits of players who left a moment ago, since when:
     /// signing in again doesn't fill them up (see [`LIMITS_KEPT`]).
     left_limits: HashMap<String, (Limits, Instant)>,
+    /// Whom the players away from their game blocked (ids): no one they
+    /// blocked watches it meanwhile.
+    away_blocked: HashMap<String, HashSet<i64>>,
     /// Who wrote each lounge chat line (its number -> the account's id):
     /// hidden from those who blocked them, online or not.
     chat_authors: HashMap<u64, i64>,
@@ -841,6 +844,7 @@ impl Lounge {
             Some(s) => s.limits(),
             None => self.left_limits.remove(&k).map_or_else(fresh_limits, |(l, _)| l),
         };
+        self.away_blocked.remove(&k);
         let [chat_bucket, invite_bucket, action_bucket, reaction_bucket, seek_bucket] = limits;
         if self.sessions.contains_key(&k) {
             // Signed in again from somewhere else: whatever the old connection
@@ -1054,6 +1058,9 @@ impl Lounge {
         self.doubles_left(&k);
         let session = self.sessions.remove(&k).expect("checked");
         self.left_limits.insert(k.clone(), (session.limits(), Instant::now()));
+        if session.room.is_some() {
+            self.away_blocked.insert(k.clone(), session.blocked.clone());
+        }
         if let Some(id) = session.room
             && self.rooms.get(&id).is_some_and(|r| r.doubles.is_some())
         {
@@ -1148,7 +1155,10 @@ impl Lounge {
         let s = self.sessions.get(&k)?;
         if s.room.is_some() || self.rooms.values().any(|r| !r.finished && r.has(&k)) {
             Some("Finish your game before changing your username.")
-        } else if s.table.is_some() || self.queue.iter().any(|q| q.key == k) {
+        } else if s.table.is_some()
+            || self.queue.iter().any(|q| q.key == k)
+            || self.doubles_waiting(&k)
+        {
             Some("Leave your table or the queue before changing your username.")
         } else if self
             .tournaments
@@ -1170,6 +1180,7 @@ impl Lounge {
         self.rooms.values().any(|r| !r.finished && r.has(&k))
             || self.sessions.get(&k).is_some_and(|s| s.table.is_some() || s.room.is_some())
             || self.queue.iter().any(|q| q.key == k)
+            || self.doubles_waiting(&k)
             || self
                 .tournaments
                 .values()
@@ -2545,9 +2556,11 @@ impl Lounge {
     }
 
     fn blocks(&self, who: &str, other: &str) -> bool {
-        match (self.sessions.get(who), self.sessions.get(other)) {
-            (Some(a), Some(b)) => a.blocked.contains(&b.user.id),
-            _ => false,
+        let Some(b) = self.sessions.get(other) else { return false };
+        match self.sessions.get(who) {
+            Some(a) => a.blocked.contains(&b.user.id),
+            // (Away from their game: as they left it.)
+            None => self.away_blocked.get(who).is_some_and(|ids| ids.contains(&b.user.id)),
         }
     }
 
@@ -3285,7 +3298,8 @@ impl Lounge {
         // The shot being played is played first: the replay holds what the
         // table saw, and the shooter keeps what it brings.
         if room.busy.is_some() {
-            room.resigning = Some(seat);
+            // (The first to resign is the one who does.)
+            room.resigning.get_or_insert(seat);
             return;
         }
         room.game.resign(seat);
@@ -3702,6 +3716,8 @@ impl Lounge {
         self.codes.retain(|_, (_, at)| at.elapsed() < CODE_LIFETIME);
         self.password_misses.retain(|_, (_, since)| since.elapsed() < PASSWORD_LOCKOUT);
         self.left_limits.retain(|_, (_, at)| at.elapsed() < LIMITS_KEPT);
+        let rooms = &self.rooms;
+        self.away_blocked.retain(|k, _| rooms.values().any(|r| !r.finished && r.has(k)));
         for (id, seat) in finished {
             self.finish(id);
             // The player who left is gone: close their side of the room (not

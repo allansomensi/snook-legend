@@ -629,7 +629,10 @@ impl Hud {
             let label =
                 if phone { ui.fitted(label, 13.0, b.w - 12.0, true).0 } else { label.to_string() };
             let label = label.as_str();
-            let key = !ui.wants_keyboard && is_key_pressed(KeyCode::Z);
+            // (Z, unless the player gave it to something else.)
+            let key = !ui.wants_keyboard
+                && is_key_pressed(KeyCode::Z)
+                && crate::keys::current().find(KeyCode::Z).is_none();
             if (ui.button(b, label, true) || key) && m.take_back() {
                 m.notify(t("Shot taken back."), false);
             }

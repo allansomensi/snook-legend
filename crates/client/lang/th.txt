@@ -2729,3 +2729,5 @@ Nobody has got here yet	ยัง​ไม่​มี​ใคร​มา​�
 nobody here now	ตอนนี้​ไม่​มี​ใคร​อยู่
 Play to level up: every level holds a surprise.	เล่น​เพื่อ​อัป​เลเวล: ทุก​เลเวล​มี​เซอร์ไพรส์​รอ​อยู่
 {name} is now VIP!	{name} เป็น VIP แล้ว!
+The shot	การแทง
+Pocket	หลุม

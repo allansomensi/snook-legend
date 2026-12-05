@@ -95,9 +95,12 @@ pub async fn tick(server: &Server) {
         let mut told = server.ops.maintenance.told.lock().unwrap_or_else(|e| e.into_inner());
         if told.0 != key {
             let first = told.0.is_none() && key.is_none();
+            // (None planned any more because it began: the players keep
+            // being told the server stops, not that it was called off.)
+            let began = key.is_none() && server.with(|l| l.is_draining());
             told.0 = key.clone();
             told.1.clear();
-            if !first {
+            if !first && !began {
                 let msg = message_of(next.as_ref());
                 server.with(|l| l.tell_everyone(&msg));
             }

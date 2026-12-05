@@ -2729,3 +2729,5 @@ Nobody has got here yet	Hier is nog niemand gekomen
 nobody here now	nu niemand hier
 Play to level up: every level holds a surprise.	Speel om in niveau te stijgen: elk niveau brengt een verrassing.
 {name} is now VIP!	{name} is nu VIP!
+The shot	De stoot
+Pocket	Pocket

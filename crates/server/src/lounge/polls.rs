@@ -19,7 +19,14 @@ impl Lounge {
     pub(super) fn create_poll(&mut self, k: &str, question: &str, options: &[String]) {
         let Some(s) = self.sessions.get(k) else { return };
         let author = s.user.id;
-        // The options as they read, each once.
+        if self.last_poll.get(&author).is_some_and(|at| at.elapsed() < POLL_EVERY) {
+            return self.error(k, "You can start another poll in a few minutes.");
+        }
+        // The options as they read, each once (a few: more is refused
+        // without reading them all).
+        if options.len() > *Poll::OPTIONS.end() * 2 {
+            return self.error(k, "A poll needs 2 to 6 different options.");
+        }
         let mut kept: Vec<String> = Vec::new();
         for o in options {
             let o = clean_text(o, Poll::OPTION_MAX);
@@ -29,9 +36,6 @@ impl Lounge {
         }
         if !Poll::OPTIONS.contains(&kept.len()) {
             return self.error(k, "A poll needs 2 to 6 different options.");
-        }
-        if self.last_poll.get(&author).is_some_and(|at| at.elapsed() < POLL_EVERY) {
-            return self.error(k, "You can start another poll in a few minutes.");
         }
         // As the chat allows: the options' words, then the question (which
         // goes through the chat's own checks: muted, words, pace).

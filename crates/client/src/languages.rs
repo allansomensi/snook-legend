@@ -139,7 +139,7 @@ pub fn draw_picker(ui: &mut Ui, current: Lang) -> Option<Lang> {
             if selected {
                 crate::icons::draw(Icon::Check, vec2(row.x + row.w - 16.0, mid), 14.0, GOLD);
             }
-            if armed && ui.activated(row, hover) {
+            if ui.activated(row, hover && armed) {
                 chosen = Some(*lang);
             }
         }

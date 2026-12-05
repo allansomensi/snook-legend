@@ -35,6 +35,11 @@ pub struct TimeAttackNet {
     pub result: Option<(i64, Result<Outcome, Refused>)>,
     /// Why the last start was refused.
     pub refused: Option<Refused>,
+    /// A start asked for (macroquad's clock), the answer not in yet: a
+    /// second click doesn't spend a second attempt.
+    starting: Option<f64>,
+    /// The refusal came after "Try again" on the table: said there.
+    refusal_unseen: bool,
 }
 
 impl TimeAttackNet {
@@ -44,9 +49,14 @@ impl TimeAttackNet {
             ServerMsg::TimeAttack { info } => self.info = Some(info),
             ServerMsg::TimeAttackStarted { attempt, seed } => {
                 self.refused = None;
+                self.starting = None;
                 self.started = Some((attempt, seed));
             }
-            ServerMsg::TimeAttackResult { attempt: 0, result: Err(r) } => self.refused = Some(r),
+            ServerMsg::TimeAttackResult { attempt: 0, result: Err(r) } => {
+                self.refused = Some(r);
+                self.starting = None;
+                self.refusal_unseen = true;
+            }
             ServerMsg::TimeAttackResult { attempt, result } => {
                 self.result = Some((attempt, result))
             }
@@ -169,6 +179,19 @@ pub fn after_shot(m: &mut Match, report: &ShotReport) -> bool {
     true
 }
 
+/// Asks the server for a counted attempt (once: not again while the answer
+/// is on its way).
+pub fn start_attempt(online: &mut Online) {
+    let now = get_time();
+    if online.time_attack.starting.is_some_and(|at| now - at < 5.0) {
+        return;
+    }
+    online.time_attack.starting = Some(now);
+    online.time_attack.refused = None;
+    online.time_attack.refusal_unseen = false;
+    online.send(ClientMsg::TimeAttackStart);
+}
+
 /// Each frame: an attempt the server started begins (true: a new table is
 /// on, the caller resets the view), a cleared one goes to the server, and
 /// its answer comes to the table.
@@ -181,6 +204,17 @@ pub fn tick(current: &mut Option<Match>, online: &mut Online, config: &Config) -
         online.time_attack.result = None;
         *current = Some(Match::time_attack(attempt, seed, &name, config.guide));
         started = true;
+    }
+    // "Try again" refused (no attempts left): the table says why.
+    if online.time_attack.refusal_unseen
+        && let Some(m) = current.as_mut().filter(|m| m.time_attack.is_some())
+    {
+        online.time_attack.refusal_unseen = false;
+        let why = match online.time_attack.refused {
+            Some(Refused::NoAttemptsLeft) => t("No attempts left today: come back tomorrow."),
+            _ => t("The server is busy. Try again in a moment."),
+        };
+        m.notify(why, true);
     }
     let Some(run) = current.as_mut().and_then(|m| m.time_attack.as_mut()) else {
         return started;
@@ -363,8 +397,8 @@ pub fn draw_tab(ui: &mut Ui, online: &mut Online, asked: &mut Option<i64>, body:
             }
             let b = Rect::new(x, y + 4.0, w, 40.0);
             if info.attempts_left > 0 && ui.primary_button(b, t("Start an attempt")) {
-                online.time_attack.refused = None;
-                online.send(ClientMsg::TimeAttackStart);
+                start_attempt(online);
+                online.time_attack.refusal_unseen = false;
             }
             y = b.y + b.h + 10.0;
         } else {

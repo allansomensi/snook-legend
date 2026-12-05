@@ -450,6 +450,22 @@ impl Lounge {
         self.leave_pair(k, false);
     }
 
+    /// Whether `k`'s pair looks for a doubles game or waits at a table (a
+    /// game may start any moment, under their name).
+    pub(super) fn doubles_waiting(&self, k: &str) -> bool {
+        self.doubles.queue.iter().any(|q| q.keys.iter().any(|p| p == k))
+            || self.doubles.tables.values().any(|t| t.keys.iter().any(|p| p == k))
+    }
+
+    /// `k` goes into a tournament: their pair's search and open table are
+    /// withdrawn (a doubles game would keep them from their matches).
+    pub(super) fn withdraw_doubles(&mut self, k: &str) {
+        let searched = self.drop_search(k);
+        if self.drop_doubles_table(k) || searched {
+            self.send_pair(k);
+        }
+    }
+
     fn drop_search(&mut self, k: &str) -> bool {
         let before = self.doubles.queue.len();
         self.doubles.queue.retain(|q| !q.keys.iter().any(|p| p == k));
@@ -536,7 +552,9 @@ impl Lounge {
         if t.keys.iter().any(|a| pair.iter().any(|b| self.blocks(a, b) || self.blocks(b, a))) {
             return self.error(k, "You can't join this table.");
         }
-        if !t.keys.iter().all(|p| self.sessions.get(p).is_some_and(|s| s.room.is_none())) {
+        if !t.keys.iter().all(|p| {
+            self.sessions.get(p).is_some_and(|s| s.room.is_none()) && !self.tournament_busy(p)
+        }) {
             self.doubles.tables.remove(&id);
             self.broadcast_doubles_tables();
             return self.error(k, "That table is no longer open.");
@@ -559,6 +577,7 @@ impl Lounge {
                 q.keys.iter().any(|p| {
                     self.sessions.get(p).is_none_or(|s| s.room.is_some())
                         || !self.doubles.partners.contains_key(p)
+                        || self.tournament_busy(p)
                 })
             })
             .map(|q| q.keys[0].clone())
@@ -572,7 +591,9 @@ impl Lounge {
             .tables
             .values()
             .filter(|t| {
-                t.keys.iter().any(|p| self.sessions.get(p).is_none_or(|s| s.room.is_some()))
+                t.keys.iter().any(|p| {
+                    self.sessions.get(p).is_none_or(|s| s.room.is_some()) || self.tournament_busy(p)
+                })
             })
             .map(|t| t.keys[0].clone())
             .collect();

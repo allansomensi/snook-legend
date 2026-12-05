@@ -910,8 +910,10 @@ async fn game() {
         if in_online_match != was_online_match {
             hud = Hud::new(config.show_help);
             rig.reset();
-            if in_online_match {
+            if in_online_match && settings_open {
+                // (Closed by the game: what was changed is kept, as with Done.)
                 settings_open = false;
+                config.save();
             }
         }
 
@@ -1563,7 +1565,7 @@ async fn game() {
                         HudAction::TimeAttackAgain => {
                             let counted = m.time_attack.as_ref().is_some_and(|r| r.attempt != 0);
                             if counted && online.signed_in() {
-                                online.send(snook_legend_proto::ClientMsg::TimeAttackStart);
+                                crate::time_attack::start_attempt(&mut online);
                             } else {
                                 let name = m.names[0].clone();
                                 current = Some(Match::time_attack(

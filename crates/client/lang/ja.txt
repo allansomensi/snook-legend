@@ -2729,3 +2729,5 @@ Nobody has got here yet	まだ誰も到達していません
 nobody here now	現在は誰もいません
 Play to level up: every level holds a surprise.	プレイしてレベルアップ。レベルごとにサプライズがあります。
 {name} is now VIP!	{name}さんがVIPになりました！
+The shot	ショット
+Pocket	ポケット

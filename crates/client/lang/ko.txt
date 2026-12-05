@@ -2729,3 +2729,5 @@ Nobody has got here yet	아직 아무도 도달하지 못했어요
 nobody here now	지금은 아무도 없어요
 Play to level up: every level holds a surprise.	플레이해서 레벨을 올리세요. 레벨마다 깜짝 선물이 있어요.
 {name} is now VIP!	{name}님이 VIP가 되었습니다!
+The shot	샷
+Pocket	포켓

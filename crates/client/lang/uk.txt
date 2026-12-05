@@ -2729,3 +2729,5 @@ Nobody has got here yet	Сюди ще ніхто не дістався
 nobody here now	зараз тут нікого
 Play to level up: every level holds a surprise.	Грайте, щоб підвищувати рівень: кожен рівень приховує сюрприз.
 {name} is now VIP!	{name} тепер VIP!
+The shot	Удар
+Pocket	Луза

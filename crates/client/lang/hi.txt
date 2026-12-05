@@ -2729,3 +2729,5 @@ Nobody has got here yet	अभी तक कोई यहाँ नहीं प
 nobody here now	अभी यहाँ कोई नहीं
 Play to level up: every level holds a surprise.	लेवल बढ़ाने के लिए खेलें: हर लेवल में एक सरप्राइज़ है।
 {name} is now VIP!	{name} अब VIP है!
+The shot	शॉट
+Pocket	पॉकेट

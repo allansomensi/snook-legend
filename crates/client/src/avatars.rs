@@ -229,7 +229,8 @@ pub fn draw_picker(ui: &mut Ui) -> Option<String> {
             if code.is_empty() && hover {
                 ui.tooltip(t("No picture"), cr);
             }
-            if hover && armed && ui.clicked(cr) {
+            // (`armed`: the pointer's press began here; the pad's focus may too.)
+            if ui.activated(cr, hover && armed) {
                 chosen = Some(code.to_string());
             }
         }

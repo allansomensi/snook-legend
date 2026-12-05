@@ -2729,3 +2729,5 @@ Nobody has got here yet	Ingen har nått hit än
 nobody here now	ingen här just nu
 Play to level up: every level holds a surprise.	Spela för att gå upp i nivå: varje nivå har en överraskning.
 {name} is now VIP!	{name} är nu VIP!
+The shot	Stöten
+Pocket	Hål

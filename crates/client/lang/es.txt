@@ -2729,3 +2729,5 @@ Nobody has got here yet	Nadie ha llegado aquí todavía
 nobody here now	nadie aquí ahora
 Play to level up: every level holds a surprise.	Juega para subir de nivel: cada nivel guarda una sorpresa.
 {name} is now VIP!	¡{name} ahora es VIP!
+The shot	El tiro
+Pocket	Tronera

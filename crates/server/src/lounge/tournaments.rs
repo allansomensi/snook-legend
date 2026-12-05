@@ -800,6 +800,7 @@ impl Lounge {
             self.close_table_of(k);
             self.drop_invites_of(k);
             self.drop_seek(k);
+            self.withdraw_doubles(k);
             self.announce(k);
         }
         self.broadcast_tournament(id);
@@ -1088,6 +1089,7 @@ impl Lounge {
             self.drop_invites_of(&p);
             self.queue_leave(&p, false);
             self.drop_seek(&p);
+            self.withdraw_doubles(&p);
             self.announce(&p);
         }
         self.tournament_progress(id);

@@ -2711,10 +2711,12 @@ impl Match {
             power: if self.aim.charging { self.aim.power } else { 0.0 },
             called_pocket: self.called_pocket,
         };
+        let in_hand = my_turn && self.game.ball_in_hand().is_some();
         let Some(o) = self.online.as_mut() else { return };
+        // (Asked at the end of the game: the time an answer about it takes.)
+        o.rematch_answer = (o.rematch_answer - dt).max(0.0);
         if matches!(self.phase, Phase::Turn { .. }) {
             o.clock_left = (o.clock_left - dt).max(0.0);
-            o.rematch_answer = (o.rematch_answer - dt).max(0.0);
         } else {
             // The server's clock for the next turn already runs during playback.
             o.next_clock = (o.next_clock - dt).max(0.0);
@@ -2751,7 +2753,9 @@ impl Match {
             return;
         }
         o.aim_timer = AIM_INTERVAL;
-        if placing {
+        // (Also once the ball is let go: where it was put, not where the
+        // last message of the drag left it.)
+        if placing || (in_hand && o.last_cue.is_some_and(|c| c != cue)) {
             if o.last_cue != Some(cue) {
                 o.last_cue = Some(cue);
                 o.outbox.push(ClientMsg::PlaceCueBall { position: cue });

@@ -155,9 +155,14 @@ pub async fn tick(server: &Server) {
     }
     let t = now();
     let Ok(rows) = server.store.auctions(100).await else { return };
-    for r in rows.iter().filter(|r| r.ends_at > t - SHOWN_AFTER) {
+    for r in &rows {
+        // Settled however long ago it ended (the server may have been
+        // down): the leader's coins are held until then.
         if r.cancelled_at.is_none() && r.settled_at.is_none() && r.ends_at <= t {
             settle(server, r.id).await;
+            continue;
+        }
+        if r.ends_at <= t - SHOWN_AFTER {
             continue;
         }
         let now_state = state(r, t);

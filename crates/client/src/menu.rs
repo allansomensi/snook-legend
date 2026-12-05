@@ -574,14 +574,13 @@ impl Menu {
             } else {
                 draw_icon(vec2(r.x + r.w / 2.0, r.y + dh / 2.0), 22.0);
             }
-            if hover {
-                if let Some(tip) = tip.or((!show_labels).then_some(name)) {
-                    ui.tooltip(tip, r);
-                }
-                if ui.clicked(r) {
-                    ui.note_click();
-                    action = act;
-                }
+            if hover && let Some(tip) = tip.or((!show_labels).then_some(name)) {
+                ui.tooltip(tip, r);
+            }
+            // (Also with the keyboard's or the gamepad's focus.)
+            if ui.activated(r, hover) {
+                ui.note_click();
+                action = act;
             }
             // Presents waiting: a dot on the profile.
             if k == 1 && online.gift_badge() {
@@ -617,14 +616,12 @@ impl Menu {
                 quit_color,
             );
         }
-        if hover {
-            if !quit_label {
-                ui.tooltip(t("Quit"), q);
-            }
-            if ui.clicked(q) {
-                ui.note_click();
-                action = MenuAction::Quit;
-            }
+        if hover && !quit_label {
+            ui.tooltip(t("Quit"), q);
+        }
+        if ui.activated(q, hover) {
+            ui.note_click();
+            action = MenuAction::Quit;
         }
 
         // Who is signed in, top right, and the board under it.

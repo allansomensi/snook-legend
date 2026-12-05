@@ -2729,3 +2729,5 @@ Nobody has got here yet	Wala pang nakarating dito
 nobody here now	walang tao rito ngayon
 Play to level up: every level holds a surprise.	Maglaro para mag-level up: may sorpresa sa bawat level.
 {name} is now VIP!	VIP na si {name}!
+The shot	Ang tira
+Pocket	Pocket

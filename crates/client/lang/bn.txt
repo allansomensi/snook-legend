@@ -2729,3 +2729,5 @@ Nobody has got here yet	এখনও কেউ এখানে পৌঁছা�
 nobody here now	এখন এখানে কেউ নেই
 Play to level up: every level holds a surprise.	লেভেল বাড়াতে খেলুন: প্রতিটি লেভেলে একটি চমক আছে।
 {name} is now VIP!	{name} এখন VIP!
+The shot	শট
+Pocket	পকেট

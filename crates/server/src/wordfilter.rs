@@ -11,7 +11,11 @@
 //! - Before comparing, both sides are brought to a plain form: lower case,
 //!   without accents ("otário" is "otario"), leetspeak read as letters
 //!   (0→o, 1→i, 3→e, 4→a, 5→s, 7→t, @→a, $→s), and a letter repeated
-//!   counts once ("puuuta", "fuuuck"). A plural ("s", "es") still matches.
+//!   counts once ("puuuta", "fuuuck"), but a letter the listed word has
+//!   twice is wanted twice: "Niger" (a country) isn't "nigger", nor the
+//!   German "Fagott" "faggot". A plural ("s", "es") still matches.
+//!   Accents written as marks of their own (a letter, then U+0301) are
+//!   dropped, as the letters with their accent are.
 //! - Letters spaced out ("p.u.t.a", "f u c k", "pu-ta"): runs of words of
 //!   one or two letters are also read together. Two short words that
 //!   happen to spell a listed one are refused too (rare, and the player can
@@ -145,7 +149,7 @@ impl Filter {
         let entries = words
             .into_iter()
             .filter_map(|(word, lang)| {
-                let tokens = tokens(word);
+                let tokens = marked_tokens(word);
                 (!tokens.is_empty() && seen.insert((tokens.clone(), lang.to_string()))).then(|| {
                     Entry { word: word.trim().to_string(), lang: lang.to_string(), tokens }
                 })
@@ -172,7 +176,7 @@ impl Filter {
         if self.entries.is_empty() {
             return None;
         }
-        let words = tokens(text);
+        let words = marked_tokens(text);
         let joined = joined_short(&words);
         for list in [&words, &joined] {
             for start in 0..list.len() {
@@ -203,11 +207,40 @@ fn matches_at(list: &[String], start: usize, word: &[String]) -> bool {
     }
     word.iter().enumerate().all(|(k, w)| {
         let t = &list[start + k];
-        t == w
-            || (k == word.len() - 1
-                && (t.strip_suffix('s').is_some_and(|b| b == w)
-                    || t.strip_suffix("es").is_some_and(|b| b == w)))
+        fits(t, w)
+            || (k == word.len() - 1 && {
+                let t = t.trim_end_matches(TWICE);
+                t.strip_suffix('s').is_some_and(|b| fits(b, w))
+                    || t.strip_suffix("es").is_some_and(|b| fits(b, w))
+            })
     })
+}
+
+/// After a letter, in the marked form: it was written twice or more.
+const TWICE: char = '·';
+
+/// Whether the word `t` of a text is the listed word `w` (both marked): the
+/// same letters, those `w` has twice at least twice in `t` (and any of
+/// `t`'s others repeated or not).
+fn fits(t: &str, w: &str) -> bool {
+    let (t, w): (Vec<char>, Vec<char>) = (t.chars().collect(), w.chars().collect());
+    let (mut i, mut j) = (0, 0);
+    while j < w.len() {
+        let Some(&c) = t.get(i) else { return false };
+        if w[j] == TWICE {
+            if c != TWICE {
+                return false;
+            }
+        } else if c == TWICE {
+            i += 1;
+            continue;
+        } else if c != w[j] {
+            return false;
+        }
+        i += 1;
+        j += 1;
+    }
+    t[i..].iter().all(|c| *c == TWICE)
 }
 
 /// Runs of words of one or two letters read together ("p.u.t.a" is
@@ -222,7 +255,7 @@ fn joined_short(words: &[String]) -> Vec<String> {
             n += 1;
         } else {
             if n > 1 {
-                out.push(collapse(&run));
+                out.push(mark(&run));
             }
             run.clear();
             n = 0;
@@ -233,32 +266,43 @@ fn joined_short(words: &[String]) -> Vec<String> {
 
 /// The words of `text` in the plain form (see the module's notes).
 pub fn tokens(text: &str) -> Vec<String> {
+    marked_tokens(text).iter().map(|w| w.replace(TWICE, "")).collect()
+}
+
+/// [`tokens`], each letter written twice or more followed by [`TWICE`].
+fn marked_tokens(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut word = String::new();
     for c in text.chars() {
+        // (An accent as a mark of its own: the letter before it stays.)
+        if ('\u{0300}'..='\u{036F}').contains(&c) {
+            continue;
+        }
         match plain(c) {
             Some(p) => word.push(p),
             None => {
                 if !word.is_empty() {
-                    out.push(collapse(&word));
+                    out.push(mark(&word));
                     word.clear();
                 }
             }
         }
     }
     if !word.is_empty() {
-        out.push(collapse(&word));
+        out.push(mark(&word));
     }
     out
 }
 
-/// A letter repeated counts once.
-fn collapse(word: &str) -> String {
+/// A letter repeated counts once, marked with [`TWICE`].
+fn mark(word: &str) -> String {
     let mut out = String::with_capacity(word.len());
     let mut last = None;
     for c in word.chars() {
         if last != Some(c) {
             out.push(c);
+        } else if !out.ends_with(TWICE) {
+            out.push(TWICE);
         }
         last = Some(c);
     }
@@ -282,13 +326,13 @@ fn plain(c: char) -> Option<char> {
     }
     let lower = c.to_lowercase().next().unwrap_or(c);
     Some(match lower {
-        'à' | 'á' | 'â' | 'ã' | 'ä' | 'å' | 'ā' => 'a',
+        'à' | 'á' | 'â' | 'ã' | 'ä' | 'å' | 'ā' | 'ă' => 'a',
         'ç' | 'ć' | 'č' => 'c',
-        'è' | 'é' | 'ê' | 'ë' | 'ē' | 'ę' => 'e',
-        'ì' | 'í' | 'î' | 'ï' | 'ī' => 'i',
+        'è' | 'é' | 'ê' | 'ë' | 'ē' | 'ę' | 'ĕ' | 'ě' => 'e',
+        'ì' | 'í' | 'î' | 'ï' | 'ī' | 'ĭ' | 'ı' => 'i',
         'ñ' | 'ń' => 'n',
-        'ò' | 'ó' | 'ô' | 'õ' | 'ö' | 'ø' | 'ō' => 'o',
-        'ù' | 'ú' | 'û' | 'ü' | 'ū' => 'u',
+        'ò' | 'ó' | 'ô' | 'õ' | 'ö' | 'ø' | 'ō' | 'ŏ' | 'ő' => 'o',
+        'ù' | 'ú' | 'û' | 'ü' | 'ū' | 'ŭ' | 'ů' | 'ű' => 'u',
         'ý' | 'ÿ' => 'y',
         'ś' | 'š' => 's',
         'ź' | 'ż' | 'ž' => 'z',
@@ -361,9 +405,22 @@ mod tests {
             "ok ok",
             "matchday",
             "vou fodar",
+            "Niger e Nigéria",
+            "ein Fagott",
         ] {
             assert_eq!(hit(&f, text), None, "{text}");
         }
+    }
+
+    /// A letter the listed word has twice is wanted twice (and more is
+    /// still the word); an accent written as a mark of its own is dropped.
+    #[test]
+    fn doubled_letters_and_accent_marks() {
+        let f = Filter::seed();
+        for text in ["niggger", "NIGGERS", "faggots", "fuuuck", "puuuta", "seu ota\u{301}rio"] {
+            assert!(hit(&f, text).is_some(), "{text}");
+        }
+        assert_eq!(tokens("puuuta Niger"), ["puta", "niger"]);
     }
 
     #[test]

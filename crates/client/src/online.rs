@@ -2610,6 +2610,11 @@ impl Online {
         self.incoming.clear();
         self.outgoing = None;
         self.invite_code = None;
+        // (A doubles pair ends with the session too: the server says so to
+        // the partner only.)
+        self.doubles.pair = None;
+        self.doubles.invites.clear();
+        self.doubles.sent = None;
     }
 
     /// What belongs to the account signed in: forgotten when another one
@@ -2617,6 +2622,9 @@ impl Online {
     /// sent as theirs.
     fn forget_account(&mut self) {
         self.forget_invitations();
+        self.doubles.lineup = None;
+        self.collection = None;
+        self.time_attack = Default::default();
         self.dms.clear();
         self.advanced = None;
         self.account = None;

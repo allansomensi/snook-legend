@@ -775,17 +775,17 @@ async fn welcome_paid(server: &Server, user: &User, obj: &Value) -> Result<(), S
     Ok(())
 }
 
-/// Whether the player has a welcome pack paid (and not refunded) other than
-/// `payment`.
 /// A payment `p` taken back: while its buyer's coins are below zero, the
 /// items they gave since it (bought with those coins) go back, the newest
-/// first, and each one's price comes off what they owe (never more than
-/// that: nobody gains coins by it). Otherwise coins bought, given away as
-/// items to another account and then disputed would stay given.
+/// first, and each one's price as paid (a sale's, if it was on sale) comes
+/// off what they owe (never more than that: nobody gains coins by it).
+/// Otherwise coins bought, given away as items to another account and then
+/// disputed would stay given.
 ///
 /// Safe to run again for the same payment (the event comes back after a
-/// failure): each price is credited once (by the present's id), before the
-/// item is taken, and an item already taken is not counted again.
+/// failure): the item is taken before its price is credited, each price is
+/// credited once (by the present's id), and an item already taken is not
+/// taken again.
 async fn take_back_gifts(server: &Server, p: &crate::store::Payment) -> Result<(), String> {
     let err = |e: crate::store::StoreError| e.to_string();
     let mut owed = -server.store.wallet(p.user_id).await.map_err(err)?.coins;
@@ -793,6 +793,7 @@ async fn take_back_gifts(server: &Server, p: &crate::store::Payment) -> Result<(
         return Ok(());
     }
     let gifts = server.store.gifts_of(p.user_id, 500).await.map_err(err)?;
+    let ledger = server.store.ledger(p.user_id, 2000).await.map_err(err)?;
     let given = gifts
         .iter()
         .filter(|g| g.from_id == Some(p.user_id) && g.to_id != p.user_id && g.at >= p.at);
@@ -801,15 +802,22 @@ async fn take_back_gifts(server: &Server, p: &crate::store::Payment) -> Result<(
             break;
         }
         // Items only: a month of VIP given is a payment of its own.
-        let Some(price) = shop::item(&g.code).and_then(|i| i.coins()) else { continue };
-        let back = (price as i64).min(owed);
+        let Some(listed) = shop::item(&g.code).and_then(|i| i.coins()) else { continue };
+        // What it cost them (its line in their coins' history), else the
+        // price of the shop.
+        let reason = format!("gift {} to {}", g.code, g.to_id);
+        let price = ledger
+            .iter()
+            .find(|l| l.at == g.at && l.delta < 0 && l.reason == reason)
+            .map_or(listed as i64, |l| -l.delta);
+        let back = price.min(owed);
+        let taken = server.store.revoke_items(g.to_id, &[g.code.as_str()]).await.map_err(err)?;
         let reference = format!("giftback:{}", g.id);
         let credited = server
             .store
             .credit(p.user_id, back, "gift taken back", Some(&reference), now())
             .await
             .map_err(err)?;
-        let taken = server.store.revoke_items(g.to_id, &[g.code.as_str()]).await.map_err(err)?;
         if credited {
             owed -= back;
         }
@@ -829,6 +837,8 @@ async fn take_back_gifts(server: &Server, p: &crate::store::Payment) -> Result<(
     Ok(())
 }
 
+/// Whether the player has a welcome pack paid (and not refunded) other than
+/// `payment`.
 async fn welcome_paid_elsewhere(server: &Server, user: i64, payment: &str) -> Result<bool, String> {
     let payments = server.store.payments_of(user, 200).await.map_err(|e| e.to_string())?;
     Ok(payments.iter().any(|p| p.kind == "welcome" && !p.refunded && p.id != payment))

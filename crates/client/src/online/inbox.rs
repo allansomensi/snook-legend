@@ -464,6 +464,11 @@ impl Online {
         if place == TextPlace::Direct {
             self.dms.refused();
         }
+        // A present's message: the present didn't go, and its dialog says
+        // why (rather than "Buying…" for ever).
+        if place == TextPlace::Gift && self.buying.take().is_some() {
+            self.shop_error = Some(refusal_text(&refusal));
+        }
         self.toast(refusal_text(&refusal), false);
     }
 

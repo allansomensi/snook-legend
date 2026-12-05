@@ -150,6 +150,9 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - No Play Console: o grupo do Testers Community acrescentado ao teste
   fechado e a versão 0.14.6 enviada à mesma faixa, os dois mandados para a
   revisão da Play. É a primeira das duas ou três versões que o teste pede.
+- Online no dia, pelo dono: um ou dois jogadores o dia inteiro. A copa de
+  sábado não foi divulgada: com menos de dois inscritos o servidor a
+  cancela sozinho.
 - Um vídeo 1 feito pelo próprio jogo (posição e tacada encenadas, câmera de
   transmissão) foi descartado pelo dono: não ficou bom. Os vídeos voltam a
   ser gravados de partidas de verdade.

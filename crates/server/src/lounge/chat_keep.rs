@@ -13,7 +13,7 @@
 
 use std::collections::HashMap;
 
-use snook_legend_proto::{ChatLine, Deleted};
+use snook_legend_proto::{ChatKind, ChatLine, Deleted};
 
 use super::{Effect, Lounge};
 use crate::store::ChatRow;
@@ -21,6 +21,17 @@ use crate::store::ChatRow;
 /// How long a kept line stays in the store (the lounge shows the newest
 /// [`super::Settings::chat_history`] of them; the rest are for reports).
 pub const CHAT_KEPT_SECS: i64 = 30 * 86_400;
+
+/// How the notice of a draining server begins ("… 5 min for an
+/// update."): a line for that server's last minutes, never kept.
+pub(super) const RESTART_NOTICE: &str = "The server restarts in ";
+
+/// The notice of a restart (see [`RESTART_NOTICE`]): not kept, and not
+/// taken back from the store (a server before 0.14.6 kept it, and the next
+/// one showed a restart that was over).
+pub(super) fn is_restart_notice(line: &ChatLine) -> bool {
+    line.kind == ChatKind::Announcement && line.text.starts_with(RESTART_NOTICE)
+}
 
 /// The first line number of a server started at `now` (Unix seconds): a
 /// line of a server started later always has a higher one (at most 65 536
@@ -116,9 +127,13 @@ impl Lounge {
         self.chat_id = self.chat_id.max(self.chat.iter().map(|l| l.id).max().unwrap_or(0));
     }
 
-    /// One kept line into the lounge's (at the end), with its state.
-    fn take_row(&mut self, row: ChatRow) {
-        let Ok(mut line) = serde_json::from_str::<ChatLine>(&row.line) else { return };
+    /// One kept line into the lounge's (at the end), with its state; false
+    /// when it is not one to show again.
+    fn take_row(&mut self, row: ChatRow) -> bool {
+        let Ok(mut line) = serde_json::from_str::<ChatLine>(&row.line) else { return false };
+        if is_restart_notice(&line) {
+            return false;
+        }
         let id = row.id as u64;
         line.id = id;
         if row.removed {
@@ -138,6 +153,7 @@ impl Lounge {
             self.moderation.pinned = Some(line.clone());
         }
         self.chat.push_back(line);
+        true
     }
 
     /// The oldest line goes, with what is known of it.
@@ -180,8 +196,7 @@ impl Lounge {
             if oldest.is_some_and(|o| (row.at, id) < o) {
                 continue;
             }
-            self.take_row(row);
-            changed = true;
+            changed |= self.take_row(row);
         }
         if changed {
             self.chat.make_contiguous().sort_by_key(|l| (l.at, l.id));
@@ -266,6 +281,44 @@ mod tests {
         let texts: Vec<&str> = new.chat.iter().map(|l| l.text.as_str()).collect();
         assert_eq!(texts, ["before", "on the old one, draining", "on the new one"]);
         // Nothing new the second time.
+        assert!(!new.merge_kept_chat(rows));
+    }
+
+    /// The notice of a restart is for the draining server's players: the
+    /// next server doesn't show it, nor one an older server kept.
+    #[tokio::test]
+    async fn the_restart_notice_stays_with_the_server_that_stops() {
+        let store = Store::memory();
+        let (tx, mut effects) = tokio::sync::mpsc::unbounded_channel();
+        let mut old = Lounge::new(Settings::default(), tx);
+        old.announce_text("Welcome back!");
+        old.start_drain(240);
+        assert!(old.chat.iter().any(super::is_restart_notice), "shown on the old server");
+        let rows = kept(&mut effects);
+        assert!(rows.iter().all(|r| !r.line.contains(super::RESTART_NOTICE)), "not kept");
+        store.keep_chat(&rows).await.unwrap();
+        // One kept by a server before this one, among the others.
+        let stale = ChatRow {
+            id: 1,
+            line: serde_json::to_string(&snook_legend_proto::ChatLine {
+                kind: snook_legend_proto::ChatKind::Announcement,
+                text: "The server restarts in 5 min for an update.".into(),
+                at: crate::now() - 600,
+                ..Default::default()
+            })
+            .unwrap(),
+            at: crate::now() - 600,
+            ..ChatRow::default()
+        };
+        store.keep_chat(&[stale]).await.unwrap();
+
+        let (tx, _effects) = tokio::sync::mpsc::unbounded_channel();
+        let mut new = Lounge::new(Settings::default(), tx);
+        let (rows, pinned) = store.kept_chat(200).await.unwrap();
+        new.restore_chat(rows.clone(), pinned);
+        let texts: Vec<&str> = new.chat.iter().map(|l| l.text.as_str()).collect();
+        assert_eq!(texts, ["Welcome back!"]);
+        // Read again while the old server drains: nothing new to show.
         assert!(!new.merge_kept_chat(rows));
     }
 

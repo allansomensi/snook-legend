@@ -1362,7 +1362,11 @@ impl Lounge {
         while self.chat.len() > self.settings.chat_history {
             self.drop_oldest_chat();
         }
-        self.keep_chat(&[line.id]);
+        // The notice of a restart is for this server's last minutes: the
+        // next one never shows it.
+        if !chat_keep::is_restart_notice(&line) {
+            self.keep_chat(&[line.id]);
+        }
         line
     }
 
@@ -3830,7 +3834,8 @@ impl Lounge {
         self.draining = Some(Instant::now() + Duration::from_secs(secs));
         let minutes = secs.div_ceil(60).max(1);
         self.announce_text(&format!(
-            "The server restarts in {minutes} min for an update. Games in progress go on; new games start right after."
+            "{}{minutes} min for an update. Games in progress go on; new games start right after.",
+            chat_keep::RESTART_NOTICE
         ));
         self.broadcast(&ServerMsg::Draining { secs: secs as u32 });
         let queued: Vec<String> = self.queue.iter().map(|q| q.key.clone()).collect();

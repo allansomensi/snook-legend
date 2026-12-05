@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released yet
+
+### The lounge
+- **The notice of a restart goes with the server that stops**: "The server
+  restarts in 5 min for an update" is shown to the players of the server
+  being replaced and no longer kept with the chat, so the next server
+  doesn't show a restart that is over (nor one an older server kept).
+
 ## 0.14.5 (protocol 27)
 
 The lounge's chat is kept: an update of the server no longer empties it,

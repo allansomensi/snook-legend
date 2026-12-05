@@ -37,7 +37,7 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 
 | Data | Quem | O que disse, ou o que falhou | O que mudou no jogo (versão) |
 |---|---|---|---|
-| | | | |
+| 2026-12-02 | Um testador | Não achava como sair do jogo no celular | Sair no menu principal do celular, que fecha o jogo e o tira dos apps recentes (0.14.3) |
 
 ## Entradas
 
@@ -147,6 +147,9 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   conta grátis para o online, abrir o jogo a cada um ou dois dias. A conta
   de revisão do jogo não foi dada a eles: fica para o Acesso ao app, no
   Play Console.
+- No Play Console: o grupo do Testers Community acrescentado ao teste
+  fechado e a versão 0.14.6 enviada à mesma faixa, os dois mandados para a
+  revisão da Play. É a primeira das duas ou três versões que o teste pede.
 - Um vídeo 1 feito pelo próprio jogo (posição e tacada encenadas, câmera de
   transmissão) foi descartado pelo dono: não ficou bom. Os vídeos voltam a
   ser gravados de partidas de verdade.

@@ -28,7 +28,7 @@ medido nesse dia".
 | Data | Jogadores (contas) | Jogaram nos últimos 7 dias (portal) | Testadores inscritos na Play | Microsoft Store | itch.io | Instagram | Outras redes | GitHub |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | cerca de 20 | | 4 | 6 dos jogadores vieram da Store | 4 downloads, 60 impressões | 2 Reels: 153 e 260 visualizações (o segundo nas primeiras 4 horas) | Bluesky: 2 seguidores. X e Threads: nenhum | 1 estrela (API do GitHub) |
-| 2026-12-05 | 30 | | | | | | | |
+| 2026-12-05 | 30 | | 5 | | | | | |
 
 ## Teste fechado da Play: o que os testadores disseram e o que mudou
 
@@ -134,7 +134,8 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   Facebook, o Threads, o Bluesky e o X, de 02/12, o trailer está em todas as
   lojas e redes do jogo; no TikTok, a confirmar.
 - Mensagem privada pelo portal a cada um dos 30 jogadores, convidando para
-  o teste no Android.
+  o teste no Android, e a mesma chamada fixada no Mural do salão.
+- Testadores inscritos na Play: 5 (de 4 em 02/12). Faltam 7 para os 12.
 - Versão 0.14.6 publicada: o Backspace dos chats volta a apagar uma letra
   só, no celular o dedo escolhe a caçapa da 8, a tela cheia no Windows com
   tela ampliada não fica mais com zoom, e uma rodada de correções no jogo,

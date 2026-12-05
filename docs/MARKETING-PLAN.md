@@ -148,8 +148,9 @@ Num dia sem tempo, só os itens 1 e 2.
 
 - [x] Portal: mensagem a cada jogador ([modelo](#mensagem-para-quem-já-joga)):
       feito em 05/12, aos 30 jogadores, com o convite para o teste.
-- [ ] Portal → Mural: nota de evento fixada, com o teste no Android e a
-      copa de sábado. Portal → Eventos: moedas em dobro neste fim de semana.
+- [x] Portal → Mural: nota de evento fixada, com o teste no Android e a
+      copa de sábado (o teste no Android está no Mural desde 05/12).
+- [ ] Portal → Eventos: moedas em dobro neste fim de semana.
 - [ ] Portal → Configurações: conferir o dia, a hora e o fuso da copa
       semanal, e pôr um prêmio da casa.
 - [x] Criar as contas do jogo no TikTok (feito em 02/12: `@snooklegend`) e

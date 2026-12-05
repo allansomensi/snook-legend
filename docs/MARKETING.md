@@ -24,7 +24,8 @@ Os números desta página foram informados pelo Allan (o dono do jogo) em
 - Tem **30 jogadores** em 05/12/2026 (cerca de 20 em 02/12). A maior origem
   conhecida, em 02/12, era a Microsoft Store: 6 dos 20.
 - No computador (Windows, macOS, Linux) o jogo está publicado. No Android
-  ele está em **teste fechado na Play desde 01/12/2026**, com 4 testadores, e
+  ele está em **teste fechado na Play desde 01/12/2026**, com 5 testadores
+  em 05/12/2026 (4 em 02/12), e
   só chega à produção depois que 12 testadores ficarem 14 dias seguidos no
   teste ([ANDROID.md](ANDROID.md), passo 5).
 - As contas nas redes existem, mas quase sem seguidores. Tudo o que se
@@ -88,7 +89,7 @@ Três públicos, três conversas:
 | Onde | Endereço | Situação | Números em 02/12/2026 | Observações |
 |---|---|---|---|---|
 | Microsoft Store (Windows) | <https://apps.microsoft.com/detail/9NZ15BNMZPTG> | Publicado em 27 línguas, classificação Livre | 6 dos cerca de 20 jogadores vieram daqui | Trailer enviado no Partner Center em 05/12/2026. As compras com dinheiro estão desligadas de propósito, para manter a classificação Livre ([MSSTORE.md](MSSTORE.md)). Os textos da página estão em `store-listing/` e vão pelo workflow ([STORE-LISTING.md](STORE-LISTING.md)) |
-| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). O trailer do YouTube é o vídeo da listagem desde 05/12/2026. Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
+| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores (5 em 05/12/2026) | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). O trailer do YouTube é o vídeo da listagem desde 05/12/2026. Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
 | GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.6 em 05/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
 | itch.io | <https://allansomensi.itch.io/snook-legend> | Publicado | 4 downloads, 60 impressões | O trailer do YouTube na página desde 05/12/2026 |
 | IndieDB | (endereço a preencher) | Publicado | | |

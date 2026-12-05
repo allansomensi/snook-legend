@@ -153,6 +153,8 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - Online no dia, pelo dono: um ou dois jogadores o dia inteiro, e a copa
   das 20h deve ficar vazia (com menos de dois inscritos o servidor a
   cancela sozinho).
+- A chamada do teste no Android saiu do Mural: com os testadores pagos, ela
+  deixou de ser a prioridade.
 - Um vídeo 1 feito pelo próprio jogo (posição e tacada encenadas, câmera de
   transmissão) foi descartado pelo dono: não ficou bom. Os vídeos voltam a
   ser gravados de partidas de verdade.

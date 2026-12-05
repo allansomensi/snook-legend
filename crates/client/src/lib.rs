@@ -466,6 +466,10 @@ async fn game() {
         if options.on_eight {
             m.debug_on_eight();
         }
+        // Development aid (videos): SNOOK_LEGEND_STAGE=<position and shot>.
+        if let Some(spec) = crate::dev::var("SNOOK_LEGEND_STAGE") {
+            m.debug_stage(&spec);
+        }
         // Development aid: SNOOK_LEGEND_RESIGN=1 resigns at once (the game-over panel).
         if crate::dev::flag("SNOOK_LEGEND_RESIGN") {
             m.debug_shots();

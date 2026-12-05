@@ -1514,6 +1514,14 @@ impl Match {
                 }
             }
         }
+        // Development aid (videos): the shot SNOOK_LEGEND_STAGE asked for,
+        // played by the computer from the first player's seat.
+        if scripted.is_none()
+            && self.game.current_player() == 0
+            && matches!(self.current_controller(), Controller::Computer(_))
+        {
+            scripted = STAGED_SHOT.lock().unwrap_or_else(|e| e.into_inner()).take();
+        }
         // A choice the break left: no shot to work out (the computer
         // answers it after a moment, see `run_computer_choice`).
         let choosing = self.game.pending_choice().is_some() && scripted.is_none();
@@ -2539,6 +2547,54 @@ impl Match {
         }
     }
 
+    /// Development aid (videos): SNOOK_LEGEND_STAGE sets a position in the
+    /// middle of a game, the first player on the solids and to play, and
+    /// the shot they play there: `0@-0.45,0.05;13@0,0.02;…;shot@-7.13,1.0`
+    /// (a ball at x,y in metres from the table's centre, the head rail at
+    /// -x; the shot's direction in degrees and its speed in m/s). The balls
+    /// not named are down. With SNOOK_LEGEND_AUTOPLAY the computer plays
+    /// that shot from the first player's seat, whatever it would choose.
+    pub fn debug_stage(&mut self, spec: &str) {
+        let radius = self.game.ball(BallId::CUE).position.z;
+        let Ok(mut v) = serde_json::to_value(&self.game) else { return };
+        let mut shot = None;
+        let Some(balls) = v["balls"].as_array_mut() else { return };
+        for b in balls.iter_mut() {
+            b["status"] = serde_json::json!({ "Pocketed": "FootLeft" });
+        }
+        for part in spec.split(';').filter(|p| !p.trim().is_empty()) {
+            let Some((what, at)) = part.split_once('@') else { continue };
+            let Some((a, b)) = at.split_once(',') else { continue };
+            let (Ok(a), Ok(b)) = (a.trim().parse::<f64>(), b.trim().parse::<f64>()) else {
+                continue;
+            };
+            if what.trim() == "shot" {
+                shot = Some(Shot::new(a.to_radians(), b));
+            } else if let Ok(n) = what.trim().parse::<u8>()
+                && let Some(slot) = balls.get_mut(n as usize)
+                && let Ok(ball) = serde_json::to_value(snook_legend_core::Ball::at_rest(
+                    BallId(n),
+                    DVec2::new(a, b),
+                    radius,
+                ))
+            {
+                *slot = ball;
+            }
+        }
+        v["groups"] = serde_json::json!(["Solids", "Stripes"]);
+        v["is_break"] = serde_json::json!(false);
+        v["ball_in_hand"] = serde_json::Value::Null;
+        v["current"] = serde_json::json!(0);
+        // Past the start: no introduction, no break.
+        v["shots_taken"] = serde_json::json!(12);
+        if let Ok(g) = serde_json::from_value(v) {
+            self.game = g;
+            *STAGED_SHOT.lock().unwrap_or_else(|e| e.into_inner()) =
+                shot.map(|shot| AiDecision { shot, called_pocket: None, cue_ball: None });
+            self.begin_turn();
+        }
+    }
+
     /// Development aid (screenshots): a soft break, as the game starts, so
     /// the official rules' choice comes up.
     pub fn debug_soft_break(&mut self) {
@@ -2624,6 +2680,9 @@ pub fn clock_seed() -> u64 {
         .map(|d| d.as_nanos() as u64)
         .unwrap_or(7)
 }
+
+/// The shot `Match::debug_stage` set up (development builds only).
+static STAGED_SHOT: Mutex<Option<AiDecision>> = Mutex::new(None);
 
 /// How often the aim is streamed to the opponent.
 const AIM_INTERVAL: f32 = 0.05;

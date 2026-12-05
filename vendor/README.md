@@ -1,6 +1,6 @@
 # Vendored crates
 
-`miniquad/` is miniquad 0.4.11 with nine small fixes and two hooks, marked "Snook Legend patch" in the
+`miniquad/` is miniquad 0.4.11 with ten small fixes and two hooks, marked "Snook Legend patch" in the
 source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
 
 - `src/graphics/gl.rs`: stream buffers are re-specified ("orphaned") on every
@@ -13,6 +13,13 @@ source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
   and write nothing behave as before.
 - `src/native/windows.rs`: full screen uses the monitor the window is on and
   restores the window's previous place afterwards.
+- `src/native/windows.rs`: the game tells Windows it draws in the screen's
+  own pixels (per monitor where Windows has it, else for the system), with
+  `high_dpi` still off (its scale stays 1). Unaware of a screen scaled to
+  125 % or 150 %, Windows enlarged the window's picture: blurred, and full
+  screen (F11 from a window) could come out zoomed in and cut at its edges.
+  The first window is as large as before on such a screen (its size times
+  the monitor's scale, within its work area).
 - `src/native/windows.rs`: a character beyond U+FFFF typed in two halves
   (a UTF-16 surrogate pair, as the emoji panel sends most emoji) reaches the
   game as one character; each half alone was dropped. The same for what an

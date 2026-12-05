@@ -545,7 +545,7 @@ pub fn update_scale(preference: f32) {
     }
     // The layout is designed for about 1180×720 interface units.
     // Small windows scale everything down rather than let it overflow.
-    let auto = (sw / 1180.0).min(sh / 720.0).clamp(0.45, 2.6);
+    let auto = (sw / 1180.0).min(sh / 720.0).clamp(0.45, 4.0);
     // A larger interface stops where the screens no longer fit in the
     // window's height (the menu's last row went below it).
     let scale = (auto * preference.clamp(0.7, 1.5)).min(sh / MIN_UI_HEIGHT).max(0.42);

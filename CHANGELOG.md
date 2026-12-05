@@ -45,6 +45,10 @@
   Korean) is read whole, emojis included.
 
 ### The game
+- **Full screen on Windows with the screen scaled** (125 %, 150 %…): F11
+  from a window no longer comes out zoomed in with the interface cut at
+  its edges. The game draws in the screen's own pixels now (sharper too);
+  the window opens as large as before.
 - **Calling the pocket with a finger**: on a phone, a tap on a pocket (or
   near it, the nearest one in reach, before the balls around it) calls it
   for the 8-ball; the finger no longer moves the cue on the way and the

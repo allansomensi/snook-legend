@@ -965,6 +965,43 @@ unsafe fn set_icon(wnd: HWND, icon: &Icon) {
     }
 }
 
+/// Snook Legend patch: the window is drawn in the screen's own pixels, even
+/// without `high_dpi` (whose scale stays 1: the game sizes itself to the
+/// window). Unaware of the screen's scale (125 %, 150 %…), Windows enlarged
+/// the window's picture, and full screen could come out zoomed in, cut at
+/// its edges (and the picture blurred). Per monitor where Windows has it
+/// (10, 1703 on), else for the system; looked up, so older Windows start.
+unsafe fn declare_dpi_awareness() {
+    let user32: Vec<u16> = "user32.dll\0".encode_utf16().collect();
+    let user32 = GetModuleHandleW(user32.as_ptr());
+    if !user32.is_null() {
+        let f = GetProcAddress(user32, b"SetProcessDpiAwarenessContext\0".as_ptr() as _);
+        if !f.is_null() {
+            type SetContext = unsafe extern "system" fn(isize) -> i32;
+            let set: SetContext = std::mem::transmute(f);
+            // DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2
+            if set(-4) != 0 {
+                return;
+            }
+        }
+    }
+    SetProcessDPIAware();
+}
+
+/// Snook Legend patch: a window's size asked for (at 100 %), in the pixels
+/// of a monitor of `dpi`, kept within its work area.
+fn scaled_window(width: i32, height: i32, dpi: u32, work: &RECT) -> (i32, i32) {
+    let scale = (dpi.max(96) as f32) / 96.0;
+    let (w, h) = ((width as f32 * scale) as i32, (height as f32 * scale) as i32);
+    let (max_w, max_h) = (
+        ((work.right - work.left) as f32 * 0.94) as i32,
+        ((work.bottom - work.top) as f32 * 0.9) as i32,
+    );
+    // (Smaller as a whole, the shape kept, if the work area is smaller.)
+    let fit = (max_w as f32 / w as f32).min(max_h as f32 / h as f32).min(1.0);
+    (((w as f32 * fit) as i32).max(320), ((h as f32 * fit) as i32).max(240))
+}
+
 unsafe fn create_window(
     window_title: &str,
     fullscreen: bool,
@@ -1030,6 +1067,15 @@ unsafe fn create_window(
 
         rect.right = width;
         rect.bottom = height;
+        // Snook Legend patch: in the screen's pixels, as large as before.
+        if on_monitor {
+            let monitor = MonitorFromPoint(pointer, MONITOR_DEFAULTTONEAREST);
+            let (mut dpix, mut dpiy): (UINT, UINT) = (96, 96);
+            if GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut dpix, &mut dpiy) != 0 {
+                dpix = 96;
+            }
+            (rect.right, rect.bottom) = scaled_window(width, height, dpix, &monitor_info.rcWork);
+        }
     }
 
     // (Full screen: the monitor's own rectangle, as it is.)
@@ -1262,6 +1308,8 @@ where
     unsafe {
         if conf.high_dpi {
             SetProcessDPIAware();
+        } else {
+            declare_dpi_awareness();
         }
         let (wnd, dc) = create_window(
             &conf.window_title,

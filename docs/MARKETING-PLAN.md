@@ -479,6 +479,13 @@ que o retorno virou atualização, e respostas pobres no formulário. Por isso:
 4. Publicar pelo menos duas atualizações na faixa de teste nas duas semanas.
 5. Responder ao formulário com fatos do diário: quantos testadores, quais
    aparelhos, o que disseram, o que mudou em qual versão.
+6. Com o Testers Community (desde 05/12): duas ou três versões na faixa de
+   teste durante os 16 dias deles (a 0.14.6 logo que o grupo deles for
+   aprovado, depois uma por volta de 09/12 e outra por volta de 15/12), e,
+   passados os 14 dias, o "Production Access Report" da aba Reports deles.
+   As respostas prontas do relatório são o ponto de partida; os fatos do
+   diário (o retorno dos testadores de verdade e o que mudou) entram por
+   cima, porque um formulário genérico é o que o Google recusa.
 
 Os testadores não avaliam o jogo em público enquanto ele está em teste: o
 retorno deles chega só ao desenvolvedor.

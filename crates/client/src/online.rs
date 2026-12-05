@@ -1729,6 +1729,9 @@ impl Online {
             },
             ServerMsg::ChatHistory { lines, my_votes } => {
                 self.my_votes = my_votes.into_iter().collect();
+                // (Lines sent before, and not confirmed, are in it or lost:
+                // none waits for its echo any more.)
+                self.echoes.clear();
                 self.chat = lines.iter().map(FeedLine::chat).collect();
                 for l in &mut self.chat {
                     if let Some(p) = l.poll.as_mut() {

@@ -139,6 +139,14 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - O dono decidiu pagar US$ 15 ao Testers Community por testadores pagos (o
   número que o plano dá e o valor em reais: a preencher). O serviço diz que
   devolve o dinheiro se a Play recusar a produção depois do teste.
+- Snook Legend enviado ao Testers Community, plano Starter (15 a 25
+  testadores, conforme o plano), em teste por 16 dias (dia 0 em 05/12). Os
+  testadores deles entram pelo grupo `testers-community@googlegroups.com`,
+  acrescentado ao teste fechado ao lado do grupo do jogo; a mudança passa
+  pela revisão da Play. As notas para eles: sem login contra o computador,
+  conta grátis para o online, abrir o jogo a cada um ou dois dias. A conta
+  de revisão do jogo não foi dada a eles: fica para o Acesso ao app, no
+  Play Console.
 - Um vídeo 1 feito pelo próprio jogo (posição e tacada encenadas, câmera de
   transmissão) foi descartado pelo dono: não ficou bom. Os vídeos voltam a
   ser gravados de partidas de verdade.

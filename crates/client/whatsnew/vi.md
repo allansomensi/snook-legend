@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.6
+
+### Trò chuyện mượt hơn
+Phím Backspace lại xóa từng chữ một, bảng emoji giữ đúng vị trí của bạn và khung chat ở yên chỗ bạn đang đọc. Trên điện thoại, chạm vào một lỗ để gọi lỗ đó cho bi 8.
+
+### Toàn màn hình và sửa lỗi
+Trên Windows có phóng to màn hình, chế độ toàn màn hình không còn bị phóng to, và hình ảnh sắc nét hơn. Thêm một loạt sửa lỗi khắp trò chơi.
+
 ## 0.14.5
 
 ### Khung chat được giữ lại

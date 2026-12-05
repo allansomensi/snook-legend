@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.6
+
+### Flüssigere Chats
+Die Rücktaste löscht wieder einen Buchstaben auf einmal, das Emoji-Feld behält deine Stelle und der Chat bleibt, wo du gelesen hast. Auf dem Handy sagt ein Tippen auf eine Tasche sie für die 8 an.
+
+### Vollbild und Korrekturen
+Unter Windows mit skaliertem Bildschirm ist der Vollbildmodus nicht mehr vergrößert, und das Bild ist schärfer. Dazu eine Runde Korrekturen im ganzen Spiel.
+
 ## 0.14.5
 
 ### Ein Chat, der bleibt

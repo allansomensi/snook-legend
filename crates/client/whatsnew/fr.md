@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.6
+
+### Des chats plus fluides
+Retour arrière efface de nouveau une lettre à la fois, le panneau d'emojis garde ta place et le chat reste là où tu lisais. Sur téléphone, toucher une poche l'annonce pour la bille 8.
+
+### Plein écran et corrections
+Sous Windows avec un écran mis à l'échelle, le plein écran n'est plus zoomé, et l'image est plus nette. Et une série de corrections dans tout le jeu.
+
 ## 0.14.5
 
 ### Un chat qui reste

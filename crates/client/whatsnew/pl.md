@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.6
+
+### Płynniejsze czaty
+Backspace znów usuwa jedną literę naraz, panel emoji pamięta twoje miejsce, a czat zostaje tam, gdzie czytałeś. Na telefonie dotknięcie łuzy zapowiada ją dla bili 8.
+
+### Pełny ekran i poprawki
+W Windows ze skalowanym ekranem pełny ekran nie jest już powiększony, a obraz jest ostrzejszy. Do tego seria poprawek w całej grze.
+
 ## 0.14.5
 
 ### Czat, który zostaje

@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.6
+
+### Chat più fluide
+Backspace torna a cancellare una lettera alla volta, il pannello delle emoji mantiene la tua posizione e la chat resta dove stavi leggendo. Sul telefono, toccare una buca la chiama per la palla 8.
+
+### Schermo intero e correzioni
+Su Windows con lo schermo ridimensionato, lo schermo intero non è più ingrandito, e l'immagine è più nitida. E una serie di correzioni in tutto il gioco.
+
 ## 0.14.5
 
 ### Una chat che resta

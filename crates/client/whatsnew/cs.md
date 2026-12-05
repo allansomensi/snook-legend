@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.6
+
+### Plynulejší chaty
+Backspace zase maže jedno písmeno najednou, panel emoji si pamatuje tvé místo a chat zůstane tam, kde jsi četl. Na telefonu klepnutí na díru ji ohlásí pro osmičku.
+
+### Celá obrazovka a opravy
+Ve Windows se zvětšenou obrazovkou už není celá obrazovka přiblížená a obraz je ostřejší. A k tomu řada oprav v celé hře.
+
 ## 0.14.5
 
 ### Chat, který zůstává

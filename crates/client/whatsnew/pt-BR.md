@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.14.6
+
+### Chats mais suaves
+O Backspace volta a apagar uma letra por vez, a bandeja de emojis mantém o cursor no lugar e o chat fica onde você estava lendo. No celular, tocar numa caçapa canta a caçapa da bola 8.
+
+### Tela cheia e correções
+No Windows com escala de tela, a tela cheia não fica mais com zoom, e a imagem está mais nítida. E uma rodada de correções pelo jogo todo.
+
 ## 0.14.5
 
 ### Um chat que fica

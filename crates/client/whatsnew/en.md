@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.6
+
+### Smoother chats
+Backspace erases one letter at a time again, the emoji tray keeps your place, and the chat stays where you were reading. On phones, a tap on a pocket calls it for the 8-ball.
+
+### Full screen and fixes
+On Windows with a scaled screen, full screen is no longer zoomed in, and the picture is sharper. Plus a round of fixes all over the game.
+
 ## 0.14.5
 
 ### A chat that stays

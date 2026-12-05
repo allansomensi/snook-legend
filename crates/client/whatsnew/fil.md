@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.6
+
+### Mas maayos na chat
+Muling nagbubura ang Backspace ng isang titik bawat pindot, naaalala ng emoji tray kung nasaan ka, at nananatili ang chat kung saan ka nagbabasa. Sa phone, ang pag-tap sa isang butas ay tumatawag dito para sa 8-ball.
+
+### Full screen at mga ayos
+Sa Windows na naka-scale ang screen, hindi na naka-zoom ang full screen, at mas malinaw ang larawan. Kasama ang sunud-sunod na ayos sa buong laro.
+
 ## 0.14.5
 
 ### Chat na nananatili

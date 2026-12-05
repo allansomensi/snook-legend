@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.6
+
+### Smidigare chattar
+Backsteg raderar en bokstav i taget igen, emojipanelen behåller din plats och chatten stannar där du läste. På mobilen anropar ett tryck på ett hål det för 8-bollen.
+
+### Helskärm och rättningar
+På Windows med skalad skärm är helskärm inte längre inzoomad, och bilden är skarpare. Plus en omgång rättningar i hela spelet.
+
 ## 0.14.5
 
 ### En chatt som stannar

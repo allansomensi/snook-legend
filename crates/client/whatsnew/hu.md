@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.6
+
+### Gördülékenyebb chatek
+A Backspace újra egyszerre egy betűt töröl, az emojipanel megtartja a helyedet, és a chat ott marad, ahol olvastál. Telefonon egy lyukra koppintva bemondod azt a 8-as golyóhoz.
+
+### Teljes képernyő és javítások
+Windowson nagyított kijelzővel a teljes képernyő már nincs felnagyítva, és a kép élesebb. Plusz egy kör javítás az egész játékban.
+
 ## 0.14.5
 
 ### Egy csevegés, ami megmarad

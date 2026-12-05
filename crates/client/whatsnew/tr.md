@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.6
+
+### Daha akıcı sohbetler
+Geri tuşu yeniden tek seferde bir harf siliyor, emoji paneli yerini koruyor ve sohbet okuduğun yerde kalıyor. Telefonda bir cebe dokunmak onu 8 topu için söyler.
+
+### Tam ekran ve düzeltmeler
+Ölçeklenmiş ekranlı Windows'ta tam ekran artık yakınlaştırılmış görünmüyor ve görüntü daha net. Ayrıca oyunun her yerinde bir dizi düzeltme.
+
 ## 0.14.5
 
 ### Kalıcı bir sohbet

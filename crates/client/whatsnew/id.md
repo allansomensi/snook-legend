@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.6
+
+### Obrolan lebih mulus
+Backspace kembali menghapus satu huruf setiap kali, panel emoji menyimpan posisimu, dan obrolan tetap di tempat kamu membaca. Di ponsel, mengetuk lubang memanggilnya untuk bola 8.
+
+### Layar penuh dan perbaikan
+Di Windows dengan layar yang diskalakan, layar penuh tidak lagi diperbesar, dan gambarnya lebih tajam. Ditambah serangkaian perbaikan di seluruh permainan.
+
 ## 0.14.5
 
 ### Chat yang tetap ada

@@ -1,6 +1,14 @@
 # Changelog
 
-## Not released yet
+## 0.14.6 (protocol 27)
+
+Backspace in the chats erases one letter again, a finger calls the
+8-ball's pocket, and full screen on Windows with a scaled screen is no
+longer zoomed in. The chats polished from end to end, and a round of
+fixes found across the game, the lounge and the shop: paid username
+changes work again, doubles no longer clash with tournaments, presents
+taken back after a refund count what was paid. The same protocol (27),
+no migration.
 
 ### The lounge
 - **The notice of a restart goes with the server that stops**: "The server

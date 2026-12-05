@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.6
+
+### आसान चैट
+Backspace फिर से एक बार में एक अक्षर मिटाता है, इमोजी पैनल आपकी जगह याद रखता है और चैट वहीं रहती है जहाँ आप पढ़ रहे थे। फ़ोन पर पॉकेट को छूने से वह 8-बॉल के लिए बुला ली जाती है।
+
+### फ़ुल स्क्रीन और सुधार
+स्केल की गई स्क्रीन वाले Windows पर फ़ुल स्क्रीन अब ज़ूम होकर नहीं खुलती, और तस्वीर ज़्यादा साफ़ है। साथ ही पूरे गेम में कई सुधार।
+
 ## 0.14.5
 
 ### चैट जो बनी रहती है

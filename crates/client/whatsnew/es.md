@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.6
+
+### Chats más fluidos
+Retroceso vuelve a borrar una letra cada vez, la bandeja de emojis conserva el cursor y el chat se queda donde estabas leyendo. En el móvil, tocar una tronera la canta para la bola 8.
+
+### Pantalla completa y arreglos
+En Windows con la pantalla escalada, la pantalla completa ya no sale ampliada, y la imagen es más nítida. Y una ronda de arreglos por todo el juego.
+
 ## 0.14.5
 
 ### Un chat que se queda

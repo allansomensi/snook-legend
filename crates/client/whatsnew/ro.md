@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.6
+
+### Chaturi mai fluide
+Backspace șterge din nou câte o literă, panoul de emoji îți păstrează locul, iar chatul rămâne unde citeai. Pe telefon, o atingere pe un buzunar îl anunță pentru bila 8.
+
+### Ecran complet și remedieri
+Pe Windows cu ecranul scalat, ecranul complet nu mai apare mărit, iar imaginea e mai clară. Plus o serie de remedieri în tot jocul.
+
 ## 0.14.5
 
 ### Un chat care rămâne

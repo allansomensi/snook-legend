@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.6
+
+### 更顺畅的聊天
+退格键重新一次删除一个字，表情面板会记住光标位置，聊天记录停留在你阅读的地方。在手机上，点按球袋即可为 8 号球指定该球袋。
+
+### 全屏与修复
+在开启屏幕缩放的 Windows 上，全屏不再被放大，画面也更清晰。另有遍及整个游戏的一系列修复。
+
 ## 0.14.5
 
 ### 留得住的聊天

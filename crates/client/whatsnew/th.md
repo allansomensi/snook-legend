@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.6
+
+### แชตลื่นขึ้น
+ปุ่ม Backspace กลับมาลบทีละตัวอักษร แผงอีโมจิจำตำแหน่งของคุณ และแชตจะอยู่ตรงที่คุณอ่านค้างไว้ บนมือถือ แตะที่หลุมเพื่อขานหลุมนั้นสำหรับลูก 8
+
+### เต็มจอและการแก้ไข
+บน Windows ที่ปรับขนาดหน้าจอ โหมดเต็มจอไม่ถูกซูมอีกต่อไป และภาพคมชัดขึ้น พร้อมการแก้ไขอีกหลายจุดทั่วทั้งเกม
+
 ## 0.14.5
 
 ### แชทที่อยู่ต่อ

@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.6
+
+### Soepelere chats
+Backspace wist weer één letter tegelijk, het emojipaneel onthoudt je plek en de chat blijft waar je aan het lezen was. Op de telefoon roep je met een tik op een pocket die pocket af voor de 8-bal.
+
+### Volledig scherm en fixes
+Op Windows met een geschaald scherm is volledig scherm niet meer ingezoomd, en het beeld is scherper. Plus een ronde fixes in het hele spel.
+
 ## 0.14.5
 
 ### Een chat die blijft

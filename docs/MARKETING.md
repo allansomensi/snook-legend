@@ -113,8 +113,12 @@ publicado pela Vercel a cada push em `main`), em inglês (`/`), português
 - **É a entrada do teste no Android**: `/android/` (`/pt/android/`,
   `/es/android/`) explica os três passos (entrar no grupo, tornar-se
   testador, instalar pela Play). Curto de propósito, para ser digitado onde
-  o link não pode ser tocado. No celular Android, a página inicial mostra um
-  aviso que leva para lá; **no computador nada aponta para o teste**.
+  o link não pode ser tocado. Desde 05/12/2026 a página inicial aponta para
+  lá em qualquer tela: uma linha verde ("Novo · Snook Legend no Android: o
+  teste está aberto · Quero testar") sob os botões de download, uma seção
+  com o jogo num celular logo depois dos números, e "Android" no menu do
+  topo (`components/AndroidTest.tsx` do site; sai quando o jogo estiver na
+  Play).
   `snooklegend.app/android` abre em inglês para todo mundo, porque só a
   página inicial escolhe a língua pelo navegador: **em texto em português, o
   endereço é `snooklegend.app/pt/android`**.
@@ -123,7 +127,10 @@ publicado pela Vercel a cada push em `main`), em inglês (`/`), português
 - **É achado na busca**: guia de regras ilustrado, calculadora de rating,
   título e descrição por página, dados estruturados, `sitemap.xml`.
 
-A página inicial ainda não tem o trailer. Os links das lojas e das redes
+A página inicial tem as doze ligas (com os emblemas e a cerimônia) e as
+capturas do jogo atual, tiradas do próprio jogo por `scripts/make-shots.py`
+do site (`tools/screens.py` daqui, com partidas em andamento e o celular);
+ainda não tem o trailer. Os links das lojas e das redes
 ficam em `src/lib/site.ts` do site (`SOCIAL_PROFILES`, `MS_STORE_URL`,
 `ITCH_URL`, os três endereços do teste da Play): uma conta nova entra ali, e
 aparece no rodapé e nos dados estruturados.
@@ -172,7 +179,7 @@ No domínio `snooklegend.app`:
 |---|---|---|
 | Vídeo promocional (trailer) | `tools/video.py` | Grava o próprio jogo, sem ninguém jogando, em 1920×1080, 1080×1080 e 1080×1920, em inglês ou pt-BR ([UX.md](UX.md), "A promotional video"). A partida gravada é contra o Viktor, na regra oficial; outro adversário ou a regra brasileira pedem editar `SCENES` e `settings()` no script |
 | Arte das lojas | `store-art/` | Logos, pôster, capa, a arte de destaque da Play, a capa do itch.io, a imagem social de 1200×630 (`tools/store_art.py`) |
-| Capturas de tela | `store-art/screenshots/<língua>/`, `store-art/play/screenshots/<língua>/`, `docs/screenshots/` | Em pt-BR, inglês e espanhol; `tools/screens.py` tira novas de qualquer tela |
+| Capturas de tela | `store-art/screenshots/<língua>/`, `store-art/play/screenshots/<língua>/`, `docs/screenshots/`, e as do site em `public/shots/<língua>/` | Em pt-BR, inglês e espanhol; `tools/screens.py` tira novas de qualquer tela. As do site (de 05/12/2026, as mais novas) saem de `scripts/make-shots.py` do site. As da Microsoft Store ainda são da versão 0.8 |
 | Textos das lojas | `store-listing/<língua>.md` (Microsoft Store) e `store-listing/play/<língua>.md` (Play) | 27 línguas. Título, descrições, recursos e termos de busca |
 | Regras ilustradas | No site: `/pt/regras/`, `/rules/`, `/es/reglas/` | As duas regras, com mesas animadas |
 | Cartões para compartilhar | No site: o endereço da página de um jogador ou de um torneio, seguido de `card.png` | Uma imagem pronta para as redes, desenhada na hora |

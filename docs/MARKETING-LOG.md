@@ -117,3 +117,13 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   tentativa) e nas bandeiras (o nome do país ao passar o mouse). O
   "Ambiente escuro" vem desligado para quem começa. No portal da equipe, o
   nível dos jogadores e um portal que não pesa no servidor do jogo.
+
+### 2026-12-05
+
+- Site atualizado (snooklegend.app, as três línguas): capturas novas, tiradas
+  da versão 0.14.5 (partidas em andamento, o salão, o ranking com as ligas,
+  o caminho das ligas, os torneios); uma seção das doze ligas com os
+  emblemas e a cerimônia; os números do topo corrigidos (74 conquistas, 12
+  ligas); e o teste no Android em destaque no computador também (uma linha
+  sob os botões de download, uma seção com o jogo num celular, "Android" no
+  menu, e uma pergunta no FAQ).

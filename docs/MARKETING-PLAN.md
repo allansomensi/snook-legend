@@ -146,7 +146,8 @@ Num dia sem tempo, só os itens 1 e 2.
 
 ### Dia 1, quinta, 03/12 (75 a 90 minutos): quem já joga, e as contas que faltam
 
-- [ ] Portal: mensagem a cada jogador ([modelo](#mensagem-para-quem-já-joga)).
+- [x] Portal: mensagem a cada jogador ([modelo](#mensagem-para-quem-já-joga)):
+      feito em 05/12, aos 30 jogadores, com o convite para o teste.
 - [ ] Portal → Mural: nota de evento fixada, com o teste no Android e a
       copa de sábado. Portal → Eventos: moedas em dobro neste fim de semana.
 - [ ] Portal → Configurações: conferir o dia, a hora e o fuso da copa
@@ -158,8 +159,9 @@ Num dia sem tempo, só os itens 1 e 2.
 - [ ] Publicar nas duas o trailer vertical em português.
 - [x] No YouTube, o trailer horizontal: publicado em 02/12, em inglês, como o
       trailer oficial (<https://www.youtube.com/watch?v=Sq6uW8HwoX4>).
-- [ ] Pôr esse endereço no vídeo da listagem da Play e na página do itch.io,
-      e enviar o arquivo do trailer no Partner Center (Microsoft Store).
+- [x] Pôr esse endereço no vídeo da listagem da Play e na página do itch.io,
+      e enviar o arquivo do trailer no Partner Center (Microsoft Store):
+      feito em 05/12.
 
 ### Dia 2, sexta, 04/12 (60 a 90 minutos): TabNews
 
@@ -179,10 +181,10 @@ Num dia sem tempo, só os itens 1 e 2.
 
 - [ ] itch.io: buscar o nome exato do jogo na busca do itch.io. Se não
       aparecer, a página ainda não foi indexada: siga o guia "Getting
-      indexed". Revisar gênero, tags e plataformas, pôr o trailer e publicar
-      o primeiro devlog (o jogo no Android, em teste).
-- [ ] Microsoft Store: o trailer na página do jogo (Partner Center, na
-      listagem de cada língua que tiver vídeo).
+      indexed". Revisar gênero, tags e plataformas e publicar o primeiro
+      devlog (o jogo no Android, em teste). O trailer já está lá (05/12).
+- [x] Microsoft Store: o trailer na página do jogo (Partner Center, na
+      listagem de cada língua que tiver vídeo): feito em 05/12.
 - [ ] IndieDB: uma notícia com o trailer e o Android.
 - [ ] GitHub: descrição do repositório com o Android, tópicos (`rust`,
       `game`, `macroquad`, `multiplayer`, `android`, `open-source`), imagem

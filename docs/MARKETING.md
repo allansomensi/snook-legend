@@ -20,9 +20,9 @@ Os números desta página foram informados pelo Allan (o dono do jogo) em
 02/12/2026, salvo quando a linha diz outra origem.
 
 - O jogo é público desde novembro de 2026: a primeira versão saiu no GitHub
-  em 12/11/2026, e a atual é a 0.14.5, de 04/12/2026.
-- Tem cerca de **20 jogadores**. A maior origem conhecida é a Microsoft
-  Store: 6 dos 20.
+  em 12/11/2026, e a atual é a 0.14.6, de 05/12/2026.
+- Tem **30 jogadores** em 05/12/2026 (cerca de 20 em 02/12). A maior origem
+  conhecida, em 02/12, era a Microsoft Store: 6 dos 20.
 - No computador (Windows, macOS, Linux) o jogo está publicado. No Android
   ele está em **teste fechado na Play desde 01/12/2026**, com 4 testadores, e
   só chega à produção depois que 12 testadores ficarem 14 dias seguidos no
@@ -87,10 +87,10 @@ Três públicos, três conversas:
 
 | Onde | Endereço | Situação | Números em 02/12/2026 | Observações |
 |---|---|---|---|---|
-| Microsoft Store (Windows) | <https://apps.microsoft.com/detail/9NZ15BNMZPTG> | Publicado em 27 línguas, classificação Livre | 6 dos cerca de 20 jogadores vieram daqui | As compras com dinheiro estão desligadas de propósito, para manter a classificação Livre ([MSSTORE.md](MSSTORE.md)). Os textos da página estão em `store-listing/` e vão pelo workflow ([STORE-LISTING.md](STORE-LISTING.md)) |
-| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
-| GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.5 em 04/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
-| itch.io | <https://allansomensi.itch.io/snook-legend> | Publicado | 4 downloads, 60 impressões | |
+| Microsoft Store (Windows) | <https://apps.microsoft.com/detail/9NZ15BNMZPTG> | Publicado em 27 línguas, classificação Livre | 6 dos cerca de 20 jogadores vieram daqui | Trailer enviado no Partner Center em 05/12/2026. As compras com dinheiro estão desligadas de propósito, para manter a classificação Livre ([MSSTORE.md](MSSTORE.md)). Os textos da página estão em `store-listing/` e vão pelo workflow ([STORE-LISTING.md](STORE-LISTING.md)) |
+| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Teste fechado desde 01/12/2026 | 4 testadores | Conta pessoal: produção só depois de 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). O trailer do YouTube é o vídeo da listagem desde 05/12/2026. Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
+| GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.6 em 05/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
+| itch.io | <https://allansomensi.itch.io/snook-legend> | Publicado | 4 downloads, 60 impressões | O trailer do YouTube na página desde 05/12/2026 |
 | IndieDB | (endereço a preencher) | Publicado | | |
 | AlternativeTo | (endereço a preencher) | Listado como alternativa aos principais jogos de sinuca | | |
 | Product Hunt | (endereço a preencher) | Lançado, em inglês | | |
@@ -144,7 +144,7 @@ aparece no rodapé e nos dados estruturados.
 | Instagram | [@snooklegend.app](https://www.instagram.com/snooklegend.app/) | Português | 2 Reels: um trecho curto de jogo (153 visualizações) e o trailer (260 visualizações nas primeiras 4 horas, em 02/12) |
 | Facebook | [facebook.com/snooklegend](https://www.facebook.com/snooklegend) | Português | Os mesmos 2 posts do Instagram, com menos alcance. Divulgado em todos os grupos de sinuca encontrados; a maioria dos posts ainda esperava a aprovação dos administradores |
 | Threads | [@snooklegend.app](https://www.threads.com/@snooklegend.app) | Português | Os mesmos posts do Facebook; poucas visualizações, nenhum seguidor |
-| TikTok | [@snooklegend](https://www.tiktok.com/@snooklegend) | Português | Conta criada em 02/12/2026; ainda sem posts registrados aqui |
+| TikTok | [@snooklegend](https://www.tiktok.com/@snooklegend) | Português | Conta criada em 02/12/2026; ainda sem posts registrados aqui (o trailer, a confirmar em 05/12) |
 | YouTube | [@snooklegend](https://www.youtube.com/@snooklegend) | Português; o trailer oficial em inglês | Canal criado em 02/12/2026. Trailer oficial, em inglês: [youtube.com/watch?v=Sq6uW8HwoX4](https://www.youtube.com/watch?v=Sq6uW8HwoX4), o endereço para o vídeo da listagem da Play e da página do itch.io (na Microsoft Store o trailer entra como arquivo). Conta sem a verificação dos recursos avançados: os links das descrições não são clicáveis e não há miniatura própria |
 | Reddit | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |
 | Lemmy | (nome da conta a preencher) | | **Banida** depois do primeiro post, denunciada como spam. Não usar e não criar outra |

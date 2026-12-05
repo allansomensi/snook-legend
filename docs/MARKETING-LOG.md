@@ -28,6 +28,7 @@ medido nesse dia".
 | Data | Jogadores (contas) | Jogaram nos últimos 7 dias (portal) | Testadores inscritos na Play | Microsoft Store | itch.io | Instagram | Outras redes | GitHub |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | cerca de 20 | | 4 | 6 dos jogadores vieram da Store | 4 downloads, 60 impressões | 2 Reels: 153 e 260 visualizações (o segundo nas primeiras 4 horas) | Bluesky: 2 seguidores. X e Threads: nenhum | 1 estrela (API do GitHub) |
+| 2026-12-05 | 30 | | | | | | | |
 
 ## Teste fechado da Play: o que os testadores disseram e o que mudou
 
@@ -127,3 +128,14 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   ligas); e o teste no Android em destaque no computador também (uma linha
   sob os botões de download, uma seção com o jogo num celular, "Android" no
   menu, e uma pergunta no FAQ).
+- O trailer oficial nas lojas: o endereço do YouTube como vídeo da
+  listagem da Play e da página do itch.io, e o arquivo do trailer enviado
+  na Microsoft Store (Partner Center). Com o YouTube, o Instagram, o
+  Facebook, o Threads, o Bluesky e o X, de 02/12, o trailer está em todas as
+  lojas e redes do jogo; no TikTok, a confirmar.
+- Mensagem privada pelo portal a cada um dos 30 jogadores, convidando para
+  o teste no Android.
+- Versão 0.14.6 publicada: o Backspace dos chats volta a apagar uma letra
+  só, no celular o dedo escolhe a caçapa da 8, a tela cheia no Windows com
+  tela ampliada não fica mais com zoom, e uma rodada de correções no jogo,
+  no salão e na loja.

@@ -550,6 +550,9 @@ pub struct OnlineMatch {
     /// its lines not looked at.
     pub spectator_chat: Vec<FeedLine>,
     pub spectator_unread: usize,
+    /// When this table began: watching, the spectators' lines said
+    /// before arrive at once, and none of them is new.
+    began: std::time::Instant,
     /// The opponent's connection dropped: since when, and how long they
     /// have to come back (seconds).
     pub opponent_away: Option<(std::time::Instant, u32)>,
@@ -1124,6 +1127,7 @@ impl Match {
                 phrases_only: false,
                 spectator_chat: Vec::new(),
                 spectator_unread: 0,
+                began: std::time::Instant::now(),
                 opponent_away: None,
                 heard: Default::default(),
                 doubles: None,
@@ -2652,15 +2656,21 @@ impl OnlineMatch {
         self.push_feed(feed);
     }
 
-    /// The server passed this player's `text` on: its line stops being
-    /// pending (and isn't added twice). False if it wasn't shown yet.
-    fn confirm_echo(&mut self, text: &str) -> bool {
-        let Some(i) = self.echoes.iter().position(|e| e == text) else { return false };
+    /// The server passed this player's `line` on: it takes the place of
+    /// the one shown as it was sent (with its time, and its links lit),
+    /// rather than being added twice. False if it wasn't shown yet.
+    fn confirm_echo(&mut self, line: &ChatLine) -> bool {
+        let Some(i) = self.echoes.iter().position(|e| *e == line.text) else { return false };
         self.echoes.remove(i);
-        if let Some(l) = self.feed.iter_mut().find(|l| l.pending && l.text == text) {
-            l.pending = false;
-        } else if let Some(l) = self.feed.iter_mut().find(|l| l.pending) {
-            l.pending = false;
+        // (A quick phrase shows in this player's language: then the oldest
+        // pending line is the one.)
+        let at = self
+            .feed
+            .iter()
+            .position(|l| l.pending && l.text == line.text)
+            .or_else(|| self.feed.iter().position(|l| l.pending));
+        if let Some(at) = at {
+            self.feed[at] = FeedLine::chat(line);
         }
         true
     }
@@ -3039,7 +3049,7 @@ impl Match {
                 let me = o.me.as_deref().unwrap_or(&self.names[o.seat]);
                 let mine = line.from.eq_ignore_ascii_case(me);
                 // Shown already, the moment it was sent.
-                if mine && o.confirm_echo(&line.text) {
+                if mine && o.confirm_echo(&line) {
                     return;
                 }
                 let feed = FeedLine::chat(&line);
@@ -3071,7 +3081,12 @@ impl Match {
                 if o.spectator_chat.len() > 150 {
                     o.spectator_chat.remove(0);
                 }
-                o.spectator_unread += 1;
+                // New to this spectator: not their own, nor what was said
+                // before they came (the server sends it as they arrive).
+                let mine = o.me.as_deref().is_some_and(|me| line.from.eq_ignore_ascii_case(me));
+                if !mine && o.began.elapsed().as_secs_f32() > 3.0 {
+                    o.spectator_unread += 1;
+                }
             }
             ServerMsg::Spectators { count } => o.spectators = count,
             ServerMsg::Support { counts } => o.support = counts,
@@ -3106,6 +3121,15 @@ impl Match {
             }
             _ => {}
         }
+    }
+
+    /// The server turned this player's chat line away (`why`, a notice):
+    /// it leaves the chat rather than stay greyed out as being sent.
+    pub fn chat_refused(&mut self, why: String) {
+        if let Some(o) = self.online.as_mut() {
+            o.refuse_echo();
+        }
+        self.notify(why, true);
     }
 
     /// Sends a reaction to the table.

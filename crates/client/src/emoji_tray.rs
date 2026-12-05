@@ -101,10 +101,9 @@ impl EmojiTray {
         let clicked = ui.activated(button, hover);
         if clicked {
             self.open = !self.open;
-            if self.open {
-                // The field keeps the keyboard, the caret where it was.
-                ui.focus = Some(field);
-            }
+            // Opened or closed, the field keeps the keyboard, the caret
+            // where it was (the press on the button took them a moment).
+            ui.refocus(field, self.caret);
         }
         if !self.open {
             self.fade = 0.0;
@@ -187,11 +186,15 @@ impl EmojiTray {
                 r.insert(0, e);
                 r.truncate(COLS);
             });
-        } else if is_key_pressed(KeyCode::Escape)
-            || (is_mouse_button_released(MouseButton::Left)
-                && !ui.hovering(p)
-                && !ui.hovering(button)
-                && !clicked)
+        } else if is_key_pressed(KeyCode::Escape) {
+            // Esc closes the tray alone: the field (which let the keyboard
+            // go at this Esc) takes it back, for the next one.
+            self.open = false;
+            ui.refocus(field, self.caret);
+        } else if is_mouse_button_released(MouseButton::Left)
+            && !ui.hovering(p)
+            && !ui.hovering(button)
+            && !clicked
         {
             self.open = false;
         }

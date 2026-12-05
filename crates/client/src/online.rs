@@ -246,6 +246,11 @@ pub struct Online {
     echoes: Vec<String>,
     chat_input: String,
     chat_scroll: usize,
+    /// The frame the chat's log was last drawn in (the interface's
+    /// count), and the lines come since: off the screen, the log forgets
+    /// where it was, and someone reading further up is kept there here.
+    chat_drawn: u64,
+    chat_arrived: usize,
     /// The world ranking of each of the rules, and whether it came.
     pub leaderboard: PerRules<Vec<LeaderboardEntry>>,
     /// A country's ranking, as last asked for: (rules, country, its top 100).
@@ -322,6 +327,9 @@ pub struct Online {
     my_votes: std::collections::HashMap<u64, u8>,
     /// A poll being written (its question and options), in the chat's place.
     poll_draft: Option<(String, Vec<String>)>,
+    /// The poll just posted, as it was written, and when (macroquad's
+    /// clock): if the server turns it away it is written again, to fix.
+    poll_sent: Option<((String, Vec<String>), f64)>,
     /// Its declaration is ticked.
     guardian_ticked: bool,
     /// What the player wrote with the chat off: it goes once the chat is
@@ -816,6 +824,8 @@ impl Online {
             // Development aid: SNOOK_LEGEND_CHAT_DRAFT="text" starts the field with it.
             chat_input: crate::dev::var("SNOOK_LEGEND_CHAT_DRAFT").unwrap_or_default(),
             chat_scroll: 0,
+            chat_drawn: 0,
+            chat_arrived: 0,
             leaderboard: PerRules::default(),
             country_board: None,
             leaderboard_loaded: PerRules::default(),
@@ -872,6 +882,7 @@ impl Online {
             server_protocol: 0,
             my_votes: Default::default(),
             poll_draft: None,
+            poll_sent: None,
             guardian_ticked: false,
             pending_text: None,
             replays: None,
@@ -1712,7 +1723,7 @@ impl Online {
                     if m.is_online()
                         && place == snook_legend_proto::moderation::TextPlace::MatchChat =>
                 {
-                    m.handle_server(ServerMsg::Error { message: refusal_text(&refusal) })
+                    m.chat_refused(refusal_text(&refusal))
                 }
                 _ => self.text_refused(place, refusal),
             },
@@ -1731,6 +1742,9 @@ impl Online {
                 // server's (its number, to delete it) in its place.
                 let mine =
                     self.me.as_ref().is_some_and(|m| m.username.eq_ignore_ascii_case(&line.from));
+                if mine && line.poll.is_some() {
+                    self.poll_sent = None;
+                }
                 if mine && let Some(e) = self.echoes.iter().position(|e| *e == line.text) {
                     self.echoes.remove(e);
                     if let Some(i) = self.chat.iter().position(|l| l.pending) {
@@ -1746,9 +1760,7 @@ impl Online {
                     if self.chat.len() > 500 {
                         self.chat.remove(0);
                     }
-                    if self.chat_scroll > 0 {
-                        self.chat_scroll += 1;
-                    }
+                    self.chat_arrived += 1;
                 }
             }
             ServerMsg::Invited { from, rated, rules } => {
@@ -2003,6 +2015,7 @@ impl Online {
                         "You're sending messages too quickly",
                         "Please don't repeat",
                     ];
+                    self.poll_refused();
                     let styles = self.my_styles();
                     if refused.iter().any(|p| message.starts_with(p))
                         && let Some(text) = self.echoes.pop()
@@ -4130,6 +4143,14 @@ impl Online {
                 empty_state(ui, log, Glyph::Chat, t("No messages yet."), None);
             }
         } else {
+            // Someone reading further up stays where they were: on the
+            // screen the log sees to it; back from elsewhere (it forgets
+            // after a few frames away), the lines come meanwhile are added.
+            if ui.frame() > self.chat_drawn + crate::ui::LOG_KEPT_FRAMES && self.chat_scroll > 0 {
+                self.chat_scroll += self.chat_arrived;
+            }
+            self.chat_drawn = ui.frame();
+            self.chat_arrived = 0;
             // (Back from the missions or the board, it comes in again.)
             let fx = ui.come_in(crate::ui::motion::id("lounge-chat"), vec2(-16.0, 0.0));
             let (scroll, act) = ui.chat_log_ex(
@@ -4350,6 +4371,7 @@ impl Online {
             ui.button(post, t("Post the poll"), false)
         };
         if posted {
+            self.poll_sent = Some(((question.clone(), options.clone()), get_time()));
             let options: Vec<String> =
                 options.iter().map(|o| o.trim().to_string()).filter(|o| !o.is_empty()).collect();
             let question = snook_legend_proto::clean_chat(&question);
@@ -4362,6 +4384,17 @@ impl Online {
             return;
         }
         self.poll_draft = Some((question, options));
+    }
+
+    /// Something was just refused: a poll posted a moment ago is written
+    /// again (the notice says what to change), rather than lost.
+    pub(super) fn poll_refused(&mut self) {
+        if let Some((draft, at)) = self.poll_sent.take()
+            && get_time() - at < 10.0
+            && self.poll_draft.is_none()
+        {
+            self.poll_draft = Some(draft);
+        }
     }
 
     /// Sends a message with text for other players: a line in a chat, a

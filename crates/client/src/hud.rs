@@ -280,6 +280,8 @@ const CHAT_RESIZE: u64 = 9_200;
 const CHAT_LOG: u64 = 9_201;
 /// The game history's scroll bar (offline).
 const HISTORY_LOG: u64 = 9_202;
+/// Watching: the spectators' chat (a log of its own, beside the game's).
+const SPECTATOR_LOG: u64 = 9_204;
 
 /// The status line in the top bar, from `x`, at most `width` wide: what is
 /// in brackets at its end ("… to shoot (stripes)") goes on a second, quieter
@@ -1765,6 +1767,8 @@ impl Hud {
             }
             if ui.activated(button, hover) {
                 self.chat_open = true;
+                // (At the newest: what is new is what it opens for.)
+                self.chat_scroll = 0;
                 if over.is_some() {
                     self.result_hidden = over;
                 }
@@ -1852,6 +1856,7 @@ impl Hud {
             }
             if open_chat {
                 self.chat_open = true;
+                self.chat_scroll = 0;
                 if over.is_some() {
                     self.result_hidden = over;
                 }
@@ -1860,7 +1865,11 @@ impl Hud {
             self.quick_phrases(ui, m, qb);
             return;
         }
-        o.unread = 0;
+        // (The history's tab shows none of the talk: what comes meanwhile
+        // waits, its number on the chat's tab.)
+        if !self.history_open || o.spectator {
+            o.unread = 0;
+        }
         o.preview = None;
         // A list open by the chat (quick phrases, reactions) closes first:
         // the press that closes it leaves the chat open.
@@ -1930,12 +1939,20 @@ impl Hud {
             let tabs = Rect::new(r.x + 6.0, head_mid - 12.0, (r.w - 80.0).min(300.0), 24.0);
             if let Some(k) = ui.segmented(tabs, &labels, if spectators { 0 } else { 1 }) {
                 self.spectator_tab = k == 0;
+                // The other log, from its newest line.
+                self.chat_scroll = 0;
             }
         } else {
             // The chat and the game's history, on two tabs. Muted: said on
             // the chat's (nothing new comes).
-            let chat = if self.opponent_muted[0] { t("Chat (muted)") } else { t("Chat") };
-            let labels = [chat, t("History")];
+            let chat = if self.opponent_muted[0] {
+                t("Chat (muted)").to_string()
+            } else if o.unread > 0 {
+                format!("{} ({})", t("Chat"), o.unread.min(99))
+            } else {
+                t("Chat").to_string()
+            };
+            let labels = [chat.as_str(), t("History")];
             let w = (r.w - 6.0 - 4.0 * 28.0 - 10.0).clamp(120.0, 240.0);
             let tabs = Rect::new(r.x + 6.0, head_mid - 12.0, w, 24.0);
             if let Some(k) = ui.segmented(tabs, &labels, self.history_open as usize) {
@@ -1990,8 +2007,14 @@ impl Hud {
             if phrases { 34.0 } else { ui.text_area_height(&self.chat_input, field_w, 4) };
         let input_h = if watching && !spectators { 0.0 } else { field_h + 10.0 };
         let log = Rect::new(r.x + 2.0, r.y + 32.0, r.w - 4.0, r.h - 32.0 - input_h);
-        let me = o.me.clone().unwrap_or_else(|| m.names[o.seat].clone());
-        let me = (!watching).then_some(me.as_str());
+        // (Watching, this player's own lines are in the spectators' chat,
+        // under their account's name.)
+        let me = if watching {
+            o.me.clone()
+        } else {
+            o.me.clone().or_else(|| Some(m.names[o.seat].clone()))
+        };
+        let me = me.as_deref().filter(|_| !watching || spectators);
         // The players' chat without what happens at the table (it is in the
         // history), unless the player wants it all together. (Watching, the
         // game's tab is the game itself.)
@@ -2017,7 +2040,8 @@ impl Hud {
                 ui.text_centered(line, log.x + log.w / 2.0, y, 13.0, MUTED, false);
             }
         } else {
-            let (scroll, act) = ui.chat_log(CHAT_LOG, log, lines, me, false, self.chat_scroll);
+            let id = if spectators { SPECTATOR_LOG } else { CHAT_LOG };
+            let (scroll, act) = ui.chat_log(id, log, lines, me, false, self.chat_scroll);
             self.chat_scroll = scroll;
             // A link (at the table, a player's page opens on the site).
             if let Some(crate::ui::ChatAction::Link(link)) = act {
@@ -2065,16 +2089,14 @@ impl Hud {
             self.quick_open = false;
             self.reactions_open = false;
         }
-        if self.chat_input.is_empty() && ui.focus != Some(CHAT_FIELD) {
-            ui.text(
-                t("Click to chat, Enter to send"),
-                input.x + 8.0,
-                input.y + (input.h - 13.0) / 2.0,
-                13.0,
-                MUTED,
-                false,
-            );
-        }
+        // (Fitted to the field: in some languages it runs long.)
+        crate::online::placeholder(
+            ui,
+            CHAT_FIELD,
+            input,
+            &self.chat_input,
+            t("Click to chat, Enter to send"),
+        );
         crate::ui::chat_counter(ui, &self.chat_input, input);
         if sent {
             let text = std::mem::take(&mut self.chat_input);

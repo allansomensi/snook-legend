@@ -15,7 +15,8 @@ source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
   restores the window's previous place afterwards.
 - `src/native/windows.rs`: a character beyond U+FFFF typed in two halves
   (a UTF-16 surrogate pair, as the emoji panel sends most emoji) reaches the
-  game as one character; each half alone was dropped.
+  game as one character; each half alone was dropped. The same for what an
+  input method (IME) composes (`WM_IME_COMPOSITION`).
 - `src/native/windows.rs`: the window opens on the monitor the pointer is on
   (where the game was started from), in the middle of it, not always on the
   primary monitor.

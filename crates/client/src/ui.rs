@@ -640,6 +640,14 @@ pub struct Ui {
     repeat: Option<(KeyCode, f64)>,
     /// The field `cursor` belongs to (focus can also be set from outside).
     cursor_owner: Option<u64>,
+    /// The focused text area's first line in view: it scrolls only when
+    /// the caret would leave it (a click on a line keeps it in place).
+    area_first: Option<(u64, usize)>,
+    /// The focused single-line field's first character in view, likewise.
+    input_first: Option<(u64, usize)>,
+    /// A chat log held by a finger: (log, where the press was, its scroll
+    /// then, whether it became a drag).
+    log_grab: Option<(u64, f32, usize, bool)>,
     /// Hover hints asked for this frame, with the opacity at the time. They
     /// are drawn by [`Ui::draw_overlays`] after everything else, so panels,
     /// chat and toasts drawn later in the frame never cover them.
@@ -707,6 +715,9 @@ impl Ui {
             last_click: None,
             repeat: None,
             cursor_owner: None,
+            area_first: None,
+            input_first: None,
+            log_grab: None,
             overlays: std::cell::RefCell::new(Vec::new()),
             panels: std::cell::RefCell::new(Vec::new()),
             anims: Default::default(),
@@ -837,6 +848,10 @@ impl Ui {
         }
         if self.focus.is_none() {
             self.cursor_owner = None;
+            // What is typed with no field to take it (the table's keys, a
+            // game's shortcuts) is gone: macroquad keeps it until read, and
+            // the next field to take the keyboard typed it all.
+            while get_char_pressed().is_some() {}
         }
     }
 
@@ -1756,6 +1771,9 @@ impl Ui {
         let room = r.w - 2.0 * AREA_PAD_X;
         let mut submitted = false;
         if self.focus == Some(id) {
+            // (The text may have changed under the caret: sent, or set by
+            // the page.)
+            self.cursor = self.cursor.min(value.chars().count());
             // Up and Down move a line (a single line's field sends them to
             // the start and the end): where the caret stood before.
             let before: Vec<char> = value.chars().collect();
@@ -1790,16 +1808,39 @@ impl Ui {
         let shown_lines = (((r.h - 2.0 * AREA_PAD_Y) / AREA_LINE).round() as usize).max(1);
         let caret = if self.focus == Some(id) { self.cursor.min(chars.len()) } else { chars.len() };
         let caret_line = area_line_of(&lines, caret);
-        let first_line = (caret_line + 1)
-            .saturating_sub(shown_lines)
-            .min(lines.len().saturating_sub(shown_lines));
+        // The lines in view: where they were, moved only as far as the
+        // caret needs (it ends a line or starts one past the edge); with
+        // no keyboard, the last ones.
+        let last_first = lines.len().saturating_sub(shown_lines);
+        let kept = self.area_first.filter(|(f, _)| *f == id && self.focus == Some(id));
+        let first_line = match kept {
+            Some((_, first)) => first
+                .min(last_first)
+                .min(caret_line)
+                .max((caret_line + 1).saturating_sub(shown_lines)),
+            None => (caret_line + 1).saturating_sub(shown_lines).min(last_first),
+        };
+        // Kept for the focused field, or (none has it) for this one: the
+        // press that gives it the keyboard lands on what was shown.
+        if self.area_first.is_none_or(|(f, _)| f == id || self.focus != Some(f)) {
+            self.area_first = Some((id, first_line));
+        }
         // A box taller than its text (a single line in a tall field) holds it
         // in the middle.
         let used = lines.len().min(shown_lines) as f32 * AREA_LINE;
         let top = r.y + AREA_PAD_Y + ((r.h - 2.0 * AREA_PAD_Y) - used).max(0.0) / 2.0;
-        let at_mouse = |ui: &Ui| {
-            let k = ((ui.mouse.y - top) / AREA_LINE).floor().max(0.0) as usize;
-            let line = (first_line + k).min(lines.len() - 1);
+        // The caret stop under the pointer: on the lines in view (a press
+        // in the padding takes the nearest), or, dragged past the top or
+        // the bottom, the line beyond (the text scrolls to it).
+        let at_mouse = |ui: &Ui, dragging: bool| {
+            let k = ((ui.mouse.y - top) / AREA_LINE).floor();
+            let line = if dragging && k < 0.0 {
+                first_line.saturating_sub(1)
+            } else {
+                let most = if dragging { shown_lines } else { shown_lines - 1 };
+                first_line + (k.max(0.0) as usize).min(most)
+            };
+            let line = line.min(lines.len() - 1);
             ui.nearest_in(&chars, lines[line], ui.mouse.x - r.x - AREA_PAD_X)
         };
         if self.field_press() {
@@ -1810,8 +1851,9 @@ impl Ui {
                     self.focus = Some(id);
                     self.cursor_owner = Some(id);
                 }
-                let at = at_mouse(self);
+                let at = at_mouse(self, false);
                 let now = get_time();
+                self.caret_at = now;
                 let double = self
                     .last_click
                     .is_some_and(|(f, t, c)| f == id && now - t < 0.4 && c.abs_diff(at) <= 1);
@@ -1846,10 +1888,11 @@ impl Ui {
                 self.anchor = None;
             }
         } else if self.down && self.active == Some(id) && self.focus == Some(id) {
-            let at = at_mouse(self);
+            let at = at_mouse(self, true);
             if at != self.cursor {
                 self.anchor.get_or_insert(self.cursor);
                 self.cursor = at;
+                self.caret_at = get_time();
             }
         }
         let focused = self.focus == Some(id);
@@ -1956,6 +1999,24 @@ impl Ui {
             .unwrap_or(a)
     }
 
+    /// Gives field `id` the keyboard back, the caret at `caret` (the end
+    /// when None) and nothing selected: a button beside it (the emoji
+    /// tray's) took the press, and the focus with it, for a moment. (Focus
+    /// set from outside selects the whole text, as Tab does: typing then
+    /// replaced the message.)
+    pub fn refocus(&mut self, id: u64, caret: Option<usize>) {
+        self.focus = Some(id);
+        self.cursor_owner = Some(id);
+        self.cursor = caret.unwrap_or(usize::MAX);
+        self.anchor = None;
+        self.caret_at = get_time();
+    }
+
+    /// The frames drawn so far.
+    pub fn frame(&self) -> u64 {
+        self.frame
+    }
+
     /// Where the caret stands in field `id` while it has the keyboard.
     pub fn caret_in(&self, id: u64) -> Option<usize> {
         (self.focus == Some(id) && self.cursor_owner == Some(id)).then_some(self.cursor)
@@ -2045,9 +2106,21 @@ impl Ui {
         let width_of = |ui: &Ui, a: usize, b: usize| {
             ui.text_size(&shown[a..b].iter().collect::<String>(), size, false).x
         };
-        let mut first = 0;
+        // From where it was shown, moved only as far as the caret needs
+        // (a click in a long text leaves it where it is).
+        let kept = self.input_first.filter(|(f, _)| *f == id);
+        let mut first = kept.map_or(0, |(_, f)| stop_at(&stops, f.min(caret)));
         while first < caret && width_of(self, first, caret) > room {
             first = stop_after(&stops, first).min(caret);
+        }
+        // Room left at the right with text hidden at the left (some was
+        // erased): it comes back into view.
+        while first > 0 && width_of(self, stop_before(&stops, first), shown.len()) <= room {
+            first = stop_before(&stops, first);
+        }
+        // (Kept for the focused field, or, none having it, for this one.)
+        if self.input_first.is_none_or(|(f, _)| f == id || self.focus != Some(f)) {
+            self.input_first = Some((id, first));
         }
         let mut last = caret;
         while last < shown.len() && width_of(self, first, stop_after(&stops, last)) <= room {
@@ -2084,6 +2157,7 @@ impl Ui {
                 }
                 let at = at_mouse(self);
                 let now = get_time();
+                self.caret_at = now;
                 let double = self
                     .last_click
                     .is_some_and(|(f, t, c)| f == id && now - t < 0.4 && c.abs_diff(at) <= 1);
@@ -2127,6 +2201,7 @@ impl Ui {
             if at != self.cursor {
                 self.anchor.get_or_insert(self.cursor);
                 self.cursor = at;
+                self.caret_at = get_time();
             }
         }
         let focused = self.focus == Some(id);
@@ -2180,7 +2255,7 @@ impl Ui {
         let mut changed = false;
         let mut typed: Vec<char> = Vec::new();
         while let Some(c) = get_char_pressed() {
-            if (!c.is_control() || is_erase(c)) && !ctrl {
+            if takes_char(c, ON_SCREEN_ERASE) && !ctrl {
                 typed.push(c);
             }
         }
@@ -2218,21 +2293,27 @@ impl Ui {
             && is_key_pressed(KeyCode::V)
             && let Some(text) = macroquad::miniquad::window::clipboard_get()
         {
-            typed.extend(text.chars().filter(|c| !c.is_control()));
+            typed.extend(pasted(&text));
         }
         if ctrl && is_key_pressed(KeyCode::A) {
             self.anchor = (!chars.is_empty()).then_some(0);
             self.cursor = chars.len();
         }
-        let selected = self.selection();
-        if ctrl && (is_key_pressed(KeyCode::C) || is_key_pressed(KeyCode::X)) && !masked {
+        let mut selected = self.selection();
+        // Ctrl+C with nothing selected copies the whole text, and Ctrl+X
+        // cuts it (it copied it and left it there).
+        let cutting = ctrl && is_key_pressed(KeyCode::X) && !masked;
+        if cutting && selected.is_none() && !chars.is_empty() {
+            selected = Some((0, chars.len()));
+        }
+        if ctrl && (is_key_pressed(KeyCode::C) || cutting) && !masked {
             let text: String = match selected {
                 Some((a, b)) => chars[a..b].iter().collect(),
                 None => value.clone(),
             };
             macroquad::miniquad::window::clipboard_set(&text);
         }
-        let cut = ctrl && is_key_pressed(KeyCode::X) && !masked && selected.is_some();
+        let cut = cutting && selected.is_some();
         let erase_back = self.key_fires(KeyCode::Backspace);
         let erase_fwd = self.key_fires(KeyCode::Delete);
         let mut cursor = self.cursor;
@@ -2621,9 +2702,30 @@ impl Ui {
                         author_color(name)
                     };
                     let label = format!("{name}: ");
-                    let indent = self.text_size(&label, SIZE, true).x;
-                    // (Bold runs are wider than the wrap measures.)
-                    let bold = l.runs.iter().any(|r| r.style.bold);
+                    let name_w = self.text_size(&label, SIZE, true).x;
+                    // A long name in a narrow chat (the table's) has a row
+                    // of its own, the words under it: beside it they had a
+                    // sliver of room, and ran out of the panel.
+                    let own_row = name_w > inner.w * 0.5;
+                    let indent = if own_row { 12.0 } else { name_w };
+                    if own_row && !follows {
+                        block.push(LogRow {
+                            name: Some((label.clone(), color)),
+                            text: String::new(),
+                            start: 0,
+                            option: None,
+                            poll_end: false,
+                            indent,
+                            index,
+                            centred: false,
+                            gap: true,
+                            day: false,
+                        });
+                    }
+                    let first = !follows && !own_row;
+                    // (Bold runs, and the mentions, drawn bold, are wider
+                    // than the wrap measures.)
+                    let bold = l.runs.iter().any(|r| r.style.bold) || !l.mentions.is_empty();
                     let room = (inner.w - indent).max(60.0) * if bold { 0.93 } else { 1.0 };
                     let mut from = 0;
                     for (k, w) in self.wrap(&text, room, SIZE).into_iter().enumerate() {
@@ -2631,7 +2733,7 @@ impl Ui {
                             text.get(from..).and_then(|t| t.find(&w)).map_or(from, |i| from + i);
                         from = start + w.len();
                         block.push(LogRow {
-                            name: (k == 0 && !follows).then(|| (label.clone(), color)),
+                            name: (k == 0 && first).then(|| (label.clone(), color)),
                             text: w,
                             start,
                             option: None,
@@ -2639,7 +2741,7 @@ impl Ui {
                             indent,
                             index,
                             centred: false,
-                            gap: k == 0 && !follows,
+                            gap: k == 0 && first,
                             day: false,
                         });
                     }
@@ -2740,17 +2842,34 @@ impl Ui {
         let px_of = |rows: &[LogRow], s: usize| -> f32 {
             (rows.len().saturating_sub(s)..rows.len()).map(|i| height_of(rows, i)).sum()
         };
-        let (mut shown, mut shown_rows, mut carry, seen) =
+        // (The slot keeps the newest line as it was last frame, and how
+        // many lines there were.)
+        let newest = lines.last().map_or(0, log_key);
+        let (mut shown, mut shown_rows, mut carry, before, before_len) =
             self.with_slot(key, [0.0, scroll as f32, 0.0, 0.0], |slot| {
-                let seen = slot.aux;
-                slot.aux = lines.len() as i64;
-                (slot.v[0], slot.v[1], slot.v[2], seen)
+                let before = (slot.aux, slot.v[3] as usize);
+                slot.aux = newest;
+                slot.v[3] = lines.len() as f32;
+                (slot.v[0], slot.v[1], slot.v[2], before.0, before.1)
             });
-        // New lines: at the bottom they slide up into place; further up,
-        // what is being read stays where it is.
-        if seen != i64::MIN && lines.len() as i64 > seen {
+        // New lines: those after last frame's newest. A long log drops its
+        // oldest as they come, so that one is looked for where it was or
+        // a little before (counting the lines went wrong once the log was
+        // full, and what was being read jumped at each one). One that is
+        // gone (its text replaced, the log cleared) brings none.
+        let first_new = if before == i64::MIN || before == newest {
+            None
+        } else if before == 0 {
+            Some(0)
+        } else {
+            let upto = before_len.min(lines.len());
+            lines[..upto].iter().rposition(|l| log_key(l) == before).map(|i| i + 1)
+        };
+        // At the bottom they slide up into place; further up, what is
+        // being read stays where it is.
+        if let Some(first_new) = first_new.filter(|&f| f < lines.len()) {
             let added: Vec<usize> =
-                (0..rows.len()).filter(|&i| rows[i].index as i64 >= seen).collect();
+                (0..rows.len()).filter(|&i| rows[i].index >= first_new).collect();
             let px: f32 = added.iter().map(|&i| height_of(&rows, i)).sum();
             shown += px;
             if scroll > 0 {
@@ -2768,6 +2887,30 @@ impl Ui {
                 let whole = rows_up.trunc();
                 carry = rows_up - whole;
                 scroll = (scroll as i64 + whole as i64).clamp(0, max_scroll as i64) as usize;
+            }
+        }
+        // A touch screen: the log follows a finger dragged on it, as any
+        // list does (there is no wheel; the bar is thin). A press that
+        // doesn't move stays a tap, on a name or a link.
+        if crate::touch::enabled() {
+            if self.pressed && r.contains(self.mouse) && self.mouse.x < r.x + r.w - BAR {
+                self.log_grab = Some((id, self.mouse.y, scroll, false));
+            }
+            if let Some((grab, y0, from, dragging)) = self.log_grab
+                && grab == id
+            {
+                let dy = self.mouse.y - y0;
+                if !self.down {
+                    self.log_grab = None;
+                } else if dragging || dy.abs() > 8.0 {
+                    if !dragging {
+                        // The press is a drag now, not a tap on what it hit.
+                        self.press_at = vec2(-1.0e6, -1.0e6);
+                    }
+                    self.log_grab = Some((id, y0, from, true));
+                    let rows_up = from as f32 + dy / LINE;
+                    scroll = rows_up.round().clamp(0.0, max_scroll as f32) as usize;
+                }
             }
         }
         // The scroll bar: its thumb is as long as the part shown, and is
@@ -2906,9 +3049,12 @@ impl Ui {
             // (a clock while it waits for the server), or on the line under
             // the pointer; the buttons of a hovered line take its place.
             let first_row = row.name.is_some();
+            // (Hovered, a line under its author's first shows its own time
+            // too, on its first row.)
+            let line_starts = i == 0 || rows[i - 1].index != row.index;
             let shows_time = match times {
                 ChatTimes::Column => first_row && hovered != Some(row.index),
-                ChatTimes::Hover => under == Some(row.index) && first_row,
+                ChatTimes::Hover => under == Some(row.index) && line_starts,
             };
             if shows_time && line.kind == FeedKind::Player && !deleted {
                 let right = r.x + r.w - BAR - 4.0;
@@ -3062,6 +3208,8 @@ impl Ui {
             self.text_centered(label, pill.x + pill.w / 2.0, pill.y + 4.0, 12.0, GOLD, true);
             if self.hovering(pill) && self.released_in(pill) {
                 scroll = 0;
+                // (The click is the pill's, not the link or name under it.)
+                action = None;
             }
         }
         if rows.is_empty() {
@@ -3814,10 +3962,6 @@ fn stop_at(stops: &[usize], i: usize) -> usize {
     stops.iter().copied().find(|&s| s >= i).unwrap_or(stops[stops.len() - 1])
 }
 
-/// Puts what was typed (or pasted) into a text field's characters at
-/// `cursor`, a whole emoji at a time, while it fits in `max_len`
-/// characters. Returns where the caret goes: after it, never inside an
-/// emoji (a flag's second letter makes one with the first).
 /// How far `p` is from `r` (0 inside it).
 fn rect_distance(r: Rect, p: Vec2) -> f32 {
     let dx = (r.x - p.x).max(p.x - (r.x + r.w)).max(0.0);
@@ -3830,6 +3974,57 @@ fn is_erase(c: char) -> bool {
     matches!(c, '\u{8}' | '\u{7f}')
 }
 
+/// Whether a text field takes the typed character `c`. Only Android's
+/// on-screen keyboard erases by typing (U+0008, U+007F, see
+/// android/java/app/snooklegend/GameInput.java): on a computer those come
+/// with the Backspace key itself (Windows and X11 type U+0008, macOS
+/// U+007F), which the field already takes as a key, so taking the
+/// character as well erased two at a time. Other control characters
+/// (Enter, Tab, Esc) are keys too, and so are the arrows and function keys
+/// macOS types as characters of its own (U+F700 to U+F8FF).
+fn takes_char(c: char, on_screen_erase: bool) -> bool {
+    if is_erase(c) {
+        on_screen_erase
+    } else {
+        !c.is_control() && !('\u{f700}'..='\u{f8ff}').contains(&c)
+    }
+}
+
+/// How many frames a chat log may go undrawn and still know which lines
+/// are new when it is drawn again (its state is forgotten after that).
+pub const LOG_KEPT_FRAMES: u64 = motion::KEEP_FRAMES;
+
+/// A chat log's line, for knowing it again next frame (see
+/// [`Ui::chat_log`]): never `i64::MIN` (a log not drawn before) nor, but
+/// by chance, 0 (an empty one).
+fn log_key(l: &FeedLine) -> i64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    (l.id, l.at, &l.text, l.from.as_ref().map(|f| &f.0), l.pending).hash(&mut h);
+    (h.finish() >> 1) as i64
+}
+
+/// What a paste types: its line breaks and tabs as one space each (a
+/// chat line is one line; the words of two lines were glued together),
+/// other control characters left out.
+fn pasted(text: &str) -> Vec<char> {
+    text.replace("\r\n", "\n")
+        .chars()
+        .filter_map(|c| match c {
+            '\n' | '\r' | '\t' => Some(' '),
+            c if c.is_control() => None,
+            c => Some(c),
+        })
+        .collect()
+}
+
+/// Android's on-screen keyboard erases by typing U+0008 and U+007F.
+const ON_SCREEN_ERASE: bool = cfg!(target_os = "android");
+
+/// Puts what was typed (or pasted) into a text field's characters at
+/// `cursor`, a whole emoji at a time, while it fits in `max_len`
+/// characters. Returns where the caret goes: after it, never inside an
+/// emoji (a flag's second letter makes one with the first).
 fn insert_typed(
     chars: &mut Vec<char>,
     cursor: usize,
@@ -4067,6 +4262,30 @@ mod tests {
         assert_eq!(caret_stops(&c, true), (0..=15).collect::<Vec<_>>());
         // Without emoji, every character.
         assert_eq!(caret_stops(&chars("olá"), false), [0, 1, 2, 3]);
+    }
+
+    #[test]
+    fn backspace_erases_once_on_a_computer() {
+        // The Backspace key types U+0008 (Windows, X11) or U+007F (macOS)
+        // as it is pressed: on a computer the key alone erases.
+        for c in ['\u{8}', '\u{7f}'] {
+            assert!(!takes_char(c, false));
+            assert!(takes_char(c, true), "Android's keyboard erases with {c:?}");
+        }
+        // Enter, Tab and Esc are keys, and so are macOS' arrows (U+F700…).
+        for c in ['\r', '\n', '\t', '\u{1b}', '\u{f700}', '\u{f703}', '\u{f728}'] {
+            assert!(!takes_char(c, false) && !takes_char(c, true), "{c:?}");
+        }
+        for c in ['a', ' ', 'ç', '€', '@', '😀', '\u{200d}', '\u{fe0f}'] {
+            assert!(takes_char(c, false), "{c:?}");
+        }
+    }
+
+    #[test]
+    fn a_paste_keeps_its_words_apart() {
+        let s = |t: &str| pasted(t).into_iter().collect::<String>();
+        assert_eq!(s("line one\r\nline two\nthree\tfour"), "line one line two three four");
+        assert_eq!(s("bell\u{7}less"), "bellless");
     }
 
     #[test]

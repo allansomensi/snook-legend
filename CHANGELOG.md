@@ -8,6 +8,48 @@
   being replaced and no longer kept with the chat, so the next server
   doesn't show a restart that is over (nor one an older server kept).
 
+### The chats
+- **Backspace erases one character**: on a computer, Backspace (and
+  Delete) erased the character twice, once as a key and once as the
+  character the system sends for it, so a word lost two letters at a time
+  and a space seemed skipped. Only the key erases now (on Android, where
+  the keyboard sends erasing as characters, they still erase).
+- **Keys typed with no field focused** no longer wait for the next field:
+  clicking the chat after pressing keys on the table doesn't type them.
+- **A paste keeps its words apart**: line breaks and tabs become spaces
+  and other control characters are dropped. Ctrl+X with nothing selected
+  cuts the whole message.
+- **The emoji tray keeps the caret**: opening or closing it puts the caret
+  back where it was, so typing (or the emoji picked) goes where the caret
+  was, and Esc closes the tray without leaving the field.
+- **Writing long messages**: the box of several lines no longer jumps
+  while the caret moves, a click goes to a line in view (one in the
+  padding takes the nearest), and dragging past the box's edge scrolls
+  it; a one-line field keeps its view while the caret goes back.
+- **The log stays where it was read**: someone reading further up stays
+  on the same lines when new ones come, also after going to another screen
+  and back; "▼ newer messages" is found again when old lines go away, and
+  on a phone the log scrolls with a finger. Long names get a line of their
+  own, a line with a mention wraps where it fits, and the time shows on
+  every line again, the player's own ones too.
+- **In a match**: the player's own line takes its time and links as soon
+  as the server keeps it, a refused line says why, the History tab no
+  longer clears the chat's count (the Chat tab shows it), the spectators'
+  chat has its own log, and opening the chat shows the newest lines.
+- **Messages**: each conversation keeps its draft, and the open
+  conversation is closed when the notifications are shown (a message that
+  comes then stays unread).
+- **Polls**: a poll the server turns away is written again, to fix,
+  rather than lost.
+- **Windows**: text composed with an input method (Japanese, Chinese,
+  Korean) is read whole, emojis included.
+
+### The game
+- **Calling the pocket with a finger**: on a phone, a tap on a pocket (or
+  near it, the nearest one in reach, before the balls around it) calls it
+  for the 8-ball; the finger no longer moves the cue on the way and the
+  tap isn't taken for a drag.
+
 ## 0.14.5 (protocol 27)
 
 The lounge's chat is kept: an update of the server no longer empties it,

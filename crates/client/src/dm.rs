@@ -230,7 +230,12 @@ pub struct Dms {
     /// The player whose conversation is open (over the lounge, or in the
     /// inbox).
     pub open: Option<String>,
+    /// What is being written, to `draft_of`; what was left written to
+    /// the others, waiting in `drafts` (by lowercase name) until their
+    /// conversation opens again.
     input: String,
+    draft_of: Option<String>,
+    drafts: HashMap<String, String>,
     view: View,
     emoji: crate::emoji_tray::EmojiTray,
     /// The quick phrases' list is open (the chat kept to them).
@@ -396,7 +401,18 @@ impl Dms {
         let unread = self.unread(name);
         self.open = Some(name.to_string());
         self.view = View { settle: true, at_end: true, unread, ..View::default() };
-        self.input.clear();
+        // What was being written to someone stays for them; theirs comes
+        // back, if anything was left.
+        let input = std::mem::take(&mut self.input);
+        if let Some(prev) = self.draft_of.take()
+            && !input.trim().is_empty()
+        {
+            self.drafts.insert(key(&prev), input);
+        }
+        self.input = self.drafts.remove(&key(name)).unwrap_or_default();
+        self.draft_of = Some(name.to_string());
+        // (A draft coming back isn't typing.)
+        self.typed = self.input.clone();
         self.emoji.reset();
         self.phrases_open = false;
         let mut out = vec![ClientMsg::DmHistory { with: name.to_string(), before: None }];
@@ -1334,6 +1350,24 @@ mod tests {
             delivered: false,
             links: Vec::new(),
         }
+    }
+
+    /// What was left written to someone waits for their conversation.
+    #[test]
+    fn each_conversation_keeps_its_draft() {
+        let mut d = Dms::default();
+        d.open_with("Ana");
+        d.input = "see you at".into();
+        // Closed (a tap outside, the settings), then another opened.
+        d.open = None;
+        d.open_with("bob");
+        assert_eq!(d.input, "", "Bob's own field");
+        d.input = "   ".into();
+        d.open_with("ana");
+        assert_eq!(d.input, "see you at");
+        assert_eq!(d.typed, d.input, "a draft coming back isn't typing");
+        d.open_with("bob");
+        assert_eq!(d.input, "", "nothing but spaces isn't kept");
     }
 
     #[test]

@@ -679,12 +679,14 @@ unsafe extern "system" fn win32_wndproc(
                         if actual_len > 0 {
                             let char_count = actual_len as usize / 2;
                             let mods = key_mods();
-                            // Send chars in order
-                            for i in 0..char_count {
-                                let chr = buffer[i];
-                                if let Some(c) = char::from_u32(chr as u32) {
-                                    event_handler.char_event(c, mods, false);
-                                }
+                            // Send chars in order. Snook Legend patch: a
+                            // character beyond U+FFFF (an emoji) is two
+                            // UTF-16 units, read together (each alone was
+                            // dropped).
+                            for c in char::decode_utf16(buffer[..char_count].iter().copied())
+                                .flatten()
+                            {
+                                event_handler.char_event(c, mods, false);
                             }
                         }
                     }

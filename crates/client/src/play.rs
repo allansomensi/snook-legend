@@ -500,7 +500,8 @@ impl Controls {
         self.set_over_cue(hovering_cue);
 
         // Start of a mouse drag: decide what it does.
-        if is_mouse_button_pressed(MouseButton::Left) && pointer_free {
+        let pressed = is_mouse_button_pressed(MouseButton::Left) && pointer_free;
+        if pressed {
             self.drag = 0.0;
             self.yaw_before = m.aim.yaw;
             self.aim_trail.clear();
@@ -512,8 +513,15 @@ impl Controls {
                     DragMode::Place
                 } else if let Some(height) = (!m.is_placing_cue_ball())
                     .then(|| {
-                        pointer_on_cue(m, scene, cam, mouse)
-                            .or_else(|| pointer_on_cue(m, scene, cam, mouse - delta))
+                        // (Or where a mouse was a moment ago, if it crossed
+                        // the stick as it clicked. A finger comes down
+                        // where it is: before, the pointer was where the
+                        // last one lifted.)
+                        pointer_on_cue(m, scene, cam, mouse).or_else(|| {
+                            (!crate::touch::enabled())
+                                .then(|| pointer_on_cue(m, scene, cam, mouse - delta))
+                                .flatten()
+                        })
                     })
                     .flatten()
                 {
@@ -535,7 +543,11 @@ impl Controls {
                 };
         }
         let down = is_mouse_button_down(MouseButton::Left);
-        if down {
+        // (Not the press's own move: a finger that comes down somewhere
+        // else takes the pointer there in one jump, from where the last
+        // finger lifted, and a tap counted as a drag that long aimed at the
+        // spot instead of taking what it touched, a pocket to call.)
+        if down && !pressed {
             self.drag += delta.length();
         }
         // A touch screen: a press that became a two-finger gesture (turning
@@ -599,13 +611,15 @@ impl Controls {
         }
         if is_mouse_button_released(MouseButton::Left) {
             let tap = self.drag < tap_slop();
-            // A tap on a touch screen means the ball nearest the fingertip.
+            // A tap on a touch screen means the pocket or else the ball
+            // nearest the fingertip.
             let tapped = finger_target(m, cam, radius, mouse, pointer);
+            let pocket = finger_pocket(m, scene, cam, mouse);
             match self.mode {
                 DragMode::Place => m.set_placing(false),
                 DragMode::Point | DragMode::Fine if tap && pointer_free => {
                     m.aim.yaw = self.yaw_before;
-                    click(m, scene, tapped);
+                    click(m, scene, tapped, pocket);
                 }
                 // A click on the stick is a click on the ball or the pocket
                 // lying under it (on bare cloth it does nothing: the aim
@@ -613,10 +627,11 @@ impl Controls {
                 DragMode::Cue
                     if tap
                         && pointer_free
-                        && tapped.is_some_and(|p| on_ball_or_pocket(m, scene, p)) =>
+                        && (pocket.is_some()
+                            || tapped.is_some_and(|p| on_ball_or_pocket(m, scene, p))) =>
                 {
                     m.aim.yaw = self.yaw_before;
-                    click(m, scene, tapped);
+                    click(m, scene, tapped, pocket);
                 }
                 // A touch screen: a fingertip rolls as it lifts off; the aim
                 // it held still on, just before, is the one that stays.
@@ -850,8 +865,12 @@ fn place_near(m: &mut Match, p: DVec2) {
     }
 }
 
-/// A click on the table: calls a pocket for the 8-ball, or points the cue at
-/// the clicked spot (a ball, or any point on the cloth).
+/// Whether a pocket may be called now: the 8's, or (a game recorded until
+/// 0.11.1) every shot's.
+fn pocket_to_call(m: &Match) -> bool {
+    (m.game.calls_shots() && m.game.calls()) || m.game.may_call_pocket()
+}
+
 /// Whether a click at `p` would aim at a ball or call a pocket.
 fn on_ball_or_pocket(m: &Match, scene: &Scene, p: DVec2) -> bool {
     let r = scene.ball_radius() as f64;
@@ -859,26 +878,96 @@ fn on_ball_or_pocket(m: &Match, scene: &Scene, p: DVec2) -> bool {
         .balls()
         .iter()
         .any(|b| b.in_play() && b.id != BallId::CUE && b.xy().distance(p) < r * 1.6)
-        || (((m.game.calls_shots() && m.game.calls()) || m.game.may_call_pocket())
+        || (pocket_to_call(m)
             && PocketId::ALL.into_iter().any(|id| scene.pocket_center(id).distance(p) < 0.12))
 }
 
-fn click(m: &mut Match, scene: &Scene, at: Option<DVec2>) {
-    let Some(p) = at else { return };
+/// A touch screen, with a pocket to call: the pocket a tap at `mouse`
+/// calls (see [`pick_pocket`]).
+fn finger_pocket(m: &Match, scene: &Scene, cam: &SceneCamera, mouse: Vec2) -> Option<PocketId> {
+    if !crate::touch::enabled() || !pocket_to_call(m) {
+        return None;
+    }
+    // Where the table point `c` is on the screen, and how far from it the
+    // point `r` away is (the most of two ways, in a 3D view).
+    let on_screen = |c: DVec2, r: f64, height: f32| -> Option<(Vec2, f32)> {
+        let at = cam.project(surface(c, height))?;
+        let rim = [DVec2::X, DVec2::Y]
+            .into_iter()
+            .filter_map(|d| cam.project(surface(c + d * r, height)))
+            .map(|q| q.distance(at))
+            .fold(0.0, f32::max);
+        Some((at, rim))
+    };
+    let pockets: Vec<_> = PocketId::ALL
+        .into_iter()
+        .filter_map(|id| {
+            let (at, rim) = on_screen(
+                scene.pocket_center(id),
+                scene.pocket_radius(id) as f64,
+                POCKET_RING_HEIGHT,
+            )?;
+            Some((id, at, rim))
+        })
+        .collect();
+    let radius = scene.ball_radius();
+    let balls: Vec<_> = m
+        .game
+        .balls()
+        .iter()
+        .filter(|b| b.in_play() && b.id != BallId::CUE)
+        .filter_map(|b| on_screen(b.xy(), radius as f64, radius))
+        .collect();
+    pick_pocket(&pockets, &balls, mouse, grab_margin(), m.called_pocket.is_some())
+}
+
+/// The pocket a fingertip at `mouse` calls: the nearest whose hole
+/// (`pockets`: where each is on the screen and how wide) is within `reach`
+/// of it, so a far pocket, small in a 3D view, is as easy to touch as a
+/// near one. Until a pocket is `called` the hole wins over a ball lying in
+/// its jaws, as the 8 often does in the pocket it is for; once one is, a
+/// tap right on a ball (`balls`, likewise) aims at it.
+fn pick_pocket(
+    pockets: &[(PocketId, Vec2, f32)],
+    balls: &[(Vec2, f32)],
+    mouse: Vec2,
+    reach: f32,
+    called: bool,
+) -> Option<PocketId> {
+    let (pocket, d) = pockets
+        .iter()
+        .map(|&(id, at, rim)| (id, at.distance(mouse), rim))
+        .filter(|&(_, d, rim)| d < rim + reach)
+        .map(|(id, d, _)| (id, d))
+        .min_by(|a, b| a.1.total_cmp(&b.1))?;
+    let on_ball = balls.iter().any(|&(at, rim)| {
+        let to = at.distance(mouse);
+        to < rim && to < d
+    });
+    (!called || !on_ball).then_some(pocket)
+}
+
+/// A click on the table: calls a pocket for the 8-ball, or points the cue at
+/// the clicked spot (a ball, or any point on the cloth). `pocket`: the one a
+/// tap on a touch screen called (see [`finger_pocket`]).
+fn click(m: &mut Match, scene: &Scene, at: Option<DVec2>, pocket: Option<PocketId>) {
     if !matches!(m.phase, Phase::Turn { .. }) {
         return;
     }
+    let Some(p) = at.or_else(|| pocket.map(|id| scene.pocket_center(id))) else { return };
     let r = scene.ball_radius() as f64;
     // A click right on a ball aims at it, even next to a pocket (the 8
     // sitting in the jaws is aimed at, not taken for the pocket's call).
     let on_ball =
         m.game.balls().iter().any(|b| b.in_play() && b.id != BallId::CUE && b.xy().distance(p) < r);
-    let nearest = PocketId::ALL
-        .into_iter()
-        .map(|id| (id, scene.pocket_center(id).distance(p)))
-        .filter(|(_, d)| *d < 0.12)
-        .min_by(|a, b| a.1.total_cmp(&b.1))
-        .filter(|_| !on_ball);
+    let nearest = pocket.map(|id| (id, 0.0)).or_else(|| {
+        PocketId::ALL
+            .into_iter()
+            .map(|id| (id, scene.pocket_center(id).distance(p)))
+            .filter(|(_, d)| *d < 0.12)
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .filter(|_| !on_ball)
+    });
     // The official rules with every shot called (a game recorded until
     // 0.11.1): a click on a pocket calls it for this shot; on the pocket
     // already called, the call follows the aim again.
@@ -1382,6 +1471,38 @@ mod tests {
         assert!(s.t < 1e-6 && s.target == Some(BallId(3)));
         // Aimed away from it: the far cushion.
         assert!(first_stop(&g, cue, -DVec2::X).unwrap().target.is_none());
+    }
+
+    /// A fingertip calls the pocket it is near, a ball in the jaws
+    /// notwithstanding until a pocket is called.
+    #[test]
+    fn a_fingertip_calls_the_pocket_it_touches() {
+        let pockets = [
+            (PocketId::FootLeft, Vec2::new(100.0, 100.0), 30.0),
+            // A far pocket, small on the screen in a 3D view.
+            (PocketId::HeadLeft, Vec2::new(600.0, 100.0), 8.0),
+        ];
+        // The 8 in the jaws of the near pocket, 25 pixels from its middle.
+        let eight = [(Vec2::new(118.0, 118.0), 14.0)];
+        let reach = 33.0;
+        let at = |x, y| Vec2::new(x, y);
+        // On the hole, on the ball, beside them: the pocket, until one is called.
+        for p in [at(100.0, 100.0), at(116.0, 116.0), at(60.0, 70.0)] {
+            assert_eq!(pick_pocket(&pockets, &eight, p, reach, false), Some(PocketId::FootLeft));
+        }
+        // Called: right on the ball aims at it; on the hole still calls.
+        assert_eq!(pick_pocket(&pockets, &eight, at(120.0, 120.0), reach, true), None);
+        assert_eq!(
+            pick_pocket(&pockets, &eight, at(98.0, 96.0), reach, true),
+            Some(PocketId::FootLeft)
+        );
+        // The far pocket, touched a fingertip off.
+        assert_eq!(
+            pick_pocket(&pockets, &[], at(630.0, 110.0), reach, false),
+            Some(PocketId::HeadLeft)
+        );
+        // Out of reach of both.
+        assert_eq!(pick_pocket(&pockets, &[], at(350.0, 300.0), reach, false), None);
     }
 
     #[test]

@@ -253,6 +253,12 @@ impl InboxScreen {
         if let Some(k) = self.section_switch(ui, switch, &sections, &cell_w) {
             self.messages = k == 0;
         }
+        // On the notifications no conversation is open: a message that
+        // comes stays unread (its sender sees it not read yet, the player
+        // gets its notice and its number).
+        if !self.messages && online.dms.open.is_some() {
+            online.dms.close(ui);
+        }
         let body = Rect::new(r.x + PAD, r.y + HEADER_H, r.w - PAD * 2.0, r.h - HEADER_H - PAD);
         // The other section slides in from its side.
         let _switch = ui.switch_scope(motion::id("inbox-section"), self.messages as i64, 16.0);

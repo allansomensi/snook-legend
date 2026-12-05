@@ -446,6 +446,9 @@ impl Online {
     /// Something the player wrote was turned away: the line leaves the
     /// chat, and a notice says why.
     pub(super) fn text_refused(&mut self, place: TextPlace, refusal: TextRefusal) {
+        if place == TextPlace::Chat {
+            self.poll_refused();
+        }
         // (The line shown is the text without a VIP's markers.)
         let styles = self.my_styles();
         if place == TextPlace::Chat
@@ -455,6 +458,11 @@ impl Online {
             })
         {
             self.chat.remove(i);
+        }
+        // A private message: its bubble says it didn't go (rather than
+        // "Sending…" until it times out).
+        if place == TextPlace::Direct {
+            self.dms.refused();
         }
         self.toast(refusal_text(&refusal), false);
     }

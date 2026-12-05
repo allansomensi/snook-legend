@@ -32,7 +32,7 @@ pub const POPOVER_SECS: f32 = 0.13;
 pub const HOVER_RATE: f32 = 18.0;
 pub const PRESS_RATE: f32 = 32.0;
 /// Frames a key is kept after its widget was last drawn.
-const KEEP_FRAMES: u64 = 3;
+pub(crate) const KEEP_FRAMES: u64 = 3;
 
 static REDUCE: AtomicBool = AtomicBool::new(false);
 

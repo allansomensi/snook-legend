@@ -9,3 +9,6 @@ What the owner wants in a later version, not planned in detail yet.
   "Complete todos os treinos com 3 estrelas" (English: *Perfectionist*,
   "Complete every drill with 3 stars"). None of the achievements looks at
   the drills yet.
+- **A fuller tutorial in the first game**: today the first game only points
+  out where to aim, set the power and shoot (`coached` in the settings). It
+  should also show the rest of the controls, the zoom for one.

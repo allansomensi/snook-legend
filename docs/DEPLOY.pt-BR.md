@@ -8,15 +8,16 @@ e do Neon também servem, com os limites abaixo.
 ```
  Jogadores ──wss──▶  Render (servidor Snook Legend, Docker)  ──TLS──▶  Neon (PostgreSQL)
                          ▲  /admin/api (API da equipe, CORS)
- Equipe ──https──▶  Vercel (site + painel, snooklegend.app/admin)
+ Equipe ──https──▶  Vercel (site + painel, admin.snooklegend.app)
 ```
 
 - **Render** roda o servidor (o mesmo binário de sempre, em um container).
 - **Neon** guarda contas, ratings, histórico, conquistas, amizades e denúncias.
-- **Vercel** publica o site (`snooklegend.app`) com o **painel da equipe**
-  em `/admin`: um app Next.js só, no repositório `snooklegend.app`. O painel
-  fala com a API da equipe do servidor (`/admin/api`), que só responde ao
-  navegador vindo do endereço do site (`SNOOK_LEGEND_ADMIN_ORIGIN`). O servidor também expõe
+- **Vercel** publica o site (`snooklegend.app`) e o **painel da equipe**
+  (`admin.snooklegend.app`): um app Next.js só, no repositório
+  `snooklegend.app`, com os dois domínios. O painel fala com a API da equipe
+  do servidor (`/admin/api`), que só responde ao navegador vindo do endereço
+  do painel (`SNOOK_LEGEND_ADMIN_ORIGIN`). O servidor também expõe
   `GET /api/leaderboard?rules=brazilian|official&mode=singles|doubles` (o
   ranking de cada regra, a brasileira quando omitido; `mode=doubles`: pelo
   rating de duplas) e `GET /api/status` (a versão, o protocolo e quantos
@@ -101,7 +102,7 @@ ela define fica guardado no banco, valendo também depois de reiniciar.
 
 1. Abra o jogo, **Jogar online → Nova conta**, crie a conta com o nome que pôs
    em `SNOOK_LEGEND_ADMINS` (ou entre, se ela já existe). Ao entrar, ela vira admin.
-2. Abra o painel, `https://snooklegend.app/admin/` (passo 11.4), e entre com o
+2. Abra o painel, `https://admin.snooklegend.app/` (passo 11.4), e entre com o
    mesmo usuário e senha. Na primeira vez o painel pede para configurar a
    **verificação em duas etapas** (obrigatória para moderadores e
    administradores): instale um aplicativo autenticador no celular (Google
@@ -362,7 +363,7 @@ O jogo usa dois domínios, cada um com um papel:
 |---|---|---|
 | `snooklegend.app` | o site: página do jogo, downloads, termos e privacidade | Vercel |
 | `api.snooklegend.app` | o jogo: `/ws`, `/api/...`, webhook da Stripe | Render |
-| `snooklegend.app/admin` | o painel da equipe (fala com `api.snooklegend.app/admin/api`) | Vercel (o mesmo projeto do site) |
+| `admin.snooklegend.app` | o painel da equipe (fala com `api.snooklegend.app/admin/api`) | Vercel (o mesmo projeto do site) |
 
 A partir da 0.10.2 o jogo se conecta em `wss://api.snooklegend.app/ws`. Uma
 sessão salva no endereço antigo (`snook-server.onrender.com`) vale no novo
@@ -384,8 +385,8 @@ Em **Vercel → Domains → snooklegend.app → DNS Records**, crie:
 |---|---|---|
 | `CNAME` | `api` | `snook-server.onrender.com` |
 
-(Se um `CNAME admin` para o Render ficou de antes, apague-o: o painel é
-`snooklegend.app/admin`.)
+(Se um `CNAME admin` para o Render ficou de antes, apague-o: `admin` é do
+painel, no Vercel, passo 11.4.)
 
 ### 11.3 Domínios no Render
 
@@ -402,22 +403,37 @@ Stripe, o endereço do webhook para `https://api.snooklegend.app/stripe/webhook`
 `SNOOK_LEGEND_LEGAL_ADDRESS` e `SNOOK_LEGEND_PRIVACY_CONTACT` não são mais
 usadas pelo servidor: apague-as depois de levar os valores para o Vercel.
 
-### 11.4 O painel da equipe (`snooklegend.app/admin`)
+### 11.4 O painel da equipe (`admin.snooklegend.app`)
 
-O painel faz parte do site: o mesmo projeto Vercel, o mesmo deploy.
+O painel faz parte do projeto do site no Vercel (o mesmo deploy), mas tem
+o seu próprio endereço: em `admin.snooklegend.app` ele fica na raiz
+(`/players/ana/`), e `snooklegend.app/admin` não existe (dá "página não
+encontrada"). Por ser outro endereço, o que o painel guarda no navegador
+fica separado do site.
 
-1. No projeto do site no **Vercel → Settings → Environment Variables**, crie
-   `NEXT_PUBLIC_API_URL` = `https://api.snooklegend.app` e faça um novo
-   deploy (o *merge* no `main` já faz).
-2. Em **Render → Environment**, defina `SNOOK_LEGEND_ADMIN_ORIGIN` =
-   `https://snooklegend.app` (sem barra no fim) e apague
-   `SNOOK_LEGEND_ADMIN_HOST`, que não é mais usada. A API da equipe passa a
-   responder ao painel, e `api.snooklegend.app/admin` leva até ele.
+1. No projeto do site no **Vercel → Settings → Domains**, adicione
+   `admin.snooklegend.app` (o DNS do domínio já está no Vercel: o registro
+   é criado sozinho; se não, um `CNAME admin` → `cname.vercel-dns.com`).
+2. Em **Settings → Environment Variables**, crie `NEXT_PUBLIC_API_URL` =
+   `https://api.snooklegend.app` e `NEXT_PUBLIC_ADMIN_HOST` =
+   `admin.snooklegend.app`, as duas só em **Production** (nas *previews* o
+   painel fica em `/admin/` do endereço da *preview*).
+3. Faça o deploy (o *merge* no `main`) e, logo em seguida, em
+   **Render → Environment**, defina `SNOOK_LEGEND_ADMIN_ORIGIN` =
+   `https://admin.snooklegend.app` (sem barra no fim). Entre o deploy e essa
+   troca o painel não consegue falar com o servidor. `SNOOK_LEGEND_ADMIN_HOST`
+   não é mais usada: apague-a se ainda estiver lá. `api.snooklegend.app/admin`
+   leva ao painel.
 
-Confira: `https://snooklegend.app/admin/` abre a tela de entrada, e entrar
-mostra o painel. Se aparecer "Não foi possível falar com o servidor", a
-variável do passo 2 está diferente do endereço do site, ou a do passo 1
-não estava definida no build.
+Confira: `https://admin.snooklegend.app/` abre a tela de entrada, e entrar
+mostra o painel; `https://snooklegend.app/admin/` dá "página não
+encontrada". Se aparecer "Não foi possível falar com o servidor", a
+variável do passo 3 está diferente do endereço do painel, ou as do passo 2
+não estavam definidas no build.
+
+Ao mudar do endereço antigo (`snooklegend.app/admin`), cada pessoa da equipe
+entra de novo uma vez (o "Manter conectado" e o app instalado no celular
+eram do endereço antigo: instale de novo a partir do novo).
 
 ### 11.5 As lojas
 

@@ -188,7 +188,7 @@ No domínio `snooklegend.app`:
 
 | Número | Onde |
 |---|---|
-| Jogadores, contas novas, quem voltou, plataformas, países, horários de pico | Portal da equipe, `snooklegend.app/admin` ([ADMIN.md](ADMIN.md)) |
+| Jogadores, contas novas, quem voltou, plataformas, países, horários de pico | Portal da equipe, `admin.snooklegend.app` ([ADMIN.md](ADMIN.md)) |
 | Visitas ao site e cliques de download | Vercel Web Analytics (eventos `Download`, `Install command`, `Copy command`, `Microsoft Store`). Os três botões de `/android` ainda não enviam evento |
 | Microsoft Store: aquisições e avaliações | Partner Center |
 | Android: testadores inscritos, instalações, falhas | Play Console |

@@ -188,8 +188,8 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
   others find it automatically or join by address, with the game's code
   from the host's screen.
 - **Replay** of the last shot, a discreet **zoom bar**, a read-only game
-  history offline, and a staff **portal** (Next.js, part of the
-  website at `snooklegend.app/admin`, over the server's staff API: moderation, wallets,
+  history offline, and a staff **portal** (Next.js, in the
+  website's repository, at `admin.snooklegend.app`, over the server's staff API: moderation, wallets,
   payments, metrics, audit log), where every moderator and administrator signs
   in with two-step verification (an authenticator app) and a phone can stay
   signed in.

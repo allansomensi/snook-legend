@@ -24,6 +24,13 @@
   and the menu with every control. The tour goes on from one game to the
   next until it ends.
 
+### For the staff
+- **The staff portal on its own address**, `admin.snooklegend.app`, with
+  its pages at the root (`/players/ana/`); `snooklegend.app/admin` is gone.
+  The server's `SNOOK_LEGEND_ADMIN_ORIGIN` becomes
+  `https://admin.snooklegend.app` (the steps: section 11.4 of
+  DEPLOY.pt-BR.md). Each member of the staff signs in once again there.
+
 ### Android
 - **The game leaves the server in the background**: off the screen (home,
   another app, the screen off) the player shows as away at once, and after

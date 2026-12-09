@@ -214,11 +214,11 @@ pub struct Config {
     /// are: this server's old addresses for them and its root lead there
     /// (see [`pages`]).
     pub site_url: String,
-    /// The staff portal's origin (`https://snooklegend.app`): the portal is
-    /// part of the website (its `/admin` pages, in the website's repository)
-    /// and calls the staff API (`/admin/api`) from there. Only that origin
-    /// may call it from a browser (CORS), and `/admin` here leads to the
-    /// portal (`{origin}/admin/`).
+    /// The staff portal's origin (`https://admin.snooklegend.app`, in the
+    /// website's repository): it calls the staff API (`/admin/api`) from
+    /// there. Only that origin may call it from a browser (CORS), and
+    /// `/admin` here leads to the portal (`{origin}/admin/`, which the
+    /// portal's own host turns into its home).
     /// `None`: no browser may call the staff API from another origin.
     pub admin_origin: Option<String>,
     /// The longest an HTTP connection may take to send a request's headers,

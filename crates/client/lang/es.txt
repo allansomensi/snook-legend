@@ -2803,3 +2803,15 @@ Flawless	Impecable
 Win a rated game in which every one of your shots, five or more, made a ball.	Gana una partida con rating en la que todos tus tiros, cinco o más, metieron una bola.
 Curveball	Bola con efecto
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Mete una bola tuya con un massé: el taco levantado 30° o más, con efecto lateral.
+Two in one	Dos de una
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Mete la 2 en la tronera central y deja que la blanca siga hasta meter la 1 en la esquina: las dos de un tiro. Cinco intentos.
+Three-cushion kick	Tres bandas
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Golpea la 1 con la blanca después de tres bandas, como en el billar a tres bandas. Cinco intentos.
+Over the top	Por encima
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	La 2 está en medio: levanta el taco, haz saltar la blanca por encima y mete la 1. Cinco intentos.
+Round the ball	Alrededor de la bola
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Una bola está en medio: levanta el taco 30° o más, golpea con efecto lateral y haz que la blanca la rodee para meter la 1. Cinco intentos.
+The hook	El gancho
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	A la tronera central, con el camino tapado: un massé (el taco levantado 30° o más, con efecto lateral) que se curva alrededor de la bola. Cinco intentos.
+The banana	El plátano
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Un massé largo a la esquina: curva la blanca alrededor de la bola que estorba (el taco levantado 30° o más, con efecto lateral). Cinco intentos.

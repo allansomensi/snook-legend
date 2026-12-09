@@ -114,8 +114,9 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
   **Ghosts** play in the measured style of a real player. Games against
   the computer never touch ratings or coins.
 - **Daily challenge and drills**: the same position for everyone each day,
-  with the day's ranking, and **24 drills** (straight pots, cuts, draw and
-  follow, banks, the plant, the carom, snooker escapes, runs of ten and
+  with the day's ranking, and **30 drills** (straight pots, cuts, draw and
+  follow, banks, the plant, the carom, snooker escapes, a three-cushion
+  kick, a jump, three massés, two balls with one shot, runs of ten and
   fifteen…) with up to three stars each (three for a perfect session),
   kept in the account.
 - **Daily games**: correspondence games with up to 72 hours per turn, live
@@ -148,7 +149,7 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
   the road of the leagues, with how many players are in each.
 - **Profiles and progress**: a rating card for each rules (rating, league
   and how far the next one is, peak, world rank, rating chart), numbers,
-  match history with the rules and rating changes, **74 achievements** (the
+  match history with the rules and rating changes, **79 achievements** (the
   medal says what each takes: bronze to ruby), the reactions collected and the
   **world top 100**; for VIP members, an **analysis** of how they pot (by
   pocket, kind of shot and distance, with a heat map, week by week and

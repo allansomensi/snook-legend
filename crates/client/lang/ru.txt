@@ -2803,3 +2803,15 @@ Flawless	Безупречно
 Win a rated game in which every one of your shots, five or more, made a ball.	Выиграйте рейтинговую партию, в которой каждый ваш удар, пять или больше, забил шар.
 Curveball	Крученый шар
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Забейте свой шар массе: кий поднят на 30° или больше, с боковым вращением.
+Two in one	Две за раз
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Забейте 2 в среднюю лузу, и пусть биток докатится и добьёт 1 в угловую: оба шара одним ударом. Пять попыток.
+Three-cushion kick	Три борта
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Попадите битком в 1 после трёх бортов, как в карамболе. Пять попыток.
+Over the top	Поверху
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	2 мешает: поднимите кий, перепрыгните битком через неё и забейте 1. Пять попыток.
+Round the ball	Вокруг шара
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Шар мешает: поднимите кий на 30° или больше, ударьте с боковым вращением и обведите биток вокруг шара, чтобы забить 1. Пять попыток.
+The hook	Крюк
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	В среднюю лузу, путь закрыт: массе (кий поднят на 30° или больше, с боковым вращением), которое огибает шар. Пять попыток.
+The banana	Банан
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Длинное массе в угол: обведите биток вокруг мешающего шара (кий поднят на 30° или больше, с боковым вращением). Пять попыток.

@@ -2803,3 +2803,15 @@ Flawless	Kusursuz
 Win a rated game in which every one of your shots, five or more, made a ball.	Her vuruşunun, beş veya daha fazla, top soktuğu puanlı bir oyun kazan.
 Curveball	Falsolu vuruş
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Masse ile kendi topunu sok: ıstaka 30° veya daha fazla kaldırılmış, yan falsolu.
+Two in one	Bir vuruşta iki
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	2'yi orta cebe sok ve beyaz top ilerleyip 1'i köşeye itsin: ikisi tek vuruşta. Beş deneme.
+Three-cushion kick	Üç bant
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Beyaz topla, karambolde olduğu gibi üç banttan sonra 1'e vur. Beş deneme.
+Over the top	Üstünden
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	2 yolda: ıstakayı kaldır, beyazı onun üstünden zıplat ve 1'i sok. Beş deneme.
+Round the ball	Topun etrafından
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Yolda bir top var: ıstakayı 30° veya daha fazla kaldır, yan falsoyla vur ve 1'i sokmak için beyazı onun etrafından döndür. Beş deneme.
+The hook	Kanca
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Orta cebe, yol kapalı: topun etrafından dönen bir masse (ıstaka 30° veya daha fazla kaldırılmış, yan falsolu). Beş deneme.
+The banana	Muz
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Köşeye uzun bir masse: beyazı yoldaki topun etrafından kıvır (ıstaka 30° veya daha fazla kaldırılmış, yan falsolu). Beş deneme.

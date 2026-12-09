@@ -9,14 +9,34 @@
   long draw and Two-cushion bank. The best scores stay; a challenge rating loses the star
   (and its hundred points) each of those drills no longer brings
   (migration 0042).
+- **Six new drills**, 30 in all:
+  - **Two in one**: pot the 2 in the side and let the cue ball run on to
+    knock the 1 into the corner.
+  - **Three-cushion kick**: the cue ball off three cushions before it
+    touches the 1, as in carom billiards.
+  - **Over the top**: jump the cue ball over the 2 and pot the 1.
+  - **Three massés**, Round the ball, The hook and The banana: a ball
+    blocks the straight line, and only a massé (the cue raised 30° or
+    more, with side spin) that bends round it counts; no cushion and no
+    jump on the way.
+  The server checks each one stroke by stroke, as the others (how the cue
+  ball went: its cushions, whether it jumped a ball, the massé).
 - **Perfectionist**, a diamond achievement: complete every drill with 3
-  stars. Whoever has them all already gets it the next time the drills
-  are opened.
+  stars. It brings a reaction of its own, the nerd 🤓 (no longer sold in
+  the shop). Whoever has them all already gets it the next time the
+  drills are opened.
 - **Restart the drill** from the menu (Esc) in the middle of a session,
   instead of going back to the list of drills: what was made so far is
   sent first, as on leaving.
 
 ### The game
+- **Four new secret achievements** (13 in all), each with a reaction of
+  its own: what they ask stays "???" until won. The server reads them in
+  the replay of each rated game, now with what happened on the table
+  during each shot.
+- **Every reaction has a name**, in every language: at the table, the
+  reactions under the pointer say only their name (how each is won is
+  on the profile and in the collection).
 - **A fuller tour in the first games**: after where to aim, the power and
   the shot, each of the next shots points out one more thing: the spin
   and the elevation, the camera (turning and zooming, as the mouse, a

@@ -2803,3 +2803,15 @@ Flawless	Makellos
 Win a rated game in which every one of your shots, five or more, made a ball.	Gewinne eine gewertete Partie, in dem jeder deiner Stöße, fünf oder mehr, eine Kugel versenkt hat.
 Curveball	Kurvenball
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Versenke eine deiner Kugeln mit einem Massé: das Queue um 30° oder mehr angehoben, mit Seiteneffet.
+Two in one	Zwei auf einen Streich
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Versenke die 2 in der Mitteltasche und lass den Spielball weiterlaufen, damit er die 1 in die Ecke schiebt: beide mit einem Stoß. Fünf Versuche.
+Three-cushion kick	Dreibander
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Triff die 1 mit dem Spielball nach drei Banden, wie beim Karambolage-Billard. Fünf Versuche.
+Over the top	Drüber weg
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	Die 2 ist im Weg: Heb das Queue an, lass den Spielball über sie springen und versenke die 1. Fünf Versuche.
+Round the ball	Um die Kugel herum
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Eine Kugel ist im Weg: Heb das Queue um 30° oder mehr an, stoß mit Seiteneffet und lass den Spielball um sie herum laufen, um die 1 zu versenken. Fünf Versuche.
+The hook	Der Haken
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	In die Mitteltasche, der Weg versperrt: ein Massé (das Queue um 30° oder mehr angehoben, mit Seiteneffet), das um die Kugel herumzieht. Fünf Versuche.
+The banana	Die Banane
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Ein langes Massé in die Ecke: Lass den Spielball um die störende Kugel herumlaufen (das Queue um 30° oder mehr angehoben, mit Seiteneffet). Fünf Versuche.

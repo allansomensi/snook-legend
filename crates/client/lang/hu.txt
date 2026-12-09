@@ -2803,3 +2803,15 @@ Flawless	Hibátlan
 Win a rated game in which every one of your shots, five or more, made a ball.	Nyerj meg egy pontozott játszmát, amelyben minden lökésed, legalább öt, golyót süllyesztett.
 Curveball	Csavart labda
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Süllyessz el egy saját golyót massé-val: a dákó legalább 30°-ban megemelve, oldalcsavarral.
+Two in one	Kettő egyszerre
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Süllyeszd el a 2-est a középső lyukba, és hagyd, hogy a fehér továbbgurulva belökje az 1-est a sarokba: mindkettőt egy lökéssel. Öt próbálkozás.
+Three-cushion kick	Háromfalas
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Találd el az 1-est a fehérrel három fal után, mint a karambolban. Öt próbálkozás.
+Over the top	Át felette
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	A 2-es útban van: emeld meg a dákót, ugrasd át fölötte a fehéret, és süllyeszd el az 1-est. Öt próbálkozás.
+Round the ball	A golyó körül
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Egy golyó útban van: emeld a dákót legalább 30°-ra, üss oldalcsavarral, és kanyarítsd a fehéret körülötte az 1-eshez. Öt próbálkozás.
+The hook	A horog
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	A középső lyukba, elzárt úton: egy massé (a dákó legalább 30°-ban megemelve, oldalcsavarral), amely megkerüli a golyót. Öt próbálkozás.
+The banana	A banán
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Hosszú massé a sarokba: kanyarítsd a fehéret az útban lévő golyó körül (a dákó legalább 30°-ban megemelve, oldalcsavarral). Öt próbálkozás.

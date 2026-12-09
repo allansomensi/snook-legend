@@ -2803,3 +2803,15 @@ Flawless	完美无瑕
 Win a rated game in which every one of your shots, five or more, made a ball.	赢得一局积分赛，你的每一杆（五杆或以上）都有进球。
 Curveball	弧线球
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	用扎杆打进一颗你的球：球杆抬高 30° 或以上并加侧旋。
+Two in one	一杆双进
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	把 2 号球打进中袋，让母球继续走，把 1 号球撞进角袋：一杆两颗。5 次机会。
+Three-cushion kick	三库解球
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	母球碰三次库边后再击中 1 号球，就像开伦台球。5 次机会。
+Over the top	跳球
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	2 号球挡路：抬高球杆，让母球跳过它，把 1 号球打进。5 次机会。
+Round the ball	绕过障碍球
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	有球挡路：把球杆抬高 30° 或以上，加侧旋击球，让母球绕过它打进 1 号球。5 次机会。
+The hook	钩球
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	打进中袋，路被挡住：一记扎杆（球杆抬高 30° 或以上并加侧旋），绕过障碍球。5 次机会。
+The banana	香蕉球
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	一记长距离扎杆进角袋：让母球绕过挡路的球（球杆抬高 30° 或以上并加侧旋）。5 次机会。

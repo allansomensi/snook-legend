@@ -2803,3 +2803,15 @@ Flawless	Sans faute
 Win a rated game in which every one of your shots, five or more, made a ball.	Gagnez une partie classée où chacun de vos coups, cinq ou plus, a empoché une bille.
 Curveball	Balle courbe
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Empochez une de vos billes avec un massé : la queue levée de 30° ou plus, avec de l'effet.
+Two in one	Deux d'un coup
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Empochez la 2 au milieu et laissez la blanche filer pour pousser la 1 dans le coin : les deux d'un seul coup. Cinq essais.
+Three-cushion kick	Trois bandes
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Touchez la 1 avec la blanche après trois bandes, comme au billard carambole. Cinq essais.
+Over the top	Par-dessus
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	La 2 est sur le chemin : levez la queue, faites sauter la blanche par-dessus et empochez la 1. Cinq essais.
+Round the ball	Autour de la bille
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Une bille est sur le chemin : levez la queue de 30° ou plus, frappez avec de l'effet et faites contourner la bille par la blanche pour empocher la 1. Cinq essais.
+The hook	Le crochet
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Dans la poche du milieu, le chemin bouché : un massé (la queue levée de 30° ou plus, avec de l'effet) qui contourne la bille. Cinq essais.
+The banana	La banane
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Un long massé dans le coin : faites contourner à la blanche la bille qui gêne (la queue levée de 30° ou plus, avec de l'effet). Cinq essais.

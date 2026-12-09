@@ -2803,3 +2803,15 @@ Flawless	完璧
 Win a rated game in which every one of your shots, five or more, made a ball.	自分のショットが5回以上すべてボールを沈めてレート戦に勝つ。
 Curveball	カーブボール
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	マッセで自分のボールを沈める：キューを30°以上立て、横回転をかける。
+Two in one	一打で二つ
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	2番を中央ポケットに沈め、手球をそのまま進ませて1番をコーナーに押し込む：一打で二つ。5回挑戦。
+Three-cushion kick	スリークッション
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	三つのクッションの後に手球で1番に当てる、キャロムビリヤードのように。5回挑戦。
+Over the top	ジャンプ
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	2番が邪魔：キューを立てて手球を飛び越えさせ、1番を沈める。5回挑戦。
+Round the ball	ボールを回り込む
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	ボールが邪魔：キューを30°以上立て、横回転で撞いて手球を回り込ませ、1番を沈める。5回挑戦。
+The hook	フック
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	中央ポケットへ、道はふさがれている：ボールを回り込むマッセ（キューを30°以上立て、横回転）。5回挑戦。
+The banana	バナナ
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	コーナーへの長いマッセ：邪魔なボールを手球で回り込む（キューを30°以上立て、横回転）。5回挑戦。

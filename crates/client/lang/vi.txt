@@ -2803,3 +2803,15 @@ Flawless	Hoàn hảo
 Win a rated game in which every one of your shots, five or more, made a ball.	Thắng một ván xếp hạng mà mọi cú đánh của bạn, từ năm cú trở lên, đều đưa bi vào lỗ.
 Curveball	Bóng xoáy
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Đưa một bi của bạn vào lỗ bằng cú massé: cơ nâng từ 30° trở lên, có xoáy ngang.
+Two in one	Hai trong một
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Đưa bi 2 vào lỗ giữa và để bi cái lăn tiếp đẩy bi 1 vào lỗ góc: cả hai bằng một cú. Năm lượt thử.
+Three-cushion kick	Ba băng
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Cho bi cái chạm bi 1 sau ba băng, như bida carom. Năm lượt thử.
+Over the top	Nhảy qua
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	Bi 2 chắn đường: nâng cơ, cho bi cái nhảy qua nó và đưa bi 1 vào lỗ. Năm lượt thử.
+Round the ball	Vòng qua bi
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Có bi chắn đường: nâng cơ từ 30° trở lên, đánh có xoáy ngang và cho bi cái vòng qua nó để đưa bi 1 vào lỗ. Năm lượt thử.
+The hook	Cú móc
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Vào lỗ giữa, đường bị chắn: một cú massé (cơ nâng từ 30° trở lên, có xoáy ngang) vòng qua bi. Năm lượt thử.
+The banana	Quả chuối
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Một cú massé dài vào góc: cho bi cái vòng qua bi đang chắn (cơ nâng từ 30° trở lên, có xoáy ngang). Năm lượt thử.

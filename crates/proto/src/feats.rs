@@ -75,7 +75,7 @@ pub fn detect(replay: &Replay, seat: usize) -> Result<Vec<&'static str>, String>
             }
             if let Stroke::Shot { shot, .. } = stroke
                 && !report.was_break
-                && masse(shot)
+                && is_masse(shot)
                 && !report.balls_made().is_empty()
             {
                 add("secret_masse", &mut feats);
@@ -147,9 +147,11 @@ pub fn detect(replay: &Replay, seat: usize) -> Result<Vec<&'static str>, String>
     Ok(feats)
 }
 
-/// A massé: the cue well raised, with side spin.
-fn masse(shot: &Shot) -> bool {
-    shot.elevation.to_degrees() >= MASSE_ELEVATION && shot.tip.x.abs() >= MASSE_SIDE
+/// A massé: the cue well raised, with side spin (as the cue can strike
+/// it: a shot past what it can do counts as the most it can).
+pub fn is_masse(shot: &Shot) -> bool {
+    let shot = shot.sanitized(&snook_legend_core::PhysicsParams::default());
+    shot.elevation.to_degrees() >= MASSE_ELEVATION - 1e-9 && shot.tip.x.abs() >= MASSE_SIDE
 }
 
 /// The cushions a ball was driven into (not a jaw, nor one it lay
@@ -288,8 +290,9 @@ mod tests {
         let raised = |deg: f64, side: f64| {
             Shot::new(0.0, 2.0).with_elevation(deg.to_radians()).with_tip(glam::DVec2::new(side, 0.0))
         };
-        assert!(masse(&raised(60.0, -0.8)));
-        assert!(!masse(&raised(60.0, 0.0)), "a jump");
-        assert!(!masse(&raised(10.0, 1.0)), "a swerve");
+        assert!(is_masse(&raised(60.0, -0.8)));
+        assert!(!is_masse(&raised(60.0, 0.0)), "a jump");
+        assert!(!is_masse(&raised(10.0, 1.0)), "a swerve");
+        assert!(is_masse(&raised(30.0, 0.3)) && is_masse(&raised(90.0, 2.0)), "at the limits");
     }
 }

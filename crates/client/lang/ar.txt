@@ -2803,3 +2803,15 @@ Flawless	بلا أخطاء
 Win a rated game in which every one of your shots, five or more, made a ball.	اربح مباراة مصنّفة أدخلت فيها كل ضربة من ضرباتك، خمس أو أكثر، كرة.
 Curveball	كرة منحنية
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	أدخل إحدى كراتك بضربة ماسيه: العصا مرفوعة 30° أو أكثر مع لفّ جانبي.
+Two in one	اثنتان بضربة
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	أدخل الكرة 2 في الجيب الأوسط ودع الكرة البيضاء تكمل لتدفع الكرة 1 في الزاوية: الاثنتان بضربة واحدة. خمس محاولات.
+Three-cushion kick	ثلاث حواف
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	المس الكرة 1 بالبيضاء بعد ثلاث حواف، كما في بلياردو الكاروم. خمس محاولات.
+Over the top	من فوق
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	الكرة 2 في الطريق: ارفع العصا واقفز بالبيضاء فوقها وأدخل الكرة 1. خمس محاولات.
+Round the ball	حول الكرة
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	كرة في الطريق: ارفع العصا 30° أو أكثر واضرب مع لفّ جانبي ودع البيضاء تلتف حولها لتدخل الكرة 1. خمس محاولات.
+The hook	الخطّاف
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	إلى الجيب الأوسط والطريق مسدود: ضربة ماسيه (العصا مرفوعة 30° أو أكثر مع لفّ جانبي) تلتف حول الكرة. خمس محاولات.
+The banana	الموزة
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	ضربة ماسيه طويلة إلى الزاوية: اجعل البيضاء تلتف حول الكرة التي في الطريق (العصا مرفوعة 30° أو أكثر مع لفّ جانبي). خمس محاولات.

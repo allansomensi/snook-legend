@@ -2803,3 +2803,15 @@ Flawless	Bez chyby
 Win a rated game in which every one of your shots, five or more, made a ball.	Vyhraj hodnocenou hru, ve které každý tvůj šťouch, pět nebo víc, potopil kouli.
 Curveball	Falešná koule
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Potop svou kouli massé: tágo zvednuté o 30° nebo víc, s bočním efektem.
+Two in one	Dvě najednou
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Potop 2 do prostřední díry a nech bílou dojet, aby dorazila 1 do rohu: obě jedním šťouchem. Pět pokusů.
+Three-cushion kick	Tři mantinely
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Trefi 1 bílou koulí po třech mantinelech, jako v karambolu. Pět pokusů.
+Over the top	Přes vrch
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	2 stojí v cestě: zvedni tágo, přeskoč ji bílou a potop 1. Pět pokusů.
+Round the ball	Kolem koule
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	V cestě je koule: zvedni tágo o 30° nebo víc, šťouchni s bočním efektem a zatoč bílou kolem ní, abys potopil 1. Pět pokusů.
+The hook	Hák
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Do prostřední díry, cesta zablokovaná: massé (tágo zvednuté o 30° nebo víc, s bočním efektem), které zatočí kolem koule. Pět pokusů.
+The banana	Banán
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Dlouhé massé do rohu: zatoč bílou kolem koule v cestě (tágo zvednuté o 30° nebo víc, s bočním efektem). Pět pokusů.

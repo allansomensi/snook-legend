@@ -2803,3 +2803,15 @@ Flawless	Foutloos
 Win a rated game in which every one of your shots, five or more, made a ball.	Win een ratingpartij waarin elke stoot van jou, vijf of meer, een bal potte.
 Curveball	Curvebal
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Pot een eigen bal met een massé: de keu 30° of meer omhoog, met zijeffect.
+Two in one	Twee in één
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Pot de 2 in de middenpocket en laat de speelbal doorlopen om de 1 in de hoek te tikken: beide met één stoot. Vijf pogingen.
+Three-cushion kick	Driebanden
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Raak de 1 met de speelbal na drie banden, zoals bij carambole. Vijf pogingen.
+Over the top	Eroverheen
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	De 2 ligt in de weg: hef de keu, laat de speelbal eroverheen springen en pot de 1. Vijf pogingen.
+Round the ball	Om de bal heen
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Er ligt een bal in de weg: hef de keu 30° of meer, stoot met zijeffect en laat de speelbal eromheen buigen om de 1 te potten. Vijf pogingen.
+The hook	De hoek
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	In de middenpocket, de weg versperd: een massé (de keu 30° of meer omhoog, met zijeffect) die om de bal heen buigt. Vijf pogingen.
+The banana	De banaan
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Een lange massé naar de hoek: buig de speelbal om de bal die in de weg ligt (de keu 30° of meer omhoog, met zijeffect). Vijf pogingen.

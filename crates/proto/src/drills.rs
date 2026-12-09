@@ -27,8 +27,9 @@ pub enum Goal {
     /// A different pot each try, one after another: a miss ends the
     /// session; the score is the pots made in a row.
     Streak,
-    /// Make `ball` in `pocket` with a cue ball that curves to it (a
-    /// massé): it hits `ball` first, with no cushion before and without
+    /// Make `ball` in `pocket` with a massé (see
+    /// [`crate::feats::is_masse`]): the cue ball curves round what is in
+    /// the way and hits `ball` first, with no cushion before and without
     /// jumping over a ball.
     Curve { ball: BallId, pocket: PocketId },
     /// Make `ball` in `pocket` with a cue ball that jumps over another
@@ -313,8 +314,8 @@ pub const DRILLS: &[Drill] = &[
     },
     Drill {
         code: "masse",
-        name: "Round the wall",
-        description: "Two balls block the way: raise the cue with side spin and curve the cue ball round them to pot the 1. Five tries.",
+        name: "Round the ball",
+        description: "A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.",
         tries: 5,
         stars: [1, 2, 5],
         goal: Goal::Curve { ball: ONE, pocket: PocketId::FootRight },
@@ -322,7 +323,7 @@ pub const DRILLS: &[Drill] = &[
     Drill {
         code: "masse_close",
         name: "The hook",
-        description: "A ball right in front of the cue ball: a massé that hooks at once round it and pots the 1. Five tries.",
+        description: "Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.",
         tries: 5,
         stars: [1, 2, 5],
         goal: Goal::Curve { ball: ONE, pocket: PocketId::SideLeft },
@@ -330,7 +331,7 @@ pub const DRILLS: &[Drill] = &[
     Drill {
         code: "masse_banana",
         name: "The banana",
-        description: "The 1 hides behind a row of balls: bend the cue ball in a long arc round the end of the row. Five tries.",
+        description: "A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.",
         tries: 5,
         stars: [1, 2, 5],
         goal: Goal::Curve { ball: ONE, pocket: PocketId::FootLeft },
@@ -560,44 +561,30 @@ pub fn position(d: &Drill) -> Vec<(BallId, DVec2)> {
             let cue = ball + back * 0.75;
             vec![(BallId::CUE, cue), (ONE, ball), (TWO, cue - back * 0.22), eight_far]
         }
-        ("masse", Goal::Curve { pocket, .. }) => {
-            // Straight in, a wall of two balls across the middle of the way.
-            let ball = DVec2::new(0.80, -0.32);
-            let back = (ball - aim(pocket)).normalize();
-            let cue = ball + back * 0.80;
-            let mid = (ball + cue) / 2.0;
-            let across = DVec2::new(-back.y, back.x) * (r + 1e-3);
-            vec![
-                (BallId::CUE, cue),
-                (ONE, ball),
-                (TWO, mid + across),
-                (BallId(3), mid - across),
-                eight,
-            ]
-        }
-        ("masse_close", Goal::Curve { pocket, .. }) => {
-            // Into the side, a ball a hand's width in front of the cue ball.
-            let ball = DVec2::new(0.25, 0.35);
-            let back = (ball - aim(pocket)).normalize();
-            let cue = ball + back * 0.55;
-            vec![(BallId::CUE, cue), (ONE, ball), (TWO, cue - back * 0.10), eight_far]
-        }
-        ("masse_banana", Goal::Curve { pocket, .. }) => {
-            // A row of three across the way, near the 1.
-            let ball = DVec2::new(0.70, 0.30);
-            let back = (ball - aim(pocket)).normalize();
-            let cue = ball + back * 1.0;
-            let wall = ball + back * 0.25;
-            let across = DVec2::new(-back.y, back.x) * (2.0 * r + 2e-3);
-            vec![
-                (BallId::CUE, cue),
-                (ONE, ball),
-                (TWO, wall),
-                (BallId(3), wall + across),
-                (BallId(4), wall - across),
-                eight_far,
-            ]
-        }
+        // The massés: a ball blocks the straight way to the 1 (the
+        // straight line would hit it by two to three centimetres); the
+        // cue ball, struck down with side spin, leaves at an angle and
+        // bends round it. Found by playing massés that pot the 1 and
+        // putting the ball where the straight line runs and the curve
+        // doesn't.
+        ("masse", _) => vec![
+            (BallId::CUE, DVec2::new(0.145, 0.139)),
+            (ONE, DVec2::new(0.80, -0.32)),
+            (TWO, DVec2::new(0.3727, -0.0540)),
+            eight,
+        ],
+        ("masse_close", _) => vec![
+            (BallId::CUE, DVec2::new(0.641, -0.037)),
+            (ONE, DVec2::new(0.25, 0.35)),
+            (TWO, DVec2::new(0.4736, 0.0752)),
+            eight,
+        ],
+        ("masse_banana", _) => vec![
+            (BallId::CUE, DVec2::new(-0.1615, -0.2077)),
+            (ONE, DVec2::new(0.70, 0.30)),
+            (TWO, DVec2::new(0.1764, -0.0391)),
+            eight_far,
+        ],
         (_, Goal::Streak) => streak_position(0),
         _ => vec![(BallId::CUE, DVec2::new(-0.5, 0.0)), (ONE, DVec2::new(0.5, 0.0)), eight],
     }
@@ -707,6 +694,8 @@ pub struct Path {
     /// It passed over another ball (its centre within two radii of that
     /// ball's, seen from above, without touching it): a jump.
     pub jumped: bool,
+    /// Struck as a massé (see [`crate::feats::is_masse`]).
+    pub masse: bool,
 }
 
 /// A played try: the report, the events, the table after and the cue
@@ -770,7 +759,8 @@ fn play(g: &EightBallGame, shot: &Shot) -> Option<Played> {
         .count();
     let mut after = g.clone();
     let report = after.finish_shot(snook_legend_core::PendingShot { simulation: sim, ..pending });
-    Some(Played { report, events, after, path: Path { cushions, jumped } })
+    let masse = crate::feats::is_masse(shot);
+    Some(Played { report, events, after, path: Path { cushions, jumped, masse } })
 }
 
 /// Whether a try of a single-shot drill worked.
@@ -813,6 +803,7 @@ pub fn success(
         Goal::Curve { ball, pocket } => {
             made(ball, pocket)
                 && report.first_contact == Some(ball)
+                && path.masse
                 && path.cushions == 0
                 && !path.jumped
         }
@@ -1015,9 +1006,29 @@ mod tests {
         None
     }
 
+    /// A stroke that does each drill the search of [`a_way`] can't find
+    /// (the cushions, the jump, the massés: found by a wider search).
+    fn known(code: &str) -> Option<Shot> {
+        let shot = |yaw: f64, speed: f64, side: f64, deg: f64| {
+            Shot::new(yaw, speed).with_tip(DVec2::new(side, 0.0)).with_elevation(deg.to_radians())
+        };
+        Some(match code {
+            "three_cushions" => shot(-3.4330494480676603, 3.5, 0.0, 0.0),
+            "jump" => shot(0.6064171044585898, 3.0, 0.0, 40.0),
+            "masse" => shot(-0.17140476867370347, 3.0, 1.0, 50.0),
+            "masse_close" => shot(1.7308358330656044, 2.5, -1.0, 60.0),
+            "masse_banana" => shot(0.8401969195791849, 3.0, 1.0, 40.0),
+            _ => return None,
+        })
+    }
+
     #[test]
     fn every_drill_can_be_done() {
         for d in DRILLS {
+            if let Some(shot) = known(d.code) {
+                assert_eq!(score(d.code, &[shot, shot]), Ok(2), "{}", d.code);
+                continue;
+            }
             if d.goal == Goal::Streak {
                 let strokes: Vec<Shot> = (0..d.tries)
                     .map(|k| a_way(d, k).unwrap_or_else(|| panic!("pot {k} of the streak")))
@@ -1070,6 +1081,24 @@ mod tests {
         assert_eq!(score("ten", &[away, away]), Err(Refused::BadStroke));
         // Every try of the streak is a different pot.
         assert_ne!(streak_position(0), streak_position(1));
+    }
+
+    /// The massés need a massé, the jump a jump: the same stroke with the
+    /// cue lower (or no side spin) does nothing.
+    #[test]
+    fn the_strokes_of_the_masse_and_the_jump() {
+        for code in ["masse", "masse_close", "masse_banana"] {
+            let shot = known(code).unwrap();
+            assert_eq!(score(code, &[shot]), Ok(1), "{code}");
+            assert_eq!(score(code, &[shot.with_elevation(20f64.to_radians())]), Ok(0), "{code}");
+            assert_eq!(score(code, &[shot.with_tip(DVec2::ZERO)]), Ok(0), "{code}");
+        }
+        let jump = known("jump").unwrap();
+        assert_eq!(score("jump", &[jump.with_elevation(0.0)]), Ok(0));
+        // The cushions: straight at the 1 is no kick.
+        let d = drill("three_cushions").unwrap();
+        let g = game(d);
+        assert_eq!(try_shot(d, &g, &at(&g, g.ball(ONE).xy(), 2.0)), Some(false));
     }
 
     /// Three stars only for the most there is (every try made, the whole

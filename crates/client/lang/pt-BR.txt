@@ -2803,3 +2803,15 @@ Flawless	Impecável
 Win a rated game in which every one of your shots, five or more, made a ball.	Vença uma partida valendo rating em que todas as suas tacadas, cinco ou mais, encaçaparam uma bola.
 Curveball	Efeito banana
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Encaçape uma bola sua com uma massé: o taco levantado 30° ou mais, com efeito lateral.
+Two in one	Duas de uma vez
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Encaçape a 2 na caçapa do meio e deixe a branca seguir para empurrar a 1 na caçapa do canto: as duas numa tacada só. Cinco tentativas.
+Three-cushion kick	Três tabelas
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Acerte a 1 com a branca depois de três tabelas, como no bilhar de três tabelas. Cinco tentativas.
+Over the top	Por cima
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	A 2 está no caminho: levante o taco, faça a branca pular por cima dela e encaçape a 1. Cinco tentativas.
+Round the ball	Contorne a bola
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Uma bola está no caminho: levante o taco 30° ou mais, bata com efeito lateral e faça a branca contornar a bola para encaçapar a 1. Cinco tentativas.
+The hook	O gancho
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Na caçapa do meio, com o caminho fechado: uma massé (o taco levantado 30° ou mais, com efeito lateral) que faz a curva em volta da bola. Cinco tentativas.
+The banana	A banana
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Uma massé longa para o canto: faça a branca contornar a bola que está no caminho (o taco levantado 30° ou mais, com efeito lateral). Cinco tentativas.

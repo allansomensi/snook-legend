@@ -2803,3 +2803,15 @@ Flawless	बेदाग़
 Win a rated game in which every one of your shots, five or more, made a ball.	ऐसा रेटेड गेम जीतें जिसमें आपके हर शॉट, पाँच या अधिक, ने गेंद डाली हो।
 Curveball	कर्वबॉल
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	मासे शॉट से अपनी गेंद डालें: क्यू 30° या अधिक उठा हुआ, साइड स्पिन के साथ।
+Two in one	एक में दो
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	2 को बीच की पॉकेट में डालें और क्यू बॉल को आगे जाकर 1 को कोने की पॉकेट में धकेलने दें: दोनों एक शॉट में। पाँच प्रयास।
+Three-cushion kick	तीन कुशन किक
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	तीन कुशन के बाद क्यू बॉल से 1 को मारें, जैसे कैरम बिलियर्ड्स में। पाँच प्रयास।
+Over the top	ऊपर से
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	2 रास्ते में है: क्यू उठाएँ, क्यू बॉल को उसके ऊपर से कुदाएँ और 1 डालें। पाँच प्रयास।
+Round the ball	गेंद के चारों ओर
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	एक गेंद रास्ते में है: क्यू को 30° या अधिक उठाएँ, साइड स्पिन से मारें और क्यू बॉल को उसके चारों ओर घुमाकर 1 डालें। पाँच प्रयास।
+The hook	हुक
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	बीच की पॉकेट में, रास्ता बंद: एक मासे (क्यू 30° या अधिक उठा, साइड स्पिन के साथ) जो गेंद के चारों ओर मुड़े। पाँच प्रयास।
+The banana	केला
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	कोने में एक लंबा मासे: क्यू बॉल को रास्ते की गेंद के चारों ओर मोड़ें (क्यू 30° या अधिक उठा, साइड स्पिन के साथ)। पाँच प्रयास।

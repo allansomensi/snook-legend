@@ -2803,3 +2803,15 @@ Flawless	নিখুঁত
 Win a rated game in which every one of your shots, five or more, made a ball.	এমন একটি রেটেড গেম জিতুন যেখানে আপনার প্রতিটি শট, পাঁচ বা তার বেশি, বল ফেলেছে।
 Curveball	বাঁকানো বল
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	ম্যাসে শটে নিজের একটি বল ফেলুন: কিউ ৩০° বা তার বেশি তোলা, সাইড স্পিনসহ।
+Two in one	এক শটে দুটি
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	২ নম্বরকে মাঝের পকেটে ফেলুন আর কিউ বল এগিয়ে গিয়ে ১ নম্বরকে কোণের পকেটে ঠেলে দিক: দুটোই এক শটে। পাঁচবার চেষ্টা।
+Three-cushion kick	তিন কুশন কিক
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	তিনটি কুশনের পর কিউ বল দিয়ে ১ নম্বরে মারুন, ক্যারম বিলিয়ার্ডের মতো। পাঁচবার চেষ্টা।
+Over the top	ওপর দিয়ে
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	২ নম্বর পথে আছে: কিউ তুলুন, কিউ বলকে তার ওপর দিয়ে লাফিয়ে ১ নম্বর ফেলুন। পাঁচবার চেষ্টা।
+Round the ball	বল ঘুরিয়ে
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	একটি বল পথে আছে: কিউ ৩০° বা তার বেশি তুলুন, সাইড স্পিনে মারুন আর কিউ বলকে তার চারপাশ ঘুরিয়ে ১ নম্বর ফেলুন। পাঁচবার চেষ্টা।
+The hook	হুক
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	মাঝের পকেটে, পথ বন্ধ: একটি ম্যাসে (কিউ ৩০° বা তার বেশি তোলা, সাইড স্পিনসহ) যা বলের চারপাশে বাঁক নেয়। পাঁচবার চেষ্টা।
+The banana	কলা
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	কোণে একটি লম্বা ম্যাসে: পথের বলের চারপাশে কিউ বল বাঁকিয়ে নিন (কিউ ৩০° বা তার বেশি তোলা, সাইড স্পিনসহ)। পাঁচবার চেষ্টা।

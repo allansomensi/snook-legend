@@ -2803,3 +2803,15 @@ Flawless	Άψογος
 Win a rated game in which every one of your shots, five or more, made a ball.	Κέρδισε ένα βαθμολογημένο παιχνίδι όπου κάθε χτύπημά σου, πέντε ή περισσότερα, έβαλε μπάλα.
 Curveball	Καμπύλη μπάλα
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Βάλε μια δική σου μπάλα με massé: η στέκα σηκωμένη 30° ή περισσότερο, με πλάγιο φάλτσο.
+Two in one	Δύο με μία
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Βάλε την 2 στη μεσαία τρύπα και άφησε τη λευκή να συνεχίσει και να σπρώξει την 1 στη γωνία: και τις δύο με ένα χτύπημα. Πέντε προσπάθειες.
+Three-cushion kick	Τρεις μπάντες
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Χτύπησε την 1 με τη λευκή μετά από τρεις μπάντες, όπως στο καραμπόλ. Πέντε προσπάθειες.
+Over the top	Από πάνω
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	Η 2 είναι στη μέση: σήκωσε τη στέκα, κάνε τη λευκή να πηδήξει από πάνω της και βάλε την 1. Πέντε προσπάθειες.
+Round the ball	Γύρω από την μπάλα
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Μια μπάλα είναι στη μέση: σήκωσε τη στέκα 30° ή περισσότερο, χτύπα με πλάγιο φάλτσο και κάνε τη λευκή να την παρακάμψει για να βάλεις την 1. Πέντε προσπάθειες.
+The hook	Το γάντζωμα
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Στη μεσαία τρύπα, με τον δρόμο κλειστό: ένα massé (η στέκα σηκωμένη 30° ή περισσότερο, με πλάγιο φάλτσο) που στρίβει γύρω από την μπάλα. Πέντε προσπάθειες.
+The banana	Η μπανάνα
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Ένα μακρύ massé στη γωνία: κάνε τη λευκή να στρίψει γύρω από την μπάλα που εμποδίζει (η στέκα σηκωμένη 30° ή περισσότερο, με πλάγιο φάλτσο). Πέντε προσπάθειες.

@@ -2803,3 +2803,15 @@ Flawless	Impeccabile
 Win a rated game in which every one of your shots, five or more, made a ball.	Vinci una partita classificata in cui ogni tuo tiro, cinque o più, ha imbucato una palla.
 Curveball	Palla a effetto
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Imbuca una tua palla con un massé: la stecca alzata di 30° o più, con effetto laterale.
+Two in one	Due in un colpo
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Imbuca la 2 in buca centrale e lascia correre la bianca fino a spingere la 1 in angolo: tutte e due con un tiro. Cinque tentativi.
+Three-cushion kick	Tre sponde
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Colpisci la 1 con la bianca dopo tre sponde, come nel biliardo a tre sponde. Cinque tentativi.
+Over the top	Di sopra
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	La 2 è d'intralcio: alza la stecca, fai saltare la bianca sopra di lei e imbuca la 1. Cinque tentativi.
+Round the ball	Intorno alla palla
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	Una palla è d'intralcio: alza la stecca di 30° o più, colpisci con effetto laterale e fai girare la bianca intorno a lei per imbucare la 1. Cinque tentativi.
+The hook	Il gancio
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	In buca centrale, con la strada chiusa: un massé (la stecca alzata di 30° o più, con effetto laterale) che gira intorno alla palla. Cinque tentativi.
+The banana	La banana
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Un lungo massé in angolo: fai curvare la bianca intorno alla palla che intralcia (la stecca alzata di 30° o più, con effetto laterale). Cinque tentativi.

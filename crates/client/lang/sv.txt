@@ -2803,3 +2803,15 @@ Flawless	Felfri
 Win a rated game in which every one of your shots, five or more, made a ball.	Vinn ett rankat parti där varje stöt du gjorde, fem eller fler, sänkte en boll.
 Curveball	Skruvboll
 Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Sänk en av dina bollar med en massé: kön lyft 30° eller mer, med sidoskruv.
+Two in one	Två i en
+Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.	Sänk tvåan i mitthålet och låt vita bollen rulla vidare och peta in ettan i hörnet: båda med en stöt. Fem försök.
+Three-cushion kick	Tre vallar
+Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.	Träffa ettan med vita bollen efter tre vallar, som i karambolbiljard. Fem försök.
+Over the top	Över toppen
+The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.	Tvåan är i vägen: lyft kön, låt vita bollen hoppa över den och sänk ettan. Fem försök.
+Round the ball	Runt bollen
+A ball is in the way: raise the cue 30° or more, strike with side spin and curve the cue ball round it to pot the 1. Five tries.	En boll är i vägen: lyft kön 30° eller mer, stöt med sidoskruv och böj vita bollen runt den för att sänka ettan. Fem försök.
+The hook	Kroken
+Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	I mitthålet, med vägen blockerad: en massé (kön lyft 30° eller mer, med sidoskruv) som kröker runt bollen. Fem försök.
+The banana	Bananen
+A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	En lång massé mot hörnet: böj vita bollen runt bollen i vägen (kön lyft 30° eller mer, med sidoskruv). Fem försök.

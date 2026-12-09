@@ -59,9 +59,9 @@ pub fn detect(replay: &Replay, seat: usize) -> Result<Vec<&'static str>, String>
         shots += 1;
         if report.shooter == seat {
             mine += 1;
-            let won = report.game_over.is_some_and(|o| {
-                o.winner == seat && o.reason == GameOverReason::PocketedEight
-            });
+            let won = report
+                .game_over
+                .is_some_and(|o| o.winner == seat && o.reason == GameOverReason::PocketedEight);
             if report.is_foul() || !(report.continues || won) {
                 flawless = false;
             }
@@ -288,7 +288,9 @@ mod tests {
         assert_eq!(cue_cushions(&[hit, cushion(1.5, BallId::CUE)]), 0);
         // A massé: raised and with side spin; a jump or a swerve isn't one.
         let raised = |deg: f64, side: f64| {
-            Shot::new(0.0, 2.0).with_elevation(deg.to_radians()).with_tip(glam::DVec2::new(side, 0.0))
+            Shot::new(0.0, 2.0)
+                .with_elevation(deg.to_radians())
+                .with_tip(glam::DVec2::new(side, 0.0))
         };
         assert!(is_masse(&raised(60.0, -0.8)));
         assert!(!is_masse(&raised(60.0, 0.0)), "a jump");

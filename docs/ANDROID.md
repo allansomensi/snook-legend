@@ -130,6 +130,14 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   alguém e a vez numa partida diária viram notificações do Android (um
   toque abre o jogo). A permissão (Android 13+) é pedida uma vez, quando o
   jogador entra com uma conta.
+- **No fundo, sai do servidor**: fora da tela (Início, outro app, a tela
+  apagada) o jogador aparece logo como "ausente" no salão; depois de 2
+  minutos (`ASLEEP_AFTER` em `crates/client/src/lib.rs`) o jogo fecha a
+  conexão e sai do salão, como se tivesse sido fechado, em vez de parecer
+  online enquanto o celular o mantém na lista de apps recentes. A sessão
+  fica: de volta à tela, o jogo reconecta sozinho. Durante uma partida
+  online ele não sai. Depois desses 2 minutos, não chegam mais
+  notificações até o jogo voltar à tela.
 - **Atualizações pela Play**: o jogo nunca se substitui sozinho. Quando o
   servidor recusa uma versão antiga, o botão abre a página do jogo na Play.
 - **Sem compras com dinheiro real nesta versão.** A política da Play pede

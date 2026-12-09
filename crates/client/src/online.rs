@@ -362,6 +362,12 @@ pub struct Online {
     activity_sent: (bool, bool, bool, snook_legend_proto::activity::Pastime),
     /// Nobody has touched the game for a while (set every frame).
     pub away: bool,
+    /// The game has been off the screen for a while (a phone): the
+    /// connection was closed, and opens again when it is back (see
+    /// [`Online::sleep`]).
+    asleep: bool,
+    /// Coming back from [`Online::sleep`]: no "Reconnected." for it.
+    waking: bool,
     /// What the right side of the lounge shows.
     side: Side,
     /// Today's and this week's missions.
@@ -838,6 +844,8 @@ impl Online {
             outgoing: None,
             activity_sent: (false, false, false, Default::default()),
             away: false,
+            asleep: false,
+            waking: false,
             motd: String::new(),
             token: String::new(),
             auto_resume: false,
@@ -1026,6 +1034,45 @@ impl Online {
             self.error = None;
             self.send(ClientMsg::Resume { token: self.token.clone() });
             self.stage = Stage::Authenticating;
+        }
+    }
+
+    /// The game has been off the screen for a while (a phone, in the list
+    /// of recent apps): the connection closes, so the player leaves the
+    /// lounge as if the game were closed, rather than looking online for
+    /// as long as the phone keeps it. The session stays: [`Online::wake`]
+    /// opens it again. Never during an online game, nor on a local network.
+    pub fn sleep(&mut self) {
+        if self.asleep || self.lan || !self.signed_in() || self.conn.is_none() {
+            return;
+        }
+        self.asleep = true;
+        // (Dropped, the connection says goodbye to the server.)
+        self.conn = None;
+        self.connected = false;
+        self.authed = false;
+        self.queue = None;
+        // The server drops a session's invitations and table.
+        self.forget_invitations();
+        self.drill_starts = 0;
+        if self.buying.take().is_some() {
+            self.shop_error = Some(
+                t("The connection dropped: check your coins before trying again.").to_string(),
+            );
+        }
+        // Reconnecting, but not before the game is back.
+        self.stage = Stage::Reconnecting { attempt: 0, wait: f32::INFINITY };
+    }
+
+    /// The game is back on the screen: a connection closed by
+    /// [`Online::sleep`] opens again, with the same session.
+    pub fn wake(&mut self) {
+        if !std::mem::take(&mut self.asleep) {
+            return;
+        }
+        if let Stage::Reconnecting { wait, .. } = &mut self.stage {
+            *wait = 0.0;
+            self.waking = true;
         }
     }
 
@@ -1452,9 +1499,11 @@ impl Online {
                 self.age = None;
                 if let Some(m) = current.as_mut()
                     && matches!(self.stage, Stage::Reconnecting { .. })
+                    && !self.waking
                 {
                     m.notify(t("Reconnected."), false);
                 }
+                self.waking = false;
                 self.username = player.username.clone();
                 // The profile picture: the account's, or else the one chosen
                 // here before signing in becomes the account's.
@@ -6933,5 +6982,30 @@ mod tests {
         o.handle(refused(AUTH_CODE_REQUIRED), &mut current, &mut config);
         assert_eq!(o.auth_code, None);
         assert_eq!(o.token, "saved");
+    }
+
+    /// Off the screen for a while (a phone): the connection closes and
+    /// waits, the session kept, until the game is back.
+    #[test]
+    fn asleep_off_the_screen_and_back_with_the_same_session() {
+        let mut o = Online::empty("ws://127.0.0.1:9/ws", false);
+        // Not signed in: nothing to leave.
+        o.sleep();
+        assert!(!o.asleep);
+        o.me = Some(PlayerInfo { username: "ana".into(), ..Default::default() });
+        o.token = "saved".into();
+        o.auto_resume = true;
+        o.conn = Some(Connection::open("ws://127.0.0.1:9/ws", Rules::Brazilian));
+        o.sleep();
+        assert!(o.conn.is_none());
+        assert!(matches!(o.stage, Stage::Reconnecting { wait, .. } if wait.is_infinite()));
+        assert_eq!((o.token.as_str(), o.signed_in()), ("saved", true));
+        o.wake();
+        assert!(matches!(o.stage, Stage::Reconnecting { wait, .. } if wait == 0.0));
+        assert!(o.waking && !o.asleep);
+        // Back already: waking again changes nothing.
+        o.stage = Stage::Lounge;
+        o.wake();
+        assert_eq!(o.stage, Stage::Lounge);
     }
 }

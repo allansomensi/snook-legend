@@ -24,6 +24,14 @@
   and the menu with every control. The tour goes on from one game to the
   next until it ends.
 
+### Android
+- **The game leaves the server in the background**: off the screen (home,
+  another app, the screen off) the player shows as away at once, and after
+  two minutes the game closes its connection and leaves the lounge, as if
+  it were closed, instead of looking online for as long as the phone keeps
+  it among the recent apps. Back on the screen it reconnects by itself,
+  with the same session. Never during an online game.
+
 ## 0.14.6 (protocol 27)
 
 Backspace in the chats erases one letter again, a finger calls the

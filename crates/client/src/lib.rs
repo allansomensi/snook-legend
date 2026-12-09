@@ -584,6 +584,8 @@ async fn game() {
     // Daily attempts and ranked drill sessions left while signed out:
     // (account, message), sent once that account is signed in again.
     let mut unsent_runs: Vec<(String, snook_legend_proto::ClientMsg)> = Vec::new();
+    // Since when the game has been off the screen (a phone).
+    let mut background_since: Option<std::time::Instant> = None;
     // The tournament against the computer's opponents, if one is going on.
     let mut cup = cup::Cup::load();
     // The medals of the tournaments against the computer.
@@ -750,8 +752,25 @@ async fn game() {
         }
         notifier.update();
         // Away in the lounge after ten minutes untouched (a minimised
-        // window too: nothing moves in it).
-        let away = notifier.idle() >= std::time::Duration::from_secs(10 * 60);
+        // window too: nothing moves in it), or at once on a phone with the
+        // game off the screen. Off it for a while, out of an online game,
+        // the game leaves the server until it is back (see Online::sleep).
+        let hidden = off_screen();
+        match (hidden, background_since) {
+            (false, _) => {
+                background_since = None;
+                online.wake();
+            }
+            (true, None) => background_since = Some(std::time::Instant::now()),
+            (true, Some(since)) => {
+                if since.elapsed() >= ASLEEP_AFTER
+                    && !current.as_ref().is_some_and(|m| m.is_online())
+                {
+                    online.sleep();
+                }
+            }
+        }
+        let away = hidden || notifier.idle() >= std::time::Duration::from_secs(10 * 60);
         online.away = away;
         if let Some(l) = lan.as_mut() {
             l.net.away = away;
@@ -2937,6 +2956,23 @@ fn send_run(
     }
     unsent.push((account, msg));
     online.toast(i18n::t("Your strokes will be sent when you're back online."), false);
+}
+
+/// How long the game is off the screen (a phone, in the recent apps)
+/// before it leaves the server: a quick look at another app keeps it.
+const ASLEEP_AFTER: std::time::Duration = std::time::Duration::from_secs(2 * 60);
+
+/// The game isn't on the screen: a phone's app in the background (home,
+/// another app, the screen off). A computer's window always counts as on it.
+fn off_screen() -> bool {
+    #[cfg(target_os = "android")]
+    {
+        !crate::android::in_foreground()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        false
+    }
 }
 
 /// The tour's final, played for the reward: dealt by the server.

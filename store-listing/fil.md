@@ -45,7 +45,7 @@ Nasa 27 wika, kabilang ang Filipino, Ingles, Portuges, Espanyol, Pranses, Aleman
 - Labinlimang kalabang computer na may personalidad, na nagkukuwento tungkol sa laro
 - Ang Tour: talunin ang labinlima para makakuha ng eksklusibong cue
 - Daily challenge na may ranking para sa araw na iyon
-- 24 na drill na may hanggang tatlong bituin bawat isa
+- 30 na drill na may hanggang tatlong bituin bawat isa
 - Level ng account, mga achievement, estante ng tropeo at 64 na profile picture
 - Mga cue, tela, mesa at may-temang hall na nakukuha sa paglalaro
 - Score panel na may mga bola ng bawat manlalaro ayon sa pagkakasunod ng pagpasok

@@ -20,7 +20,7 @@ PROTI POČÍTAČI
 Patnáct soupeřů s vlastním stylem a osobností: Leo se teprve učí, Viktor je šampion, Tito při každém šťouchu vsadí všechno na jednu kartu a Yuri nikdy nemine. Během hry partii komentují (dá se to vypnout). Poraz všech patnáct v Turné a získej exkluzivní tágo, zahraj si proti nim turnaj (vyřazovací pro šestnáct hráčů nebo arénu na body) nebo se utkej s „duchem“ přítele, který hraje jeho stylem.
 
 KAŽDÝ DEN NĚCO NOVÉHO
-Denní výzva dá všem stejnou pozici, s pořadím za daný den. 24 cvičení, každé až se třemi hvězdami, měří, jak potápíš, jak zvládáš falš a hru od mantinelu. Každá hra přináší zkušenosti pro úroveň tvého účtu.
+Denní výzva dá všem stejnou pozici, s pořadím za daný den. 30 cvičení, každé až se třemi hvězdami, měří, jak potápíš, jak zvládáš falš a hru od mantinelu. Každá hra přináší zkušenosti pro úroveň tvého účtu.
 
 TVŮJ STYL
 Tága, sukna, křídy, sady koulí, tematické stoly a sály, to vše získáš za mince vyhrané hraním, bez lootboxů. Tvá tága získávají kroužky a intarzie, jak s nimi vyhráváš.

@@ -20,7 +20,7 @@ Vào sảnh, trò chuyện, mời ai đó hoặc dùng "Chơi ngay" để tìm �
 Mười lăm đối thủ với phong cách và cá tính riêng, từ Leo, người vẫn đang tập chơi, đến Viktor, nhà vô địch, qua Tito, người dồn hết vào mỗi cú đánh, và Yuri, người không bao giờ đánh trượt. Họ bình luận về ván đấu trong lúc chơi (bạn có thể tắt). Đánh bại cả mười lăm người trong Hành trình để nhận một cây cơ độc quyền, chơi giải đấu với họ (loại trực tiếp mười sáu người hoặc đấu trường tính điểm), hoặc thách đấu "bóng ma" của một người bạn, chơi đúng theo phong cách của bạn ấy.
 
 MỖI NGÀY MỘT ĐIỀU MỚI
-Thử thách hằng ngày đưa cho mọi người cùng một thế bi, với bảng xếp hạng trong ngày. 24 bài tập, mỗi bài tối đa ba sao, đo khả năng ăn bi, đánh xoáy và đánh băng của bạn. Mỗi ván đều mang lại kinh nghiệm cho cấp tài khoản của bạn.
+Thử thách hằng ngày đưa cho mọi người cùng một thế bi, với bảng xếp hạng trong ngày. 30 bài tập, mỗi bài tối đa ba sao, đo khả năng ăn bi, đánh xoáy và đánh băng của bạn. Mỗi ván đều mang lại kinh nghiệm cho cấp tài khoản của bạn.
 
 PHONG CÁCH CỦA BẠN
 Cơ, nỉ, phấn, bộ bi, bàn và phòng chơi theo chủ đề, tất cả đều đổi bằng số xu bạn thắng được khi chơi, không có hộp quà ngẫu nhiên. Cơ của bạn có thêm vòng và họa tiết khảm khi bạn thắng bằng chúng.

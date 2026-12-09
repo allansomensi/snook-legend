@@ -45,7 +45,7 @@ W 27 językach, w tym w polskim, angielskim, portugalskim, hiszpańskim, francus
 - Piętnastu komputerowych przeciwników z charakterem, którzy komentują partię
 - Trasa: pokonaj wszystkich piętnastu i zdobądź ekskluzywny kij
 - Wyzwanie dnia z rankingiem dnia
-- 24 ćwiczenia, każde z maksymalnie trzema gwiazdkami
+- 30 ćwiczeń, każde z maksymalnie trzema gwiazdkami
 - Poziom konta, osiągnięcia, półka z trofeami i 64 zdjęcia profilowe
 - Kije, sukna, stoły i tematyczne sale zdobywane w grze
 - Tablica wyników z bilami każdego gracza w kolejności, w jakiej wpadły

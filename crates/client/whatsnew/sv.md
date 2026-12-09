@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.7
+
+### Sex nya övningar
+Hoppa med vita bollen över en boll, böj runt en annan med en massé, spela tre vallar, sänk två bollar med en stöt: nu 30 övningar. Tre stjärnor bara för en perfekt omgång, och Perfektionist ger nörden 🤓.
+
+### Hemligheter och namn
+Fyra nya hemliga prestationer, var och en med sin reaktion. Varje reaktion visar sitt namn, de första partierna lär ut mer av kontrollerna, och på mobilen lämnar spelet loungen i bakgrunden.
+
 ## 0.14.6
 
 ### Smidigare chattar

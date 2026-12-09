@@ -20,7 +20,7 @@ AGAINST THE COMPUTER
 Fifteen opponents with a style and personality of their own, from Leo, who is still learning, to Viktor, the champion, by way of Tito, who bets everything on every shot, and Yuri, who never misses. They talk about the game as they play (you can turn that off). Beat all fifteen on the Tour to earn an exclusive cue, play a tournament against them (a knockout of sixteen or an arena on points), or take on a friend's "ghost", which plays in their style.
 
 SOMETHING NEW EVERY DAY
-The daily challenge gives everyone the same position, with a ranking for the day. 24 drills, with up to three stars each, measure your potting, your spin and your banks. Every game earns experience for your account level.
+The daily challenge gives everyone the same position, with a ranking for the day. 30 drills, with up to three stars each, measure your potting, your spin and your banks. Every game earns experience for your account level.
 
 YOUR STYLE
 Cues, cloths, chalk, ball sets, themed tables and halls, all earned with the coins you win by playing, and no loot boxes. Your cues earn rings and inlays as you win with them.

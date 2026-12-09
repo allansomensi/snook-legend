@@ -45,7 +45,7 @@ Ve 27 jazycích, mimo jiné v češtině, angličtině, portugalštině, španě
 - Patnáct počítačových soupeřů s osobností, kteří hru komentují
 - Turné: poraz všech patnáct a získej exkluzivní tágo
 - Denní výzva s pořadím za daný den
-- 24 cvičení, každé až se třemi hvězdami
+- 30 cvičení, každé až se třemi hvězdami
 - Úroveň účtu, úspěchy, police s trofejemi a 64 profilových obrázků
 - Tága, sukna, stoly a tematické sály získané hraním
 - Ukazatel skóre s koulemi každého hráče v pořadí, v jakém padly

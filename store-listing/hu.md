@@ -45,7 +45,7 @@ Játssz a brazil szabályok szerint, ahogy a kocsmákban és a biliárdtermekben
 - Tizenöt személyiséggel bíró gépi ellenfél, akik kommentálják a játszmát
 - A Körverseny: győzd le mind a tizenötöt, és szerezz egy exkluzív dákót
 - Napi kihívás a nap ranglistájával
-- 24 gyakorlat, mindegyik legfeljebb három csillaggal
+- 30 gyakorlat, mindegyik legfeljebb három csillaggal
 - Fiókszint, teljesítmények, trófeapolc és 64 profilkép
 - Játékkal megszerzett dákók, posztók, asztalok és tematikus termek
 - Eredményjelző minden játékos golyóival, abban a sorrendben, ahogy bementek

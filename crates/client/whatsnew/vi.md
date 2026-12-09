@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.7
+
+### Sáu bài tập mới
+Cho bi cái nhảy qua một bi, vòng qua bi khác bằng cú massé, đánh ba băng, đưa hai bi vào lỗ trong một cú: giờ có 30 bài tập. Ba sao chỉ dành cho lượt hoàn hảo, và Người cầu toàn tặng mặt mọt sách 🤓.
+
+### Bí mật và tên gọi
+Bốn thành tích bí mật mới, mỗi cái có biểu cảm riêng. Mỗi biểu cảm hiện tên của nó, những ván đầu dạy thêm cách điều khiển, và trên điện thoại trò chơi rời sảnh khi chạy nền.
+
 ## 0.14.6
 
 ### Trò chuyện mượt hơn

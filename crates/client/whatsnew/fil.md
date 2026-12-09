@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.7
+
+### Anim na bagong drill
+Patalunin ang cue ball sa ibabaw ng bola, ikurba paikot sa isa pa gamit ang massé, tatlong cushion, dalawang bola sa isang tira: 30 drill na ngayon. Tatlong bituin para lang sa perpektong session, at ang Perpeksiyonista ay may dalang nerd 🤓.
+
+### Mga sikreto at pangalan
+Apat na bagong sikretong achievement, bawat isa may sariling reaksyon. Bawat reaksyon ay nagpapakita ng pangalan nito, mas maraming kontrol ang itinuturo ng unang mga laro, at sa telepono umaalis ang laro sa lounge kapag nasa background.
+
 ## 0.14.6
 
 ### Mas maayos na chat

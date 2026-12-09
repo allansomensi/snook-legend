@@ -45,7 +45,7 @@ Dalam 27 bahasa, termasuk Indonesia, Inggris, Portugis, Spanyol, Prancis, Jerman
 - Lima belas lawan komputer berkepribadian yang mengomentari permainan
 - Tur: kalahkan kelima belasnya untuk mendapatkan stik eksklusif
 - Tantangan harian dengan peringkat hari itu
-- 24 latihan, masing-masing dengan hingga tiga bintang
+- 30 latihan, masing-masing dengan hingga tiga bintang
 - Level akun, pencapaian, rak trofi, dan 64 foto profil
 - Stik, kain, meja, dan ruangan bertema yang didapat dengan bermain
 - Papan skor dengan bola tiap pemain sesuai urutan masuknya

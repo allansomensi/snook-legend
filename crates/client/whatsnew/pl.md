@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.7
+
+### Sześć nowych treningów
+Przeskocz białą nad bilą, okrąż inną massé, zagraj od trzech band, wbij dwie bile jednym uderzeniem: teraz 30 treningów. Trzy gwiazdki tylko za idealną sesję, a Perfekcjonista daje nerda 🤓.
+
+### Sekrety i nazwy
+Cztery nowe sekretne osiągnięcia, każde z własną reakcją. Każda reakcja pokazuje swoją nazwę, pierwsze partie uczą więcej sterowania, a na telefonie gra opuszcza salon w tle.
+
 ## 0.14.6
 
 ### Płynniejsze czaty

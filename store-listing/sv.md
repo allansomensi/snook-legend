@@ -45,7 +45,7 @@ På 27 språk, bland annat svenska, engelska, portugisiska, spanska, franska, ty
 - Femton datormotståndare med personlighet, som kommenterar partiet
 - Turnén: slå alla femton och vinn en exklusiv kö
 - Dagens utmaning med en topplista för dagen
-- 24 övningar med upp till tre stjärnor vardera
+- 30 övningar med upp till tre stjärnor vardera
 - Kontonivå, prestationer, en troféhylla och 64 profilbilder
 - Köer, dukar, bord och temahallar som du förtjänar genom att spela
 - En resultattavla med varje spelares bollar i den ordning de sänktes

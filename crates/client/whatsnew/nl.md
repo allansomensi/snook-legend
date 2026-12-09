@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.7
+
+### Zes nieuwe oefeningen
+Spring met de speelbal over een bal, buig om een andere heen met een massé, speel drie banden, pot twee ballen in één stoot: nu 30 oefeningen. Drie sterren alleen voor een perfecte sessie, en Perfectionist geeft de nerd 🤓.
+
+### Geheimen en namen
+Vier nieuwe geheime prestaties, elk met een eigen reactie. Elke reactie toont haar naam, de eerste partijen leren meer van de besturing, en op de telefoon verlaat het spel de lounge op de achtergrond.
+
 ## 0.14.6
 
 ### Soepelere chats

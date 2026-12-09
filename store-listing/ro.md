@@ -45,7 +45,7 @@ Joacă după regulile braziliene, cele din baruri și săli de biliard, cu bile 
 - Cincisprezece adversari controlați de computer, cu personalitate, care comentează partida
 - Circuitul: învinge-i pe toți cei cincisprezece și câștigă un tac exclusiv
 - Provocarea zilei, cu un clasament al zilei
-- 24 de exerciții, fiecare cu până la trei stele
+- 30 de exerciții, fiecare cu până la trei stele
 - Nivelul contului, realizări, un raft de trofee și 64 de poze de profil
 - Tacuri, postavuri, mese și săli tematice obținute jucând
 - Un tabel de scor cu bilele fiecărui jucător în ordinea în care au intrat

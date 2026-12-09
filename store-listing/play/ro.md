@@ -20,7 +20,7 @@ CONTRA COMPUTERULUI
 Cincisprezece adversari cu stil și personalitate proprii, de la Leo, care încă învață, la Viktor, campionul, trecând prin Tito, care mizează totul pe fiecare lovitură, și Yuri, care nu ratează niciodată. Comentează partida în timp ce joacă (poți dezactiva asta). Învinge-i pe toți cei cincisprezece în Circuit ca să câștigi un tac exclusiv, joacă un turneu împotriva lor (eliminatoriu cu șaisprezece jucători sau arenă pe puncte) sau provoacă „fantoma” unui prieten, care joacă în stilul lui.
 
 CEVA NOU ÎN FIECARE ZI
-Provocarea zilei le dă tuturor aceeași poziție, cu un clasament al zilei. Cele 24 de exerciții, cu până la trei stele fiecare, îți măsoară precizia la băgat bile, efectele și loviturile din manta. Fiecare partidă aduce experiență pentru nivelul contului tău.
+Provocarea zilei le dă tuturor aceeași poziție, cu un clasament al zilei. Cele 30 de exerciții, cu până la trei stele fiecare, îți măsoară precizia la băgat bile, efectele și loviturile din manta. Fiecare partidă aduce experiență pentru nivelul contului tău.
 
 STILUL TĂU
 Tacuri, postavuri, cretă, seturi de bile, mese și săli tematice, toate obținute cu monedele câștigate jucând, fără loot box-uri. Tacurile tale primesc inele și incrustații pe măsură ce câștigi cu ele.

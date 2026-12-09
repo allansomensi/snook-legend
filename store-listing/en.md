@@ -45,7 +45,7 @@ In 27 languages, including English, Portuguese, Spanish, French, German, Italian
 - Fifteen computer opponents with personality, who talk about the game
 - The Tour: beat all fifteen to earn an exclusive cue
 - A daily challenge with a ranking for the day
-- 24 drills with up to three stars each
+- 30 drills with up to three stars each
 - Account level, achievements, a trophy shelf and 64 profile pictures
 - Cues, cloths, tables and themed halls earned by playing
 - A score panel with each player's balls in the order they went down

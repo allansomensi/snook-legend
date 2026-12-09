@@ -20,7 +20,7 @@ LAWAN KOMPUTER
 Lima belas lawan dengan gaya dan kepribadian masing-masing, dari Leo yang masih belajar sampai Viktor sang juara, ditambah Tito yang mempertaruhkan segalanya di setiap pukulan dan Yuri yang tidak pernah meleset. Mereka mengomentari permainan sambil bermain (bisa dimatikan). Kalahkan kelima belasnya di Tur untuk mendapatkan stik eksklusif, mainkan turnamen melawan mereka (sistem gugur enam belas pemain atau arena poin), atau tantang "hantu" temanmu, yang bermain dengan gayanya.
 
 HAL BARU SETIAP HARI
-Tantangan harian memberi semua orang posisi yang sama, dengan peringkat hari itu. 24 latihan, masing-masing dengan hingga tiga bintang, mengukur kemampuanmu memasukkan bola, memberi efek, dan memukul pantulan. Setiap game memberi XP untuk level akunmu.
+Tantangan harian memberi semua orang posisi yang sama, dengan peringkat hari itu. 30 latihan, masing-masing dengan hingga tiga bintang, mengukur kemampuanmu memasukkan bola, memberi efek, dan memukul pantulan. Setiap game memberi XP untuk level akunmu.
 
 GAYAMU
 Stik, kain, kapur, set bola, meja dan ruangan bertema, semuanya didapat dengan koin yang kamu menangkan saat bermain, tanpa loot box. Stikmu mendapat cincin dan tatahan seiring kemenanganmu dengannya.

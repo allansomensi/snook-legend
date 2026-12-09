@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.7
+
+### Six new drills
+Jump the cue ball over a ball, bend it round one with a massé, go three cushions, pot two balls with one shot: 30 drills now. Three stars take a perfect session, and Perfectionist brings the nerd 🤓.
+
+### Secrets and names
+Four new secret achievements, each with its reaction. Every reaction shows its name, the first games teach more of the controls, and on phones the game leaves the lounge when it's in the background.
+
 ## 0.14.6
 
 ### Smoother chats

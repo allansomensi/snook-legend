@@ -20,7 +20,7 @@ TEGEN DE COMPUTER
 Vijftien tegenstanders met een eigen stijl en persoonlijkheid, van Leo, die het nog aan het leren is, tot Viktor, de kampioen, met daartussen Tito, die bij elke stoot alles op het spel zet, en Yuri, die nooit mist. Ze becommentariëren de partij terwijl ze spelen (dat kun je uitzetten). Versla ze alle vijftien in de Tour en verdien een exclusieve keu, speel een toernooi tegen ze (knock-out met zestien of een arena op punten) of daag de 'geest' van een vriend uit, die in diens stijl speelt.
 
 ELKE DAG IETS NIEUWS
-De dagelijkse uitdaging geeft iedereen dezelfde positie, met een ranglijst van de dag. 24 oefeningen met elk tot drie sterren meten je potten, je effect en je bandstoten. Elke partij levert ervaring op voor het niveau van je account.
+De dagelijkse uitdaging geeft iedereen dezelfde positie, met een ranglijst van de dag. 30 oefeningen met elk tot drie sterren meten je potten, je effect en je bandstoten. Elke partij levert ervaring op voor het niveau van je account.
 
 JOUW STIJL
 Keus, lakens, krijt, ballensets, thematafels en -zalen, allemaal verdiend met de munten die je wint door te spelen, zonder lootboxen. Je keus krijgen ringen en inlegwerk naarmate je ermee wint.

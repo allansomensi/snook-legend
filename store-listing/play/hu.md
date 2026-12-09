@@ -20,7 +20,7 @@ A GÉP ELLEN
 Tizenöt ellenfél saját stílussal és személyiséggel: Leo még tanul, Viktor a bajnok, Tito minden lökésnél mindent egy lapra tesz fel, Yuri pedig sosem hibáz. Játék közben kommentálják a játszmát (ez kikapcsolható). Győzd le mind a tizenötöt a Körversenyen, és szerezz egy exkluzív dákót, játssz ellenük versenyt (tizenhat fős kieséses vagy pontozásos aréna), vagy mérkőzz meg egy barátod „szellemével”, amely az ő stílusában játszik.
 
 MINDEN NAP VALAMI ÚJ
-A napi kihívás mindenkinek ugyanazt az állást adja, a nap ranglistájával. A 24 gyakorlat, mindegyik legfeljebb három csillaggal, méri, hogyan rakod el a golyókat, hogyan bánsz a csavarral és a falszél-lökésekkel. Minden játszma tapasztalatot ad a fiókod szintjéhez.
+A napi kihívás mindenkinek ugyanazt az állást adja, a nap ranglistájával. A 30 gyakorlat, mindegyik legfeljebb három csillaggal, méri, hogyan rakod el a golyókat, hogyan bánsz a csavarral és a falszél-lökésekkel. Minden játszma tapasztalatot ad a fiókod szintjéhez.
 
 A TE STÍLUSOD
 Dákók, posztók, kréták, golyókészletek, tematikus asztalok és termek, mindet a játékkal nyert érmékből szerzed meg, lootboxok nélkül. A dákóid gyűrűket és berakásokat kapnak, ahogy nyersz velük.

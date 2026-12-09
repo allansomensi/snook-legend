@@ -197,6 +197,19 @@
   </keywords>
 
   <releases>
+    <release version="0.14.7" date="2026-12-09" type="stable">
+      <description>
+        <ul>
+          <li><em>Six new drills.</em> Jump the cue ball over a ball, bend it round one with a massé, go three cushions, pot two balls with one shot: 30 drills now. Three stars take a perfect session, and Perfectionist brings the nerd 🤓.</li>
+          <li xml:lang="pt_BR"><em>Seis treinos novos.</em> Pule uma bola com a branca, contorne outra com massé, faça três tabelas, encaçape duas bolas de uma vez: agora são 30 treinos. Três estrelas só com a sessão perfeita, e a Perfeccionista dá o nerd 🤓.</li>
+          <li xml:lang="es"><em>Seis entrenamientos nuevos.</em> Salta una bola con la blanca, rodea otra con un massé, haz tres bandas, mete dos bolas de un tiro: ahora son 30 entrenamientos. Tres estrellas solo con la sesión perfecta, y Perfeccionista da el nerd 🤓.</li>
+          <li><em>Secrets and names.</em> Four new secret achievements, each with its reaction. Every reaction shows its name, the first games teach more of the controls, and on phones the game leaves the lounge when it's in the background.</li>
+          <li xml:lang="pt_BR"><em>Segredos e nomes.</em> Quatro conquistas secretas novas, cada uma com sua reação. Toda reação mostra o nome, as primeiras partidas ensinam mais dos controles, e no celular o jogo sai do salão quando fica em segundo plano.</li>
+          <li xml:lang="es"><em>Secretos y nombres.</em> Cuatro logros secretos nuevos, cada uno con su reacción. Cada reacción muestra su nombre, las primeras partidas enseñan más controles y en el móvil el juego sale del salón cuando queda en segundo plano.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.7</url>
+    </release>
     <release version="0.14.6" date="2026-12-05" type="stable">
       <description>
         <ul>
@@ -210,7 +223,7 @@
       </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.6</url>
     </release>
-    <release version="0.14.5" date="2026-12-05" type="stable">
+    <release version="0.14.5" date="2026-12-04" type="stable">
       <description>
         <ul>
           <li><em>A chat that stays.</em> The lounge chat no longer empties when the server is updated: it shows the last 200 messages, with their times. And when a player becomes VIP, the whole lounge hears about it.</li>
@@ -288,7 +301,7 @@
       </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.0</url>
     </release>
-    <release version="0.13.1" date="2026-11-28" type="stable">
+    <release version="0.13.1" date="2026-12-09" type="stable">
       <description>
         <ul>
           <li><em>The reactions you know.</em> Reactions are drawn as before again: 0.13.0's new faces are gone.</li>
@@ -301,7 +314,7 @@
       </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.13.1</url>
     </release>
-    <release version="0.13.0" date="2026-11-28" type="stable">
+    <release version="0.13.0" date="2026-12-09" type="stable">
       <description>
         <ul>
           <li><em>A real fire when you win.</em> The winning flames are a real fire now: tongues of flame, embers and smoke. Sparks, fireworks and hearts burst bigger too.</li>
@@ -323,119 +336,100 @@
       </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.13.0</url>
     </release>
-    <release version="0.12.4" date="2026-11-27" type="stable">
-      <description>
-        <ul>
-          <li><em>Messages like your favourite app.</em> Chats in bubbles, with the time of each message, the day between them and ticks: sent, delivered, and two gold ones once read. See who is online and when they are typing, and send emoji.</li>
-          <li xml:lang="pt_BR"><em>Mensagens como no seu app favorito.</em> Conversas em balões, com o horário de cada mensagem, o dia entre elas e os tiques: enviada, entregue e dois dourados quando lida. Veja quem está online e quando está digitando, e mande emoji.</li>
-          <li xml:lang="es"><em>Mensajes como en tu app favorita.</em> Conversaciones en burbujas, con la hora de cada mensaje, el día entre ellos y los checks: enviado, entregado y, con dos dorados, leído. Mira quién está en línea y cuándo está escribiendo, y envía emojis.</li>
-          <li><em>A new inbox.</em> Messages and notifications side by side, a search over your conversations, and achievements with their medal: “See it in your profile” takes you right to it.</li>
-          <li xml:lang="pt_BR"><em>Uma caixa de entrada nova.</em> Mensagens e notificações lado a lado, busca nas conversas e conquistas com a sua medalha: “Ver no seu perfil” leva direto a ela.</li>
-          <li xml:lang="es"><em>Un buzón nuevo.</em> Mensajes y notificaciones lado a lado, búsqueda en tus conversaciones y logros con su medalla: “Ver en tu perfil” te lleva directamente a él.</li>
-          <li><em>Play with a controller.</em> Xbox, PlayStation and Switch Pro controllers work at the table and in every menu. Settings → Controls shows what each button does.</li>
-          <li xml:lang="pt_BR"><em>Jogue com controle.</em> Controles de Xbox, PlayStation e Switch Pro funcionam na mesa e em todos os menus. Configurações → Controles mostra o que cada botão faz.</li>
-          <li xml:lang="es"><em>Juega con mando.</em> Los mandos de Xbox, PlayStation y Switch Pro funcionan en la mesa y en todos los menús. Ajustes → Controles muestra qué hace cada botón.</li>
-          <li><em>The shot clock at a glance.</em> A bar and the seconds left under your picture, red and beating in the last ten.</li>
-          <li xml:lang="pt_BR"><em>O tempo da jogada num relance.</em> Uma barra e os segundos que faltam sob a sua foto, em vermelho e pulsando nos últimos dez.</li>
-          <li xml:lang="es"><em>El tiempo por tacada de un vistazo.</em> Una barra y los segundos que quedan bajo tu foto, en rojo y latiendo en los diez últimos.</li>
-          <li><em>A safer account, a tidier shop.</em> Deleting your account takes a window of its own and a button held down; the auctions and the supporters are pages of the shop.</li>
-          <li xml:lang="pt_BR"><em>Conta mais segura, loja mais arrumada.</em> Excluir a conta agora tem uma janela própria e um botão que se segura; os leilões e os apoiadores viraram páginas da loja.</li>
-          <li xml:lang="es"><em>Cuenta más segura, tienda más ordenada.</em> Eliminar tu cuenta tiene ahora su propia ventana y un botón que hay que mantener pulsado; las subastas y los mecenas son páginas de la tienda.</li>
-        </ul>
-      </description>
+    <release version="0.12.4" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.4</url>
     </release>
-    <release version="0.12.3" date="2026-11-27" type="stable">
+    <release version="0.12.3" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.3</url>
     </release>
-    <release version="0.12.2" date="2026-11-26" type="stable">
+    <release version="0.12.2" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.2</url>
     </release>
-    <release version="0.12.1" date="2026-11-26" type="stable">
+    <release version="0.12.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.1</url>
     </release>
-    <release version="0.12.0" date="2026-11-25" type="stable">
+    <release version="0.12.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.12.0</url>
     </release>
-    <release version="0.11.2" date="2026-11-24" type="stable">
+    <release version="0.11.2" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.2</url>
     </release>
-    <release version="0.11.1" date="2026-11-24" type="stable">
+    <release version="0.11.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.1</url>
     </release>
-    <release version="0.11.0" date="2026-11-23" type="stable">
+    <release version="0.11.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.11.0</url>
     </release>
-    <release version="0.10.3" date="2026-11-23" type="stable">
+    <release version="0.10.3" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.10.3</url>
     </release>
-    <release version="0.10.2" date="2026-11-22" type="stable">
+    <release version="0.10.2" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.10.2</url>
     </release>
-    <release version="0.10.1" date="2026-11-22" type="stable">
+    <release version="0.10.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.10.1</url>
     </release>
-    <release version="0.10.0" date="2026-11-22" type="stable">
+    <release version="0.10.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.10.0</url>
     </release>
-    <release version="0.9.1" date="2026-11-22" type="stable">
+    <release version="0.9.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.9.1</url>
     </release>
-    <release version="0.9.0" date="2026-11-21" type="stable">
+    <release version="0.9.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.9.0</url>
     </release>
-    <release version="0.8.3" date="2026-11-21" type="stable">
+    <release version="0.8.3" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.8.3</url>
     </release>
-    <release version="0.8.2" date="2026-11-21" type="stable">
+    <release version="0.8.2" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.8.2</url>
     </release>
-    <release version="0.8.1" date="2026-11-20" type="stable">
+    <release version="0.8.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.8.1</url>
     </release>
-    <release version="0.8.0" date="2026-11-19" type="stable">
+    <release version="0.8.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.8.0</url>
     </release>
-    <release version="0.7.4" date="2026-11-19" type="stable">
+    <release version="0.7.4" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.7.4</url>
     </release>
-    <release version="0.7.3" date="2026-11-19" type="stable">
+    <release version="0.7.3" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.7.3</url>
     </release>
-    <release version="0.7.2" date="2026-11-18" type="stable">
+    <release version="0.7.2" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.7.2</url>
     </release>
-    <release version="0.7.1" date="2026-11-18" type="stable">
+    <release version="0.7.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.7.1</url>
     </release>
-    <release version="0.7.0" date="2026-11-18" type="stable">
+    <release version="0.7.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.7.0</url>
     </release>
-    <release version="0.6.2" date="2026-11-18" type="stable">
+    <release version="0.6.2" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.6.2</url>
     </release>
-    <release version="0.6.1" date="2026-11-18" type="stable">
+    <release version="0.6.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.6.1</url>
     </release>
-    <release version="0.6.0" date="2026-11-17" type="stable">
+    <release version="0.6.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.6.0</url>
     </release>
-    <release version="0.5.1" date="2026-11-17" type="stable">
+    <release version="0.5.1" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.5.1</url>
     </release>
-    <release version="0.5.0" date="2026-11-17" type="stable">
+    <release version="0.5.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.5.0</url>
     </release>
-    <release version="0.4.0" date="2026-11-17" type="stable">
+    <release version="0.4.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.4.0</url>
     </release>
-    <release version="0.3.0" date="2026-11-16" type="stable">
+    <release version="0.3.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.3.0</url>
     </release>
-    <release version="0.2.0" date="2026-11-16" type="stable">
+    <release version="0.2.0" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.2.0</url>
     </release>
-    <release version="0.1.4" date="2026-11-13" type="stable">
+    <release version="0.1.4" date="2026-12-09" type="stable">
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.1.4</url>
     </release>
   </releases>

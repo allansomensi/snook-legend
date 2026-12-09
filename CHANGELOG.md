@@ -1,6 +1,15 @@
 # Changelog
 
-## Not released yet
+## 0.14.7 (protocol 27)
+
+Six new drills (a jump, three massés, three cushions, two balls with one
+shot), 30 in all, three stars only for a perfect session, and
+Perfectionist with the nerd 🤓 for whoever has them all. Four new secret
+achievements, a name for every reaction, a fuller tour in the first
+games, the Android game leaving the server in the background, and the
+staff portal on its own address. The same protocol (27); migration 0042
+(the challenge ratings of the drills whose three stars now need a perfect
+session).
 
 ### Drills
 - **Three stars only for a perfect session**: five of five (ten of ten,

@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.7
+
+### Seis entrenamientos nuevos
+Salta una bola con la blanca, rodea otra con un massé, haz tres bandas, mete dos bolas de un tiro: ahora son 30 entrenamientos. Tres estrellas solo con la sesión perfecta, y Perfeccionista da el nerd 🤓.
+
+### Secretos y nombres
+Cuatro logros secretos nuevos, cada uno con su reacción. Cada reacción muestra su nombre, las primeras partidas enseñan más controles y en el móvil el juego sale del salón cuando queda en segundo plano.
+
 ## 0.14.6
 
 ### Chats más fluidos

@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.7
+
+### Hat új gyakorlat
+Ugraszd át a fehéret egy golyón, kerülj meg egy másikat massé-val, játssz három falat, süllyessz két golyót egy lökéssel: most már 30 gyakorlat. Három csillag csak hibátlan körért jár, a Maximalista pedig a stréber 🤓 reakciót adja.
+
+### Titkok és nevek
+Négy új titkos teljesítmény, mindegyik saját reakcióval. Minden reakció mutatja a nevét, az első játszmák több irányítást tanítanak, telefonon pedig a játék háttérben kilép a társalgóból.
+
 ## 0.14.6
 
 ### Gördülékenyebb chatek

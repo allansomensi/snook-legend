@@ -23,7 +23,7 @@ CONTRA O COMPUTADOR
 Quinze adversários com estilo e personalidade próprios, do Leo, que ainda está aprendendo, ao Viktor, o campeão, passando pelo Tito, que aposta tudo em cada tacada, e pelo Yuri, que nunca erra. Eles comentam a partida enquanto jogam (dá para desligar). Vença os quinze no Circuito e ganhe um taco exclusivo, dispute um torneio contra eles (mata-mata de dezesseis ou arena por pontos) ou desafie o "fantasma" de um amigo, que joga no estilo dele.
 
 TODO DIA TEM ALGO NOVO
-O desafio diário traz a mesma posição para todos, com ranking do dia. Os 24 treinos, com até três estrelas cada, medem sua caçapa, seu efeito e suas tabelas. Cada partida dá experiência para o nível da sua conta.
+O desafio diário traz a mesma posição para todos, com ranking do dia. Os 30 treinos, com até três estrelas cada, medem sua caçapa, seu efeito e suas tabelas. Cada partida dá experiência para o nível da sua conta.
 
 SEU ESTILO
 Tacos, panos, giz, jogos de bolas, mesas e salões temáticos, tudo conquistado com as moedas que você ganha jogando, sem caixas de recompensa (loot boxes). Seus tacos ganham anéis e incrustações conforme você vence com eles.

@@ -20,7 +20,7 @@ Z KOMPUTEREM
 Piętnastu przeciwników z własnym stylem i osobowością: Leo dopiero się uczy, Viktor jest mistrzem, Tito w każdym uderzeniu stawia wszystko na jedną kartę, a Yuri nigdy nie pudłuje. W trakcie gry komentują partię (można to wyłączyć). Pokonaj wszystkich piętnastu na Trasie, by zdobyć ekskluzywny kij, zagraj z nimi turniej (pucharowy na szesnastu graczy albo arenę na punkty) lub zmierz się z „duchem” znajomego, który gra w jego stylu.
 
 COŚ NOWEGO KAŻDEGO DNIA
-Wyzwanie dnia daje wszystkim tę samą pozycję, z rankingiem dnia. 24 ćwiczenia, każde z maksymalnie trzema gwiazdkami, sprawdzają twoje wbijanie, rotację i grę od bandy. Każda partia daje doświadczenie do poziomu twojego konta.
+Wyzwanie dnia daje wszystkim tę samą pozycję, z rankingiem dnia. 30 ćwiczeń, każde z maksymalnie trzema gwiazdkami, sprawdza twoje wbijanie, rotację i grę od bandy. Każda partia daje doświadczenie do poziomu twojego konta.
 
 TWÓJ STYL
 Kije, sukna, kreda, zestawy bil, tematyczne stoły i sale, wszystko zdobywane za monety wygrane w grze, bez lootboxów. Twoje kije zyskują pierścienie i intarsje, gdy z nimi wygrywasz.

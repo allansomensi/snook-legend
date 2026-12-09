@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.7
+
+### Six nouveaux exercices
+Faites sauter la blanche par-dessus une bille, contournez-en une avec un massé, jouez trois bandes, empochez deux billes d'un coup : 30 exercices désormais. Trois étoiles pour une session parfaite, et Perfectionniste offre le nerd 🤓.
+
+### Secrets et noms
+Quatre nouveaux succès secrets, chacun avec sa réaction. Chaque réaction affiche son nom, les premières parties apprennent plus de commandes, et sur téléphone le jeu quitte le salon en arrière-plan.
+
 ## 0.14.6
 
 ### Des chats plus fluides

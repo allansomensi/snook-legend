@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.7
+
+### Sechs neue Übungen
+Spring mit dem Spielball über eine Kugel, zieh ihn mit einem Massé um eine herum, spiel drei Banden, versenke zwei Kugeln mit einem Stoß: jetzt 30 Übungen. Drei Sterne gibt es für eine perfekte Runde, und Perfektionist bringt den Nerd 🤓.
+
+### Geheimnisse und Namen
+Vier neue geheime Erfolge, jeder mit seiner Reaktion. Jede Reaktion zeigt ihren Namen, die ersten Spiele zeigen mehr von der Steuerung, und auf dem Handy verlässt das Spiel im Hintergrund die Lounge.
+
 ## 0.14.6
 
 ### Flüssigere Chats

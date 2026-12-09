@@ -45,7 +45,7 @@ In 27 Sprachen, darunter Deutsch, Englisch, Portugiesisch, Spanisch, Französisc
 - Fünfzehn Computergegner mit Persönlichkeit, die die Partie kommentieren
 - Die Tour: Schlag alle fünfzehn und hol dir ein exklusives Queue
 - Eine Tages-Challenge mit Rangliste für den Tag
-- 24 Übungen mit je bis zu drei Sternen
+- 30 Übungen mit je bis zu drei Sternen
 - Konto-Level, Erfolge, ein Trophäenregal und 64 Profilbilder
 - Queues, Tücher, Tische und Themenhallen, beim Spielen verdient
 - Eine Anzeigetafel mit den Kugeln jedes Spielers in der Reihenfolge, in der sie gefallen sind

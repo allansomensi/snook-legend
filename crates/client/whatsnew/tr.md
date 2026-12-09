@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.7
+
+### Altı yeni antrenman
+Beyazı bir topun üstünden zıplat, masse ile bir başkasının etrafından dolan, üç bant oyna, tek vuruşta iki top sok: artık 30 antrenman var. Üç yıldız yalnızca kusursuz bir seansla, Mükemmeliyetçi ise inek 🤓 tepkisini veriyor.
+
+### Sırlar ve isimler
+Her biri kendi tepkisiyle dört yeni gizli başarım. Her tepki adını gösteriyor, ilk oyunlar kontrolleri daha çok öğretiyor ve telefonda oyun arka plandayken salondan çıkıyor.
+
 ## 0.14.6
 
 ### Daha akıcı sohbetler

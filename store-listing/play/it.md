@@ -20,7 +20,7 @@ CONTRO IL COMPUTER
 Quindici avversari con uno stile e una personalità tutti loro, da Leo, che sta ancora imparando, a Viktor, il campione, passando per Tito, che punta tutto su ogni tiro, e Yuri, che non sbaglia mai. Commentano la partita mentre giocano (puoi disattivarlo). Battili tutti e quindici nel Circuito per ottenere una stecca esclusiva, gioca un torneo contro di loro (eliminazione diretta a sedici o arena a punti) o sfida il "fantasma" di un amico, che gioca con il suo stile.
 
 OGNI GIORNO QUALCOSA DI NUOVO
-La sfida del giorno dà a tutti la stessa posizione, con una classifica del giorno. I 24 esercizi, con fino a tre stelle ciascuno, misurano le tue imbucate, i tuoi effetti e le tue sponde. Ogni partita dà esperienza per il livello del tuo account.
+La sfida del giorno dà a tutti la stessa posizione, con una classifica del giorno. I 30 esercizi, con fino a tre stelle ciascuno, misurano le tue imbucate, i tuoi effetti e le tue sponde. Ogni partita dà esperienza per il livello del tuo account.
 
 IL TUO STILE
 Stecche, panni, gessi, set di palle, tavoli e ambienti a tema, tutto ottenuto con le monete che vinci giocando, senza loot box. Le tue stecche si arricchiscono di anelli e intarsi man mano che vinci con loro.

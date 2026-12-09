@@ -45,7 +45,7 @@ En 27 langues, dont le français, l'anglais, le portugais, l'espagnol, l'alleman
 - Quinze adversaires informatiques pleins de personnalité, qui commentent la partie
 - Le Circuit : battez-les tous les quinze pour gagner une queue exclusive
 - Un défi du jour avec un classement du jour
-- 24 exercices avec jusqu'à trois étoiles chacun
+- 30 exercices avec jusqu'à trois étoiles chacun
 - Niveau de compte, succès, vitrine de trophées et 64 photos de profil
 - Queues, tapis, tables et salles thématiques gagnés en jouant
 - Un tableau des scores avec les billes de chaque joueur dans l'ordre où elles sont tombées

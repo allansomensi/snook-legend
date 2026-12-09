@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.14.7
+
+### Seis treinos novos
+Pule uma bola com a branca, contorne outra com massé, faça três tabelas, encaçape duas bolas de uma vez: agora são 30 treinos. Três estrelas só com a sessão perfeita, e a Perfeccionista dá o nerd 🤓.
+
+### Segredos e nomes
+Quatro conquistas secretas novas, cada uma com sua reação. Toda reação mostra o nome, as primeiras partidas ensinam mais dos controles, e no celular o jogo sai do salão quando fica em segundo plano.
+
 ## 0.14.6
 
 ### Chats mais suaves

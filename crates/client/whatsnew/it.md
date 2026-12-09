@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.7
+
+### Sei nuovi allenamenti
+Fai saltare la bianca sopra una palla, aggirane un'altra con un massé, gioca tre sponde, imbuca due palle con un tiro: ora sono 30 allenamenti. Tre stelle solo con una sessione perfetta, e Perfezionista porta il nerd 🤓.
+
+### Segreti e nomi
+Quattro nuovi obiettivi segreti, ognuno con la sua reazione. Ogni reazione mostra il suo nome, le prime partite insegnano più comandi e sul telefono il gioco lascia la sala quando è in background.
+
 ## 0.14.6
 
 ### Chat più fluide

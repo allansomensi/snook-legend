@@ -20,7 +20,7 @@ MOT DATORN
 Femton motståndare med egen stil och personlighet, från Leo, som fortfarande lär sig, till Viktor, mästaren, via Tito, som satsar allt på varje stöt, och Yuri, som aldrig missar. De kommenterar partiet medan de spelar (det går att stänga av). Slå alla femton på Turnén för att vinna en exklusiv kö, spela en turnering mot dem (utslagning med sexton eller arena på poäng) eller utmana en väns ”spöke”, som spelar i hens stil.
 
 NÅGOT NYTT VARJE DAG
-Dagens utmaning ger alla samma position, med en topplista för dagen. 24 övningar med upp till tre stjärnor var mäter hur du sänker bollar, din skruv och dina dubbléer. Varje parti ger erfarenhet till ditt kontos nivå.
+Dagens utmaning ger alla samma position, med en topplista för dagen. 30 övningar med upp till tre stjärnor var mäter hur du sänker bollar, din skruv och dina dubbléer. Varje parti ger erfarenhet till ditt kontos nivå.
 
 DIN STIL
 Köer, dukar, krita, bollset, temabord och temahallar, allt förtjänat med mynten du vinner genom att spela, utan lootlådor. Dina köer får ringar och inläggningar allteftersom du vinner med dem.

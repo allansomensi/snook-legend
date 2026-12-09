@@ -45,7 +45,7 @@ Türkçe, İngilizce, Portekizce, İspanyolca, Fransızca, Almanca, İtalyanca, 
 - Oyunu yorumlayan, kişilik sahibi on beş bilgisayar rakibi
 - Turne: on beşini de yen ve özel bir isteka kazan
 - O güne ait sıralamasıyla günün mücadelesi
-- Her biri üç yıldıza kadar 24 alıştırma
+- Her biri üç yıldıza kadar 30 alıştırma
 - Hesap seviyesi, başarımlar, kupa rafı ve 64 profil resmi
 - Oynayarak kazanılan istekalar, çuhalar, masalar ve temalı salonlar
 - Her oyuncunun toplarını cebe giriş sırasıyla gösteren skor paneli

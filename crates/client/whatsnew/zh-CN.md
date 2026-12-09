@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.7
+
+### 六个新训练
+让母球跳过一颗球，用扎杆绕过另一颗，打三库，一杆进两球：现在共有 30 个训练。三星只给完美的一轮，“完美主义者”送你书呆子 🤓。
+
+### 秘密与名字
+四个新的隐藏成就，每个都有自己的表情。每个表情都会显示名字，最初几局会教更多操作，手机上游戏转入后台时会离开大厅。
+
 ## 0.14.6
 
 ### 更顺畅的聊天

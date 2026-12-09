@@ -127,3 +127,12 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   ligas); e o teste no Android em destaque no computador também (uma linha
   sob os botões de download, uma seção com o jogo num celular, "Android" no
   menu, e uma pergunta no FAQ).
+
+### 2026-12-09
+
+- Versão 0.14.7: seis treinos novos (um salto, três massés, um de três
+  tabelas, duas bolas numa tacada), 30 ao todo, e a Perfeccionista dá o
+  emoji 🤓; quatro conquistas secretas novas e um nome para cada reação. Os
+  textos das lojas (`store-listing/` e `store-listing/play/`, 27 línguas)
+  passaram de 24 para 30 treinos; a Microsoft Store recebe pelo workflow, a
+  Play o dono copia à mão.

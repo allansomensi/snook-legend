@@ -45,7 +45,7 @@ In 27 lingue, tra cui italiano, inglese, portoghese, spagnolo, francese, tedesco
 - Quindici avversari al computer con personalità, che commentano la partita
 - Il Circuito: battili tutti e quindici per ottenere una stecca esclusiva
 - Una sfida del giorno con la classifica del giorno
-- 24 esercizi con un massimo di tre stelle ciascuno
+- 30 esercizi con un massimo di tre stelle ciascuno
 - Livello dell'account, obiettivi, una bacheca di trofei e 64 immagini del profilo
 - Stecche, panni, tavoli e ambienti a tema ottenuti giocando
 - Un segnapunti con le palle di ogni giocatore nell'ordine in cui sono andate in buca

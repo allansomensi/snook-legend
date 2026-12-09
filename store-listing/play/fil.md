@@ -20,7 +20,7 @@ LABAN SA COMPUTER
 Labinlimang kalaban na may sariling istilo at personalidad, mula kay Leo, na nag-aaral pa lang, hanggang kay Viktor, ang kampeon, kasama sina Tito, na itinataya ang lahat sa bawat tira, at Yuri, na hindi kailanman sumasablay. Nagkukuwento sila tungkol sa laro habang naglalaro (puwedeng i-off). Talunin ang labinlima sa Tour para makakuha ng eksklusibong cue, maglaro ng torneo laban sa kanila (knockout ng labing-anim o arena na may puntos), o harapin ang "ghost" ng isang kaibigan, na naglalaro sa istilo niya.
 
 MAY BAGO ARAW-ARAW
-Iisang posisyon ang ibinibigay ng daily challenge sa lahat, may ranking para sa araw na iyon. Sinusukat ng 24 na drill, na may hanggang tatlong bituin bawat isa, ang pagpapasok mo, ang spin mo at ang mga bank mo. Bawat laro ay may experience para sa level ng account mo.
+Iisang posisyon ang ibinibigay ng daily challenge sa lahat, may ranking para sa araw na iyon. Sinusukat ng 30 na drill, na may hanggang tatlong bituin bawat isa, ang pagpapasok mo, ang spin mo at ang mga bank mo. Bawat laro ay may experience para sa level ng account mo.
 
 ANG ISTILO MO
 Mga cue, tela, chalk, ball set, may-temang mesa at hall, lahat nakukuha gamit ang coins na napapanalunan mo sa paglalaro, at walang loot box. Nagkakaroon ng mga ring at inlay ang mga cue mo habang nananalo ka gamit ang mga ito.

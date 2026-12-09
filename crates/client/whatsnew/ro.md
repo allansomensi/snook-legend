@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.7
+
+### Șase antrenamente noi
+Sari cu bila albă peste o bilă, ocolește alta cu un massé, joacă trei mantinele, bagă două bile dintr-o lovitură: acum sunt 30 de antrenamente. Trei stele doar pentru o sesiune perfectă, iar Perfecționist aduce tocilarul 🤓.
+
+### Secrete și nume
+Patru realizări secrete noi, fiecare cu reacția ei. Fiecare reacție își arată numele, primele jocuri te învață mai multe comenzi, iar pe telefon jocul iese din salon când e în fundal.
+
 ## 0.14.6
 
 ### Chaturi mai fluide

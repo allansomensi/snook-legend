@@ -20,7 +20,7 @@ GEGEN DEN COMPUTER
 Fünfzehn Gegner mit eigenem Stil und eigener Persönlichkeit, von Leo, der noch lernt, bis zu Viktor, dem Champion, über Tito, der bei jedem Stoß alles riskiert, und Yuri, der nie verschießt. Beim Spielen kommentieren sie die Partie (lässt sich abschalten). Schlag alle fünfzehn auf der Tour und hol dir ein exklusives Queue, spiel ein Turnier gegen sie (K.-o.-System mit sechzehn oder Arena nach Punkten) oder tritt gegen den „Geist“ eines Freundes an, der in dessen Stil spielt.
 
 JEDEN TAG ETWAS NEUES
-Die Tages-Challenge stellt allen dieselbe Position, mit einer Rangliste für den Tag. 24 Übungen mit je bis zu drei Sternen messen, wie sicher du versenkst, wie du mit Effet umgehst und wie du über die Bande spielst. Jede Partie bringt Erfahrung für dein Konto-Level.
+Die Tages-Challenge stellt allen dieselbe Position, mit einer Rangliste für den Tag. 30 Übungen mit je bis zu drei Sternen messen, wie sicher du versenkst, wie du mit Effet umgehst und wie du über die Bande spielst. Jede Partie bringt Erfahrung für dein Konto-Level.
 
 DEIN STIL
 Queues, Tücher, Kreide, Kugelsätze, Thementische und Themenhallen, alles verdient mit den Münzen, die du beim Spielen gewinnst, und ohne Lootboxen. Deine Queues bekommen Ringe und Intarsien, je mehr du mit ihnen gewinnst.

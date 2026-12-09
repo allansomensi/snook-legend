@@ -20,7 +20,7 @@ CONTRE L'ORDINATEUR
 Quinze adversaires au style et à la personnalité bien à eux, de Leo, qui apprend encore, à Viktor, le champion, en passant par Tito, qui mise tout sur chaque coup, et Yuri, qui ne rate jamais. Ils commentent la partie en jouant (vous pouvez le désactiver). Battez-les tous les quinze sur le Circuit pour gagner une queue exclusive, disputez un tournoi contre eux (élimination directe à seize ou arène aux points) ou défiez le « fantôme » d'un ami, qui joue dans son style.
 
 DU NOUVEAU CHAQUE JOUR
-Le défi du jour propose la même position à tout le monde, avec un classement du jour. Les 24 exercices, notés jusqu'à trois étoiles, mesurent vos empochages, vos effets et vos bandes. Chaque partie rapporte de l'expérience pour le niveau de votre compte.
+Le défi du jour propose la même position à tout le monde, avec un classement du jour. Les 30 exercices, notés jusqu'à trois étoiles, mesurent vos empochages, vos effets et vos bandes. Chaque partie rapporte de l'expérience pour le niveau de votre compte.
 
 VOTRE STYLE
 Queues, tapis, craies, jeux de billes, tables et salles thématiques, le tout obtenu avec les pièces gagnées en jouant, sans loot boxes. Vos queues se parent de bagues et d'incrustations au fil de vos victoires avec elles.

@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.7
+
+### Šest nových tréninků
+Přeskoč bílou kouli přes jinou, obejdi další massé, zahraj přes tři mantinely, potop dvě koule jedním šťouchem: teď 30 tréninků. Tři hvězdy jen za dokonalé kolo a Perfekcionista přináší šprta 🤓.
+
+### Tajemství a jména
+Čtyři nové tajné úspěchy, každý s vlastní reakcí. Každá reakce ukazuje své jméno, první hry učí víc ovládání a na telefonu hra v pozadí opouští salonek.
+
 ## 0.14.6
 
 ### Plynulejší chaty

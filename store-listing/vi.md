@@ -45,7 +45,7 @@ Có 27 ngôn ngữ, trong đó có tiếng Việt, tiếng Anh, tiếng Bồ Đ�
 - Mười lăm đối thủ máy có cá tính, biết bình luận về ván đấu
 - Hành trình: đánh bại cả mười lăm người để nhận cây cơ độc quyền
 - Thử thách hằng ngày với bảng xếp hạng trong ngày
-- 24 bài tập, mỗi bài tối đa ba sao
+- 30 bài tập, mỗi bài tối đa ba sao
 - Cấp tài khoản, thành tích, kệ cúp và 64 ảnh đại diện
 - Cơ, nỉ, bàn và phòng chơi theo chủ đề, có được khi chơi
 - Bảng điểm hiện bi của từng người chơi theo thứ tự vào lỗ

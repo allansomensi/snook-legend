@@ -45,7 +45,7 @@ En 27 idiomas, entre ellos español, inglés, portugués, francés, alemán, ita
 - Quince rivales de computadora con personalidad, que comentan la partida
 - El Circuito: vence a los quince y gana un taco exclusivo
 - Desafío diario con clasificación del día
-- 24 ejercicios con hasta tres estrellas cada uno
+- 30 ejercicios con hasta tres estrellas cada uno
 - Nivel de cuenta, logros, vitrina de trofeos y 64 fotos de perfil
 - Tacos, paños, mesas y salas temáticas ganados jugando
 - Un marcador con las bolas de cada jugador en el orden en que entraron

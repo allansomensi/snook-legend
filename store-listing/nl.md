@@ -45,7 +45,7 @@ In 27 talen, waaronder Nederlands, Engels, Portugees, Spaans, Frans, Duits, Ital
 - Vijftien computertegenstanders met persoonlijkheid, die de partij becommentariëren
 - De Tour: versla ze alle vijftien en verdien een exclusieve keu
 - Een dagelijkse uitdaging met een ranglijst van de dag
-- 24 oefeningen met elk tot drie sterren
+- 30 oefeningen met elk tot drie sterren
 - Accountniveau, prestaties, een trofeeënkast en 64 profielfoto's
 - Keus, lakens, tafels en themazalen verdiend door te spelen
 - Een scorebord met de ballen van elke speler in de volgorde waarin ze vielen

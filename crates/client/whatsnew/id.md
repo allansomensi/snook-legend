@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.7
+
+### Enam latihan baru
+Lompatkan bola putih melewati bola, kitari bola lain dengan massé, mainkan tiga bantalan, masukkan dua bola dalam satu pukulan: kini ada 30 latihan. Tiga bintang hanya untuk sesi sempurna, dan Perfeksionis memberi si kutu buku 🤓.
+
+### Rahasia dan nama
+Empat pencapaian rahasia baru, masing-masing dengan reaksinya. Setiap reaksi menampilkan namanya, permainan pertama mengajarkan lebih banyak kontrol, dan di ponsel game keluar dari lounge saat berjalan di latar belakang.
+
 ## 0.14.6
 
 ### Obrolan lebih mulus

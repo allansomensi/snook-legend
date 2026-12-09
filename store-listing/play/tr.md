@@ -20,7 +20,7 @@ BİLGİSAYARA KARŞI
 Kendine özgü tarzı ve kişiliği olan on beş rakip: Leo daha öğreniyor, Viktor şampiyon, Tito her vuruşta her şeyi riske atıyor, Yuri ise asla ıskalamıyor. Oynarken oyunu yorumluyorlar (bunu kapatabilirsin). Turne'de on beşini de yenip özel bir isteka kazan, onlara karşı bir turnuva oyna (on altı kişilik eleme ya da puanlı arena) veya bir arkadaşının, onun tarzında oynayan “hayaleti”yle karşılaş.
 
 HER GÜN YENİ BİR ŞEY
-Günün mücadelesi herkese aynı pozisyonu verir ve o güne ait bir sıralaması vardır. Her biri en fazla üç yıldızlı 24 alıştırma top sokma, falso ve bant becerini ölçer. Her oyun, hesap seviyen için deneyim kazandırır.
+Günün mücadelesi herkese aynı pozisyonu verir ve o güne ait bir sıralaması vardır. Her biri en fazla üç yıldızlı 30 alıştırma top sokma, falso ve bant becerini ölçer. Her oyun, hesap seviyen için deneyim kazandırır.
 
 SENİN TARZIN
 İstekalar, çuhalar, tebeşirler, top setleri, temalı masalar ve salonlar; hepsi oynayarak kazandığın jetonlarla elde edilir ve ganimet kutusu yoktur. İstekaların, onlarla kazandıkça halkalar ve kakmalarla süslenir.

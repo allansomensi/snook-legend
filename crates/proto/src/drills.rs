@@ -544,8 +544,8 @@ pub fn position(d: &Drill) -> Vec<(BallId, DVec2)> {
             // The 2 at the side pocket, the 1 in the jaws of the corner
             // beyond it: a cut sends the cue ball on along the cushion.
             vec![
-                (BallId::CUE, DVec2::new(-0.40, -0.10)),
-                (ONE, DVec2::new(1.06, -0.47)),
+                (BallId::CUE, DVec2::new(-0.30, -0.20)),
+                (ONE, DVec2::new(1.06, -0.50)),
                 (TWO, DVec2::new(0.0, -0.50)),
                 eight,
             ]
@@ -1013,6 +1013,9 @@ mod tests {
             Shot::new(yaw, speed).with_tip(DVec2::new(side, 0.0)).with_elevation(deg.to_radians())
         };
         Some(match code {
+            "two_in_one" => {
+                Shot::new(-0.7725068409380899, 2.5).with_tip(DVec2::new(0.5, 0.4))
+            }
             "three_cushions" => shot(-3.4330494480676603, 3.5, 0.0, 0.0),
             "jump" => shot(0.6064171044585898, 3.0, 0.0, 40.0),
             "masse" => shot(-0.17140476867370347, 3.0, 1.0, 50.0),

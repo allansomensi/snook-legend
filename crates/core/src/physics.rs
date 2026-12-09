@@ -306,6 +306,11 @@ impl Simulation {
         self.time
     }
 
+    /// The physics it runs with.
+    pub fn params(&self) -> &PhysicsParams {
+        &self.params
+    }
+
     pub fn events(&self) -> &[Event] {
         &self.events
     }

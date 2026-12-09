@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	লেভেল বাড়া�
 {name} is now VIP!	{name} এখন VIP!
 The shot	শট
 Pocket	পকেট
+Applause	হাততালি
+Wow	বাহ
+Handshake	করমর্দন
+Thinking	চিন্তামগ্ন
+Phew	উফ
+Heart	হৃদয়
+Cool	কুল
+Tears of joy	আনন্দাশ্রু
+Ice cold	বরফ শীতল
+Eight ball	৮ নম্বর বল
+Bullseye	লক্ষ্যভেদ
+Muscle	পেশি
+Trophy	ট্রফি
+Pumpkin	কুমড়ো
+Christmas tree	ক্রিসমাস ট্রি
+Wave	হাত নাড়া
+Playful	দুষ্টু
+Grin	চওড়া হাসি
+Lightning	বিদ্যুৎ
+Broom	ঝাড়ু
+Brick wall	ইটের দেয়াল
+Brain	মস্তিষ্ক
+Eagle	ঈগল
+Skull	খুলি
+Gold medal	স্বর্ণপদক
+Shining star	উজ্জ্বল তারা
+Robot	রোবট
+Birthday cake	জন্মদিনের কেক
+Goat	ছাগল
+Lion	সিংহ
+Unicorn	ইউনিকর্ন
+Bear	ভালুক
+Wolf	নেকড়ে
+Skull and crossbones	খুলি ও হাড়
+Sports medal	খেলার পদক
+Chess pawn	দাবার বোড়ে
+Hourglass	বালিঘড়ি
+Theatre masks	নাটকের মুখোশ
+Corn	ভুট্টা
+Owl	পেঁচা
+Ninja	নিনজা
+Zombie	জম্বি
+Rainbow	রংধনু
+Comet	ধূমকেতু
+Snail	শামুক
+Boxing glove	বক্সিং গ্লাভস
+Magic wand	জাদুর কাঠি
+Storm	ঝড়
+Boomerang	বুমেরাং
+Kangaroo	ক্যাঙারু
+Swan	রাজহাঁস
+Cyclone	ঘূর্ণিঝড়
+Starstruck	মুগ্ধ
+Gem	রত্ন
+Rocket	রকেট
+Party	পার্টি
+Hundred points	একশো পয়েন্ট
+Sparkles	ঝিকিমিকি
+Dizzy	মাথা ঘোরা
+Off the cushions	কুশন ছুঁয়ে
+Win a rated game by sinking the 8-ball off two cushions or more.	দুই বা তার বেশি কুশন ছুঁইয়ে ৮ নম্বর বল ফেলে একটি রেটেড গেম জিতুন।
+Kick for the win	জয়ের কিক
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	কিউ বল ৮-এর আগে কুশন ছুঁয়ে ৮ নম্বর বল ফেলে রেটেড গেম জিতুন।
+Flawless	নিখুঁত
+Win a rated game in which every one of your shots, five or more, made a ball.	এমন একটি রেটেড গেম জিতুন যেখানে আপনার প্রতিটি শট, পাঁচ বা তার বেশি, বল ফেলেছে।
+Curveball	বাঁকানো বল
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	ম্যাসে শটে নিজের একটি বল ফেলুন: কিউ ৩০° বা তার বেশি তোলা, সাইড স্পিনসহ।

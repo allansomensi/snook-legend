@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Gioca per salire di livello: ogn
 {name} is now VIP!	{name} ora è VIP!
 The shot	Il tiro
 Pocket	Buca
+Applause	Applausi
+Wow	Wow
+Handshake	Stretta di mano
+Thinking	Pensieroso
+Phew	Uff
+Heart	Cuore
+Cool	Figo
+Tears of joy	Lacrime di gioia
+Ice cold	Gelato
+Eight ball	Palla 8
+Bullseye	Centro perfetto
+Muscle	Muscoli
+Trophy	Trofeo
+Pumpkin	Zucca
+Christmas tree	Albero di Natale
+Wave	Saluto
+Playful	Giocoso
+Grin	Sorrisone
+Lightning	Fulmine
+Broom	Scopa
+Brick wall	Muro di mattoni
+Brain	Cervello
+Eagle	Aquila
+Skull	Teschio
+Gold medal	Medaglia d'oro
+Shining star	Stella splendente
+Robot	Robot
+Birthday cake	Torta di compleanno
+Goat	Capra
+Lion	Leone
+Unicorn	Unicorno
+Bear	Orso
+Wolf	Lupo
+Skull and crossbones	Teschio e ossa
+Sports medal	Medaglia sportiva
+Chess pawn	Pedone degli scacchi
+Hourglass	Clessidra
+Theatre masks	Maschere teatrali
+Corn	Mais
+Owl	Gufo
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Arcobaleno
+Comet	Cometa
+Snail	Lumaca
+Boxing glove	Guantone da boxe
+Magic wand	Bacchetta magica
+Storm	Temporale
+Boomerang	Boomerang
+Kangaroo	Canguro
+Swan	Cigno
+Cyclone	Ciclone
+Starstruck	Abbagliato
+Gem	Gemma
+Rocket	Razzo
+Party	Festa
+Hundred points	Cento punti
+Sparkles	Scintille
+Dizzy	Stordito
+Off the cushions	Di sponda
+Win a rated game by sinking the 8-ball off two cushions or more.	Vinci una partita classificata imbucando la 8 dopo due sponde o più.
+Kick for the win	Calcio della vittoria
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Vinci una partita classificata imbucando la 8 con la bianca che tocca una sponda prima della 8.
+Flawless	Impeccabile
+Win a rated game in which every one of your shots, five or more, made a ball.	Vinci una partita classificata in cui ogni tuo tiro, cinque o più, ha imbucato una palla.
+Curveball	Palla a effetto
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Imbuca una tua palla con un massé: la stecca alzata di 30° o più, con effetto laterale.

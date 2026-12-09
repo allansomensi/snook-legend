@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Graj, aby zdobywać poziomy: ka�
 {name} is now VIP!	{name} jest teraz VIP!
 The shot	Uderzenie
 Pocket	Łuza
+Applause	Brawa
+Wow	Wow
+Handshake	Uścisk dłoni
+Thinking	Zamyślony
+Phew	Uff
+Heart	Serce
+Cool	Wyluzowany
+Tears of joy	Łzy radości
+Ice cold	Lodowaty
+Eight ball	Bila 8
+Bullseye	W dziesiątkę
+Muscle	Mięśnie
+Trophy	Puchar
+Pumpkin	Dynia
+Christmas tree	Choinka
+Wave	Machanie
+Playful	Figlarny
+Grin	Uśmiech
+Lightning	Błyskawica
+Broom	Miotła
+Brick wall	Mur z cegieł
+Brain	Mózg
+Eagle	Orzeł
+Skull	Czaszka
+Gold medal	Złoty medal
+Shining star	Lśniąca gwiazda
+Robot	Robot
+Birthday cake	Tort urodzinowy
+Goat	Koza
+Lion	Lew
+Unicorn	Jednorożec
+Bear	Niedźwiedź
+Wolf	Wilk
+Skull and crossbones	Czaszka i piszczele
+Sports medal	Medal sportowy
+Chess pawn	Pionek szachowy
+Hourglass	Klepsydra
+Theatre masks	Maski teatralne
+Corn	Kukurydza
+Owl	Sowa
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Tęcza
+Comet	Kometa
+Snail	Ślimak
+Boxing glove	Rękawica bokserska
+Magic wand	Magiczna różdżka
+Storm	Burza
+Boomerang	Bumerang
+Kangaroo	Kangur
+Swan	Łabędź
+Cyclone	Cyklon
+Starstruck	Zachwycony
+Gem	Klejnot
+Rocket	Rakieta
+Party	Impreza
+Hundred points	Sto punktów
+Sparkles	Iskierki
+Dizzy	Oszołomiony
+Off the cushions	Od band
+Win a rated game by sinking the 8-ball off two cushions or more.	Wygraj partię rankingową, wbijając bilę 8 od dwóch band lub więcej.
+Kick for the win	Kopnięcie na zwycięstwo
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Wygraj partię rankingową, wbijając bilę 8 białą, która przed nią odbije się od bandy.
+Flawless	Bezbłędnie
+Win a rated game in which every one of your shots, five or more, made a ball.	Wygraj partię rankingową, w której każde twoje uderzenie, pięć lub więcej, wbiło bilę.
+Curveball	Podkręcona
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Wbij swoją bilę massé: kij uniesiony o 30° lub więcej, z bocznym podkręceniem.

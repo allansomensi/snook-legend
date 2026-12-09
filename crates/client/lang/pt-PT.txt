@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Joga para subir de nível: cada 
 {name} is now VIP!	{name} agora é VIP!
 The shot	A tacada
 Pocket	Buraco
+Applause	Aplausos
+Wow	Uau
+Handshake	Aperto de mão
+Thinking	Pensativo
+Phew	Ufa
+Heart	Coração
+Cool	Fixe
+Tears of joy	Lágrimas de alegria
+Ice cold	Gelado
+Eight ball	Bola 8
+Bullseye	Na mouche
+Muscle	Músculo
+Trophy	Troféu
+Pumpkin	Abóbora
+Christmas tree	Árvore de Natal
+Wave	Aceno
+Playful	Brincalhão
+Grin	Sorriso rasgado
+Lightning	Relâmpago
+Broom	Vassoura
+Brick wall	Muro de tijolos
+Brain	Cérebro
+Eagle	Águia
+Skull	Caveira
+Gold medal	Medalha de ouro
+Shining star	Estrela brilhante
+Robot	Robô
+Birthday cake	Bolo de aniversário
+Goat	Bode
+Lion	Leão
+Unicorn	Unicórnio
+Bear	Urso
+Wolf	Lobo
+Skull and crossbones	Caveira e ossos
+Sports medal	Medalha desportiva
+Chess pawn	Peão de xadrez
+Hourglass	Ampulheta
+Theatre masks	Máscaras de teatro
+Corn	Milho
+Owl	Coruja
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Arco-íris
+Comet	Cometa
+Snail	Caracol
+Boxing glove	Luva de boxe
+Magic wand	Varinha mágica
+Storm	Tempestade
+Boomerang	Bumerangue
+Kangaroo	Canguru
+Swan	Cisne
+Cyclone	Ciclone
+Starstruck	Deslumbrado
+Gem	Joia
+Rocket	Foguetão
+Party	Festa
+Hundred points	Cem pontos
+Sparkles	Brilhos
+Dizzy	Tonto
+Off the cushions	Nas tabelas
+Win a rated game by sinking the 8-ball off two cushions or more.	Vence uma partida com rating metendo a bola 8 depois de duas tabelas ou mais.
+Kick for the win	Chuto da vitória
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Vence uma partida com rating metendo a bola 8 com a branca a tocar numa tabela antes de acertar a 8.
+Flawless	Impecável
+Win a rated game in which every one of your shots, five or more, made a ball.	Vence uma partida com rating em que todas as tuas tacadas, cinco ou mais, meteram uma bola.
+Curveball	Efeito banana
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Mete uma bola tua com um massé: o taco levantado 30° ou mais, com efeito lateral.

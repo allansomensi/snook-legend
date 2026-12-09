@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Hraj a zvyšuj si úroveň: kaž
 {name} is now VIP!	{name} je teď VIP!
 The shot	Šťouch
 Pocket	Díra
+Applause	Potlesk
+Wow	Páni
+Handshake	Podání ruky
+Thinking	Přemýšlivý
+Phew	Uf
+Heart	Srdce
+Cool	Pohodář
+Tears of joy	Slzy radosti
+Ice cold	Ledový
+Eight ball	Osmička
+Bullseye	Do černého
+Muscle	Sval
+Trophy	Pohár
+Pumpkin	Dýně
+Christmas tree	Vánoční stromek
+Wave	Mávání
+Playful	Hravý
+Grin	Úsměv
+Lightning	Blesk
+Broom	Koště
+Brick wall	Cihlová zeď
+Brain	Mozek
+Eagle	Orel
+Skull	Lebka
+Gold medal	Zlatá medaile
+Shining star	Zářivá hvězda
+Robot	Robot
+Birthday cake	Narozeninový dort
+Goat	Koza
+Lion	Lev
+Unicorn	Jednorožec
+Bear	Medvěd
+Wolf	Vlk
+Skull and crossbones	Lebka se zkříženými hnáty
+Sports medal	Sportovní medaile
+Chess pawn	Šachový pěšec
+Hourglass	Přesýpací hodiny
+Theatre masks	Divadelní masky
+Corn	Kukuřice
+Owl	Sova
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Duha
+Comet	Kometa
+Snail	Šnek
+Boxing glove	Boxerská rukavice
+Magic wand	Kouzelná hůlka
+Storm	Bouřka
+Boomerang	Bumerang
+Kangaroo	Klokan
+Swan	Labuť
+Cyclone	Cyklon
+Starstruck	Okouzlený
+Gem	Drahokam
+Rocket	Raketa
+Party	Oslava
+Hundred points	Sto bodů
+Sparkles	Jiskry
+Dizzy	Omámený
+Off the cushions	Přes mantinely
+Win a rated game by sinking the 8-ball off two cushions or more.	Vyhraj hodnocenou hru potopením osmičky přes dva mantinely nebo víc.
+Kick for the win	Kop k vítězství
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Vyhraj hodnocenou hru potopením osmičky bílou koulí, která se předtím odrazí od mantinelu.
+Flawless	Bez chyby
+Win a rated game in which every one of your shots, five or more, made a ball.	Vyhraj hodnocenou hru, ve které každý tvůj šťouch, pět nebo víc, potopil kouli.
+Curveball	Falešná koule
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Potop svou kouli massé: tágo zvednuté o 30° nebo víc, s bočním efektem.

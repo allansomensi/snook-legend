@@ -104,12 +104,21 @@ pub fn place_cue_ball(game: &mut EightBallGame, cue_ball: Option<DVec2>) -> Resu
 
 /// Applies one stroke (shots are simulated to rest).
 pub fn apply(game: &mut EightBallGame, stroke: &Stroke) -> Result<Option<ShotReport>, String> {
+    Ok(apply_with_events(game, stroke)?.map(|(report, _)| report))
+}
+
+/// [`apply`], with what happened on the table during a shot.
+pub fn apply_with_events(
+    game: &mut EightBallGame,
+    stroke: &Stroke,
+) -> Result<Option<(ShotReport, Vec<snook_legend_core::Event>)>, String> {
     match *stroke {
         Stroke::Shot { shot, called, cue_ball, .. } => {
             place_cue_ball(game, cue_ball)?;
             let mut pending = game.prepare_shot(&shot, called).map_err(|e| format!("{e:?}"))?;
             pending.simulation.run_to_rest();
-            Ok(Some(game.finish_shot(pending)))
+            let events = pending.simulation.events().to_vec();
+            Ok(Some((game.finish_shot(pending), events)))
         }
         Stroke::TimeFoul => {
             game.time_foul();

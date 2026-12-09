@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Spiele, um im Level aufzusteigen
 {name} is now VIP!	{name} ist jetzt VIP!
 The shot	Der Stoß
 Pocket	Tasche
+Applause	Applaus
+Wow	Wow
+Handshake	Handschlag
+Thinking	Nachdenklich
+Phew	Puh
+Heart	Herz
+Cool	Lässig
+Tears of joy	Freudentränen
+Ice cold	Eiskalt
+Eight ball	Achterkugel
+Bullseye	Volltreffer
+Muscle	Muskel
+Trophy	Pokal
+Pumpkin	Kürbis
+Christmas tree	Weihnachtsbaum
+Wave	Winken
+Playful	Verspielt
+Grin	Grinsen
+Lightning	Blitz
+Broom	Besen
+Brick wall	Ziegelmauer
+Brain	Gehirn
+Eagle	Adler
+Skull	Totenkopf
+Gold medal	Goldmedaille
+Shining star	Leuchtender Stern
+Robot	Roboter
+Birthday cake	Geburtstagstorte
+Goat	Ziege
+Lion	Löwe
+Unicorn	Einhorn
+Bear	Bär
+Wolf	Wolf
+Skull and crossbones	Totenkopf mit Knochen
+Sports medal	Sportmedaille
+Chess pawn	Schachbauer
+Hourglass	Sanduhr
+Theatre masks	Theatermasken
+Corn	Mais
+Owl	Eule
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Regenbogen
+Comet	Komet
+Snail	Schnecke
+Boxing glove	Boxhandschuh
+Magic wand	Zauberstab
+Storm	Gewitter
+Boomerang	Bumerang
+Kangaroo	Känguru
+Swan	Schwan
+Cyclone	Wirbel
+Starstruck	Sternenaugen
+Gem	Edelstein
+Rocket	Rakete
+Party	Party
+Hundred points	Hundert Punkte
+Sparkles	Funkeln
+Dizzy	Schwindelig
+Off the cushions	Über die Banden
+Win a rated game by sinking the 8-ball off two cushions or more.	Gewinne eine gewertete Partie, indem du die 8 über zwei oder mehr Banden versenkst.
+Kick for the win	Bandenstoß zum Sieg
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Gewinne eine gewertete Partie mit der 8, wobei die weiße Kugel vor der 8 eine Bande trifft.
+Flawless	Makellos
+Win a rated game in which every one of your shots, five or more, made a ball.	Gewinne eine gewertete Partie, in dem jeder deiner Stöße, fünf oder mehr, eine Kugel versenkt hat.
+Curveball	Kurvenball
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Versenke eine deiner Kugeln mit einem Massé: das Queue um 30° oder mehr angehoben, mit Seiteneffet.

@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Bermain untuk naik level: setiap
 {name} is now VIP!	{name} sekarang VIP!
 The shot	Pukulan
 Pocket	Lubang
+Applause	Tepuk tangan
+Wow	Wah
+Handshake	Jabat tangan
+Thinking	Berpikir
+Phew	Fiuh
+Heart	Hati
+Cool	Keren
+Tears of joy	Air mata bahagia
+Ice cold	Dingin membeku
+Eight ball	Bola 8
+Bullseye	Tepat sasaran
+Muscle	Otot
+Trophy	Trofi
+Pumpkin	Labu
+Christmas tree	Pohon Natal
+Wave	Lambaian
+Playful	Jahil
+Grin	Nyengir
+Lightning	Petir
+Broom	Sapu
+Brick wall	Tembok bata
+Brain	Otak
+Eagle	Elang
+Skull	Tengkorak
+Gold medal	Medali emas
+Shining star	Bintang bersinar
+Robot	Robot
+Birthday cake	Kue ulang tahun
+Goat	Kambing
+Lion	Singa
+Unicorn	Unicorn
+Bear	Beruang
+Wolf	Serigala
+Skull and crossbones	Tengkorak dan tulang
+Sports medal	Medali olahraga
+Chess pawn	Bidak catur
+Hourglass	Jam pasir
+Theatre masks	Topeng teater
+Corn	Jagung
+Owl	Burung hantu
+Ninja	Ninja
+Zombie	Zombi
+Rainbow	Pelangi
+Comet	Komet
+Snail	Siput
+Boxing glove	Sarung tinju
+Magic wand	Tongkat sihir
+Storm	Badai
+Boomerang	Bumerang
+Kangaroo	Kanguru
+Swan	Angsa
+Cyclone	Siklon
+Starstruck	Terpesona
+Gem	Permata
+Rocket	Roket
+Party	Pesta
+Hundred points	Seratus poin
+Sparkles	Kilauan
+Dizzy	Pusing
+Off the cushions	Lewat bantalan
+Win a rated game by sinking the 8-ball off two cushions or more.	Menangkan permainan berperingkat dengan memasukkan bola 8 lewat dua bantalan atau lebih.
+Kick for the win	Tendangan kemenangan
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Menangkan permainan berperingkat dengan bola putih memantul di bantalan sebelum mengenai bola 8 dan memasukkannya.
+Flawless	Sempurna
+Win a rated game in which every one of your shots, five or more, made a ball.	Menangkan permainan berperingkat di mana setiap pukulanmu, lima atau lebih, memasukkan bola.
+Curveball	Bola melengkung
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Masukkan bolamu dengan massé: stik diangkat 30° atau lebih, dengan efek samping.

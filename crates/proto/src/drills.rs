@@ -27,6 +27,32 @@ pub enum Goal {
     /// A different pot each try, one after another: a miss ends the
     /// session; the score is the pots made in a row.
     Streak,
+    /// Make `ball` in `pocket` with a cue ball that curves to it (a
+    /// massé): it hits `ball` first, with no cushion before and without
+    /// jumping over a ball.
+    Curve { ball: BallId, pocket: PocketId },
+    /// Make `ball` in `pocket` with a cue ball that jumps over another
+    /// ball on its way to `ball`, which it hits first.
+    Jump { ball: BallId, pocket: PocketId },
+    /// Hit `ball` first, without a foul, the cue ball off at least
+    /// `cushions` cushions before it.
+    Kick { ball: BallId, cushions: u8 },
+    /// Make the 1 and the 2 with one shot, in any pockets.
+    Both,
+}
+
+impl Goal {
+    /// The pocket it names, if any.
+    pub fn pocket(&self) -> Option<PocketId> {
+        match *self {
+            Goal::Pot { pocket, .. }
+            | Goal::Bank { pocket, .. }
+            | Goal::Position { pocket, .. }
+            | Goal::Curve { pocket, .. }
+            | Goal::Jump { pocket, .. } => Some(pocket),
+            _ => None,
+        }
+    }
 }
 
 /// A drill.
@@ -47,6 +73,8 @@ pub struct Drill {
 
 /// The ball every single-ball drill uses.
 const ONE: BallId = BallId(1);
+/// The second ball of "two in one".
+const TWO: BallId = BallId(2);
 
 /// Every drill, easiest first.
 pub const DRILLS: &[Drill] = &[
@@ -260,6 +288,54 @@ pub const DRILLS: &[Drill] = &[
         goal: Goal::Bank { ball: ONE, pocket: PocketId::FootLeft, cushions: 2 },
     },
     Drill {
+        code: "two_in_one",
+        name: "Two in one",
+        description: "Pot the 2 in the side and let the cue ball run on to knock the 1 into the corner: both with one shot. Five tries.",
+        tries: 5,
+        stars: [1, 2, 5],
+        goal: Goal::Both,
+    },
+    Drill {
+        code: "three_cushions",
+        name: "Three-cushion kick",
+        description: "Hit the 1 with the cue ball after three cushions, as in carom billiards. Five tries.",
+        tries: 5,
+        stars: [1, 2, 5],
+        goal: Goal::Kick { ball: ONE, cushions: 3 },
+    },
+    Drill {
+        code: "jump",
+        name: "Over the top",
+        description: "The 2 is in the way: raise the cue, jump the cue ball over it and pot the 1. Five tries.",
+        tries: 5,
+        stars: [1, 2, 5],
+        goal: Goal::Jump { ball: ONE, pocket: PocketId::FootLeft },
+    },
+    Drill {
+        code: "masse",
+        name: "Round the wall",
+        description: "Two balls block the way: raise the cue with side spin and curve the cue ball round them to pot the 1. Five tries.",
+        tries: 5,
+        stars: [1, 2, 5],
+        goal: Goal::Curve { ball: ONE, pocket: PocketId::FootRight },
+    },
+    Drill {
+        code: "masse_close",
+        name: "The hook",
+        description: "A ball right in front of the cue ball: a massé that hooks at once round it and pots the 1. Five tries.",
+        tries: 5,
+        stars: [1, 2, 5],
+        goal: Goal::Curve { ball: ONE, pocket: PocketId::SideLeft },
+    },
+    Drill {
+        code: "masse_banana",
+        name: "The banana",
+        description: "The 1 hides behind a row of balls: bend the cue ball in a long arc round the end of the row. Five tries.",
+        tries: 5,
+        stars: [1, 2, 5],
+        goal: Goal::Curve { ball: ONE, pocket: PocketId::FootLeft },
+    },
+    Drill {
         code: "fifteen",
         name: "Fifteen in a row",
         description: "Fifteen different pots, one after another: a miss ends the session.",
@@ -463,6 +539,65 @@ pub fn position(d: &Drill) -> Vec<(BallId, DVec2)> {
             // The 1 in the middle of the table: two cushions to the corner.
             vec![(BallId::CUE, DVec2::new(-0.55, -0.20)), (ONE, DVec2::new(-0.05, -0.30)), eight]
         }
+        ("two_in_one", _) => {
+            // The 2 at the side pocket, the 1 in the jaws of the corner
+            // beyond it: a cut sends the cue ball on along the cushion.
+            vec![
+                (BallId::CUE, DVec2::new(-0.40, -0.10)),
+                (ONE, DVec2::new(1.06, -0.47)),
+                (TWO, DVec2::new(0.0, -0.50)),
+                eight,
+            ]
+        }
+        ("three_cushions", _) => {
+            // Nothing in the way: the cushions are the drill.
+            vec![(BallId::CUE, DVec2::new(-0.60, 0.20)), (ONE, DVec2::new(0.40, -0.10)), eight]
+        }
+        ("jump", Goal::Jump { pocket, .. }) => {
+            // Straight in, the 2 close in front of the cue ball.
+            let ball = DVec2::new(0.80, 0.32);
+            let back = (ball - aim(pocket)).normalize();
+            let cue = ball + back * 0.75;
+            vec![(BallId::CUE, cue), (ONE, ball), (TWO, cue - back * 0.22), eight_far]
+        }
+        ("masse", Goal::Curve { pocket, .. }) => {
+            // Straight in, a wall of two balls across the middle of the way.
+            let ball = DVec2::new(0.80, -0.32);
+            let back = (ball - aim(pocket)).normalize();
+            let cue = ball + back * 0.80;
+            let mid = (ball + cue) / 2.0;
+            let across = DVec2::new(-back.y, back.x) * (r + 1e-3);
+            vec![
+                (BallId::CUE, cue),
+                (ONE, ball),
+                (TWO, mid + across),
+                (BallId(3), mid - across),
+                eight,
+            ]
+        }
+        ("masse_close", Goal::Curve { pocket, .. }) => {
+            // Into the side, a ball a hand's width in front of the cue ball.
+            let ball = DVec2::new(0.25, 0.35);
+            let back = (ball - aim(pocket)).normalize();
+            let cue = ball + back * 0.55;
+            vec![(BallId::CUE, cue), (ONE, ball), (TWO, cue - back * 0.10), eight_far]
+        }
+        ("masse_banana", Goal::Curve { pocket, .. }) => {
+            // A row of three across the way, near the 1.
+            let ball = DVec2::new(0.70, 0.30);
+            let back = (ball - aim(pocket)).normalize();
+            let cue = ball + back * 1.0;
+            let wall = ball + back * 0.25;
+            let across = DVec2::new(-back.y, back.x) * (2.0 * r + 2e-3);
+            vec![
+                (BallId::CUE, cue),
+                (ONE, ball),
+                (TWO, wall),
+                (BallId(3), wall + across),
+                (BallId(4), wall - across),
+                eight_far,
+            ]
+        }
         (_, Goal::Streak) => streak_position(0),
         _ => vec![(BallId::CUE, DVec2::new(-0.5, 0.0)), (ONE, DVec2::new(0.5, 0.0)), eight],
     }
@@ -564,8 +699,28 @@ pub fn game_for_session_try(d: &Drill, session: u64, k: u32) -> EightBallGame {
 /// How far a session moves a try's cue ball, each way (m).
 pub const SESSION_JITTER: f64 = 0.012;
 
-/// Plays `shot` from `g`; the report, the events and the table after.
-fn play(g: &EightBallGame, shot: &Shot) -> Option<(ShotReport, Vec<Event>, EightBallGame)> {
+/// What the cue ball did on its way to the first ball it touched.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Path {
+    /// Cushions it was driven into (not one it lay against, nor a jaw).
+    pub cushions: usize,
+    /// It passed over another ball (its centre within two radii of that
+    /// ball's, seen from above, without touching it): a jump.
+    pub jumped: bool,
+}
+
+/// A played try: the report, the events, the table after and the cue
+/// ball's path.
+struct Played {
+    report: ShotReport,
+    events: Vec<Event>,
+    after: EightBallGame,
+    path: Path,
+}
+
+/// Plays `shot` from `g`, step by step (the same steps as running it to
+/// rest), watching the cue ball until it first touches a ball.
+fn play(g: &EightBallGame, shot: &Shot) -> Option<Played> {
     let finite = shot.yaw.is_finite()
         && shot.elevation.is_finite()
         && shot.tip.is_finite()
@@ -575,15 +730,57 @@ fn play(g: &EightBallGame, shot: &Shot) -> Option<(ShotReport, Vec<Event>, Eight
     }
     let pending = g.prepare_shot(shot, None).ok()?;
     let mut sim = pending.simulation;
+    let others: Vec<BallId> =
+        g.balls().iter().filter(|b| b.in_play() && b.id != BallId::CUE).map(|b| b.id).collect();
+    let reach = 2.0 * g.table().spec.ball_radius * 0.98;
+    let touched = |events: &[Event]| {
+        events.iter().any(|e| {
+            matches!(e, Event::BallBall { a, b, .. } if *a == BallId::CUE || *b == BallId::CUE)
+        })
+    };
+    let mut jumped = false;
+    while !sim.is_settled() && sim.time() <= sim.params().max_shot_duration {
+        sim.step();
+        if jumped || touched(sim.events()) {
+            continue;
+        }
+        let Some(cue) = sim.ball(BallId::CUE) else { continue };
+        let at = cue.position.truncate();
+        jumped = others.iter().any(|id| {
+            sim.ball(*id).is_some_and(|b| b.in_play() && b.position.truncate().distance(at) < reach)
+        });
+    }
     sim.run_to_rest();
     let events = sim.events().to_vec();
+    let contact = events
+        .iter()
+        .find_map(|e| match e {
+            Event::BallBall { time, a, b, .. } if *a == BallId::CUE || *b == BallId::CUE => {
+                Some(*time)
+            }
+            _ => None,
+        })
+        .unwrap_or(f64::INFINITY);
+    let cushions = events
+        .iter()
+        .filter(|e| {
+            matches!(e, Event::Cushion { ball, time, jaw: false, frozen: false, .. }
+                if *ball == BallId::CUE && *time < contact)
+        })
+        .count();
     let mut after = g.clone();
     let report = after.finish_shot(snook_legend_core::PendingShot { simulation: sim, ..pending });
-    Some((report, events, after))
+    Some(Played { report, events, after, path: Path { cushions, jumped } })
 }
 
 /// Whether a try of a single-shot drill worked.
-pub fn success(d: &Drill, report: &ShotReport, events: &[Event], after: &EightBallGame) -> bool {
+pub fn success(
+    d: &Drill,
+    report: &ShotReport,
+    events: &[Event],
+    after: &EightBallGame,
+    path: Path,
+) -> bool {
     // A try that lost the game (the 8 knocked in) never counts.
     let clean = !report.is_foul() && report.game_over.is_none();
     let made = |ball: BallId, pocket: PocketId| {
@@ -613,6 +810,22 @@ pub fn success(d: &Drill, report: &ShotReport, events: &[Event], after: &EightBa
         }
         Goal::Escape { ball } => clean && report.first_contact == Some(ball),
         Goal::Streak => clean && report.pocketed.iter().any(|&(b, _)| b == ONE),
+        Goal::Curve { ball, pocket } => {
+            made(ball, pocket)
+                && report.first_contact == Some(ball)
+                && path.cushions == 0
+                && !path.jumped
+        }
+        Goal::Jump { ball, pocket } => {
+            made(ball, pocket) && report.first_contact == Some(ball) && path.jumped
+        }
+        Goal::Kick { ball, cushions } => {
+            clean && report.first_contact == Some(ball) && path.cushions >= cushions as usize
+        }
+        Goal::Both => {
+            let made = |b: BallId| report.pocketed.iter().any(|&(x, _)| x == b);
+            clean && made(ONE) && made(TWO)
+        }
     }
 }
 
@@ -646,8 +859,8 @@ pub fn score_session(code: &str, session: u64, strokes: &[Shot]) -> Result<u32, 
     let mut good = 0;
     for (k, shot) in strokes.iter().enumerate() {
         let g = game_for_session_try(d, session, k as u32);
-        let (report, events, after) = play(&g, shot).ok_or(Refused::BadStroke)?;
-        let ok = success(d, &report, &events, &after);
+        let p = play(&g, shot).ok_or(Refused::BadStroke)?;
+        let ok = success(d, &p.report, &p.events, &p.after, p.path);
         good += ok as u32;
         if d.goal == Goal::Streak && !ok {
             // The streak is over: nothing may follow.
@@ -663,8 +876,8 @@ pub fn score_session(code: &str, session: u64, strokes: &[Shot]) -> Result<u32, 
 /// A try played at the table (the game shows the result straight away;
 /// the server's count is the one that stays).
 pub fn try_shot(d: &Drill, g: &EightBallGame, shot: &Shot) -> Option<bool> {
-    let (report, events, after) = play(g, shot)?;
-    Some(success(d, &report, &events, &after))
+    let p = play(g, shot)?;
+    Some(success(d, &p.report, &p.events, &p.after, p.path))
 }
 
 /// A line of a drill's table.

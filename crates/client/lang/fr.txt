@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Jouez pour monter de niveau : ch
 {name} is now VIP!	{name} est maintenant VIP !
 The shot	Le coup
 Pocket	Poche
+Applause	Applaudissements
+Wow	Waouh
+Handshake	Poignée de main
+Thinking	Pensif
+Phew	Ouf
+Heart	Cœur
+Cool	Cool
+Tears of joy	Larmes de joie
+Ice cold	Glacé
+Eight ball	Boule 8
+Bullseye	Dans le mille
+Muscle	Muscle
+Trophy	Trophée
+Pumpkin	Citrouille
+Christmas tree	Sapin de Noël
+Wave	Coucou
+Playful	Taquin
+Grin	Grand sourire
+Lightning	Éclair
+Broom	Balai
+Brick wall	Mur de briques
+Brain	Cerveau
+Eagle	Aigle
+Skull	Crâne
+Gold medal	Médaille d'or
+Shining star	Étoile brillante
+Robot	Robot
+Birthday cake	Gâteau d'anniversaire
+Goat	Chèvre
+Lion	Lion
+Unicorn	Licorne
+Bear	Ours
+Wolf	Loup
+Skull and crossbones	Tête de mort
+Sports medal	Médaille sportive
+Chess pawn	Pion d'échecs
+Hourglass	Sablier
+Theatre masks	Masques de théâtre
+Corn	Maïs
+Owl	Hibou
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Arc-en-ciel
+Comet	Comète
+Snail	Escargot
+Boxing glove	Gant de boxe
+Magic wand	Baguette magique
+Storm	Orage
+Boomerang	Boomerang
+Kangaroo	Kangourou
+Swan	Cygne
+Cyclone	Cyclone
+Starstruck	Ébloui
+Gem	Gemme
+Rocket	Fusée
+Party	Fête
+Hundred points	Cent points
+Sparkles	Étincelles
+Dizzy	Étourdi
+Off the cushions	Par les bandes
+Win a rated game by sinking the 8-ball off two cushions or more.	Gagnez une partie classée en empochant la 8 après deux bandes ou plus.
+Kick for the win	Le coup gagnant par la bande
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Gagnez une partie classée en empochant la 8, la blanche touchant une bande avant la 8.
+Flawless	Sans faute
+Win a rated game in which every one of your shots, five or more, made a ball.	Gagnez une partie classée où chacun de vos coups, cinq ou plus, a empoché une bille.
+Curveball	Balle courbe
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Empochez une de vos billes avec un massé : la queue levée de 30° ou plus, avec de l'effet.

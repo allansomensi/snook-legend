@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Chơi để lên cấp: mỗi c�
 {name} is now VIP!	{name} giờ đã là VIP!
 The shot	Cú đánh
 Pocket	Lỗ
+Applause	Vỗ tay
+Wow	Ồ
+Handshake	Bắt tay
+Thinking	Suy nghĩ
+Phew	Phù
+Heart	Trái tim
+Cool	Ngầu
+Tears of joy	Cười ra nước mắt
+Ice cold	Lạnh cóng
+Eight ball	Bi số 8
+Bullseye	Trúng đích
+Muscle	Cơ bắp
+Trophy	Cúp
+Pumpkin	Bí ngô
+Christmas tree	Cây thông Noel
+Wave	Vẫy tay
+Playful	Tinh nghịch
+Grin	Cười toe
+Lightning	Tia chớp
+Broom	Cây chổi
+Brick wall	Bức tường gạch
+Brain	Bộ não
+Eagle	Đại bàng
+Skull	Đầu lâu
+Gold medal	Huy chương vàng
+Shining star	Ngôi sao sáng
+Robot	Người máy
+Birthday cake	Bánh sinh nhật
+Goat	Con dê
+Lion	Sư tử
+Unicorn	Kỳ lân
+Bear	Con gấu
+Wolf	Con sói
+Skull and crossbones	Đầu lâu xương chéo
+Sports medal	Huy chương thể thao
+Chess pawn	Quân tốt
+Hourglass	Đồng hồ cát
+Theatre masks	Mặt nạ sân khấu
+Corn	Bắp ngô
+Owl	Con cú
+Ninja	Ninja
+Zombie	Thây ma
+Rainbow	Cầu vồng
+Comet	Sao chổi
+Snail	Con ốc sên
+Boxing glove	Găng tay quyền anh
+Magic wand	Đũa thần
+Storm	Giông bão
+Boomerang	Boomerang
+Kangaroo	Chuột túi
+Swan	Thiên nga
+Cyclone	Lốc xoáy
+Starstruck	Mắt sao
+Gem	Đá quý
+Rocket	Tên lửa
+Party	Tiệc tùng
+Hundred points	Một trăm điểm
+Sparkles	Lấp lánh
+Dizzy	Chóng mặt
+Off the cushions	Qua băng
+Win a rated game by sinking the 8-ball off two cushions or more.	Thắng một ván xếp hạng bằng cách đưa bi 8 vào lỗ qua hai băng trở lên.
+Kick for the win	Cú đá chiến thắng
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Thắng một ván xếp hạng khi bi cái chạm băng trước rồi mới chạm và đưa bi 8 vào lỗ.
+Flawless	Hoàn hảo
+Win a rated game in which every one of your shots, five or more, made a ball.	Thắng một ván xếp hạng mà mọi cú đánh của bạn, từ năm cú trở lên, đều đưa bi vào lỗ.
+Curveball	Bóng xoáy
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Đưa một bi của bạn vào lỗ bằng cú massé: cơ nâng từ 30° trở lên, có xoáy ngang.

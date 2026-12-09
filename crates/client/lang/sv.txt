@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Spela för att gå upp i nivå: 
 {name} is now VIP!	{name} är nu VIP!
 The shot	Stöten
 Pocket	Hål
+Applause	Applåder
+Wow	Wow
+Handshake	Handslag
+Thinking	Fundersam
+Phew	Puh
+Heart	Hjärta
+Cool	Cool
+Tears of joy	Glädjetårar
+Ice cold	Iskall
+Eight ball	Åttan
+Bullseye	Mitt i prick
+Muscle	Muskler
+Trophy	Pokal
+Pumpkin	Pumpa
+Christmas tree	Julgran
+Wave	Vinka
+Playful	Lekfull
+Grin	Flin
+Lightning	Blixt
+Broom	Kvast
+Brick wall	Tegelvägg
+Brain	Hjärna
+Eagle	Örn
+Skull	Dödskalle
+Gold medal	Guldmedalj
+Shining star	Glänsande stjärna
+Robot	Robot
+Birthday cake	Födelsedagstårta
+Goat	Get
+Lion	Lejon
+Unicorn	Enhörning
+Bear	Björn
+Wolf	Varg
+Skull and crossbones	Dödskalle och korslagda ben
+Sports medal	Sportmedalj
+Chess pawn	Schackbonde
+Hourglass	Timglas
+Theatre masks	Teatermasker
+Corn	Majs
+Owl	Uggla
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Regnbåge
+Comet	Komet
+Snail	Snigel
+Boxing glove	Boxhandske
+Magic wand	Trollstav
+Storm	Åska
+Boomerang	Bumerang
+Kangaroo	Känguru
+Swan	Svan
+Cyclone	Cyklon
+Starstruck	Stjärnögd
+Gem	Ädelsten
+Rocket	Raket
+Party	Fest
+Hundred points	Hundra poäng
+Sparkles	Gnistror
+Dizzy	Yr
+Off the cushions	Via vallarna
+Win a rated game by sinking the 8-ball off two cushions or more.	Vinn ett rankat parti genom att sänka åttan via två vallar eller fler.
+Kick for the win	Vallstöt till seger
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Vinn ett rankat parti genom att sänka åttan med vita bollen via en vall innan den träffar åttan.
+Flawless	Felfri
+Win a rated game in which every one of your shots, five or more, made a ball.	Vinn ett rankat parti där varje stöt du gjorde, fem eller fler, sänkte en boll.
+Curveball	Skruvboll
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Sänk en av dina bollar med en massé: kön lyft 30° eller mer, med sidoskruv.

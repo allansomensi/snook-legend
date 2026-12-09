@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	플레이해서 레벨을 올리
 {name} is now VIP!	{name}님이 VIP가 되었습니다!
 The shot	샷
 Pocket	포켓
+Applause	박수
+Wow	와
+Handshake	악수
+Thinking	생각 중
+Phew	휴
+Heart	하트
+Cool	멋짐
+Tears of joy	기쁨의 눈물
+Ice cold	얼음장
+Eight ball	8번 공
+Bullseye	명중
+Muscle	근육
+Trophy	트로피
+Pumpkin	호박
+Christmas tree	크리스마스트리
+Wave	손 인사
+Playful	장난기
+Grin	활짝 웃음
+Lightning	번개
+Broom	빗자루
+Brick wall	벽돌 벽
+Brain	두뇌
+Eagle	독수리
+Skull	해골
+Gold medal	금메달
+Shining star	빛나는 별
+Robot	로봇
+Birthday cake	생일 케이크
+Goat	염소
+Lion	사자
+Unicorn	유니콘
+Bear	곰
+Wolf	늑대
+Skull and crossbones	해골과 뼈
+Sports medal	스포츠 메달
+Chess pawn	체스 폰
+Hourglass	모래시계
+Theatre masks	연극 가면
+Corn	옥수수
+Owl	부엉이
+Ninja	닌자
+Zombie	좀비
+Rainbow	무지개
+Comet	혜성
+Snail	달팽이
+Boxing glove	권투 장갑
+Magic wand	마법 지팡이
+Storm	폭풍
+Boomerang	부메랑
+Kangaroo	캥거루
+Swan	백조
+Cyclone	소용돌이
+Starstruck	반짝이는 눈
+Gem	보석
+Rocket	로켓
+Party	파티
+Hundred points	100점
+Sparkles	반짝반짝
+Dizzy	어지러움
+Off the cushions	쿠션을 타고
+Win a rated game by sinking the 8-ball off two cushions or more.	8번 공을 쿠션 두 번 이상 맞혀 넣어 레이팅 게임에서 승리하세요.
+Kick for the win	승리의 킥
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	수구가 8번 공에 닿기 전에 쿠션을 맞고 8번을 넣어 레이팅 게임에서 승리하세요.
+Flawless	완벽
+Win a rated game in which every one of your shots, five or more, made a ball.	모든 샷(다섯 번 이상)마다 공을 넣으며 레이팅 게임에서 승리하세요.
+Curveball	커브볼
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	마세로 내 공을 넣으세요: 큐를 30° 이상 들고 옆 회전을 주어.

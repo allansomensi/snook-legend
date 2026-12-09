@@ -429,6 +429,30 @@ pub const ACHIEVEMENTS: &[Achievement] = &[
     ),
     secret("secret_marathon", "Marathon", "Win a rated game that lasted 60 shots or more.", 1),
     secret(
+        "secret_bank_eight",
+        "Off the cushions",
+        "Win a rated game by sinking the 8-ball off two cushions or more.",
+        3,
+    ),
+    secret(
+        "secret_kick_eight",
+        "Kick for the win",
+        "Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.",
+        2,
+    ),
+    secret(
+        "secret_flawless",
+        "Flawless",
+        "Win a rated game in which every one of your shots, five or more, made a ball.",
+        2,
+    ),
+    secret(
+        "secret_masse",
+        "Curveball",
+        "Make a ball of yours with a massé: the cue raised 30° or more, with side spin.",
+        2,
+    ),
+    secret(
         "secret_ugly",
         "Ugly but it counts",
         "Win a rated game in which you fouled four times or more.",

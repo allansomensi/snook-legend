@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Joacă pentru a urca în nivel: 
 {name} is now VIP!	{name} este acum VIP!
 The shot	Lovitura
 Pocket	Buzunar
+Applause	Aplauze
+Wow	Uau
+Handshake	Strângere de mână
+Thinking	Gânditor
+Phew	Uf
+Heart	Inimă
+Cool	Cool
+Tears of joy	Lacrimi de bucurie
+Ice cold	Înghețat
+Eight ball	Bila 8
+Bullseye	La fix
+Muscle	Mușchi
+Trophy	Trofeu
+Pumpkin	Dovleac
+Christmas tree	Brad de Crăciun
+Wave	Salut
+Playful	Jucăuș
+Grin	Rânjet
+Lightning	Fulger
+Broom	Mătură
+Brick wall	Zid de cărămidă
+Brain	Creier
+Eagle	Vultur
+Skull	Craniu
+Gold medal	Medalie de aur
+Shining star	Stea strălucitoare
+Robot	Robot
+Birthday cake	Tort aniversar
+Goat	Capră
+Lion	Leu
+Unicorn	Unicorn
+Bear	Urs
+Wolf	Lup
+Skull and crossbones	Cap de mort
+Sports medal	Medalie sportivă
+Chess pawn	Pion de șah
+Hourglass	Clepsidră
+Theatre masks	Măști de teatru
+Corn	Porumb
+Owl	Bufniță
+Ninja	Ninja
+Zombie	Zombi
+Rainbow	Curcubeu
+Comet	Cometă
+Snail	Melc
+Boxing glove	Mănușă de box
+Magic wand	Baghetă magică
+Storm	Furtună
+Boomerang	Bumerang
+Kangaroo	Cangur
+Swan	Lebădă
+Cyclone	Ciclon
+Starstruck	Fascinat
+Gem	Bijuterie
+Rocket	Rachetă
+Party	Petrecere
+Hundred points	O sută de puncte
+Sparkles	Sclipiri
+Dizzy	Amețit
+Off the cushions	Din mantinele
+Win a rated game by sinking the 8-ball off two cushions or more.	Câștigă un joc clasat băgând bila 8 din două mantinele sau mai multe.
+Kick for the win	Lovitura victoriei
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Câștigă un joc clasat băgând bila 8 cu bila albă lovind o mantinelă înainte de 8.
+Flawless	Impecabil
+Win a rated game in which every one of your shots, five or more, made a ball.	Câștigă un joc clasat în care fiecare lovitură a ta, cinci sau mai multe, a băgat o bilă.
+Curveball	Minge cu efect
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Bagă o bilă de-a ta cu un massé: tacul ridicat la 30° sau mai mult, cu efect lateral.

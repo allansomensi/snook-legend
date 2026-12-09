@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def main(svg_dir):
     src = open(os.path.join(ROOT, "crates/proto/src/reactions.rs")).read()
-    arts = re.findall(r'r\("[a-z_]+", "([0-9a-f]+)"', src)
+    arts = re.findall(r'r\(\s*"[a-z_]+",\s*"[^"]*",\s*"([0-9a-f]+)"', src)
     rows = (len(arts) + COLS - 1) // COLS
     atlas = Image.new("RGBA", (COLS * SIZE, rows * SIZE), (0, 0, 0, 0))
     with tempfile.TemporaryDirectory() as tmp:

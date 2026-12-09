@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Játssz, és lépj szintet: mind
 {name} is now VIP!	{name} mostantól VIP!
 The shot	A lökés
 Pocket	Lyuk
+Applause	Taps
+Wow	Hűha
+Handshake	Kézfogás
+Thinking	Gondolkodó
+Phew	Huh
+Heart	Szív
+Cool	Laza
+Tears of joy	Örömkönnyek
+Ice cold	Jéghideg
+Eight ball	8-as golyó
+Bullseye	Telitalálat
+Muscle	Izom
+Trophy	Kupa
+Pumpkin	Tök
+Christmas tree	Karácsonyfa
+Wave	Integetés
+Playful	Játékos
+Grin	Vigyor
+Lightning	Villám
+Broom	Seprű
+Brick wall	Téglafal
+Brain	Agy
+Eagle	Sas
+Skull	Koponya
+Gold medal	Aranyérem
+Shining star	Ragyogó csillag
+Robot	Robot
+Birthday cake	Születésnapi torta
+Goat	Kecske
+Lion	Oroszlán
+Unicorn	Egyszarvú
+Bear	Medve
+Wolf	Farkas
+Skull and crossbones	Halálfej
+Sports medal	Sportérem
+Chess pawn	Sakkgyalog
+Hourglass	Homokóra
+Theatre masks	Színházi maszkok
+Corn	Kukorica
+Owl	Bagoly
+Ninja	Nindzsa
+Zombie	Zombi
+Rainbow	Szivárvány
+Comet	Üstökös
+Snail	Csiga
+Boxing glove	Bokszkesztyű
+Magic wand	Varázspálca
+Storm	Vihar
+Boomerang	Bumeráng
+Kangaroo	Kenguru
+Swan	Hattyú
+Cyclone	Ciklon
+Starstruck	Elkápráztatva
+Gem	Drágakő
+Rocket	Rakéta
+Party	Buli
+Hundred points	Száz pont
+Sparkles	Csillogás
+Dizzy	Szédült
+Off the cushions	Falról
+Win a rated game by sinking the 8-ball off two cushions or more.	Nyerj meg egy pontozott játszmát úgy, hogy a 8-ast két vagy több falról löksz be.
+Kick for the win	Győztes falazás
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Nyerj meg egy pontozott játszmát a 8-assal úgy, hogy a fehér előbb falat ér.
+Flawless	Hibátlan
+Win a rated game in which every one of your shots, five or more, made a ball.	Nyerj meg egy pontozott játszmát, amelyben minden lökésed, legalább öt, golyót süllyesztett.
+Curveball	Csavart labda
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Süllyessz el egy saját golyót massé-val: a dákó legalább 30°-ban megemelve, oldalcsavarral.

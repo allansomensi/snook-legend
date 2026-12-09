@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Играйте, чтобы по�
 {name} is now VIP!	{name} теперь VIP!
 The shot	Удар
 Pocket	Луза
+Applause	Аплодисменты
+Wow	Ого
+Handshake	Рукопожатие
+Thinking	Задумчивый
+Phew	Фух
+Heart	Сердце
+Cool	Крутой
+Tears of joy	Слёзы радости
+Ice cold	Ледяной
+Eight ball	Восьмёрка
+Bullseye	В яблочко
+Muscle	Бицепс
+Trophy	Кубок
+Pumpkin	Тыква
+Christmas tree	Ёлка
+Wave	Привет
+Playful	Игривый
+Grin	Улыбка
+Lightning	Молния
+Broom	Метла
+Brick wall	Кирпичная стена
+Brain	Мозг
+Eagle	Орёл
+Skull	Череп
+Gold medal	Золотая медаль
+Shining star	Сияющая звезда
+Robot	Робот
+Birthday cake	Праздничный торт
+Goat	Козёл
+Lion	Лев
+Unicorn	Единорог
+Bear	Медведь
+Wolf	Волк
+Skull and crossbones	Череп и кости
+Sports medal	Спортивная медаль
+Chess pawn	Шахматная пешка
+Hourglass	Песочные часы
+Theatre masks	Театральные маски
+Corn	Кукуруза
+Owl	Сова
+Ninja	Ниндзя
+Zombie	Зомби
+Rainbow	Радуга
+Comet	Комета
+Snail	Улитка
+Boxing glove	Боксёрская перчатка
+Magic wand	Волшебная палочка
+Storm	Гроза
+Boomerang	Бумеранг
+Kangaroo	Кенгуру
+Swan	Лебедь
+Cyclone	Циклон
+Starstruck	Восхищение
+Gem	Самоцвет
+Rocket	Ракета
+Party	Праздник
+Hundred points	Сто баллов
+Sparkles	Блёстки
+Dizzy	Головокружение
+Off the cushions	От бортов
+Win a rated game by sinking the 8-ball off two cushions or more.	Выиграйте рейтинговую партию, забив восьмёрку от двух бортов или больше.
+Kick for the win	Удар через борт на победу
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Выиграйте рейтинговую партию, забив восьмёрку битком, который сначала коснулся борта.
+Flawless	Безупречно
+Win a rated game in which every one of your shots, five or more, made a ball.	Выиграйте рейтинговую партию, в которой каждый ваш удар, пять или больше, забил шар.
+Curveball	Крученый шар
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Забейте свой шар массе: кий поднят на 30° или больше, с боковым вращением.

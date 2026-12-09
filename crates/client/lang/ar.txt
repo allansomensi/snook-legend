@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	العب لترفع مستواك
 {name} is now VIP!	{name} الآن VIP!
 The shot	الضربة
 Pocket	الجيب
+Applause	تصفيق
+Wow	واو
+Handshake	مصافحة
+Thinking	تفكير
+Phew	فيو
+Heart	قلب
+Cool	رائع
+Tears of joy	دموع الفرح
+Ice cold	بارد كالثلج
+Eight ball	الكرة 8
+Bullseye	في الصميم
+Muscle	عضلات
+Trophy	كأس
+Pumpkin	يقطين
+Christmas tree	شجرة الميلاد
+Wave	تلويح
+Playful	مرح
+Grin	ابتسامة عريضة
+Lightning	برق
+Broom	مكنسة
+Brick wall	جدار من الطوب
+Brain	دماغ
+Eagle	نسر
+Skull	جمجمة
+Gold medal	ميدالية ذهبية
+Shining star	نجمة لامعة
+Robot	روبوت
+Birthday cake	كعكة عيد ميلاد
+Goat	ماعز
+Lion	أسد
+Unicorn	وحيد القرن الأسطوري
+Bear	دب
+Wolf	ذئب
+Skull and crossbones	جمجمة وعظمتان
+Sports medal	ميدالية رياضية
+Chess pawn	بيدق شطرنج
+Hourglass	ساعة رملية
+Theatre masks	أقنعة المسرح
+Corn	ذرة
+Owl	بومة
+Ninja	نينجا
+Zombie	زومبي
+Rainbow	قوس قزح
+Comet	مذنب
+Snail	حلزون
+Boxing glove	قفاز ملاكمة
+Magic wand	عصا سحرية
+Storm	عاصفة
+Boomerang	بوميرانغ
+Kangaroo	كنغر
+Swan	بجعة
+Cyclone	إعصار
+Starstruck	منبهر
+Gem	جوهرة
+Rocket	صاروخ
+Party	حفلة
+Hundred points	مئة نقطة
+Sparkles	بريق
+Dizzy	دوار
+Off the cushions	من الحواف
+Win a rated game by sinking the 8-ball off two cushions or more.	اربح مباراة مصنّفة بإدخال الكرة 8 بعد ارتدادها عن حافتين أو أكثر.
+Kick for the win	ضربة الفوز
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	اربح مباراة مصنّفة بإدخال الكرة 8 بعد أن ترتد الكرة البيضاء عن حافة قبل لمسها.
+Flawless	بلا أخطاء
+Win a rated game in which every one of your shots, five or more, made a ball.	اربح مباراة مصنّفة أدخلت فيها كل ضربة من ضرباتك، خمس أو أكثر، كرة.
+Curveball	كرة منحنية
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	أدخل إحدى كراتك بضربة ماسيه: العصا مرفوعة 30° أو أكثر مع لفّ جانبي.

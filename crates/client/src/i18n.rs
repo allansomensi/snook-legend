@@ -977,6 +977,21 @@ mod tests {
         }
     }
 
+    /// A reaction says its name under the pointer, in every language; so do
+    /// the achievements, secrets included.
+    #[test]
+    fn reactions_and_achievements_are_translated_everywhere() {
+        for lang in Lang::translated() {
+            for r in snook_legend_proto::REACTIONS {
+                assert!(translate(lang, r.name).is_some(), "{lang:?}: {}", r.name);
+            }
+            for a in snook_legend_proto::ACHIEVEMENTS {
+                assert!(translate(lang, a.title).is_some(), "{lang:?}: {}", a.title);
+                assert!(translate(lang, a.description).is_some(), "{lang:?}: {}", a.description);
+            }
+        }
+    }
+
     #[test]
     fn drills_are_translated_everywhere() {
         for lang in Lang::translated() {

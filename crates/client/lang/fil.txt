@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Maglaro para mag-level up: may s
 {name} is now VIP!	VIP na si {name}!
 The shot	Ang tira
 Pocket	Pocket
+Applause	Palakpakan
+Wow	Wow
+Handshake	Pakikipagkamay
+Thinking	Nag-iisip
+Phew	Hay salamat
+Heart	Puso
+Cool	Astig
+Tears of joy	Luha ng saya
+Ice cold	Nagyeyelo
+Eight ball	Bola 8
+Bullseye	Tumpak
+Muscle	Muscle
+Trophy	Tropeo
+Pumpkin	Kalabasa
+Christmas tree	Christmas tree
+Wave	Kaway
+Playful	Mapaglaro
+Grin	Ngiti
+Lightning	Kidlat
+Broom	Walis
+Brick wall	Pader na ladrilyo
+Brain	Utak
+Eagle	Agila
+Skull	Bungo
+Gold medal	Gintong medalya
+Shining star	Nagniningning na bituin
+Robot	Robot
+Birthday cake	Birthday cake
+Goat	Kambing
+Lion	Leon
+Unicorn	Unicorn
+Bear	Oso
+Wolf	Lobo
+Skull and crossbones	Bungo at buto
+Sports medal	Sports medal
+Chess pawn	Piyon ng chess
+Hourglass	Orasang buhangin
+Theatre masks	Maskara ng teatro
+Corn	Mais
+Owl	Kuwago
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Bahaghari
+Comet	Kometa
+Snail	Suso
+Boxing glove	Boxing glove
+Magic wand	Mahiwagang baston
+Storm	Bagyo
+Boomerang	Boomerang
+Kangaroo	Kangaroo
+Swan	Sisne
+Cyclone	Ipo-ipo
+Starstruck	Nabighani
+Gem	Hiyas
+Rocket	Rocket
+Party	Party
+Hundred points	Sandaang puntos
+Sparkles	Kislap
+Dizzy	Nahihilo
+Off the cushions	Sa mga cushion
+Win a rated game by sinking the 8-ball off two cushions or more.	Manalo sa isang rated na laro sa pagpasok ng 8-ball mula sa dalawa o higit pang cushion.
+Kick for the win	Sipa para manalo
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Manalo sa isang rated na laro: tatama muna sa cushion ang cue ball bago ang 8, at papasok ang 8.
+Flawless	Walang mali
+Win a rated game in which every one of your shots, five or more, made a ball.	Manalo sa isang rated na laro kung saan bawat tira mo, lima o higit pa, ay nakapasok ng bola.
+Curveball	Kurbang tira
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Magpasok ng sariling bola gamit ang massé: nakataas ang tako nang 30° o higit pa, may side spin.

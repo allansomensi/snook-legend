@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	プレイしてレベルアッ�
 {name} is now VIP!	{name}さんがVIPになりました！
 The shot	ショット
 Pocket	ポケット
+Applause	拍手
+Wow	ワオ
+Handshake	握手
+Thinking	考え中
+Phew	ふう
+Heart	ハート
+Cool	クール
+Tears of joy	うれし泣き
+Ice cold	凍える
+Eight ball	8 番ボール
+Bullseye	ど真ん中
+Muscle	力こぶ
+Trophy	トロフィー
+Pumpkin	かぼちゃ
+Christmas tree	クリスマスツリー
+Wave	手を振る
+Playful	おちゃめ
+Grin	にんまり
+Lightning	稲妻
+Broom	ほうき
+Brick wall	レンガの壁
+Brain	脳
+Eagle	ワシ
+Skull	ドクロ
+Gold medal	金メダル
+Shining star	輝く星
+Robot	ロボット
+Birthday cake	バースデーケーキ
+Goat	ヤギ
+Lion	ライオン
+Unicorn	ユニコーン
+Bear	クマ
+Wolf	オオカミ
+Skull and crossbones	ドクロと骨
+Sports medal	スポーツメダル
+Chess pawn	チェスのポーン
+Hourglass	砂時計
+Theatre masks	演劇の仮面
+Corn	トウモロコシ
+Owl	フクロウ
+Ninja	忍者
+Zombie	ゾンビ
+Rainbow	虹
+Comet	彗星
+Snail	カタツムリ
+Boxing glove	ボクシンググローブ
+Magic wand	魔法の杖
+Storm	雷雨
+Boomerang	ブーメラン
+Kangaroo	カンガルー
+Swan	白鳥
+Cyclone	渦巻き
+Starstruck	目がキラキラ
+Gem	宝石
+Rocket	ロケット
+Party	パーティー
+Hundred points	100点
+Sparkles	キラキラ
+Dizzy	くらくら
+Off the cushions	クッション越し
+Win a rated game by sinking the 8-ball off two cushions or more.	8番ボールを2クッション以上で沈めてレート戦に勝つ。
+Kick for the win	勝利のキック
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	手球がクッションに当たってから8番に当たり、8番を沈めてレート戦に勝つ。
+Flawless	完璧
+Win a rated game in which every one of your shots, five or more, made a ball.	自分のショットが5回以上すべてボールを沈めてレート戦に勝つ。
+Curveball	カーブボール
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	マッセで自分のボールを沈める：キューを30°以上立て、横回転をかける。

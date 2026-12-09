@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	对局即可升级：每一级�
 {name} is now VIP!	{name} 成为了 VIP！
 The shot	这一杆
 Pocket	球袋
+Applause	鼓掌
+Wow	哇
+Handshake	握手
+Thinking	思考
+Phew	呼
+Heart	爱心
+Cool	酷
+Tears of joy	喜极而泣
+Ice cold	冷冰冰
+Eight ball	8 号球
+Bullseye	正中靶心
+Muscle	肌肉
+Trophy	奖杯
+Pumpkin	南瓜
+Christmas tree	圣诞树
+Wave	挥手
+Playful	调皮
+Grin	咧嘴笑
+Lightning	闪电
+Broom	扫帚
+Brick wall	砖墙
+Brain	大脑
+Eagle	雄鹰
+Skull	骷髅
+Gold medal	金牌
+Shining star	闪亮之星
+Robot	机器人
+Birthday cake	生日蛋糕
+Goat	山羊
+Lion	狮子
+Unicorn	独角兽
+Bear	熊
+Wolf	狼
+Skull and crossbones	骷髅旗
+Sports medal	运动奖牌
+Chess pawn	国际象棋兵
+Hourglass	沙漏
+Theatre masks	戏剧面具
+Corn	玉米
+Owl	猫头鹰
+Ninja	忍者
+Zombie	僵尸
+Rainbow	彩虹
+Comet	彗星
+Snail	蜗牛
+Boxing glove	拳击手套
+Magic wand	魔杖
+Storm	雷雨
+Boomerang	回旋镖
+Kangaroo	袋鼠
+Swan	天鹅
+Cyclone	旋风
+Starstruck	星星眼
+Gem	宝石
+Rocket	火箭
+Party	派对
+Hundred points	一百分
+Sparkles	闪闪发光
+Dizzy	头晕
+Off the cushions	翻袋入洞
+Win a rated game by sinking the 8-ball off two cushions or more.	在积分赛中让 8 号球碰两次或以上库边后落袋获胜。
+Kick for the win	借库制胜
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	在积分赛中母球先碰库边再击中 8 号球并使其落袋获胜。
+Flawless	完美无瑕
+Win a rated game in which every one of your shots, five or more, made a ball.	赢得一局积分赛，你的每一杆（五杆或以上）都有进球。
+Curveball	弧线球
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	用扎杆打进一颗你的球：球杆抬高 30° 或以上并加侧旋。

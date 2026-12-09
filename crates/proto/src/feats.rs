@@ -7,9 +7,9 @@
 //! three balls with one shot); those about turning a game round need the
 //! win, on the table (not a resignation nor a game left).
 
-use snook_legend_core::{BallId, GameOverReason, Group, PocketId};
+use snook_legend_core::{BallId, Event, GameOverReason, Group, PocketId, Shot};
 
-use crate::replay::{Replay, apply};
+use crate::replay::{Replay, Stroke, apply_with_events};
 
 /// Six balls behind: the opponent had made six more of their group.
 pub const COMEBACK_BEHIND: usize = 6;
@@ -22,6 +22,14 @@ pub const MARATHON_SHOTS: usize = 60;
 pub const UGLY_FOULS: usize = 4;
 /// Balls made on the break for a thunder break.
 pub const THUNDER_BREAK: usize = 5;
+/// Shots of one's own, every one of them a ball made, for a flawless win.
+pub const FLAWLESS_SHOTS: usize = 5;
+/// A massé: the cue raised this far (degrees), with side spin.
+pub const MASSE_ELEVATION: f64 = 30.0;
+/// The side spin of a massé (a fraction of the most there is).
+pub const MASSE_SIDE: f64 = 0.3;
+/// Cushions the 8 goes off before it drops, for a banked eight.
+pub const BANK_EIGHT_CUSHIONS: usize = 2;
 
 /// The secret achievements `seat` earned in the game `replay` (codes of
 /// [`crate::ACHIEVEMENTS`]). Errors when the replay can't be played back.
@@ -40,9 +48,39 @@ pub fn detect(replay: &Replay, seat: usize) -> Result<Vec<&'static str>, String>
     // The opponent broke, and has not shot since.
     let mut stolen = replay.breaker % 2 == other;
     let mut first = true;
+    // Every shot of one's own made a ball (and kept the table, or won).
+    let (mut flawless, mut mine) = (true, 0usize);
     for stroke in &replay.strokes {
-        let Some(report) = apply(&mut game, stroke)? else { continue };
+        let turn = game.current_player();
+        if matches!(stroke, Stroke::TimeFoul) && turn == seat {
+            flawless = false;
+        }
+        let Some((report, events)) = apply_with_events(&mut game, stroke)? else { continue };
         shots += 1;
+        if report.shooter == seat {
+            mine += 1;
+            let won = report.game_over.is_some_and(|o| {
+                o.winner == seat && o.reason == GameOverReason::PocketedEight
+            });
+            if report.is_foul() || !(report.continues || won) {
+                flawless = false;
+            }
+            if won {
+                if eight_cushions(&events) >= BANK_EIGHT_CUSHIONS {
+                    add("secret_bank_eight", &mut feats);
+                }
+                if report.first_contact == Some(BallId::EIGHT) && cue_cushions(&events) > 0 {
+                    add("secret_kick_eight", &mut feats);
+                }
+            }
+            if let Stroke::Shot { shot, .. } = stroke
+                && !report.was_break
+                && masse(shot)
+                && !report.balls_made().is_empty()
+            {
+                add("secret_masse", &mut feats);
+            }
+        }
         if report.shooter == other && !first {
             stolen = false;
         }
@@ -102,8 +140,51 @@ pub fn detect(replay: &Replay, seat: usize) -> Result<Vec<&'static str>, String>
         if fouls >= UGLY_FOULS {
             add("secret_ugly", &mut feats);
         }
+        if flawless && mine >= FLAWLESS_SHOTS {
+            add("secret_flawless", &mut feats);
+        }
     }
     Ok(feats)
+}
+
+/// A massé: the cue well raised, with side spin.
+fn masse(shot: &Shot) -> bool {
+    shot.elevation.to_degrees() >= MASSE_ELEVATION && shot.tip.x.abs() >= MASSE_SIDE
+}
+
+/// The cushions a ball was driven into (not a jaw, nor one it lay
+/// against) before `until`.
+fn cushions(events: &[Event], of: BallId, until: f64) -> usize {
+    events
+        .iter()
+        .filter(|e| {
+            matches!(e, Event::Cushion { ball, time, jaw: false, frozen: false, .. }
+                if *ball == of && *time < until)
+        })
+        .count()
+}
+
+/// The cushions the 8 went off before it dropped.
+fn eight_cushions(events: &[Event]) -> usize {
+    let dropped = events.iter().find_map(|e| match e {
+        Event::Pocketed { time, ball, .. } if *ball == BallId::EIGHT => Some(*time),
+        _ => None,
+    });
+    dropped.map_or(0, |t| cushions(events, BallId::EIGHT, t))
+}
+
+/// The cushions the cue ball went off before it touched a ball.
+fn cue_cushions(events: &[Event]) -> usize {
+    let contact = events
+        .iter()
+        .find_map(|e| match e {
+            Event::BallBall { time, a, b, .. } if *a == BallId::CUE || *b == BallId::CUE => {
+                Some(*time)
+            }
+            _ => None,
+        })
+        .unwrap_or(f64::INFINITY);
+    cushions(events, BallId::CUE, contact)
 }
 
 fn left(game: &snook_legend_core::EightBallGame, group: Group) -> usize {
@@ -113,7 +194,7 @@ fn left(game: &snook_legend_core::EightBallGame, group: Group) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::replay::Stroke;
+    use crate::replay::apply;
     use snook_legend_core::{Rules, Shot};
 
     /// A whole game played by a simple, deterministic player: it aims at the
@@ -174,5 +255,41 @@ mod tests {
         let feats = detect(&replay, 0).unwrap();
         assert!(!feats.contains(&"secret_steal"), "{feats:?}");
         assert!(feats.is_empty());
+    }
+
+    #[test]
+    fn the_new_feats_read_the_shot() {
+        let cushion = |time: f64, ball: BallId| Event::Cushion {
+            time,
+            ball,
+            speed: 1.0,
+            jaw: false,
+            frozen: false,
+        };
+        let jaw = |time: f64, ball: BallId| Event::Cushion {
+            time,
+            ball,
+            speed: 1.0,
+            jaw: true,
+            frozen: false,
+        };
+        let eight = BallId::EIGHT;
+        let drop = Event::Pocketed { time: 3.0, ball: eight, pocket: PocketId::FootLeft };
+        // Two cushions before the 8 drops; a jaw, or a cushion after, doesn't count.
+        let banked = [cushion(1.0, eight), cushion(2.0, eight), jaw(2.9, eight), drop];
+        assert_eq!(eight_cushions(&banked), 2);
+        assert_eq!(eight_cushions(&[cushion(1.0, eight), drop, cushion(4.0, eight)]), 1);
+        assert_eq!(eight_cushions(&[cushion(1.0, eight)]), 0, "not made");
+        // The cue ball off a cushion before it touches a ball.
+        let hit = Event::BallBall { time: 1.0, a: BallId::CUE, b: eight, speed: 1.0 };
+        assert_eq!(cue_cushions(&[cushion(0.5, BallId::CUE), hit]), 1);
+        assert_eq!(cue_cushions(&[hit, cushion(1.5, BallId::CUE)]), 0);
+        // A massé: raised and with side spin; a jump or a swerve isn't one.
+        let raised = |deg: f64, side: f64| {
+            Shot::new(0.0, 2.0).with_elevation(deg.to_radians()).with_tip(glam::DVec2::new(side, 0.0))
+        };
+        assert!(masse(&raised(60.0, -0.8)));
+        assert!(!masse(&raised(60.0, 0.0)), "a jump");
+        assert!(!masse(&raised(10.0, 1.0)), "a swerve");
     }
 }

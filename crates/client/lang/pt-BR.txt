@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Jogue para subir de nível: cada
 {name} is now VIP!	{name} agora é VIP!
 The shot	A tacada
 Pocket	Caçapa
+Applause	Aplausos
+Wow	Uau
+Handshake	Aperto de mão
+Thinking	Pensativo
+Phew	Ufa
+Heart	Coração
+Cool	Descolado
+Tears of joy	Lágrimas de alegria
+Ice cold	Gelado
+Eight ball	Bola 8
+Bullseye	Na mosca
+Muscle	Músculo
+Trophy	Troféu
+Pumpkin	Abóbora
+Christmas tree	Árvore de Natal
+Wave	Aceno
+Playful	Brincalhão
+Grin	Sorrisão
+Lightning	Raio
+Broom	Vassoura
+Brick wall	Muro de tijolos
+Brain	Cérebro
+Eagle	Águia
+Skull	Caveira
+Gold medal	Medalha de ouro
+Shining star	Estrela brilhante
+Robot	Robô
+Birthday cake	Bolo de aniversário
+Goat	Bode
+Lion	Leão
+Unicorn	Unicórnio
+Bear	Urso
+Wolf	Lobo
+Skull and crossbones	Caveira e ossos
+Sports medal	Medalha esportiva
+Chess pawn	Peão de xadrez
+Hourglass	Ampulheta
+Theatre masks	Máscaras de teatro
+Corn	Milho
+Owl	Coruja
+Ninja	Ninja
+Zombie	Zumbi
+Rainbow	Arco-íris
+Comet	Cometa
+Snail	Caracol
+Boxing glove	Luva de boxe
+Magic wand	Varinha mágica
+Storm	Tempestade
+Boomerang	Bumerangue
+Kangaroo	Canguru
+Swan	Cisne
+Cyclone	Ciclone
+Starstruck	Deslumbrado
+Gem	Joia
+Rocket	Foguete
+Party	Festa
+Hundred points	Cem pontos
+Sparkles	Brilhos
+Dizzy	Tonto
+Off the cushions	Nas tabelas
+Win a rated game by sinking the 8-ball off two cushions or more.	Vença uma partida valendo rating encaçapando a bola 8 depois de duas tabelas ou mais.
+Kick for the win	Chute da vitória
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Vença uma partida valendo rating encaçapando a bola 8 com a branca tocando uma tabela antes de acertar a 8.
+Flawless	Impecável
+Win a rated game in which every one of your shots, five or more, made a ball.	Vença uma partida valendo rating em que todas as suas tacadas, cinco ou mais, encaçaparam uma bola.
+Curveball	Efeito banana
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Encaçape uma bola sua com uma massé: o taco levantado 30° ou mais, com efeito lateral.

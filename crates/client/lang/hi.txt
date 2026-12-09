@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	लेवल बढ़ाने 
 {name} is now VIP!	{name} अब VIP है!
 The shot	शॉट
 Pocket	पॉकेट
+Applause	तालियाँ
+Wow	वाह
+Handshake	हाथ मिलाना
+Thinking	सोच में
+Phew	उफ़
+Heart	दिल
+Cool	कूल
+Tears of joy	खुशी के आँसू
+Ice cold	बर्फ़ सा ठंडा
+Eight ball	8 बॉल
+Bullseye	निशाने पर
+Muscle	मांसपेशी
+Trophy	ट्रॉफ़ी
+Pumpkin	कद्दू
+Christmas tree	क्रिसमस ट्री
+Wave	हाथ हिलाना
+Playful	शरारती
+Grin	मुस्कान
+Lightning	बिजली
+Broom	झाड़ू
+Brick wall	ईंट की दीवार
+Brain	दिमाग
+Eagle	बाज़
+Skull	खोपड़ी
+Gold medal	स्वर्ण पदक
+Shining star	चमकता सितारा
+Robot	रोबोट
+Birthday cake	जन्मदिन का केक
+Goat	बकरी
+Lion	शेर
+Unicorn	यूनिकॉर्न
+Bear	भालू
+Wolf	भेड़िया
+Skull and crossbones	खोपड़ी और हड्डियाँ
+Sports medal	खेल पदक
+Chess pawn	शतरंज का प्यादा
+Hourglass	रेतघड़ी
+Theatre masks	नाट्य मुखौटे
+Corn	मक्का
+Owl	उल्लू
+Ninja	निंजा
+Zombie	ज़ॉम्बी
+Rainbow	इंद्रधनुष
+Comet	धूमकेतु
+Snail	घोंघा
+Boxing glove	मुक्केबाज़ी का दस्ताना
+Magic wand	जादू की छड़ी
+Storm	तूफ़ान
+Boomerang	बूमरैंग
+Kangaroo	कंगारू
+Swan	हंस
+Cyclone	चक्रवात
+Starstruck	मंत्रमुग्ध
+Gem	रत्न
+Rocket	रॉकेट
+Party	पार्टी
+Hundred points	सौ अंक
+Sparkles	चमक
+Dizzy	चक्कर
+Off the cushions	कुशन से
+Win a rated game by sinking the 8-ball off two cushions or more.	दो या अधिक कुशन से 8-बॉल डालकर एक रेटेड गेम जीतें।
+Kick for the win	जीत की किक
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	क्यू बॉल को 8 से पहले कुशन से लगाकर 8-बॉल डालें और रेटेड गेम जीतें।
+Flawless	बेदाग़
+Win a rated game in which every one of your shots, five or more, made a ball.	ऐसा रेटेड गेम जीतें जिसमें आपके हर शॉट, पाँच या अधिक, ने गेंद डाली हो।
+Curveball	कर्वबॉल
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	मासे शॉट से अपनी गेंद डालें: क्यू 30° या अधिक उठा हुआ, साइड स्पिन के साथ।

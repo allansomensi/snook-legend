@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Παίξε για να ανεβ�
 {name} is now VIP!	{name}: πλέον VIP!
 The shot	Η βολή
 Pocket	Τρύπα
+Applause	Χειροκρότημα
+Wow	Ουάου
+Handshake	Χειραψία
+Thinking	Σκεπτικός
+Phew	Πω πω
+Heart	Καρδιά
+Cool	Κουλ
+Tears of joy	Δάκρυα χαράς
+Ice cold	Παγωμένος
+Eight ball	Μπάλα 8
+Bullseye	Διάνα
+Muscle	Μύες
+Trophy	Τρόπαιο
+Pumpkin	Κολοκύθα
+Christmas tree	Χριστουγεννιάτικο δέντρο
+Wave	Χαιρετισμός
+Playful	Παιχνιδιάρης
+Grin	Πλατύ χαμόγελο
+Lightning	Κεραυνός
+Broom	Σκούπα
+Brick wall	Τοίχος από τούβλα
+Brain	Εγκέφαλος
+Eagle	Αετός
+Skull	Κρανίο
+Gold medal	Χρυσό μετάλλιο
+Shining star	Λαμπερό αστέρι
+Robot	Ρομπότ
+Birthday cake	Τούρτα γενεθλίων
+Goat	Κατσίκα
+Lion	Λιοντάρι
+Unicorn	Μονόκερος
+Bear	Αρκούδα
+Wolf	Λύκος
+Skull and crossbones	Νεκροκεφαλή
+Sports medal	Αθλητικό μετάλλιο
+Chess pawn	Πιόνι σκακιού
+Hourglass	Κλεψύδρα
+Theatre masks	Θεατρικές μάσκες
+Corn	Καλαμπόκι
+Owl	Κουκουβάγια
+Ninja	Νίντζα
+Zombie	Ζόμπι
+Rainbow	Ουράνιο τόξο
+Comet	Κομήτης
+Snail	Σαλιγκάρι
+Boxing glove	Γάντι πυγμαχίας
+Magic wand	Μαγικό ραβδί
+Storm	Καταιγίδα
+Boomerang	Μπούμερανγκ
+Kangaroo	Καγκουρό
+Swan	Κύκνος
+Cyclone	Κυκλώνας
+Starstruck	Μαγεμένος
+Gem	Πολύτιμος λίθος
+Rocket	Πύραυλος
+Party	Πάρτι
+Hundred points	Εκατό πόντοι
+Sparkles	Λάμψεις
+Dizzy	Ζαλισμένος
+Off the cushions	Από τις μπάντες
+Win a rated game by sinking the 8-ball off two cushions or more.	Κέρδισε ένα βαθμολογημένο παιχνίδι βάζοντας την 8 από δύο μπάντες ή περισσότερες.
+Kick for the win	Κλοτσιά για τη νίκη
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Κέρδισε ένα βαθμολογημένο παιχνίδι βάζοντας την 8 με τη λευκή να χτυπά μπάντα πριν από την 8.
+Flawless	Άψογος
+Win a rated game in which every one of your shots, five or more, made a ball.	Κέρδισε ένα βαθμολογημένο παιχνίδι όπου κάθε χτύπημά σου, πέντε ή περισσότερα, έβαλε μπάλα.
+Curveball	Καμπύλη μπάλα
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Βάλε μια δική σου μπάλα με massé: η στέκα σηκωμένη 30° ή περισσότερο, με πλάγιο φάλτσο.

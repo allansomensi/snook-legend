@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	เล่น​เพื่อ�
 {name} is now VIP!	{name} เป็น VIP แล้ว!
 The shot	การแทง
 Pocket	หลุม
+Applause	ปรบมือ
+Wow	ว้าว
+Handshake	จับ​มือ
+Thinking	ครุ่น​คิด
+Phew	เฮ้อ
+Heart	หัวใจ
+Cool	เท่
+Tears of joy	น้ำตา​แห่ง​ความ​สุข
+Ice cold	หนาว​เหน็บ
+Eight ball	ลูก​แปด
+Bullseye	เข้า​เป้า
+Muscle	กล้าม
+Trophy	ถ้วย​รางวัล
+Pumpkin	ฟักทอง
+Christmas tree	ต้น​คริสต์มาส
+Wave	โบก​มือ
+Playful	ขี้​เล่น
+Grin	ยิ้ม​กว้าง
+Lightning	สาย​ฟ้า
+Broom	ไม้​กวาด
+Brick wall	กำแพง​อิฐ
+Brain	สมอง
+Eagle	นก​อินทรี
+Skull	หัว​กะโหลก
+Gold medal	เหรียญ​ทอง
+Shining star	ดาว​เปล่ง​ประกาย
+Robot	หุ่น​ยนต์
+Birthday cake	เค้ก​วัน​เกิด
+Goat	แพะ
+Lion	สิงโต
+Unicorn	ยูนิคอร์น
+Bear	หมี
+Wolf	หมาป่า
+Skull and crossbones	หัว​กะโหลก​ไขว้
+Sports medal	เหรียญ​กีฬา
+Chess pawn	เบี้ย​หมาก​รุก
+Hourglass	นาฬิกา​ทราย
+Theatre masks	หน้า​กาก​ละคร
+Corn	ข้าว​โพด
+Owl	นก​ฮูก
+Ninja	นินจา
+Zombie	ซอมบี้
+Rainbow	รุ้ง​กิน​น้ำ
+Comet	ดาว​หาง
+Snail	หอย​ทาก
+Boxing glove	นวม​ชก​มวย
+Magic wand	ไม้​กายสิทธิ์
+Storm	พายุ
+Boomerang	บูมเมอแรง
+Kangaroo	จิงโจ้
+Swan	หงส์
+Cyclone	ไซโคลน
+Starstruck	ตา​เป็น​ประกาย
+Gem	อัญมณี
+Rocket	จรวด
+Party	ปาร์ตี้
+Hundred points	ร้อย​คะแนน
+Sparkles	ประกาย​แวว​วับ
+Dizzy	เวียน​หัว
+Off the cushions	ผ่าน​ขอบ​โต๊ะ
+Win a rated game by sinking the 8-ball off two cushions or more.	ชนะ​เกม​จัด​อันดับ​โดย​แทง​ลูก​แปด​ลง​หลัง​กระทบ​ขอบ​สอง​ครั้ง​ขึ้น​ไป
+Kick for the win	เตะ​เพื่อ​ชัย​ชนะ
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	ชนะ​เกม​จัด​อันดับ​โดย​ให้​ลูก​ขาว​กระทบ​ขอบ​ก่อน​ชน​ลูก​แปด​ลง
+Flawless	ไร้​ที่​ติ
+Win a rated game in which every one of your shots, five or more, made a ball.	ชนะ​เกม​จัด​อันดับ​ที่​ทุก​ไม้​ของ​คุณ​ห้า​ไม้​ขึ้น​ไป​แทง​ลูก​ลง
+Curveball	ลูก​โค้ง
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	แทง​ลูก​ของ​คุณ​ลง​ด้วย​ลูก​มัสเซ่​ยก​ไม้​คิว​30°​ขึ้น​ไป​พร้อม​ลูก​ข้าง

@@ -1250,12 +1250,7 @@ pub fn overlay(m: &Match, scene: &Scene, time: f32) -> Overlay {
         use snook_legend_proto::drills::Goal;
         let pulse = 0.5 + 0.5 * (time * 3.0).sin();
         let gold = Color::new(1.0, 0.82, 0.25, 0.55 + 0.35 * pulse);
-        let pocket = match run.drill().goal {
-            Goal::Pot { pocket, .. }
-            | Goal::Bank { pocket, .. }
-            | Goal::Position { pocket, .. } => Some(pocket),
-            _ => None,
-        };
+        let pocket = run.drill().goal.pocket();
         if let Some(id) = pocket {
             out.guides.push(Guide::Ring {
                 center: surface(scene.pocket_center(id), POCKET_RING_HEIGHT),

@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Speel om in niveau te stijgen: e
 {name} is now VIP!	{name} is nu VIP!
 The shot	De stoot
 Pocket	Pocket
+Applause	Applaus
+Wow	Wauw
+Handshake	Handdruk
+Thinking	Nadenkend
+Phew	Pfoe
+Heart	Hart
+Cool	Cool
+Tears of joy	Tranen van vreugde
+Ice cold	IJskoud
+Eight ball	Achtbal
+Bullseye	In de roos
+Muscle	Spierballen
+Trophy	Trofee
+Pumpkin	Pompoen
+Christmas tree	Kerstboom
+Wave	Zwaaien
+Playful	Speels
+Grin	Grijns
+Lightning	Bliksem
+Broom	Bezem
+Brick wall	Bakstenen muur
+Brain	Brein
+Eagle	Adelaar
+Skull	Schedel
+Gold medal	Gouden medaille
+Shining star	Stralende ster
+Robot	Robot
+Birthday cake	Verjaardagstaart
+Goat	Geit
+Lion	Leeuw
+Unicorn	Eenhoorn
+Bear	Beer
+Wolf	Wolf
+Skull and crossbones	Doodshoofd
+Sports medal	Sportmedaille
+Chess pawn	Schaakpion
+Hourglass	Zandloper
+Theatre masks	Theatermaskers
+Corn	Maïs
+Owl	Uil
+Ninja	Ninja
+Zombie	Zombie
+Rainbow	Regenboog
+Comet	Komeet
+Snail	Slak
+Boxing glove	Bokshandschoen
+Magic wand	Toverstaf
+Storm	Onweer
+Boomerang	Boemerang
+Kangaroo	Kangoeroe
+Swan	Zwaan
+Cyclone	Cycloon
+Starstruck	Sterrenogen
+Gem	Edelsteen
+Rocket	Raket
+Party	Feest
+Hundred points	Honderd punten
+Sparkles	Glinsteringen
+Dizzy	Duizelig
+Off the cushions	Over de banden
+Win a rated game by sinking the 8-ball off two cushions or more.	Win een ratingpartij door de 8 via twee of meer banden te potten.
+Kick for the win	Bandstoot voor de winst
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Win een ratingpartij door de 8 te potten met de speelbal die eerst een band raakt.
+Flawless	Foutloos
+Win a rated game in which every one of your shots, five or more, made a ball.	Win een ratingpartij waarin elke stoot van jou, vijf of meer, een bal potte.
+Curveball	Curvebal
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Pot een eigen bal met een massé: de keu 30° of meer omhoog, met zijeffect.

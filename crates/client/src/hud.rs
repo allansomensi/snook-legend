@@ -2507,9 +2507,9 @@ impl Hud {
                     MUTED,
                 );
             }
-            // Had or not, it says how it is won.
+            // Its name only: how it is won is on the profile.
             if hover {
-                tip = Some((crate::reactions::how(r, unlocked), c));
+                tip = Some((t(r.name).to_string(), c));
             }
         }
         if let Some((text, c)) = tip {

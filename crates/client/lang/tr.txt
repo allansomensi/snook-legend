@@ -2736,3 +2736,70 @@ Play to level up: every level holds a surprise.	Seviye atlamak için oyna: her s
 {name} is now VIP!	{name} artık VIP!
 The shot	Vuruş
 Pocket	Cep
+Applause	Alkış
+Wow	Vay
+Handshake	El sıkışma
+Thinking	Düşünceli
+Phew	Oh be
+Heart	Kalp
+Cool	Havalı
+Tears of joy	Sevinç gözyaşları
+Ice cold	Buz gibi
+Eight ball	8 topu
+Bullseye	Tam isabet
+Muscle	Kas
+Trophy	Kupa
+Pumpkin	Balkabağı
+Christmas tree	Yılbaşı ağacı
+Wave	El sallama
+Playful	Şakacı
+Grin	Sırıtma
+Lightning	Şimşek
+Broom	Süpürge
+Brick wall	Tuğla duvar
+Brain	Beyin
+Eagle	Kartal
+Skull	Kafatası
+Gold medal	Altın madalya
+Shining star	Parlayan yıldız
+Robot	Robot
+Birthday cake	Doğum günü pastası
+Goat	Keçi
+Lion	Aslan
+Unicorn	Tek boynuzlu at
+Bear	Ayı
+Wolf	Kurt
+Skull and crossbones	Kurukafa ve kemikler
+Sports medal	Spor madalyası
+Chess pawn	Satranç piyonu
+Hourglass	Kum saati
+Theatre masks	Tiyatro maskeleri
+Corn	Mısır
+Owl	Baykuş
+Ninja	Ninja
+Zombie	Zombi
+Rainbow	Gökkuşağı
+Comet	Kuyruklu yıldız
+Snail	Salyangoz
+Boxing glove	Boks eldiveni
+Magic wand	Sihirli değnek
+Storm	Fırtına
+Boomerang	Bumerang
+Kangaroo	Kanguru
+Swan	Kuğu
+Cyclone	Kasırga
+Starstruck	Hayran
+Gem	Mücevher
+Rocket	Roket
+Party	Parti
+Hundred points	Yüz puan
+Sparkles	Pırıltılar
+Dizzy	Başı dönmüş
+Off the cushions	Bantlardan
+Win a rated game by sinking the 8-ball off two cushions or more.	Sekiz topunu iki veya daha fazla banttan sokarak puanlı bir oyun kazan.
+Kick for the win	Galibiyet vuruşu
+Win a rated game by sinking the 8-ball with the cue ball off a cushion before it touches the 8.	Beyaz top sekize değmeden önce banda çarparak sekizi sokup puanlı bir oyun kazan.
+Flawless	Kusursuz
+Win a rated game in which every one of your shots, five or more, made a ball.	Her vuruşunun, beş veya daha fazla, top soktuğu puanlı bir oyun kazan.
+Curveball	Falsolu vuruş
+Make a ball of yours with a massé: the cue raised 30° or more, with side spin.	Masse ile kendi topunu sok: ıstaka 30° veya daha fazla kaldırılmış, yan falsolu.

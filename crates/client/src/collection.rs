@@ -92,10 +92,7 @@ impl Entry {
     fn name(self) -> &'static str {
         match self {
             Entry::Item(i) => t(i.name),
-            Entry::Reaction(r) => match r.item() {
-                Some(i) => t(i.name),
-                None => reaction_name(r),
-            },
+            Entry::Reaction(r) => t(r.name),
         }
     }
 
@@ -124,15 +121,6 @@ fn offered(e: Entry, online: &Online) -> bool {
         Entry::Reaction(r) => r.achievement().is_some_and(|a| a.retired),
     };
     !retired || has(e, online)
-}
-
-/// A reaction's name: its item's, or its achievement's.
-fn reaction_name(r: &Reaction) -> &'static str {
-    match r.achievement() {
-        Some(a) => t(a.title),
-        None if r.is_vip() => "VIP",
-        None => t("Reaction"),
-    }
 }
 
 /// The colour of a rarity.

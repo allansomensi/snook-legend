@@ -1984,7 +1984,6 @@ pub const ITEMS: &[Item] = &[
     reaction("reaction_ok_hand", "OK", Price::Coins(800), "ok_hand"),
     reaction("reaction_crossed_fingers", "Fingers crossed", Price::Coins(800), "crossed_fingers"),
     reaction("reaction_call_me", "Call me", Price::Coins(800), "call_me"),
-    reaction("reaction_nerd", "Nerd", Price::Coins(900), "nerd"),
     reaction("reaction_money_face", "Money face", Price::Coins(1000), "money_face"),
     reaction("reaction_monocle", "Monocle", Price::Coins(1000), "monocle"),
     reaction("reaction_facepalm", "Facepalm", Price::Coins(1200), "facepalm"),

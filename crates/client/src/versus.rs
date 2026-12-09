@@ -1697,12 +1697,7 @@ fn drill_sketch(ui: &Ui, d: &snook_legend_proto::drills::Drill, area: Rect) {
     draw_rectangle(cloth.x, cloth.y, cloth.w, cloth.h, CLOTH);
     let hx = cloth.x + cloth.w * 0.25;
     draw_line(hx, cloth.y, hx, cloth.y + cloth.h, 1.0, Color::new(1.0, 1.0, 1.0, 0.10));
-    let target = match d.goal {
-        Goal::Pot { pocket, .. } | Goal::Bank { pocket, .. } | Goal::Position { pocket, .. } => {
-            Some(pocket)
-        }
-        _ => None,
-    };
+    let target = d.goal.pocket();
     let pocket_r = (rail * 0.42).max(4.0);
     for p in &table.pockets {
         let c = at(p.hole_center);

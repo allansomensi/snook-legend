@@ -588,6 +588,7 @@ Quit	Выход
 Reconnected.	Соединение восстановлено.
 Rematch	Реванш
 Resign this game	Сдать партию
+Restart the drill	Начать упражнение заново
 Restart the game to apply this change.	Перезапустите игру, чтобы применить изменение.
 Resume	Продолжить
 Retry	Повторить
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Чемпион тура
 Champion of the tour	Чемпион тура
 Beat all fifteen opponents of the computer tour.	Победите всех пятнадцать соперников тура против компьютера.
+Perfectionist	Перфекционист
+Complete every drill with 3 stars.	Пройдите все упражнения на 3 звезды.
 Connection lost. Reconnecting (attempt {n})…	Соединение потеряно. Переподключение (попытка {n})…
 Connection lost. Reconnecting…	Соединение потеряно. Переподключение…
 Foul by {shooter}: {foul}.	Фол игрока {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Посмотреть решающий удар е�
 Next: {name}	Далее: {name}
 Drag on the table to aim, or click a ball	Тяните по столу, чтобы прицелиться, или нажмите на шар
 Set the power	Задайте силу
+Spin and elevation: where the cue strikes the cue ball	Винт и наклон кия: куда кий бьёт по битку
+Every control is listed in the menu	Всё управление описано в меню
 Let go of {key} to shoot · Esc cancels	Отпустите {key} для удара · Esc — отмена
 Staff accounts can't change their username.	Служебные аккаунты не могут менять имя пользователя.
 That password can't be used. Choose another one.	Этот пароль нельзя использовать. Выберите другой.

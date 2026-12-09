@@ -1283,19 +1283,27 @@ async fn game() {
         if let Some(m) = current.as_mut() {
             m.talk = config.opponent_talk;
             m.head_string = config.head_string;
-            // A first game against the computer or two players here: the
-            // pointers, until the player has taken two shots.
-            m.coach = !config.coached && !m.is_online() && !m.is_replay();
-            if m.coach
-                && m.timeline
+            // The first games against the computer or two players here: the
+            // tour's pointers, a step for each shot the player takes (kept
+            // from one game to the next until the last one).
+            let on = !config.coached && !m.is_online() && !m.is_replay();
+            if on {
+                let shots = m
+                    .timeline
                     .iter()
                     .filter(|s| m.controllers[s.shooter] == game::Controller::Human)
-                    .count()
-                    >= 2
-            {
-                config.coached = true;
-                config.save();
+                    .count();
+                // (A new game in the same match starts its count again.)
+                let new = shots.saturating_sub(m.coach_seen.unwrap_or(shots));
+                m.coach_seen = Some(shots);
+                if new > 0 {
+                    let step = (config.coach_step as usize + new).min(hud::COACH_STEPS as usize);
+                    config.coach_step = step as u8;
+                    config.coached = config.coach_step >= hud::COACH_STEPS;
+                    config.save();
+                }
             }
+            m.coach = (on && !config.coached).then_some(config.coach_step);
             // Offline, the first player is this one.
             if m.online.is_none() && m.avatars[0] != config.avatar {
                 m.avatars[0] = config.avatar.clone();
@@ -1546,6 +1554,10 @@ async fn game() {
                     }
                     match action {
                         HudAction::DrillAgain(code) if has_account(&online) => {
+                            // Restarted half-way: the session so far goes
+                            // first (the server keeps one at a time, and
+                            // the new one would end it uncounted).
+                            send_run(m, &mut online, &mut unsent_runs);
                             waiting = Some((ask_drill(&mut online, code), get_time()));
                         }
                         HudAction::DrillAgain(code) => {

@@ -588,6 +588,7 @@ Quit	बाहर निकलें
 Reconnected.	फिर से कनेक्ट हो गया।
 Rematch	रीमैच
 Resign this game	इस गेम में हार मानें
+Restart the drill	ड्रिल फिर से शुरू करें
 Restart the game to apply this change.	यह बदलाव लागू करने के लिए गेम रीस्टार्ट करें।
 Resume	जारी रखें
 Retry	फिर कोशिश करें
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	टूर चैंपियन
 Champion of the tour	टूर का चैंपियन
 Beat all fifteen opponents of the computer tour.	कंप्यूटर टूर के सभी पंद्रह विरोधियों को हराएँ।
+Perfectionist	परफ़ेक्शनिस्ट
+Complete every drill with 3 stars.	सभी ड्रिल 3 स्टार के साथ पूरी करें।
 Connection lost. Reconnecting (attempt {n})…	कनेक्शन टूट गया। फिर से कनेक्ट हो रहा है (कोशिश {n})…
 Connection lost. Reconnecting…	कनेक्शन टूट गया। फिर से कनेक्ट हो रहा है…
 Foul by {shooter}: {foul}.	{shooter} का फ़ाउल: {foul}।
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	निर्णायक शॉट फिर स�
 Next: {name}	अगला: {name}
 Drag on the table to aim, or click a ball	निशाना लगाने के लिए टेबल पर खींचें, या किसी बॉल पर क्लिक करें
 Set the power	पावर सेट करें
+Spin and elevation: where the cue strikes the cue ball	स्पिन और ऊँचाई: क्यू सफ़ेद बॉल को कहाँ मारेगा
+Every control is listed in the menu	सभी कंट्रोल मेन्यू में दिए गए हैं
 Let go of {key} to shoot · Esc cancels	शॉट मारने के लिए {key} छोड़ें · Esc रद्द करता है
 Staff accounts can't change their username.	स्टाफ़ अकाउंट अपना यूज़रनेम नहीं बदल सकते।
 That password can't be used. Choose another one.	वह पासवर्ड इस्तेमाल नहीं हो सकता। कोई और चुनें।

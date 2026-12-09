@@ -309,3 +309,41 @@ async fn drill_session(c: &mut Client, code: &str) -> u64 {
         _ => unreachable!(),
     }
 }
+
+/// Perfectionist: three stars in every drill. A player who has them all
+/// gets it when the drills are opened (the stars may have come before the
+/// achievement was there), and only once.
+#[tokio::test]
+async fn three_stars_everywhere_is_perfectionist() {
+    use snook_legend_proto::drills;
+    let (url, server) = start().await;
+    let mut a = Client::register(&url, "alice").await;
+    let alice = server.store.user_by_name("alice").await.unwrap().unwrap();
+    // Every drill on three stars but the last, a try short of it.
+    let (last, rest) = drills::DRILLS.split_last().unwrap();
+    for d in rest {
+        server.store.drill_record(alice.id, d.code, d.tries, 1).await.unwrap();
+    }
+    server.store.drill_record(alice.id, last.code, last.tries - 1, 1).await.unwrap();
+    let has =
+        |all: Vec<(String, i64)>| all.iter().filter(|(c, _)| c == drills::ACHIEVEMENT).count();
+    a.send(ClientMsg::Drills).await;
+    a.expect("drills", |m| matches!(m, ServerMsg::Drills { .. })).await;
+    // (A second look: the first one's check is over by its answer.)
+    a.send(ClientMsg::Drills).await;
+    a.expect("drills", |m| matches!(m, ServerMsg::Drills { .. })).await;
+    assert_eq!(has(server.store.achievements(alice.id).await.unwrap()), 0, "a star short");
+    // The last one perfect too.
+    server.store.drill_record(alice.id, last.code, last.tries, 2).await.unwrap();
+    a.send(ClientMsg::Drills).await;
+    a.expect(
+        "perfectionist",
+        |m| matches!(m, ServerMsg::AchievementUnlocked { code } if code == drills::ACHIEVEMENT),
+    )
+    .await;
+    a.send(ClientMsg::Drills).await;
+    a.expect("drills", |m| matches!(m, ServerMsg::Drills { .. })).await;
+    a.send(ClientMsg::Drills).await;
+    a.expect("drills", |m| matches!(m, ServerMsg::Drills { .. })).await;
+    assert_eq!(has(server.store.achievements(alice.id).await.unwrap()), 1);
+}

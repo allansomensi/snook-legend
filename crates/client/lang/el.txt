@@ -588,6 +588,7 @@ Quit	Έξοδος
 Reconnected.	Επανασυνδέθηκες.
 Rematch	Ρεβάνς
 Resign this game	Παραίτηση από την παρτίδα
+Restart the drill	Επανέναρξη άσκησης
 Restart the game to apply this change.	Επανεκκίνησε το παιχνίδι για να εφαρμοστεί η αλλαγή.
 Resume	Συνέχεια
 Retry	Ξανά
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Πρωταθλητής του τουρ
 Champion of the tour	Πρωταθλητής του τουρ
 Beat all fifteen opponents of the computer tour.	Νίκησε και τους δεκαπέντε αντιπάλους του τουρ με τον υπολογιστή.
+Perfectionist	Τελειομανής
+Complete every drill with 3 stars.	Ολοκλήρωσε όλες τις ασκήσεις με 3 αστέρια.
 Connection lost. Reconnecting (attempt {n})…	Η σύνδεση χάθηκε. Επανασύνδεση (προσπάθεια {n})…
 Connection lost. Reconnecting…	Η σύνδεση χάθηκε. Επανασύνδεση…
 Foul by {shooter}: {foul}.	Φάουλ από {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Δες ξανά το καθοριστικό χτύ
 Next: {name}	Επόμενος: {name}
 Drag on the table to aim, or click a ball	Σύρε στο τραπέζι για να σημαδέψεις ή κάνε κλικ σε μπάλα
 Set the power	Ρύθμισε τη δύναμη
+Spin and elevation: where the cue strikes the cue ball	Φάλτσο και ανύψωση: πού χτυπά η στέκα τη λευκή μπάλα
+Every control is listed in the menu	Όλα τα χειριστήρια είναι στο μενού
 Let go of {key} to shoot · Esc cancels	Άφησε το {key} για να χτυπήσεις · Esc ακύρωση
 Staff accounts can't change their username.	Οι λογαριασμοί της ομάδας δεν μπορούν να αλλάξουν όνομα χρήστη.
 That password can't be used. Choose another one.	Αυτός ο κωδικός δεν μπορεί να χρησιμοποιηθεί. Διάλεξε άλλον.

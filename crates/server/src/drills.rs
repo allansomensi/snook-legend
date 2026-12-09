@@ -51,7 +51,20 @@ pub async fn info(server: &Server, me: &User) -> Option<Info> {
 }
 
 fn stars_of(bests: &[(String, u32)]) -> u32 {
-    bests.iter().filter_map(|(c, b)| drills::drill(c).map(|d| drills::stars(d, *b))).sum()
+    drills::total_stars(bests)
+}
+
+/// Perfectionist, for three stars in every drill: when the last one comes,
+/// and for whoever had them all before the achievement was there (when the
+/// drills are opened).
+async fn check_perfect(server: &Server, me: &User, bests: &[(String, u32)]) {
+    if !drills::perfect(bests) {
+        return;
+    }
+    let had = server.store.achievements(me.id).await;
+    if had.is_ok_and(|had| !had.iter().any(|(c, _)| c == drills::ACHIEVEMENT)) {
+        server.award_achievement(me, drills::ACHIEVEMENT).await;
+    }
 }
 
 pub async fn handle(server: &Server, me: &User, msg: ClientMsg, send: &impl Fn(ServerMsg)) {
@@ -60,7 +73,12 @@ pub async fn handle(server: &Server, me: &User, msg: ClientMsg, send: &impl Fn(S
         None => ServerMsg::Error { message: "Something went wrong. Try again.".into() },
     };
     match msg {
-        ClientMsg::Drills => send(info_msg(info(server, me).await)),
+        ClientMsg::Drills => {
+            send(info_msg(info(server, me).await));
+            if let Ok(bests) = server.store.drill_bests(me.id).await {
+                check_perfect(server, me, &bests).await;
+            }
+        }
         ClientMsg::DrillStart { code } => {
             if drills::drill(&code).is_none() {
                 return send(ServerMsg::DrillResult { code, result: Err(Refused::UnknownDrill) });
@@ -139,6 +157,7 @@ async fn submit(
             if rating > 0 {
                 let _ = server.store.set_challenge_rating(me.id, rating, stars_of(&bests), t).await;
             }
+            check_perfect(server, me, &bests).await;
         }
         let gained =
             drills::stars(d, score).saturating_sub(before.map_or(0, |b| drills::stars(d, b)));

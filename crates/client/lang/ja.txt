@@ -588,6 +588,7 @@ Quit	終了
 Reconnected.	再接続しました。
 Rematch	再戦
 Resign this game	このゲームを投了
+Restart the drill	ドリルをやり直す
 Restart the game to apply this change.	変更を反映するにはゲームを再起動してください。
 Resume	再開
 Retry	再試行
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	ツアー王者
 Champion of the tour	ツアーチャンピオン
 Beat all fifteen opponents of the computer tour.	コンピューターツアーの15人の相手全員に勝つ。
+Perfectionist	完璧主義者
+Complete every drill with 3 stars.	すべてのドリルを星3つでクリアする。
 Connection lost. Reconnecting (attempt {n})…	接続が切れました。再接続中（{n}回目）…
 Connection lost. Reconnecting…	接続が切れました。再接続中…
 Foul by {shooter}: {foul}.	{shooter}のファウル：{foul}。
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	決着のショットをもう一度見る
 Next: {name}	次：{name}
 Drag on the table to aim, or click a ball	テーブルをドラッグして狙うか、ボールをクリック
 Set the power	パワーを調整
+Spin and elevation: where the cue strikes the cue ball	スピンとキューの角度：キューが手球のどこを撞くか
+Every control is listed in the menu	操作方法はすべてメニューにあります
 Let go of {key} to shoot · Esc cancels	{key}を離すとショット · Escでキャンセル
 Staff accounts can't change their username.	運営アカウントはユーザー名を変更できません。
 That password can't be used. Choose another one.	そのパスワードは使えません。別のパスワードを選んでください。

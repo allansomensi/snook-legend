@@ -588,6 +588,7 @@ Quit	退出
 Reconnected.	已重新连接。
 Rematch	再来一局
 Resign this game	认输本局
+Restart the drill	重新开始训练
 Restart the game to apply this change.	重启游戏后生效。
 Resume	继续
 Retry	重试
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	巡回赛冠军
 Champion of the tour	巡回赛冠军
 Beat all fifteen opponents of the computer tour.	击败人机巡回赛的全部十五位对手。
+Perfectionist	完美主义者
+Complete every drill with 3 stars.	以三星完成所有训练。
 Connection lost. Reconnecting (attempt {n})…	连接已断开。正在重新连接（第{n}次尝试）…
 Connection lost. Reconnecting…	连接已断开。正在重新连接…
 Foul by {shooter}: {foul}.	{shooter}犯规：{foul}。
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	重看制胜一杆
 Next: {name}	下一位：{name}
 Drag on the table to aim, or click a ball	在球台上拖动瞄准，或点击一颗球
 Set the power	调整力度
+Spin and elevation: where the cue strikes the cue ball	杆法与抬杆：球杆击打母球的位置
+Every control is listed in the menu	所有操作都列在菜单中
 Let go of {key} to shoot · Esc cancels	松开{key}击球 · Esc取消
 Staff accounts can't change their username.	工作人员账号无法修改用户名。
 That password can't be used. Choose another one.	该密码无法使用，请换一个。

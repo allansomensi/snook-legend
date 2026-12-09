@@ -588,6 +588,7 @@ Quit	Lumabas
 Reconnected.	Nakakonekta ulit.
 Rematch	Rematch
 Resign this game	Sumuko sa larong ito
+Restart the drill	Ulitin ang drill
 Restart the game to apply this change.	I-restart ang laro para mailapat ang pagbabagong ito.
 Resume	Ituloy
 Retry	Subukan ulit
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Kampeon ng Tour
 Champion of the tour	Kampeon ng Tour
 Beat all fifteen opponents of the computer tour.	Talunin ang labinlimang kalaban ng computer tour.
+Perfectionist	Perpeksiyonista
+Complete every drill with 3 stars.	Tapusin ang lahat ng drill nang may 3 bituin.
 Connection lost. Reconnecting (attempt {n})…	Nawala ang koneksiyon. Kumokonekta ulit (subok {n})…
 Connection lost. Reconnecting…	Nawala ang koneksiyon. Kumokonekta ulit…
 Foul by {shooter}: {foul}.	Foul ni {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Panoorin ulit ang tirang nagpasya
 Next: {name}	Susunod: {name}
 Drag on the table to aim, or click a ball	I-drag sa mesa para umasinta, o i-click ang isang bola
 Set the power	Itakda ang lakas
+Spin and elevation: where the cue strikes the cue ball	Spin at elevation: kung saan tatamaan ng tako ang cue ball
+Every control is listed in the menu	Nasa menu ang lahat ng kontrol
 Let go of {key} to shoot · Esc cancels	Bitawan ang {key} para tumira · Esc para kanselahin
 Staff accounts can't change their username.	Hindi puwedeng magpalit ng username ang mga staff account.
 That password can't be used. Choose another one.	Hindi puwedeng gamitin ang password na iyan. Pumili ng iba.

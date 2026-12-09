@@ -588,6 +588,7 @@ Quit	Zakończ
 Reconnected.	Połączono ponownie.
 Rematch	Rewanż
 Resign this game	Poddaj tę partię
+Restart the drill	Zacznij ćwiczenie od nowa
 Restart the game to apply this change.	Uruchom grę ponownie, aby zastosować tę zmianę.
 Resume	Wznów
 Retry	Ponów
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Zwycięzca trasy
 Champion of the tour	Pogromca trasy
 Beat all fifteen opponents of the computer tour.	Pokonaj wszystkich piętnastu przeciwników z trasy komputerowej.
+Perfectionist	Perfekcjonista
+Complete every drill with 3 stars.	Ukończ wszystkie ćwiczenia na 3 gwiazdki.
 Connection lost. Reconnecting (attempt {n})…	Utracono połączenie. Ponowne łączenie (próba {n})…
 Connection lost. Reconnecting…	Utracono połączenie. Ponowne łączenie…
 Foul by {shooter}: {foul}.	Faul gracza {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Obejrzyj ponownie decydujące uderzenie
 Next: {name}	Następny: {name}
 Drag on the table to aim, or click a ball	Przeciągnij po stole, aby celować, albo kliknij bilę
 Set the power	Ustaw siłę
+Spin and elevation: where the cue strikes the cue ball	Rotacja i uniesienie: gdzie kij uderza białą bilę
+Every control is listed in the menu	Całe sterowanie znajdziesz w menu
 Let go of {key} to shoot · Esc cancels	Puść {key}, aby uderzyć · Esc anuluje
 Staff accounts can't change their username.	Konta obsługi nie mogą zmieniać nazwy użytkownika.
 That password can't be used. Choose another one.	Tego hasła nie można użyć. Wybierz inne.

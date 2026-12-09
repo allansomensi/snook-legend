@@ -588,6 +588,7 @@ Quit	Sair
 Reconnected.	Reconectado.
 Rematch	Revanche
 Resign this game	Desistir desta partida
+Restart the drill	Recomeçar o treino
 Restart the game to apply this change.	Reinicie o jogo para aplicar esta mudança.
 Resume	Continuar
 Retry	Tentar de novo
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Campeão do circuito
 Champion of the tour	Campeão do circuito
 Beat all fifteen opponents of the computer tour.	Vença os quinze adversários do circuito contra o computador.
+Perfectionist	Perfeccionista
+Complete every drill with 3 stars.	Complete todos os treinos com 3 estrelas.
 Connection lost. Reconnecting (attempt {n})…	Conexão perdida. Reconectando (tentativa {n})…
 Connection lost. Reconnecting…	Conexão perdida. Reconectando…
 Foul by {shooter}: {foul}.	Falta de {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Ver de novo a tacada decisiva
 Next: {name}	Próximo: {name}
 Drag on the table to aim, or click a ball	Arraste na mesa para mirar, ou clique numa bola
 Set the power	Ajuste a força
+Spin and elevation: where the cue strikes the cue ball	Efeito e elevação: onde o taco bate na bola branca
+Every control is listed in the menu	Todos os controles estão no menu
 Let go of {key} to shoot · Esc cancels	Solte {key} para tacar · Esc cancela
 Staff accounts can't change their username.	Contas da equipe não podem mudar o nome de usuário.
 That password can't be used. Choose another one.	Essa senha não pode ser usada. Escolha outra.

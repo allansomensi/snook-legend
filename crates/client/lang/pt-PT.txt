@@ -588,6 +588,7 @@ Quit	Sair
 Reconnected.	Ligação restabelecida.
 Rematch	Desforra
 Resign this game	Desistir desta partida
+Restart the drill	Recomeçar o treino
 Restart the game to apply this change.	Reinicia o jogo para aplicar esta alteração.
 Resume	Continuar
 Retry	Tentar de novo
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Campeão do circuito
 Champion of the tour	Campeão do circuito
 Beat all fifteen opponents of the computer tour.	Vence os quinze adversários do circuito contra o computador.
+Perfectionist	Perfeccionista
+Complete every drill with 3 stars.	Completa todos os treinos com 3 estrelas.
 Connection lost. Reconnecting (attempt {n})…	Ligação perdida. A restabelecer (tentativa {n})…
 Connection lost. Reconnecting…	Ligação perdida. A restabelecer…
 Foul by {shooter}: {foul}.	Falta de {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Rever a jogada decisiva
 Next: {name}	A seguir: {name}
 Drag on the table to aim, or click a ball	Arrasta na mesa para apontar ou clica numa bola
 Set the power	Ajusta a força
+Spin and elevation: where the cue strikes the cue ball	Efeito e elevação: onde o taco bate na bola branca
+Every control is listed in the menu	Todos os controlos estão no menu
 Let go of {key} to shoot · Esc cancels	Solta {key} para jogar · Esc cancela
 Staff accounts can't change their username.	As contas da equipa não podem mudar o nome de utilizador.
 That password can't be used. Choose another one.	Essa palavra-passe não pode ser usada. Escolhe outra.

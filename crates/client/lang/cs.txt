@@ -588,6 +588,7 @@ Quit	Ukončit
 Reconnected.	Znovu připojeno.
 Rematch	Odveta
 Resign this game	Vzdát tuto hru
+Restart the drill	Začít cvičení znovu
 Restart the game to apply this change.	Změna se projeví po restartu hry.
 Resume	Pokračovat
 Retry	Zkusit znovu
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Šampion turné
 Champion of the tour	Šampion turné
 Beat all fifteen opponents of the computer tour.	Poraz všech patnáct soupeřů turné proti počítači.
+Perfectionist	Perfekcionista
+Complete every drill with 3 stars.	Dokonči všechna cvičení se 3 hvězdami.
 Connection lost. Reconnecting (attempt {n})…	Spojení ztraceno. Znovu se připojuji (pokus {n})…
 Connection lost. Reconnecting…	Spojení ztraceno. Znovu se připojuji…
 Foul by {shooter}: {foul}.	Faul hráče {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Znovu přehrát rozhodující šťouch
 Next: {name}	Další: {name}
 Drag on the table to aim, or click a ball	Miř tažením po stole, nebo klikni na kouli
 Set the power	Nastav sílu
+Spin and elevation: where the cue strikes the cue ball	Falš a náklon: kam tágo udeří bílou kouli
+Every control is listed in the menu	Všechno ovládání najdeš v menu
 Let go of {key} to shoot · Esc cancels	Pusť {key} a šťouchni · Esc zruší
 Staff accounts can't change their username.	Účty týmu nemůžou měnit uživatelské jméno.
 That password can't be used. Choose another one.	Toto heslo nejde použít. Zvol jiné.

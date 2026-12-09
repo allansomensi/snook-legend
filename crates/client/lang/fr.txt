@@ -588,6 +588,7 @@ Quit	Quitter
 Reconnected.	Reconnecté.
 Rematch	Revanche
 Resign this game	Abandonner cette partie
+Restart the drill	Recommencer l'exercice
 Restart the game to apply this change.	Redémarrez le jeu pour appliquer ce changement.
 Resume	Reprendre
 Retry	Réessayer
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Champion du circuit
 Champion of the tour	Champion du circuit
 Beat all fifteen opponents of the computer tour.	Battez les quinze adversaires du circuit contre l'ordinateur.
+Perfectionist	Perfectionniste
+Complete every drill with 3 stars.	Termine tous les exercices avec 3 étoiles.
 Connection lost. Reconnecting (attempt {n})…	Connexion perdue. Reconnexion (tentative {n})…
 Connection lost. Reconnecting…	Connexion perdue. Reconnexion…
 Foul by {shooter}: {foul}.	Faute de {shooter} : {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Revoir le coup décisif
 Next: {name}	Suivant : {name}
 Drag on the table to aim, or click a ball	Faites glisser sur la table pour viser, ou cliquez sur une bille
 Set the power	Réglez la puissance
+Spin and elevation: where the cue strikes the cue ball	Effet et élévation : où la queue frappe la bille blanche
+Every control is listed in the menu	Toutes les commandes sont dans le menu
 Let go of {key} to shoot · Esc cancels	Relâchez {key} pour tirer · Esc annule
 Staff accounts can't change their username.	Les comptes de l'équipe ne peuvent pas changer de nom d'utilisateur.
 That password can't be used. Choose another one.	Ce mot de passe ne peut pas être utilisé. Choisissez-en un autre.

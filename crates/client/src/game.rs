@@ -373,8 +373,12 @@ pub struct Match {
     /// The balls made in a row by the player at the table this visit (the
     /// count by their picture, and a cheer at three, five, seven).
     pub visit_run: (usize, u32),
-    /// Point out where to aim, set the power and shoot (a first game).
-    pub coach: bool,
+    /// The first games' tour: the step to point out (see
+    /// `hud::COACH_STEPS`); None: no pointers.
+    pub coach: Option<u8>,
+    /// The player's own shots the tour has counted in this game (None: not
+    /// yet looked at, so a game resumed half-way counts from where it is).
+    pub coach_seen: Option<usize>,
     /// A game against the computer: the introduction while it plays (an
     /// online game's is its [`OnlineMatch::intro`]); the game waits for it.
     pub intro: Option<crate::intro::Intro>,
@@ -717,7 +721,8 @@ impl Match {
             visit_run: (0, 0),
             last_tick: None,
             my_turn_seen: false,
-            coach: false,
+            coach: None,
+            coach_seen: None,
             intro: None,
             intro_seen: false,
         };
@@ -1160,7 +1165,8 @@ impl Match {
             visit_run: (0, 0),
             last_tick: None,
             my_turn_seen: false,
-            coach: false,
+            coach: None,
+            coach_seen: None,
             intro: None,
             intro_seen: false,
         };

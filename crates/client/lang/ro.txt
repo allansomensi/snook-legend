@@ -588,6 +588,7 @@ Quit	Ieșire
 Reconnected.	Reconectat.
 Rematch	Revanșă
 Resign this game	Cedează partida
+Restart the drill	Reia exercițiul
 Restart the game to apply this change.	Repornește jocul ca să aplici schimbarea.
 Resume	Continuă
 Retry	Reîncearcă
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Campionul circuitului
 Champion of the tour	Campion al circuitului
 Beat all fifteen opponents of the computer tour.	Învinge-i pe toți cei cincisprezece adversari din circuitul contra computerului.
+Perfectionist	Perfecționist
+Complete every drill with 3 stars.	Termină toate exercițiile cu 3 stele.
 Connection lost. Reconnecting (attempt {n})…	Conexiune pierdută. Reconectare (încercarea {n})…
 Connection lost. Reconnecting…	Conexiune pierdută. Reconectare…
 Foul by {shooter}: {foul}.	Fault comis de {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Revezi lovitura decisivă
 Next: {name}	Urmează: {name}
 Drag on the table to aim, or click a ball	Trage pe masă ca să țintești sau dă clic pe o bilă
 Set the power	Setează forța
+Spin and elevation: where the cue strikes the cue ball	Efect și elevație: unde lovește tacul bila albă
+Every control is listed in the menu	Toate comenzile sunt în meniu
 Let go of {key} to shoot · Esc cancels	Eliberează {key} ca să lovești · Esc anulează
 Staff accounts can't change their username.	Conturile echipei nu își pot schimba numele de utilizator.
 That password can't be used. Choose another one.	Parola aceasta nu poate fi folosită. Alege alta.

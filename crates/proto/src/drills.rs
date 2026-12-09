@@ -39,7 +39,8 @@ pub struct Drill {
     pub description: &'static str,
     /// Tries in a session.
     pub tries: u32,
-    /// The score for one, two and three stars.
+    /// The score for one, two and three stars (three: every try made, the
+    /// most there is).
     pub stars: [u32; 3],
     pub goal: Goal,
 }
@@ -96,7 +97,7 @@ pub const DRILLS: &[Drill] = &[
         name: "Bank shot",
         description: "Off one cushion into the side pocket. Five tries.",
         tries: 5,
-        stars: [1, 2, 4],
+        stars: [1, 2, 5],
         goal: Goal::Bank { ball: ONE, pocket: PocketId::SideRight, cushions: 1 },
     },
     Drill {
@@ -128,7 +129,7 @@ pub const DRILLS: &[Drill] = &[
         name: "Thin cut",
         description: "Barely graze the ball: a thin cut into the corner. Five tries.",
         tries: 5,
-        stars: [1, 2, 4],
+        stars: [1, 2, 5],
         goal: Goal::Pot { ball: ONE, pocket: PocketId::FootLeft },
     },
     Drill {
@@ -157,7 +158,7 @@ pub const DRILLS: &[Drill] = &[
         name: "The combination",
         description: "Pot the 1 by playing the 2 into it. Five tries.",
         tries: 5,
-        stars: [1, 2, 4],
+        stars: [1, 2, 5],
         goal: Goal::Pot { ball: ONE, pocket: PocketId::FootRight },
     },
     Drill {
@@ -165,7 +166,7 @@ pub const DRILLS: &[Drill] = &[
         name: "Cross-corner bank",
         description: "Off the long cushion and across the table into the corner. Five tries.",
         tries: 5,
-        stars: [1, 2, 3],
+        stars: [1, 2, 5],
         goal: Goal::Bank { ball: ONE, pocket: PocketId::FootRight, cushions: 1 },
     },
     Drill {
@@ -221,7 +222,7 @@ pub const DRILLS: &[Drill] = &[
         name: "The carom",
         description: "The 2 is in the way: glance off it and send the 1 into the corner. Five tries.",
         tries: 5,
-        stars: [1, 2, 4],
+        stars: [1, 2, 5],
         goal: Goal::Pot { ball: ONE, pocket: PocketId::FootRight },
     },
     Drill {
@@ -229,7 +230,7 @@ pub const DRILLS: &[Drill] = &[
         name: "The long draw",
         description: "Pot the ball and draw the cue ball all the way back into the circle. Five tries.",
         tries: 5,
-        stars: [1, 2, 4],
+        stars: [1, 2, 5],
         goal: Goal::Position {
             ball: ONE,
             pocket: PocketId::FootLeft,
@@ -255,7 +256,7 @@ pub const DRILLS: &[Drill] = &[
         name: "Two-cushion bank",
         description: "Off two cushions and into the corner. Five tries.",
         tries: 5,
-        stars: [1, 2, 3],
+        stars: [1, 2, 5],
         goal: Goal::Bank { ball: ONE, pocket: PocketId::FootLeft, cushions: 2 },
     },
     Drill {
@@ -281,6 +282,19 @@ pub fn stars(d: &Drill, score: u32) -> u32 {
 /// The most stars there are.
 pub fn max_stars() -> u32 {
     DRILLS.len() as u32 * 3
+}
+
+/// The achievement for three stars in every drill.
+pub const ACHIEVEMENT: &str = "drills_perfect";
+
+/// The stars of a player's best scores, every drill together.
+pub fn total_stars(best: &[(String, u32)]) -> u32 {
+    best.iter().filter_map(|(code, score)| drill(code).map(|d| stars(d, *score))).sum()
+}
+
+/// Whether these best scores have three stars in every drill.
+pub fn perfect(best: &[(String, u32)]) -> bool {
+    DRILLS.iter().all(|d| best.iter().any(|(c, s)| c == d.code && stars(d, *s) == 3))
 }
 
 /// A player's challenge rating: a hundred for each star, plus their best
@@ -843,5 +857,37 @@ mod tests {
         assert_eq!(score("ten", &[away, away]), Err(Refused::BadStroke));
         // Every try of the streak is a different pot.
         assert_ne!(streak_position(0), streak_position(1));
+    }
+
+    /// Three stars only for the most there is (every try made, the whole
+    /// streak); one and two climb to it.
+    #[test]
+    fn three_stars_are_a_perfect_session() {
+        for d in DRILLS {
+            assert_eq!(d.stars[2], d.tries, "{}", d.code);
+            assert!(0 < d.stars[0] && d.stars[0] < d.stars[1], "{}", d.code);
+            assert!(d.stars[1] < d.stars[2], "{}", d.code);
+            assert_eq!(stars(d, d.tries - 1), 2, "{}", d.code);
+        }
+    }
+
+    /// Perfectionist: three stars in every drill, not in most of them.
+    #[test]
+    fn perfect_is_three_stars_everywhere() {
+        let mut best: Vec<(String, u32)> =
+            DRILLS.iter().map(|d| (d.code.to_string(), d.stars[2])).collect();
+        assert!(perfect(&best));
+        assert_eq!(total_stars(&best), max_stars());
+        // A score above three stars' still counts; an unknown code changes nothing.
+        best[0].1 += 1;
+        best.push(("nope".into(), 99));
+        assert!(perfect(&best));
+        // One drill on two stars, or not played at all: not yet.
+        best[1].1 = DRILLS[1].stars[1];
+        assert!(!perfect(&best));
+        assert_eq!(total_stars(&best), max_stars() - 1);
+        best.remove(1);
+        assert!(!perfect(&best));
+        assert!(!perfect(&[]));
     }
 }

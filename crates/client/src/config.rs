@@ -139,9 +139,12 @@ pub struct Config {
     /// The head string drawn on the table at all times (off: only while
     /// the cue ball is being placed behind it).
     pub head_string: bool,
-    /// The first game's pointers (where to aim, the power, the shot) were
-    /// shown and followed.
+    /// The first games' tour (where to aim, the power and the shot, then
+    /// the spin, the camera, the replay and the menu) was shown and followed.
     pub coached: bool,
+    /// How far the tour has gone: a step a shot (see `hud::COACH_STEPS`),
+    /// kept from one game to the next until it ends.
+    pub coach_step: u8,
     pub show_help: bool,
     /// Pull the camera back to watch each shot.
     pub shot_camera: bool,
@@ -325,6 +328,7 @@ impl Default for Config {
             head_string: false,
             // A first run: the first game shows where things are.
             coached: false,
+            coach_step: 0,
             show_help: false,
             shot_camera: true,
             camera_follow: false,
@@ -580,6 +584,7 @@ impl Config {
                 "guide" => c.guide = AimGuide::parse(v).unwrap_or(c.guide),
                 "head_string" => c.head_string = v == "true",
                 "coached" => c.coached = v != "false",
+                "coach_step" => c.coach_step = v.parse().unwrap_or(0),
                 "show_help" => c.show_help = v == "true",
                 "shot_camera" => c.shot_camera = v == "true",
                 "camera_follow" => c.camera_follow = v == "true",
@@ -684,7 +689,7 @@ impl Config {
 
     pub fn to_text(&self) -> String {
         let mut text = format!(
-            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
+            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
              quality = {}\nmsaa = {}\nfullscreen = {}\nvolume = {:.2}\nserver = {}\nusername = {}\ntoken = {}\ntoken_server = {}\n\
              difficulty = {}\nopponent = {}\nshot_clock = {}\nlan_name = {}\ncloth = {}\ncue = {}\nchalk = {}\nballs = {}\neffect = {}\ntable = {}\nhall = {}\ncue_level = {}\nemail_offer_declined = {}\n\
              board_seen = {}\ntv_view = {}\ndesktop_notifications = {}\nfocus_mode = {}\nauto_update = {}\nlast_version = {}\nnext_breaker = {}\nrules = {}\ninterface_sounds = {}\nreduce_motion = {}\nchat_height = {:.0}\n\
@@ -694,6 +699,7 @@ impl Config {
             self.guide.name(),
             self.head_string,
             self.coached,
+            self.coach_step,
             self.show_help,
             self.shot_camera,
             self.camera_follow,
@@ -999,6 +1005,10 @@ mod tests {
         assert!(old.coached);
         assert!(!Config::default().coached);
         assert!(!Config::parse(&Config::default().to_text()).coached);
+        // The tour goes on where it was left.
+        let mid = Config { coach_step: 4, ..Config::default() };
+        assert_eq!(Config::parse(&mid.to_text()).coach_step, 4);
+        assert_eq!(old.coach_step, 0);
         assert_eq!(Config::default().last_version, env!("CARGO_PKG_VERSION"));
         // Nonsense keys fall back to the defaults.
         let bad = Config::parse("key.shoot = warp\nkey.nothing = a\nkey.replay = ,\n");

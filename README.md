@@ -116,7 +116,8 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
 - **Daily challenge and drills**: the same position for everyone each day,
   with the day's ranking, and **24 drills** (straight pots, cuts, draw and
   follow, banks, the plant, the carom, snooker escapes, runs of ten and
-  fifteen…) with up to three stars each, kept in the account.
+  fifteen…) with up to three stars each (three for a perfect session),
+  kept in the account.
 - **Daily games**: correspondence games with up to 72 hours per turn, live
   notices and desktop notifications, several at once, rated or casual.
 - **Online lounge**: accounts with a country flag, players online with names

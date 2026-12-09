@@ -588,6 +588,7 @@ Quit	Keluar
 Reconnected.	Terhubung kembali.
 Rematch	Tanding ulang
 Resign this game	Menyerah di game ini
+Restart the drill	Ulangi latihan
 Restart the game to apply this change.	Mulai ulang game untuk menerapkan perubahan ini.
 Resume	Lanjutkan
 Retry	Coba lagi
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Juara tur
 Champion of the tour	Juara tur
 Beat all fifteen opponents of the computer tour.	Kalahkan kelima belas lawan di tur melawan komputer.
+Perfectionist	Perfeksionis
+Complete every drill with 3 stars.	Selesaikan semua latihan dengan 3 bintang.
 Connection lost. Reconnecting (attempt {n})…	Koneksi terputus. Menyambung ulang (percobaan {n})…
 Connection lost. Reconnecting…	Koneksi terputus. Menyambung ulang…
 Foul by {shooter}: {foul}.	Foul oleh {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Tonton lagi pukulan penentu
 Next: {name}	Berikutnya: {name}
 Drag on the table to aim, or click a ball	Seret di meja untuk membidik, atau klik bola
 Set the power	Atur tenaga
+Spin and elevation: where the cue strikes the cue ball	Efek dan elevasi: titik stik mengenai bola putih
+Every control is listed in the menu	Semua kontrol ada di menu
 Let go of {key} to shoot · Esc cancels	Lepas {key} untuk memukul · Esc membatalkan
 Staff accounts can't change their username.	Akun staf tidak bisa mengganti nama pengguna.
 That password can't be used. Choose another one.	Kata sandi itu tidak bisa dipakai. Pilih yang lain.

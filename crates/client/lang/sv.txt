@@ -588,6 +588,7 @@ Quit	Avsluta
 Reconnected.	Återansluten.
 Rematch	Revansch
 Resign this game	Ge upp partiet
+Restart the drill	Börja om övningen
 Restart the game to apply this change.	Starta om spelet för att tillämpa ändringen.
 Resume	Fortsätt
 Retry	Försök igen
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Turnémästare
 Champion of the tour	Turnéns mästare
 Beat all fifteen opponents of the computer tour.	Besegra alla femton motståndare i datorturnén.
+Perfectionist	Perfektionist
+Complete every drill with 3 stars.	Klara alla övningar med 3 stjärnor.
 Connection lost. Reconnecting (attempt {n})…	Anslutningen bröts. Återansluter (försök {n})…
 Connection lost. Reconnecting…	Anslutningen bröts. Återansluter…
 Foul by {shooter}: {foul}.	Foul av {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Se den avgörande stöten igen
 Next: {name}	Nästa: {name}
 Drag on the table to aim, or click a ball	Dra på bordet för att sikta, eller klicka på en boll
 Set the power	Ställ in kraften
+Spin and elevation: where the cue strikes the cue ball	Skruv och höjd: var kön träffar den vita bollen
+Every control is listed in the menu	Alla kontroller finns i menyn
 Let go of {key} to shoot · Esc cancels	Släpp {key} för att stöta · Esc avbryter
 Staff accounts can't change their username.	Personalkonton kan inte byta användarnamn.
 That password can't be used. Choose another one.	Det lösenordet kan inte användas. Välj ett annat.

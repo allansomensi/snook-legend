@@ -804,6 +804,7 @@ impl Hud {
             let icon_w = if phone { (COLUMN_W - 24.0 - 8.0) / 2.0 } else { bh };
             let (by, mut x) =
                 if phone { (PHONE_ICONS_Y, sw - COLUMN_W + 12.0) } else { (by, 10.0 + w + 8.0) };
+            let coach = self.coach_step(m);
             if ui.button(menu, label, true) {
                 // A spectator has nothing to pause: the menu just leaves.
                 if m.is_spectating() {
@@ -813,13 +814,23 @@ impl Hud {
                 }
             }
             let tip = keys::tip(t("Reset the camera: top view, no zoom"), Action::ResetCamera);
-            if ui.icon_button(
-                Rect::new(x, by, icon_w, bh),
-                Icon::CameraReset,
-                &tip,
-                !self.camera_default,
-            ) {
+            let reset = Rect::new(x, by, icon_w, bh);
+            if ui.icon_button(reset, Icon::CameraReset, &tip, !self.camera_default) {
                 action = HudAction::ResetCamera;
+            }
+            // The first games' tour: the camera, its reset, the replay and
+            // the menu, one a shot (the label under the button).
+            let time = get_time() as f32;
+            let under = |r: Rect| vec2(r.x + r.w / 2.0, r.y + r.h + 6.0);
+            match coach {
+                Some(COACH_RESET) => {
+                    coach_mark(ui, under(reset), &tip, None, Arrow::Up, time);
+                }
+                Some(COACH_MENU) => {
+                    let text = t("Every control is listed in the menu");
+                    coach_mark(ui, under(menu), text, None, Arrow::Up, time);
+                }
+                _ => {}
             }
             x += icon_w + if phone { 8.0 } else { 6.0 };
             let can_replay = m.last_shot.is_some() && !m.shot_in_progress();
@@ -828,12 +839,11 @@ impl Hud {
             } else {
                 keys::tip(t("Watch the last shot again"), Action::Replay)
             };
-            if ui.icon_button(
-                Rect::new(x, by, icon_w, bh),
-                Icon::Replay,
-                &tip,
-                can_replay || m.replay.is_some(),
-            ) {
+            let replay = Rect::new(x, by, icon_w, bh);
+            if coach == Some(COACH_REPLAY) && can_replay {
+                coach_mark(ui, under(replay), &tip, None, Arrow::Up, time);
+            }
+            if ui.icon_button(replay, Icon::Replay, &tip, can_replay || m.replay.is_some()) {
                 if m.replay.is_some() {
                     m.stop_replay();
                 } else {
@@ -859,10 +869,23 @@ impl Hud {
                 }
             }
             // (A touch screen pinches to zoom: no slim bar to aim a finger at.)
-            if !crate::touch::enabled()
-                && let Some(z) = self.zoom_bar(ui)
-            {
+            let bar = !crate::touch::enabled();
+            if bar && let Some(z) = self.zoom_bar(ui) {
                 action = HudAction::Zoom(z);
+            }
+            // The tour: how the camera turns and zooms (pointing at the
+            // zoom bar, where there is one).
+            if coach == Some(COACH_CAMERA) {
+                let text = camera_controls(self.top_only);
+                let pad = crate::gamepad::connected() && crate::gamepad::active();
+                if bar && !pad {
+                    let (_, plus) = zoom_bar_layout();
+                    let at = vec2(plus.x + plus.w / 2.0, plus.y - 4.0);
+                    coach_mark(ui, at, &text, None, Arrow::Down, time);
+                } else {
+                    let at = vec2(sw / 2.0, top_bar() + 70.0);
+                    coach_mark(ui, at, &text, None, Arrow::None, time);
+                }
             }
         }
         if m.replay.is_some() {
@@ -1508,7 +1531,15 @@ impl Hud {
                 && (online || my_turn)
                 && m.drill.is_none()
                 && m.daily.is_none();
-            if ui.button(Rect::new(bx, y, bw, BH), t("Resign this game"), can_resign) {
+            // A drill: start it again from here, without going back to the
+            // list of drills (what was made so far is sent, as on leaving).
+            if let Some(run) = &m.drill {
+                if ui.button(Rect::new(bx, y, bw, BH), t("Restart the drill"), true) {
+                    self.paused = false;
+                    self.confirm_leave = false;
+                    action = HudAction::DrillAgain(run.code);
+                }
+            } else if ui.button(Rect::new(bx, y, bw, BH), t("Resign this game"), can_resign) {
                 self.paused = false;
                 if m.time_attack.is_some() {
                     // Against the clock there is nobody to resign to:
@@ -1627,6 +1658,14 @@ fn popover_rect(b: Rect, w: f32, h: f32) -> Rect {
 
 /// The room a list opened from button `b` has, above or below it (see
 /// [`popover_rect`]).
+/// The zoom bar's track and its + button (the − is under the track).
+fn zoom_bar_layout() -> (Rect, Rect) {
+    let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
+    let h = (sh * 0.28).clamp(120.0, 220.0);
+    let track = Rect::new(sw - 26.0, (sh - h) / 2.0, 6.0, h);
+    (track, Rect::new(track.x - 9.0, track.y - 30.0, 24.0, 24.0))
+}
+
 fn popover_room(b: Rect) -> f32 {
     let above = b.y - 6.0 - popover_top();
     let below = crate::ui::vh() - 8.0 - (b.y + b.h + 6.0);
@@ -1634,19 +1673,28 @@ fn popover_room(b: Rect) -> f32 {
 }
 
 impl Hud {
+    /// The step of the first games' tour to point out now: on the
+    /// player's turn, with the cue in hand and nothing open over the table.
+    fn coach_step(&self, m: &Match) -> Option<u8> {
+        m.coach.filter(|_| {
+            m.is_human_turn()
+                && !self.paused
+                && !m.is_placing_cue_ball()
+                && self.popover.is_none()
+                && m.intro.is_none()
+        })
+    }
+
     /// A slim vertical zoom control on the right edge: almost invisible
     /// until the pointer comes near.
     fn zoom_bar(&mut self, ui: &mut Ui) -> Option<f32> {
-        let sw = crate::ui::vw();
-        let sh = crate::ui::vh();
-        let h = (sh * 0.28).clamp(120.0, 220.0);
-        let track = Rect::new(sw - 26.0, (sh - h) / 2.0, 6.0, h);
+        let (track, plus) = zoom_bar_layout();
+        let h = track.h;
         let zone = Rect::new(track.x - 16.0, track.y - 34.0, 40.0, h + 68.0);
         let near = ui.hovering(zone) || self.zoom_drag;
         let alpha = if near { 0.95 } else { 0.35 };
         let mut out = None;
         // + and − buttons.
-        let plus = Rect::new(track.x - 9.0, track.y - 30.0, 24.0, 24.0);
         let minus = Rect::new(track.x - 9.0, track.y + h + 6.0, 24.0, 24.0);
         if near {
             if ui.icon_button_ex(plus, Icon::Plus, t("Zoom in"), true, true) {
@@ -3242,31 +3290,77 @@ impl Hud {
     }
 }
 
-/// A pointer for a first game: a label with its step number over a small
-/// arrow bobbing down to `at` (kept inside the window).
-fn coach_mark(ui: &mut Ui, at: Vec2, text: &str, step: Option<u8>, time: f32) {
+/// The first games' tour, a step for each shot the player takes: where to
+/// aim, the power and the shot for the first two, then one thing a shot
+/// (the spin and the elevation, the camera, its reset, the replay, the
+/// menu with every control). Kept in the settings from one game to the
+/// next (`Config::coach_step`).
+pub const COACH_STEPS: u8 = 7;
+const COACH_SPIN: u8 = 2;
+const COACH_CAMERA: u8 = 3;
+const COACH_RESET: u8 = 4;
+const COACH_REPLAY: u8 = 5;
+const COACH_MENU: u8 = 6;
+
+/// Where a pointer's arrow points: none (a label alone), down to `at` (the
+/// label over it) or up to it (the label under it).
+#[derive(Clone, Copy, PartialEq)]
+enum Arrow {
+    None,
+    Down,
+    Up,
+}
+
+/// A pointer for the first games: a label (with its step number, if any)
+/// and a small arrow bobbing to `at` (kept inside the window).
+fn coach_mark(ui: &mut Ui, at: Vec2, text: &str, step: Option<u8>, arrow: Arrow, time: f32) {
     let label = match step {
         Some(n) => format!("{n} · {text}"),
         None => text.to_string(),
     };
     let bob = (time * 3.2).sin() * 3.0;
-    let tip = vec2(at.x, at.y + bob);
-    let w = ui.text_size(&label, 13.0, true).x + 22.0;
     let sw = crate::ui::vw();
+    let label = ui.ellipsize(&label, sw - 40.0, 13.0);
+    let tip = vec2(at.x, at.y + if arrow == Arrow::Up { -bob } else { bob });
+    let w = ui.text_size(&label, 13.0, true).x + 22.0;
     let x = crate::ui::clamp_soft(tip.x - w / 2.0, 8.0, sw - w - 8.0);
-    let r = Rect::new(x, tip.y - 40.0, w, 24.0);
+    let y = if arrow == Arrow::Up { tip.y + 16.0 } else { tip.y - 40.0 };
+    let r = Rect::new(x, y, w, 24.0);
     let glow = 0.75 + 0.25 * (time * 3.2).cos();
     crate::ui::rrect(r, 12.0, Color::new(0.08, 0.06, 0.03, 0.92));
     crate::ui::rrect_lines(r, 12.0, 1.4, Color::new(GOLD.r, GOLD.g, GOLD.b, glow));
     ui.text(&label, r.x + 11.0, r.y + 5.0, 13.0, GOLD, true);
-    if step.is_some() {
-        draw_triangle(
+    let color = Color::new(GOLD.r, GOLD.g, GOLD.b, glow);
+    match arrow {
+        Arrow::None => {}
+        Arrow::Down => draw_triangle(
             vec2(tip.x - 7.0, tip.y - 15.0),
             vec2(tip.x + 7.0, tip.y - 15.0),
             vec2(tip.x, tip.y - 5.0),
-            Color::new(GOLD.r, GOLD.g, GOLD.b, glow),
-        );
+            color,
+        ),
+        Arrow::Up => draw_triangle(
+            vec2(tip.x - 7.0, tip.y + 15.0),
+            vec2(tip.x + 7.0, tip.y + 15.0),
+            vec2(tip.x, tip.y + 5.0),
+            color,
+        ),
     }
+}
+
+/// The camera's line of the list of controls, for the way the game is
+/// played (a touch screen, a controller, or the keys and the mouse).
+fn camera_controls(top_only: bool) -> String {
+    let pad = crate::gamepad::connected() && crate::gamepad::active();
+    let lines = if crate::touch::enabled() {
+        touch_controls_list(top_only)
+    } else if pad {
+        pad_controls_list(top_only)
+    } else {
+        controls_list(top_only)
+    };
+    let line = lines.into_iter().find(|(k, _)| *k == t("Camera")).map(|(_, v)| v);
+    format!("{}: {}", t("Camera"), line.unwrap_or_default())
 }
 
 fn turn_title(m: &Match) -> String {
@@ -3498,30 +3592,48 @@ impl Hud {
             crate::ui::rrect(r, 12.0, Color::new(0.0, 0.0, 0.0, 0.85));
             ui.text(&hint, r.x + 10.0, r.y + 5.0, 13.0, CREAM, false);
         }
-        // A first game: where to aim, then the power, then the shot.
-        if m.coach && can_shoot && self.popover.is_none() {
-            let time = get_time() as f32;
-            coach_mark(
-                ui,
-                vec2(sw / 2.0, bar.y.min(sh) - 70.0),
-                t("Drag on the table to aim, or click a ball"),
-                None,
-                time,
-            );
-            coach_mark(
-                ui,
-                vec2(track.x + track.w / 2.0, track.y - 12.0),
-                t("Set the power"),
-                Some(1),
-                time,
-            );
-            coach_mark(
-                ui,
-                vec2(shoot.x + shoot.w / 2.0, shoot.y - 8.0),
-                t("Shoot"),
-                Some(2),
-                time + 0.4,
-            );
+        // The first games' tour: where to aim, then the power, then the
+        // shot; on a later shot, the spin and the elevation.
+        let time = get_time() as f32;
+        match self.coach_step(m) {
+            Some(0 | 1) => {
+                coach_mark(
+                    ui,
+                    vec2(sw / 2.0, bar.y.min(sh) - 70.0),
+                    t("Drag on the table to aim, or click a ball"),
+                    None,
+                    Arrow::None,
+                    time,
+                );
+                coach_mark(
+                    ui,
+                    vec2(track.x + track.w / 2.0, track.y - 12.0),
+                    t("Set the power"),
+                    Some(1),
+                    Arrow::Down,
+                    time,
+                );
+                coach_mark(
+                    ui,
+                    vec2(shoot.x + shoot.w / 2.0, shoot.y - 8.0),
+                    t("Shoot"),
+                    Some(2),
+                    Arrow::Down,
+                    time + 0.4,
+                );
+            }
+            Some(COACH_SPIN) => {
+                let (a, b) = (toggles[0], toggles[1]);
+                let x = (a.x.min(b.x) + (a.x + a.w).max(b.x + b.w)) / 2.0;
+                let text = t("Spin and elevation: where the cue strikes the cue ball");
+                // (On a phone they are at the top of a column: the label under them.)
+                if side {
+                    coach_mark(ui, vec2(x, a.y + a.h + 6.0), text, None, Arrow::Up, time);
+                } else {
+                    coach_mark(ui, vec2(x, a.y - 8.0), text, None, Arrow::Down, time);
+                }
+            }
+            _ => {}
         }
 
         // Development aid: SNOOK_LEGEND_ELEVATION=<degrees> keeps the

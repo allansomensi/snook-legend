@@ -1,5 +1,29 @@
 # Changelog
 
+## Not released yet
+
+### Drills
+- **Three stars only for a perfect session**: five of five (ten of ten,
+  fifteen of fifteen in the streaks). Seven drills gave them for less:
+  Bank shot, Thin cut, The combination, Cross-corner bank, The carom, The
+  long draw and Two-cushion bank. The best scores stay; a challenge rating loses the star
+  (and its hundred points) each of those drills no longer brings
+  (migration 0042).
+- **Perfectionist**, a diamond achievement: complete every drill with 3
+  stars. Whoever has them all already gets it the next time the drills
+  are opened.
+- **Restart the drill** from the menu (Esc) in the middle of a session,
+  instead of going back to the list of drills: what was made so far is
+  sent first, as on leaving.
+
+### The game
+- **A fuller tour in the first games**: after where to aim, the power and
+  the shot, each of the next shots points out one more thing: the spin
+  and the elevation, the camera (turning and zooming, as the mouse, a
+  finger or a controller does it), its reset, the replay of the last shot
+  and the menu with every control. The tour goes on from one game to the
+  next until it ends.
+
 ## 0.14.6 (protocol 27)
 
 Backspace in the chats erases one letter again, a finger calls the

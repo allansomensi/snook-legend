@@ -1137,6 +1137,7 @@ fn defaults_keeping(config: &Config) -> Config {
         board_seen: keep.board_seen,
         // The first-game pointers were seen: not shown again.
         coached: keep.coached,
+        coach_step: keep.coach_step,
         next_breaker: keep.next_breaker,
         language: keep.language,
         last_version: keep.last_version,

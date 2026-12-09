@@ -588,6 +588,7 @@ Quit	خروج
 Reconnected.	تمت إعادة الاتصال.
 Rematch	إعادة المباراة
 Resign this game	الاستسلام في هذه المباراة
+Restart the drill	إعادة التمرين من البداية
 Restart the game to apply this change.	أعد تشغيل اللعبة لتطبيق هذا التغيير.
 Resume	استئناف
 Retry	إعادة المحاولة
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	بطل الجولة
 Champion of the tour	بطل الجولة
 Beat all fifteen opponents of the computer tour.	اهزم الخصوم الخمسة عشر في جولة الكمبيوتر.
+Perfectionist	الكمالي
+Complete every drill with 3 stars.	أكمل كل التمارين بثلاث نجوم.
 Connection lost. Reconnecting (attempt {n})…	انقطع الاتصال. إعادة الاتصال (المحاولة {n})…
 Connection lost. Reconnecting…	انقطع الاتصال. إعادة الاتصال…
 Foul by {shooter}: {foul}.	خطأ من {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	شاهد الضربة الحاسمة مرة أخر
 Next: {name}	التالي: {name}
 Drag on the table to aim, or click a ball	اسحب على الطاولة للتصويب، أو انقر على كرة
 Set the power	اضبط القوة
+Spin and elevation: where the cue strikes the cue ball	التأثير وارتفاع العصا: مكان ضرب العصا للكرة البيضاء
+Every control is listed in the menu	كل عناصر التحكم مذكورة في القائمة
 Let go of {key} to shoot · Esc cancels	أفلت {key} للضرب · Esc للإلغاء
 Staff accounts can't change their username.	لا يمكن لحسابات فريق العمل تغيير اسم المستخدم.
 That password can't be used. Choose another one.	لا يمكن استخدام كلمة المرور هذه. اختر كلمة أخرى.

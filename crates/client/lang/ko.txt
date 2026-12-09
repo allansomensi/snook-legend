@@ -588,6 +588,7 @@ Quit	종료
 Reconnected.	다시 연결됐어요.
 Rematch	재대결
 Resign this game	이 게임 기권
+Restart the drill	훈련 다시 시작
 Restart the game to apply this change.	변경 사항을 적용하려면 게임을 다시 시작하세요.
 Resume	계속하기
 Retry	다시 시도
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	투어 챔피언
 Champion of the tour	투어 챔피언
 Beat all fifteen opponents of the computer tour.	컴퓨터 투어의 15명 상대를 모두 이기세요.
+Perfectionist	완벽주의자
+Complete every drill with 3 stars.	모든 훈련을 별 3개로 완료하세요.
 Connection lost. Reconnecting (attempt {n})…	연결이 끊겼어요. 다시 연결하는 중(시도 {n})…
 Connection lost. Reconnecting…	연결이 끊겼어요. 다시 연결하는 중…
 Foul by {shooter}: {foul}.	{shooter} 님 파울: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	결정적인 샷 다시 보기
 Next: {name}	다음: {name}
 Drag on the table to aim, or click a ball	테이블을 드래그해서 조준하거나 공을 클릭하세요
 Set the power	파워를 정하세요
+Spin and elevation: where the cue strikes the cue ball	회전과 큐 각도: 큐가 수구의 어디를 칠지 정합니다
+Every control is listed in the menu	모든 조작법은 메뉴에 있습니다
 Let go of {key} to shoot · Esc cancels	{key}에서 손을 떼면 샷 · Esc 취소
 Staff accounts can't change their username.	운영진 계정은 사용자 이름을 바꿀 수 없어요.
 That password can't be used. Choose another one.	사용할 수 없는 비밀번호예요. 다른 비밀번호를 고르세요.

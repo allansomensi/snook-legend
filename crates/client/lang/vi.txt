@@ -588,6 +588,7 @@ Quit	Thoát
 Reconnected.	Đã kết nối lại.
 Rematch	Tái đấu
 Resign this game	Xin thua ván này
+Restart the drill	Làm lại bài tập
 Restart the game to apply this change.	Khởi động lại game để áp dụng thay đổi này.
 Resume	Tiếp tục
 Retry	Thử lại
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Vô địch hành trình
 Champion of the tour	Nhà vô địch hành trình
 Beat all fifteen opponents of the computer tour.	Đánh bại cả mười lăm đối thủ trong hành trình đấu với máy.
+Perfectionist	Người cầu toàn
+Complete every drill with 3 stars.	Hoàn thành mọi bài tập với 3 sao.
 Connection lost. Reconnecting (attempt {n})…	Mất kết nối. Đang kết nối lại (lần {n})…
 Connection lost. Reconnecting…	Mất kết nối. Đang kết nối lại…
 Foul by {shooter}: {foul}.	{shooter} phạm lỗi: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Xem lại cú đánh quyết định
 Next: {name}	Tiếp theo: {name}
 Drag on the table to aim, or click a ball	Kéo trên bàn để ngắm, hoặc bấm vào một bi
 Set the power	Chỉnh lực
+Spin and elevation: where the cue strikes the cue ball	Xoáy và độ nâng cơ: điểm cơ chạm vào bi cái
+Every control is listed in the menu	Mọi điều khiển đều có trong menu
 Let go of {key} to shoot · Esc cancels	Thả {key} để đánh · Esc để hủy
 Staff accounts can't change their username.	Tài khoản nhân viên không thể đổi tên người dùng.
 That password can't be used. Choose another one.	Không thể dùng mật khẩu đó. Hãy chọn mật khẩu khác.

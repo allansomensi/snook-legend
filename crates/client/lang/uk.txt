@@ -588,6 +588,7 @@ Quit	Вийти з гри
 Reconnected.	З’єднання відновлено.
 Rematch	Реванш
 Resign this game	Здати партію
+Restart the drill	Почати вправу знову
 Restart the game to apply this change.	Перезапустіть гру, щоб застосувати цю зміну.
 Resume	Продовжити
 Retry	Повторити
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Чемпіон туру
 Champion of the tour	Чемпіон туру
 Beat all fifteen opponents of the computer tour.	Переможіть усіх п’ятнадцятьох суперників комп’ютерного туру.
+Perfectionist	Перфекціоніст
+Complete every drill with 3 stars.	Пройдіть усі вправи на 3 зірки.
 Connection lost. Reconnecting (attempt {n})…	З’єднання втрачено. Повторне підключення (спроба {n})…
 Connection lost. Reconnecting…	З’єднання втрачено. Повторне підключення…
 Foul by {shooter}: {foul}.	Фол ({shooter}): {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Переглянути вирішальний уд
 Next: {name}	Далі: {name}
 Drag on the table to aim, or click a ball	Тягніть по столу, щоб прицілитися, або клацніть кулю
 Set the power	Задайте силу
+Spin and elevation: where the cue strikes the cue ball	Гвинт і нахил: куди кий б’є по битку
+Every control is listed in the menu	Усе керування описано в меню
 Let go of {key} to shoot · Esc cancels	Відпустіть {key}, щоб ударити · Esc — скасувати
 Staff accounts can't change their username.	Облікові записи персоналу не можуть змінювати ім’я користувача.
 That password can't be used. Choose another one.	Цей пароль не можна використати. Виберіть інший.

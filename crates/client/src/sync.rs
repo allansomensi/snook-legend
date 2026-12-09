@@ -89,6 +89,7 @@ pub fn apply(config: &Config, data: &str) -> Option<Config> {
     // (What parsing a file assumes of a new one doesn't apply here.)
     out.last_version = config.last_version.clone();
     out.coached = config.coached;
+    out.coach_step = config.coach_step;
     Some(out)
 }
 

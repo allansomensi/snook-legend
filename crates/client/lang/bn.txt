@@ -588,6 +588,7 @@ Quit	প্রস্থান
 Reconnected.	আবার সংযুক্ত হয়েছে।
 Rematch	রিম্যাচ
 Resign this game	এই গেমে হার মানুন
+Restart the drill	ড্রিল আবার শুরু করুন
 Restart the game to apply this change.	এই পরিবর্তন কার্যকর করতে গেমটি রিস্টার্ট করুন।
 Resume	চালিয়ে যান
 Retry	আবার চেষ্টা করুন
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	ট্যুর চ্যাম্পিয়ন
 Champion of the tour	ট্যুরের চ্যাম্পিয়ন
 Beat all fifteen opponents of the computer tour.	কম্পিউটার ট্যুরের পনেরো জন প্রতিপক্ষকেই হারান।
+Perfectionist	নিখুঁতবাদী
+Complete every drill with 3 stars.	সব ড্রিল ৩ স্টারে শেষ করুন।
 Connection lost. Reconnecting (attempt {n})…	সংযোগ বিচ্ছিন্ন। আবার সংযোগ করা হচ্ছে (চেষ্টা {n})…
 Connection lost. Reconnecting…	সংযোগ বিচ্ছিন্ন। আবার সংযোগ করা হচ্ছে…
 Foul by {shooter}: {foul}.	{shooter}-এর ফাউল: {foul}।
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	নির্ণায়ক শটটি আবা
 Next: {name}	পরবর্তী: {name}
 Drag on the table to aim, or click a ball	নিশানা করতে টেবিলে টানুন, বা একটি বলে ক্লিক করুন
 Set the power	জোর ঠিক করুন
+Spin and elevation: where the cue strikes the cue ball	স্পিন ও উচ্চতা: কিউ সাদা বলের কোথায় লাগবে
+Every control is listed in the menu	সব কন্ট্রোল মেনুতে দেওয়া আছে
 Let go of {key} to shoot · Esc cancels	শট নিতে {key} ছেড়ে দিন · Esc বাতিল করে
 Staff accounts can't change their username.	স্টাফ অ্যাকাউন্টের ইউজারনেম বদলানো যায় না।
 That password can't be used. Choose another one.	ওই পাসওয়ার্ড ব্যবহার করা যাবে না। অন্য একটি বেছে নিন।

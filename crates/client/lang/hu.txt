@@ -588,6 +588,7 @@ Quit	Kilépés
 Reconnected.	Újracsatlakozva.
 Rematch	Visszavágó
 Resign this game	Játszma feladása
+Restart the drill	Gyakorlat újrakezdése
 Restart the game to apply this change.	A módosítás érvényesítéséhez indítsd újra a játékot.
 Resume	Folytatás
 Retry	Újra
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Körversenybajnok
 Champion of the tour	A körverseny bajnoka
 Beat all fifteen opponents of the computer tour.	Győzd le a gép elleni körverseny mind a tizenöt ellenfelét.
+Perfectionist	Maximalista
+Complete every drill with 3 stars.	Teljesítsd az összes gyakorlatot 3 csillaggal.
 Connection lost. Reconnecting (attempt {n})…	Megszakadt a kapcsolat. Újracsatlakozás ({n}. próbálkozás)…
 Connection lost. Reconnecting…	Megszakadt a kapcsolat. Újracsatlakozás…
 Foul by {shooter}: {foul}.	Szabálytalanság – {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	A döntő lökés újranézése
 Next: {name}	Következő: {name}
 Drag on the table to aim, or click a ball	Húzz az asztalon a célzáshoz, vagy kattints egy golyóra
 Set the power	Állítsd be az erőt
+Spin and elevation: where the cue strikes the cue ball	Csavar és dőlésszög: hol találja el a dákó a fehér golyót
+Every control is listed in the menu	Az összes irányítás a menüben van
 Let go of {key} to shoot · Esc cancels	Engedd el a lökéshez: {key} · Esc: mégse
 Staff accounts can't change their username.	A stábtagok fiókjai nem módosíthatják a felhasználónevüket.
 That password can't be used. Choose another one.	Ez a jelszó nem használható. Válassz másikat.

@@ -588,6 +588,7 @@ Quit	ออก
 Reconnected.	เชื่อมต่อ​ใหม่​แล้ว
 Rematch	รีแมตช์
 Resign this game	ยอมแพ้​เกม​นี้
+Restart the drill	เริ่ม​แบบฝึก​ใหม่
 Restart the game to apply this change.	รีสตาร์ท​เกม​เพื่อ​ใช้​การเปลี่ยนแปลง​นี้
 Resume	เล่นต่อ
 Retry	ลองใหม่
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	แชมป์ทัวร์
 Champion of the tour	แชมป์​แห่ง​ทัวร์
 Beat all fifteen opponents of the computer tour.	เอาชนะ​คู่แข่ง​ทั้ง​สิบห้า​คนใน​ทัวร์​คอมพิวเตอร์
+Perfectionist	นัก​สมบูรณ์​แบบ
+Complete every drill with 3 stars.	ผ่าน​แบบฝึก​ทั้งหมด​ด้วย 3 ดาว
 Connection lost. Reconnecting (attempt {n})…	การ​เชื่อมต่อ​ขาดหาย กำลัง​เชื่อมต่อ​ใหม่ (ครั้ง​ที่ {n})…
 Connection lost. Reconnecting…	การ​เชื่อมต่อ​ขาดหาย กำลัง​เชื่อมต่อ​ใหม่…
 Foul by {shooter}: {foul}.	{shooter} ฟาวล์: {foul}
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	ดู​ช็อต​ตัดสิน​อ�
 Next: {name}	ถัดไป: {name}
 Drag on the table to aim, or click a ball	ลาก​บน​โต๊ะ​เพื่อ​เล็ง หรือ​คลิก​ที่​ลูก
 Set the power	กำหนดแรง
+Spin and elevation: where the cue strikes the cue ball	สปิน​และ​การ​ยก​ไม้: จุด​ที่​ไม้​กระทบ​ลูก​ขาว
+Every control is listed in the menu	การ​ควบคุม​ทั้งหมด​อยู่​ใน​เมนู
 Let go of {key} to shoot · Esc cancels	ปล่อย {key} เพื่อ​แทง · Esc ยกเลิก
 Staff accounts can't change their username.	บัญชี​ทีมงาน​เปลี่ยน​ชื่อ​ผู้​ใช้ไม่ได้
 That password can't be used. Choose another one.	ใช้​รหัสผ่าน​นั้น​ไม่​ได้ เลือก​รหัส​อื่น

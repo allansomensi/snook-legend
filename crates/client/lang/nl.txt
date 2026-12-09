@@ -588,6 +588,7 @@ Quit	Afsluiten
 Reconnected.	Weer verbonden.
 Rematch	Revanche
 Resign this game	Deze partij opgeven
+Restart the drill	Oefening opnieuw beginnen
 Restart the game to apply this change.	Start het spel opnieuw om deze wijziging toe te passen.
 Resume	Hervatten
 Retry	Opnieuw proberen
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Tourkampioen
 Champion of the tour	Kampioen van de tour
 Beat all fifteen opponents of the computer tour.	Versla alle vijftien tegenstanders van de computertour.
+Perfectionist	Perfectionist
+Complete every drill with 3 stars.	Voltooi alle oefeningen met 3 sterren.
 Connection lost. Reconnecting (attempt {n})…	Verbinding verbroken. Opnieuw verbinden (poging {n})…
 Connection lost. Reconnecting…	Verbinding verbroken. Opnieuw verbinden…
 Foul by {shooter}: {foul}.	Fout van {shooter}: {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Beslissende stoot opnieuw bekijken
 Next: {name}	Volgende: {name}
 Drag on the table to aim, or click a ball	Sleep op de tafel om te richten, of klik op een bal
 Set the power	Stel de kracht in
+Spin and elevation: where the cue strikes the cue ball	Effect en elevatie: waar de keu de witte bal raakt
+Every control is listed in the menu	Alle besturing staat in het menu
 Let go of {key} to shoot · Esc cancels	Laat {key} los om te stoten · Esc annuleert
 Staff accounts can't change their username.	Stafaccounts kunnen hun gebruikersnaam niet wijzigen.
 That password can't be used. Choose another one.	Dat wachtwoord kan niet worden gebruikt. Kies een ander.

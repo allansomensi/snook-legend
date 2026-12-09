@@ -588,6 +588,7 @@ Quit	Çık
 Reconnected.	Yeniden bağlandı.
 Rematch	Rövanş
 Resign this game	Bu oyunda pes et
+Restart the drill	Alıştırmayı yeniden başlat
 Restart the game to apply this change.	Bu değişikliği uygulamak için oyunu yeniden başlat.
 Resume	Devam et
 Retry	Tekrar dene
@@ -825,6 +826,8 @@ Unbeaten for years. Precise, patient and merciless: the last stage of the tour.	
 Tour champion	Turne şampiyonu
 Champion of the tour	Turnenin şampiyonu
 Beat all fifteen opponents of the computer tour.	Bilgisayar turnesindeki on beş rakibin hepsini yen.
+Perfectionist	Mükemmeliyetçi
+Complete every drill with 3 stars.	Tüm alıştırmaları 3 yıldızla tamamla.
 Connection lost. Reconnecting (attempt {n})…	Bağlantı koptu. Yeniden bağlanılıyor (deneme {n})…
 Connection lost. Reconnecting…	Bağlantı koptu. Yeniden bağlanılıyor…
 Foul by {shooter}: {foul}.	Faul ({shooter}): {foul}.
@@ -1789,6 +1792,8 @@ Watch the deciding shot again	Belirleyici vuruşu tekrar izle
 Next: {name}	Sıradaki: {name}
 Drag on the table to aim, or click a ball	Nişan almak için masada sürükle ya da bir topa tıkla
 Set the power	Gücü ayarla
+Spin and elevation: where the cue strikes the cue ball	Falso ve yükseklik: istekanın beyaz topa vurduğu yer
+Every control is listed in the menu	Tüm kontroller menüde
 Let go of {key} to shoot · Esc cancels	Vurmak için {key} tuşunu bırak · Esc iptal eder
 Staff accounts can't change their username.	Ekip hesapları kullanıcı adını değiştiremez.
 That password can't be used. Choose another one.	Bu şifre kullanılamaz. Başka bir şifre seç.

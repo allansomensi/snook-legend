@@ -339,6 +339,15 @@ pub const ACHIEVEMENTS: &[Achievement] = &[
         1,
         3,
     ),
+    // The drills: the server awards it when the last third star comes.
+    a(
+        crate::drills::ACHIEVEMENT,
+        "Perfectionist",
+        "Complete every drill with 3 stars.",
+        Stat::Awarded,
+        1,
+        3,
+    ),
     // Events: being online at the right time. Each one unlocks a reaction.
     a(
         "event_halloween",
@@ -481,6 +490,8 @@ mod tests {
         // Secrets never come from numbers either.
         assert!(!all.earned().any(|c| c.starts_with("secret_")));
         assert!(ACHIEVEMENTS.iter().any(|a| a.code == crate::ladder::ACHIEVEMENT));
+        assert!(!all.earned().any(|c| c == crate::drills::ACHIEVEMENT));
+        assert!(ACHIEVEMENTS.iter().any(|a| a.code == crate::drills::ACHIEVEMENT));
     }
 
     #[test]

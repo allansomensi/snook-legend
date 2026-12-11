@@ -12,6 +12,22 @@
   support@snooklegend.app, its subject the version and the system, or
   copies the address.
 
+### Android
+- **Cooler, longer battery**: the phone draws only as many frames as what
+  is on its screen needs: 60 a second while something moves (a finger on
+  the screen, the balls, the opponent), 30 when nothing does and 15 after
+  a while untouched (Low: 30, 20 and 15; Ultra keeps more). The 3D table
+  is drawn in fewer pixels than a sharp screen has (Low and Medium, High
+  on the sharpest screens; the interface stays sharp), and Medium is the
+  phone's quality from the start (a phone the first measure set to High
+  moves to it once; Ultra, only ever chosen, stays). The screen goes dark
+  on the menus when the phone says, as other apps do (not in a match or
+  while looking for an opponent).
+- **Off the screen**, the game no longer keeps a whole processor core busy:
+  it runs four times a second, drawing nothing, so invitations and the
+  opponent's move reach the phone as notifications and it leaves the server
+  after two minutes, as it was meant to (it stood still until it was back).
+
 ## 0.14.7 (protocol 27)
 
 Six new drills (a jump, three massés, three cushions, two balls with one

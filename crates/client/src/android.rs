@@ -64,6 +64,12 @@ pub(crate) fn send_mail(address: &str, subject: &str) {
     call_with_strings("sendMail", &[address, subject]);
 }
 
+/// Keeps the screen on (`on`: a match, looking for an opponent) or lets it
+/// go dark when the phone's timeout says (the menus).
+pub(crate) fn keep_screen_on(on: bool) {
+    call_with_strings(if on { "keepScreenOn" } else { "letScreenSleep" }, &[]);
+}
+
 /// Steps back to the home screen, the game kept as it is (Back on the main
 /// menu, as other apps do).
 pub(crate) fn move_to_back() {

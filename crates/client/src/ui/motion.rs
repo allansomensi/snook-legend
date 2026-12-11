@@ -36,6 +36,26 @@ pub(crate) const KEEP_FRAMES: u64 = 3;
 
 static REDUCE: AtomicBool = AtomicBool::new(false);
 
+thread_local! {
+    /// Something eased or came in this frame and isn't there yet (see
+    /// [`take_moving`]).
+    static MOVING: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Whether anything of the interface moved since the last call: a value
+/// still easing toward its target, something still coming in. A phone
+/// draws fewer frames a second when nothing moves (see `crate::pace`).
+pub fn take_moving() -> bool {
+    MOVING.with(|m| m.replace(false))
+}
+
+/// `v` isn't at `target` yet: the interface is moving.
+fn note(v: f32, target: f32) {
+    if v != target {
+        MOVING.with(|m| m.set(true));
+    }
+}
+
 /// The player asked for less motion: what slides, scales or glides gets
 /// there at once (colours still ease: that is no motion).
 pub fn set_reduce_motion(on: bool) {
@@ -348,6 +368,7 @@ impl Ui {
         let dt = dt();
         self.with_slot(key, [target; 4], |s| {
             s.v[0] = follow(s.v[0], target, rate, dt, 0.001);
+            note(s.v[0], target);
             s.v[0]
         })
     }
@@ -364,6 +385,7 @@ impl Ui {
         let dt = dt();
         self.with_slot(key, [target; 4], |s| {
             s.v[0] = follow(s.v[0], target, rate, dt, 0.05);
+            note(s.v[0], target);
             s.v[0]
         })
     }
@@ -382,6 +404,7 @@ impl Ui {
         self.with_slot(key, t, |s| {
             for (v, t) in s.v.iter_mut().zip(t) {
                 *v = follow(*v, t, rate, dt, 0.05);
+                note(*v, t);
             }
             Rect::new(s.v[0], s.v[1], s.v[2], s.v[3])
         })
@@ -397,6 +420,7 @@ impl Ui {
         self.with_slot(key, [0.0; 4], |s| {
             let t = s.v[0];
             s.v[0] = (t + dt / secs.max(0.001)).min(1.0);
+            note(t, 1.0);
             t
         })
     }

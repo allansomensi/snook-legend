@@ -1737,6 +1737,7 @@ pub fn sphere_mesh_tinted(radius: f32, texture: &Texture2D, segments: u32, tint:
 
 /// Perspective camera with a sensible depth range (macroquad's default far
 /// plane is so distant that thin decals z-fight).
+#[derive(Clone, Copy)]
 pub struct SceneCamera {
     pub eye: Vec3,
     pub target: Vec3,
@@ -1759,6 +1760,15 @@ pub fn set_scene_target(target: Option<(macroquad::texture::RenderPass, (u32, u3
 
 fn scene_target() -> Option<(macroquad::texture::RenderPass, (u32, u32))> {
     SCENE_TARGET.with(|t| t.borrow().clone())
+}
+
+/// How many pixels tall the 3D scene is drawn: the screen's, or its
+/// picture's (a phone's scene in fewer pixels, see `post::Scaled`), for
+/// what must be a pixel or two wide.
+pub fn scene_height() -> f32 {
+    SCENE_TARGET
+        .with(|t| t.borrow().as_ref().map(|(_, (_, h))| *h as f32))
+        .unwrap_or_else(screen_height)
 }
 
 impl Camera for SceneCamera {

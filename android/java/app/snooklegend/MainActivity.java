@@ -80,8 +80,8 @@ public final class MainActivity extends Activity {
         // Who installed the app: Google Play's store, or someone else (an
         // .apk by hand). The game tells the server (the staff's counts).
         setEnv("SNOOK_LEGEND_INSTALLER", installer());
-        // A match runs for minutes without a touch (the opponent's turn).
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // (The screen is kept on in a match and while looking for an
+        // opponent only: the game asks, see keepScreenOn.)
         // Drawn under a camera cutout too; SafeAreaLayout keeps the game
         // clear of it. From Android 11, "always" (Android 15 deprecates the
         // short edges' mode, and treats it as this one anyway).
@@ -283,6 +283,21 @@ public final class MainActivity extends Activity {
                 Log.w(TAG, "openUrl: " + e);
             }
         });
+    }
+
+    /** A match runs for minutes without a touch (the opponent's turn), and
+     * looking for an opponent too: the game keeps the screen on for them.
+     * On the menus it goes dark when the phone's own timeout says, as
+     * other apps do, and the game rests (see letScreenSleep). */
+    public void keepScreenOn() {
+        runOnUiThread(() ->
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));
+    }
+
+    /** The screen goes dark again when the phone's timeout says. */
+    public void letScreenSleep() {
+        runOnUiThread(() ->
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));
     }
 
     /** The share sheet with the game's invitation (Settings → Game). */

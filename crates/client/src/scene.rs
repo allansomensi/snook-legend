@@ -477,7 +477,7 @@ impl Scene {
         self.materials.set_pockets(&self.holes, &self.throats);
         let half = half_table(&self.table);
         // (A pixel is as large on the table as from the real eye.)
-        let glint = gfx::glint_angle(cam.fovy, screen_height(), self.ball_radius()) * lens;
+        let glint = gfx::glint_angle(cam.fovy, gfx::scene_height(), self.ball_radius()) * lens;
         self.materials.set_table(half, glint);
         self.materials.set_clear(
             self.clear_over_table
@@ -641,7 +641,7 @@ impl Scene {
         });
         self.materials.set_shadows(soft, soft, &casters, cue);
         self.materials.set_pockets(&self.holes, &self.throats);
-        let glint = gfx::glint_angle(cam.fovy, screen_height(), r);
+        let glint = gfx::glint_angle(cam.fovy, gfx::scene_height(), r);
         self.materials.set_table(half_table(&self.table), glint);
         self.materials.set_clear(None);
         set_camera(cam);
@@ -1042,7 +1042,7 @@ impl Scene {
         // The size of a pixel at `p` (m): lines are never thinner than a
         // pixel, and their edges fade out over most of one, so they are
         // smooth however far the camera is and whatever the screen.
-        let pixel = 2.0 * (cam.fovy / 2.0).tan() / screen_height().max(1.0);
+        let pixel = 2.0 * (cam.fovy / 2.0).tan() / gfx::scene_height().max(1.0);
         let px = |p: Vec3| p.distance(cam.eye) * pixel;
         let mut b = MeshBuilder::default();
         for g in guides {

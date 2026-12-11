@@ -152,6 +152,9 @@ pub struct Config {
     pub camera_follow: bool,
     /// The graphics were already matched to this computer on the first run.
     pub graphics_checked: bool,
+    /// A phone's graphics were looked at once for the lighter settings of
+    /// version 0.14.8 (see [`Config::tune_for_phone`]).
+    pub phone_tuned: bool,
     pub language: crate::i18n::Lang,
     /// Darkened screen edges.
     pub vignette: bool,
@@ -333,6 +336,8 @@ impl Default for Config {
             shot_camera: true,
             camera_follow: false,
             graphics_checked: false,
+            // (New settings start from a phone's defaults below.)
+            phone_tuned: true,
             language: crate::i18n::Lang::system(),
             vignette: true,
             // The pool hall around the table at first; the dark room is a
@@ -346,8 +351,10 @@ impl Default for Config {
             avatar: String::new(),
             aim_sensitivity: 1.0,
             ui_size: 1.0,
-            quality: Quality::High,
-            msaa: 4,
+            // A phone starts on Medium (see docs/ANDROID.md, "Gráficos"):
+            // most phones stay cool there; the strongest can go higher.
+            quality: if crate::channel::ANDROID { Quality::Medium } else { Quality::High },
+            msaa: if crate::channel::ANDROID { 2 } else { 4 },
             fullscreen: false,
             volume: 0.8,
             server: DEFAULT_SERVER.into(),
@@ -395,6 +402,16 @@ impl Default for Config {
             settings_changed_at: 0,
         }
     }
+}
+
+/// [`Config::load`] lowered a phone's graphics this run (see
+/// [`Config::tune_for_phone`]): the game says so once.
+static PHONE_TUNED_NOW: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Whether a phone's graphics were lowered this run, once (the game shows
+/// a note).
+pub fn phone_tuned_now() -> bool {
+    PHONE_TUNED_NOW.swap(false, std::sync::atomic::Ordering::Relaxed)
 }
 
 /// Where the settings, the session, the tour and the saved games live.
@@ -560,16 +577,42 @@ impl Config {
 
     /// Loads the settings, falling back to defaults for anything missing.
     pub fn load() -> Config {
-        config_path()
+        let mut c: Config = config_path()
             .and_then(|p| std::fs::read_to_string(p).ok())
             .map(|t| Config::parse(&t))
-            .unwrap_or_default()
+            .unwrap_or_default();
+        if crate::channel::ANDROID && !c.phone_tuned {
+            if c.tune_for_phone() {
+                PHONE_TUNED_NOW.store(true, std::sync::atomic::Ordering::Relaxed);
+            }
+            c.save();
+        }
+        c
+    }
+
+    /// Once, on a phone that kept High (the default before 0.14.8): Medium,
+    /// which keeps a common phone cool and its battery longer now that it
+    /// draws the scene in fewer pixels. Ultra, only ever chosen, stays; the
+    /// player can raise it again in Settings. Whether it changed anything.
+    pub fn tune_for_phone(&mut self) -> bool {
+        if std::mem::replace(&mut self.phone_tuned, true) || self.quality != Quality::High {
+            return false;
+        }
+        self.quality = Quality::Medium;
+        self.msaa = self.msaa.min(Quality::Medium.default_msaa());
+        true
     }
 
     pub fn parse(text: &str) -> Config {
         // A settings file is someone who has played: no first-game
         // pointers unless the file says they are still to come.
-        let mut c = Config { last_version: String::new(), coached: true, ..Config::default() };
+        // Nor are a phone's graphics of an earlier version looked at yet.
+        let mut c = Config {
+            last_version: String::new(),
+            coached: true,
+            phone_tuned: false,
+            ..Config::default()
+        };
         for line in text.lines() {
             let Some((k, v)) = line.split_once('=') else { continue };
             let (k, v) = (k.trim(), v.trim());
@@ -589,6 +632,7 @@ impl Config {
                 "shot_camera" => c.shot_camera = v == "true",
                 "camera_follow" => c.camera_follow = v == "true",
                 "graphics_checked" => c.graphics_checked = v == "true",
+                "phone_tuned" => c.phone_tuned = v == "true",
                 "language" => c.language = crate::i18n::Lang::parse(v).unwrap_or(c.language),
                 "vignette" => c.vignette = v == "true",
                 "focused_scene" => c.focused_scene = v == "true",
@@ -689,7 +733,7 @@ impl Config {
 
     pub fn to_text(&self) -> String {
         let mut text = format!(
-            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
+            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nphone_tuned = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
              quality = {}\nmsaa = {}\nfullscreen = {}\nvolume = {:.2}\nserver = {}\nusername = {}\ntoken = {}\ntoken_server = {}\n\
              difficulty = {}\nopponent = {}\nshot_clock = {}\nlan_name = {}\ncloth = {}\ncue = {}\nchalk = {}\nballs = {}\neffect = {}\ntable = {}\nhall = {}\ncue_level = {}\nemail_offer_declined = {}\n\
              board_seen = {}\ntv_view = {}\ndesktop_notifications = {}\nfocus_mode = {}\nauto_update = {}\nlast_version = {}\nnext_breaker = {}\nrules = {}\ninterface_sounds = {}\nreduce_motion = {}\nchat_height = {:.0}\n\
@@ -704,6 +748,7 @@ impl Config {
             self.shot_camera,
             self.camera_follow,
             self.graphics_checked,
+            self.phone_tuned,
             self.language.code(),
             self.vignette,
             self.focused_scene,
@@ -880,6 +925,27 @@ mod tests {
         adopt_store_folder(&local, &other);
         assert!(!other.join("saves").exists());
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn a_phones_graphics_are_looked_at_once() {
+        // Settings of before 0.14.8 on High: Medium, once.
+        let mut old = Config::parse("quality = High\nmsaa = 4\n");
+        assert!(!old.phone_tuned);
+        assert!(old.tune_for_phone());
+        assert_eq!((old.quality, old.msaa, old.phone_tuned), (Quality::Medium, 2, true));
+        // Kept once saved: raised again by the player, it stays.
+        let mut again = Config::parse(&old.to_text());
+        assert!(again.phone_tuned);
+        again.quality = Quality::High;
+        assert!(!again.tune_for_phone());
+        assert_eq!(again.quality, Quality::High);
+        // Ultra and Low were chosen: left as they are.
+        let mut ultra = Config::parse("quality = Ultra\n");
+        assert!(!ultra.tune_for_phone());
+        assert_eq!(ultra.quality, Quality::Ultra);
+        // New settings are already a phone's.
+        assert!(Config::default().phone_tuned);
     }
 
     #[test]

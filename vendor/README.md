@@ -1,6 +1,6 @@
 # Vendored crates
 
-`miniquad/` is miniquad 0.4.11 with ten small fixes and two hooks, marked "Snook Legend patch" in the
+`miniquad/` is miniquad 0.4.11 with eleven small fixes and two hooks, marked "Snook Legend patch" in the
 source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
 
 - `src/graphics/gl.rs`: stream buffers are re-specified ("orphaned") on every
@@ -56,6 +56,14 @@ source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
   gesture never drags what the first finger held; `window::order_quit` ends
   the loop as on the other platforms; and when the loop ends the process
   ends with it, so the next start runs the game in a fresh process.
+- `src/native/android.rs`: off the screen (home, another app, the screen
+  off) the loop waits for the activity's messages instead of spinning, and
+  the game still runs four times a second, drawing into a 1×1 pbuffer (or
+  into no surface at all where the driver has
+  `EGL_KHR_surfaceless_context`), so its connection and notifications go
+  on. Upstream spun a whole core for as long as the app stayed in the
+  background (warm phone, flat battery) while the game itself stood still
+  until its window came back. The first waits for a window block too.
 - `src/native/egl.rs` (Android, and Linux without GLX): a 24-bit depth
   buffer first (16 bits made the far walls of a 3D hall flicker through each
   other), then 16 bits, then either without multisampling, so no GPU fails

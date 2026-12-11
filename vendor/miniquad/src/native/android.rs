@@ -6,7 +6,24 @@ use crate::{
     },
 };
 
-use std::{cell::RefCell, sync::mpsc, thread, time::Duration};
+use std::{
+    cell::RefCell,
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
+
+/// Snook Legend patch: how often the game runs while it has no surface
+/// (off the screen: home, another app, the screen turned off). The loop
+/// waits for the activity's messages in between instead of spinning, which
+/// kept a whole core busy (and the phone warm) for as long as the game
+/// stayed in the background.
+const BACKGROUND_TICK: Duration = Duration::from_millis(250);
+
+/// `EGL_NO_SURFACE`.
+const NO_SURFACE: egl::EGLSurface = std::ptr::null_mut();
+/// `EGL_PBUFFER_BIT`.
+const PBUFFER_BIT: i32 = 0x0001;
 
 pub use crate::native::gl::{self, *};
 
@@ -144,6 +161,18 @@ struct MainThreadState {
     mouse_finger: Option<u64>,
     fingers_joined: bool,
     mouse_at: (f32, f32),
+    /// Snook Legend patch: off the screen, the game still runs a few
+    /// times a second ([`BACKGROUND_TICK`]), so its connection, invitations
+    /// and notifications go on: its context stays current on `idle_surface`,
+    /// where what it draws goes nowhere to be seen. False where the driver
+    /// allows none: the game then waits, frozen, for its window.
+    surfaceless: bool,
+    /// A 1×1 picture of its own (a pbuffer), or `EGL_NO_SURFACE` where the
+    /// driver takes a context without a surface
+    /// (`EGL_KHR_surfaceless_context`).
+    idle_surface: egl::EGLSurface,
+    /// When the game last ran without a surface.
+    last_tick: Instant,
 }
 
 impl MainThreadState {
@@ -156,6 +185,18 @@ impl MainThreadState {
         );
         (self.libegl.eglDestroySurface)(self.egl_display, self.surface);
         self.surface = std::ptr::null_mut();
+        // Snook Legend patch: the context stays current on its idle
+        // surface, where the driver allows it (see `surfaceless`).
+        if self.surfaceless
+            && (self.libegl.eglMakeCurrent)(
+                self.egl_display,
+                self.idle_surface,
+                self.idle_surface,
+                self.egl_context,
+            ) == 0
+        {
+            self.surfaceless = false;
+        }
     }
 
     unsafe fn update_surface(&mut self, window: *mut ndk_sys::ANativeWindow) {
@@ -297,7 +338,18 @@ impl MainThreadState {
             unsafe {
                 (self.libegl.eglSwapBuffers)(self.egl_display, self.surface);
             }
+        } else if self.surfaceless {
+            // Snook Legend patch: off the screen, the game's frame runs
+            // (its connection, its notifications) into no picture.
+            self.last_tick = Instant::now();
+            self.event_handler.draw();
         }
+    }
+
+    /// Snook Legend patch: off the screen, a frame is due (see
+    /// [`BACKGROUND_TICK`]).
+    fn tick_due(&self) -> bool {
+        self.surfaceless && self.last_tick.elapsed() >= BACKGROUND_TICK
     }
 
     fn process_request(&mut self, request: crate::native::Request) {
@@ -445,20 +497,23 @@ where
         //
         // sometimes before launching an app android will show a permission dialog
         // it is important to create GL context only after a first SurfaceChanged
+        // (Snook Legend patch: waiting for them, not spinning.)
         let window = 'a: loop {
-            match rx.try_recv() {
+            match rx.recv() {
                 Ok(Message::SurfaceCreated { window }) => {
                     break 'a window;
                 }
-                _ => {}
+                Ok(_) => {}
+                Err(_) => panic!(),
             }
         };
         let (screen_width, screen_height) = 'a: loop {
-            match rx.try_recv() {
+            match rx.recv() {
                 Ok(Message::SurfaceChanged { width, height }) => {
                     break 'a (width as f32, height as f32);
                 }
-                _ => {}
+                Ok(_) => {}
+                Err(_) => panic!(),
             }
         };
 
@@ -497,6 +552,46 @@ where
             ..NativeDisplayData::new(screen_width as _, screen_height as _, tx_fn, clipboard)
         });
 
+        // Snook Legend patch: where the context goes off the screen (see
+        // `MainThreadState::surfaceless`): a 1×1 pbuffer where the window's
+        // format takes one (a real picture, the most widely supported),
+        // else no surface at all where the driver allows it.
+        let (surfaceless, idle_surface) = {
+            let mut types: i32 = 0;
+            let pbuffer = if (libegl.eglGetConfigAttrib)(
+                egl_display,
+                egl_config,
+                egl::EGL_SURFACE_TYPE as _,
+                &mut types,
+            ) == 1
+                && types & PBUFFER_BIT != 0
+            {
+                let size = [
+                    egl::EGL_WIDTH as i32,
+                    1,
+                    egl::EGL_HEIGHT as i32,
+                    1,
+                    egl::EGL_NONE as i32,
+                ];
+                (libegl.eglCreatePbufferSurface)(egl_display, egl_config, size.as_ptr() as _)
+            } else {
+                NO_SURFACE
+            };
+            if !pbuffer.is_null() {
+                (true, pbuffer)
+            } else {
+                /// `EGL_EXTENSIONS`.
+                const EXTENSIONS: i32 = 0x3055;
+                let extensions = (libegl.eglQueryString)(egl_display, EXTENSIONS as _);
+                let ok = !extensions.is_null()
+                    && std::ffi::CStr::from_ptr(extensions)
+                        .to_string_lossy()
+                        .split_ascii_whitespace()
+                        .any(|e| e == "EGL_KHR_surfaceless_context");
+                (ok, NO_SURFACE)
+            }
+        };
+
         let event_handler = f.0();
         let mut s = MainThreadState {
             libegl,
@@ -518,6 +613,9 @@ where
             mouse_finger: None,
             fingers_joined: false,
             mouse_at: (0.0, 0.0),
+            surfaceless,
+            idle_surface,
+            last_tick: Instant::now(),
         };
 
         let rx_timeout = conf
@@ -538,6 +636,25 @@ where
                     Err(mpsc::RecvTimeoutError::Timeout) => s.update_requested = true,
                     Err(mpsc::RecvTimeoutError::Disconnected) => panic!(),
                 }
+            } else if s.surface.is_null() {
+                // Snook Legend patch: no surface (off the screen). Wait for
+                // the activity's next message, or for the next background
+                // frame, instead of spinning (see `BACKGROUND_TICK`).
+                let wait = if s.surfaceless {
+                    BACKGROUND_TICK.saturating_sub(s.last_tick.elapsed())
+                } else {
+                    BACKGROUND_TICK
+                };
+                match rx.recv_timeout(wait) {
+                    Ok(msg) => {
+                        s.process_message(msg);
+                        while let Ok(msg) = rx.try_recv() {
+                            s.process_message(msg);
+                        }
+                    }
+                    Err(mpsc::RecvTimeoutError::Timeout) => {}
+                    Err(mpsc::RecvTimeoutError::Disconnected) => panic!(),
+                }
             } else {
                 // process all the messages from the main thread
                 while let Ok(msg) = rx.try_recv() {
@@ -545,7 +662,10 @@ where
                 }
             }
 
-            if !conf.platform.blocking_event_loop || s.update_requested {
+            // (Snook Legend patch: without a surface, only when a
+            // background frame is due.)
+            let drawable = !s.surface.is_null() || s.tick_due();
+            if drawable && (!conf.platform.blocking_event_loop || s.update_requested) {
                 s.frame();
             }
             // Snook Legend patch: `window::order_quit` ends the loop here too.

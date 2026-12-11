@@ -68,6 +68,7 @@ mod notify;
 mod observer;
 mod online;
 mod opponents;
+mod pace;
 mod paint;
 mod perks;
 mod play;
@@ -437,6 +438,12 @@ async fn game() {
     // asked for; none if the graphics card can't).
     let mut post: Option<post::Post> = None;
     let mut post_tried = false;
+    // A phone's scene in fewer pixels than its screen (see post::Scaled),
+    // and how many frames a second it draws (see pace.rs).
+    let mut scaled = post::Scaled::default();
+    let mut pacer = pace::Pacer::new();
+    // The screen kept on (a phone, during a game).
+    let mut screen_kept_on: Option<bool> = None;
     // System notifications for a player in another window.
     let mut notifier = notify::Notifier::default();
     // Where the profile and ranking go back to.
@@ -598,6 +605,16 @@ async fn game() {
     // stay smooth on this computer.
     let mut probe = (0.0f32, 0u32);
     let mut toast: Option<(String, f32)> = None;
+    // A phone's graphics lowered once for this version (config.rs).
+    if config::phone_tuned_now() {
+        toast = Some((
+            i18n::tw(
+                "Graphics set to {q} for smooth play. You can change this in Settings.",
+                &[("q", &i18n::t(config.quality.name()))],
+            ),
+            7.0,
+        ));
+    }
     // Fades the screen in from black after a scene change.
     let mut fade = 1.0f32;
     let mut was_in_match = current.is_some();
@@ -1095,8 +1112,12 @@ async fn game() {
             }
         }
         if let Some(m) = current.as_mut() {
-            // (A game against the computer waits for its introduction.)
-            if (!hud.paused || m.is_online()) && !(m.online.is_none() && m.intro.is_some()) {
+            // (A game against the computer waits for its introduction. Off
+            // a phone's screen, a game here stands still, its shot clock
+            // too, as when it is paused: an online one goes on.)
+            if ((!hud.paused && !hidden) || m.is_online())
+                && !(m.online.is_none() && m.intro.is_some())
+            {
                 m.update(dt);
                 correspondence::drive(m, dt);
             }
@@ -1259,9 +1280,12 @@ async fn game() {
         clear_background(background);
         // The lounge fills the window and hides the table: don't spend the
         // GPU (and the battery) drawing it behind.
-        let table_hidden = current.is_none()
-            && (matches!(screen, Screen::LanLounge)
-                || (matches!(screen, Screen::Online) && online.signed_in()));
+        // (Off the screen, a phone's game runs a few times a second for its
+        // connection and notifications: no table to draw.)
+        let table_hidden = hidden
+            || current.is_none()
+                && (matches!(screen, Screen::LanLounge)
+                    || (matches!(screen, Screen::Online) && online.signed_in()));
         // Ultra: the scene into a picture of its own, finished below.
         let post_on = config.quality == config::Quality::Ultra
             && !table_hidden
@@ -1277,6 +1301,24 @@ async fn game() {
                 .unwrap_or(config.msaa.clamp(1, 8).min(post::max_samples()));
             p.begin(background, samples);
         }
+        // Below Ultra, a phone draws the scene in fewer pixels than its
+        // screen has (see post::phone_scene_scale); the interface stays sharp.
+        let scene_scale =
+            if post_on || table_hidden || crate::dev::flag("SNOOK_LEGEND_SAFE_GRAPHICS") {
+                1.0
+            } else if let Some(v) = crate::dev::var("SNOOK_LEGEND_SCENE_SCALE") {
+                v.parse::<f32>().map_or(1.0, |v| v.clamp(0.25, 1.0))
+            } else if crate::channel::ANDROID {
+                post::phone_scene_scale(config.quality, screen_width(), screen_height())
+            } else {
+                1.0
+            };
+        let scaled_on = scene_scale < 0.97
+            && scaled.begin(
+                background,
+                config.msaa.clamp(1, 4).min(post::max_samples()),
+                scene_scale,
+            );
         // The lamp over the table hides from a camera above it (the
         // overhead view, a high view of the whole table), as a broadcast's
         // would: its light stays.
@@ -1389,6 +1431,8 @@ async fn game() {
 
         if let Some(p) = post.as_ref().filter(|_| post_on) {
             p.finish();
+        } else if scaled_on {
+            scaled.finish();
         }
 
         // Development aid: with SNOOK_LEGEND_SCENE_ONLY, --screenshot saves the 3D
@@ -2353,23 +2397,18 @@ async fn game() {
             }
         }
 
-        if !config.graphics_checked
+        // (The first start measures the graphics on the menu, unpaced.)
+        let measuring = !config.graphics_checked
             && current.is_none()
             && !settings_open
-            && options.screenshot.is_none()
-        {
+            && options.screenshot.is_none();
+        if measuring {
             probe.0 += get_frame_time();
             probe.1 += 1;
             if probe.0 > 5.0 {
                 // Average over the first seconds on the menu.
                 let fps = probe.1 as f32 / probe.0;
-                let pick = if fps < 22.0 {
-                    Some(config::Quality::Low)
-                } else if fps < 40.0 && config.quality > config::Quality::Medium {
-                    Some(config::Quality::Medium)
-                } else {
-                    None
-                };
+                let pick = pace::graphics_for(fps, config.quality, crate::channel::ANDROID);
                 if let Some(q) = pick {
                     config.quality = q;
                     config.msaa = config.msaa.min(q.default_msaa());
@@ -2771,6 +2810,30 @@ async fn game() {
                 cpu = (0.0, 0.0, 0);
             }
         }
+        // A phone keeps its screen on in a match (minutes go by without a
+        // touch on the opponent's turn) and while looking for an opponent;
+        // on the menus it goes dark when the phone's timeout says.
+        let keep_on = current.is_some() || online.queue_secs().is_some();
+        if screen_kept_on != Some(keep_on) {
+            screen_kept_on = Some(keep_on);
+            #[cfg(target_os = "android")]
+            crate::android::keep_screen_on(keep_on);
+        }
+        // A phone draws as often as what is on its screen needs (see pace).
+        let busy = ui::motion::take_moving()
+            || current.as_ref().is_some_and(|m| {
+                m.is_replay()
+                    || match m.phase {
+                        game::Phase::Turn { .. } => !m.is_human_turn(),
+                        game::Phase::GameOver => false,
+                        _ => true,
+                    }
+            })
+            || !win_effects.is_empty()
+            || fade > 0.0
+            || screen_fade < 1.0
+            || online.league_up_showing();
+        pacer.end_frame(config.quality, busy, &cam, measuring);
         next_frame().await;
         retired.clear();
     }

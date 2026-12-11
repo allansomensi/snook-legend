@@ -125,7 +125,9 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   descreve os toques.
 - **Tela cheia de verdade**: as barras do sistema somem (um deslize as
   mostra por um instante), e o jogo fica fora do recorte da câmera. A tela
-  não apaga durante a partida.
+  não apaga durante a partida nem procurando adversário; nos menus ela
+  apaga no tempo do próprio celular, como nos outros apps
+  (`keepScreenOn`/`letScreenSleep` em `MainActivity.java`).
 - **Notificações**: com o jogo no fundo, convites, "Jogar agora" que achou
   alguém e a vez numa partida diária viram notificações do Android (um
   toque abre o jogo). A permissão (Android 13+) é pedida uma vez, quando o
@@ -137,7 +139,12 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   online enquanto o celular o mantém na lista de apps recentes. A sessão
   fica: de volta à tela, o jogo reconecta sozinho. Durante uma partida
   online ele não sai. Depois desses 2 minutos, não chegam mais
-  notificações até o jogo voltar à tela.
+  notificações até o jogo voltar à tela. Fora da tela o jogo roda 4 vezes
+  por segundo sem desenhar nada (o contexto gráfico fica numa superfície
+  de 1×1, ver `vendor/README.md`); até a 0.14.7 o laço do miniquad girava
+  sem parar nesse tempo (um núcleo inteiro ocupado, o celular esquentando)
+  e o jogo em si ficava parado, então nem as notificações nem a saída do
+  servidor chegavam a acontecer.
 - **Atualizações pela Play**: o jogo nunca se substitui sozinho. Quando o
   servidor recusa uma versão antiga, o botão abre a página do jogo na Play.
 - **Sem compras com dinheiro real nesta versão.** A política da Play pede
@@ -147,9 +154,29 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   já é VIP, e o pacote de boas-vindas e o VIP de presente não aparecem.
   Moedas, itens e VIP comprados em outra versão continuam valendo na mesma
   conta (`channel::app_store` em `crates/client/src/channel.rs`).
-- **Gráficos**: na primeira vez o jogo mede o desempenho e escolhe a
-  qualidade, como no desktop; antisserrilhado no máximo 4×. A tela de 90 ou
-  120 Hz é pedida a 60 quadros (economiza bateria).
+- **Gráficos e bateria** (o jogo não pode esquentar o celular):
+  - A qualidade padrão no celular é **Média** (antisserrilhado 2×). Na
+    primeira vez o jogo mede o menu: abaixo de 40 quadros por segundo vai
+    para Baixa, abaixo de 55 sai de Alta/Ultra para Média
+    (`pace::graphics_for`). Quem já tinha Alta da medição antiga passa uma
+    vez para Média (`Config::tune_for_phone`), com o aviso de sempre;
+    Ultra, que só se escolhe à mão, fica.
+  - **A cena 3D em menos pixels** (`post::phone_scene_scale`): o lado
+    menor da tela no máximo 600 pixels na Baixa, 768 na Média e 1080 na
+    Alta, nunca menos da metade; a interface por cima continua na
+    resolução da tela, com o texto nítido. Ultra desenha todos os pixels.
+    Se a placa não desenha numa imagem própria, a cena vai direto para a
+    tela, como antes.
+  - **Quadros só quando precisa** (`crates/client/src/pace.rs`): com algo
+    se mexendo (dedo na tela, bolas rolando, o computador ou o adversário
+    na mesa, a interface animando) são 60 por segundo (30 na Baixa, sem
+    limite na Ultra); parado, 30 (20 na Baixa, 60 na Ultra) e, depois de
+    12 segundos sem toque, 15 (30 na Ultra). Uma câmera girando ganha
+    quadros para não andar aos saltos. Um toque traz o ritmo cheio na hora.
+    No desktop é o vsync de sempre; `SNOOK_LEGEND_PACE=1` imita o celular e
+    `SNOOK_LEGEND_SCENE_SCALE=0.6` a cena reduzida, para testar.
+  - Antisserrilhado no máximo 4×. A tela de 90 ou 120 Hz é pedida a 60
+    quadros.
 - **Áudio** pausa com o app no fundo; o online continua conectado enquanto
   o Android deixar (a reconexão de sempre cuida do resto).
 

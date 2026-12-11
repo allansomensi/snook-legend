@@ -2815,3 +2815,13 @@ The hook	Крюк
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	В среднюю лузу, путь закрыт: массе (кий поднят на 30° или больше, с боковым вращением), которое огибает шар. Пять попыток.
 The banana	Банан
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Длинное массе в угол: обведите биток вокруг мешающего шара (кий поднят на 30° или больше, с боковым вращением). Пять попыток.
+Rate the game	Оценить игру
+On {store}: your stars and a few words help other players find it.	В {store}: ваши звёзды и пара слов помогают другим игрокам её найти.
+Rate	Оценить
+Share the game	Поделиться игрой
+Send a friend the link: phones and computers play together.	Отправьте другу ссылку: телефоны и компьютеры играют вместе.
+Share	Поделиться
+Copy link	Копировать ссылку
+Send feedback	Отправить отзыв
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ошибка, идея, что-то, что вы бы изменили: пишите на {address}, это прямо к тому, кто делает игру.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Сыграй со мной в 3D-бильярд в Snook Legend: реальная физика, онлайн, на телефоне и компьютере. {url}

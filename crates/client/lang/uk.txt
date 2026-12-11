@@ -2815,3 +2815,13 @@ The hook	Гак
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	У середню лузу, шлях закритий: массе (кий піднятий на 30° або більше, з боковим обертанням), що огинає кулю. П'ять спроб.
 The banana	Банан
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Довге массе в кут: обведіть биток навколо кулі, що заважає (кий піднятий на 30° або більше, з боковим обертанням). П'ять спроб.
+Rate the game	Оцінити гру
+On {store}: your stars and a few words help other players find it.	У {store}: ваші зірки та кілька слів допомагають іншим гравцям її знайти.
+Rate	Оцінити
+Share the game	Поділитися грою
+Send a friend the link: phones and computers play together.	Надішліть другові посилання: телефони й комп'ютери грають разом.
+Share	Поділитися
+Copy link	Копіювати посилання
+Send feedback	Надіслати відгук
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Помилка, ідея, щось, що ви б змінили: пишіть на {address}, це прямо до того, хто робить гру.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Зіграй зі мною в 3D-більярд у Snook Legend: справжня фізика, онлайн, на телефоні й комп'ютері. {url}

@@ -2815,3 +2815,13 @@ The hook	Der Haken
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	In die Mitteltasche, der Weg versperrt: ein Massé (das Queue um 30° oder mehr angehoben, mit Seiteneffet), das um die Kugel herumzieht. Fünf Versuche.
 The banana	Die Banane
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Ein langes Massé in die Ecke: Lass den Spielball um die störende Kugel herumlaufen (das Queue um 30° oder mehr angehoben, mit Seiteneffet). Fünf Versuche.
+Rate the game	Spiel bewerten
+On {store}: your stars and a few words help other players find it.	Bei {store}: Deine Sterne und ein paar Worte helfen anderen Spielern, es zu finden.
+Rate	Bewerten
+Share the game	Spiel teilen
+Send a friend the link: phones and computers play together.	Schick einem Freund den Link: Handys und Computer spielen zusammen.
+Share	Teilen
+Copy link	Link kopieren
+Send feedback	Feedback senden
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ein Fehler, eine Idee, etwas, das du ändern würdest: Schreib an {address}, das landet bei dem, der das Spiel macht.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Spiel mit mir 3D-Poolbillard in Snook Legend: echte Physik, online, auf Handy und Computer. {url}

@@ -2815,3 +2815,13 @@ The hook	ลูก​ตะขอ
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	ลง​หลุม​กลาง ทาง​ถูก​ปิด: ลูก​มัสเซ่ (ยก​ไม้​คิว 30° ขึ้น​ไป พร้อม​ลูก​ข้าง) ที่​โค้ง​อ้อม​ลูก ลอง 5 ครั้ง
 The banana	ลูก​กล้วย
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	ลูก​มัสเซ่​ยาว​ลง​มุม: ให้​ลูกขาว​โค้ง​อ้อม​ลูก​ที่​ขวาง (ยก​ไม้​คิว 30° ขึ้น​ไป พร้อม​ลูก​ข้าง) ลอง 5 ครั้ง
+Rate the game	ให้คะแนนเกม
+On {store}: your stars and a few words help other players find it.	ใน {store}: ดาวและคำพูดสั้น ๆ ของคุณช่วยให้ผู้เล่นคนอื่นเจอเกมนี้
+Rate	ให้คะแนน
+Share the game	แชร์เกม
+Send a friend the link: phones and computers play together.	ส่งลิงก์ให้เพื่อน: มือถือและคอมพิวเตอร์เล่นด้วยกันได้
+Share	แชร์
+Copy link	คัดลอกลิงก์
+Send feedback	ส่งความคิดเห็น
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	ข้อผิดพลาด ไอเดีย หรือสิ่งที่อยากให้เปลี่ยน: เขียนถึง {address} ซึ่งส่งตรงถึงคนที่ทำเกมนี้
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	มาเล่นพูล 3D กับฉันใน Snook Legend: ฟิสิกส์สมจริง ออนไลน์ บนมือถือและคอมพิวเตอร์ {url}

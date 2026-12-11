@@ -54,6 +54,16 @@ pub(crate) fn open_store_page() {
     call_with_strings("openStorePage", &[]);
 }
 
+/// The phone's share sheet with `text` (an app to send it with).
+pub(crate) fn share(text: &str) {
+    call_with_strings("share", &[text]);
+}
+
+/// A new e-mail to `address` about `subject` in the phone's mail app.
+pub(crate) fn send_mail(address: &str, subject: &str) {
+    call_with_strings("sendMail", &[address, subject]);
+}
+
 /// Steps back to the home screen, the game kept as it is (Back on the main
 /// menu, as other apps do).
 pub(crate) fn move_to_back() {

@@ -2815,3 +2815,13 @@ The hook	Kail
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Ke lubang tengah, jalannya tertutup: massé (stik diangkat 30° atau lebih, dengan efek samping) yang melengkung mengitari bola. Lima percobaan.
 The banana	Pisang
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Massé panjang ke sudut: belokkan bola putih mengitari bola yang menghalangi (stik diangkat 30° atau lebih, dengan efek samping). Lima percobaan.
+Rate the game	Beri nilai game
+On {store}: your stars and a few words help other players find it.	Di {store}: bintang dan beberapa kata darimu membantu pemain lain menemukannya.
+Rate	Beri nilai
+Share the game	Bagikan game
+Send a friend the link: phones and computers play together.	Kirim tautannya ke teman: ponsel dan komputer bermain bersama.
+Share	Bagikan
+Copy link	Salin tautan
+Send feedback	Kirim masukan
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bug, ide, sesuatu yang ingin kamu ubah: tulis ke {address}, langsung sampai ke pembuat game.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Ayo main biliar 3D denganku di Snook Legend: fisika nyata, online, di ponsel dan komputer. {url}

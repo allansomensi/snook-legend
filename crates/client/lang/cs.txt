@@ -2815,3 +2815,13 @@ The hook	Hák
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Do prostřední díry, cesta zablokovaná: massé (tágo zvednuté o 30° nebo víc, s bočním efektem), které zatočí kolem koule. Pět pokusů.
 The banana	Banán
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Dlouhé massé do rohu: zatoč bílou kolem koule v cestě (tágo zvednuté o 30° nebo víc, s bočním efektem). Pět pokusů.
+Rate the game	Ohodnotit hru
+On {store}: your stars and a few words help other players find it.	V {store}: tvoje hvězdičky a pár slov pomohou ostatním hráčům ji najít.
+Rate	Ohodnotit
+Share the game	Sdílet hru
+Send a friend the link: phones and computers play together.	Pošli odkaz kamarádovi: telefony a počítače hrají spolu.
+Share	Sdílet
+Copy link	Kopírovat odkaz
+Send feedback	Poslat zpětnou vazbu
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Chyba, nápad, něco, co bys změnil: napiš na {address}, dostane to ten, kdo hru dělá.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Pojď si se mnou zahrát 3D kulečník ve hře Snook Legend: skutečná fyzika, online, na telefonu i počítači. {url}

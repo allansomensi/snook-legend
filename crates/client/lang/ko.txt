@@ -2815,3 +2815,13 @@ The hook	훅
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	중앙 포켓으로, 길이 막혀 있어요: 공을 돌아가는 마세(큐를 30° 이상 들고 옆 회전). 다섯 번 시도.
 The banana	바나나
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	코너로 가는 긴 마세: 가로막는 공을 수구로 돌아가게 하세요(큐를 30° 이상 들고 옆 회전). 다섯 번 시도.
+Rate the game	게임 평가하기
+On {store}: your stars and a few words help other players find it.	{store}에서: 별점과 몇 마디가 다른 플레이어가 이 게임을 찾는 데 도움이 됩니다.
+Rate	평가하기
+Share the game	게임 공유하기
+Send a friend the link: phones and computers play together.	친구에게 링크를 보내세요: 휴대폰과 컴퓨터가 함께 플레이합니다.
+Share	공유
+Copy link	링크 복사
+Send feedback	의견 보내기
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	버그, 아이디어, 바꾸고 싶은 점: {address}로 써 주세요. 게임을 만드는 사람에게 바로 갑니다.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend에서 나랑 3D 포켓볼 치자: 진짜 물리, 온라인, 휴대폰과 컴퓨터에서. {url}

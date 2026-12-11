@@ -2815,3 +2815,13 @@ The hook	Cârligul
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	În buzunarul din mijloc, cu drumul blocat: un massé (tacul ridicat la 30° sau mai mult, cu efect lateral) care ocolește bila. Cinci încercări.
 The banana	Banana
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Un massé lung spre colț: curbează bila albă în jurul bilei din cale (tacul ridicat la 30° sau mai mult, cu efect lateral). Cinci încercări.
+Rate the game	Evaluează jocul
+On {store}: your stars and a few words help other players find it.	Pe {store}: stelele tale și câteva cuvinte îi ajută pe alți jucători să-l găsească.
+Rate	Evaluează
+Share the game	Distribuie jocul
+Send a friend the link: phones and computers play together.	Trimite linkul unui prieten: telefoanele și calculatoarele joacă împreună.
+Share	Distribuie
+Copy link	Copiază linkul
+Send feedback	Trimite feedback
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	O eroare, o idee, ceva ce ai schimba: scrie la {address}, ajunge la cel care face jocul.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Hai să jucăm biliard 3D în Snook Legend: fizică reală, online, pe telefon și calculator. {url}

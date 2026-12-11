@@ -2815,3 +2815,13 @@ The hook	Le crochet
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Dans la poche du milieu, le chemin bouché : un massé (la queue levée de 30° ou plus, avec de l'effet) qui contourne la bille. Cinq essais.
 The banana	La banane
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Un long massé dans le coin : faites contourner à la blanche la bille qui gêne (la queue levée de 30° ou plus, avec de l'effet). Cinq essais.
+Rate the game	Noter le jeu
+On {store}: your stars and a few words help other players find it.	Sur {store} : vos étoiles et quelques mots aident d'autres joueurs à le trouver.
+Rate	Noter
+Share the game	Partager le jeu
+Send a friend the link: phones and computers play together.	Envoyez le lien à un ami : téléphones et ordinateurs jouent ensemble.
+Share	Partager
+Copy link	Copier le lien
+Send feedback	Envoyer un avis
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un bug, une idée, quelque chose à changer : écrivez à {address}, qui arrive à la personne qui fait le jeu.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Viens jouer au billard 3D avec moi sur Snook Legend : vraie physique, en ligne, sur téléphone et ordinateur. {url}

@@ -2815,3 +2815,13 @@ The hook	Το γάντζωμα
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Στη μεσαία τρύπα, με τον δρόμο κλειστό: ένα massé (η στέκα σηκωμένη 30° ή περισσότερο, με πλάγιο φάλτσο) που στρίβει γύρω από την μπάλα. Πέντε προσπάθειες.
 The banana	Η μπανάνα
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Ένα μακρύ massé στη γωνία: κάνε τη λευκή να στρίψει γύρω από την μπάλα που εμποδίζει (η στέκα σηκωμένη 30° ή περισσότερο, με πλάγιο φάλτσο). Πέντε προσπάθειες.
+Rate the game	Βαθμολόγησε το παιχνίδι
+On {store}: your stars and a few words help other players find it.	Στο {store}: τα αστέρια σου και λίγα λόγια βοηθούν άλλους παίκτες να το βρουν.
+Rate	Βαθμολόγηση
+Share the game	Μοιράσου το παιχνίδι
+Send a friend the link: phones and computers play together.	Στείλε τον σύνδεσμο σε έναν φίλο: κινητά και υπολογιστές παίζουν μαζί.
+Share	Κοινοποίηση
+Copy link	Αντιγραφή συνδέσμου
+Send feedback	Αποστολή σχολίων
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ένα σφάλμα, μια ιδέα, κάτι που θα άλλαζες: γράψε στο {address}, που φτάνει σε αυτόν που φτιάχνει το παιχνίδι.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Έλα να παίξουμε μπιλιάρδο 3D στο Snook Legend: αληθινή φυσική, online, σε κινητό και υπολογιστή. {url}

@@ -1,5 +1,17 @@
 # Changelog
 
+## Not released yet
+
+### The game
+- **Rate, share and write to us**, a section of its own in Settings →
+  Game: **Rate the game** opens its page in the store it came from
+  (Google Play, the Microsoft Store; the row is not shown elsewhere);
+  **Share the game** opens the phone's share sheet with an invitation and
+  the website's address (in Portuguese or Spanish when the game is), or
+  copies it on a computer; **Send feedback** opens a new e-mail to
+  support@snooklegend.app, its subject the version and the system, or
+  copies the address.
+
 ## 0.14.7 (protocol 27)
 
 Six new drills (a jump, three massés, three cushions, two balls with one

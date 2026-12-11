@@ -2815,3 +2815,13 @@ The hook	الخطّاف
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	إلى الجيب الأوسط والطريق مسدود: ضربة ماسيه (العصا مرفوعة 30° أو أكثر مع لفّ جانبي) تلتف حول الكرة. خمس محاولات.
 The banana	الموزة
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	ضربة ماسيه طويلة إلى الزاوية: اجعل البيضاء تلتف حول الكرة التي في الطريق (العصا مرفوعة 30° أو أكثر مع لفّ جانبي). خمس محاولات.
+Rate the game	قيّم اللعبة
+On {store}: your stars and a few words help other players find it.	على {store}: نجومك وبضع كلمات تساعد لاعبين آخرين على العثور عليها.
+Rate	قيّم
+Share the game	شارك اللعبة
+Send a friend the link: phones and computers play together.	أرسل الرابط إلى صديق: الهواتف والحواسيب تلعب معًا.
+Share	مشاركة
+Copy link	نسخ الرابط
+Send feedback	أرسل ملاحظاتك
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	خلل، فكرة، شيء تودّ تغييره: اكتب إلى {address}، فهو يصل إلى من يصنع اللعبة.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	تعال العب البلياردو ثلاثي الأبعاد معي في Snook Legend: فيزياء حقيقية، عبر الإنترنت، على الهاتف والحاسوب. {url}

@@ -183,6 +183,9 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
 - **Game controllers** (Xbox, PlayStation, Switch Pro…) on Windows, Linux
   and macOS, with nothing to install: aim, spin, power, the cue ball in
   hand, the camera and every menu.
+- **Rate, share and feedback** in Settings → Game: the store's page to rate
+  the game (Google Play, Microsoft Store), the phone's share sheet (or the
+  link copied on a computer) and an e-mail to support.
 - **Configurable shortcuts** and **automatic updates** (checked against their
   SHA-256, installed on restart) with a "What's new" window.
 - **Local network**: host a game from the game itself (no server needed);

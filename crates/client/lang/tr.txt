@@ -2815,3 +2815,13 @@ The hook	Kanca
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Orta cebe, yol kapalı: topun etrafından dönen bir masse (ıstaka 30° veya daha fazla kaldırılmış, yan falsolu). Beş deneme.
 The banana	Muz
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Köşeye uzun bir masse: beyazı yoldaki topun etrafından kıvır (ıstaka 30° veya daha fazla kaldırılmış, yan falsolu). Beş deneme.
+Rate the game	Oyunu değerlendir
+On {store}: your stars and a few words help other players find it.	{store}'da: yıldızların ve birkaç sözün diğer oyuncuların onu bulmasına yardım eder.
+Rate	Değerlendir
+Share the game	Oyunu paylaş
+Send a friend the link: phones and computers play together.	Bir arkadaşına bağlantıyı gönder: telefonlar ve bilgisayarlar birlikte oynar.
+Share	Paylaş
+Copy link	Bağlantıyı kopyala
+Send feedback	Geri bildirim gönder
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bir hata, bir fikir, değiştireceğin bir şey: {address} adresine yaz, oyunu yapan kişiye ulaşır.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend'da benimle 3D bilardo oyna: gerçek fizik, çevrim içi, telefonda ve bilgisayarda. {url}

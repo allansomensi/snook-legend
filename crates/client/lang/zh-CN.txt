@@ -2815,3 +2815,13 @@ The hook	钩球
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	打进中袋，路被挡住：一记扎杆（球杆抬高 30° 或以上并加侧旋），绕过障碍球。5 次机会。
 The banana	香蕉球
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	一记长距离扎杆进角袋：让母球绕过挡路的球（球杆抬高 30° 或以上并加侧旋）。5 次机会。
+Rate the game	为游戏评分
+On {store}: your stars and a few words help other players find it.	在 {store}：你的星级和几句话能帮助其他玩家找到它。
+Rate	评分
+Share the game	分享游戏
+Send a friend the link: phones and computers play together.	把链接发给朋友：手机和电脑可以一起玩。
+Share	分享
+Copy link	复制链接
+Send feedback	发送反馈
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	发现错误、有个想法或想改变什么：写信到 {address}，会直接送到制作游戏的人手里。
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	来 Snook Legend 和我一起打3D台球吧：真实物理，在线对战，手机电脑都能玩。{url}

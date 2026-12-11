@@ -285,6 +285,35 @@ public final class MainActivity extends Activity {
         });
     }
 
+    /** The share sheet with the game's invitation (Settings → Game). */
+    public void share(final String text) {
+        runOnUiThread(() -> {
+            try {
+                Intent send = new Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(send, null));
+            } catch (Exception e) {
+                Log.w(TAG, "share: " + e);
+            }
+        });
+    }
+
+    /** A new e-mail to support (Settings → Game, "Send feedback"). With no
+     * mail app nothing opens: the same row copies the address. */
+    public void sendMail(final String address, final String subject) {
+        runOnUiThread(() -> {
+            try {
+                Intent mail = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+                    .putExtra(Intent.EXTRA_EMAIL, new String[] {address})
+                    .putExtra(Intent.EXTRA_SUBJECT, subject);
+                startActivity(mail);
+            } catch (Exception e) {
+                Log.w(TAG, "sendMail: " + e);
+            }
+        });
+    }
+
     public void openStorePage() {
         runOnUiThread(() -> {
             String id = getPackageName();

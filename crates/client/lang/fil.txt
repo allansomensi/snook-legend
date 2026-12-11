@@ -2815,3 +2815,13 @@ The hook	Ang kawit
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Sa gitnang butas, sarado ang daan: isang massé (nakataas ang tako nang 30° o higit pa, may side spin) na kumukurba paikot sa bola. Limang subok.
 The banana	Ang saging
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Mahabang massé papunta sa kanto: ikurba ang cue ball paikot sa nakaharang na bola (nakataas ang tako nang 30° o higit pa, may side spin). Limang subok.
+Rate the game	I-rate ang laro
+On {store}: your stars and a few words help other players find it.	Sa {store}: ang mga bituin at ilang salita mo ay tumutulong sa ibang manlalaro na mahanap ito.
+Rate	I-rate
+Share the game	Ibahagi ang laro
+Send a friend the link: phones and computers play together.	Ipadala ang link sa isang kaibigan: sabay na naglalaro ang mga phone at computer.
+Share	Ibahagi
+Copy link	Kopyahin ang link
+Send feedback	Magpadala ng feedback
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Isang bug, isang ideya, isang bagay na babaguhin mo: sumulat sa {address}, na direktang napupunta sa gumagawa ng laro.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Tara, laro tayo ng 3D pool sa Snook Legend: totoong physics, online, sa phone at computer. {url}

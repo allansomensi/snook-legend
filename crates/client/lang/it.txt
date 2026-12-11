@@ -2815,3 +2815,13 @@ The hook	Il gancio
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	In buca centrale, con la strada chiusa: un massé (la stecca alzata di 30° o più, con effetto laterale) che gira intorno alla palla. Cinque tentativi.
 The banana	La banana
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Un lungo massé in angolo: fai curvare la bianca intorno alla palla che intralcia (la stecca alzata di 30° o più, con effetto laterale). Cinque tentativi.
+Rate the game	Valuta il gioco
+On {store}: your stars and a few words help other players find it.	Su {store}: le tue stelle e qualche parola aiutano altri giocatori a trovarlo.
+Rate	Valuta
+Share the game	Condividi il gioco
+Send a friend the link: phones and computers play together.	Manda il link a un amico: telefoni e computer giocano insieme.
+Share	Condividi
+Copy link	Copia link
+Send feedback	Invia un feedback
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un bug, un'idea, qualcosa che cambieresti: scrivi a {address}, che arriva a chi fa il gioco.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Vieni a giocare a biliardo 3D con me su Snook Legend: fisica reale, online, su telefono e computer. {url}

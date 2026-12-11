@@ -108,7 +108,20 @@ pub struct SettingsScreen {
     whats_new: Option<WhatsNew>,
     /// "Restart now" was pressed in the Updates section.
     restart: bool,
+    /// What the "Snook Legend" section just copied (the link or the
+    /// address), and when: its button says "Copied." for a moment.
+    copied: Option<(Copied, f64)>,
 }
+
+/// What a button of the "Snook Legend" section copied.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Copied {
+    Link,
+    Address,
+}
+
+/// How long "Copied." shows on a button (seconds).
+const COPIED_SECS: f64 = 1.6;
 
 impl SettingsScreen {
     /// Development aid (`--settings` with SNOOK_LEGEND_SETTINGS_TAB=game): opens on a tab.
@@ -796,6 +809,7 @@ impl SettingsScreen {
                 }
 
                 self.updates_rows(ui, config, in_match, rows);
+                self.share_rows(ui, rows);
 
                 // The terms, the privacy policy and who made what.
                 rows.heading(ui, t("About"), None);
@@ -1014,6 +1028,69 @@ impl SettingsScreen {
 
     /// The Updates section (Game tab): automatic updates, this version,
     /// what the updater is doing, and "What's new".
+    /// Rate the game (where it came from a store), share it, write to
+    /// support: the ways a player helps it along.
+    fn share_rows(&mut self, ui: &mut Ui, rows: &mut Rows) {
+        rows.heading(ui, "Snook Legend", None);
+        let copied =
+            |what| self.copied.is_some_and(|(w, at)| w == what && get_time() - at < COPIED_SECS);
+        let (link_copied, address_copied) = (copied(Copied::Link), copied(Copied::Address));
+        let right = |c: Rect| Rect::new(c.x + c.w - c.w.min(150.0), c.y, c.w.min(150.0), 32.0);
+        if let Some(store) = crate::share::store()
+            && let Some((_, c)) = rows.row(
+                ui,
+                t("Rate the game"),
+                &tw(
+                    "On {store}: your stars and a few words help other players find it.",
+                    &[("store", &store)],
+                ),
+                Control::Wide(32.0),
+            )
+            && ui.button(right(c), t("Rate"), true)
+        {
+            crate::share::rate();
+        }
+        if let Some((_, c)) = rows.row(
+            ui,
+            t("Share the game"),
+            t("Send a friend the link: phones and computers play together."),
+            Control::Wide(32.0),
+        ) {
+            let label = if crate::share::shares_natively() {
+                t("Share")
+            } else if link_copied {
+                t("Copied.")
+            } else {
+                t("Copy link")
+            };
+            if ui.button(right(c), label, true) {
+                crate::share::share();
+                if !crate::share::shares_natively() {
+                    self.copied = Some((Copied::Link, get_time()));
+                }
+            }
+        }
+        if let Some((_, c)) = rows.row(
+            ui,
+            t("Send feedback"),
+            &tw(
+                "A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.",
+                &[("address", &crate::share::SUPPORT)],
+            ),
+            Control::Wide(32.0),
+        ) {
+            let half = (c.w - 8.0) / 2.0;
+            let copy = if address_copied { t("Copied.") } else { t("Copy") };
+            if ui.button(Rect::new(c.x, c.y, half, c.h), copy, true) {
+                crate::share::copy_address();
+                self.copied = Some((Copied::Address, get_time()));
+            }
+            if ui.button(Rect::new(c.x + half + 8.0, c.y, half, c.h), t("Write"), true) {
+                crate::share::write();
+            }
+        }
+    }
+
     fn updates_rows(&mut self, ui: &mut Ui, config: &mut Config, in_match: bool, rows: &mut Rows) {
         rows.heading(ui, t("Updates"), None);
         if !update::managed() {

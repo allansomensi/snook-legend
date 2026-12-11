@@ -2815,3 +2815,13 @@ The hook	フック
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	中央ポケットへ、道はふさがれている：ボールを回り込むマッセ（キューを30°以上立て、横回転）。5回挑戦。
 The banana	バナナ
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	コーナーへの長いマッセ：邪魔なボールを手球で回り込む（キューを30°以上立て、横回転）。5回挑戦。
+Rate the game	ゲームを評価
+On {store}: your stars and a few words help other players find it.	{store}で：あなたの星とひとことが、ほかのプレイヤーがこのゲームを見つける助けになります。
+Rate	評価する
+Share the game	ゲームをシェア
+Send a friend the link: phones and computers play together.	友だちにリンクを送ろう：スマホとパソコンで一緒に遊べます。
+Share	シェア
+Copy link	リンクをコピー
+Send feedback	フィードバックを送る
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	不具合、アイデア、変えてほしいこと：{address} に書いてください。ゲームを作っている本人に届きます。
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legendで一緒に3Dビリヤードをしよう：本物の物理、オンライン、スマホでもパソコンでも。{url}

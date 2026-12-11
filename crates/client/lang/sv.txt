@@ -2815,3 +2815,13 @@ The hook	Kroken
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	I mitthålet, med vägen blockerad: en massé (kön lyft 30° eller mer, med sidoskruv) som kröker runt bollen. Fem försök.
 The banana	Bananen
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	En lång massé mot hörnet: böj vita bollen runt bollen i vägen (kön lyft 30° eller mer, med sidoskruv). Fem försök.
+Rate the game	Betygsätt spelet
+On {store}: your stars and a few words help other players find it.	På {store}: dina stjärnor och några ord hjälper andra spelare att hitta det.
+Rate	Betygsätt
+Share the game	Dela spelet
+Send a friend the link: phones and computers play together.	Skicka länken till en vän: mobiler och datorer spelar tillsammans.
+Share	Dela
+Copy link	Kopiera länk
+Send feedback	Skicka feedback
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	En bugg, en idé, något du skulle ändra: skriv till {address}, som når den som gör spelet.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Spela 3D-pool med mig i Snook Legend: verklig fysik, online, på mobil och dator. {url}

@@ -2815,3 +2815,13 @@ The hook	De hoek
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	In de middenpocket, de weg versperd: een massé (de keu 30° of meer omhoog, met zijeffect) die om de bal heen buigt. Vijf pogingen.
 The banana	De banaan
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Een lange massé naar de hoek: buig de speelbal om de bal die in de weg ligt (de keu 30° of meer omhoog, met zijeffect). Vijf pogingen.
+Rate the game	Beoordeel het spel
+On {store}: your stars and a few words help other players find it.	In {store}: je sterren en een paar woorden helpen andere spelers het te vinden.
+Rate	Beoordelen
+Share the game	Deel het spel
+Send a friend the link: phones and computers play together.	Stuur een vriend de link: telefoons en computers spelen samen.
+Share	Delen
+Copy link	Link kopiëren
+Send feedback	Feedback sturen
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Een fout, een idee, iets wat je zou veranderen: schrijf naar {address}, dat komt bij wie het spel maakt.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Speel 3D-pool met me in Snook Legend: echte natuurkunde, online, op telefoon en computer. {url}

@@ -2815,3 +2815,13 @@ The hook	हुक
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	बीच की पॉकेट में, रास्ता बंद: एक मासे (क्यू 30° या अधिक उठा, साइड स्पिन के साथ) जो गेंद के चारों ओर मुड़े। पाँच प्रयास।
 The banana	केला
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	कोने में एक लंबा मासे: क्यू बॉल को रास्ते की गेंद के चारों ओर मोड़ें (क्यू 30° या अधिक उठा, साइड स्पिन के साथ)। पाँच प्रयास।
+Rate the game	गेम को रेट करें
+On {store}: your stars and a few words help other players find it.	{store} पर: आपके स्टार और कुछ शब्द दूसरे खिलाड़ियों को इसे ढूँढने में मदद करते हैं।
+Rate	रेट करें
+Share the game	गेम शेयर करें
+Send a friend the link: phones and computers play together.	किसी दोस्त को लिंक भेजें: फ़ोन और कंप्यूटर साथ में खेलते हैं।
+Share	शेयर करें
+Copy link	लिंक कॉपी करें
+Send feedback	सुझाव भेजें
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	कोई बग, कोई आइडिया, कुछ जो आप बदलना चाहें: {address} पर लिखें, जो सीधे गेम बनाने वाले तक पहुँचता है।
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend में मेरे साथ 3D पूल खेलो: असली भौतिकी, ऑनलाइन, फ़ोन और कंप्यूटर पर। {url}

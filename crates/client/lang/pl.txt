@@ -2815,3 +2815,13 @@ The hook	Hak
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Do łuzy środkowej, droga zablokowana: massé (kij uniesiony o 30° lub więcej, z bocznym podkręceniem), które zakręca wokół bili. Pięć prób.
 The banana	Banan
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Długie massé do narożnika: zakręć białą wokół bili na drodze (kij uniesiony o 30° lub więcej, z bocznym podkręceniem). Pięć prób.
+Rate the game	Oceń grę
+On {store}: your stars and a few words help other players find it.	W {store}: twoje gwiazdki i kilka słów pomagają innym graczom ją znaleźć.
+Rate	Oceń
+Share the game	Udostępnij grę
+Send a friend the link: phones and computers play together.	Wyślij link znajomemu: telefony i komputery grają razem.
+Share	Udostępnij
+Copy link	Kopiuj link
+Send feedback	Wyślij opinię
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Błąd, pomysł, coś, co byś zmienił: napisz na {address}, trafi to do osoby, która tworzy grę.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Zagraj ze mną w bilard 3D w Snook Legend: prawdziwa fizyka, online, na telefonie i komputerze. {url}

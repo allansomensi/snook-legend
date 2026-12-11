@@ -2815,3 +2815,13 @@ The hook	Cú móc
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Vào lỗ giữa, đường bị chắn: một cú massé (cơ nâng từ 30° trở lên, có xoáy ngang) vòng qua bi. Năm lượt thử.
 The banana	Quả chuối
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Một cú massé dài vào góc: cho bi cái vòng qua bi đang chắn (cơ nâng từ 30° trở lên, có xoáy ngang). Năm lượt thử.
+Rate the game	Đánh giá trò chơi
+On {store}: your stars and a few words help other players find it.	Trên {store}: số sao và vài lời của bạn giúp người chơi khác tìm thấy nó.
+Rate	Đánh giá
+Share the game	Chia sẻ trò chơi
+Send a friend the link: phones and computers play together.	Gửi đường liên kết cho bạn bè: điện thoại và máy tính chơi cùng nhau.
+Share	Chia sẻ
+Copy link	Sao chép liên kết
+Send feedback	Gửi góp ý
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Một lỗi, một ý tưởng, điều bạn muốn thay đổi: hãy viết tới {address}, thư sẽ đến tận người làm trò chơi.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Chơi bi-a 3D với mình trong Snook Legend nhé: vật lý thật, trực tuyến, trên điện thoại và máy tính. {url}

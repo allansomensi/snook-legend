@@ -2815,3 +2815,13 @@ The hook	O gancho
 Into the side pocket, the way blocked: a massé (the cue raised 30° or more, with side spin) that hooks round the ball. Five tries.	Na caçapa do meio, com o caminho fechado: uma massé (o taco levantado 30° ou mais, com efeito lateral) que faz a curva em volta da bola. Cinco tentativas.
 The banana	A banana
 A long massé into the corner: bend the cue ball round the ball in the way (the cue raised 30° or more, with side spin). Five tries.	Uma massé longa para o canto: faça a branca contornar a bola que está no caminho (o taco levantado 30° ou mais, com efeito lateral). Cinco tentativas.
+Rate the game	Avaliar o jogo
+On {store}: your stars and a few words help other players find it.	Na {store}: suas estrelas e algumas palavras ajudam outros jogadores a encontrá-lo.
+Rate	Avaliar
+Share the game	Compartilhar o jogo
+Send a friend the link: phones and computers play together.	Mande o link para um amigo: celulares e computadores jogam juntos.
+Share	Compartilhar
+Copy link	Copiar link
+Send feedback	Enviar sugestões
+A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Um defeito, uma ideia, algo que você mudaria: escreva para {address}, que chega a quem faz o jogo.
+Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Vem jogar sinuca 3D comigo no Snook Legend: física real, online, no celular e no computador. {url}

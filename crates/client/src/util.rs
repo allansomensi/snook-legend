@@ -34,6 +34,33 @@ pub fn open_store_page() {
     crate::android::open_store_page();
 }
 
+/// The Microsoft Store's page for rating the game (`ms-windows-store://review/…`).
+pub fn open_store_review(url: &str) -> bool {
+    url.starts_with("ms-windows-store://review/") && open_default(url)
+}
+
+/// A new e-mail to `address` about `subject` in the system's mail program
+/// (a computer may have none: the caller also offers to copy the address).
+#[cfg_attr(target_os = "android", allow(dead_code))]
+pub fn open_mail(address: &str, subject: &str) -> bool {
+    open_default(&mailto(address, subject))
+}
+
+/// `mailto:` with the subject percent-encoded (only letters, digits and
+/// `-._~` are left as they are).
+#[cfg_attr(target_os = "android", allow(dead_code))]
+fn mailto(address: &str, subject: &str) -> String {
+    let mut url = format!("mailto:{address}?subject=");
+    for b in subject.bytes() {
+        if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
+            url.push(b as char);
+        } else {
+            url.push_str(&format!("%{b:02X}"));
+        }
+    }
+    url
+}
+
 /// The language and country the system (or, on Android, this app) is set
 /// to, as a tag like "pt-BR".
 pub fn system_locale() -> Option<String> {
@@ -112,5 +139,15 @@ mod tests {
         assert!(!super::open_url("file:///etc/passwd"));
         assert!(!super::open_url("calc.exe"));
         assert!(!super::open_url("https://x.example/a b"));
+        assert!(!super::open_store_review("https://x.example/"));
+    }
+
+    #[test]
+    fn the_subject_of_an_email_is_encoded() {
+        assert_eq!(
+            super::mailto("support@snooklegend.app", "Snook Legend 0.14.8 (Android)"),
+            "mailto:support@snooklegend.app?subject=Snook%20Legend%200.14.8%20%28Android%29"
+        );
+        assert_eq!(super::mailto("a@b.c", "&x=é"), "mailto:a@b.c?subject=%26x%3D%C3%A9");
     }
 }

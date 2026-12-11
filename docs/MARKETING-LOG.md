@@ -36,9 +36,9 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 
 | Data | Quem | O que disse, ou o que falhou | O que mudou no jogo (versão) |
 |---|---|---|---|
-| 2026-12-02 | Um testador | Não achava como sair do jogo no celular (a tela cheia esconde as barras do sistema; Voltar só leva à tela inicial) | Sair no menu principal do celular (0.14.3) |
+| 2026-12-02 | Um testador da família do dono | Achava complicado sair do jogo no celular (a tela cheia esconde as barras do sistema; Voltar só leva à tela inicial) | Sair no menu principal do celular (0.14.3) |
 | 2026-12-05 | Testers Community (serviço pago) | Entram 15 testadores: o teste de 16 dias deles começa nesse dia | |
-| 2026-12-11 | Testers Community, relatório de feedback | Nenhuma falha nem defeito nos aparelhos testados. Sugestões: um tour para quem começa, a descrição da loja com mais palavras-chave, "Avaliar" e "Compartilhar" nas configurações, um jeito de mandar sugestões de dentro do jogo. O tour e a descrição em 27 línguas já existiam (o tour ficou maior na 0.14.7) | Configurações → Jogo → "Snook Legend": avaliar na loja, compartilhar (a folha de compartilhamento do Android), enviar sugestões por e-mail ao suporte (próxima versão) |
+| 2026-12-11 | Testers Community, relatório de feedback | Nenhuma falha nem defeito nos aparelhos testados (o Android vitals também está sem falhas, segundo o dono em 11/12/2026). Sugestões: um tour para quem começa, a descrição da loja com mais palavras-chave, "Avaliar" e "Compartilhar" nas configurações, um jeito de mandar sugestões de dentro do jogo. O tour e a descrição em 27 línguas já existiam (o tour ficou maior na 0.14.7) | Configurações → Jogo → "Snook Legend": avaliar na loja, compartilhar (a folha de compartilhamento do Android), enviar sugestões por e-mail ao suporte (próxima versão) |
 
 ## Entradas
 
@@ -62,7 +62,10 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 
 ### 2026-12-01
 
-- Teste fechado do Android aberto na Play, com 4 testadores.
+- Teste fechado do Android aberto na Play, com 4 testadores. A primeira
+  versão na faixa do teste foi a 0.14.1 (código 140199), às 12:19. Os
+  testadores próprios eram 5 (informado pelo dono em 11/12/2026): a conta do
+  dono, família, um colega de trabalho e um amigo da família.
 - Página `/android` no site, com os três passos para entrar no teste; o
   aviso da página inicial para quem chega de um celular Android aponta para
   ela.

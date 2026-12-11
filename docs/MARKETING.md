@@ -24,9 +24,9 @@ Os números desta página foram informados pelo Allan (o dono do jogo) em
 - Tem cerca de **20 jogadores**. A maior origem conhecida é a Microsoft
   Store: 6 dos 20.
 - No computador (Windows, macOS, Linux) o jogo está publicado. No Android
-  ele está em **teste fechado na Play desde 01/12/2026**, com 4 testadores
-  próprios e, desde 05/12/2026, mais 15 de um serviço pago (Testers
-  Community); só chega à produção depois que 12 testadores ficarem 14 dias seguidos no
+  ele está em **teste fechado na Play desde 01/12/2026**, com 5 testadores
+  próprios (a conta do dono, família e amigos) e, desde 05/12/2026, mais 15
+  de um serviço pago (Testers Community); só chega à produção depois que 12 testadores ficarem 14 dias seguidos no
   teste ([ANDROID.md](ANDROID.md), passo 5).
 - As contas nas redes existem, mas quase sem seguidores. Tudo o que se
   publicou até agora foram anúncios de lançamento e o trailer.

@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Curto e sobre o que os
 # jogadores veem; todas as línguas têm as mesmas versões e o mesmo número de destaques.
 
+## 0.14.8
+
+### Avalie e partilhe
+Uma secção nova em Definições → Jogo: avalie o jogo na loja, partilhe-o com um amigo ou envie-nos sugestões.
+
+### Telemóvel mais fresco
+No telemóvel o jogo desenha só as imagens necessárias, e a mesa em menos píxeis abaixo do Ultra: o telemóvel aquece menos e a bateria dura mais. Em segundo plano, já não ocupa o processador.
+
 ## 0.14.7
 
 ### Seis treinos novos

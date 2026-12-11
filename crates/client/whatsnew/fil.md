@@ -2,6 +2,14 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.14.8
+
+### I-rate at ibahagi
+Bagong seksyon sa Settings → Laro: i-rate ang laro sa store nito, ibahagi sa kaibigan, o magpadala sa amin ng feedback.
+
+### Mas malamig na telepono
+Sa telepono, ang mga frame na kailangan lang ang iginuguhit ng laro, at mas kaunting pixel ang mesa sa ibaba ng Ultra: hindi gaanong umiinit ang telepono at mas tumatagal ang baterya. Sa background, hindi na nito pinapagod ang processor.
+
 ## 0.14.7
 
 ### Anim na bagong drill

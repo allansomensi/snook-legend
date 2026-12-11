@@ -2,6 +2,14 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.14.8
+
+### Evaluează și distribuie
+O secțiune nouă în Setări → Joc: evaluează jocul în magazinul lui, distribuie-l unui prieten sau trimite-ne feedback.
+
+### Telefoane mai răcoroase
+Pe telefon jocul desenează doar cadrele necesare, iar sub Ultra masa în mai puțini pixeli: telefonul se încălzește mai puțin și bateria ține mai mult. În fundal nu mai ține procesorul ocupat.
+
 ## 0.14.7
 
 ### Șase antrenamente noi

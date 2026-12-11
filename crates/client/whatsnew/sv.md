@@ -3,6 +3,14 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.14.8
+
+### Betygsätt och dela
+Ett nytt avsnitt i Inställningar → Spel: betygsätt spelet i dess butik, dela det med en vän eller skicka oss feedback.
+
+### Svalare mobiler
+På mobilen ritar spelet bara de bilder som behövs, och bordet med färre pixlar under Ultra: mobilen blir mindre varm och batteriet räcker längre. I bakgrunden håller det inte längre processorn sysselsatt.
+
 ## 0.14.7
 
 ### Sex nya övningar

@@ -3,6 +3,14 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.14.8
+
+### Beoordeel en deel
+Een nieuw onderdeel in Instellingen → Spel: beoordeel het spel in de winkel, deel het met een vriend of stuur ons feedback.
+
+### Koelere telefoons
+Op de telefoon tekent het spel alleen de beelden die nodig zijn, en de tafel onder Ultra in minder pixels: de telefoon blijft koeler en de batterij gaat langer mee. Op de achtergrond houdt het de processor niet meer bezig.
+
 ## 0.14.7
 
 ### Zes nieuwe oefeningen

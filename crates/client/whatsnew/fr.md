@@ -4,6 +4,14 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.14.8
+
+### Notez et partagez
+Une nouvelle section dans Paramètres → Jeu : notez le jeu dans sa boutique, partagez-le avec un ami ou envoyez-nous votre avis.
+
+### Téléphones plus frais
+Sur téléphone, le jeu ne dessine que les images nécessaires, et la table en moins de pixels sous Ultra : le téléphone chauffe moins et la batterie dure plus longtemps. En arrière-plan, il n'occupe plus le processeur.
+
 ## 0.14.7
 
 ### Six nouveaux exercices

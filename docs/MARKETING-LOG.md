@@ -38,7 +38,7 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 |---|---|---|---|
 | 2026-12-02 | Um testador da família do dono | Achava complicado sair do jogo no celular (a tela cheia esconde as barras do sistema; Voltar só leva à tela inicial) | Sair no menu principal do celular (0.14.3) |
 | 2026-12-05 | Testers Community (serviço pago) | Entram 15 testadores: o teste de 16 dias deles começa nesse dia | |
-| 2026-12-11 | Testers Community, relatório de feedback | Nenhuma falha nem defeito nos aparelhos testados (o Android vitals também está sem falhas, segundo o dono em 11/12/2026). Sugestões: um tour para quem começa, a descrição da loja com mais palavras-chave, "Avaliar" e "Compartilhar" nas configurações, um jeito de mandar sugestões de dentro do jogo. O tour e a descrição em 27 línguas já existiam (o tour ficou maior na 0.14.7) | Configurações → Jogo → "Snook Legend": avaliar na loja, compartilhar (a folha de compartilhamento do Android), enviar sugestões por e-mail ao suporte (próxima versão) |
+| 2026-12-11 | Testers Community, relatório de feedback | Nenhuma falha nem defeito nos aparelhos testados (o Android vitals também está sem falhas, segundo o dono em 11/12/2026). Sugestões: um tour para quem começa, a descrição da loja com mais palavras-chave, "Avaliar" e "Compartilhar" nas configurações, um jeito de mandar sugestões de dentro do jogo. O tour e a descrição em 27 línguas já existiam (o tour ficou maior na 0.14.7) | Configurações → Jogo → "Snook Legend": avaliar na loja, compartilhar (a folha de compartilhamento do Android), enviar sugestões por e-mail ao suporte (0.14.8) |
 
 ## Entradas
 
@@ -143,3 +143,11 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   textos das lojas (`store-listing/` e `store-listing/play/`, 27 línguas)
   passaram de 24 para 30 treinos; a Microsoft Store recebe pelo workflow, a
   Play o dono copia à mão.
+
+### 2026-12-11
+
+- Versão 0.14.8: a seção "Snook Legend" em Configurações → Jogo (avaliar na
+  loja, compartilhar, enviar sugestões ao suporte), pedida no relatório da
+  Testers Community, e o Android mais leve (esquentava e gastava bateria,
+  como o Escova15). A Microsoft Store recebe pelo workflow; o `.aab` sai nos
+  artefatos do workflow Android, e o dono o envia à Play à mão.

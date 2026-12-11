@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.8
+
+### Değerlendir ve paylaş
+Ayarlar → Oyun'da yeni bir bölüm: oyunu mağazasında değerlendir, bir arkadaşınla paylaş ya da bize geri bildirim gönder.
+
+### Daha serin telefonlar
+Telefonda oyun yalnızca gereken kareleri çiziyor, Ultra'nın altında da masayı daha az pikselle: telefon daha az ısınıyor, pil daha uzun dayanıyor. Arka planda artık işlemciyi meşgul etmiyor.
+
 ## 0.14.7
 
 ### Altı yeni antrenman

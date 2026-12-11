@@ -3,6 +3,14 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.14.8
+
+### Valora y comparte
+Una sección nueva en Ajustes → Juego: valora el juego en su tienda, compártelo con un amigo o envíanos tus comentarios.
+
+### Móviles más frescos
+En el móvil el juego dibuja solo los fotogramas necesarios, y la mesa con menos píxeles por debajo de Ultra: el móvil se calienta menos y la batería dura más. En segundo plano ya no ocupa el procesador.
+
 ## 0.14.7
 
 ### Seis entrenamientos nuevos

@@ -3,6 +3,14 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.14.8
+
+### Bewerten und teilen
+Ein neuer Bereich unter Einstellungen → Spiel: Bewerte das Spiel in seinem Store, teile es mit Freunden oder sende uns Feedback.
+
+### Kühlere Handys
+Auf dem Handy zeichnet das Spiel nur die nötigen Bilder, unterhalb von Ultra den Tisch mit weniger Pixeln: Das Handy bleibt kühler und der Akku hält länger. Im Hintergrund beansprucht es den Prozessor nicht mehr.
+
 ## 0.14.7
 
 ### Sechs neue Übungen

@@ -3,6 +3,14 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.14.8
+
+### Beri nilai dan bagikan
+Bagian baru di Pengaturan → Game: beri nilai game di tokonya, bagikan ke teman, atau kirim masukan kepada kami.
+
+### Ponsel lebih adem
+Di ponsel game hanya menggambar frame yang diperlukan, dan meja dengan piksel lebih sedikit di bawah Ultra: ponsel tidak cepat panas dan baterai lebih awet. Di latar belakang game tidak lagi membebani prosesor.
+
 ## 0.14.7
 
 ### Enam latihan baru

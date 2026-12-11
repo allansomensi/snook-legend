@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.8
+
+### Rate and share
+A new section in Settings → Game: rate the game in its store, share it with a friend, or send us your feedback.
+
+### Cooler phones
+On phones the game draws only the frames it needs, and the table in fewer pixels below Ultra: the phone stays cooler and the battery lasts longer. In the background it no longer keeps the processor busy.
+
 ## 0.14.7
 
 ### Six new drills

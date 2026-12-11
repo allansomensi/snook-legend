@@ -1,6 +1,13 @@
 # Changelog
 
-## Not released yet
+## 0.14.8 (protocol 27)
+
+Rate, share and send feedback from Settings → Game, and a cooler Android
+game with a longer battery: frames only as the screen needs them, the 3D
+table in fewer pixels below Ultra, Medium as a phone's quality, the screen
+dark on the menus, and no processor core kept busy in the background
+(where invitations and the opponent's move now reach the phone). The same
+protocol (27); no migration.
 
 ### The game
 - **Rate, share and write to us**, a section of its own in Settings →

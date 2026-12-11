@@ -3,6 +3,14 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.14.8
+
+### Hodnoťte a sdílejte
+Nová sekce v Nastavení → Hra: ohodnoťte hru v jejím obchodě, sdílejte ji s přítelem nebo nám pošlete zpětnou vazbu.
+
+### Chladnější telefony
+Na telefonu hra kreslí jen potřebné snímky a pod Ultra stůl v menším počtu pixelů: telefon se méně zahřívá a baterie vydrží déle. V pozadí už nezaměstnává procesor.
+
 ## 0.14.7
 
 ### Šest nových tréninků

@@ -3,6 +3,14 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.14.8
+
+### Valuta e condividi
+Una nuova sezione in Impostazioni → Gioco: valuta il gioco nel suo store, condividilo con un amico o inviaci un feedback.
+
+### Telefoni più freschi
+Sul telefono il gioco disegna solo i fotogrammi necessari, e il tavolo con meno pixel sotto Ultra: il telefono scalda meno e la batteria dura di più. In background non tiene più occupato il processore.
+
 ## 0.14.7
 
 ### Sei nuovi allenamenti

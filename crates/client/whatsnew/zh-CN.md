@@ -3,6 +3,14 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.14.8
+
+### 评分与分享
+设置 → 游戏中新增一个分区：在商店为游戏评分、分享给朋友，或向我们发送反馈。
+
+### 手机更凉爽
+在手机上，游戏只绘制需要的帧，低于极高画质时用更少的像素绘制球桌：手机发热更少，电池更耐用。转入后台后也不再占用处理器。
+
 ## 0.14.7
 
 ### 六个新训练

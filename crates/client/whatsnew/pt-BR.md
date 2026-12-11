@@ -3,6 +3,14 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.14.8
+
+### Avalie e compartilhe
+Uma seção nova em Configurações → Jogo: avalie o jogo na loja, compartilhe com um amigo ou nos envie sugestões.
+
+### Celular mais fresco
+No celular o jogo desenha só os quadros necessários, e a mesa em menos pixels abaixo do Ultra: o celular esquenta menos e a bateria dura mais. Em segundo plano, ele não ocupa mais o processador.
+
 ## 0.14.7
 
 ### Seis treinos novos

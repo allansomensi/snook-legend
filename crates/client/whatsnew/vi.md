@@ -2,6 +2,14 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.14.8
+
+### Đánh giá và chia sẻ
+Mục mới trong Cài đặt → Trò chơi: đánh giá trò chơi trên cửa hàng, chia sẻ với bạn bè hoặc gửi góp ý cho chúng tôi.
+
+### Điện thoại mát hơn
+Trên điện thoại, trò chơi chỉ vẽ những khung hình cần thiết, và vẽ bàn với ít điểm ảnh hơn dưới mức Ultra: máy đỡ nóng và pin dùng lâu hơn. Khi chạy nền, trò chơi không còn chiếm bộ xử lý.
+
 ## 0.14.7
 
 ### Sáu bài tập mới

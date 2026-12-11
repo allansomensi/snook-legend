@@ -2,6 +2,14 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.14.8
+
+### Oceń i udostępnij
+Nowa sekcja w Ustawienia → Gra: oceń grę w jej sklepie, udostępnij ją znajomemu albo wyślij nam opinię.
+
+### Chłodniejsze telefony
+Na telefonie gra rysuje tylko potrzebne klatki, a poniżej Ultra stół w mniejszej liczbie pikseli: telefon mniej się nagrzewa, a bateria starcza na dłużej. W tle gra nie obciąża już procesora.
+
 ## 0.14.7
 
 ### Sześć nowych treningów

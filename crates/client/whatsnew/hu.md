@@ -2,6 +2,14 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.14.8
+
+### Értékeld és oszd meg
+Új rész a Beállítások → Játék alatt: értékeld a játékot a boltjában, oszd meg egy barátoddal, vagy küldj nekünk visszajelzést.
+
+### Hűvösebb telefonok
+Telefonon a játék csak a szükséges képkockákat rajzolja, Ultra alatt pedig kevesebb pixelből az asztalt: a telefon kevésbé melegszik, és tovább bírja az akkumulátor. A háttérben már nem foglalja a processzort.
+
 ## 0.14.7
 
 ### Hat új gyakorlat

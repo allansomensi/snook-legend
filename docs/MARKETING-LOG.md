@@ -161,7 +161,8 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   redes de vídeo continua só o que saiu em 02/12.
 - O que faltava anotar de 02/12 (informado pelo dono hoje): além do
   Instagram, do Facebook e do Threads, o trailer saiu também no TikTok, e o
-  YouTube recebeu, além do trailer oficial, um Short. O trailer entrou na
+  YouTube recebeu, além do trailer oficial, um Short: o mesmo vídeo do
+  TikTok, em inglês. O trailer entrou na
   página da Microsoft Store como o vídeo do jogo.
 - O único comentário no TikTok diz "nome". O dono decidiu não responder: o
   nome do jogo aparece várias vezes no trailer, é o nome da conta e está na

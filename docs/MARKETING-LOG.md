@@ -28,6 +28,7 @@ medido nesse dia".
 | Data | Jogadores (contas) | Jogaram nos últimos 7 dias (portal) | Testadores inscritos na Play | Microsoft Store | itch.io | Instagram | Outras redes | GitHub |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | cerca de 20 | | 4 | 6 dos jogadores vieram da Store | 4 downloads, 60 impressões | 2 Reels: 153 e 260 visualizações (o segundo nas primeiras 4 horas) | Bluesky: 2 seguidores. X e Threads: nenhum | 1 estrela (API do GitHub) |
+| 2026-12-15 | 41 contas; chegam uma ou duas por semana, e quase nunca há alguém online | | | | | Trailer: 334 visualizações. Nenhum seguidor | TikTok (só o trailer): 306 visualizações, 2 curtidas, 1 comentário. YouTube: o trailer com 42 visualizações e 1 curtida, um Short com 90 visualizações e 1 curtida, 1 inscrito | |
 
 ## Teste fechado da Play: o que os testadores disseram e o que mudou
 
@@ -151,3 +152,15 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   Testers Community, e o Android mais leve (esquentava e gastava bateria,
   como o Escova15). A Microsoft Store recebe pelo workflow; o `.aab` sai nos
   artefatos do workflow Android, e o dono o envia à Play à mão.
+
+### 2026-12-15
+
+- Números informados pelo dono (tabela acima): 41 contas no jogo, uma ou
+  duas novas por semana, quase nunca alguém online.
+- Nenhum dos doze vídeos curtos do plano de 03 a 16/12 foi publicado. Nas
+  redes de vídeo continua só o trailer: no Instagram, no TikTok (postado lá
+  em data não anotada) e no YouTube, que também tem um Short (qual vídeo e
+  quando, a confirmar).
+- O único comentário no TikTok diz "nome". O dono decidiu não responder: o
+  nome do jogo aparece várias vezes no trailer, é o nome da conta e está na
+  legenda e no comentário fixado.

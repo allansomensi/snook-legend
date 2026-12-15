@@ -158,9 +158,11 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - Números informados pelo dono (tabela acima): 41 contas no jogo, uma ou
   duas novas por semana, quase nunca alguém online.
 - Nenhum dos doze vídeos curtos do plano de 03 a 16/12 foi publicado. Nas
-  redes de vídeo continua só o trailer: no Instagram, no TikTok (postado lá
-  em data não anotada) e no YouTube, que também tem um Short (qual vídeo e
-  quando, a confirmar).
+  redes de vídeo continua só o que saiu em 02/12.
+- O que faltava anotar de 02/12 (informado pelo dono hoje): além do
+  Instagram, do Facebook e do Threads, o trailer saiu também no TikTok, e o
+  YouTube recebeu, além do trailer oficial, um Short. O trailer entrou na
+  página da Microsoft Store como o vídeo do jogo.
 - O único comentário no TikTok diz "nome". O dono decidiu não responder: o
   nome do jogo aparece várias vezes no trailer, é o nome da conta e está na
   legenda e no comentário fixado.

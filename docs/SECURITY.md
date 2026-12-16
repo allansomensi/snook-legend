@@ -99,6 +99,8 @@ Open, for the operator to decide:
 - All SQL uses bound parameters; `LIKE` patterns are escaped.
 - Passwords: Argon2id (default parameters).
 - TLS: `wss://` with rustls and the webpki roots (no system certificate store).
+- Every HTTP answer of the server carries HSTS (`max-age=31536000`): browsers
+  that reached it by HTTPS never try it by plain HTTP for a year.
 - Players can block (no chat, no invitations, friendship removed) and report;
   staff can mute, ban (with duration and reason), disconnect and revoke
   sessions; every staff action is audited.

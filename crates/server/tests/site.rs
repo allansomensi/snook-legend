@@ -142,3 +142,22 @@ async fn without_a_portal_no_browser_may_call_the_staff_api() {
     assert_eq!(code, 403);
     assert!(!head.contains("access-control-allow-origin"), "{head}");
 }
+
+/// Every answer of the server, whatever its address, asks for HTTPS (HSTS).
+#[tokio::test]
+async fn every_answer_asks_for_https() {
+    let addr = start(Config::default()).await;
+    for path in ["/health", "/api/status", "/privacy", "/no-such-page"] {
+        let mut s = TcpStream::connect(&addr).await.unwrap();
+        s.write_all(format!("GET {path} HTTP/1.0\r\nHost: api.snooklegend.app\r\n\r\n").as_bytes())
+            .await
+            .unwrap();
+        let mut out = Vec::new();
+        s.read_to_end(&mut out).await.unwrap();
+        let out = String::from_utf8_lossy(&out).to_lowercase();
+        assert!(
+            out.contains("\r\nstrict-transport-security: max-age=31536000\r\n"),
+            "{path}: {out}"
+        );
+    }
+}

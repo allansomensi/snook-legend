@@ -700,7 +700,18 @@ pub fn router(server: Arc<Server>) -> Router {
         .merge(pages::router())
         .merge(admin::router(server.clone()))
         .layer(axum::middleware::from_fn_with_state(server.clone(), hosts))
+        .layer(axum::middleware::map_response(hsts))
         .with_state(server)
+}
+
+/// Every answer tells browsers to use HTTPS only for the next year (HSTS).
+/// Browsers ignore it over plain HTTP (a server on this computer or the local
+/// network), so it only counts where the server is reached by HTTPS.
+async fn hsts(mut res: Response) -> Response {
+    res.headers_mut()
+        .entry(header::STRICT_TRANSPORT_SECURITY)
+        .or_insert(HeaderValue::from_static("max-age=31536000"));
+    res
 }
 
 /// `/admin` was the staff portal's address on this server: it now leads to

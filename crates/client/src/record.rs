@@ -1,5 +1,6 @@
 //! Development aid: records the game into a video, frame by frame
-//! (`SNOOK_LEGEND_RECORD=<file.mp4>`, see `tools/video.py`).
+//! (`SNOOK_LEGEND_RECORD=<file.mp4>`, see `tools/video.py` and
+//! `tools/lesson.py`).
 //!
 //! Every frame moves the game's clock on by exactly 1/60 s, however long it
 //! took to draw (Mesa's software renderer under Xvfb draws a few a second),
@@ -10,6 +11,10 @@
 //!   then the game quits.
 //! - `SNOOK_LEGEND_RECORD_FROM=<n>`: frames played (on the same clock)
 //!   before the recording starts.
+//! - `SNOOK_LEGEND_RECORD_SCENE=1`: the 3D scene alone, without the
+//!   interface, and a line on stderr for each frame with where the balls
+//!   are (`POS <frame> <a stroke in progress: 0 or 1> <ball>:<x>,<y>,<z>;…`),
+//!   for what a video draws over them afterwards (`tools/lesson.py`).
 //!
 //! The file is H.264 of a high quality (4:4:4, nearly lossless), meant to be
 //! cut and encoded again; the game's sounds, mixed at the frames they were
@@ -67,6 +72,8 @@ pub struct Recorder {
     drawn: u32,
     /// The clock when it was taken over.
     start: f64,
+    /// The picture taken before the interface was drawn (see [`Recorder::hold`]).
+    held: Option<macroquad::texture::Image>,
 }
 
 impl Recorder {
@@ -86,7 +93,16 @@ impl Recorder {
             frames: number("SNOOK_LEGEND_RECORD_FRAMES", 600).max(1),
             drawn: 0,
             start,
+            held: None,
         })
+    }
+
+    /// The screen as it is now is what this frame records (the scene,
+    /// before the interface is drawn over it).
+    pub fn hold(&mut self) {
+        if self.drawn >= self.from {
+            self.held = Some(macroquad::texture::get_screen_data());
+        }
     }
 
     /// Once a frame is drawn (just before `next_frame`): records it and
@@ -98,7 +114,7 @@ impl Recorder {
         if self.drawn <= self.from {
             return true;
         }
-        let image = macroquad::texture::get_screen_data();
+        let image = self.held.take().unwrap_or_else(macroquad::texture::get_screen_data);
         let size = (image.width, image.height);
         if self.ffmpeg.is_none() {
             match ffmpeg(&self.path, size) {

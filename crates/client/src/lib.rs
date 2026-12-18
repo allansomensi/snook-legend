@@ -474,6 +474,11 @@ async fn game() {
         if options.on_eight {
             m.debug_on_eight();
         }
+        // Development aid (videos): SNOOK_LEGEND_DEMO_POS="0:x,y;1:x,y" starts
+        // from that position.
+        if let Some(v) = crate::dev::var("SNOOK_LEGEND_DEMO_POS") {
+            m.debug_position(&v);
+        }
         // Development aid: SNOOK_LEGEND_RESIGN=1 resigns at once (the game-over panel).
         if crate::dev::flag("SNOOK_LEGEND_RESIGN") {
             m.debug_shots();
@@ -1324,8 +1329,11 @@ async fn game() {
         // would: its light stays.
         let above_lamp =
             cam.eye.y > scene::LAMP_Y - 0.05 && cam.eye.x.abs() < 3.5 && cam.eye.z.abs() < 3.0;
+        // (Development aid, videos: SNOOK_LEGEND_NO_LAMP keeps it out of a
+        // fixed camera's way too.)
         scene.lamp_visible = !(current.is_some() && (rig.mode == CameraMode::Top || above_lamp))
-            || crate::dev::var("SNOOK_LEGEND_CAM").is_some();
+            || (crate::dev::var("SNOOK_LEGEND_CAM").is_some()
+                && !crate::dev::flag("SNOOK_LEGEND_NO_LAMP"));
         // Looking down on the table in a game: no cord, fan or beam of the
         // hall in the way.
         scene.clear_over_table = !scene.lamp_visible;
@@ -1447,6 +1455,30 @@ async fn game() {
             }
             image.export_png(path);
             break;
+        }
+
+        // Development aid (videos): SNOOK_LEGEND_RECORD_SCENE=1 records the
+        // 3D scene without the interface.
+        if crate::dev::flag("SNOOK_LEGEND_RECORD_SCENE")
+            && let Some(r) = recorder.as_mut()
+        {
+            r.hold();
+            // (And where the balls are in each frame, for what is drawn
+            // over the video afterwards.)
+            if let Some(m) = current.as_ref() {
+                let balls: Vec<String> = m
+                    .balls()
+                    .iter()
+                    .filter(|b| b.status == snook_legend_core::BallStatus::InPlay)
+                    .map(|b| {
+                        format!(
+                            "{}:{:.4},{:.4},{:.4}",
+                            b.id.0, b.position.x, b.position.y, b.position.z
+                        )
+                    })
+                    .collect();
+                eprintln!("POS {} {} {}", frame, m.shot_in_progress() as u8, balls.join(";"));
+            }
         }
 
         // The shop's pictures of the cloths asked for last frame.

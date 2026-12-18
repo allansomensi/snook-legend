@@ -1520,6 +1520,30 @@ impl Match {
                 }
             }
         }
+        // Development aid (videos): SNOOK_LEGEND_DEMO_SHOT="yaw,tip x,tip y,
+        // speed[,elevation]" (radians, the tip from -1 to 1, m/s) has the
+        // first player's strokes of an offline game played exactly so, then
+        // hands the cue back.
+        if self.online.is_none()
+            && scripted.is_none()
+            && let Some(v) = crate::dev::var("SNOOK_LEGEND_DEMO_SHOT")
+        {
+            // (Several, one after the other: "…|…".)
+            let n: Vec<f64> = v
+                .split('|')
+                .nth(self.game.shots_taken() as usize)
+                .map(|s| s.split(',').filter_map(|x| x.trim().parse().ok()).collect())
+                .unwrap_or_default();
+            if self.game.current_player() == 0 && n.len() >= 4 {
+                self.controllers[0] = Controller::Computer(Difficulty::Hard.player());
+                let shot = Shot::new(n[0], n[3])
+                    .with_tip(DVec2::new(n[1], n[2]))
+                    .with_elevation(n.get(4).copied().unwrap_or(0.0));
+                scripted = Some(AiDecision { shot, called_pocket: None, cue_ball: None });
+            } else {
+                self.controllers[0] = Controller::Human;
+            }
+        }
         // A choice the break left: no shot to work out (the computer
         // answers it after a moment, see `run_computer_choice`).
         let choosing = self.game.pending_choice().is_some() && scripted.is_none();
@@ -2523,6 +2547,24 @@ impl Match {
                 shooter = 1 - shooter;
             }
         }
+    }
+
+    /// Development aid (videos): SNOOK_LEGEND_DEMO_POS="0:x,y;1:x,y" puts
+    /// only those balls on the table (0: the cue ball), past the break.
+    pub fn debug_position(&mut self, text: &str) {
+        let balls: Vec<(BallId, DVec2)> = text
+            .split(';')
+            .filter_map(|b| {
+                let (id, at) = b.split_once(':')?;
+                let (x, y) = at.split_once(',')?;
+                Some((
+                    BallId(id.trim().parse().ok()?),
+                    DVec2::new(x.trim().parse().ok()?, y.trim().parse().ok()?),
+                ))
+            })
+            .collect();
+        self.game.set_up_test_position(&balls);
+        self.begin_turn();
     }
 
     pub fn debug_on_eight(&mut self) {

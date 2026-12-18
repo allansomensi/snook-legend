@@ -170,11 +170,19 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 
 ### 2026-12-18
 
-- Vídeo-aula "efeitos na bola branca" pronto, ainda não publicado: 52 s,
+- Vídeo-aula "efeitos na bola branca" pronto, ainda não publicado: 75 s,
   vertical (1080×1920), narrado e legendado em português, com a puxada, a
-  seguida, a bola parada e o efeito lateral, cada tacada gravada no próprio
-  jogo, e no fim como fazer no jogo e os treinos. Feito por
-  `tools/lesson.py`, sem ninguém jogar nem gravar voz: a narração é uma voz
-  sintética (Kokoro, voz `pm_alex`). Os textos de cada rede estão em
-  [MARKETING-POSTS.md](MARKETING-POSTS.md), "Vídeo-aula: efeitos na bola
-  branca".
+  seguida, a bola parada e o efeito lateral. Cada um dos três primeiros é
+  explicado num desenho de lado, em câmera lenta (onde o taco toca, como a
+  bola gira no caminho e o que o giro faz depois da batida), e em seguida
+  mostrado numa tacada gravada no próprio jogo; no fim, como fazer no jogo e
+  os treinos. Feito por `tools/lesson.py`, sem ninguém jogar nem gravar voz.
+  Os textos de cada rede estão em [MARKETING-POSTS.md](MARKETING-POSTS.md),
+  "Vídeo-aula: efeitos na bola branca".
+- O que a primeira versão ensinou (52 s, recusada no mesmo dia): a voz
+  sintética Kokoro (`pm_alex`) soa portuguesa de Portugal e sem vida para
+  quem é do Brasil, e frases curtas, uma por corte, saem lidas como lista e
+  não deixam entender o porquê. A segunda versão usa a voz Supertonic 3, de
+  código aberto, frases inteiras em tom de conversa e o desenho de lado
+  antes de cada tacada. Vozes melhores existem (as neurais da Microsoft e
+  as do Gemini), mas pedem uma chave ou um computador com acesso a elas.

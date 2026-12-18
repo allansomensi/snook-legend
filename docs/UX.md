@@ -229,15 +229,17 @@ game and needs other cut points.
 ## A narrated lesson
 
 `tools/lesson.py` makes a lesson for the social networks, in Brazilian
-Portuguese, vertical (1080×1920, 60 fps, about 50 s), narrated and
+Portuguese, vertical (1080×1920, 60 fps, about 75 s), narrated and
 captioned: what the cue ball does when the tip strikes it low, high, just
-under the centre and to one side, every stroke played by the game itself,
-then the same stroke made in the game's interface, the drills, and where
-to get the game.
+under the centre and to one side, and why. Each of the first three is
+drawn from the side, slowed down (the cue, the ball turning on its way,
+what the turning does after the contact), and then played by the game
+itself; then the same stroke made in the game's interface, the drills,
+and where to get the game.
 
 ```sh
 cargo build -p snook-legend
-pip install kokoro-onnx soundfile numpy pillow
+pip install sherpa-onnx soundfile numpy pillow
 python3 tools/lesson.py --out /tmp/lesson
 ```
 
@@ -257,23 +259,31 @@ again when it is missing):
   the camera, `SNOOK_LEGEND_NO_LAMP` takes the lamp out of its way. The
   `shot_sim` example of the core crate plays a stroke without the picture,
   to find one before it is recorded.
-- **voice**: Kokoro (`kokoro-onnx`, the voice `pm_alex`), a sentence at a
-  time; the model is downloaded once.
-- **edit**: one list of what is seen and heard, timed by the narration's
-  lengths and by the frames in which the balls are struck, meet and stop.
+- **voice**: Supertonic 3 run by `sherpa-onnx` (its Portuguese is
+  Brazil's; `--voice 0`…`9` chooses the narrator, 5 by default), a sentence
+  at a time. No two takes are the same, so four are made of each sentence
+  and the one Whisper transcribes closest to the text is kept. Both models
+  are downloaded once, from sherpa-onnx's releases. (Kokoro's Portuguese
+  voices, tried first, sound European and flat to a Brazilian ear.)
+- **edit**: one list of what is seen and heard, timed by the narration (the
+  length of each sentence and the pauses heard at its commas and full
+  stops, which is when each line of the caption comes in) and by the frames
+  in which the balls are struck, meet and stop.
 - **frames**: `tools/lesson/page.html`, photographed frame by frame by
   Playwright's Chromium (`tools/lesson/frames.js`). The camera is the same
   in every take, so the cue ball of another take of the same stroke is cut
   out as a disc and laid over the one on the screen: the three endings of
   one stroke are seen at once. The trails and the labels are drawn where
-  the game said the balls were.
+  the game said the balls were. The side view of each lesson is drawn by
+  the page itself.
 - **sound**: the voice, the game's own sounds, a tick and a whoosh on the
   cuts and a quiet bed of music made by the script, mixed by ffmpeg at
   −14 LUFS, the music giving way under the voice.
 - **cut**: H.264, BT.709, AAC.
 
 Another lesson is another list of strokes, sentences and edit in the
-script. A stroke at the exact centre does not stop the cue ball dead (it
+script. The sentences are whole and spoken as someone at the table would
+say them: cut in pieces, they are read like a list. A stroke at the exact centre does not stop the cue ball dead (it
 rolls on a little): the stop is struck just under the centre, firmly.
 
 ## Changes

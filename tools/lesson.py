@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """A narrated lesson for the social networks, in Portuguese, vertical
-(1080x1920, about 50 s): what the cue ball does when the tip strikes it low
+(1080x1920, about 75 s): what the cue ball does when the tip strikes it low
 (the draw), high (the follow), just under the centre (the stop) and to one
-side, each stroke played by the game itself, and where to try it in the
-game (docs/UX.md, "A narrated lesson").
+side, and why: each idea drawn from the side and slowed down, then the
+stroke played by the game itself, and where to try it in the game
+(docs/UX.md, "A narrated lesson").
 
     cargo build -p snook-legend
-    pip install kokoro-onnx soundfile numpy pillow
+    pip install sherpa-onnx soundfile numpy pillow
     python3 tools/lesson.py --out /tmp/lesson
 
 writes /tmp/lesson/snook-legend-efeitos-bola-branca.mp4 and its cover
@@ -21,15 +22,17 @@ of the steps):
   each ball is in each frame), offscreen under Xvfb and Mesa's software
   renderer: about ten frames a second. One more clip is the stroke made in
   the game's own interface, by a scripted pointer (SNOOK_LEGEND_INPUT).
-- voice: the narration, a sentence at a time (UNITS), spoken by Kokoro
-  (kokoro-onnx; its model, 350 MB, is downloaded once to work/kokoro).
+- voice: the narration, a sentence at a time (UNITS), spoken by Supertonic
+  (sherpa-onnx; its model and Whisper's, which checks each take, are
+  downloaded once to work/models). --voice chooses another narrator.
 - edit: what is on the screen and what is heard, second by second, timed
-  by the narration and by the frames in which the balls are struck, meet
-  and stop (work/timeline.js, work/sound.json).
-- frames: tools/lesson/page.html draws each frame (the game's frames, the
-  cue balls of the other takes of the same stroke laid over them, the
-  trails, the diagram, the captions, the cards), photographed by
-  Playwright's Chromium (tools/lesson/frames.js).
+  by the narration (each sentence's length and the pauses in it) and by
+  the frames in which the balls are struck, meet and stop
+  (work/timeline.js, work/sound.json).
+- frames: tools/lesson/page.html draws each frame (the side view of each
+  idea; the game's frames, the cue balls of the other takes of the same
+  stroke laid over them, the trails, the diagram, the captions, the
+  cards), photographed by Playwright's Chromium (tools/lesson/frames.js).
 - sound: the voice, the game's own sounds, a tick or a whoosh on the cuts
   and a quiet bed of music made here, mixed by ffmpeg at -14 LUFS.
 - cut: the frames and the sound in one H.264 file, and the cover.
@@ -103,62 +106,115 @@ POWER, POWER_TO, STROKE = (634, 520), (770, 520), (949, 520)
 F_OPEN, F_DRAG, F_DRAG_END, F_POWER, F_POWER_END, F_STROKE = 125, 165, 206, 240, 275, 313
 
 # The narration: (name, what is said, the caption's lines; *…* in gold).
+# Whole sentences, as someone explaining it at the table would say them: a
+# sentence cut in pieces is spoken like a list.
 UNITS = [
     (
         "h1",
-        "A mesma tacada, três finais diferentes.",
-        ["A mesma tacada,", "*três finais* diferentes."],
+        "Três tacadas iguais: mesma força, mesma direção.",
+        ["Três tacadas *iguais*:", "mesma força,", "mesma direção."],
     ),
     (
         "h2",
-        "Só mudou o ponto em que o taco toca a bola branca.",
-        ["Só mudou *o ponto*", "em que o taco toca", "a bola branca."],
+        "Numa, a branca para. Na outra, volta. Na terceira, segue em frente.",
+        ["Numa, a branca *para*.", "Na outra, *volta*.", "Na terceira,", "*segue em frente*."],
     ),
-    ("d1", "Tocou embaixo:", ["Tocou *embaixo*:"]),
+    (
+        "h3",
+        "Não é sorte: é o ponto em que o taco toca nela.",
+        ["Não é sorte:", "é *o ponto* em que", "o taco toca nela."],
+    ),
+    (
+        "d1",
+        "Bateu embaixo, a branca vai para a frente, mas girando para trás.",
+        ["Bateu *embaixo*,", "a branca vai", "para a frente,", "mas *girando para trás*."],
+    ),
     (
         "d2",
-        "a branca gira para trás e, depois da batida, volta.",
-        ["a branca gira *para trás*", "e, depois da batida,", "*volta*."],
+        "Quando ela acerta a outra bola, a força passa adiante,"
+        " e o giro que sobrou traz a branca de volta.",
+        [
+            "Quando ela acerta",
+            "a outra bola,",
+            "a *força* passa adiante,",
+            "e o *giro* que sobrou",
+            "traz a branca *de volta*.",
+        ],
     ),
-    ("d3", "É a puxada.", ["É a *puxada*."]),
-    ("f1", "Tocou em cima:", ["Tocou *em cima*:"]),
+    ("d3", "Essa é a puxada.", ["Essa é a *puxada*."]),
     (
-        "f2",
-        "ela gira para a frente e segue atrás da bola.",
-        ["ela gira *para a frente*", "e *segue* atrás da bola."],
+        "f1",
+        "Bateu em cima, é o contrário: ela vai girando para a frente"
+        " e, depois da batida, continua andando atrás da bola.",
+        [
+            "Bateu *em cima*,",
+            "é o contrário:",
+            "ela vai *girando*",
+            "*para a frente* e,",
+            "depois da batida,",
+            "continua andando",
+            "*atrás da bola*.",
+        ],
     ),
-    ("f3", "É a seguida.", ["É a *seguida*."]),
-    ("s1", "Logo abaixo do centro, com firmeza:", ["Logo *abaixo do centro*,", "com firmeza:"]),
-    ("s2", "ela para exatamente onde bateu.", ["ela *para* exatamente", "onde bateu."]),
-    ("s3", "É a bola parada.", ["É a *bola parada*."]),
-    ("e1", "E de lado?", ["E *de lado*?"]),
+    ("f3", "Essa é a seguida.", ["Essa é a *seguida*."]),
+    (
+        "s1",
+        "E para ela parar no lugar? Um pouco abaixo do centro, com firmeza.",
+        ["E para ela *parar*", "no lugar?", "Um pouco *abaixo*", "*do centro*,", "com firmeza."],
+    ),
+    (
+        "s2",
+        "Ela chega sem giro, entrega toda a força e fica ali, parada.",
+        ["Ela chega *sem giro*,", "entrega toda a força", "e fica ali, *parada*."],
+    ),
+    (
+        "e1",
+        "Já o efeito de lado aparece na tabela.",
+        ["Já o efeito *de lado*", "aparece *na tabela*."],
+    ),
     (
         "e2",
-        "O efeito aparece quando ela toca na tabela.",
-        ["O efeito aparece", "quando ela toca *na tabela*."],
+        "Taco na direita, a branca abre para a direita.",
+        ["Taco na *direita*,", "a branca abre", "para a *direita*."],
     ),
-    (
-        "e3",
-        "Taco na direita, ela abre para a direita.",
-        ["Taco na *direita*,", "ela abre para a *direita*."],
-    ),
-    ("e4", "Na esquerda, para a esquerda.", ["Na *esquerda*,", "para a *esquerda*."]),
+    ("e3", "Na esquerda, para a esquerda.", ["Na *esquerda*,", "para a *esquerda*."]),
     (
         "w1",
-        "É assim que se prepara a próxima bola:",
-        ["É assim que se prepara", "a *próxima bola*:"],
+        "E para que serve tudo isso? Para deixar a branca onde você quer.",
+        ["E para que serve", "tudo isso?", "Para deixar a branca", "*onde você quer*."],
     ),
-    ("w2", "você escolhe onde a branca vai ficar.", ["você escolhe", "onde a branca *vai ficar*."]),
+    (
+        "w2",
+        "Com a puxada, ela voltou e ficou pronta para a próxima bola.",
+        ["Com a *puxada*,", "ela voltou e ficou", "pronta para a", "*próxima bola*."],
+    ),
     (
         "c1",
-        "No Snook Legend, é só abrir o Efeito,",
-        ["No *Snook Legend*,", "é só abrir o *Efeito*,"],
+        "No Snook Legend funciona igual: toque em Efeito, escolha o ponto e dê a tacada.",
+        [
+            "No *Snook Legend*",
+            "funciona igual:",
+            "toque em *Efeito*,",
+            "escolha *o ponto*",
+            "e dê a *tacada*.",
+        ],
     ),
-    ("c2", "escolher o ponto e dar a tacada.", ["escolher *o ponto*", "e dar a *tacada*."]),
-    ("c3", "Tem treino para cada um. E é grátis.", ["Tem *treino* para cada um.", "E é *grátis*."]),
+    (
+        "c2",
+        "Tem um treino para cada efeito, e o jogo é grátis.",
+        ["Tem um *treino*", "para cada efeito,", "e o jogo é *grátis*."],
+    ),
+    ("c3", "Qual deles você usa mais?", ["Qual deles", "você *usa mais*?"]),
 ]
-VOICE = "pm_alex"
-KOKORO = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+# The voice: Supertonic 3 (its Portuguese is Brazil's), run by sherpa-onnx.
+# Its sixth voice is the lively man ("M1"); a little faster than it speaks
+# by itself. The generator starts from noise, so no two takes are the same,
+# and now and then one swallows a word: TAKES of each sentence are made,
+# and the one Whisper transcribes closest to the text is kept.
+MODELS = "https://github.com/k2-fsa/sherpa-onnx/releases/download/"
+SUPERTONIC = "tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
+WHISPER = "asr-models/sherpa-onnx-whisper-small"
+SPEAKER, SPEED, TAKES = 5, 1.12, 4
 
 CORAL, GOLD, SKY, CREAM = "#ff6f61", "#f2c14e", "#5cc8ff", "#f3e7cf"
 STEPS = ["clips", "voice", "edit", "frames", "sound", "cut"]
@@ -337,37 +393,88 @@ def clips_step(work, game):
 # ───────────────────────── the voice ─────────────────────────
 
 
-def voice_step(work):
+def model(folder, path):
+    """A model from sherpa-onnx's releases, downloaded once."""
+    name = path.split("/")[-1]
+    if not (folder / name).exists():
+        print("voice: downloading", name, flush=True)
+        archive = folder / (name + ".tar.bz2")
+        url = MODELS + path + ".tar.bz2"
+        subprocess.run(["curl", "-L", "--fail", "-sS", "-o", str(archive), url], check=True)
+        subprocess.run(["tar", "xf", str(archive), "-C", str(folder)], check=True)
+        archive.unlink()
+    return folder / name
+
+
+def plain(text):
+    """Only the words, to compare what was heard with what was written."""
+    return " ".join(re.sub(r"[^\w\s]", " ", text.lower()).split())
+
+
+def voice_step(work, speaker):
     out = work / "voice"
     out.mkdir(exist_ok=True)
     missing = [u for u in UNITS if not (out / f"{u[0]}.wav").exists()]
     if not missing:
         return
-    import numpy as np
-    import soundfile as sf
-    from kokoro_onnx import Kokoro
+    import difflib
 
-    model = work / "kokoro"
-    model.mkdir(exist_ok=True)
-    for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
-        if not (model / name).exists():
-            print("voice: downloading", name, flush=True)
-            part = model / (name + ".part")
-            subprocess.run(
-                ["curl", "-L", "--fail", "-sS", "-o", str(part), KOKORO + name], check=True
+    import numpy as np
+    import sherpa_onnx
+    import soundfile as sf
+
+    models = work / "models"
+    models.mkdir(exist_ok=True)
+    d = model(models, SUPERTONIC)
+    tts = sherpa_onnx.OfflineTts(
+        sherpa_onnx.OfflineTtsConfig(
+            model=sherpa_onnx.OfflineTtsModelConfig(
+                supertonic=sherpa_onnx.OfflineTtsSupertonicModelConfig(
+                    duration_predictor=str(d / "duration_predictor.int8.onnx"),
+                    text_encoder=str(d / "text_encoder.int8.onnx"),
+                    vector_estimator=str(d / "vector_estimator.int8.onnx"),
+                    vocoder=str(d / "vocoder.int8.onnx"),
+                    tts_json=str(d / "tts.json"),
+                    unicode_indexer=str(d / "unicode_indexer.bin"),
+                    voice_style=str(d / "voice.bin"),
+                ),
+                num_threads=2,
             )
-            part.rename(model / name)
-    kokoro = Kokoro(str(model / "kokoro-v1.0.onnx"), str(model / "voices-v1.0.bin"))
+        )
+    )
+    d = model(models, WHISPER)
+    ears = sherpa_onnx.OfflineRecognizer.from_whisper(
+        encoder=str(d / "small-encoder.int8.onnx"),
+        decoder=str(d / "small-decoder.int8.onnx"),
+        tokens=str(d / "small-tokens.txt"),
+        language="pt",
+        task="transcribe",
+        num_threads=2,
+    )
+    how = sherpa_onnx.GenerationConfig()
+    how.sid, how.speed, how.num_steps, how.extra = speaker, SPEED, 24, {"lang": "pt"}
     for name, text, _ in missing:
-        samples, rate = kokoro.create(text, voice=VOICE, speed=1.0, lang="pt-br")
-        samples = samples.astype(np.float32)
-        # Without the silence around it (20 ms kept on each side).
+        best = None
+        for _ in range(TAKES):
+            audio = tts.generate(text, how)
+            samples, rate = np.array(audio.samples, dtype=np.float32), audio.sample_rate
+            stream = ears.create_stream()
+            stream.accept_waveform(rate, samples)
+            ears.decode_stream(stream)
+            heard = stream.result.text.strip()
+            score = difflib.SequenceMatcher(None, plain(text), plain(heard)).ratio()
+            if best is None or score > best[0]:
+                best = (score, heard, samples, rate)
+        score, heard, samples, rate = best
+        # Without the silence around it (20 ms kept on each side), and
+        # every sentence as loud as the others.
         loud = np.where(np.abs(samples) > 0.004)[0]
-        if len(loud):
-            pad = int(0.02 * rate)
-            samples = samples[max(0, loud[0] - pad) : min(len(samples), loud[-1] + pad)]
+        pad = int(0.02 * rate)
+        samples = samples[max(0, loud[0] - pad) : min(len(samples), loud[-1] + pad)]
+        level = np.sqrt(np.mean(samples[np.abs(samples) > 0.02] ** 2))
+        samples = np.clip(samples * (0.11 / level), -0.98, 0.98)
         sf.write(out / f"{name}.wav", samples, rate)
-        print("voice:", name, round(len(samples) / rate, 2), flush=True)
+        print(f"voice: {name} {len(samples) / rate:.2f} s, heard {score:.2f}: {heard}", flush=True)
 
 
 # ───────────────────────── the edit ─────────────────────────
@@ -392,6 +499,27 @@ def camera():
         return (W / 2 + (x / z) / (t * W / H) * (W / 2), H / 2 - (y / z) / t * (H / 2), z)
 
     return project
+
+
+def pauses(path):
+    """The silences of a sentence, (start, end) in seconds: where its
+    commas and full stops are heard."""
+    import numpy as np
+    import soundfile as sf
+
+    a, rate = sf.read(path, dtype="float32")
+    hop = rate // 100
+    k = len(a) // hop
+    level = np.sqrt((a[: k * hop].reshape(k, hop) ** 2).mean(axis=1))
+    found, start = [], None
+    for i, quiet in enumerate(list(level < 0.012) + [False]):
+        if quiet and start is None:
+            start = i
+        elif not quiet and start is not None:
+            if i - start >= 10:
+                found.append((start / 100, i / 100))
+            start = None
+    return found
 
 
 def edit_step(work):
@@ -448,10 +576,28 @@ def edit_step(work):
         C[n]["contact"] = xs.index(max(xs))
     C["run"]["strike2"], C["run"]["end2"] = C["run"]["runs"][1]
 
+    # The sentences: how long each is, and when each line of its caption
+    # begins, by the line's share of the letters and, after a comma or a
+    # full stop, by the pause heard there (the longest within 0.45 s).
     U = {}
     for name, _, caption in UNITS:
-        info = sf.info(str(work / "voice" / f"{name}.wav"))
-        U[name] = {"cap": caption, "dur": round(info.frames / info.samplerate, 3)}
+        path = work / "voice" / f"{name}.wav"
+        info = sf.info(str(path))
+        dur = info.frames / info.samplerate
+        weights = [max(len(re.sub(r"[^\wÀ-ÿ]", "", c)), 3) for c in caption]
+        quiet = pauses(path)
+        starts, stops, at = [0.0], [], 0.0
+        for i, words in enumerate(caption[:-1]):
+            stop = begin = at + (dur - at) * weights[i] / sum(weights[i:])
+            if words.rstrip("*")[-1] in ",.:;?!":
+                near = [p for p in quiet if p[0] > at and abs((p[0] + p[1]) / 2 - begin) <= 0.45]
+                if near:
+                    stop, begin = max(near, key=lambda p: p[1] - p[0])
+                    begin -= 0.06
+            starts.append(begin)
+            stops.append(stop)
+            at = begin
+        U[name] = {"cap": caption, "dur": round(dur, 3), "starts": starts, "stops": stops + [dur]}
 
     TL = {
         "fps": FPS,
@@ -474,15 +620,21 @@ def edit_step(work):
     def say(unit, t):
         """A sentence from t on, its caption a line at a time; when it ends."""
         u = U[unit]
+        u["t"] = t
         SOUND.append({"t": round(t, 3), "file": f"voice/{unit}.wav", "gain": 1.0, "kind": "vo"})
-        weights = [max(len(re.sub(r"[^\wÀ-ÿ]", "", c)), 3) for c in u["cap"]]
-        a = t
-        for c, w in zip(u["cap"], weights):
-            d = u["dur"] * w / sum(weights)
+        edges = u["starts"] + [u["dur"]]
+        for c, a, b in zip(u["cap"], edges, edges[1:]):
             html = re.sub(r"\*(.+?)\*", r"<b>\1</b>", c)
-            TL["caps"].append({"t0": round(a, 3), "t1": round(a + d, 3), "html": html})
-            a += d
+            TL["caps"].append({"t0": round(t + a, 3), "t1": round(t + b, 3), "html": html})
         return t + u["dur"]
+
+    def line(unit, i):
+        """When line i of a sentence's caption begins to be said."""
+        return U[unit]["t"] + U[unit]["starts"][i]
+
+    def said(unit, i):
+        """When line i of a sentence's caption has been said."""
+        return U[unit]["t"] + U[unit]["stops"][i]
 
     def clip_sound(name, t_anchor, i_anchor, lo, hi, gain=1.0):
         """The game's own sounds for frames lo..hi of a clip."""
@@ -518,8 +670,8 @@ def edit_step(work):
         d.update(more)
         TL["labels"].append(d)
 
-    # The diagram of the cue ball: large in the middle while the spot is
-    # named, then small in the corner (centre x, y, diameter).
+    # The diagram of the cue ball seen from the cue: large in the middle
+    # while the spot is named, small in the corner (centre x, y, diameter).
     BIG, DOCK = (540, 640, 400), (892, 425, 176)
 
     def diag(t, where, dot, text, alpha=1.0, dim=0.0):
@@ -544,107 +696,236 @@ def edit_step(work):
         return arr[max(0, min(len(arr) - 1, i))]
 
     # The hook: the stop, with the cue balls of the draw and of the follow
-    # laid over it from the contact on, all three ending on the screen.
+    # laid over it from the contact on, all three ending on the screen. At
+    # once as it is played; then again at half the speed, each ending named
+    # as the narration names it.
     base, g1, g2 = C["stop"], C["draw"], C["follow"]
-    strike_t = 0.40
-    ta, ia = strike_t, base["strike"]
-    contact_t = strike_t + (base["contact"] - base["strike"]) / FPS
+
+    def endings(t0, t1, strike_t, rate):
+        ghosts, trails = [], []
+        for name, color in (("draw", CORAL), ("follow", SKY)):
+            g = C[name]
+            d = g["contact"] - base["contact"]
+            ghosts.append(
+                {
+                    "clip": name,
+                    "d": d,
+                    "from": base["contact"] + 1,
+                    "max": g["end"] + 4,
+                    "color": color,
+                }
+            )
+            trails.append(
+                {"clip": name, "d": d, "from": g["contact"], "color": color, "max": g["end"] + 4}
+            )
+        lo = max(0, base["strike"] - int((strike_t - t0) * FPS * rate))
+        video(
+            t0,
+            t1,
+            "stop",
+            strike_t,
+            base["strike"],
+            lo,
+            10**6,
+            rate=rate,
+            ghosts=ghosts,
+            trails=trails,
+            rings=[{"clip": "stop", "at": base["contact"] + 8, "color": GOLD}],
+            hold=max(
+                base["end"],
+                g1["end"] - (g1["contact"] - base["contact"]),
+                g2["end"] - (g2["contact"] - base["contact"]),
+            )
+            + 4,
+            freeze_base=base["end"] + 4,
+        )
+        return lo
+
     e1 = say("h1", 0.30)
-    e2 = say("h2", e1 + 0.28)
-    hook_end = e2 + 0.45
-    ghosts = []
-    for name, color in (("draw", CORAL), ("follow", SKY)):
-        g = C[name]
-        ghosts.append(
-            {
-                "clip": name,
-                "d": g["contact"] - base["contact"],
-                "from": base["contact"] + 1,
-                "max": g["end"] + 4,
-                "color": color,
-            }
-        )
-    lo = max(0, ia - int(strike_t * FPS))
-    video(
-        0,
-        hook_end,
-        "stop",
-        ta,
-        ia,
-        lo,
-        10**6,
-        ghosts=ghosts,
-        trails=[
-            {
-                "clip": "draw",
-                "d": g1["contact"] - base["contact"],
-                "from": g1["contact"],
-                "color": CORAL,
-                "max": g1["end"] + 4,
-            },
-            {
-                "clip": "follow",
-                "d": g2["contact"] - base["contact"],
-                "from": g2["contact"],
-                "color": SKY,
-                "max": g2["end"] + 4,
-            },
-        ],
-        rings=[{"clip": "stop", "at": base["contact"] + 8, "color": GOLD}],
-        hold=max(
-            base["end"],
-            g1["end"] - (g1["contact"] - base["contact"]),
-            g2["end"] - (g2["contact"] - base["contact"]),
-        )
-        + 4,
-        freeze_base=base["end"] + 4,
+    e2 = say("h2", e1 + 0.30)
+    e3 = say("h3", e2 + 0.28)
+    hook_end = e3 + 0.45
+    again = U["h2"]["t"] - 0.2
+    lo = endings(0, again, 0.40, 1.0)
+    clip_sound("stop", 0.40, base["strike"], lo, base["end"] + 30, 1.0)
+    TL["titles"].append({"t0": 0, "t1": again, "l1": "MESMA TACADA.", "l2": "3 FINAIS."})
+    # (The contact as "para" is said.)
+    SLOW = 0.5
+    contact_t = said("h2", 0) - 0.3
+    strike_t = contact_t - (base["contact"] - base["strike"]) / FPS / SLOW
+    endings(again, hook_end, strike_t, SLOW)
+    clip_sound("stop", strike_t, base["strike"], base["strike"] - 1, base["strike"] + 6, 0.8)
+    clip_sound("stop", contact_t, base["contact"], base["contact"] - 1, base["contact"] + 20, 0.9)
+    label(
+        again + 0.15,
+        U["h3"]["t"] - 0.1,
+        540,
+        330,
+        "DE NOVO, EM CÂMERA LENTA",
+        CREAM,
+        align="center",
     )
-    clip_sound("stop", ta, ia, lo, base["end"] + 30, 1.0)
-    TL["titles"].append({"t0": 0, "t1": e1 + 0.15, "l1": "MESMA TACADA.", "l2": "3 FINAIS."})
+    for when, clip, text, color in (
+        (contact_t + 0.15, "stop", "PARA", GOLD),
+        (said("h2", 1) - 0.4, "draw", "VOLTA", CORAL),
+        (line("h2", 3), "follow", "SEGUE", SKY),
+    ):
+        p = ball_at(clip, C[clip]["end"] + 4)
+        label(
+            when,
+            hook_end,
+            p[0] + 46,
+            p[1] - 4,
+            text,
+            color,
+            align="left",
+            follow={"clip": clip, "d": C[clip]["contact"] - base["contact"], "dx": 46, "dy": -4},
+        )
+    h3 = U["h3"]["t"]
     TL["titles"].append(
-        {"t0": e1 + 0.22, "t1": hook_end - 0.1, "l1": "SÓ MUDA", "l2": "ONDE O TACO TOCA."}
+        {"t0": h3 - 0.05, "t1": hook_end - 0.1, "l1": "SÓ MUDA", "l2": "ONDE O TACO TOCA."}
     )
-    # Each ending named where its ball stops.
-    ps = ball_at("stop", base["end"] + 4)
-    pd = ball_at("draw", g1["end"] + 4)
-    pf = ball_at("follow", g2["end"] + 4)
-    label(contact_t + 0.45, hook_end, ps[0] + 46, ps[1] - 4, "PARA", GOLD, align="left")
-    label(contact_t + 1.25, hook_end, pd[0] + 46, pd[1] - 4, "VOLTA", CORAL, align="left")
-    label(contact_t + 1.75, hook_end, pf[0] + 46, pf[1] - 4, "SEGUE", SKY, align="left")
-    h2 = e1 + 0.28
     TL["hookdiag"] = {
-        "t0": round(h2 - 0.1, 3),
+        "t0": round(h3 + 0.1, 3),
         "t1": round(hook_end - 0.05, 3),
         "cx": 812,
         "cy": 612,
         "d": 296,
         "dots": [
-            {"dx": 0, "dy": 0.8, "color": SKY, "t": round(h2 + 0.35, 3)},
-            {"dx": 0, "dy": -0.18, "color": GOLD, "t": round(h2 + 0.8, 3)},
-            {"dx": 0, "dy": -0.8, "color": CORAL, "t": round(h2 + 1.25, 3)},
+            {"dx": 0, "dy": 0.8, "color": SKY, "t": round(line("h3", 1), 3)},
+            {"dx": 0, "dy": -0.18, "color": GOLD, "t": round(line("h3", 1) + 0.3, 3)},
+            {"dx": 0, "dy": -0.8, "color": CORAL, "t": round(line("h3", 1) + 0.6, 3)},
         ],
     }
     for dot in TL["hookdiag"]["dots"]:
         SOUND.append({"t": dot["t"], "kind": "pop"})
     TL["progress"].append({"t": 0, "i": -1})
+    # (The cover is the end of the hook: the three endings named, and the
+    # three spots.)
+    cover = hook_end - 0.5
     t = hook_end
 
-    # The three lessons on that one line: the spot, the stroke, its name.
+    # The three lessons on that one line. Each is the idea first, drawn from
+    # the side and slowed down as the narration explains it (where the tip
+    # touches, how the ball turns on its way, what the turning does after
+    # the contact), and then the stroke itself, with its name.
     lessons = [
-        ("draw", ["d1", "d2", "d3"], (0, -0.8), "EMBAIXO", "PUXADA", CORAL),
-        ("follow", ["f1", "f2", "f3"], (0, 0.8), "EM CIMA", "SEGUIDA", SKY),
-        ("stop", ["s1", "s2", "s3"], (0, -0.18), "LOGO ABAIXO|DO CENTRO", "BOLA PARADA", GOLD),
+        {
+            "clip": "draw",
+            "say": ["d1", "d2"],
+            "name": "d3",
+            "dot": (0, -0.8),
+            "where": "EMBAIXO",
+            "stamp": "PUXADA",
+            "color": CORAL,
+            "head": ("BATEU EMBAIXO", "Por que ela volta?"),
+            "tags": {
+                "tip": "EMBAIXO",
+                "spin": "GIRANDO PARA TRÁS",
+                "force": "A FORÇA PASSA ADIANTE",
+                "after": "O GIRO TRAZ DE VOLTA",
+            },
+        },
+        {
+            "clip": "follow",
+            "say": ["f1"],
+            "name": "f3",
+            "dot": (0, 0.8),
+            "where": "EM CIMA",
+            "stamp": "SEGUIDA",
+            "color": SKY,
+            "head": ("BATEU EM CIMA", "Por que ela segue?"),
+            "tags": {
+                "tip": "EM CIMA",
+                "spin": "GIRANDO PARA A FRENTE",
+                "force": "A FORÇA PASSA ADIANTE",
+                "after": "CONTINUA ANDANDO",
+            },
+        },
+        {
+            "clip": "stop",
+            "say": ["s1", "s2"],
+            "name": None,
+            "dot": (0, -0.18),
+            "where": "LOGO ABAIXO|DO CENTRO",
+            "stamp": "BOLA PARADA",
+            "color": GOLD,
+            "head": ("PARAR NO LUGAR", "Como ela para?"),
+            "tags": {
+                "tip": "LOGO ABAIXO DO CENTRO",
+                "spin": "O GIRO VAI ACABANDO",
+                "none": "CHEGA SEM GIRO",
+                "force": "ENTREGA TODA A FORÇA",
+                "after": "FICA PARADA",
+            },
+        },
     ]
-    dot_before = (0, 0)
-    for i, (clip, units, dot, where, name, color) in enumerate(lessons):
+    for i, lesson in enumerate(lessons):
+        clip, color = lesson["clip"], lesson["color"]
         c = C[clip]
         t0 = t
         TL["progress"].append({"t": t0, "i": i})
-        a = say(units[0], t0 + 0.22)
-        strike_t = a + 0.16
-        b = say(units[1], a + 0.2)
-        c3 = say(units[2], max(b + 0.28, strike_t + (c["end"] - c["strike"]) / FPS * 0.72))
-        t1 = c3 + 0.4
+        a = t0 + 0.45
+        for unit in lesson["say"]:
+            a = say(unit, a) + 0.2
+        t1 = a + 0.1
+        # The drawing's moments, by the words that tell them. (The tip is
+        # drawn a little nearer the centre than it is struck: the same
+        # place as the dot of the other diagram.)
+        first = lesson["say"][0]
+        e = {"aim": t0 + 0.2, "tip": lesson["dot"][1] * 0.78, "end": t1 - 0.4}
+        if clip == "draw":
+            e["hit"] = said("d1", 0) - 0.15
+            e["spin"] = line("d1", 3) - 0.1
+            e["contact"] = said("d2", 1) - 0.1
+            e["after"] = line("d2", 4) - 0.2
+        elif clip == "follow":
+            e["hit"] = said("f1", 0) - 0.15
+            e["spin"] = line("f1", 2) - 0.1
+            e["contact"] = line("f1", 4) + 0.15
+            e["after"] = e["contact"] + 0.35
+        else:
+            e["aim"] = line("s1", 2) - 0.1
+            e["tip"] = -0.24
+            e["hit"] = line("s1", 4) + 0.25
+            e["spin"] = e["hit"] + 0.2
+            e["contact"] = line("s2", 1) + 0.1
+            e["none"] = e["contact"] - 0.6
+            e["after"] = line("s2", 2) - 0.05
+        e["hit"] = max(e["hit"], U[first]["t"] + 0.55, t0 + 1.05)
+        TL["video"].append(
+            {
+                "t0": round(t0, 3),
+                "t1": round(t1, 3),
+                "kind": "explain",
+                "clip": clip,
+                "bg": 0,
+                "mode": clip,
+                "color": color,
+                "tags": lesson["tags"],
+                **{k: round(x, 3) for k, x in e.items()},
+            }
+        )
+        kicker, words = lesson["head"]
+        TL["heads"].append({"t0": t0 + 0.1, "t1": t1 - 0.1, "kicker": kicker, "text": words})
+        # (The game's own sounds for the cue and for the balls.)
+        clip_sound(clip, e["hit"], c["strike"], c["strike"] - 1, c["strike"] + 6, 0.9)
+        clip_sound(clip, e["contact"], c["contact"], c["contact"] - 1, c["contact"] + 18, 0.9)
+        for moment in ("spin", "none", "after"):
+            if lesson["tags"].get(moment):
+                SOUND.append({"t": round(e[moment], 3), "kind": "pop"})
+
+        # The stroke.
+        t0 = t1
+        strike_t = t0 + 0.3
+        contact_t = strike_t + (c["contact"] - c["strike"]) / FPS
+        if lesson["name"]:
+            named = say(lesson["name"], t0 + 0.3)
+            stamp_t = named - U[lesson["name"]]["dur"] * 0.55
+            t1 = max(named + 0.6, contact_t + (c["end"] - c["contact"]) / FPS * 0.72)
+        else:
+            stamp_t = contact_t + 0.45
+            t1 = contact_t + 1.9
         lo = max(0, c["strike"] - int((strike_t - t0) * FPS))
         hi = c["end"] + 5
         video(
@@ -661,33 +942,22 @@ def edit_step(work):
             ),
         )
         clip_sound(clip, strike_t, c["strike"], lo, min(c["n"] - 1, hi + 20))
-        diag(t0, BIG, dot_before, where, alpha=0.0, dim=0.0)
-        diag(t0 + 0.22, BIG, dot_before, where, alpha=1.0, dim=0.42)
-        diag(t0 + 0.75, BIG, dot, where, alpha=1.0, dim=0.42)
-        diag(a + 0.02, BIG, dot, where, alpha=1.0, dim=0.42)
-        diag(a + 0.40, DOCK, dot, where, alpha=1.0, dim=0.0)
-        diag(t1 - 0.01, DOCK, dot, where, alpha=1.0, dim=0.0)
-        dot_before = dot
+        dot, where = lesson["dot"], lesson["where"]
+        diag(t0, DOCK, dot, where, alpha=0.0)
+        diag(t0 + 0.25, DOCK, dot, where)
+        diag(t1 - 0.15, DOCK, dot, where)
+        diag(t1, DOCK, dot, where, alpha=0.0)
         if clip == "stop":
             p = ball_at("stop", c["end"] + 4)
-            label(
-                strike_t + (c["contact"] - c["strike"]) / FPS + 0.4,
-                t1 - 0.05,
-                p[0] + 50,
-                p[1] - 2,
-                "PAROU AQUI",
-                GOLD,
-                align="left",
-            )
+            label(contact_t + 0.3, t1 - 0.05, p[0] + 50, p[1] - 2, "PAROU AQUI", GOLD, align="left")
         TL["stamps"].append(
             {
-                "t0": c3 - U[units[2]]["dur"] + 0.12,
+                "t0": stamp_t,
                 "t1": t1 - 0.05,
-                "text": name,
+                "text": lesson["stamp"],
                 "color": color,
                 "x": 1020,
                 "y": 668,
-                "kicker": f"{i + 1} de 4",
             }
         )
         t = t1
@@ -697,12 +967,11 @@ def edit_step(work):
     t0 = t
     TL["progress"].append({"t": t0, "i": 3})
     base, gr, gl = C["side_c"], C["side_r"], C["side_l"]
-    a = say("e1", t0 + 0.22)
+    a = say("e1", t0 + 0.25)
     strike_t = a + 0.22
     b = say("e2", a + 0.24)
     c3 = say("e3", b + 0.3)
-    d4 = say("e4", c3 + 0.3)
-    t1 = d4 + 0.8
+    t1 = c3 + 1.0
     lo = max(0, base["strike"] - int((strike_t - t0) * FPS))
     hold = (
         max(
@@ -742,31 +1011,23 @@ def edit_step(work):
     clip_sound(
         "side_r", strike_t, gr["strike"], gr["strike"] + 2, min(gr["n"] - 1, gr["end"] + 20), 0.6
     )
-    diag(t0, BIG, dot_before, "DE LADO", alpha=0.0)
-    diag(t0 + 0.22, BIG, dot_before, "DE LADO", alpha=1.0, dim=0.42)
-    diag(t0 + 0.6, BIG, (0.6, 0), "DE LADO", dim=0.42)
-    diag(t0 + 0.95, BIG, (-0.6, 0), "DE LADO", dim=0.42)
+    right_t, left_t = line("e2", 0) + 0.1, line("e3", 0) + 0.05
+    diag(t0, BIG, (0, 0), "DE LADO", alpha=0.0)
+    diag(t0 + 0.25, BIG, (0, 0), "DE LADO", dim=0.42)
+    diag(t0 + 0.6, BIG, (0, 0), "DE LADO", dim=0.42)
+    diag(t0 + 1.0, BIG, (0.6, 0), "DE LADO", dim=0.42)
+    diag(t0 + 1.3, BIG, (0.6, 0), "DE LADO", dim=0.42)
+    diag(t0 + 1.75, BIG, (-0.6, 0), "DE LADO", dim=0.42)
+    diag(a - 0.2, BIG, (-0.6, 0), "DE LADO", dim=0.42)
     diag(a + 0.02, BIG, (0, 0), "DE LADO", dim=0.42)
     diag(a + 0.4, DOCK, (0, 0), "DE LADO")
-    diag(c3 - U["e3"]["dur"] - 0.05, DOCK, (0, 0), "DE LADO")
-    diag(c3 - U["e3"]["dur"] + 0.3, DOCK, (0.6, 0), "NA DIREITA")
-    diag(d4 - U["e4"]["dur"] - 0.05, DOCK, (0.6, 0), "NA DIREITA")
-    diag(d4 - U["e4"]["dur"] + 0.3, DOCK, (-0.6, 0), "NA ESQUERDA")
+    diag(right_t - 0.05, DOCK, (0, 0), "DE LADO")
+    diag(right_t + 0.3, DOCK, (0.6, 0), "NA DIREITA")
+    diag(left_t - 0.05, DOCK, (0.6, 0), "NA DIREITA")
+    diag(left_t + 0.3, DOCK, (-0.6, 0), "NA ESQUERDA")
     diag(t1 - 0.01, DOCK, (-0.6, 0), "NA ESQUERDA")
-    right_t = c3 - U["e3"]["dur"] + 0.15
-    left_t = d4 - U["e4"]["dur"] + 0.15
     pr = ball_at("side_r", gr["end"] + 4)
     pl = ball_at("side_l", gl["end"] + 4)
-    label(
-        right_t + 1.0,
-        t1,
-        540,
-        1000,
-        "SEM EFEITO",
-        CREAM,
-        align="center",
-        follow={"clip": "side_c", "d": 0},
-    )
     label(
         right_t,
         t1,
@@ -787,30 +1048,40 @@ def edit_step(work):
         align="center",
         follow={"clip": "side_l", "d": gl["strike"] - base["strike"]},
     )
+    label(
+        left_t + 0.9,
+        t1,
+        540,
+        1000,
+        "SEM EFEITO",
+        CREAM,
+        align="center",
+        follow={"clip": "side_c", "d": 0},
+    )
     TL["stamps"].append(
         {
-            "t0": d4 + 0.12,
+            "t0": c3 + 0.12,
             "t1": t1 - 0.05,
             "text": "EFEITO LATERAL",
             "color": GOLD,
             "x": 540,
-            "y": 640,
-            "kicker": "4 de 4",
+            "y": 1236,
             "center": True,
         }
     )
     t = t1
 
-    # What it is for: the draw leaves the next ball easy, and it is potted.
+    # What it is for: the draw leaves the next ball easy, and it is potted
+    # as the narration ends.
     t0 = t
     TL["progress"].append({"t": t0, "i": 4})
     c = C["run"]
     a = say("w1", t0 + 0.25)
-    strike_t = t0 + 0.42
+    strike_t = said("w1", 1) - 0.35
     first_end = strike_t + (c["end"] - c["strike"]) / FPS + 0.12
-    b = say("w2", max(a + 0.25, first_end - 0.9))
-    strike2_t = max(first_end + 0.5, b - U["w2"]["dur"] + 0.75)
-    t1 = max(b + 0.55, strike2_t + (c["end2"] - c["strike2"]) / FPS + 0.5)
+    b = say("w2", max(a + 0.25, first_end - 1.2))
+    strike2_t = max(first_end + 0.6, b - 1.0)
+    t1 = max(b + 0.5, strike2_t + (c["end2"] - c["strike2"]) / FPS + 0.5)
     lo = max(0, c["strike"] - int((strike_t - t0) * FPS))
     video(
         t0,
@@ -827,8 +1098,8 @@ def edit_step(work):
     video(first_end, t1, "run", strike2_t, c["strike2"], lo2, c["end2"] + 5, cut="soft")
     clip_sound("run", strike2_t, c["strike2"], lo2, min(c["n"] - 1, c["end2"] + 20))
     diag(t0, DOCK, (0, -0.8), "EMBAIXO", alpha=0.0)
-    diag(t0 + 0.3, DOCK, (0, -0.8), "EMBAIXO", alpha=1.0)
-    diag(first_end + 0.2, DOCK, (0, -0.8), "EMBAIXO", alpha=1.0)
+    diag(t0 + 0.3, DOCK, (0, -0.8), "EMBAIXO")
+    diag(first_end + 0.2, DOCK, (0, -0.8), "EMBAIXO")
     diag(first_end + 0.45, DOCK, (0, -0.8), "EMBAIXO", alpha=0.0)
     cue = ball_at("run", c["end"] + 5)
     next_ball = ball_at("run", c["end"] + 5, "2")
@@ -846,18 +1117,18 @@ def edit_step(work):
 
     # In the game: its own screen in a frame, closing in on what the
     # pointer does (x, y and width of what is seen, by the clip's frame).
+    # The Efeito button is pressed as the narration names it.
     t0 = t
     a = say("c1", t0 + 0.3)
-    b = say("c2", a + 0.15)
 
     def K(frame):
         """A frame of the game to a frame of the clip."""
         return frame - UI_FROM
 
     ia = K(F_OPEN)
-    ta = a - 0.55  # the button pressed as the narration names it
-    last = K(F_STROKE) + 95
-    ui_end = max(b + 0.45, ta + (last - ia) / FPS)
+    ta = line("c1", 2) + 0.05
+    last = K(F_STROKE) + 66
+    ui_end = max(a + 0.4, ta + (last - ia) / FPS)
     TL["video"].append(
         {
             "t0": round(t0, 3),
@@ -879,14 +1150,15 @@ def edit_step(work):
             ],
         }
     )
+    first = max(0, ia - int((ta - t0) * FPS))
     SOUND.append(
         {
-            "t": round(ta - ia / FPS, 3),
+            "t": round(ta + (first - ia) / FPS, 3),
             "file": "clips/ui.wav",
             "gain": 1.0,
             "kind": "game",
-            "start": 0.0,
-            "dur": round(last / FPS, 3),
+            "start": round(first / FPS, 3),
+            "dur": round((last - first) / FPS, 3),
         }
     )
 
@@ -908,7 +1180,7 @@ def edit_step(work):
         {"t0": t0 + 0.05, "t1": ui_end - 0.05, "kicker": "NO JOGO", "text": "Funciona igual"}
     )
     steps = [
-        ("1", "Abra o Efeito", F_OPEN - 6),
+        ("1", "Toque em Efeito", F_OPEN - 6),
         ("2", "Escolha o ponto", F_DRAG - 4),
         ("3", "Dê a tacada", F_POWER - 4),
     ]
@@ -921,12 +1193,14 @@ def edit_step(work):
     TL["progress"].append({"t": t0, "i": 5})
     t = ui_end
 
-    # The drills, then where to get the game.
+    # The drills, then where to get the game (as "grátis" is said) and the
+    # question that asks for a comment.
     t0 = t
-    e = say("c3", t0 + 0.25)
-    drills_end = t0 + 0.25 + U["c3"]["dur"] * 0.62
-    TL["cards"].append({"t0": round(t0, 3), "t1": round(drills_end, 3), "kind": "drills"})
-    TL["cards"].append({"t0": round(drills_end, 3), "t1": round(e + 2.2, 3), "kind": "end"})
+    e = say("c2", t0 + 0.3)
+    free = line("c2", 2) - 0.1
+    e = say("c3", e + 0.35)
+    TL["cards"].append({"t0": round(t0, 3), "t1": round(free, 3), "kind": "drills"})
+    TL["cards"].append({"t0": round(free, 3), "t1": round(e + 2.2, 3), "kind": "end"})
     TL["dur"] = round(e + 2.2, 3)
 
     # A whoosh on each cut, a tick on each stamp, a pop on each label.
@@ -936,6 +1210,7 @@ def edit_step(work):
     for cut in sorted(cuts):
         SOUND.append({"t": round(cut - 0.12, 3), "kind": "whoosh"})
     for stamp in TL["stamps"]:
+        stamp["t0"], stamp["t1"] = round(stamp["t0"], 3), round(stamp["t1"], 3)
         SOUND.append({"t": stamp["t0"], "kind": "tick"})
     for lab in TL["labels"]:
         SOUND.append({"t": lab["t0"], "kind": "pop"})
@@ -949,7 +1224,8 @@ def edit_step(work):
         + json.dumps(data)
         + ";\n"
     )
-    (work / "sound.json").write_text(json.dumps({"dur": TL["dur"], "events": SOUND}, indent=1))
+    plan = {"dur": TL["dur"], "cover": round(cover, 3), "events": SOUND}
+    (work / "sound.json").write_text(json.dumps(plan, indent=1))
     return TL["dur"]
 
 
@@ -1249,8 +1525,9 @@ def cut_step(work, out):
     subprocess.run(cmd, check=True)
     # The cover: the hook with its three endings named, without the caption.
     cover = out / f"{NAME}-capa.jpg"
+    at = json.loads((work / "sound.json").read_text())["cover"]
     subprocess.run(
-        ["node", str(HERE / "frames.js"), str(work), "still", str(cover), "5.5"], check=True
+        ["node", str(HERE / "frames.js"), str(work), "still", str(cover), str(at)], check=True
     )
     print(dest, flush=True)
     print(cover, flush=True)
@@ -1262,6 +1539,7 @@ def main():
     p.add_argument("--game", default=str(target_dir() / "snook-legend"))
     p.add_argument("--only", default="", help="some of the steps: " + ",".join(STEPS))
     p.add_argument("--jobs", type=int, default=3, help="browsers drawing the frames at once")
+    p.add_argument("--voice", type=int, default=SPEAKER, help="the narrator: 0-4 women, 5-9 men")
     a = p.parse_args()
     steps = [s for s in a.only.split(",") if s] or STEPS
     for s in steps:
@@ -1273,7 +1551,7 @@ def main():
     if "clips" in steps:
         clips_step(work, a.game)
     if "voice" in steps:
-        voice_step(work)
+        voice_step(work, a.voice)
     if "edit" in steps:
         print("edit:", edit_step(work), "s", flush=True)
     if "frames" in steps:

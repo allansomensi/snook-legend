@@ -853,6 +853,73 @@ Android is in closed testing: snooklegend.app/android
 #indiegame #pool #billiards
 ```
 
+## Vídeo-aula: efeitos na bola branca
+
+Feito em 18/12/2026 com `tools/lesson.py` (52 s, vertical, narrado e
+legendado em português): a puxada, a seguida, a bola parada e o efeito
+lateral, e onde fazer isso no jogo. O vídeo já traz as legendas e a cartela
+final; a capa sai junto, do mesmo script.
+
+**Instagram e Facebook**
+
+```text
+A mesma tacada, três finais diferentes. Só mudou o ponto em que o taco toca a bola branca 🎱
+
+Embaixo: ela volta. É a puxada.
+Em cima: ela segue atrás da bola. É a seguida.
+Logo abaixo do centro, com firmeza: ela para onde bateu.
+De lado: o efeito aparece quando ela toca na tabela.
+
+É assim que se deixa a branca pronta para a próxima bola. Dá para testar agora: no Snook Legend, abra o Efeito, escolha o ponto e dê a tacada. Tem um treino para cada um.
+
+Qual efeito você mais usa? Conta nos comentários.
+
+Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+
+#sinuca #sinuquinha #bilhar #efeito #jogodesinuca
+```
+
+**TikTok**
+
+```text
+A mesma tacada, três finais diferentes: só muda onde o taco toca a bola branca. Qual efeito você mais usa? 🎱
+
+Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+
+#sinuca #sinuquinha #bilhar #efeito #jogodesinuca
+```
+
+**YouTube**: título `Efeito na bola branca: puxada, seguida e bola parada em 50 segundos`
+
+```text
+Onde o taco toca a bola branca decide o que ela faz depois da batida. Embaixo, ela volta (puxada). Em cima, ela segue (seguida). Logo abaixo do centro, com firmeza, ela para. De lado, o efeito aparece na tabela.
+
+Todas as tacadas do vídeo foram gravadas no próprio jogo, e cada efeito tem um treino para praticar.
+
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+
+#sinuca #bilhar #sinuquinha
+```
+
+**Threads**
+
+```text
+A mesma tacada, três finais diferentes. Só muda o ponto em que o taco toca a bola branca: embaixo ela volta, em cima ela segue, logo abaixo do centro ela para.
+
+Qual efeito você mais usa?
+```
+
+**Bluesky e X** (as contas são em inglês e o vídeo é narrado em português: só
+se for postar mesmo assim)
+
+```text
+One stroke, three endings: all that changes is where the tip meets the cue ball. Low, it draws back. High, it follows. Just under centre, it stops dead. (Narrated in Portuguese.)
+
+Free on Windows, macOS and Linux: snooklegend.app
+
+#indiegame #pool #billiards
+```
+
 ## Lembretes da copa: sábados, 05/12 e 12/12
 
 **Stories do Instagram e do Facebook**, de manhã, sobre uma imagem da mesa

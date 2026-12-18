@@ -167,3 +167,14 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 - O único comentário no TikTok diz "nome". O dono decidiu não responder: o
   nome do jogo aparece várias vezes no trailer, é o nome da conta e está na
   legenda e no comentário fixado.
+
+### 2026-12-18
+
+- Vídeo-aula "efeitos na bola branca" pronto, ainda não publicado: 52 s,
+  vertical (1080×1920), narrado e legendado em português, com a puxada, a
+  seguida, a bola parada e o efeito lateral, cada tacada gravada no próprio
+  jogo, e no fim como fazer no jogo e os treinos. Feito por
+  `tools/lesson.py`, sem ninguém jogar nem gravar voz: a narração é uma voz
+  sintética (Kokoro, voz `pm_alex`). Os textos de cada rede estão em
+  [MARKETING-POSTS.md](MARKETING-POSTS.md), "Vídeo-aula: efeitos na bola
+  branca".

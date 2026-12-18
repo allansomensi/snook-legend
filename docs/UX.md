@@ -226,27 +226,28 @@ the page by language. The cut and its crossfades are a list at the
 top of the script, timed for its default seed: another seed plays another
 game and needs other cut points.
 
-## A narrated lesson
+## A captioned lesson
 
 `tools/lesson.py` makes a lesson for the social networks, in Brazilian
-Portuguese, vertical (1080×1920, 60 fps, about 75 s), narrated and
-captioned: what the cue ball does when the tip strikes it low, high, just
-under the centre and to one side, and why. Each of the first three is
-drawn from the side, slowed down (the cue, the ball turning on its way,
-what the turning does after the contact), and then played by the game
-itself; then the same stroke made in the game's interface, the drills,
-and where to get the game.
+Portuguese, vertical (1080×1920, 60 fps, about 80 s), with captions and
+music and no narration: what the cue ball does when the tip strikes it
+low, high, just under the centre and to one side, and why. Each of the
+first three is drawn from the side, slowed down (the cue, the ball turning
+on its way, what the turning does after the contact), and then played by
+the game itself; then the same stroke made in the game's interface, the
+drills, and where to get the game.
 
 ```sh
 cargo build -p snook-legend
-pip install sherpa-onnx soundfile numpy pillow
+apt-get install fluidsynth fluid-soundfont-gm
+pip install mido soundfile numpy pillow
 python3 tools/lesson.py --out /tmp/lesson
 ```
 
 It writes `snook-legend-efeitos-bola-branca.mp4` and its cover
 (`-capa.jpg`), in steps whose pieces stay in `<out>/work` (`--only
-clips,voice,edit,frames,sound,cut` runs some of them; a piece is made
-again when it is missing):
+clips,edit,frames,sound,cut` runs some of them; a piece is made again when
+it is missing):
 
 - **clips**: each stroke is a position and a stroke given to the
   development build. `SNOOK_LEGEND_DEMO_POS="0:x,y;1:x,y"` puts only those
@@ -259,16 +260,11 @@ again when it is missing):
   the camera, `SNOOK_LEGEND_NO_LAMP` takes the lamp out of its way. The
   `shot_sim` example of the core crate plays a stroke without the picture,
   to find one before it is recorded.
-- **voice**: Supertonic 3 run by `sherpa-onnx` (its Portuguese is
-  Brazil's; `--voice 0`…`9` chooses the narrator, 5 by default), a sentence
-  at a time. No two takes are the same, so four are made of each sentence
-  and the one Whisper transcribes closest to the text is kept. Both models
-  are downloaded once, from sherpa-onnx's releases. (Kokoro's Portuguese
-  voices, tried first, sound European and flat to a Brazilian ear.)
-- **edit**: one list of what is seen and heard, timed by the narration (the
-  length of each sentence and the pauses heard at its commas and full
-  stops, which is when each line of the caption comes in) and by the frames
-  in which the balls are struck, meet and stop.
+- **edit**: one list of what is seen and heard. The captions set the pace:
+  a card of one or two lines stays as long as it takes to read (17 letters
+  a second, two beats at least), and everything comes in on the music's
+  grid, half a beat at 100 beats a minute: the cards, the cuts, the frames
+  in which the balls meet, the names of the strokes.
 - **frames**: `tools/lesson/page.html`, photographed frame by frame by
   Playwright's Chromium (`tools/lesson/frames.js`). The camera is the same
   in every take, so the cue ball of another take of the same stroke is cut
@@ -276,15 +272,25 @@ again when it is missing):
   one stroke are seen at once. The trails and the labels are drawn where
   the game said the balls were. The side view of each lesson is drawn by
   the page itself.
-- **sound**: the voice, the game's own sounds, a tick and a whoosh on the
-  cuts and a quiet bed of music made by the script, mixed by ffmpeg at
-  −14 LUFS, the music giving way under the voice.
+- **sound**: the music is written by the script for this edit (drums, bass,
+  electric piano, marimba and vibraphone, a bossa groove of four chords)
+  and played by FluidSynth with the FluidR3 General MIDI sound font (MIT
+  licence, so the music is the game's to post). It follows the lesson: the
+  groove from the first frame, held chords while the hook is seen again
+  slowed down, a roll and a cymbal into each lesson, a note for each label
+  that comes onto the screen, a flourish for each stroke's name, the home
+  chord under the last card. Over it, the game's own sounds and a whoosh
+  on the cuts; −14 LUFS.
 - **cut**: H.264, BT.709, AAC.
 
-Another lesson is another list of strokes, sentences and edit in the
-script. The sentences are whole and spoken as someone at the table would
-say them: cut in pieces, they are read like a list. A stroke at the exact centre does not stop the cue ball dead (it
+Another lesson is another list of strokes, captions and edit in the
+script. A stroke at the exact centre does not stop the cue ball dead (it
 rolls on a little): the stop is struck just under the centre, firmly.
+
+Two cuts with a synthetic narrator were turned down before this one (the
+voices of Kokoro and of Supertonic, the best of the open ones for
+Portuguese): neither passes for a person from Brazil. Unless a real voice
+is recorded, a lesson is captions, music and the game's sounds.
 
 ## Changes
 

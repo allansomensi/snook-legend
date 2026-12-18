@@ -855,9 +855,9 @@ Android is in closed testing: snooklegend.app/android
 
 ## Vídeo-aula: efeitos na bola branca
 
-Feito em 18/12/2026 com `tools/lesson.py` (75 s, vertical, narrado e
-legendado em português): a puxada, a seguida, a bola parada e o efeito
-lateral, o porquê de cada um, e onde fazer isso no jogo. O vídeo já traz as legendas e a cartela
+Feito em 18/12/2026 com `tools/lesson.py` (79 s, vertical, legendado em
+português, com música e sem narração): a puxada, a seguida, a bola parada e
+o efeito lateral, o porquê de cada um, e onde fazer isso no jogo. O vídeo já traz as legendas e a cartela
 final; a capa sai junto, do mesmo script.
 
 **Instagram e Facebook**
@@ -909,11 +909,11 @@ A mesma tacada, três finais diferentes. Só muda o ponto em que o taco toca a b
 Qual efeito você usa mais?
 ```
 
-**Bluesky e X** (as contas são em inglês e o vídeo é narrado em português: só
-se for postar mesmo assim)
+**Bluesky e X** (as contas são em inglês e as legendas do vídeo são em
+português: só se for postar mesmo assim)
 
 ```text
-One stroke, three endings: all that changes is where the tip meets the cue ball. Low, it draws back. High, it follows. Just under centre, it stops dead. (Narrated in Portuguese.)
+One stroke, three endings: all that changes is where the tip meets the cue ball. Low, it draws back. High, it follows. Just under centre, it stops dead. (Captions in Portuguese.)
 
 Free on Windows, macOS and Linux: snooklegend.app
 

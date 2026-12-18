@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""A narrated lesson for the social networks, in Portuguese, vertical
-(1080x1920, about 75 s): what the cue ball does when the tip strikes it low
-(the draw), high (the follow), just under the centre (the stop) and to one
-side, and why: each idea drawn from the side and slowed down, then the
-stroke played by the game itself, and where to try it in the game
-(docs/UX.md, "A narrated lesson").
+"""A lesson for the social networks, in Portuguese, vertical (1080x1920,
+about 80 s), with captions and music and no narration: what the cue ball
+does when the tip strikes it low (the draw), high (the follow), just under
+the centre (the stop) and to one side, and why: each idea drawn from the
+side and slowed down, then the stroke played by the game itself, and where
+to try it in the game (docs/UX.md, "A captioned lesson").
 
     cargo build -p snook-legend
-    pip install sherpa-onnx soundfile numpy pillow
+    apt-get install fluidsynth fluid-soundfont-gm
+    pip install mido soundfile numpy pillow
     python3 tools/lesson.py --out /tmp/lesson
 
 writes /tmp/lesson/snook-legend-efeitos-bola-branca.mp4 and its cover
@@ -22,19 +23,19 @@ of the steps):
   each ball is in each frame), offscreen under Xvfb and Mesa's software
   renderer: about ten frames a second. One more clip is the stroke made in
   the game's own interface, by a scripted pointer (SNOOK_LEGEND_INPUT).
-- voice: the narration, a sentence at a time (UNITS), spoken by Supertonic
-  (sherpa-onnx; its model and Whisper's, which checks each take, are
-  downloaded once to work/models). --voice chooses another narrator.
-- edit: what is on the screen and what is heard, second by second, timed
-  by the narration (each sentence's length and the pauses in it) and by
-  the frames in which the balls are struck, meet and stop
-  (work/timeline.js, work/sound.json).
+- edit: what is on the screen and what is heard, second by second
+  (work/timeline.js, work/sound.json). The captions (CAPTIONS) set the
+  pace: each card stays as long as it takes to read, and everything comes
+  in on the grid of the music, half a beat: the cards, the cuts, the
+  frames in which the balls meet.
 - frames: tools/lesson/page.html draws each frame (the side view of each
   idea; the game's frames, the cue balls of the other takes of the same
   stroke laid over them, the trails, the diagram, the captions, the
   cards), photographed by Playwright's Chromium (tools/lesson/frames.js).
-- sound: the voice, the game's own sounds, a tick or a whoosh on the cuts
-  and a quiet bed of music made here, mixed by ffmpeg at -14 LUFS.
+- sound: the music, written here for this edit (compose(): a bossa groove
+  that follows the lesson's parts and marks what comes onto the screen)
+  and played by FluidSynth with a General MIDI sound font (--soundfont);
+  over it the game's own sounds and a whoosh on the cuts; -14 LUFS.
 - cut: the frames and the sound in one H.264 file, and the cover.
 
 The same camera in every take is what lets three endings of one stroke be
@@ -105,119 +106,59 @@ EFEITO, DOT, DOT_TO = (129.5, 520), (134.7, 379.3), (134.7, 424)
 POWER, POWER_TO, STROKE = (634, 520), (770, 520), (949, 520)
 F_OPEN, F_DRAG, F_DRAG_END, F_POWER, F_POWER_END, F_STROKE = 125, 165, 206, 240, 275, 313
 
-# The narration: (name, what is said, the caption's lines; *…* in gold).
-# Whole sentences, as someone explaining it at the table would say them: a
-# sentence cut in pieces is spoken like a list.
-UNITS = [
-    (
-        "h1",
-        "Três tacadas iguais: mesma força, mesma direção.",
-        ["Três tacadas *iguais*:", "mesma força,", "mesma direção."],
-    ),
-    (
-        "h2",
-        "Numa, a branca para. Na outra, volta. Na terceira, segue em frente.",
-        ["Numa, a branca *para*.", "Na outra, *volta*.", "Na terceira,", "*segue em frente*."],
-    ),
-    (
-        "h3",
-        "Não é sorte: é o ponto em que o taco toca nela.",
-        ["Não é sorte:", "é *o ponto* em que", "o taco toca nela."],
-    ),
-    (
-        "d1",
-        "Bateu embaixo, a branca vai para a frente, mas girando para trás.",
-        ["Bateu *embaixo*,", "a branca vai", "para a frente,", "mas *girando para trás*."],
-    ),
+# The music's pace. What is seen comes in on its grid, half a beat: the
+# captions, the cuts, the balls meeting.
+BPM = 100
+BEAT = 60 / BPM
+GRID = BEAT / 2
+
+# The captions: (name, cards). A card is one or two lines ("|" between
+# them, *…* in gold) and stays as long as it takes to read (reading()).
+# Whole sentences, as someone explaining it at the table would say them.
+CAPTIONS = [
+    ("h1", ["Três tacadas *iguais*:", "mesma força,|mesma direção."]),
+    ("h2", ["Numa, a branca *para*.", "Na outra, *volta*.", "Na terceira,|*segue em frente*."]),
+    ("h3", ["Não é sorte:", "é *o ponto* em que|o taco toca nela."]),
+    ("d1", ["Bateu *embaixo*,", "ela vai para a frente,|mas *girando para trás*."]),
     (
         "d2",
-        "Quando ela acerta a outra bola, a força passa adiante,"
-        " e o giro que sobrou traz a branca de volta.",
         [
-            "Quando ela acerta",
-            "a outra bola,",
-            "a *força* passa adiante,",
-            "e o *giro* que sobrou",
-            "traz a branca *de volta*.",
+            "Na batida,|a *força* passa adiante,",
+            "e o *giro* que sobrou|traz a branca *de volta*.",
         ],
     ),
-    ("d3", "Essa é a puxada.", ["Essa é a *puxada*."]),
+    ("d3", ["Essa é a *puxada*."]),
     (
         "f1",
-        "Bateu em cima, é o contrário: ela vai girando para a frente"
-        " e, depois da batida, continua andando atrás da bola.",
         [
-            "Bateu *em cima*,",
-            "é o contrário:",
-            "ela vai *girando*",
-            "*para a frente* e,",
-            "depois da batida,",
-            "continua andando",
-            "*atrás da bola*.",
+            "Bateu *em cima*,|é o contrário:",
+            "ela vai *girando|para a frente*",
+            "e, depois da batida,|continua *atrás da bola*.",
         ],
     ),
-    ("f3", "Essa é a seguida.", ["Essa é a *seguida*."]),
-    (
-        "s1",
-        "E para ela parar no lugar? Um pouco abaixo do centro, com firmeza.",
-        ["E para ela *parar*", "no lugar?", "Um pouco *abaixo*", "*do centro*,", "com firmeza."],
-    ),
-    (
-        "s2",
-        "Ela chega sem giro, entrega toda a força e fica ali, parada.",
-        ["Ela chega *sem giro*,", "entrega toda a força", "e fica ali, *parada*."],
-    ),
-    (
-        "e1",
-        "Já o efeito de lado aparece na tabela.",
-        ["Já o efeito *de lado*", "aparece *na tabela*."],
-    ),
-    (
-        "e2",
-        "Taco na direita, a branca abre para a direita.",
-        ["Taco na *direita*,", "a branca abre", "para a *direita*."],
-    ),
-    ("e3", "Na esquerda, para a esquerda.", ["Na *esquerda*,", "para a *esquerda*."]),
-    (
-        "w1",
-        "E para que serve tudo isso? Para deixar a branca onde você quer.",
-        ["E para que serve", "tudo isso?", "Para deixar a branca", "*onde você quer*."],
-    ),
-    (
-        "w2",
-        "Com a puxada, ela voltou e ficou pronta para a próxima bola.",
-        ["Com a *puxada*,", "ela voltou e ficou", "pronta para a", "*próxima bola*."],
-    ),
+    ("f3", ["Essa é a *seguida*."]),
+    ("s1", ["E para ela *parar*|no lugar?", "Um pouco *abaixo|do centro*, com firmeza."]),
+    ("s2", ["Ela chega *sem giro*,|entrega toda a força", "e fica ali, *parada*."]),
+    ("s3", ["Essa é a *bola parada*."]),
+    ("e1", ["Já o efeito *de lado*|aparece *na tabela*."]),
+    ("e2", ["Taco na *direita*,", "a branca abre|para a *direita*."]),
+    ("e3", ["Na *esquerda*,|para a *esquerda*."]),
+    ("w1", ["Para que serve?", "Para deixar a branca|*onde você quer*."]),
+    ("w2", ["Com a *puxada*,|ela voltou pronta", "para a *próxima bola*."]),
     (
         "c1",
-        "No Snook Legend funciona igual: toque em Efeito, escolha o ponto e dê a tacada.",
         [
-            "No *Snook Legend*",
-            "funciona igual:",
+            "No *Snook Legend*|funciona igual:",
             "toque em *Efeito*,",
             "escolha *o ponto*",
             "e dê a *tacada*.",
         ],
     ),
-    (
-        "c2",
-        "Tem um treino para cada efeito, e o jogo é grátis.",
-        ["Tem um *treino*", "para cada efeito,", "e o jogo é *grátis*."],
-    ),
-    ("c3", "Qual deles você usa mais?", ["Qual deles", "você *usa mais*?"]),
+    ("c2", ["Tem um *treino*|para cada efeito."]),
 ]
-# The voice: Supertonic 3 (its Portuguese is Brazil's), run by sherpa-onnx.
-# Its sixth voice is the lively man ("M1"); a little faster than it speaks
-# by itself. The generator starts from noise, so no two takes are the same,
-# and now and then one swallows a word: TAKES of each sentence are made,
-# and the one Whisper transcribes closest to the text is kept.
-MODELS = "https://github.com/k2-fsa/sherpa-onnx/releases/download/"
-SUPERTONIC = "tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
-WHISPER = "asr-models/sherpa-onnx-whisper-small"
-SPEAKER, SPEED, TAKES = 5, 1.12, 4
 
 CORAL, GOLD, SKY, CREAM = "#ff6f61", "#f2c14e", "#5cc8ff", "#f3e7cf"
-STEPS = ["clips", "voice", "edit", "frames", "sound", "cut"]
+STEPS = ["clips", "edit", "frames", "sound", "cut"]
 
 
 def target_dir():
@@ -390,93 +331,6 @@ def clips_step(work, game):
         drills_shot(work / "drills.jpg", game)
 
 
-# ───────────────────────── the voice ─────────────────────────
-
-
-def model(folder, path):
-    """A model from sherpa-onnx's releases, downloaded once."""
-    name = path.split("/")[-1]
-    if not (folder / name).exists():
-        print("voice: downloading", name, flush=True)
-        archive = folder / (name + ".tar.bz2")
-        url = MODELS + path + ".tar.bz2"
-        subprocess.run(["curl", "-L", "--fail", "-sS", "-o", str(archive), url], check=True)
-        subprocess.run(["tar", "xf", str(archive), "-C", str(folder)], check=True)
-        archive.unlink()
-    return folder / name
-
-
-def plain(text):
-    """Only the words, to compare what was heard with what was written."""
-    return " ".join(re.sub(r"[^\w\s]", " ", text.lower()).split())
-
-
-def voice_step(work, speaker):
-    out = work / "voice"
-    out.mkdir(exist_ok=True)
-    missing = [u for u in UNITS if not (out / f"{u[0]}.wav").exists()]
-    if not missing:
-        return
-    import difflib
-
-    import numpy as np
-    import sherpa_onnx
-    import soundfile as sf
-
-    models = work / "models"
-    models.mkdir(exist_ok=True)
-    d = model(models, SUPERTONIC)
-    tts = sherpa_onnx.OfflineTts(
-        sherpa_onnx.OfflineTtsConfig(
-            model=sherpa_onnx.OfflineTtsModelConfig(
-                supertonic=sherpa_onnx.OfflineTtsSupertonicModelConfig(
-                    duration_predictor=str(d / "duration_predictor.int8.onnx"),
-                    text_encoder=str(d / "text_encoder.int8.onnx"),
-                    vector_estimator=str(d / "vector_estimator.int8.onnx"),
-                    vocoder=str(d / "vocoder.int8.onnx"),
-                    tts_json=str(d / "tts.json"),
-                    unicode_indexer=str(d / "unicode_indexer.bin"),
-                    voice_style=str(d / "voice.bin"),
-                ),
-                num_threads=2,
-            )
-        )
-    )
-    d = model(models, WHISPER)
-    ears = sherpa_onnx.OfflineRecognizer.from_whisper(
-        encoder=str(d / "small-encoder.int8.onnx"),
-        decoder=str(d / "small-decoder.int8.onnx"),
-        tokens=str(d / "small-tokens.txt"),
-        language="pt",
-        task="transcribe",
-        num_threads=2,
-    )
-    how = sherpa_onnx.GenerationConfig()
-    how.sid, how.speed, how.num_steps, how.extra = speaker, SPEED, 24, {"lang": "pt"}
-    for name, text, _ in missing:
-        best = None
-        for _ in range(TAKES):
-            audio = tts.generate(text, how)
-            samples, rate = np.array(audio.samples, dtype=np.float32), audio.sample_rate
-            stream = ears.create_stream()
-            stream.accept_waveform(rate, samples)
-            ears.decode_stream(stream)
-            heard = stream.result.text.strip()
-            score = difflib.SequenceMatcher(None, plain(text), plain(heard)).ratio()
-            if best is None or score > best[0]:
-                best = (score, heard, samples, rate)
-        score, heard, samples, rate = best
-        # Without the silence around it (20 ms kept on each side), and
-        # every sentence as loud as the others.
-        loud = np.where(np.abs(samples) > 0.004)[0]
-        pad = int(0.02 * rate)
-        samples = samples[max(0, loud[0] - pad) : min(len(samples), loud[-1] + pad)]
-        level = np.sqrt(np.mean(samples[np.abs(samples) > 0.02] ** 2))
-        samples = np.clip(samples * (0.11 / level), -0.98, 0.98)
-        sf.write(out / f"{name}.wav", samples, rate)
-        print(f"voice: {name} {len(samples) / rate:.2f} s, heard {score:.2f}: {heard}", flush=True)
-
-
 # ───────────────────────── the edit ─────────────────────────
 
 
@@ -501,31 +355,21 @@ def camera():
     return project
 
 
-def pauses(path):
-    """The silences of a sentence, (start, end) in seconds: where its
-    commas and full stops are heard."""
-    import numpy as np
-    import soundfile as sf
+def reading(card):
+    """How long a card of the captions stays, in half beats: a reader's
+    pace (17 letters a second, and a moment to find it), two beats at
+    least."""
+    letters = len(card.replace("*", ""))
+    return max(4, round((letters / 17 + 0.2) / GRID))
 
-    a, rate = sf.read(path, dtype="float32")
-    hop = rate // 100
-    k = len(a) // hop
-    level = np.sqrt((a[: k * hop].reshape(k, hop) ** 2).mean(axis=1))
-    found, start = [], None
-    for i, quiet in enumerate(list(level < 0.012) + [False]):
-        if quiet and start is None:
-            start = i
-        elif not quiet and start is not None:
-            if i - start >= 10:
-                found.append((start / 100, i / 100))
-            start = None
-    return found
+
+def snap(t, step=GRID):
+    """t on the music's grid, never earlier."""
+    return math.ceil(t / step - 1e-6) * step
 
 
 def edit_step(work):
     """work/timeline.js (the picture) and work/sound.json (the sound)."""
-    import soundfile as sf
-
     project = camera()
 
     def screen(ball):
@@ -576,28 +420,14 @@ def edit_step(work):
         C[n]["contact"] = xs.index(max(xs))
     C["run"]["strike2"], C["run"]["end2"] = C["run"]["runs"][1]
 
-    # The sentences: how long each is, and when each line of its caption
-    # begins, by the line's share of the letters and, after a comma or a
-    # full stop, by the pause heard there (the longest within 0.45 s).
+    # The captions: when each card of each sentence begins, from the
+    # sentence's own beginning.
     U = {}
-    for name, _, caption in UNITS:
-        path = work / "voice" / f"{name}.wav"
-        info = sf.info(str(path))
-        dur = info.frames / info.samplerate
-        weights = [max(len(re.sub(r"[^\wÀ-ÿ]", "", c)), 3) for c in caption]
-        quiet = pauses(path)
-        starts, stops, at = [0.0], [], 0.0
-        for i, words in enumerate(caption[:-1]):
-            stop = begin = at + (dur - at) * weights[i] / sum(weights[i:])
-            if words.rstrip("*")[-1] in ",.:;?!":
-                near = [p for p in quiet if p[0] > at and abs((p[0] + p[1]) / 2 - begin) <= 0.45]
-                if near:
-                    stop, begin = max(near, key=lambda p: p[1] - p[0])
-                    begin -= 0.06
-            starts.append(begin)
-            stops.append(stop)
-            at = begin
-        U[name] = {"cap": caption, "dur": round(dur, 3), "starts": starts, "stops": stops + [dur]}
+    for name, cards in CAPTIONS:
+        starts = [0.0]
+        for card in cards:
+            starts.append(starts[-1] + reading(card) * GRID)
+        U[name] = {"cards": cards, "starts": starts}
 
     TL = {
         "fps": FPS,
@@ -616,25 +446,29 @@ def edit_step(work):
         "cards": [],
     }
     SOUND = []
+    # What the music is told: where each part of the lesson begins (and
+    # what part it is), the moments to mark with a note, with a flourish.
+    PARTS, NOTES, FLOURISHES = [], [], []
+
+    def part(t, kind):
+        PARTS.append({"t": round(t, 3), "kind": kind})
 
     def say(unit, t):
-        """A sentence from t on, its caption a line at a time; when it ends."""
+        """A sentence from t on, a card at a time; when it ends."""
         u = U[unit]
         u["t"] = t
-        SOUND.append({"t": round(t, 3), "file": f"voice/{unit}.wav", "gain": 1.0, "kind": "vo"})
-        edges = u["starts"] + [u["dur"]]
-        for c, a, b in zip(u["cap"], edges, edges[1:]):
-            html = re.sub(r"\*(.+?)\*", r"<b>\1</b>", c)
+        for card, a, b in zip(u["cards"], u["starts"], u["starts"][1:]):
+            html = re.sub(r"\*(.+?)\*", r"<b>\1</b>", card, flags=re.S).replace("|", "<br>")
             TL["caps"].append({"t0": round(t + a, 3), "t1": round(t + b, 3), "html": html})
-        return t + u["dur"]
+        return t + u["starts"][-1]
 
     def line(unit, i):
-        """When line i of a sentence's caption begins to be said."""
+        """When card i of a sentence comes in."""
         return U[unit]["t"] + U[unit]["starts"][i]
 
     def said(unit, i):
-        """When line i of a sentence's caption has been said."""
-        return U[unit]["t"] + U[unit]["stops"][i]
+        """When card i of a sentence goes."""
+        return U[unit]["t"] + U[unit]["starts"][i + 1]
 
     def clip_sound(name, t_anchor, i_anchor, lo, hi, gain=1.0):
         """The game's own sounds for frames lo..hi of a clip."""
@@ -665,10 +499,12 @@ def edit_step(work):
         v.update(more)
         TL["video"].append(v)
 
-    def label(t0, t1, x, y, text, color, **more):
+    def label(t0, t1, x, y, text, color, note=True, **more):
         d = {"t0": round(t0, 3), "t1": round(t1, 3), "x": x, "y": y, "text": text, "color": color}
         d.update(more)
         TL["labels"].append(d)
+        if note:
+            NOTES.append(round(t0, 3))
 
     # The diagram of the cue ball seen from the cue: large in the middle
     # while the spot is named, small in the corner (centre x, y, diameter).
@@ -698,10 +534,12 @@ def edit_step(work):
     # The hook: the stop, with the cue balls of the draw and of the follow
     # laid over it from the contact on, all three ending on the screen. At
     # once as it is played; then again at half the speed, each ending named
-    # as the narration names it.
+    # as its caption comes.
     base, g1, g2 = C["stop"], C["draw"], C["follow"]
 
-    def endings(t0, t1, strike_t, rate):
+    def endings(t0, t1, contact_t, rate):
+        """The three endings from t0 to t1, the balls meeting at contact_t;
+        when the cue ball is struck."""
         ghosts, trails = [], []
         for name, color in (("draw", CORAL), ("follow", SKY)):
             g = C[name]
@@ -718,6 +556,7 @@ def edit_step(work):
             trails.append(
                 {"clip": name, "d": d, "from": g["contact"], "color": color, "max": g["end"] + 4}
             )
+        strike_t = contact_t - (base["contact"] - base["strike"]) / FPS / rate
         lo = max(0, base["strike"] - int((strike_t - t0) * FPS * rate))
         video(
             t0,
@@ -739,21 +578,20 @@ def edit_step(work):
             + 4,
             freeze_base=base["end"] + 4,
         )
-        return lo
+        return strike_t, lo
 
-    e1 = say("h1", 0.30)
-    e2 = say("h2", e1 + 0.30)
-    e3 = say("h3", e2 + 0.28)
-    hook_end = e3 + 0.45
-    again = U["h2"]["t"] - 0.2
-    lo = endings(0, again, 0.40, 1.0)
-    clip_sound("stop", 0.40, base["strike"], lo, base["end"] + 30, 1.0)
+    part(0, "intro")
+    again = say("h1", GRID)
+    strike_t, lo = endings(0, again, BEAT, 1.0)
+    clip_sound("stop", strike_t, base["strike"], lo, base["end"] + 30, 1.0)
     TL["titles"].append({"t0": 0, "t1": again, "l1": "MESMA TACADA.", "l2": "3 FINAIS."})
-    # (The contact as "para" is said.)
+    part(again, "replay")
+    e2 = say("h2", again + GRID)
     SLOW = 0.5
-    contact_t = said("h2", 0) - 0.3
-    strike_t = contact_t - (base["contact"] - base["strike"]) / FPS / SLOW
-    endings(again, hook_end, strike_t, SLOW)
+    contact_t = snap(line("h2", 0) + 0.8, BEAT)
+    e3 = say("h3", e2 + GRID)
+    hook_end = snap(e3, 2 * BEAT)
+    strike_t, _ = endings(again, hook_end, contact_t, SLOW)
     clip_sound("stop", strike_t, base["strike"], base["strike"] - 1, base["strike"] + 6, 0.8)
     clip_sound("stop", contact_t, base["contact"], base["contact"] - 1, base["contact"] + 20, 0.9)
     label(
@@ -763,12 +601,13 @@ def edit_step(work):
         330,
         "DE NOVO, EM CÂMERA LENTA",
         CREAM,
+        note=False,
         align="center",
     )
     for when, clip, text, color in (
-        (contact_t + 0.15, "stop", "PARA", GOLD),
-        (said("h2", 1) - 0.4, "draw", "VOLTA", CORAL),
-        (line("h2", 3), "follow", "SEGUE", SKY),
+        (contact_t + GRID, "stop", "PARA", GOLD),
+        (snap(line("h2", 1) + 0.5, BEAT), "draw", "VOLTA", CORAL),
+        (snap(line("h2", 2) + 0.5, BEAT), "follow", "SEGUE", SKY),
     ):
         p = ball_at(clip, C[clip]["end"] + 4)
         label(
@@ -782,9 +621,11 @@ def edit_step(work):
             follow={"clip": clip, "d": C[clip]["contact"] - base["contact"], "dx": 46, "dy": -4},
         )
     h3 = U["h3"]["t"]
+    part(h3, "build")
     TL["titles"].append(
         {"t0": h3 - 0.05, "t1": hook_end - 0.1, "l1": "SÓ MUDA", "l2": "ONDE O TACO TOCA."}
     )
+    spots = line("h3", 1) + GRID
     TL["hookdiag"] = {
         "t0": round(h3 + 0.1, 3),
         "t1": round(hook_end - 0.05, 3),
@@ -792,13 +633,12 @@ def edit_step(work):
         "cy": 612,
         "d": 296,
         "dots": [
-            {"dx": 0, "dy": 0.8, "color": SKY, "t": round(line("h3", 1), 3)},
-            {"dx": 0, "dy": -0.18, "color": GOLD, "t": round(line("h3", 1) + 0.3, 3)},
-            {"dx": 0, "dy": -0.8, "color": CORAL, "t": round(line("h3", 1) + 0.6, 3)},
+            {"dx": 0, "dy": 0.8, "color": SKY, "t": round(spots, 3)},
+            {"dx": 0, "dy": -0.18, "color": GOLD, "t": round(spots + GRID, 3)},
+            {"dx": 0, "dy": -0.8, "color": CORAL, "t": round(spots + 2 * GRID, 3)},
         ],
     }
-    for dot in TL["hookdiag"]["dots"]:
-        SOUND.append({"t": dot["t"], "kind": "pop"})
+    NOTES.extend(dot["t"] for dot in TL["hookdiag"]["dots"])
     TL["progress"].append({"t": 0, "i": -1})
     # (The cover is the end of the hook: the three endings named, and the
     # three spots.)
@@ -806,7 +646,7 @@ def edit_step(work):
     t = hook_end
 
     # The three lessons on that one line. Each is the idea first, drawn from
-    # the side and slowed down as the narration explains it (where the tip
+    # the side and slowed down as the captions explain it (where the tip
     # touches, how the ball turns on its way, what the turning does after
     # the contact), and then the stroke itself, with its name.
     lessons = [
@@ -845,7 +685,7 @@ def edit_step(work):
         {
             "clip": "stop",
             "say": ["s1", "s2"],
-            "name": None,
+            "name": "s3",
             "dot": (0, -0.18),
             "where": "LOGO ABAIXO|DO CENTRO",
             "stamp": "BOLA PARADA",
@@ -864,35 +704,34 @@ def edit_step(work):
         clip, color = lesson["clip"], lesson["color"]
         c = C[clip]
         t0 = t
+        part(t0, "explain")
         TL["progress"].append({"t": t0, "i": i})
-        a = t0 + 0.45
+        a = t0 + GRID
         for unit in lesson["say"]:
-            a = say(unit, a) + 0.2
-        t1 = a + 0.1
-        # The drawing's moments, by the words that tell them. (The tip is
+            a = say(unit, a)
+        t1 = snap(a + GRID, BEAT)
+        # The drawing's moments, by the cards that tell them. (The tip is
         # drawn a little nearer the centre than it is struck: the same
         # place as the dot of the other diagram.)
-        first = lesson["say"][0]
-        e = {"aim": t0 + 0.2, "tip": lesson["dot"][1] * 0.78, "end": t1 - 0.4}
+        e = {"aim": t0 + 0.2, "tip": lesson["dot"][1] * 0.78, "end": a - GRID}
         if clip == "draw":
-            e["hit"] = said("d1", 0) - 0.15
-            e["spin"] = line("d1", 3) - 0.1
-            e["contact"] = said("d2", 1) - 0.1
-            e["after"] = line("d2", 4) - 0.2
+            e["hit"] = said("d1", 0) - GRID
+            e["spin"] = line("d1", 1) + BEAT
+            e["contact"] = line("d2", 0) + BEAT
+            e["after"] = line("d2", 1) + 2 * BEAT
         elif clip == "follow":
-            e["hit"] = said("f1", 0) - 0.15
-            e["spin"] = line("f1", 2) - 0.1
-            e["contact"] = line("f1", 4) + 0.15
-            e["after"] = e["contact"] + 0.35
+            e["hit"] = line("f1", 0) + 3 * GRID
+            e["spin"] = line("f1", 1)
+            e["contact"] = line("f1", 2) + BEAT
+            e["after"] = e["contact"] + GRID
         else:
-            e["aim"] = line("s1", 2) - 0.1
+            e["aim"] = line("s1", 1) - 0.1
             e["tip"] = -0.24
-            e["hit"] = line("s1", 4) + 0.25
+            e["hit"] = line("s1", 1) + 5 * GRID
             e["spin"] = e["hit"] + 0.2
-            e["contact"] = line("s2", 1) + 0.1
-            e["none"] = e["contact"] - 0.6
-            e["after"] = line("s2", 2) - 0.05
-        e["hit"] = max(e["hit"], U[first]["t"] + 0.55, t0 + 1.05)
+            e["contact"] = line("s2", 0) + 2 * BEAT
+            e["none"] = line("s2", 0)
+            e["after"] = line("s2", 1)
         TL["video"].append(
             {
                 "t0": round(t0, 3),
@@ -911,21 +750,16 @@ def edit_step(work):
         # (The game's own sounds for the cue and for the balls.)
         clip_sound(clip, e["hit"], c["strike"], c["strike"] - 1, c["strike"] + 6, 0.9)
         clip_sound(clip, e["contact"], c["contact"], c["contact"] - 1, c["contact"] + 18, 0.9)
-        for moment in ("spin", "none", "after"):
-            if lesson["tags"].get(moment):
-                SOUND.append({"t": round(e[moment], 3), "kind": "pop"})
+        NOTES.append(round(e["after"], 3))
 
-        # The stroke.
+        # The stroke: the balls meet on the beat, its name lands on the next.
         t0 = t1
-        strike_t = t0 + 0.3
-        contact_t = strike_t + (c["contact"] - c["strike"]) / FPS
-        if lesson["name"]:
-            named = say(lesson["name"], t0 + 0.3)
-            stamp_t = named - U[lesson["name"]]["dur"] * 0.55
-            t1 = max(named + 0.6, contact_t + (c["end"] - c["contact"]) / FPS * 0.72)
-        else:
-            stamp_t = contact_t + 0.45
-            t1 = contact_t + 1.9
+        part(t0, "stroke")
+        contact_t = t0 + BEAT
+        strike_t = contact_t - (c["contact"] - c["strike"]) / FPS
+        named = say(lesson["name"], t0 + GRID)
+        stamp_t = contact_t + BEAT
+        t1 = snap(max(named + GRID, contact_t + (c["end"] - c["contact"]) / FPS * 0.72), 2 * BEAT)
         lo = max(0, c["strike"] - int((strike_t - t0) * FPS))
         hi = c["end"] + 5
         video(
@@ -949,7 +783,16 @@ def edit_step(work):
         diag(t1, DOCK, dot, where, alpha=0.0)
         if clip == "stop":
             p = ball_at("stop", c["end"] + 4)
-            label(contact_t + 0.3, t1 - 0.05, p[0] + 50, p[1] - 2, "PAROU AQUI", GOLD, align="left")
+            label(
+                contact_t + GRID,
+                t1 - 0.05,
+                p[0] + 50,
+                p[1] - 2,
+                "PAROU AQUI",
+                GOLD,
+                note=False,
+                align="left",
+            )
         TL["stamps"].append(
             {
                 "t0": stamp_t,
@@ -960,18 +803,22 @@ def edit_step(work):
                 "y": 668,
             }
         )
+        FLOURISHES.append(round(stamp_t, 3))
         t = t1
 
     # To one side: the plain stroke, with the two cue balls struck off
-    # centre laid over it. They part at the far cushion.
+    # centre laid over it. They part at the far cushion, on a beat.
     t0 = t
+    part(t0, "side")
     TL["progress"].append({"t": t0, "i": 3})
     base, gr, gl = C["side_c"], C["side_r"], C["side_l"]
-    a = say("e1", t0 + 0.25)
-    strike_t = a + 0.22
-    b = say("e2", a + 0.24)
-    c3 = say("e3", b + 0.3)
-    t1 = c3 + 1.0
+    a = say("e1", t0 + GRID)
+    cushion_t = snap(a + 1.2, BEAT)
+    strike_t = cushion_t - (base["contact"] - base["strike"]) / FPS
+    b = say("e2", a)
+    c3 = say("e3", b)
+    stamp_t = snap(c3, BEAT)
+    t1 = stamp_t + 2 * BEAT
     lo = max(0, base["strike"] - int((strike_t - t0) * FPS))
     hold = (
         max(
@@ -1011,16 +858,16 @@ def edit_step(work):
     clip_sound(
         "side_r", strike_t, gr["strike"], gr["strike"] + 2, min(gr["n"] - 1, gr["end"] + 20), 0.6
     )
-    right_t, left_t = line("e2", 0) + 0.1, line("e3", 0) + 0.05
+    right_t, left_t = line("e2", 0) + GRID, line("e3", 0) + GRID
     diag(t0, BIG, (0, 0), "DE LADO", alpha=0.0)
     diag(t0 + 0.25, BIG, (0, 0), "DE LADO", dim=0.42)
     diag(t0 + 0.6, BIG, (0, 0), "DE LADO", dim=0.42)
     diag(t0 + 1.0, BIG, (0.6, 0), "DE LADO", dim=0.42)
-    diag(t0 + 1.3, BIG, (0.6, 0), "DE LADO", dim=0.42)
-    diag(t0 + 1.75, BIG, (-0.6, 0), "DE LADO", dim=0.42)
-    diag(a - 0.2, BIG, (-0.6, 0), "DE LADO", dim=0.42)
-    diag(a + 0.02, BIG, (0, 0), "DE LADO", dim=0.42)
-    diag(a + 0.4, DOCK, (0, 0), "DE LADO")
+    diag(t0 + 1.4, BIG, (0.6, 0), "DE LADO", dim=0.42)
+    diag(t0 + 1.85, BIG, (-0.6, 0), "DE LADO", dim=0.42)
+    diag(a - 0.5, BIG, (-0.6, 0), "DE LADO", dim=0.42)
+    diag(a - 0.15, BIG, (0, 0), "DE LADO", dim=0.42)
+    diag(a + 0.25, DOCK, (0, 0), "DE LADO")
     diag(right_t - 0.05, DOCK, (0, 0), "DE LADO")
     diag(right_t + 0.3, DOCK, (0.6, 0), "NA DIREITA")
     diag(left_t - 0.05, DOCK, (0.6, 0), "NA DIREITA")
@@ -1049,7 +896,7 @@ def edit_step(work):
         follow={"clip": "side_l", "d": gl["strike"] - base["strike"]},
     )
     label(
-        left_t + 0.9,
+        left_t + 2 * BEAT,
         t1,
         540,
         1000,
@@ -1060,7 +907,7 @@ def edit_step(work):
     )
     TL["stamps"].append(
         {
-            "t0": c3 + 0.12,
+            "t0": stamp_t,
             "t1": t1 - 0.05,
             "text": "EFEITO LATERAL",
             "color": GOLD,
@@ -1069,19 +916,22 @@ def edit_step(work):
             "center": True,
         }
     )
+    FLOURISHES.append(round(stamp_t, 3))
     t = t1
 
     # What it is for: the draw leaves the next ball easy, and it is potted
-    # as the narration ends.
+    # as the captions end.
     t0 = t
+    part(t0, "why")
     TL["progress"].append({"t": t0, "i": 4})
     c = C["run"]
-    a = say("w1", t0 + 0.25)
-    strike_t = said("w1", 1) - 0.35
+    a = say("w1", t0 + GRID)
+    contact_t = t0 + 2 * BEAT
+    strike_t = contact_t - (c["contact"] - c["strike"]) / FPS
     first_end = strike_t + (c["end"] - c["strike"]) / FPS + 0.12
-    b = say("w2", max(a + 0.25, first_end - 1.2))
-    strike2_t = max(first_end + 0.6, b - 1.0)
-    t1 = max(b + 0.5, strike2_t + (c["end2"] - c["strike2"]) / FPS + 0.5)
+    b = say("w2", snap(max(a, first_end - 1.2)))
+    strike2_t = snap(max(first_end + 0.6, b - 1.2), BEAT)
+    t1 = snap(max(b + GRID, strike2_t + (c["end2"] - c["strike2"]) / FPS + 0.5), 2 * BEAT)
     lo = max(0, c["strike"] - int((strike_t - t0) * FPS))
     video(
         t0,
@@ -1104,31 +954,33 @@ def edit_step(work):
     cue = ball_at("run", c["end"] + 5)
     next_ball = ball_at("run", c["end"] + 5, "2")
     pocket = screen((0.0, -0.60, BALL))
+    easy = snap(first_end - 0.3)
     TL["lines"].append(
         {
-            "t0": first_end - 0.25,
+            "t0": easy - 0.05,
             "t1": strike2_t + 0.1,
             "pts": [cue[:2], next_ball[:2], pocket[:2]],
             "color": GOLD,
         }
     )
-    label(first_end - 0.2, strike2_t + 0.25, 770, 915, "PRÓXIMA BOLA: FÁCIL", GOLD, align="right")
+    label(easy, strike2_t + 0.25, 770, 915, "PRÓXIMA BOLA: FÁCIL", GOLD, align="right")
     t = t1
 
     # In the game: its own screen in a frame, closing in on what the
     # pointer does (x, y and width of what is seen, by the clip's frame).
-    # The Efeito button is pressed as the narration names it.
+    # The Efeito button is pressed as its caption comes.
     t0 = t
-    a = say("c1", t0 + 0.3)
+    part(t0, "game")
+    a = say("c1", t0 + GRID)
 
     def K(frame):
         """A frame of the game to a frame of the clip."""
         return frame - UI_FROM
 
     ia = K(F_OPEN)
-    ta = line("c1", 2) + 0.05
+    ta = line("c1", 1) + 0.1
     last = K(F_STROKE) + 66
-    ui_end = max(a + 0.4, ta + (last - ia) / FPS)
+    ui_end = snap(max(a + GRID, ta + (last - ia) / FPS), 2 * BEAT)
     TL["video"].append(
         {
             "t0": round(t0, 3),
@@ -1188,22 +1040,20 @@ def edit_step(work):
         {"n": n, "text": text, "t": round(ta + (K(f) - ia) / FPS, 3), "t1": round(ui_end - 0.05, 3)}
         for n, text, f in steps
     ]
-    for step in TL["steps"]:
-        SOUND.append({"t": step["t"], "kind": "pop"})
     TL["progress"].append({"t": t0, "i": 5})
     t = ui_end
 
-    # The drills, then where to get the game (as "grátis" is said) and the
-    # question that asks for a comment.
+    # The drills, then where to get the game and the question that asks for
+    # a comment, on the music's last chord.
     t0 = t
-    e = say("c2", t0 + 0.3)
-    free = line("c2", 2) - 0.1
-    e = say("c3", e + 0.35)
+    part(t0, "drills")
+    free = snap(say("c2", t0 + GRID), 2 * BEAT)
+    part(free, "end")
     TL["cards"].append({"t0": round(t0, 3), "t1": round(free, 3), "kind": "drills"})
-    TL["cards"].append({"t0": round(free, 3), "t1": round(e + 2.2, 3), "kind": "end"})
-    TL["dur"] = round(e + 2.2, 3)
+    TL["cards"].append({"t0": round(free, 3), "t1": round(free + 8 * BEAT, 3), "kind": "end"})
+    TL["dur"] = round(free + 8 * BEAT, 3)
 
-    # A whoosh on each cut, a tick on each stamp, a pop on each label.
+    # A whoosh on each cut.
     cuts = {v["t0"] for v in TL["video"] if v["t0"] > 0.1 and v.get("cut") != "soft"} | {
         c["t0"] for c in TL["cards"]
     }
@@ -1211,9 +1061,6 @@ def edit_step(work):
         SOUND.append({"t": round(cut - 0.12, 3), "kind": "whoosh"})
     for stamp in TL["stamps"]:
         stamp["t0"], stamp["t1"] = round(stamp["t0"], 3), round(stamp["t1"], 3)
-        SOUND.append({"t": stamp["t0"], "kind": "tick"})
-    for lab in TL["labels"]:
-        SOUND.append({"t": lab["t0"], "kind": "pop"})
 
     data = {n: {"n": c["n"], "balls": c["balls"]} for n, c in C.items()}
     data["ui"] = {"n": UI_FRAMES, "balls": {}}
@@ -1224,7 +1071,12 @@ def edit_step(work):
         + json.dumps(data)
         + ";\n"
     )
-    plan = {"dur": TL["dur"], "cover": round(cover, 3), "events": SOUND}
+    plan = {
+        "dur": TL["dur"],
+        "cover": round(cover, 3),
+        "events": SOUND,
+        "music": {"parts": PARTS, "notes": sorted(NOTES), "flourishes": FLOURISHES},
+    }
     (work / "sound.json").write_text(json.dumps(plan, indent=1))
     return TL["dur"]
 
@@ -1253,36 +1105,238 @@ def frames_step(work, seconds, jobs):
 # ───────────────────────── the sound ─────────────────────────
 
 RATE = 48000
-# How loud the music is under the voice (it also ducks under each sentence).
-MUSIC = 0.16
+BAR, STEP = 4 * BEAT, BEAT / 4
+
+# The music: a bossa groove of four bars, a chord a bar (ii V I VI in C),
+# played by a General MIDI sound font. For each chord: the bass's root and
+# fifth, the electric piano's voicing (without the root), and three notes
+# of it, higher, for the marimba and for the vibraphone that marks what
+# comes onto the screen.
+CHORDS = [
+    (38, 45, (53, 57, 60, 64), (74, 77, 81)),  # Dm9
+    (43, 38, (53, 57, 59, 64), (74, 79, 83)),  # G13
+    (36, 43, (52, 55, 59, 62), (72, 76, 79)),  # Cmaj9
+    (33, 40, (55, 58, 61, 64), (73, 76, 81)),  # A7(b9)
+]
+# Who plays in each part of the lesson: the groove from the first frame,
+# held chords and long bass notes while the hook is seen again slowed
+# down, more of the band from one stroke to the next, less of it for the
+# game's own screen.
+BAND = {
+    "intro": "keys shaker rim hat bass kick",
+    "replay": "pad shaker rim long",
+    "build": "pad shaker hat long four",
+    "explain": "keys shaker rim hat bass kick",
+    "stroke": "keys shaker rim hat bass kick conga marimba",
+    "side": "keys shaker rim hat bass kick conga marimba",
+    "why": "keys shaker rim hat bass kick conga marimba",
+    "game": "keys shaker rim hat bass clave",
+    "drills": "keys shaker rim hat bass kick conga marimba",
+    "end": "",
+}
+# Each instrument: its channel, its General MIDI program, where between
+# left (0) and right (127), how much of the room's echo, and how loud in
+# the mix (each is played into a file of its own, work/music-<name>.wav).
+PLAYERS = {
+    "drums": (9, 0, 64, 24, 2.8),
+    "bass": (0, 33, 64, 0, 1.6),
+    "keys": (1, 4, 50, 52, 0.55),
+    "marimba": (2, 12, 82, 60, 1.3),
+    "vibes": (3, 11, 70, 80, 2.0),
+}
+# The drums' keys.
+KICK, RIM, SNARE, HAT, OPEN_HAT, CRASH, SPLASH, MARACAS, CLAVES = 36, 37, 38, 42, 46, 49, 55, 70, 75
+# By sixteenth of the bar: the bossa's bass drum, the congas (key, how
+# hard), the bass (root or fifth, how hard, how long in sixteenths), the
+# marimba (which of the chord's three notes, how hard).
+KICKS = {0: 104, 6: 84, 8: 96, 14: 80}
+CONGAS = {3: (62, 52), 6: (63, 70), 7: (63, 58), 11: (62, 50), 14: (64, 68)}
+BASS = {0: (0, 102, 5), 6: (1, 84, 2), 8: (1, 94, 5), 14: (0, 82, 2)}
+MARIMBA = {0: (0, 74), 3: (1, 66), 6: (2, 78), 8: (1, 62), 11: (0, 66), 14: (1, 70)}
 
 
-def sound_step(work):
-    """work/mix.wav: the voice, the game, the effects and the music."""
+def compose(plan):
+    """The music for the lesson's parts: {player: [(when, key, how hard,
+    how long)]}, in seconds."""
+    import random
+
+    rng = random.Random(7)
+    parts, last = plan["music"]["parts"], plan["dur"]
+    ending = next(p["t"] for p in parts if p["kind"] == "end")
+    notes = {name: [] for name in PLAYERS}
+
+    def play(who, t, key, hard, length=0.12, loose=True):
+        if loose:
+            t, hard = t + rng.uniform(-0.004, 0.004), hard + rng.randint(-5, 5)
+        notes[who].append((max(0.0, t), key, max(1, min(127, round(hard))), length))
+
+    def chord(t):
+        # (The last bar before the end is the dominant; the end, home.)
+        if t >= ending - 1e-6:
+            return CHORDS[2]
+        if t >= ending - BAR - 1e-6:
+            return CHORDS[1]
+        return CHORDS[int((t + 1e-6) // BAR) % 4]
+
+    def part(t):
+        return [p for p in parts if p["t"] <= t + 1e-6][-1]
+
+    lessons = 0
+    for k in range(round(ending / STEP)):
+        t, s, bar = k * STEP, k % 16, k // 16
+        now = part(t)
+        band = BAND[now["kind"]].split()
+        if now["kind"] == "explain":
+            # (The marimba joins from the second lesson on.)
+            lessons = sum(1 for p in parts if p["kind"] == "explain" and p["t"] <= t + 1e-6)
+            if lessons > 1:
+                band.append("marimba")
+        soft = now["kind"] in ("intro", "explain", "game")
+        root, fifth, voicing, tones = chord(t)
+        # (Held notes begin with the bar, and with the part.)
+        held = s == 0 or abs(t - now["t"]) < 1e-6
+        if "shaker" in band:
+            play("drums", t, MARACAS, (62, 36, 50, 36)[s % 4])
+        if "hat" in band and s % 2 == 0:
+            play("drums", t, HAT, 72 if s % 4 == 0 else 50)
+        if "rim" in band and s in (4, 12):
+            play("drums", t, RIM, 62 if now["kind"] == "intro" else 88)
+        if "kick" in band and s in KICKS:
+            play("drums", t, KICK, KICKS[s])
+        if "four" in band and s % 4 == 0:
+            # (Four to the bar, rising to the first lesson.)
+            after = [p["t"] for p in parts if p["t"] > now["t"]][0]
+            play("drums", t, KICK, 72 + 30 * (t - now["t"]) / (after - now["t"]))
+        if "conga" in band and s in CONGAS:
+            play("drums", t, *CONGAS[s])
+        if "clave" in band and s in ((0, 6, 12) if bar % 2 == 0 else (4, 10)):
+            play("drums", t, CLAVES, 74)
+        if "long" in band and held:
+            play("bass", t, root, 96, (14 - s) * STEP)
+        if "bass" in band and s in BASS:
+            which, hard, length = BASS[s]
+            play("bass", t, (root, fifth)[which], hard, length * STEP)
+        if "keys" in band and s in (0, 6, 12):
+            for j, key in enumerate(voicing):
+                hard = (80, 68, 72)[s // 6] - (8 if soft else 0)
+                play("keys", t + j * 0.009, key, hard, (5, 5, 3)[s // 6] * STEP)
+        if "pad" in band and held:
+            for key in voicing:
+                play("keys", t, key, 62, (15 - s) * STEP)
+        if "marimba" in band and s in MARIMBA:
+            which, hard = MARIMBA[s]
+            play("marimba", t, tones[which], hard - (14 if soft else 0), 0.3)
+
+    # The first frame: a bass drum and a high note with the chord.
+    play("drums", 0, KICK, 100, loose=False)
+    play("vibes", 0, CHORDS[0][3][2], 84, 1.2, loose=False)
+    # Into each lesson, into the side spin and into the end: a roll on the
+    # snare and a cymbal. The other parts open on an open hi-hat.
+    for i, p in enumerate(parts):
+        t = p["t"]
+        if p["kind"] in ("explain", "side", "end"):
+            long = p["kind"] == "end" or parts[i - 1]["kind"] == "build"
+            count = 8 if long else 4
+            for j in range(count):
+                play("drums", t - (count - j) * STEP, SNARE, 56 + 46 * (j + 1) / count)
+            play("drums", t, CRASH, 96 if long else 84)
+        elif t > 0 and p["kind"] != "build":
+            play("drums", t, OPEN_HAT, 84)
+    # A note of the chord for each thing that comes onto the screen, going
+    # up while they come one after the other.
+    run, before = 0, -9.0
+    for t in plan["music"]["notes"]:
+        run = run + 1 if t - before < 1.5 else 0
+        before = t
+        play("vibes", t, chord(t)[3][run % 3] + (12 if run >= 3 else 0), 90, 0.9, loose=False)
+    # A flourish for each name: three notes up to the beat, the piano's
+    # chord an octave higher, a small cymbal.
+    for t in plan["music"]["flourishes"]:
+        _, _, voicing, tones = chord(t)
+        for j, key in enumerate(tones):
+            play("vibes", t - (2 - j) * STEP, key, (78, 88, 106)[j], 1.4 if j == 2 else 0.2, False)
+        for key in voicing:
+            play("keys", t, key + 12, 98, 1.0, loose=False)
+        play("drums", t, SPLASH, 82, loose=False)
+    # The end: home, held, the vibraphone going up it, and the shaker dying
+    # out for a bar.
+    root, _, voicing, tones = CHORDS[2]
+    play("drums", ending, KICK, 108, loose=False)
+    play("bass", ending, root, 104, 3.4, loose=False)
+    for key in voicing:
+        play("keys", ending, key, 92, 3.4, loose=False)
+    for j, key in enumerate((72, 76, 79, 83, 86)):
+        play("vibes", ending + j * STEP, key, 82 + 5 * j, 3.0 if j == 4 else 0.4, loose=False)
+    for j in range(16):
+        play("drums", ending + j * STEP, MARACAS, (62, 36, 50, 36)[j % 4] * (1 - j / 18))
+    for j in (4, 12):
+        play("drums", ending + j * STEP, RIM, 70 - 2 * j)
+    return {who: [n for n in played if n[0] < last] for who, played in notes.items()}
+
+
+def music_step(work, plan, soundfont, samples):
+    """The music, as long as the lesson: each player's notes as
+    work/music-<name>.mid, played into a .wav by FluidSynth, and all of
+    them together."""
+    import mido
+    import numpy as np
+    import soundfile as sf
+
+    def ticks(t):
+        return round(t / BEAT * 480)
+
+    out = np.zeros((samples, 2), np.float32)
+    for who, played in compose(plan).items():
+        channel, program, pan, room, gain = PLAYERS[who]
+        track = mido.MidiTrack()
+        track.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(BPM), time=0))
+        track.append(mido.Message("program_change", channel=channel, program=program, time=0))
+        for control, value in ((7, 100), (10, pan), (91, room)):
+            track.append(
+                mido.Message("control_change", channel=channel, control=control, value=value)
+            )
+        events = []
+        for t, key, hard, length in played:
+            on = mido.Message("note_on", channel=channel, note=key, velocity=hard)
+            events.append((ticks(t), 1, on))
+            events.append(
+                (ticks(t + length), 0, mido.Message("note_off", channel=channel, note=key))
+            )
+        # (A last message after the end: the file runs until the notes have died.)
+        last = mido.Message("control_change", channel=channel, control=7, value=100)
+        events.append((ticks(plan["dur"] + 2.0), 0, last))
+        at = 0
+        for tick, _, message in sorted(events, key=lambda e: e[:2]):
+            track.append(message.copy(time=tick - at))
+            at = tick
+        song = mido.MidiFile(ticks_per_beat=480)
+        song.tracks.append(track)
+        song.save(work / f"music-{who}.mid")
+        wav = work / f"music-{who}.wav"
+        cmd = ["fluidsynth", "-ni", "-q", "-F", str(wav), "-r", str(RATE), "-g", "0.5"]
+        subprocess.run(cmd + [soundfont, str(work / f"music-{who}.mid")], check=True)
+        heard, _ = sf.read(wav, dtype="float32")
+        k = min(samples, len(heard))
+        out[:k] += heard[:k] * gain
+    return out
+
+
+def sound_step(work, soundfont):
+    """work/mix.wav: the music, the game's own sounds and a whoosh on the
+    cuts."""
     import numpy as np
     import soundfile as sf
 
     plan = json.loads((work / "sound.json").read_text())
-    n = int((plan["dur"] + 0.3) * RATE)
+    n = int(plan["dur"] * RATE)
     rng = np.random.default_rng(7)
     files = {}
 
     def load(path):
         if path not in files:
             tmp = work / "_48k.wav"
-            cmd = [
-                "ffmpeg",
-                "-y",
-                "-loglevel",
-                "error",
-                "-i",
-                str(work / path),
-                "-ar",
-                str(RATE),
-                "-ac",
-                "1",
-            ]
-            subprocess.run(cmd + [str(tmp)], check=True)
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / path)]
+            subprocess.run(cmd + ["-ar", str(RATE), "-ac", "1", str(tmp)], check=True)
             files[path], _ = sf.read(tmp, dtype="float32")
             tmp.unlink()
         return files[path]
@@ -1321,149 +1375,39 @@ def sound_step(work):
         y = lowpass(x, 5200) - lowpass(x, 700)
         return (y * np.sin(np.pi * np.clip(t / 0.34, 0, 1)) ** 2.2 * 0.5).astype(np.float32)
 
-    def tick():
-        t = np.arange(int(0.16 * RATE)) / RATE
-        y = (
-            np.sin(2 * np.pi * 880 * t) * np.exp(-t * 26) * 0.5
-            + np.sin(2 * np.pi * 1320 * t) * np.exp(-t * 34) * 0.3
-        )
-        y += np.sin(2 * np.pi * 110 * t) * np.exp(-t * 40) * 0.5
-        return fade(y.astype(np.float32), 0.002, 0.02)
-
-    def pop():
-        t = np.arange(int(0.09 * RATE)) / RATE
-        f = 520 + 380 * t / 0.09
-        y = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t * 38) * 0.45
-        return fade(y.astype(np.float32), 0.002, 0.01)
-
-    voice, game, effects = (np.zeros(n, np.float32) for _ in range(3))
-    made = {"whoosh": (whoosh(), 0.55), "tick": (tick(), 0.6), "pop": (pop(), 0.5)}
+    game, effects = np.zeros(n, np.float32), np.zeros(n, np.float32)
+    swell = whoosh()
     for e in plan["events"]:
-        if e["kind"] == "vo":
-            put(voice, fade(load(e["file"])), e["t"], e["gain"])
-        elif e["kind"] == "game":
+        if e["kind"] == "game":
             a = load(e["file"])
             first = int(e["start"] * RATE)
-            put(
-                game,
-                fade(a[max(0, first) : first + int(e["dur"] * RATE)], 0.01, 0.05),
-                e["t"],
-                e["gain"],
-            )
+            cut = fade(a[max(0, first) : first + int(e["dur"] * RATE)], 0.01, 0.05)
+            put(game, cut, e["t"], e["gain"])
         else:
-            put(effects, made[e["kind"]][0], e["t"], made[e["kind"]][1])
+            put(effects, swell, e["t"])
 
-    # The music: a pad, a soft bass and kick, sparse plucks (A minor, 96
-    # beats a minute: Am7, Fmaj7, Cmaj7, G, two bars each).
-    beat = 60 / 96.0
-    bar = 4 * beat
-    music = np.zeros(n + RATE, np.float32)
-
-    def hz(semitones):
-        return 220.0 * 2 ** (semitones / 12)
-
-    chords = [
-        ([-12, 0, 3, 7, 10], -24),
-        ([-16, -4, 0, 3, 8], -28),
-        ([-9, 3, 7, 10, 14], -21),
-        ([-14, -2, 2, 5, 10], -26),
-    ]
-
-    def note(f, t0, dur, amp, attack=0.01, release=0.3, shape="pad"):
-        i = int(t0 * RATE)
-        if i >= len(music):
-            return
-        k = min(int((dur + release) * RATE), len(music) - i)
-        t = np.arange(k) / RATE
-        w = 2 * np.pi * f * t
-        if shape == "pad":
-            y = (
-                np.sin(w)
-                + 0.35 * np.sin(2 * w + 0.3)
-                + 0.5 * np.sin(w * 1.004)
-                + 0.12 * np.sin(3 * w)
-            )
-            env = np.minimum(1, t / attack) * np.minimum(
-                1, np.maximum(0, (dur + release - t) / release)
-            )
-        elif shape == "pluck":
-            y = (
-                np.sin(w)
-                + 0.4 * np.sin(2 * w) * np.exp(-t * 9)
-                + 0.2 * np.sin(3 * w) * np.exp(-t * 14)
-            )
-            env = np.minimum(1, t / 0.004) * np.exp(-t * 5.5)
-        else:
-            y = np.sin(w) + 0.25 * np.sin(2 * w)
-            env = np.minimum(1, t / 0.012) * np.exp(-t * 3.2)
-        music[i : i + k] += (y * env * amp).astype(np.float32)
-
-    def kick(t0, amp):
-        k = int(0.22 * RATE)
-        t = np.arange(k) / RATE
-        f = 46 + 70 * np.exp(-t * 28)
-        y = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-t * 15)
-        i = int(t0 * RATE)
-        if i + k < len(music):
-            music[i : i + k] += (y * amp).astype(np.float32)
-
-    def hat(t0, amp):
-        k = int(0.05 * RATE)
-        t = np.arange(k) / RATE
-        y = np.diff(np.concatenate([[0], rng.standard_normal(k)])) * np.exp(-t * 90)
-        i = int(t0 * RATE)
-        if i + k < len(music):
-            music[i : i + k] += (y * amp).astype(np.float32)
-
-    arpeggio = [0, 2, 3, 2, 4, 2, 3, 1]
-    for b in range(int((plan["dur"] + 0.3) / bar) + 1):
-        notes, root = chords[(b // 2) % 4]
-        t0 = b * bar
-        if b % 2 == 0:
-            for s in notes[1:]:
-                note(hz(s), t0, 2 * bar - 0.3, 0.05, attack=0.5, release=0.9, shape="pad")
-        for q in (0, 1.5, 2.5):
-            note(hz(root), t0 + q * beat, beat, 0.2, shape="bass")
-        # (The beat comes in after the hook.)
-        for q in range(4):
-            if b >= 2 and q in (0, 2):
-                kick(t0 + q * beat, 0.3)
-            if b >= 2:
-                hat(t0 + (q + 0.5) * beat, 0.035)
-        for eighth in range(8):
-            if b >= 1 and (eighth + b) % 2 == 0:
-                s = notes[1:][arpeggio[eighth] % 4] + 12
-                note(hz(s), t0 + eighth * beat / 2, 0.3, 0.05, shape="pluck")
-    music = music[:n]
-    tail = int(2.2 * RATE)
-    music[-tail:] *= np.linspace(1, 0, tail) ** 1.5
-    music[: int(0.05 * RATE)] *= np.linspace(0, 1, int(0.05 * RATE))
-
-    stems = []
-    for name, track in (("voice", voice), ("game", game), ("effects", effects), ("music", music)):
-        peak = float(np.max(np.abs(track))) or 1.0
-        stems.append(work / f"stem-{name}.wav")
-        sf.write(stems[-1], track / max(1.0, peak * 1.02), RATE)
-    # The voice cleared and levelled; the music gives way under it.
-    graph = (
-        "[0:a]highpass=f=75,equalizer=f=220:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.1:g=3,treble=g=2.5:f=7500,"
-        "acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=4,volume=1.0,asplit=2[vo][key];"
-        "[1:a]volume=1.35[game];[2:a]volume=0.5[fx];"
-        f"[3:a]volume={MUSIC}[bed];[bed][key]sidechaincompress=threshold=0.03:ratio=3:attack=15:release=320[music];"
-        "[vo][game][fx][music]amix=inputs=4:normalize=0,aresample=48000,pan=stereo|c0=c0|c1=c0[out]"
-    )
-    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-    for stem in stems:
-        cmd += ["-i", str(stem)]
+    # The music at one level (its loud passages at -20 dB), the balls
+    # clearly over it, the whooshes under it; the last half second fades.
+    music = music_step(work, plan, soundfont, n)
+    loud = np.sqrt((music**2).mean(axis=1))
+    music *= 0.1 / np.sqrt((loud[loud > 0.01] ** 2).mean())
+    game *= 0.62 / (float(np.max(np.abs(game))) or 1.0)
+    mix = music + (game + effects * 0.16)[:, None]
+    tail = int(0.5 * RATE)
+    mix[-tail:] *= np.linspace(1, 0, tail)[:, None] ** 1.5
     premix = work / "premix.wav"
-    subprocess.run(cmd + ["-filter_complex", graph, "-map", "[out]", str(premix)], check=True)
+    sf.write(premix, mix / max(1.0, float(np.max(np.abs(mix))) * 1.02), RATE)
     # To -14 LUFS, what the networks play at, by the measured loudness.
-    cmd = ["ffmpeg", "-hide_banner", "-i", str(premix), "-af", "ebur128", "-f", "null", "-"]
+    glue = "highpass=f=30,acompressor=threshold=-16dB:ratio=2:attack=20:release=200:makeup=1"
+    pressed = work / "pressed.wav"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(premix), "-af", glue, str(pressed)]
+    subprocess.run(cmd, check=True)
+    cmd = ["ffmpeg", "-hide_banner", "-i", str(pressed), "-af", "ebur128", "-f", "null", "-"]
     said = subprocess.run(cmd, capture_output=True, text=True).stderr
     gain = -14.0 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", said)[-1])
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(premix), "-af"]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(pressed), "-af"]
     cmd += [
-        f"volume={gain}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled",
+        f"volume={gain}dB,alimiter=limit=0.8:attack=3:release=60:level=disabled",
         str(work / "mix.wav"),
     ]
     subprocess.run(cmd, check=True)
@@ -1539,7 +1483,7 @@ def main():
     p.add_argument("--game", default=str(target_dir() / "snook-legend"))
     p.add_argument("--only", default="", help="some of the steps: " + ",".join(STEPS))
     p.add_argument("--jobs", type=int, default=3, help="browsers drawing the frames at once")
-    p.add_argument("--voice", type=int, default=SPEAKER, help="the narrator: 0-4 women, 5-9 men")
+    p.add_argument("--soundfont", default="/usr/share/sounds/sf2/FluidR3_GM.sf2")
     a = p.parse_args()
     steps = [s for s in a.only.split(",") if s] or STEPS
     for s in steps:
@@ -1550,14 +1494,12 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     if "clips" in steps:
         clips_step(work, a.game)
-    if "voice" in steps:
-        voice_step(work, a.voice)
     if "edit" in steps:
         print("edit:", edit_step(work), "s", flush=True)
     if "frames" in steps:
         frames_step(work, json.loads((work / "sound.json").read_text())["dur"], a.jobs)
     if "sound" in steps:
-        sound_step(work)
+        sound_step(work, a.soundfont)
     if "cut" in steps:
         cut_step(work, out)
 

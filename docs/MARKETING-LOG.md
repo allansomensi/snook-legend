@@ -170,19 +170,22 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 
 ### 2026-12-18
 
-- Vídeo-aula "efeitos na bola branca" pronto, ainda não publicado: 75 s,
-  vertical (1080×1920), narrado e legendado em português, com a puxada, a
-  seguida, a bola parada e o efeito lateral. Cada um dos três primeiros é
-  explicado num desenho de lado, em câmera lenta (onde o taco toca, como a
-  bola gira no caminho e o que o giro faz depois da batida), e em seguida
-  mostrado numa tacada gravada no próprio jogo; no fim, como fazer no jogo e
-  os treinos. Feito por `tools/lesson.py`, sem ninguém jogar nem gravar voz.
-  Os textos de cada rede estão em [MARKETING-POSTS.md](MARKETING-POSTS.md),
-  "Vídeo-aula: efeitos na bola branca".
-- O que a primeira versão ensinou (52 s, recusada no mesmo dia): a voz
-  sintética Kokoro (`pm_alex`) soa portuguesa de Portugal e sem vida para
-  quem é do Brasil, e frases curtas, uma por corte, saem lidas como lista e
-  não deixam entender o porquê. A segunda versão usa a voz Supertonic 3, de
-  código aberto, frases inteiras em tom de conversa e o desenho de lado
-  antes de cada tacada. Vozes melhores existem (as neurais da Microsoft e
-  as do Gemini), mas pedem uma chave ou um computador com acesso a elas.
+- Vídeo-aula "efeitos na bola branca" pronto, ainda não publicado: 79 s,
+  vertical (1080×1920), em português, com legendas, música e os sons do
+  jogo, sem narração. Traz a puxada, a seguida, a bola parada e o efeito
+  lateral. Cada um dos três primeiros é explicado num desenho de lado, em
+  câmera lenta (onde o taco toca, como a bola gira no caminho e o que o giro
+  faz depois da batida), e em seguida mostrado numa tacada gravada no
+  próprio jogo; no fim, como fazer no jogo e os treinos. Feito por
+  `tools/lesson.py`, sem ninguém jogar nem gravar nada. Os textos de cada
+  rede estão em [MARKETING-POSTS.md](MARKETING-POSTS.md), "Vídeo-aula:
+  efeitos na bola branca".
+- O que as duas primeiras versões ensinaram (recusadas no mesmo dia): voz
+  sintética não passa. A Kokoro (`pm_alex`) soa portuguesa de Portugal; a
+  Supertonic 3, a melhor das de código aberto para o português, também
+  ficou ruim. E frases curtas, uma por corte, não deixam entender o porquê.
+  Ficou assim: legendas em frases inteiras, no tempo de leitura, o desenho
+  de lado antes de cada tacada, e uma música composta pelo script para o
+  vídeo (bateria, baixo, piano elétrico, marimba e vibrafone, tocados por
+  um banco de sons de licença livre), que acompanha os cortes e marca o que
+  entra na tela. Narração, só se alguém gravar a própria voz.

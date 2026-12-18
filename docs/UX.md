@@ -226,6 +226,56 @@ the page by language. The cut and its crossfades are a list at the
 top of the script, timed for its default seed: another seed plays another
 game and needs other cut points.
 
+## A narrated lesson
+
+`tools/lesson.py` makes a lesson for the social networks, in Brazilian
+Portuguese, vertical (1080×1920, 60 fps, about 50 s), narrated and
+captioned: what the cue ball does when the tip strikes it low, high, just
+under the centre and to one side, every stroke played by the game itself,
+then the same stroke made in the game's interface, the drills, and where
+to get the game.
+
+```sh
+cargo build -p snook-legend
+pip install kokoro-onnx soundfile numpy pillow
+python3 tools/lesson.py --out /tmp/lesson
+```
+
+It writes `snook-legend-efeitos-bola-branca.mp4` and its cover
+(`-capa.jpg`), in steps whose pieces stay in `<out>/work` (`--only
+clips,voice,edit,frames,sound,cut` runs some of them; a piece is made
+again when it is missing):
+
+- **clips**: each stroke is a position and a stroke given to the
+  development build. `SNOOK_LEGEND_DEMO_POS="0:x,y;1:x,y"` puts only those
+  balls on the table (0 is the cue ball); `SNOOK_LEGEND_DEMO_SHOT="yaw,tip
+  x,tip y,speed[,elevation]"` has the first player's strokes played
+  exactly so (several: `…|…`), and without it the stroke is the player's:
+  the take in the interface is a scripted pointer (`SNOOK_LEGEND_INPUT`).
+  `SNOOK_LEGEND_RECORD_SCENE=1` records the 3D scene without the interface
+  and prints where each ball is in each frame; `SNOOK_LEGEND_CAM` fixes
+  the camera, `SNOOK_LEGEND_NO_LAMP` takes the lamp out of its way. The
+  `shot_sim` example of the core crate plays a stroke without the picture,
+  to find one before it is recorded.
+- **voice**: Kokoro (`kokoro-onnx`, the voice `pm_alex`), a sentence at a
+  time; the model is downloaded once.
+- **edit**: one list of what is seen and heard, timed by the narration's
+  lengths and by the frames in which the balls are struck, meet and stop.
+- **frames**: `tools/lesson/page.html`, photographed frame by frame by
+  Playwright's Chromium (`tools/lesson/frames.js`). The camera is the same
+  in every take, so the cue ball of another take of the same stroke is cut
+  out as a disc and laid over the one on the screen: the three endings of
+  one stroke are seen at once. The trails and the labels are drawn where
+  the game said the balls were.
+- **sound**: the voice, the game's own sounds, a tick and a whoosh on the
+  cuts and a quiet bed of music made by the script, mixed by ffmpeg at
+  −14 LUFS, the music giving way under the voice.
+- **cut**: H.264, BT.709, AAC.
+
+Another lesson is another list of strokes, sentences and edit in the
+script. A stroke at the exact centre does not stop the cue ball dead (it
+rolls on a little): the stop is struck just under the centre, firmly.
+
 ## Changes
 
 | Where | Before | Now |

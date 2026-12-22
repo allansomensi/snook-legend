@@ -111,18 +111,11 @@ publicado pela Vercel a cada push em `main`), em inglês (`/`), português
 - **É a página do jogo**: o botão baixa o instalador certo para o computador
   do visitante e mostra as outras formas de instalar, a Microsoft Store e o
   itch.io entre elas.
-- **É a entrada do teste no Android**: `/android/` (`/pt/android/`,
-  `/es/android/`) explica os três passos (entrar no grupo, tornar-se
-  testador, instalar pela Play). Curto de propósito, para ser digitado onde
-  o link não pode ser tocado. Desde 05/12/2026 a página inicial aponta para
-  lá em qualquer tela: uma linha verde ("Novo · Snook Legend no Android: o
-  teste está aberto · Quero testar") sob os botões de download, uma seção
-  com o jogo num celular logo depois dos números, e "Android" no menu do
-  topo (`components/AndroidTest.tsx` do site; sai quando o jogo estiver na
-  Play).
-  `snooklegend.app/android` abre em inglês para todo mundo, porque só a
-  página inicial escolhe a língua pelo navegador: **em texto em português, o
-  endereço é `snooklegend.app/pt/android`**.
+- **Leva ao Android**: desde 22/12/2026 (o jogo está na Play desde
+  21/12/2026), num celular Android os botões de download levam à página da
+  Play, a seção de download tem um cartão "No Android" para todos, e o FAQ
+  diz que há versão para Android. A página `/android/` do teste fechado
+  saiu e leva à página inicial.
 - **Mostra que o jogo está vivo**: ranking mundial, perfis dos jogadores,
   torneios, cada um com um cartão de imagem para compartilhar (`…/card.png`).
 - **É achado na busca**: guia de regras ilustrado, calculadora de rating,

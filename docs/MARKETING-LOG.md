@@ -197,3 +197,11 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   hoje), depois dos 14 dias do teste fechado aberto em 01/12/2026 e do
   pedido de acesso à produção:
   <https://play.google.com/store/apps/details?id=app.snooklegend>.
+
+### 2026-12-22
+
+- Site atualizado (snooklegend.app, as três línguas) para o lançamento na
+  Play: no Android, os botões de download levam ao Google Play; um cartão
+  "No Android" na seção de download; o FAQ, os textos e os dados
+  estruturados não falam mais em teste fechado
+  ([PR 5 do site](https://github.com/allansomensi/snooklegend.app/pull/5)).

@@ -169,6 +169,28 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   nome do jogo aparece várias vezes no trailer, é o nome da conta e está na
   legenda e no comentário fixado.
 
+### 2026-12-18
+
+- Vídeo-aula "efeitos na bola branca" pronto, ainda não publicado: 79 s,
+  vertical (1080×1920), em português, com legendas, música e os sons do
+  jogo, sem narração. Traz a puxada, a seguida, a bola parada e o efeito
+  lateral. Cada um dos três primeiros é explicado num desenho de lado, em
+  câmera lenta (onde o taco toca, como a bola gira no caminho e o que o giro
+  faz depois da batida), e em seguida mostrado numa tacada gravada no
+  próprio jogo; no fim, como fazer no jogo e os treinos. Feito por
+  `tools/lesson.py`, sem ninguém jogar nem gravar nada. Os textos de cada
+  rede estão em [MARKETING-POSTS.md](MARKETING-POSTS.md), "Vídeo-aula:
+  efeitos na bola branca".
+- O que as duas primeiras versões ensinaram (recusadas no mesmo dia): voz
+  sintética não passa. A Kokoro (`pm_alex`) soa portuguesa de Portugal; a
+  Supertonic 3, a melhor das de código aberto para o português, também
+  ficou ruim. E frases curtas, uma por corte, não deixam entender o porquê.
+  Ficou assim: legendas em frases inteiras, no tempo de leitura, o desenho
+  de lado antes de cada tacada, e uma música composta pelo script para o
+  vídeo (bateria, baixo, piano elétrico, marimba e vibrafone, tocados por
+  um banco de sons de licença livre), que acompanha os cortes e marca o que
+  entra na tela. Narração, só se alguém gravar a própria voz.
+
 ### 2026-12-21
 
 - **Snook Legend lançado em produção na Google Play** (informado pelo dono

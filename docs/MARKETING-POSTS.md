@@ -853,6 +853,73 @@ Android is in closed testing: snooklegend.app/android
 #indiegame #pool #billiards
 ```
 
+## Vídeo-aula: efeitos na bola branca
+
+Feito em 18/12/2026 com `tools/lesson.py` (79 s, vertical, legendado em
+português, com música e sem narração): a puxada, a seguida, a bola parada e
+o efeito lateral, o porquê de cada um, e onde fazer isso no jogo. O vídeo já traz as legendas e a cartela
+final; a capa sai junto, do mesmo script.
+
+**Instagram e Facebook**
+
+```text
+A mesma tacada, três finais diferentes. Só mudou o ponto em que o taco toca a bola branca 🎱
+
+Bateu embaixo, ela vai girando para trás: depois da batida, o giro traz a branca de volta. É a puxada.
+Bateu em cima, ela gira para a frente e continua andando atrás da bola. É a seguida.
+Um pouco abaixo do centro, com firmeza: ela chega sem giro e para onde bateu.
+De lado: o efeito aparece quando ela toca na tabela.
+
+É assim que se deixa a branca pronta para a próxima bola. Dá para testar agora: no Snook Legend, toque em Efeito, escolha o ponto e dê a tacada. Tem um treino para cada um.
+
+Qual efeito você usa mais? Conta nos comentários.
+
+Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+
+#sinuca #sinuquinha #bilhar #efeito #jogodesinuca
+```
+
+**TikTok**
+
+```text
+A mesma tacada, três finais diferentes: só muda onde o taco toca a bola branca. Qual efeito você usa mais? 🎱
+
+Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+
+#sinuca #sinuquinha #bilhar #efeito #jogodesinuca
+```
+
+**YouTube**: título `Efeito na bola branca: por que ela volta, segue ou para`
+
+```text
+Onde o taco toca a bola branca decide o que ela faz depois da batida. Embaixo, ela vai girando para trás e volta (puxada). Em cima, gira para a frente e segue (seguida). Um pouco abaixo do centro, com firmeza, chega sem giro e para. De lado, o efeito aparece na tabela.
+
+Todas as tacadas do vídeo foram gravadas no próprio jogo, e cada efeito tem um treino para praticar.
+
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+
+#sinuca #bilhar #sinuquinha
+```
+
+**Threads**
+
+```text
+A mesma tacada, três finais diferentes. Só muda o ponto em que o taco toca a bola branca: embaixo ela volta, em cima ela segue, logo abaixo do centro ela para.
+
+Qual efeito você usa mais?
+```
+
+**Bluesky e X** (as contas são em inglês e as legendas do vídeo são em
+português: só se for postar mesmo assim)
+
+```text
+One stroke, three endings: all that changes is where the tip meets the cue ball. Low, it draws back. High, it follows. Just under centre, it stops dead. (Captions in Portuguese.)
+
+Free on Windows, macOS and Linux: snooklegend.app
+
+#indiegame #pool #billiards
+```
+
 ## Lembretes da copa: sábados, 05/12 e 12/12
 
 **Stories do Instagram e do Facebook**, de manhã, sobre uma imagem da mesa

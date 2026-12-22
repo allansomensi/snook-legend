@@ -1,5 +1,10 @@
 # Plano de divulgação: 03 a 16/12/2026
 
+> **Encerrado.** O teste fechado deu certo e o jogo está em produção na
+> Play desde 21/12/2026. Os endereços `snooklegend.app/pt/android` daqui
+> levam hoje à página inicial; para posts novos, use os endereços de
+> [MARKETING-POSTS.md](MARKETING-POSTS.md).
+
 Duas semanas, dois resultados: o teste fechado da Play com testadores
 suficientes para pedir a produção o quanto antes, e uma rotina que traga
 jogadores novos todo dia e continue depois. As regras são as de

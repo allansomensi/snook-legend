@@ -350,6 +350,10 @@ dias seguidos**. Sua comunidade (Discord, grupos, amigos) é o melhor lugar
 para achá-los, e o teste já serve de divulgação. Depois, **Painel →
 Solicitar acesso à produção**.
 
+Feito: teste fechado de 01/12/2026, acesso à produção pedido depois dos 14
+dias, e o jogo em produção desde 21/12/2026. Daqui em diante, cada versão vai
+para a faixa **Produção** (ou passa pelo teste fechado e é promovida).
+
 ### 6. Envios automáticos (opcional, depois do primeiro)
 
 Para que cada versão publicada (`publish.yml`) vá sozinha para a Play:
@@ -359,7 +363,8 @@ Para que cada versão publicada (`publish.yml`) vá sozinha para a Play:
    da conta de serviço, com permissão para lançar versões do app.
 2. No GitHub, o secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` com o conteúdo do
    JSON, e a variável `GOOGLE_PLAY_TRACK` com a faixa: `internal`, `alpha`
-   (teste fechado), `beta` (teste aberto) ou `production`.
+   (teste fechado), `beta` (teste aberto) ou `production`. Com o jogo em
+   produção (desde 21/12/2026), `production` é a que chega aos jogadores.
 
 A partir daí, cada tag `v*` gera o `.aab` assinado e o envia a essa faixa.
 Sem a variável, o workflow só gera os arquivos (artefatos da execução), e

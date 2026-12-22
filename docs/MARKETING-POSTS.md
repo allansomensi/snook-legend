@@ -30,9 +30,9 @@ Antes de publicar:
 
 | Para quem | Endereço | Por quê |
 |---|---|---|
-| Posts em português | `snooklegend.app/pt/android` | `snooklegend.app/android` abre em inglês para todo mundo: só a página inicial do site escolhe a língua pelo navegador |
-| Posts em inglês | `snooklegend.app/android` e `snooklegend.app` | |
-| Link do perfil, redes em português | `https://snooklegend.app/pt/android/` enquanto durar o teste; depois, a página do jogo na Play | |
+| Posts em português | `snooklegend.app/pt` ou, para o Android, a página na Play (`https://play.google.com/store/apps/details?id=app.snooklegend`); dentro do texto, "procure Snook Legend na Play Store" | Desde 21/12/2026 o jogo está na Play. A antiga `/android` do teste leva à página inicial |
+| Posts em inglês | `snooklegend.app` e a página na Play | |
+| Link do perfil, redes em português | `https://play.google.com/store/apps/details?id=app.snooklegend` (desde 21/12/2026; antes, a página do teste) | |
 | Link do perfil, Bluesky e X | `https://snooklegend.app` | |
 
 ## Perfis
@@ -40,7 +40,7 @@ Antes de publicar:
 Bio curta, para o TikTok (cabe em 80 caracteres):
 
 ```text
-Sinuca 3D grátis, regra do bar 🎱 Android (teste): snooklegend.app/pt/android
+Sinuca 3D grátis, regra do bar 🎱 Android na Play Store
 ```
 
 Bio para o Instagram, o Threads e o Facebook (cabe em 150 caracteres):
@@ -48,7 +48,7 @@ Bio para o Instagram, o Threads e o Facebook (cabe em 150 caracteres):
 ```text
 Sinuca 3D grátis, com a regra do bar e física de verdade 🎱
 Computador e celular jogam juntos
-Android em teste no link
+Android: Play Store no link
 ```
 
 Descrição do canal no YouTube:
@@ -59,7 +59,7 @@ Snook Legend é um jogo de sinuca 3D grátis, com física de verdade e duas regr
 Aqui: jogadas, dúvidas de regra de bar e a Copa de Sábado.
 
 PC (Windows, macOS, Linux): https://snooklegend.app/pt/
-Android, em teste: https://snooklegend.app/pt/android/
+Android (Google Play): https://play.google.com/store/apps/details?id=app.snooklegend
 ```
 
 Bio em inglês, para o X e o Bluesky (cabe em 160 caracteres):
@@ -73,13 +73,13 @@ Free 3D eight-ball pool with real physics and two rule sets. PC and Android play
 Em todo vídeo, o primeiro comentário é da conta do jogo, fixado. Em português:
 
 ```text
-Jogo: Snook Legend, grátis. Android (em teste): snooklegend.app/pt/android · PC: procure Snook Legend na Microsoft Store
+Jogo: Snook Legend, grátis. Android: procure Snook Legend na Play Store · PC: procure Snook Legend na Microsoft Store
 ```
 
 Em inglês:
 
 ```text
-Free on Windows, macOS and Linux: snooklegend.app · Android (closed test): snooklegend.app/android
+Free on Windows, macOS and Linux: snooklegend.app · Android: Google Play
 ```
 
 ## 03/12: o trailer nas contas novas e a chamada do teste
@@ -89,9 +89,9 @@ Free on Windows, macOS and Linux: snooklegend.app · Android (closed test): snoo
 **TikTok**
 
 ```text
-Sinuca 3D com a regra do bar, online e grátis 🎱 No computador e, em teste, no Android.
+Sinuca 3D com a regra do bar, online e grátis 🎱 No computador e no Android.
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #jogodesinuca #sinucaonline
 ```
@@ -101,7 +101,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Sinuca 3D com física de verdade, na regra brasileira ou na oficial. Online, com torneios e ranking mundial; computador e celular jogam juntos.
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -121,7 +121,7 @@ Snook Legend é um jogo de sinuca (bola 8) em 3D, grátis, com física de verdad
 Baixe grátis
 PC (Windows, macOS, Linux): https://snooklegend.app/pt/
 Microsoft Store: https://apps.microsoft.com/detail/9NZ15BNMZPTG
-Android, em teste: https://snooklegend.app/pt/android/
+Android (Google Play): https://play.google.com/store/apps/details?id=app.snooklegend
 
 #sinuca #bilhar #jogodesinuca
 ```
@@ -139,12 +139,14 @@ Snook Legend is a free 3D eight-ball pool game with real physics: spin, draw, fo
 Free download
 PC (Windows, macOS, Linux): https://snooklegend.app
 Microsoft Store: https://apps.microsoft.com/detail/9NZ15BNMZPTG
-Android, in closed testing: https://snooklegend.app/android/
+Android (Google Play): https://play.google.com/store/apps/details?id=app.snooklegend
 
 #pool #billiards #8ball
 ```
 
 ### A chamada do teste no Android
+
+Encerrada: o jogo saiu na Play em 21/12/2026. Fica aqui como registro.
 
 **Threads e Facebook** (post de texto, com uma imagem do jogo no celular)
 
@@ -176,7 +178,7 @@ Join in a minute: snooklegend.app/android #indiegame #gamedev
 
 ## Os doze vídeos
 
-Todo vídeo termina com a mesma cartela: `Snook Legend · grátis · PC: Microsoft Store · Android: snooklegend.app/pt/android`.
+Todo vídeo termina com a mesma cartela: `Snook Legend · grátis · PC: Microsoft Store · Android: Google Play` (até 21/12/2026 dizia `Android: snooklegend.app/pt/android`).
 
 ### Vídeo 1: sábado, 05/12
 
@@ -192,7 +194,7 @@ Na regra brasileira, a dos bares, são duas: as menores dele saem da mesa e a ve
 
 No seu bar também são duas, ou a regra é outra? Conta nos comentários.
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #sinucadebar #jogodesinuca
 ```
@@ -202,7 +204,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 Bateu primeiro na bola do adversário: quantas bolas ele ganha? No seu bar também são duas? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #sinucadebar #jogodesinuca
 ```
@@ -212,7 +214,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Na regra brasileira, a dos bares, quem bate primeiro na bola do adversário entrega duas bolas: as menores dele saem da mesa. No seu bar é assim?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -249,7 +251,7 @@ De tabela: você mata essa? 🎱
 
 De dez dessas, quantas você acerta?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #tabela #jogodesinuca
 ```
@@ -259,7 +261,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 De tabela: você mata essa? De dez, quantas você acerta? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #tabela #jogodesinuca
 ```
@@ -269,7 +271,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Um dos 24 treinos do Snook Legend, cada um com até três estrelas. De dez tacadas dessas, quantas você acerta?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -304,7 +306,7 @@ Taco levantado, efeito lateral, e a branca faz a curva em volta da bola que esta
 
 Você teria coragem de tentar essa no bar?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #masse #jogodesinuca
 ```
@@ -314,7 +316,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 Massé num jogo de sinuca? Você teria coragem de tentar essa no bar? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #masse #jogodesinuca
 ```
@@ -324,7 +326,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Taco levantado, efeito lateral, e a branca contorna a bola que estava no caminho. Você teria coragem de tentar essa numa mesa de verdade?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -361,7 +363,7 @@ Na regra brasileira do jogo, ganhou na hora. Se a 8 cai junto com qualquer outra
 
 E onde você joga, a 8 na saída vale o quê?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #bola8 #jogodesinuca
 ```
@@ -371,7 +373,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 A 8 caiu sozinha na saída: ganhou ou perdeu? Onde você joga vale o quê? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #bola8 #jogodesinuca
 ```
@@ -381,7 +383,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Na regra brasileira, a 8 sozinha na saída ganha o jogo; junto com qualquer outra bola, perde. E onde você joga?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -418,7 +420,7 @@ O Tito é um dos quinze adversários de computador do Snook Legend. Cada um tem 
 
 Você joga como o Tito ou joga seguro?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #jogos #jogodesinuca
 ```
@@ -428,7 +430,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 Esse adversário aposta tudo em toda tacada. Você joga como o Tito ou joga seguro? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #jogos #jogodesinuca
 ```
@@ -438,7 +440,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 O Tito é um dos quinze adversários de computador do Snook Legend, cada um com um estilo. Você joga como ele ou joga seguro?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -475,7 +477,7 @@ Uma hora de arena: ninguém é eliminado, cada vitória soma pontos e quem somar
 
 Marca quem você quer enfrentar.
 
-Para jogar: Android em teste em snooklegend.app/pt/android (link no perfil); no PC, procure Snook Legend na Microsoft Store. A inscrição abre às 18h, em Torneios, dentro do jogo.
+Para jogar: no Android, pela Play Store (link no perfil); no PC, procure Snook Legend na Microsoft Store. A inscrição abre às 18h, em Torneios, dentro do jogo.
 
 #sinuca #sinuquinha #bilhar #torneio #jogodesinuca
 ```
@@ -485,7 +487,7 @@ Para jogar: Android em teste em snooklegend.app/pt/android (link no perfil); no 
 ```text
 Sábado, 20h (horário de Brasília): Copa de Sábado no Snook Legend. Uma hora de arena, entrada grátis. Marca quem você quer enfrentar 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #torneio #jogodesinuca
 ```
@@ -495,7 +497,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Sábado, às 20h (horário de Brasília): uma hora de arena, entrada grátis, celular e computador juntos. A inscrição abre às 18h, em Torneios, dentro do jogo.
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -529,7 +531,7 @@ No Snook Legend a bola sai do pano: taco levantado, tacada firme, e a branca pas
 
 No seu bar o pulo é permitido ou é falta?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #sinucadebar #jogodesinuca
 ```
@@ -539,7 +541,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 Bola pulando por cima da outra: no seu bar vale ou é falta? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #sinucadebar #jogodesinuca
 ```
@@ -549,7 +551,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Taco levantado, tacada firme, e a branca passa por cima da bola que bloqueava. No seu bar o pulo é permitido ou é falta?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -584,7 +586,7 @@ Na regra brasileira não tem bola na mão: a branca volta para o ponto inicial, 
 
 Onde você joga é bola na mão ou bola a menos?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #regrabrasileira #jogodesinuca
 ```
@@ -594,7 +596,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 Branca na caçapa: o adversário ganha bola na mão ou uma bola a menos na mesa? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #regrabrasileira #jogodesinuca
 ```
@@ -604,7 +606,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Na regra brasileira não tem bola na mão: a branca volta para o ponto inicial e a menor bola do adversário sai da mesa. E onde você joga?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -639,7 +641,7 @@ As três melhores tacadas da Copa de Sábado 🎱
 
 Sábado que vem tem de novo, às 20h (horário de Brasília). Você entra?
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #torneio #jogodesinuca
 ```
@@ -649,7 +651,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 As três melhores tacadas da Copa de Sábado. Pódio: [campeão], [vice], [terceiro]. Sábado que vem você entra? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #torneio #jogodesinuca
 ```
@@ -659,7 +661,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 [N] jogadores, uma hora de arena. Pódio: 1º [campeão], 2º [vice], 3º [terceiro]. Sábado que vem tem de novo, às 20h (horário de Brasília).
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -696,7 +698,7 @@ Regra brasileira, a dos bares: a vez passa e as menores bolas do adversário sae
 
 Qual das duas é mais justa?
 
-O Snook Legend tem as duas, cada uma com o seu ranking. Grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+O Snook Legend tem as duas, cada uma com o seu ranking. Grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #regrabrasileira #jogodesinuca
 ```
@@ -706,7 +708,7 @@ O Snook Legend tem as duas, cada uma com o seu ranking. Grátis. Android em test
 ```text
 A mesma falta, duas regras: a do bar e a oficial. Qual é mais justa? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #regrabrasileira #jogodesinuca
 ```
@@ -716,7 +718,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Na regra brasileira, as menores bolas do adversário saem da mesa. Na oficial, bola na mão em qualquer lugar. Qual é mais justa?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -753,7 +755,7 @@ Sem estúdio e sem equipe: sinuca 3D com a regra de bar, salão online, torneios
 
 É grátis. O que você colocaria nele?
 
-Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #bilhar #jogodesinuca #jogoindie #gamedev
 ```
@@ -763,7 +765,7 @@ Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft S
 ```text
 Este jogo de sinuca foi feito por uma pessoa só. O que você colocaria nele? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #bilhar #jogodesinuca #jogoindie #gamedev
 ```
@@ -773,7 +775,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Sem estúdio e sem equipe: sinuca 3D com a regra de bar, salão online, torneios e ranking mundial. O que você colocaria nele?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -810,7 +812,7 @@ Todo dia o Snook Legend monta uma mesa, a mesma para todo mundo. Um erro ou uma 
 
 Você passa disso?
 
-O Android ainda está em teste: quem entra agora joga antes de o jogo sair na Play Store. snooklegend.app/pt/android (link no perfil)
+No Android, está na Play Store (link no perfil).
 
 #sinuca #sinuquinha #bilhar #desafio #jogodesinuca
 ```
@@ -820,7 +822,7 @@ O Android ainda está em teste: quem entra agora joga antes de o jogo sair na Pl
 ```text
 Desafio do dia: essa tentativa foi de [X] bolas sem errar. Você passa disso? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #desafio #jogodesinuca
 ```
@@ -830,7 +832,7 @@ Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
 ```text
 Todo dia uma mesa nova, a mesma para todo mundo: um erro encerra a tentativa, e quem encaçapar mais bolas vence o dia. Essa foi de [X] bolas. E você?
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -848,7 +850,7 @@ Você passa disso?
 ```text
 The daily challenge in Snook Legend: one table, the same for everyone. Pot as many balls as you can in one visit; a miss ends the attempt. This run: [X] balls.
 
-Android is in closed testing: snooklegend.app/android
+Android: on Google Play
 
 #indiegame #pool #billiards
 ```
@@ -874,7 +876,7 @@ De lado: o efeito aparece quando ela toca na tabela.
 
 Qual efeito você usa mais? Conta nos comentários.
 
-Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link no perfil) · PC: Microsoft Store
+Jogo: Snook Legend, grátis. Android: Play Store (link no perfil) · PC: Microsoft Store
 
 #sinuca #sinuquinha #bilhar #efeito #jogodesinuca
 ```
@@ -884,7 +886,7 @@ Jogo: Snook Legend, grátis. Android em teste: snooklegend.app/pt/android (link 
 ```text
 A mesma tacada, três finais diferentes: só muda onde o taco toca a bola branca. Qual efeito você usa mais? 🎱
 
-Snook Legend, grátis · Android em teste: snooklegend.app/pt/android
+Snook Legend, grátis · Android: Play Store
 
 #sinuca #sinuquinha #bilhar #efeito #jogodesinuca
 ```
@@ -896,7 +898,7 @@ Onde o taco toca a bola branca decide o que ela faz depois da batida. Embaixo, e
 
 Todas as tacadas do vídeo foram gravadas no próprio jogo, e cada efeito tem um treino para praticar.
 
-Jogo: Snook Legend, grátis no PC (Microsoft Store) e em teste no Android: snooklegend.app/pt/android
+Jogo: Snook Legend, grátis no PC (Microsoft Store) e no Android (Play Store)
 
 #sinuca #bilhar #sinuquinha
 ```
@@ -936,7 +938,7 @@ A inscrição abre às 18h, em Torneios
 ```text
 Hoje às 20h (horário de Brasília) tem Copa de Sábado no Snook Legend: uma hora de arena, entrada grátis, celular e computador juntos.
 
-A inscrição abre às 18h, em Torneios. Android em teste: snooklegend.app/pt/android
+A inscrição abre às 18h, em Torneios. Android: Play Store
 ```
 
 **Bluesky e X**
@@ -962,10 +964,10 @@ Na regra que eu conheço são duas, e as menores saem da mesa. E na mesa de voc�
 
 | Quando perguntarem | Responda |
 |---|---|
-| Que jogo é esse? | É o Snook Legend, grátis. No PC está na Microsoft Store; no Android está em teste: snooklegend.app/pt/android |
-| Tem para celular? | Tem para Android, em teste: snooklegend.app/pt/android. Leva um minuto para entrar. |
+| Que jogo é esse? | É o Snook Legend, grátis. No PC está na Microsoft Store; no Android, na Play Store. |
+| Tem para celular? | Tem para Android: procure Snook Legend na Play Store. |
 | E para iPhone? | Ainda não. Por enquanto Android, Windows, macOS e Linux. |
-| Não acho na Play Store. | É porque ainda está em teste, e jogo em teste não aparece na busca. O caminho é snooklegend.app/pt/android: entrar no grupo, virar testador e instalar pela Play. |
+| Não acho na Play Store. | Procure "Snook Legend", com as duas palavras; um jogo novo leva alguns dias para aparecer na busca. O link direto está no perfil. |
 | É pago? | É grátis, e as moedas se ganham jogando. |
 | Dá para jogar online? | Dá: salão com chat, "Jogar agora", torneios e ranking mundial. Celular e computador jogam juntos. |
 | Roda em PC fraco? | Roda. São cerca de 20 MB, e o jogo ajusta os gráficos ao computador. |
@@ -977,5 +979,5 @@ Em inglês:
 | Quando perguntarem | Responda |
 |---|---|
 | What is it made with? | Rust and macroquad, with its own physics. The source is at github.com/allansomensi/snook-legend |
-| Is it on Steam? | Not yet. It's on the Microsoft Store, itch.io and as a direct download for Windows, macOS and Linux; Android is in closed testing. |
-| How do I join the Android test? | Three steps, about a minute: snooklegend.app/android |
+| Is it on Steam? | Not yet. It's on the Microsoft Store, itch.io and as a direct download for Windows, macOS and Linux; and on Google Play for Android. |
+| Is it on Android? | Yes, on Google Play: search for Snook Legend. |

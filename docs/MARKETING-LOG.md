@@ -205,3 +205,7 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   "No Android" na seção de download; o FAQ, os textos e os dados
   estruturados não falam mais em teste fechado
   ([PR 5 do site](https://github.com/allansomensi/snooklegend.app/pull/5)).
+- Os textos de divulgação deixaram de falar em teste fechado: os endereços,
+  as legendas, a cartela dos vídeos e as respostas prontas de
+  [MARKETING-POSTS.md](MARKETING-POSTS.md) apontam para a Play; o plano de
+  03 a 16/12 ficou marcado como encerrado.

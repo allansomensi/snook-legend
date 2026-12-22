@@ -89,7 +89,7 @@ Três públicos, três conversas:
 | Onde | Endereço | Situação | Números em 02/12/2026 | Observações |
 |---|---|---|---|---|
 | Microsoft Store (Windows) | <https://apps.microsoft.com/detail/9NZ15BNMZPTG> | Publicado em 27 línguas, classificação Livre | 6 dos cerca de 20 jogadores vieram daqui | As compras com dinheiro estão desligadas de propósito, para manter a classificação Livre ([MSSTORE.md](MSSTORE.md)). Os textos da página estão em `store-listing/` e vão pelo workflow ([STORE-LISTING.md](STORE-LISTING.md)) |
-| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Teste: <https://play.google.com/apps/testing/app.snooklegend> · Grupo dos testadores: <https://groups.google.com/g/snook-legend-testers> | Em produção desde 21/12/2026 (teste fechado de 01/12/2026 até o lançamento) | 4 testadores (02/12/2026); mais 15 do Testers Community, serviço pago, desde 05/12/2026 | Conta pessoal: a produção exigiu 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
+| Google Play (Android) | Página: <https://play.google.com/store/apps/details?id=app.snooklegend> · Do teste fechado (encerrado): <https://play.google.com/apps/testing/app.snooklegend> e o grupo <https://groups.google.com/g/snook-legend-testers> | Em produção desde 21/12/2026 (teste fechado de 01/12/2026 até o lançamento) | 4 testadores (02/12/2026); mais 15 do Testers Community, serviço pago, desde 05/12/2026 | Conta pessoal: a produção exigiu 12 testadores por 14 dias seguidos. O grupo aceita qualquer pessoa, sem aprovação (confirmado pelo dono em 02/12/2026). Listagem em 27 línguas; a padrão é en-US (o passo 1 de [ANDROID.md](ANDROID.md) sugeria pt-BR). Sem compras nesta versão. Textos em `store-listing/play/`, copiados à mão para o Console |
 | GitHub Releases | <https://github.com/allansomensi/snook-legend/releases> | Windows (`.msi`, `.zip`), macOS e Linux | Versão 0.14.5 em 04/12/2026 | É daqui que o botão do site baixa ([RELEASING.md](RELEASING.md)) |
 | itch.io | <https://allansomensi.itch.io/snook-legend> | Publicado | 4 downloads, 60 impressões | |
 | IndieDB | (endereço a preencher) | Publicado | | |
@@ -126,7 +126,7 @@ capturas do jogo atual, tiradas do próprio jogo por `scripts/make-shots.py`
 do site (`tools/screens.py` daqui, com partidas em andamento e o celular);
 ainda não tem o trailer. Os links das lojas e das redes
 ficam em `src/lib/site.ts` do site (`SOCIAL_PROFILES`, `MS_STORE_URL`,
-`ITCH_URL`, os três endereços do teste da Play): uma conta nova entra ali, e
+`ITCH_URL`, `PLAY_STORE_URL`): uma conta nova entra ali, e
 aparece no rodapé e nos dados estruturados.
 
 ## Contas nas redes
@@ -153,8 +153,8 @@ Dentro do próprio jogo há mais um canal, o do portal da equipe
 regra, com botão, fixado por alguns dias), o anúncio para quem está no
 salão, a mensagem de boas-vindas, as mensagens para cada jogador, os
 presentes, os torneios oficiais e os períodos de moedas e experiência em
-dobro. A página `/android` do site foi feita curta para o Mural apontar para
-ela.
+dobro. Para o Android, o Mural aponta para a página do jogo na Play (até
+21/12/2026 apontava para a página `/android` do teste, que saiu do site).
 
 ## E-mails
 
@@ -184,9 +184,9 @@ No domínio `snooklegend.app`:
 | Número | Onde |
 |---|---|
 | Jogadores, contas novas, quem voltou, plataformas, países, horários de pico | Portal da equipe, `admin.snooklegend.app` ([ADMIN.md](ADMIN.md)) |
-| Visitas ao site e cliques de download | Vercel Web Analytics (eventos `Download`, `Install command`, `Copy command`, `Microsoft Store`). Os três botões de `/android` ainda não enviam evento |
+| Visitas ao site e cliques de download | Vercel Web Analytics (eventos `Download`, `Install command`, `Copy command`, `Microsoft Store`). A página `/android` do teste saiu do site em 22/12/2026 |
 | Microsoft Store: aquisições e avaliações | Partner Center |
-| Android: testadores inscritos, instalações, falhas | Play Console |
+| Android: instalações, avaliações, falhas | Play Console |
 | itch.io: visualizações, downloads, impressões | Painel do criador |
 | Downloads de cada arquivo de uma versão, estrelas | `gh api repos/allansomensi/snook-legend/releases/latest` e a página do repositório |
 | Redes: alcance, seguidores | O painel de cada rede |

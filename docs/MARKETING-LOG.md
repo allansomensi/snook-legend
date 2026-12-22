@@ -40,6 +40,7 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
 | 2026-12-02 | Um testador da família do dono | Achava complicado sair do jogo no celular (a tela cheia esconde as barras do sistema; Voltar só leva à tela inicial) | Sair no menu principal do celular (0.14.3) |
 | 2026-12-05 | Testers Community (serviço pago) | Entram 15 testadores: o teste de 16 dias deles começa nesse dia | |
 | 2026-12-11 | Testers Community, relatório de feedback | Nenhuma falha nem defeito nos aparelhos testados (o Android vitals também está sem falhas, segundo o dono em 11/12/2026). Sugestões: um tour para quem começa, a descrição da loja com mais palavras-chave, "Avaliar" e "Compartilhar" nas configurações, um jeito de mandar sugestões de dentro do jogo. O tour e a descrição em 27 línguas já existiam (o tour ficou maior na 0.14.7) | Configurações → Jogo → "Snook Legend": avaliar na loja, compartilhar (a folha de compartilhamento do Android), enviar sugestões por e-mail ao suporte (0.14.8) |
+| 2026-12-21 | O dono | Os 14 dias de teste se completaram e o pedido de acesso à produção foi enviado e aprovado | Lançamento em produção na Play |
 
 ## Entradas
 
@@ -189,3 +190,10 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   vídeo (bateria, baixo, piano elétrico, marimba e vibrafone, tocados por
   um banco de sons de licença livre), que acompanha os cortes e marca o que
   entra na tela. Narração, só se alguém gravar a própria voz.
+
+### 2026-12-21
+
+- **Snook Legend lançado em produção na Google Play** (informado pelo dono
+  hoje), depois dos 14 dias do teste fechado aberto em 01/12/2026 e do
+  pedido de acesso à produção:
+  <https://play.google.com/store/apps/details?id=app.snooklegend>.

@@ -138,7 +138,7 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   jogo calcula os próximos (`crates/client/src/reminders.rs`) e os entrega
   aos alarmes do próprio Android (`ReminderReceiver.java`), sem servidor
   nem serviço de push e sem permissão nova. A chave fica em Configurações →
-  Jogo → Notificações. Se o celular reinicia, os que esperavam se perdem
+  Som → Notificações. Se o celular reinicia, os que esperavam se perdem
   até o jogo abrir de novo.
 - **Avaliação na Play**: depois de uma vitória, a partir da terceira, o jogo
   pede o cartão de avaliação do próprio Google

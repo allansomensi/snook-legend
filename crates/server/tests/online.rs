@@ -901,9 +901,11 @@ async fn dropping_again_and_again_does_not_stop_the_clock() {
     let (mut away, token, mut other) =
         if game.current_player() == sa { (a, ta, b) } else { (b, tb, a) };
     let start = std::time::Instant::now();
-    // The introduction, the clock, the grace and the moments to shoot, at
-    // the very most, with room for a busy machine; it went on for ever.
-    while start.elapsed() < Duration::from_secs(40) {
+    // The introduction, the clock, the grace and the moments to shoot are
+    // some twelve seconds, with room here for a busy machine (and before
+    // the server refuses so many connections from one address); it went on
+    // for ever.
+    while start.elapsed() < Duration::from_secs(20) {
         drop(away);
         let until = tokio::time::Instant::now() + Duration::from_millis(1800);
         while let Ok(msg) = tokio::time::timeout_at(until, other.ws.next()).await {

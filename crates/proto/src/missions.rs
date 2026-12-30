@@ -1,8 +1,11 @@
-//! Daily and weekly missions: small goals for rated games that bring coins.
+//! Daily and weekly missions: small goals that bring coins.
 //!
 //! The same missions for everyone on a given day (or week), picked from the
-//! lists below. Progress counts only in rated games that also pay coins
-//! (played to the end, not between two players farming each other).
+//! lists below. Progress counts in rated games that also pay coins (played
+//! to the end, not between two players farming each other) and in games
+//! against the computer the server has checked
+//! ([`crate::ClientMsg::ComputerGame`]), so every one can be completed with
+//! nobody else online.
 
 use serde::{Deserialize, Serialize};
 use snook_legend_core::stats::ShotStats;
@@ -10,7 +13,7 @@ use snook_legend_core::stats::ShotStats;
 /// What a mission counts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Goal {
-    /// Rated games played to the end.
+    /// Games played to the end.
     Play,
     Win,
     /// Object balls legally made.
@@ -21,6 +24,10 @@ pub enum Goal {
     Runs,
     /// Games won without a single foul.
     CleanWins,
+    /// Attempts at the daily challenge.
+    Daily,
+    /// Drill sessions finished.
+    Drills,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -46,17 +53,19 @@ const fn m(
 }
 
 pub const DAILY: &[Mission] = &[
-    m("d_play", "Play {n} rated games", Goal::Play, 3, 6, false),
-    m("d_win", "Win {n} rated games", Goal::Win, 2, 8, false),
+    m("d_play", "Play {n} games", Goal::Play, 3, 6, false),
+    m("d_win", "Win {n} games", Goal::Win, 2, 8, false),
     m("d_balls", "Pot {n} balls", Goal::Balls, 15, 5, false),
     m("d_spin", "Pot {n} balls with spin", Goal::SpinPots, 5, 6, false),
     m("d_run", "Pot 3 balls in a row in one visit", Goal::Runs, 1, 5, false),
     m("d_clean", "Win a game without a foul", Goal::CleanWins, 1, 8, false),
+    m("d_daily", "Play the daily challenge", Goal::Daily, 1, 5, false),
+    m("d_drill", "Finish {n} drill sessions", Goal::Drills, 2, 5, false),
 ];
 
 pub const WEEKLY: &[Mission] = &[
-    m("w_play", "Play {n} rated games", Goal::Play, 20, 25, true),
-    m("w_win", "Win {n} rated games", Goal::Win, 10, 35, true),
+    m("w_play", "Play {n} games", Goal::Play, 20, 25, true),
+    m("w_win", "Win {n} games", Goal::Win, 10, 35, true),
     m("w_balls", "Pot {n} balls", Goal::Balls, 100, 25, true),
     m("w_spin", "Pot {n} balls with spin", Goal::SpinPots, 40, 30, true),
     m("w_run", "Pot 3 balls in a row {n} times", Goal::Runs, 10, 25, true),
@@ -66,6 +75,9 @@ pub const WEEKLY: &[Mission] = &[
 /// Missions a day has, and a week.
 pub const DAILY_COUNT: usize = 3;
 pub const WEEKLY_COUNT: usize = 2;
+
+/// Coins for completing all of a day's missions, on top of theirs.
+pub const ALL_DAILY_REWARD: u32 = 10;
 
 pub fn mission(code: &str) -> Option<&'static Mission> {
     DAILY.iter().chain(WEEKLY).find(|m| m.code == code)
@@ -131,6 +143,8 @@ pub fn counts(goal: Goal, won: bool, stats: &ShotStats) -> u32 {
         Goal::SpinPots => stats.spin_pots,
         Goal::Runs => stats.runs,
         Goal::CleanWins => (won && stats.fouls == 0) as u32,
+        // Not games.
+        Goal::Daily | Goal::Drills => 0,
     }
 }
 

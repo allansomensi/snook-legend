@@ -191,6 +191,14 @@ async fn exercise(store: Store) {
     let a = store.create_user(&new("Ladderer")).await.unwrap().unwrap();
     let b = store.create_user(&new("Other")).await.unwrap().unwrap();
 
+    // Games against the computer: each rack once, and so many a day.
+    let u = store.create_user(&new("cg_ana")).await.unwrap().unwrap();
+    assert!(store.computer_game(u.id, u64::MAX, 10, 2, 1).await.unwrap());
+    assert!(!store.computer_game(u.id, u64::MAX, 11, 2, 1).await.unwrap(), "the same rack");
+    assert!(store.computer_game(u.id, 5, 10, 2, 1).await.unwrap());
+    assert!(!store.computer_game(u.id, 6, 10, 2, 1).await.unwrap(), "enough for a day");
+    assert!(store.computer_game(u.id, 6, 11, 2, 1).await.unwrap());
+
     // The reward, once per account.
     assert_eq!(store.ladder_claim(a.id).await.unwrap(), None);
     assert!(store.record_ladder_claim(a.id, u64::MAX - 3, 57, 1_000).await.unwrap());
@@ -542,4 +550,81 @@ fn the_fixture_is_a_genuine_win() {
     assert_eq!(game.game_over().map(|o| o.winner), Some(ladder::PLAYER_SEAT));
     // Small enough for one message.
     assert!(FIXTURE.len() < 100 * 1024);
+}
+
+/// A game against the computer, checked, brings experience and coins and
+/// moves the missions on; the same one again, or one that isn't genuine,
+/// brings nothing.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_game_against_the_computer_counts_once() {
+    use snook_legend_proto::{missions, xp};
+    let replay: Replay = serde_json::from_str(FIXTURE).unwrap();
+    let opponent = format!("tour:{}", ladder::RUNGS.len() - 1);
+    let (url, server) = start().await;
+    let mut ana = Client::register(&url, "ana").await;
+    // Against someone who doesn't play like that: nothing (and the rack is
+    // spent with it, so this one is another rack).
+    let mut forged = replay.clone();
+    forged.seed ^= 1;
+    ana.send(ClientMsg::ComputerGame { opponent: opponent.clone(), replay: forged }).await;
+    ana.send(ClientMsg::ComputerGame { opponent: "nobody".into(), replay: replay.clone() }).await;
+    ana.send(ClientMsg::ComputerGame { opponent: opponent.clone(), replay: replay.clone() }).await;
+    let checked = ladder::check_game(&replay, &ladder::final_player(), 7).unwrap();
+    assert!(checked.won);
+    let earned = |m: &ServerMsg| matches!(m, ServerMsg::Xp { gained, .. } if *gained > 0);
+    let ServerMsg::Xp { gained, .. } = ana.expect_within("experience", 60, earned).await else {
+        unreachable!()
+    };
+    assert_eq!(gained, xp::COMPUTER_WIN + xp::COMPUTER_PER_BALL * checked.stats.balls);
+    let ServerMsg::CoinsEarned { amount, .. } = ana
+        .expect_within("coins", 10, |m| {
+            matches!(m, ServerMsg::CoinsEarned { reason, .. } if reason == "win")
+        })
+        .await
+    else {
+        unreachable!()
+    };
+    assert_eq!(amount as i64, snook_legend_server::account::COINS_PER_COMPUTER_WIN);
+    let ServerMsg::Missions { daily, weekly, .. } =
+        ana.expect_within("missions", 10, |m| matches!(m, ServerMsg::Missions { .. })).await
+    else {
+        unreachable!()
+    };
+    for m in daily.iter().chain(&weekly) {
+        let mission = missions::mission(&m.code).unwrap();
+        let counted = missions::counts(mission.goal, true, &checked.stats);
+        assert_eq!(m.progress, counted.min(mission.target), "{}", m.code);
+    }
+    // The same game again: nothing more.
+    let user = server.store.user_by_name("ana").await.unwrap().unwrap();
+    ana.send(ClientMsg::ComputerGame { opponent, replay }).await;
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    assert_eq!(server.store.user_by_id(user.id).await.unwrap().unwrap().xp, user.xp);
+}
+
+/// All of a day's missions done: a bonus, once.
+#[tokio::test]
+async fn the_days_missions_together_bring_a_bonus() {
+    use snook_legend_core::stats::ShotStats;
+    use snook_legend_proto::missions;
+    let (url, server) = start().await;
+    let mut ana = Client::register(&url, "ana").await;
+    let user = server.store.user_by_name("ana").await.unwrap().unwrap();
+    let bonus = |m: &ServerMsg| {
+        matches!(m, ServerMsg::CoinsEarned { reason, amount }
+            if reason == "missions" && *amount == missions::ALL_DAILY_REWARD)
+    };
+    let mut stats = ShotStats::default();
+    (stats.balls, stats.spin_pots, stats.runs) = (100, 100, 10);
+    for _ in 0..4 {
+        snook_legend_server::missions::after_game(&server, &user, true, &stats).await;
+        for goal in [missions::Goal::Daily, missions::Goal::Drills] {
+            snook_legend_server::missions::after(&server, &user, goal).await;
+        }
+    }
+    ana.expect_within("the bonus", 5, bonus).await;
+    // Everything the server had to say has arrived: only one.
+    snook_legend_server::account::award_xp(&server, &user, 7).await;
+    ana.expect_within("the last", 5, |m| matches!(m, ServerMsg::Xp { gained: 7, .. })).await;
+    assert_eq!(ana.seen.iter().filter(|m| bonus(m)).count(), 1);
 }

@@ -146,6 +146,7 @@ async fn submit(
     let xp = snook_legend_proto::xp::DAILY_ATTEMPT
         + snook_legend_proto::xp::DAILY_PER_BALL * outcome.balls;
     crate::account::award_xp(server, me, xp).await;
+    crate::missions::after(server, me, snook_legend_proto::missions::Goal::Daily).await;
     let mut coins = 0;
     if first_clear {
         // Tried again on a moment's trouble: the first clear is counted

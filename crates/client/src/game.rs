@@ -19,6 +19,41 @@ use crate::i18n::{t, tw};
 use crate::ui::{FeedKind, FeedLine};
 use crate::{MatchMode, MatchSettings};
 
+/// A game against the computer as the server checks it (see
+/// [`snook_legend_proto::ClientMsg::ComputerGame`]).
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ComputerRun {
+    /// Who the computer is ([`snook_legend_proto::ladder::player_of`]).
+    pub opponent: String,
+    pub record: snook_legend_proto::replay::Replay,
+    /// Over, and sent (or not to be).
+    #[serde(default)]
+    pub sent: bool,
+}
+
+impl ComputerRun {
+    /// The code of `o` for the server (on rung `rung` of the tour): none
+    /// for a ghost, whose style only its measuring knows.
+    fn code_of(o: &crate::opponents::Opponent, rung: Option<u8>) -> Option<String> {
+        use crate::opponents::Opponent;
+        if let Some(rung) = rung {
+            return Some(format!("tour:{rung}"));
+        }
+        match o {
+            Opponent::Level { level } => Some(
+                match level {
+                    Difficulty::Easy => "easy",
+                    Difficulty::Medium => "medium",
+                    Difficulty::Hard => "hard",
+                }
+                .to_string(),
+            ),
+            Opponent::Personality { code } => o.as_personality().map(|_| code.clone()),
+            Opponent::Ghost { .. } => None,
+        }
+    }
+}
+
 /// Who controls a seat.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Controller {
@@ -345,6 +380,9 @@ pub struct Match {
     /// A game of the ladder: its rung and every stroke (the final game is
     /// sent to the server to claim the reward).
     pub ladder: Option<crate::ladder::LadderRun>,
+    /// A game against the computer: every stroke, for the server to check
+    /// (it brings experience and coins, and counts for the missions).
+    pub computer: Option<ComputerRun>,
     /// An attempt at the daily challenge.
     pub daily: Option<DailyRun>,
     /// An attempt against the clock.
@@ -664,7 +702,16 @@ impl Match {
                 dealt: false,
                 account: String::new(),
             });
+        let computer = opponent
+            .as_ref()
+            .and_then(|o| ComputerRun::code_of(o, settings.ladder))
+            .map(|opponent| ComputerRun {
+                opponent,
+                record: snook_legend_proto::replay::Replay::new(seed, 0, settings.rules),
+                sent: false,
+            });
         let mut m = Match {
+            computer,
             game: EightBallGame::new(seed, 0, settings.rules),
             names,
             controllers,
@@ -928,6 +975,11 @@ impl Match {
         {
             self.begin_turn();
         }
+        if let (Some(run), Some(p)) =
+            (&mut self.computer, self.opponent.as_ref().and_then(|o| o.as_personality()))
+        {
+            run.opponent = format!("cup:{}", p.code);
+        }
     }
 
     /// A game against the computer saved by [`crate::saved`], picked up again.
@@ -944,6 +996,7 @@ impl Match {
         // Picked up again: no introduction.
         m.intro_seen = true;
         m.ladder = saved.ladder.clone();
+        m.computer = saved.computer.clone();
         if let Some(run) = &saved.ladder {
             m.controllers[1] = Controller::Computer(snook_legend_proto::ladder::tour_form(
                 &saved.opponent().player(),
@@ -1055,6 +1108,7 @@ impl Match {
             };
         }
         let mut m = Match {
+            computer: None,
             cue_looks: [
                 (players[0].cue.clone(), players[0].chalk.clone()),
                 (players[1].cue.clone(), players[1].chalk.clone()),
@@ -1284,6 +1338,16 @@ impl Match {
         self.rematched = human && !self.free_play && !self.practice;
     }
 
+    /// Keeps a stroke of a game against the computer.
+    fn record_stroke(&mut self, stroke: snook_legend_proto::replay::Stroke) {
+        if let Some(run) = self.ladder.as_mut() {
+            run.record.strokes.push(stroke.clone());
+        }
+        if let Some(run) = self.computer.as_mut() {
+            run.record.strokes.push(stroke);
+        }
+    }
+
     /// Starts a new game from the rack `seed`, `breaker` to break. The
     /// tour's final, played for the reward, is dealt by the server.
     pub fn deal(&mut self, seed: u64, breaker: usize) {
@@ -1307,6 +1371,10 @@ impl Match {
             run.reported = false;
             run.dealt = false;
             run.account.clear();
+        }
+        if let Some(run) = self.computer.as_mut() {
+            run.record = snook_legend_proto::replay::Replay::new(seed, breaker % 2, rules);
+            run.sent = false;
         }
         self.stats = [ShotStats::default(); 2];
         self.visit_run = (0, 0);
@@ -1658,16 +1726,13 @@ impl Match {
                     run.strokes.push(shot);
                 }
                 crate::time_attack::record_stroke(self, shot);
-                if let Some(run) = self.ladder.as_mut() {
-                    let cue_ball =
-                        self.game.ball_in_hand().map(|_| self.game.ball(BallId::CUE).xy());
-                    run.record.strokes.push(snook_legend_proto::replay::Stroke::Shot {
-                        shot,
-                        called: self.called_pocket,
-                        cue_ball,
-                        timeout: false,
-                    });
-                }
+                let cue_ball = self.game.ball_in_hand().map(|_| self.game.ball(BallId::CUE).xy());
+                self.record_stroke(snook_legend_proto::replay::Stroke::Shot {
+                    shot,
+                    called: self.called_pocket,
+                    cue_ball,
+                    timeout: false,
+                });
                 if let Some(o) = self.online.as_mut() {
                     let turn = self.game.shots_taken();
                     let cue_ball =
@@ -1925,9 +1990,7 @@ impl Match {
         if self.game.choose(option).is_err() {
             return;
         }
-        if let Some(run) = self.ladder.as_mut() {
-            run.record.strokes.push(snook_legend_proto::replay::Stroke::Choice { option });
-        }
+        self.record_stroke(snook_legend_proto::replay::Stroke::Choice { option });
         self.tell_choice(chooser, choice, option);
         self.begin_turn();
     }
@@ -2058,9 +2121,7 @@ impl Match {
         }
         let (before, seat) = (self.game.clone(), self.game.current_player());
         self.game.time_foul();
-        if let Some(run) = self.ladder.as_mut() {
-            run.record.strokes.push(snook_legend_proto::replay::Stroke::TimeFoul);
-        }
+        self.record_stroke(snook_legend_proto::replay::Stroke::TimeFoul);
         if !self.tell_time_foul(&before, seat) {
             self.begin_turn();
         }
@@ -2225,9 +2286,7 @@ impl Match {
                     // every frame.
                     let (before, seat) = (self.game.clone(), self.game.current_player());
                     self.game.time_foul();
-                    if let Some(run) = self.ladder.as_mut() {
-                        run.record.strokes.push(snook_legend_proto::replay::Stroke::TimeFoul);
-                    }
+                    self.record_stroke(snook_legend_proto::replay::Stroke::TimeFoul);
                     if !self.tell_time_foul(&before, seat) {
                         self.begin_turn();
                     }

@@ -447,6 +447,8 @@ pub struct Lounge {
     queue: Vec<Queued>,
     /// Pairs the queue matched recently (not matched again right away).
     recent_pairs: VecDeque<(String, String, Instant)>,
+    /// Opponents found who were asked first (see [`QueueAsk`]).
+    queue_asks: Vec<QueueAsk>,
     effects: Option<UnboundedSender<Effect>>,
     /// Shots to simulate, on a queue of their own (see [`Lounge::simulate_on`]).
     shots: Option<UnboundedSender<Effect>>,
@@ -515,6 +517,38 @@ pub struct Lounge {
     /// The banned words, the pinned line, why players were muted.
     moderation: moderation::Moderation,
 }
+
+/// "Play now" found an opponent for a player who fills the wait with a game
+/// against the computer: they are asked first, with an invitation of the
+/// usual kind (see [`Lounge::ask_queued`]).
+struct QueueAsk {
+    /// The two of them; an invitation goes from the first to the second,
+    /// and back too when both are playing the computer.
+    pair: [String; 2],
+    at: Instant,
+    /// Not answered yet.
+    open: bool,
+    /// Someone said no (the two aren't put together again for a while).
+    declined: bool,
+}
+
+impl QueueAsk {
+    fn is(&self, a: &str, b: &str) -> bool {
+        let [x, y] = &self.pair;
+        (x == a && y == b) || (x == b && y == a)
+    }
+
+    fn has(&self, k: &str) -> bool {
+        self.pair.iter().any(|p| p == k)
+    }
+}
+
+/// How long the opponent found has to answer before the search goes on
+/// without them, and how long until the same two are asked again (after no
+/// answer, and after a no).
+const QUEUE_ASK_FOR: Duration = Duration::from_secs(40);
+const QUEUE_ASK_AGAIN: Duration = Duration::from_secs(120);
+const QUEUE_ASK_DECLINED: Duration = Duration::from_secs(5 * 60);
 
 struct Queued {
     key: String,
@@ -1569,7 +1603,9 @@ impl Lounge {
         for from in waiting {
             self.invites.remove(&(from.clone(), k.to_string()));
             self.send(k, ServerMsg::InviteCancelled { from: self.display(&from) });
-            self.send(&from, ServerMsg::InviteFailed { reason: FOCUSED.into() });
+            if !self.asked_by_queue(&from, k) {
+                self.send(&from, ServerMsg::InviteFailed { reason: FOCUSED.into() });
+            }
         }
     }
 
@@ -1580,7 +1616,7 @@ impl Lounge {
             self.invites.remove(&(from.clone(), to.clone()));
             if from == k {
                 self.send(&to, ServerMsg::InviteCancelled { from: self.display(&from) });
-            } else {
+            } else if !self.asked_by_queue(&from, &to) {
                 self.send(&from, ServerMsg::InviteDeclined { by: self.display(&to) });
             }
         }
@@ -1804,6 +1840,7 @@ impl Lounge {
             | ClientMsg::CorrChoose { .. }
             | ClientMsg::CorrResign { .. }
             | ClientMsg::LadderClaim { .. }
+            | ClientMsg::ComputerGame { .. }
             | ClientMsg::GhostStyle { .. }
             | ClientMsg::Inbox
             | ClientMsg::InboxRead { .. }
@@ -2183,6 +2220,8 @@ impl Lounge {
             waited_secs: 0,
             range: 0,
         };
+        // Whoever was being asked to play them no longer is.
+        self.end_queue_asks(|a| a.has(k));
         match self.queue.iter().position(|q| q.key == k) {
             Some(at) => {
                 let q = self.queue.remove(at);
@@ -2195,6 +2234,100 @@ impl Lounge {
             }
             None => {}
         }
+    }
+
+    /// The invitation from `a` to `b` (or back) is the queue's, not one of
+    /// theirs: nobody is told that "theirs" was declined.
+    fn asked_by_queue(&self, a: &str, b: &str) -> bool {
+        self.queue_asks.iter().any(|q| q.open && q.is(a, b))
+    }
+
+    /// Withdraws the queue's invitations still open that `which` picks.
+    fn end_queue_asks(&mut self, which: impl Fn(&QueueAsk) -> bool) {
+        let mut ended = Vec::new();
+        for ask in self.queue_asks.iter_mut().filter(|a| a.open && which(a)) {
+            ask.open = false;
+            ended.push(ask.pair.clone());
+        }
+        for [a, b] in ended {
+            for (from, to) in [(&a, &b), (&b, &a)] {
+                if self.invites.remove(&(from.clone(), to.clone())).is_some() {
+                    self.send(to, ServerMsg::InviteCancelled { from: self.display(from) });
+                }
+            }
+        }
+    }
+
+    /// An opponent was found for someone who is passing the time against the
+    /// computer: their game isn't taken from under them, they are invited
+    /// (both, when both are playing the computer) and go on searching
+    /// meanwhile.
+    fn ask_queued(&mut self, a: String, b: String, offer: Offer) {
+        let busy = |k: &str| self.sessions.get(k).is_some_and(|s| s.vs_computer);
+        let both = busy(&a) && busy(&b);
+        // From the one who is free.
+        let (from, to) = if busy(&b) { (a, b) } else { (b, a) };
+        let mut ways = vec![(from.clone(), to.clone())];
+        if both {
+            ways.push((to.clone(), from.clone()));
+        }
+        let Offer { rated, rules } = offer;
+        for (f, t) in ways {
+            self.send(&t, ServerMsg::Invited { from: self.display(&f), rated, rules });
+            self.invites.insert((f, t), offer);
+        }
+        self.queue_asks.retain(|q| !q.is(&from, &to));
+        self.queue_asks.push(QueueAsk {
+            pair: [from, to],
+            at: Instant::now(),
+            open: true,
+            declined: false,
+        });
+    }
+
+    /// `me` answered the queue's invitation to play `from`.
+    fn answer_queued(&mut self, me: &str, from: &str, accept: bool, offer: Offer) {
+        // The other one was asked too, and hasn't answered.
+        let theirs = (me.to_string(), from.to_string());
+        if accept {
+            if self.invites.contains_key(&theirs) {
+                return;
+            }
+        } else {
+            for ask in self.queue_asks.iter_mut().filter(|a| a.is(me, from)) {
+                ask.open = false;
+                ask.declined = true;
+                ask.at = Instant::now();
+            }
+            if self.invites.remove(&theirs).is_some() {
+                self.send(from, ServerMsg::InviteCancelled { from: self.display(me) });
+            }
+            return;
+        }
+        let waiting = |k: &str| self.queue.iter().any(|q| q.key == k);
+        let fine = waiting(me)
+            && waiting(from)
+            && self.invitable(me)
+            && self.invitable(from)
+            && !self.tournament_busy(me)
+            && !self.tournament_busy(from)
+            && !self.blocks(me, from)
+            && !self.blocks(from, me);
+        self.queue_asks.retain(|a| !a.is(me, from));
+        if !fine {
+            return self.send(
+                me,
+                ServerMsg::InviteFailed { reason: "That player is no longer available.".into() },
+            );
+        }
+        let now = Instant::now();
+        for q in self.queue.iter().filter(|q| q.key == me || q.key == from) {
+            self.queue_waits.push_back(now.duration_since(q.since).as_secs() as u32);
+        }
+        self.recent_pairs.push_back((from.to_string(), me.to_string(), now));
+        self.leave_finished(from);
+        self.leave_finished(me);
+        self.start_room([from.to_string(), me.to_string()], offer, None, None, false);
     }
 
     /// Pairs whoever can be paired: the closest ratings first, within what
@@ -2216,6 +2349,12 @@ impl Lounge {
         for k in gone {
             self.queue_leave(&k, false);
         }
+        // Asked, and no answer: the search goes on without them.
+        self.end_queue_asks(|a| now.duration_since(a.at) >= QUEUE_ASK_FOR);
+        self.queue_asks.retain(|a| {
+            let again = if a.declined { QUEUE_ASK_DECLINED } else { QUEUE_ASK_AGAIN };
+            a.open || now.duration_since(a.at) < again
+        });
         loop {
             let mut best: Option<(usize, usize, i32)> = None;
             for i in 0..self.queue.len() {
@@ -2241,6 +2380,16 @@ impl Lounge {
                     if recent && waited(a).min(waited(b)) < 45.0 {
                         continue;
                     }
+                    // Someone playing the computer is asked first: one
+                    // question at a time, and not the same one over and over.
+                    let busy = |q: &Queued| self.sessions[&q.key].vs_computer;
+                    if (busy(a) || busy(b))
+                        && self.queue_asks.iter().any(|q| {
+                            q.is(&a.key, &b.key) || (q.open && (q.has(&a.key) || q.has(&b.key)))
+                        })
+                    {
+                        continue;
+                    }
                     let ra = self.sessions[&a.key].user.records.get(a.rules).rating;
                     let rb = self.sessions[&b.key].user.records.get(b.rules).rating;
                     let gap = (ra - rb).unsigned_abs();
@@ -2251,6 +2400,13 @@ impl Lounge {
                 }
             }
             let Some((i, j, _)) = best else { break };
+            if [i, j].iter().any(|n| self.sessions[&self.queue[*n].key].vs_computer) {
+                let (a, b) = (&self.queue[i], &self.queue[j]);
+                let offer = Offer { rated: a.rated, rules: a.rules };
+                let (a, b) = (a.key.clone(), b.key.clone());
+                self.ask_queued(a, b, offer);
+                continue;
+            }
             let b = self.queue.remove(j);
             let a = self.queue.remove(i);
             for q in [&a, &b] {
@@ -2620,6 +2776,9 @@ impl Lounge {
                 ServerMsg::InviteFailed { reason: "That invitation is no longer valid.".into() },
             );
         };
+        if self.asked_by_queue(from, me) {
+            return self.answer_queued(me, from, accept, offer);
+        }
         if !accept {
             self.send(from, ServerMsg::InviteDeclined { by: self.display(me) });
             return;

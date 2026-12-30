@@ -1870,6 +1870,18 @@ impl Store {
     ) -> StoreResult<bool> {
         dispatch!(self, s => s.record_ladder_claim(user_id, rack_seed, strokes, at))
     }
+    /// Counts a game against the computer for `user_id`: false if this rack
+    /// was counted before, or `cap` of them were on this day.
+    pub async fn computer_game(
+        &self,
+        user_id: i64,
+        seed: u64,
+        day: i64,
+        cap: u32,
+        at: i64,
+    ) -> StoreResult<bool> {
+        dispatch!(self, s => s.computer_game(user_id, seed, day, cap, at))
+    }
     /// Keeps a final of the tour dealt to `user_id`: its rack and breaker
     /// (only the newest [`LADDER_TICKETS_KEPT`] of each account stay).
     pub async fn issue_ladder_ticket(

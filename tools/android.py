@@ -90,10 +90,14 @@ BUNDLETOOL_SHA256 = "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d910
 # activity they bring is in android/AndroidManifest.xml.
 GOOGLE_MAVEN = "https://dl.google.com/android/maven2/"
 LIBRARIES = [
-    ("com/google/android/play/review/2.0.2/review-2.0.2.aar", "?"),
-    ("com/google/android/play/core-common/2.0.4/core-common-2.0.4.aar", "?"),
-    ("com/google/android/gms/play-services-tasks/18.2.0/play-services-tasks-18.2.0.aar", "?"),
-    ("com/google/android/gms/play-services-basement/18.4.0/play-services-basement-18.4.0.aar", "?"),
+    ("com/google/android/play/review/2.0.2/review-2.0.2.aar",
+     "1602026678231dba0f7482d1244e45ff83d9ff22fc8b6d6be8961228ac7a32dd"),
+    ("com/google/android/play/core-common/2.0.4/core-common-2.0.4.aar",
+     "36400824014fc61d9379b13dd1ab13f6514847fb04347c0fdfe618bace78f3ed"),
+    ("com/google/android/gms/play-services-tasks/18.2.0/play-services-tasks-18.2.0.aar",
+     "7f2aaa8f502068eaf54356ca92aec04271d6e7c416c52c45c0d23440fcbd1654"),
+    ("com/google/android/gms/play-services-basement/18.4.0/play-services-basement-18.4.0.aar",
+     "ce5c936fd66814b3602f5c6a5e929911ff973d4b05f6de9996da596bef97cad2"),
 ]
 
 DEBUG_PASSWORD = "android"

@@ -2318,6 +2318,10 @@ pub enum ClientMsg {
     DmSend {
         to: String,
         text: String,
+        /// The message of the conversation it answers (since 0.15; one
+        /// that isn't there any more is left out).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        reply_to: Option<i64>,
     },
     /// The conversation with a friend: its newest messages, or those before
     /// the message numbered `before`.

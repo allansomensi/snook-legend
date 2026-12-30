@@ -2825,3 +2825,4 @@ Copy link	リンクをコピー
 Send feedback	フィードバックを送る
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	不具合、アイデア、変えてほしいこと：{address} に書いてください。ゲームを作っている本人に届きます。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legendで一緒に3Dビリヤードをしよう：本物の物理、オンライン、スマホでもパソコンでも。{url}
+Reply	返信

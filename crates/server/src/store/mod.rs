@@ -1035,7 +1035,7 @@ macro_rules! dispatch {
 
 // (After the macro: it dispatches these too.)
 mod match_social;
-pub use match_social::{DM_KEPT, DM_THREADS, DmRow, DmThreadRow, WeekRow};
+pub use match_social::{DM_KEPT, DM_THREADS, DmQuote, DmRow, DmThreadRow, WeekRow};
 mod security;
 pub use security::{Device, TokenPurpose, Totp};
 mod modes;

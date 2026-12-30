@@ -238,7 +238,7 @@ impl InboxScreen {
         // (Esc with a field focused, or the emoji open, is theirs.)
         let narrow = w - 2.0 * PAD < WIDE;
         if screen_header_until(ui, r, Icon::Envelope, t("Inbox"), Some(&subtitle), switch.x - 16.0)
-            || (ui.escape() && ui.focus.is_none())
+            || (ui.escape() && ui.focus.is_none() && !online.dms.leave_answer())
         {
             let reading = online.dms.open.is_some() || self.composing.is_some();
             if self.messages && reading && narrow {

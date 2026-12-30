@@ -182,8 +182,9 @@ Rated games use Elo (`snook_legend_core::rating`). See `docs/DEPLOY.md` for limi
   JSON, at most 8 KB) → `settings_saved { updated_at }`; after signing in
   the server sends `settings { data, updated_at }` (empty, at 0, when none).
   The game keeps the newest (see `crates/client/src/sync.rs`).
-- Private messages: `dm_send { to, text }` → `dm { message }` to both
-  (stored for a player who is offline); `dm_history { with, before }` →
+- Private messages: `dm_send { to, text, reply_to }` → `dm { message }` to both
+  (stored for a player who is offline; `reply_to`: the message of the
+  conversation it answers, if any, quoted in the message's `reply`); `dm_history { with, before }` →
   `dm_history { with, messages, more }` (50 a page); `dm_read { with }`;
   `dm_threads` → `dm_threads { threads }` (also after signing in when there
   are some). The game shows them in the inbox (Messages) and over the

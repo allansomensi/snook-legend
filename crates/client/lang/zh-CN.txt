@@ -2825,3 +2825,4 @@ Copy link	复制链接
 Send feedback	发送反馈
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	发现错误、有个想法或想改变什么：写信到 {address}，会直接送到制作游戏的人手里。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	来 Snook Legend 和我一起打3D台球吧：真实物理，在线对战，手机电脑都能玩。{url}
+Reply	回复

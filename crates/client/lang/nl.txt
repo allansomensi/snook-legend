@@ -2825,3 +2825,4 @@ Copy link	Link kopiëren
 Send feedback	Feedback sturen
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Een fout, een idee, iets wat je zou veranderen: schrijf naar {address}, dat komt bij wie het spel maakt.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Speel 3D-pool met me in Snook Legend: echte natuurkunde, online, op telefoon en computer. {url}
+Reply	Beantwoorden

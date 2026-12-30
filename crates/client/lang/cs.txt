@@ -2825,3 +2825,4 @@ Copy link	Kopírovat odkaz
 Send feedback	Poslat zpětnou vazbu
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Chyba, nápad, něco, co bys změnil: napiš na {address}, dostane to ten, kdo hru dělá.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Pojď si se mnou zahrát 3D kulečník ve hře Snook Legend: skutečná fyzika, online, na telefonu i počítači. {url}
+Reply	Odpovědět

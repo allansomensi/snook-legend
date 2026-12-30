@@ -2825,3 +2825,4 @@ Copy link	نسخ الرابط
 Send feedback	أرسل ملاحظاتك
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	خلل، فكرة، شيء تودّ تغييره: اكتب إلى {address}، فهو يصل إلى من يصنع اللعبة.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	تعال العب البلياردو ثلاثي الأبعاد معي في Snook Legend: فيزياء حقيقية، عبر الإنترنت، على الهاتف والحاسوب. {url}
+Reply	رد

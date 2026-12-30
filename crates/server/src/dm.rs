@@ -22,13 +22,14 @@
 use std::collections::{HashMap, HashSet};
 
 use snook_legend_proto::dm::{
-    DirectMessage, DmThread, HISTORY_PAGE, MESSAGES_FROM_ANYONE, NEW_A_DAY, UNANSWERED, clean_dm,
+    DirectMessage, DmThread, HISTORY_PAGE, MESSAGES_FROM_ANYONE, NEW_A_DAY, Quote, UNANSWERED,
+    clean_dm, quoted,
 };
 use snook_legend_proto::{ClientMsg, PlayerStatus, Rules, ServerMsg, is_quick_phrase};
 
 use crate::limits::Bucket;
 use crate::lounge::{PHRASES_ONLY, chat_off_reason, phrases_only, player_info};
-use crate::store::{DmRow, FriendState, User};
+use crate::store::{DmQuote, DmRow, FriendState, User};
 use crate::{Server, now};
 
 /// What a player who may not write to someone is told (whatever the
@@ -105,6 +106,7 @@ fn message(row: DmRow, names: &HashMap<i64, String>, others: bool) -> DirectMess
         from: name(row.from),
         to: name(row.to),
         links: snook_legend_proto::links::shown(&row.text, others),
+        reply: row.reply.map(|q| Quote { id: q.id, from: name(q.from), text: q.text }),
         text: row.text,
         at: row.at,
         read: row.read_at.is_some(),
@@ -125,7 +127,7 @@ pub async fn handle(
     let me = server.with(|l| l.session_user(&me.username).cloned()).unwrap_or_else(|| me.clone());
     let error = |message: &str| send(ServerMsg::Error { message: message.into() });
     match msg {
-        ClientMsg::DmSend { to, text } => {
+        ClientMsg::DmSend { to, text, reply_to } => {
             let text = clean_dm(&text);
             if text.is_empty() {
                 return;
@@ -168,7 +170,19 @@ pub async fn handle(
             if let Some(refusal) = crate::lounge::link_refusal(&me, &text, open) {
                 return send(server.with(|l| l.refusal_msg(&me.username, place, refusal)));
             }
-            match server.store.dm_send(me.id, other.id, &text, at).await {
+            // The message it answers: only one of this conversation (any
+            // other number, or one gone since, leaves it a plain message).
+            let reply = match reply_to {
+                None => None,
+                Some(id) => match server.store.dm_between(me.id, other.id, id).await {
+                    Ok(m) => m.map(|m| DmQuote { id: m.id, from: m.from, text: quoted(&m.text) }),
+                    Err(e) => {
+                        tracing::warn!("direct message from {}: {e}", me.username);
+                        None
+                    }
+                },
+            };
+            match server.store.dm_send(me.id, other.id, &text, at, reply.as_ref()).await {
                 Ok(mut row) => {
                     // Online, with a game that shows it: it reaches them
                     // now, and the one who wrote sees it did.

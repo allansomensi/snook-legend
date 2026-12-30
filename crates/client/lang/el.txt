@@ -2825,3 +2825,4 @@ Copy link	Αντιγραφή συνδέσμου
 Send feedback	Αποστολή σχολίων
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ένα σφάλμα, μια ιδέα, κάτι που θα άλλαζες: γράψε στο {address}, που φτάνει σε αυτόν που φτιάχνει το παιχνίδι.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Έλα να παίξουμε μπιλιάρδο 3D στο Snook Legend: αληθινή φυσική, online, σε κινητό και υπολογιστή. {url}
+Reply	Απάντηση

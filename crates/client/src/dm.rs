@@ -8,7 +8,9 @@
 //! got (a clock while it goes, one tick once the server has it, two once
 //! the other's game has it, two in gold once read), the days between them,
 //! whether the other is online (or when they last were) and when they are
-//! typing.
+//! typing. A message may answer another of the conversation (a swipe on a
+//! phone, a button beside it under a mouse): it shows whom and what it
+//! answers, and a click there goes to that message.
 
 use std::collections::HashMap;
 
@@ -16,7 +18,7 @@ use macroquad::prelude::*;
 
 use snook_legend_proto::activity::{Activity, Pastime};
 use snook_legend_proto::dm::{
-    DirectMessage, DmThread, MAX_DM_LEN, TYPING_EVERY, TYPING_SHOWN, clean_dm,
+    DirectMessage, DmThread, MAX_DM_LEN, Quote, TYPING_EVERY, TYPING_SHOWN, clean_dm, quoted,
 };
 use snook_legend_proto::{ClientMsg, PlayerInfo, QUICK_CHAT};
 
@@ -69,6 +71,8 @@ struct Pending {
     sent: f64,
     /// The server refused it, or it never came back.
     failed: bool,
+    /// The message it answers.
+    reply: Option<Quote>,
 }
 
 /// One conversation, as far as it was read from the server.
@@ -165,6 +169,8 @@ struct Item<'a> {
     /// The links that light (the server says which; see
     /// [`crate::links`]).
     links: &'a [String],
+    /// The message it answers.
+    reply: Option<&'a Quote>,
     at: i64,
     tick: Option<Tick>,
 }
@@ -192,6 +198,8 @@ struct Bubble {
     last: bool,
     jumbo: bool,
     time: String,
+    /// The room at its top for the message it answers (0: none).
+    quote_h: f32,
 }
 
 /// The rows of a conversation laid out (top, height), and what they were
@@ -205,6 +213,21 @@ struct Layout {
     first_id: i64,
 }
 
+impl Layout {
+    /// Where the first bubble is.
+    fn first_bubble(&self) -> Option<f32> {
+        self.rows.iter().find_map(|(y, _, r)| matches!(r, Row::Bubble(_)).then_some(*y))
+    }
+
+    /// Where the bubble of message `id` is.
+    fn bubble_of(&self, items: &[Item], id: i64) -> Option<f32> {
+        self.rows.iter().find_map(|(y, _, r)| match r {
+            Row::Bubble(b) => (items.get(b.item)?.id == id).then_some(*y),
+            _ => None,
+        })
+    }
+}
+
 /// The open conversation's view: where it is scrolled to, and what came
 /// below while the reader was further up.
 #[derive(Default)]
@@ -213,13 +236,43 @@ struct View {
     layout: Layout,
     /// Taken to the newest (or the unread line) once its messages come.
     settle: bool,
-    /// The view was at the newest last frame (new messages keep it there).
+    /// The view rests at the newest, or is on its way there (new messages
+    /// keep it there). The least move up leaves it.
     at_end: bool,
+    /// Close enough to the newest to have them in sight.
+    near_end: bool,
     /// Messages from the other that came below while scrolled up.
     below: u32,
     /// Unread messages when it was opened (a line above the first of them).
     unread: u32,
+    /// A finger on a message, moving sideways: which, and where it began
+    /// (far enough, it answers the message).
+    swipe: Option<Swipe>,
+    /// The message a quote was clicked for: gone to once its page is here.
+    seek: Option<i64>,
+    /// The message gone to, lit for a moment, and since when.
+    lit: Option<(i64, f64)>,
 }
+
+/// A message dragged sideways by a finger.
+#[derive(Debug, Clone, Copy)]
+struct Swipe {
+    id: i64,
+    from: Vec2,
+    /// It moved sideways enough to be a swipe (the list no longer scrolls
+    /// with this finger).
+    on: bool,
+}
+
+/// How far a finger pulls a message to answer it, and at most.
+const SWIPE: f32 = 52.0;
+const SWIPE_MAX: f32 = 72.0;
+/// How long the message gone to from a quote stays lit (seconds).
+const LIT_SECS: f64 = 1.6;
+/// The bar over the field that shows the message being answered.
+const REPLY_BAR_H: f32 = 48.0;
+/// The room of a quoted message in a bubble, with the space under it.
+const QUOTE_H: f32 = 44.0;
 
 /// The player's conversations.
 #[derive(Default)]
@@ -235,6 +288,8 @@ pub struct Dms {
     /// conversation opens again.
     input: String,
     draft_of: Option<String>,
+    /// The message being answered (of the open conversation).
+    replying: Option<Quote>,
     drafts: HashMap<String, String>,
     view: View,
     emoji: crate::emoji_tray::EmojiTray,
@@ -294,7 +349,7 @@ impl Dms {
             }
             c.messages.push(message.clone());
             c.messages.sort_by_key(|m| m.id);
-            if open && !mine && !self.view.at_end {
+            if open && !mine && !self.view.near_end {
                 self.view.below += 1;
             }
         }
@@ -400,7 +455,7 @@ impl Dms {
     pub fn open_with(&mut self, name: &str) -> Vec<ClientMsg> {
         let unread = self.unread(name);
         self.open = Some(name.to_string());
-        self.view = View { settle: true, at_end: true, unread, ..View::default() };
+        self.view = View { settle: true, at_end: true, near_end: true, unread, ..View::default() };
         // What was being written to someone stays for them; theirs comes
         // back, if anything was left.
         let input = std::mem::take(&mut self.input);
@@ -409,6 +464,7 @@ impl Dms {
         {
             self.drafts.insert(key(&prev), input);
         }
+        self.replying = None;
         self.input = self.drafts.remove(&key(name)).unwrap_or_default();
         self.draft_of = Some(name.to_string());
         // (A draft coming back isn't typing.)
@@ -469,13 +525,20 @@ impl Dms {
         let inner = Rect::new(r.x + 1.0, r.y + 1.0, r.w - 2.0, r.h - 2.0);
         let (out, action, close) = self.conversation_with(ui, inner, me, phrases_only, peer, true);
         let busy = self.phrases_open || self.emoji.open;
-        let closing = close || (!busy && (ui.escape() || ui.dismissed(r)));
+        let closing =
+            close || (!busy && ((ui.escape() && !self.leave_answer()) || ui.dismissed(r)));
         // Nothing under it takes a click.
         ui.block(Rect::new(0.0, 0.0, sw, sh));
         if closing {
             self.close(ui);
         }
         (out, action)
+    }
+
+    /// Leaves the message being answered, if one is (Escape does, before
+    /// it closes the conversation).
+    pub fn leave_answer(&mut self) -> bool {
+        self.replying.take().is_some()
     }
 
     /// Closes the open conversation.
@@ -527,13 +590,17 @@ impl Dms {
         } else {
             ui.text_area_height(&self.input, field_w, 5).max(38.0)
         };
-        let composer_h = field_h + 24.0;
+        let bar_h = if self.replying.is_some() { REPLY_BAR_H } else { 0.0 };
+        let composer_h = field_h + 24.0 + bar_h;
         let log = Rect::new(r.x, r.y + header_h, r.w, r.h - header_h - composer_h);
         draw_rectangle(log.x, log.y, log.w, log.h, Color::new(0.0, 0.0, 0.0, 0.22));
         let (asked, profile) = self.messages(ui, log, &with, me);
         out.extend(asked);
         let action = profile.map_or(action, DmAction::Profile);
-        let composer = Rect::new(r.x, log.y + log.h, r.w, composer_h);
+        if bar_h > 0.0 {
+            self.reply_bar(ui, Rect::new(r.x, log.y + log.h, r.w, bar_h), me);
+        }
+        let composer = Rect::new(r.x, log.y + log.h + bar_h, r.w, composer_h - bar_h);
         out.extend(self.composer(ui, composer, field_w, field_h, &with, phrases_only));
         (out, action, closed)
     }
@@ -671,16 +738,21 @@ impl Dms {
         };
         if self.view.layout.key.as_ref() != Some(&lay_key) {
             let old_first = self.view.layout.first_id;
-            let old_h = self.view.layout.height;
+            let old_y = self.view.layout.first_bubble();
             let had = self.view.layout.key.as_ref().is_some_and(|(w, _)| *w == lay_key.0);
             self.view.layout = lay_out(ui, &items, inner_w, self.view.unread);
             self.view.layout.key = Some(lay_key);
             // Older messages came above: what was read stays where it was.
             let first = self.view.layout.first_id;
             if had && first < old_first && old_first != 0 && !self.view.at_end {
-                let grew = self.view.layout.height - old_h;
-                let at = self.view.scroll.offset() + grew;
-                self.view.scroll.jump_to(at);
+                let new_y = self.view.layout.bubble_of(&items, old_first);
+                if let (Some(old), Some(new)) = (old_y, new_y) {
+                    self.view.scroll.shift(new - old);
+                }
+            }
+            // What comes below someone who has the newest in sight is shown.
+            if had && first == old_first && self.view.near_end && !self.view.scroll.held() {
+                self.view.at_end = true;
             }
         }
         let pad = 10.0;
@@ -700,13 +772,36 @@ impl Dms {
             };
             self.view.scroll.jump_to(at.max(0.0));
             self.view.at_end = at >= max - 1.0;
+            self.view.near_end = self.view.at_end;
         } else if self.view.at_end {
             // At the newest: what comes keeps it there.
-            if self.view.scroll.offset() < max - 0.5 {
+            if self.view.scroll.heading() < max - 0.5 {
                 self.view.scroll.scroll_to(max);
             }
         }
+        // A quote was clicked: to the message it quotes, once it is here
+        // (older pages are asked for until it is).
+        if let Some(id) = self.view.seek {
+            if let Some(y) = self.view.layout.bubble_of(&items, id) {
+                self.view.seek = None;
+                self.view.at_end = false;
+                self.view.lit = Some((id, clock()));
+                self.view.scroll.scroll_to((y + pad - log.h * 0.3).clamp(0.0, max));
+            } else if !more {
+                self.view.seek = None;
+            } else if !self.asked_older {
+                self.asked_older = true;
+                let before = c.messages.first().map(|m| m.id);
+                out.push(ClientMsg::DmHistory { with: with.to_string(), before });
+            }
+        }
         let view = ui.scroll_begin(log, &mut self.view.scroll, content_h);
+        // (Letting go of a swipe isn't a tap on what is under it.)
+        let swiping = self.view.swipe.is_some_and(|s| s.on);
+        let pulled = self.view.follow_swipe(ui, &items);
+        let mut answer: Option<Quote> =
+            pulled.and_then(|id| items.iter().find(|i| i.id == id)).map(|i| i.quote(with, me));
+        let mut goto = None;
         // Fewer messages than fit sit at the bottom, against the field.
         let top = view.top() + pad + (log.h - content_h).max(0.0);
         let x = log.x + 14.0;
@@ -742,9 +837,69 @@ impl Dms {
                 Row::Bubble(b) => {
                     let Some(item) = items.get(b.item) else { continue };
                     let bx = if b.mine { x + inner_w - b.w } else { x };
-                    let r = Rect::new(bx, y, b.w, *h - if b.last { 0.0 } else { 2.0 });
-                    let (meta, link) = draw_bubble(ui, b, item, r);
-                    if link.is_some() {
+                    let mut r = Rect::new(bx, y, b.w, *h - if b.last { 0.0 } else { 2.0 });
+                    if crate::touch::enabled() && ui.just_pressed() && item.id > 0 && ui.hovering(r)
+                    {
+                        self.view.swipe = Some(Swipe { id: item.id, from: ui.mouse(), on: false });
+                    }
+                    if let Some(dx) = self.view.swiped(ui, item.id) {
+                        // Pulled by a finger: the answer's arrow comes in
+                        // from the left, gold once letting go answers.
+                        let k = (dx / SWIPE).min(1.0);
+                        let c = vec2(log.x + 8.0 + 14.0 * k, r.y + r.h / 2.0);
+                        let color = if k >= 1.0 { GOLD } else { MUTED };
+                        draw_circle(c.x, c.y, 13.0 * k, Color::new(1.0, 1.0, 1.0, 0.08 * k));
+                        crate::icons::draw(
+                            Icon::Reply,
+                            c,
+                            15.0,
+                            Color::new(color.r, color.g, color.b, k),
+                        );
+                        r.x += dx;
+                    }
+                    if let Some((id, at)) = self.view.lit
+                        && id == item.id
+                    {
+                        let k = 1.0 - ((clock() - at) / LIT_SECS).clamp(0.0, 1.0) as f32;
+                        if k > 0.0 {
+                            draw_rectangle(
+                                log.x,
+                                r.y - 2.0,
+                                log.w,
+                                r.h + 4.0,
+                                Color::new(GOLD.r, GOLD.g, GOLD.b, 0.22 * k),
+                            );
+                        } else {
+                            self.view.lit = None;
+                        }
+                    }
+                    let (meta, link) = draw_bubble(ui, b, item, r, me);
+                    if let Some(q) = item.reply
+                        && b.quote_h > 0.0
+                    {
+                        let at = quote_rect(b, r);
+                        if ui.hovering(at) {
+                            crate::ui::motion::want_cursor(
+                                macroquad::miniquad::CursorIcon::Pointer,
+                            );
+                        }
+                        if ui.clicked(at) && !swiping {
+                            goto = Some(q.id);
+                        }
+                    }
+                    // Under a mouse: a button beside it to answer it.
+                    if item.id > 0 && !crate::touch::enabled() {
+                        let side = 28.0;
+                        let bx = if b.mine { r.x - side - 6.0 } else { r.x + r.w + 6.0 };
+                        let br = Rect::new(bx, r.y + (r.h - side) / 2.0, side, side);
+                        let row = Rect::new(log.x, y, log.w - 12.0, *h);
+                        if ui.hovering(row)
+                            && ui.icon_button_ex(br, Icon::Reply, t("Reply"), true, true)
+                        {
+                            answer = Some(item.quote(with, me));
+                        }
+                    }
+                    if link.is_some() && !swiping {
                         clicked = link;
                     }
                     if ui.hovering(meta) {
@@ -775,8 +930,11 @@ impl Dms {
         }
         // Where the view is now.
         let max_now = (content_h - log.h).max(0.0);
-        self.view.at_end = offset >= max_now - 24.0;
-        if self.view.at_end {
+        // (By where it is heading: a wheel's first step up moves a few pixels
+        // only, and taken as still at the end it was pulled back down.)
+        self.view.at_end = at_newest(self.view.scroll.heading(), max_now);
+        self.view.near_end = self.view.at_end || offset >= max_now - 24.0;
+        if self.view.near_end {
             self.view.below = 0;
         }
         // Up at the oldest shown: the page before it.
@@ -789,7 +947,7 @@ impl Dms {
             crate::ui::spinner(vec2(log.x + log.w / 2.0, log.y + 18.0), 7.0, GOLD);
         }
         // Further up: a way down to the newest (with what came since).
-        if !self.view.at_end {
+        if !self.view.near_end {
             let br = Rect::new(log.x + log.w - 52.0, log.y + log.h - 50.0, 38.0, 38.0);
             ui.block(br);
             let hover = ui.hovering(br);
@@ -815,6 +973,13 @@ impl Dms {
                 self.view.below = 0;
             }
         }
+        if goto.is_some() {
+            self.view.seek = goto;
+        }
+        if let Some(q) = answer {
+            self.replying = Some(q);
+            ui.focus = Some(FIELD);
+        }
         if let Some(local) = retry {
             out.extend(self.retry(with, local));
         }
@@ -828,7 +993,25 @@ impl Dms {
         p.failed = false;
         p.sent = clock();
         p.at = now();
-        Some(ClientMsg::DmSend { to: with.to_string(), text: p.text.clone() })
+        Some(ClientMsg::DmSend {
+            to: with.to_string(),
+            text: p.text.clone(),
+            reply_to: p.reply.as_ref().map(|q| q.id),
+        })
+    }
+
+    /// The message being answered, over the field: who wrote it, its first
+    /// words and a cross to leave it.
+    fn reply_bar(&mut self, ui: &mut Ui, r: Rect, me: &str) {
+        let Some(q) = &self.replying else { return };
+        draw_line(r.x, r.y + 0.5, r.x + r.w, r.y + 0.5, 1.0, BORDER);
+        let close = Rect::new(r.x + r.w - 12.0 - 32.0, r.y + 10.0, 32.0, 32.0);
+        crate::icons::draw(Icon::Reply, vec2(r.x + 26.0, r.y + 26.0), 17.0, GOLD);
+        let at = Rect::new(r.x + 46.0, r.y + 8.0, close.x - 8.0 - r.x - 46.0, QUOTE_H - 6.0);
+        draw_quote(ui, q, at, me);
+        if ui.icon_button_ex(close, Icon::Close, t("Cancel"), true, true) {
+            self.replying = None;
+        }
     }
 
     /// The field to write in (or the quick phrases), the emoji and Send.
@@ -885,8 +1068,10 @@ impl Dms {
                     at: now(),
                     sent: clock(),
                     failed: false,
+                    reply: self.replying.clone(),
                 });
-                out.push(ClientMsg::DmSend { to: with.to_string(), text });
+                let reply_to = self.replying.take().map(|q| q.id);
+                out.push(ClientMsg::DmSend { to: with.to_string(), text, reply_to });
                 // Down to it; the unread line has served.
                 self.view.at_end = true;
                 self.view.unread = 0;
@@ -898,6 +1083,11 @@ impl Dms {
         }
         out
     }
+}
+
+/// A view heading for `heading` of `max` rests at the newest message.
+fn at_newest(heading: f32, max: f32) -> bool {
+    heading >= max - 1.0
 }
 
 /// The colour of text on gold.
@@ -926,6 +1116,7 @@ fn items<'a>(c: &'a Conversation, me: &str) -> Vec<Item<'a>> {
                 mine,
                 text: &m.text,
                 links: &m.links,
+                reply: m.reply.as_ref(),
                 at: m.at,
                 tick: mine.then(|| Tick::of(m)),
             }
@@ -936,10 +1127,74 @@ fn items<'a>(c: &'a Conversation, me: &str) -> Vec<Item<'a>> {
         mine: true,
         text: &p.text,
         links: &[],
+        reply: p.reply.as_ref(),
         at: p.at,
         tick: Some(if p.failed { Tick::Failed } else { Tick::Sending }),
     }));
     out
+}
+
+impl Item<'_> {
+    /// What an answer to it quotes. `with`: the other player.
+    fn quote(&self, with: &str, me: &str) -> Quote {
+        Quote {
+            id: self.id,
+            from: if self.mine { me } else { with }.to_string(),
+            text: quoted(self.text),
+        }
+    }
+}
+
+impl View {
+    /// Follows a finger on a message: sideways, the message comes with it.
+    /// The message to answer, once it is let go far enough.
+    fn follow_swipe(&mut self, ui: &Ui, items: &[Item]) -> Option<i64> {
+        let s = self.swipe.as_mut()?;
+        let d = ui.mouse() - s.from;
+        if self.scroll.held() || !items.iter().any(|i| i.id == s.id) {
+            self.swipe = None;
+            return None;
+        }
+        if !ui.is_down() {
+            let done = s.on && d.x >= SWIPE;
+            let id = s.id;
+            self.swipe = None;
+            return done.then_some(id);
+        }
+        if !s.on && d.x > 9.0 && d.x > d.y.abs() * 1.5 {
+            s.on = true;
+            self.scroll.let_go();
+        }
+        None
+    }
+
+    /// How far message `id` is pulled now.
+    fn swiped(&self, ui: &Ui, id: i64) -> Option<f32> {
+        let s = self.swipe.filter(|s| s.on && s.id == id)?;
+        let dx = (ui.mouse().x - s.from.x).max(0.0);
+        // Past what it takes, it resists.
+        Some(if dx <= SWIPE { dx } else { (SWIPE + (dx - SWIPE) * 0.3).min(SWIPE_MAX) })
+    }
+}
+
+/// Where a bubble in `r` shows the message it answers.
+fn quote_rect(b: &Bubble, r: Rect) -> Rect {
+    Rect::new(r.x + 6.0, r.y + 6.0, r.w - 12.0, b.quote_h - 6.0)
+}
+
+/// A message answered, in `r`: a gold bar, who wrote it and its first words.
+fn draw_quote(ui: &Ui, q: &Quote, r: Rect, me: &str) {
+    rrect(r, 7.0, Color::new(0.0, 0.0, 0.0, 0.24));
+    rrect(Rect::new(r.x, r.y, 3.0, r.h), 1.5, GOLD);
+    let x = r.x + 11.0;
+    let w = r.w - 18.0;
+    let name = if q.from.eq_ignore_ascii_case(me) { t("You") } else { q.from.as_str() };
+    let name = ui.ellipsize(name, w, 12.0);
+    ui.text(&name, x, r.y + 4.0, 12.0, GOLD, true);
+    // (One line: a message of several is shown by its words.)
+    let words = shown(&q.text).split_whitespace().collect::<Vec<_>>().join(" ");
+    let words = ui.ellipsize(&words, w, 13.0);
+    ui.text(&words, x, r.y + 19.0, 13.0, Color::new(CREAM.r, CREAM.g, CREAM.b, 0.72), false);
 }
 
 /// A message's words as the reader sees them (a quick phrase in their
@@ -1011,7 +1266,14 @@ fn lay_out(ui: &Ui, items: &[Item], width: f32, unread: u32) -> Layout {
         let text = shown(item.text);
         let time = crate::localtime::time_of_day(item.at);
         let meta_w = ui.text_size(&time, META, false).x + if item.mine { TICKS_W } else { 0.0 };
-        let big = jumbo(text);
+        // (An answer has a bubble to hold what it quotes.)
+        let big = item.reply.is_none() && jumbo(text);
+        let quote_h = if item.reply.is_some() { QUOTE_H } else { 0.0 };
+        let quote_w = item.reply.map_or(0.0, |q| {
+            let name = ui.text_size(&q.from, 12.0, true).x;
+            let words = ui.text_size(shown(&q.text), 13.0, false).x;
+            (name.max(words) + 32.0).clamp(120.0, max_w)
+        });
         let (lines, w, h) = if big {
             let w = ui.text_size(text.trim(), JUMBO, false).x.max(meta_w) + 4.0;
             (vec![text.trim().to_string()], w, JUMBO + 8.0 + META_H)
@@ -1027,6 +1289,7 @@ fn lay_out(ui: &Ui, items: &[Item], width: f32, unread: u32) -> Layout {
             let h = lines.len() as f32 * LINE + 2.0 * PAD_Y + if inline { 0.0 } else { META_H };
             (lines, w + 2.0 * PAD_X, h)
         };
+        let (w, h) = (w.max(quote_w), h + quote_h);
         let gap = if last { 0.0 } else { 2.0 };
         rows.push((
             y,
@@ -1041,6 +1304,7 @@ fn lay_out(ui: &Ui, items: &[Item], width: f32, unread: u32) -> Layout {
                 last,
                 jumbo: big,
                 time,
+                quote_h,
             }),
         ));
         y += h + gap;
@@ -1075,7 +1339,7 @@ fn day_pill(ui: &Ui, label: &str, cx: f32, y: f32) {
 /// A message's bubble in `r` (its time, and its ticks when this player's).
 /// Returns where its time is (a hint there says more), and the link
 /// clicked.
-fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect) -> (Rect, Option<String>) {
+fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect, me: &str) -> (Rect, Option<String>) {
     let failed = item.tick == Some(Tick::Failed);
     let mut clicked = None;
     let opacity = crate::paint::opacity();
@@ -1122,7 +1386,10 @@ fn draw_bubble(ui: &Ui, b: &Bubble, item: &Item, r: Rect) -> (Rect, Option<Strin
         }
         let text = shown(item.text);
         let links = crate::ui::link_spans(text, item.links);
-        let mut y = r.y + PAD_Y;
+        if let Some(q) = item.reply {
+            draw_quote(ui, q, quote_rect(b, r), me);
+        }
+        let mut y = r.y + PAD_Y + b.quote_h;
         for (k, line) in b.lines.iter().enumerate() {
             let start = b.starts.get(k).copied().unwrap_or(0);
             let at = vec2(r.x + PAD_X, y);
@@ -1349,6 +1616,7 @@ mod tests {
             read: false,
             delivered: false,
             links: Vec::new(),
+            reply: None,
         }
     }
 
@@ -1402,6 +1670,7 @@ mod tests {
             at: 5,
             sent: clock(),
             failed: false,
+            reply: None,
         });
         assert_eq!(d.sending_to("ana"), Some(Tick::Sending));
         let mut back = dm(9, "me", "ana");
@@ -1430,6 +1699,7 @@ mod tests {
             at: 5,
             sent: clock(),
             failed: false,
+            reply: None,
         });
         d.refused();
         assert_eq!(d.sending_to("ana"), Some(Tick::Failed));
@@ -1437,6 +1707,37 @@ mod tests {
         let again = d.retry("ana", -1);
         assert!(matches!(again, Some(ClientMsg::DmSend { ref text, .. }) if text == "hi"));
         assert_eq!(d.sending_to("ana"), Some(Tick::Sending));
+    }
+
+    #[test]
+    fn the_least_move_up_leaves_the_newest() {
+        assert!(at_newest(2000.0, 2000.0));
+        // A touchpad's smallest step, and a wheel's notch as it begins (the
+        // view itself has moved a few pixels only by then).
+        assert!(!at_newest(1990.0, 2000.0));
+        assert!(!at_newest(1904.0, 2000.0));
+        assert!(at_newest(0.0, 0.0), "less than a view");
+    }
+
+    #[test]
+    fn an_answer_that_failed_goes_again_as_an_answer() {
+        let mut d = Dms::default();
+        d.open_with("ana");
+        let quote = Quote { id: 7, from: "ana".into(), text: "gg".into() };
+        d.conversations.entry("ana".into()).or_default().pending.push(Pending {
+            local: -1,
+            text: "thanks".into(),
+            at: 5,
+            sent: clock(),
+            failed: true,
+            reply: Some(quote.clone()),
+        });
+        let again = d.retry("ana", -1);
+        assert!(matches!(again, Some(ClientMsg::DmSend { reply_to: Some(7), .. })));
+        // Leaving for another conversation leaves the answer being written.
+        d.replying = Some(quote);
+        d.open_with("bob");
+        assert!(!d.leave_answer());
     }
 
     #[test]

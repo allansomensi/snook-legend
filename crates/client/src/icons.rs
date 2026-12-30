@@ -116,6 +116,8 @@ pub enum Icon {
     Ball,
     /// Horizontal bars: a poll.
     Poll,
+    /// Answering a message.
+    Reply,
 }
 
 thread_local! {
@@ -190,7 +192,7 @@ mod tests {
     #[test]
     fn every_icon_is_in_the_font() {
         let face = rustybuzz::Face::from_slice(super::FONT_BYTES, 0).unwrap();
-        for k in 0..=super::Icon::Ball as u32 {
+        for k in 0..=super::Icon::Reply as u32 {
             for base in [0xE000, 0xE100] {
                 let c = char::from_u32(base + k).unwrap();
                 assert!(face.glyph_index(c).is_some(), "icon {k} (U+{:04X})", base + k);

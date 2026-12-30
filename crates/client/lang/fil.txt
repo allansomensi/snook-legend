@@ -2825,3 +2825,4 @@ Copy link	Kopyahin ang link
 Send feedback	Magpadala ng feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Isang bug, isang ideya, isang bagay na babaguhin mo: sumulat sa {address}, na direktang napupunta sa gumagawa ng laro.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Tara, laro tayo ng 3D pool sa Snook Legend: totoong physics, online, sa phone at computer. {url}
+Reply	Sumagot

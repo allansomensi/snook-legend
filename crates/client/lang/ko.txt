@@ -2825,3 +2825,4 @@ Copy link	링크 복사
 Send feedback	의견 보내기
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	버그, 아이디어, 바꾸고 싶은 점: {address}로 써 주세요. 게임을 만드는 사람에게 바로 갑니다.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend에서 나랑 3D 포켓볼 치자: 진짜 물리, 온라인, 휴대폰과 컴퓨터에서. {url}
+Reply	답장

@@ -2825,3 +2825,4 @@ Copy link	Copier le lien
 Send feedback	Envoyer un avis
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un bug, une idée, quelque chose à changer : écrivez à {address}, qui arrive à la personne qui fait le jeu.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Viens jouer au billard 3D avec moi sur Snook Legend : vraie physique, en ligne, sur téléphone et ordinateur. {url}
+Reply	Répondre

@@ -2825,3 +2825,4 @@ Copy link	Sao chép liên kết
 Send feedback	Gửi góp ý
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Một lỗi, một ý tưởng, điều bạn muốn thay đổi: hãy viết tới {address}, thư sẽ đến tận người làm trò chơi.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Chơi bi-a 3D với mình trong Snook Legend nhé: vật lý thật, trực tuyến, trên điện thoại và máy tính. {url}
+Reply	Trả lời

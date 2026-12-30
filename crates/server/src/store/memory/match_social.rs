@@ -4,7 +4,7 @@
 use snook_legend_proto::analysis::ShotAnalysis;
 use snook_legend_proto::{Rules, Tier};
 
-use super::super::{DM_KEPT, DM_THREADS, DmRow, DmThreadRow, StoreResult, WeekRow};
+use super::super::{DM_KEPT, DM_THREADS, DmQuote, DmRow, DmThreadRow, StoreResult, WeekRow};
 use super::MemoryStore;
 
 /// Whether `m` is between `a` and `b` (either way).
@@ -22,7 +22,18 @@ impl MemoryStore {
         Ok(())
     }
 
-    pub fn dm_send(&self, from: i64, to: i64, text: &str, at: i64) -> StoreResult<DmRow> {
+    pub fn dm_between(&self, a: i64, b: i64, id: i64) -> StoreResult<Option<DmRow>> {
+        Ok(self.lock().dms.iter().find(|m| m.id == id && between(m, a, b)).cloned())
+    }
+
+    pub fn dm_send(
+        &self,
+        from: i64,
+        to: i64,
+        text: &str,
+        at: i64,
+        reply: Option<&DmQuote>,
+    ) -> StoreResult<DmRow> {
         let mut s = self.lock();
         s.next_dm += 1;
         let row = DmRow {
@@ -33,6 +44,7 @@ impl MemoryStore {
             at,
             read_at: None,
             delivered_at: None,
+            reply: reply.cloned(),
         };
         s.dms.push(row.clone());
         let count = s.dms.iter().filter(|m| between(m, from, to)).count();

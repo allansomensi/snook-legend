@@ -435,7 +435,7 @@ async fn main() {
             0 => (ana, ids[1]),
             n => (ids[*n], ana),
         };
-        let _ = store.dm_send(from, to, text, t0 - 3_000 + k as i64 * 60).await;
+        let _ = store.dm_send(from, to, text, t0 - 3_000 + k as i64 * 60, None).await;
     }
     // The inbox.
     use snook_legend_proto::inbox::Kind;

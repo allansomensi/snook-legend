@@ -87,6 +87,7 @@ mod scoreboard;
 mod settings;
 mod setup;
 mod share;
+mod sheet;
 mod shop;
 mod showroom;
 mod studio;

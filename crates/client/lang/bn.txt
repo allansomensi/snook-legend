@@ -2825,3 +2825,4 @@ Copy link	লিংক কপি করুন
 Send feedback	মতামত পাঠান
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	কোনো বাগ, কোনো আইডিয়া, এমন কিছু যা আপনি বদলাতে চান: {address}-এ লিখুন, যা সরাসরি গেমের নির্মাতার কাছে পৌঁছায়।
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend-এ আমার সাথে 3D পুল খেলো: আসল পদার্থবিদ্যা, অনলাইন, ফোন আর কম্পিউটারে। {url}
+Reply	উত্তর দিন

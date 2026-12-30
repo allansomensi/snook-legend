@@ -1,28 +1,20 @@
 //! Reaction pictures from the bundled atlas (Twemoji, CC-BY 4.0). The
 //! rarest ones move: they breathe, spin, sway or sparkle (see [`motion`]).
 
-use std::cell::OnceCell;
-
 use macroquad::prelude::*;
 use snook_legend_proto::REACTIONS;
 
-const SIZE: f32 = 72.0;
-const COLUMNS: usize = 8;
+use crate::sheet::{Cells, Edge, Lazy};
 
-thread_local! {
-    static ATLAS: OnceCell<Texture2D> = const { OnceCell::new() };
+const PNG: &[u8] = include_bytes!("../assets/reactions.png");
+
+/// How the pictures lie in the bundled image (see tools/gen_reactions.py).
+fn cells() -> Cells {
+    Cells { w: 72, h: 72, margin: 0, columns: 8, count: REACTIONS.len(), edge: Edge::Clear }
 }
 
-fn atlas() -> Texture2D {
-    ATLAS.with(|a| {
-        a.get_or_init(|| {
-            let tex =
-                Texture2D::from_file_with_format(include_bytes!("../assets/reactions.png"), None);
-            tex.set_filter(FilterMode::Linear);
-            tex
-        })
-        .clone()
-    })
+thread_local! {
+    static SHEET: Lazy = const { Lazy::new(PNG, cells) };
 }
 
 /// How a shop reaction is had ("In the shop, for 300 coins").
@@ -94,8 +86,6 @@ pub fn motion(code: &str) -> Option<Motion> {
 /// rare ones moving). False for an unknown code.
 pub fn draw(code: &str, at: Vec2, size: f32, alpha: f32) -> bool {
     let Some(i) = REACTIONS.iter().position(|r| r.code == code) else { return false };
-    let (col, row) = (i % COLUMNS, i / COLUMNS);
-    let src = Rect::new(col as f32 * SIZE, row as f32 * SIZE, SIZE, SIZE);
     let a = alpha;
     let time = get_time() as f32;
     // Each reaction moves on its own beat.
@@ -141,36 +131,24 @@ pub fn draw(code: &str, at: Vec2, size: f32, alpha: f32) -> bool {
             at += vec2((time * 47.0).sin(), (time * 39.0).cos()) * size * 0.015;
         }
     }
-    draw_texture_ex(
-        &atlas(),
-        at.x - size / 2.0,
-        at.y - size / 2.0,
-        Color::new(1.0, 1.0, 1.0, a),
-        DrawTextureParams {
-            dest_size: Some(vec2(size, size)),
-            source: Some(src),
-            rotation,
-            ..Default::default()
-        },
-    );
+    let r = Rect::new(at.x - size / 2.0, at.y - size / 2.0, size, size);
+    SHEET.with(|s| s.draw(i, r, Color::new(1.0, 1.0, 1.0, a), rotation));
     true
 }
 
 /// Like [`draw`], in grey (a reaction still locked).
 pub fn draw_locked(code: &str, at: Vec2, size: f32) {
     let Some(i) = REACTIONS.iter().position(|r| r.code == code) else { return };
-    let (col, row) = (i % COLUMNS, i / COLUMNS);
-    let src = Rect::new(col as f32 * SIZE, row as f32 * SIZE, SIZE, SIZE);
     let a = crate::paint::alpha();
-    draw_texture_ex(
-        &atlas(),
-        at.x - size / 2.0,
-        at.y - size / 2.0,
-        Color::new(0.55, 0.5, 0.45, 0.3 * a),
-        DrawTextureParams {
-            dest_size: Some(vec2(size, size)),
-            source: Some(src),
-            ..Default::default()
-        },
-    );
+    let r = Rect::new(at.x - size / 2.0, at.y - size / 2.0, size, size);
+    SHEET.with(|s| s.draw(i, r, Color::new(0.55, 0.5, 0.45, 0.3 * a), 0.0));
+}
+
+#[cfg(test)]
+mod tests {
+    /// (The tree had a line of the fireworks' blue beside it.)
+    #[test]
+    fn no_reaction_shows_a_line_of_the_next() {
+        crate::sheet::tests::no_picture_shows_its_neighbour(super::PNG, super::cells());
+    }
 }

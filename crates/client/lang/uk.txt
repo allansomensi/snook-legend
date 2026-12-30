@@ -2825,3 +2825,4 @@ Copy link	Копіювати посилання
 Send feedback	Надіслати відгук
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Помилка, ідея, щось, що ви б змінили: пишіть на {address}, це прямо до того, хто робить гру.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Зіграй зі мною в 3D-більярд у Snook Legend: справжня фізика, онлайн, на телефоні й комп'ютері. {url}
+Reply	Відповісти

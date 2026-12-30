@@ -132,6 +132,22 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
   alguém e a vez numa partida diária viram notificações do Android (um
   toque abre o jogo). A permissão (Android 13+) é pedida uma vez, quando o
   jogador entra com uma conta.
+- **Lembretes com o jogo fechado**: a sequência diária prestes a acabar
+  (três horas antes) e a copa da semana prestes a começar (uma hora antes),
+  no máximo um por dia e nunca de noite (entre 9h e 22h). Enquanto roda, o
+  jogo calcula os próximos (`crates/client/src/reminders.rs`) e os entrega
+  aos alarmes do próprio Android (`ReminderReceiver.java`), sem servidor
+  nem serviço de push e sem permissão nova. A chave fica em Configurações →
+  Jogo → Notificações. Se o celular reinicia, os que esperavam se perdem
+  até o jogo abrir de novo.
+- **Avaliação na Play**: depois de uma vitória, a partir da terceira, o jogo
+  pede o cartão de avaliação do próprio Google
+  ([In-App Review](https://developer.android.com/guide/playcore/in-app-review)),
+  no máximo a cada 60 dias (`share::Review`). **O Google decide se ele
+  aparece** e não conta ao jogo se apareceu; num `.apk` instalado à mão
+  nunca aparece. Para testar, use o teste interno da Play. As regras do
+  Google: nenhuma pergunta antes do cartão e nenhum botão que o chame (o
+  botão "Avaliar" das configurações abre a página da loja).
 - **No fundo, sai do servidor**: fora da tela (Início, outro app, a tela
   apagada) o jogador aparece logo como "ausente" no salão; depois de 2
   minutos (`ASLEEP_AFTER` em `crates/client/src/lib.rs`) o jogo fecha a
@@ -169,12 +185,17 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
     tela, como antes.
   - **Quadros só quando precisa** (`crates/client/src/pace.rs`): com algo
     se mexendo (dedo na tela, bolas rolando, o computador ou o adversário
-    na mesa, a interface animando) são 60 por segundo (30 na Baixa, sem
-    limite na Ultra); parado, 30 (20 na Baixa, 60 na Ultra) e, depois de
+    na mesa, a interface animando) são 60 por segundo (na Baixa, 60 ou 30,
+    à escolha do jogador; sem limite na Ultra); parado, 30 (20 na Baixa, 60 na Ultra) e, depois de
     12 segundos sem toque, 15 (30 na Ultra). Uma câmera girando ganha
     quadros para não andar aos saltos. Um toque traz o ritmo cheio na hora.
     No desktop é o vsync de sempre; `SNOOK_LEGEND_PACE=1` imita o celular e
     `SNOOK_LEGEND_SCENE_SCALE=0.6` a cena reduzida, para testar.
+  - **Baixa a 60** (`pace::Governor`, o padrão): se o celular não chega a
+    60, a mesa vai sendo desenhada em menos pixels (até 60% da resolução
+    da Baixa); se nem assim, fica em 30 firmes em vez de oscilar. Em
+    Configurações → Gráficos → Quadros por segundo dá para escolher 30 e
+    poupar bateria.
   - Antisserrilhado no máximo 4×. A tela de 90 ou 120 Hz é pedida a 60
     quadros.
 - **Áudio** pausa com o app no fundo; o online continua conectado enquanto
@@ -208,8 +229,9 @@ Precisa de:
   sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
   ```
 
-- um JDK 17 ou mais novo. O `bundletool` é baixado sozinho na primeira vez
-  (e conferido pelo SHA-256).
+- um JDK 17 ou mais novo. O `bundletool` e as bibliotecas do Google para a
+  avaliação na Play (`LIBRARIES` em `tools/android.py`) são baixados
+  sozinhos na primeira vez (e conferidos pelo SHA-256).
 
 Então:
 

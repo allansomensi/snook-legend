@@ -47,6 +47,8 @@ PORT = 7979  # the first worker's server; the next ones count up
 SCREENS = {
     "menu": ([], {}, False, 90),
     "menu-online": ([], {}, True, 150),
+    # A game being played now, to watch.
+    "menu-live": ([], {"SNOOK_LEGEND_FEATURED": "1"}, True, 150),
     "staff-message": ([], {"_loud": "1"}, True, 150),
     # The items an achievement brought ("Congratulations!").
     "reward": ([], {"_rewards": "1"}, True, 150),
@@ -78,6 +80,9 @@ SCREENS = {
     "league-up": (["--screen", "players"], {"SNOOK_LEGEND_LEAGUE_UP": "professional_1@2.6"}, True, 200),
     "league-up-legend": (["--screen", "players"], {"SNOOK_LEGEND_LEAGUE_UP": "legend@2.6"}, True, 200),
     "league-up-landing": (["--screen", "players"], {"SNOOK_LEGEND_LEAGUE_UP": "master_2@0.62"}, True, 200),
+    # "Play now" finding nobody: the AI's offer. And the missions.
+    "lounge-searching": (["--screen", "players"], {"SNOOK_LEGEND_SEARCHING": "24"}, True, 200),
+    "lounge-missions": (["--screen", "players"], {"SNOOK_LEGEND_LOUNGE_SIDE": "missions"}, True, 200),
     "lounge-tables": (["--screen", "tables"], {}, True, 200),
     "lounge-tournaments": (["--screen", "tournaments"], {}, True, 200),
     "lounge-friends": (["--screen", "friends"], {}, True, 200),
@@ -86,6 +91,8 @@ SCREENS = {
     "inbox": (["--screen", "inbox"], {}, True, 200),
     "inbox-notes": (["--screen", "inbox"], {"SNOOK_LEGEND_INBOX": "notes"}, True, 200),
     "inbox-achievement": (["--screen", "inbox"], {"SNOOK_LEGEND_INBOX": "achievement"}, True, 200),
+    # A long conversation, some messages answering others.
+    "dm-long": (["--screen", "dm:Kenji"], {"SNOOK_LEGEND_OPEN": "dm:Kenji"}, True, 220),
     "dm": (["--screen", "dm:Bruno"], {"SNOOK_LEGEND_OPEN": "dm:Bruno"}, True, 220),
     # The question before a link to another site opens (over a conversation).
     "link-question": (
@@ -442,6 +449,14 @@ SCREENS = {
         760,
     ),
     "replay": ([], {"SNOOK_LEGEND_SAMPLE_REPLAY": "1"}, False, 150),
+    # A new player's first game, and its end (an account offered).
+    "first-game": ([], {"SNOOK_LEGEND_FIRST_GAME": "1", "SNOOK_LEGEND_NO_INTRO": "1"}, False, 90),
+    "first-game-over": (
+        [],
+        {"SNOOK_LEGEND_FIRST_GAME": "1", "SNOOK_LEGEND_NO_INTRO": "1", "SNOOK_LEGEND_FIRST_OVER": "1"},
+        False,
+        90,
+    ),
     "spectator": ([], {"SNOOK_LEGEND_SAMPLE_REPLAY": "1", "SNOOK_LEGEND_TV": "1"}, False, 150),
     "toasts": (["--screen", "toasts"], {}, True, 150),
 }

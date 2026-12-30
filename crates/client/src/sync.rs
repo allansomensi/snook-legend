@@ -90,6 +90,7 @@ pub fn apply(config: &Config, data: &str) -> Option<Config> {
     out.last_version = config.last_version.clone();
     out.coached = config.coached;
     out.coach_step = config.coach_step;
+    out.first_game = config.first_game;
     Some(out)
 }
 

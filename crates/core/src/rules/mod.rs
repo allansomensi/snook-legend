@@ -17,6 +17,7 @@ mod brazilian;
 mod official;
 #[cfg(test)]
 mod official_tests;
+pub mod short;
 #[cfg(test)]
 mod tests;
 pub mod time_attack;

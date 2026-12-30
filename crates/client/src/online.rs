@@ -1135,6 +1135,40 @@ impl Online {
             && self.achievements.iter().any(|c| c == code)
     }
 
+    /// The game on the lounge's TV, for the main menu to offer: someone
+    /// else's, being played now.
+    pub fn live_game(&self) -> Option<snook_legend_proto::FeaturedMatch> {
+        if !self.signed_in() || self.lan {
+            return None;
+        }
+        // (Development aid, screenshots: SNOOK_LEGEND_FEATURED makes one up
+        // from whoever is in the lounge.)
+        if self.featured.is_none()
+            && crate::dev::flag("SNOOK_LEGEND_FEATURED")
+            && let [.., a, b] = self.players.as_slice()
+        {
+            return Some(snook_legend_proto::FeaturedMatch {
+                match_id: 0,
+                players: [a.clone(), b.clone()],
+                rated: true,
+                rules: self.rules,
+                spectators: 4,
+            });
+        }
+        let me = self.me.as_ref()?;
+        self.featured.clone().filter(|f| f.players.iter().all(|p| p.username != me.username))
+    }
+
+    /// Watches the game on the lounge's TV.
+    pub fn watch(&mut self, match_id: u64) {
+        self.send(ClientMsg::WatchMatch { match_id });
+    }
+
+    /// The sign-in screen opens on "Create account".
+    pub fn open_register(&mut self) {
+        self.register = true;
+    }
+
     /// The account signed in on the online server (not a guest, not on a LAN).
     pub fn account(&self) -> Option<&str> {
         self.me.as_ref().filter(|me| !me.guest && !self.lan).map(|me| me.username.as_str())
@@ -5062,6 +5096,10 @@ impl Online {
     /// "Play now": one click to be paired with someone of a similar rating.
     /// Seconds "Play now" has been looking for an opponent.
     pub fn queue_secs(&self) -> Option<u32> {
+        // (Development aid, screenshots: SNOOK_LEGEND_SEARCHING=<seconds>.)
+        if let Some(secs) = crate::dev::var("SNOOK_LEGEND_SEARCHING") {
+            return secs.parse().ok();
+        }
         self.queue.map(|(_, _, waited, _, at)| waited + at.elapsed().as_secs() as u32)
     }
 
@@ -5254,9 +5292,10 @@ impl Online {
                 };
                 let sub = format!("{sub} · {}", crate::i18n::rules_name_inline(rules));
                 let cw = 100.0f32.min(r.w * 0.3);
+                let (sub, sub_size) = fit_text(ui, &sub, 12.0, r.w - cw - 56.0, false);
                 let (title, size) = ui.fitted(&title, 14.0, r.w - cw - 56.0, true);
                 ui.text(&title, r.x + 40.0, r.y + 7.0, size, CREAM, true);
-                ui.text(&sub, r.x + 40.0, r.y + r.h - 19.0, 12.0, MUTED, false);
+                ui.text(&sub, r.x + 40.0, r.y + r.h - 19.0, sub_size, MUTED, false);
                 if ui.button(
                     Rect::new(r.x + r.w - cw - 8.0, r.y + 7.0, cw, r.h - 14.0),
                     t("Cancel"),

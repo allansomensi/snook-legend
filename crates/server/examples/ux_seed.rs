@@ -447,7 +447,9 @@ async fn main() {
             0 => format!("Message {k}: how did you get out of that snooker?"),
             1 => format!("Message {k}: two cushions, a little left English 🎱"),
             2 => format!("Message {k}: nice"),
-            _ => format!("Message {k}: the cloth on the new table is faster than I thought, so I hit it softer and let the cue ball run"),
+            _ => format!(
+                "Message {k}: the cloth on the new table is faster than I thought, so I hit it softer and let the cue ball run"
+            ),
         };
         let reply = quoted.take_if(|_| k >= 134);
         let sent = store.dm_send(from, to, &text, t0 - 90_000 + k * 600, reply.as_ref()).await;

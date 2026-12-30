@@ -434,6 +434,19 @@ impl SettingsScreen {
                         config.msaa = config.quality.default_msaa().min(MOST_SAMPLES);
                     }
                 }
+                // (A phone's: a computer draws as its screen does.)
+                if config.quality == Quality::Low
+                    && (crate::channel::ANDROID || crate::touch::enabled())
+                    && let Some((_, c)) = rows.row(
+                        ui,
+                        t("Frames per second"),
+                        t("60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery."),
+                        Control::Wide(32.0),
+                    )
+                    && let Some(i) = ui.segmented(c, &["30", "60"], config.low_at_60 as usize)
+                {
+                    config.low_at_60 = i == 1;
+                }
                 let restart = config.msaa != startup_msaa;
                 let hint = if restart {
                     t("Restart the game to apply this change.")
@@ -1215,6 +1228,7 @@ fn defaults_keeping(config: &Config) -> Config {
         // The first-game pointers were seen: not shown again.
         coached: keep.coached,
         coach_step: keep.coach_step,
+        first_game: keep.first_game,
         next_breaker: keep.next_breaker,
         language: keep.language,
         last_version: keep.last_version,

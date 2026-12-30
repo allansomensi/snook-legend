@@ -577,9 +577,11 @@ async fn a_game_against_the_computer_counts_once() {
     };
     assert_eq!(gained, xp::COMPUTER_WIN + xp::COMPUTER_PER_BALL * checked.stats.balls);
     let ServerMsg::CoinsEarned { amount, .. } = ana
-        .expect_within("coins", 10, |m| {
-            matches!(m, ServerMsg::CoinsEarned { reason, .. } if reason == "win")
-        })
+        .expect_within(
+            "coins",
+            10,
+            |m| matches!(m, ServerMsg::CoinsEarned { reason, .. } if reason == "win"),
+        )
         .await
     else {
         unreachable!()

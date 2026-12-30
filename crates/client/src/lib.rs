@@ -358,6 +358,22 @@ async fn game() {
     next_frame().await;
 
     let mut config = Config::load();
+    // The very first start: straight into a short game against the computer,
+    // no form before it. The rules most people around the player know
+    // (they can switch in the menu at any time). (Development aid,
+    // screenshots: SNOOK_LEGEND_FIRST_GAME gives it whatever the settings.)
+    let first_game =
+        (!config.first_game && options.screenshot.is_none() && options.screen.is_none())
+            || crate::dev::flag("SNOOK_LEGEND_FIRST_GAME");
+    if first_game {
+        config.first_game = true;
+        if config.rules.is_none() {
+            let brazilian =
+                matches!(config.language, i18n::Lang::Portuguese | i18n::Lang::EuropeanPortuguese);
+            config.set_rules(if brazilian { Rules::Brazilian } else { Rules::Official });
+        }
+        config.save();
+    }
     i18n::set_lang(config.language);
     avatars::set_mine(&config.avatar);
     // Development aid: SNOOK_LEGEND_AVATARS opens the settings with the
@@ -590,6 +606,16 @@ async fn game() {
             screen = Screen::Profile;
         }
         _ => {}
+    }
+    if first_game {
+        let seed = game::clock_seed();
+        let mut m = Match::first(&config.player_name, config.guide, config.rules(), seed);
+        // (Development aid, screenshots: SNOOK_LEGEND_FIRST_OVER, its end.)
+        if crate::dev::flag("SNOOK_LEGEND_FIRST_OVER") {
+            m.debug_shots();
+            m.debug_win();
+        }
+        current = Some(m);
     }
     // The ladder against the computer, and the claim of its reward.
     let mut ladder_progress = ladder::Progress::load();
@@ -1129,6 +1155,7 @@ async fn game() {
                         )
                     ),
                     (None, true) => i18n::t("Tournament").to_string(),
+                    (None, false) if m.short => i18n::t("Your first game").to_string(),
                     (None, false) => i18n::t("Against the computer").to_string(),
                 };
                 let intro = intro::Intro::vs_computer(me, &o, m.game.rules(), context);
@@ -1335,6 +1362,7 @@ async fn game() {
                 v.parse::<f32>().map_or(1.0, |v| v.clamp(0.25, 1.0))
             } else if crate::channel::ANDROID {
                 post::phone_scene_scale(config.quality, screen_width(), screen_height())
+                    * pacer.governor.scale()
             } else {
                 1.0
             };
@@ -1372,6 +1400,7 @@ async fn game() {
         }
         if let Some(m) = current.as_mut() {
             m.talk = config.opponent_talk;
+            m.offer_account = m.short && online.account().is_none();
             m.head_string = config.head_string;
             // The first games against the computer or two players here: the
             // tour's pointers, a step for each shot the player takes (kept
@@ -1706,6 +1735,14 @@ async fn game() {
                                 rig.reset();
                             }
                         }
+                        HudAction::CreateAccount => {
+                            current = None;
+                            hud = Hud::new(config.show_help);
+                            rig.reset();
+                            online.connect();
+                            online.open_register();
+                            screen = Screen::Online;
+                        }
                         HudAction::NextStage(k) => {
                             // The next opponent of the tour, if it is open.
                             if ladder_progress.unlocked(k)
@@ -1759,7 +1796,9 @@ async fn game() {
                             send_run(m, &mut online, &mut unsent_runs);
                             // From a game against the computer: back to its
                             // screen (the ladder, after a ladder game).
-                            let versus = m.is_against_computer().then(|| {
+                            // (The first game's end: the main menu, where
+                            // everything is.)
+                            let versus = (m.is_against_computer() && !m.short).then(|| {
                                 let tab = if m.ladder.is_some() {
                                     versus::Tab::Ladder
                                 } else if cup.as_ref().is_some_and(|c| {
@@ -1952,6 +1991,10 @@ async fn game() {
                                 }
                                 MenuAction::Update => {
                                     online.quit_for_update = update::start();
+                                }
+                                MenuAction::Watch(id) => {
+                                    online.watch(id);
+                                    next = Some(Screen::Online);
                                 }
                                 MenuAction::Note(a) => match online.note_action(a) {
                                     Some(OnlineAction::ShopVip) => {
@@ -2460,7 +2503,7 @@ async fn game() {
 
         // (The first start measures the graphics on the menu, unpaced.)
         let measuring = !config.graphics_checked
-            && current.is_none()
+            && current.as_ref().is_none_or(|m| m.short)
             && !settings_open
             && options.screenshot.is_none();
         if measuring {
@@ -2892,7 +2935,7 @@ async fn game() {
             || fade > 0.0
             || screen_fade < 1.0
             || online.league_up_showing();
-        pacer.end_frame(config.quality, busy, &cam, measuring);
+        pacer.end_frame(config.quality, config.low_at_60, busy, &cam, measuring);
         next_frame().await;
         retired.clear();
     }

@@ -9,6 +9,10 @@
 //! opponent at the table, the interface moving or the camera turning bring
 //! the full rate back at once.
 //!
+//! While something moves, a phone that can't draw sixty frames a second at
+//! the scene's usual resolution gets a scene in fewer pixels, a step at a
+//! time, until it can ([`Governor`]); the interface over it stays sharp.
+//!
 //! A computer draws as its screen does (vertical sync); development builds
 //! pace it like a phone with `SNOOK_LEGEND_PACE=1`.
 
@@ -58,12 +62,13 @@ pub fn pace(since_input: f32, busy: bool) -> Pace {
 }
 
 /// The most frames a second at `quality` when busy (`None`: as many as the
-/// screen shows). Low is for modest phones: thirty is smooth enough for
-/// pool, and half the work.
-fn busy_fps(quality: Quality) -> Option<u32> {
+/// screen shows). Low is for modest phones: sixty for as long as they can
+/// (`low_60`), or thirty, half the work, when the player prefers the
+/// battery or the phone can't do better.
+fn busy_fps(quality: Quality, low_60: bool) -> Option<u32> {
     match quality {
-        Quality::Low => Some(30),
-        Quality::Medium | Quality::High => Some(60),
+        Quality::Low if !low_60 => Some(30),
+        Quality::Low | Quality::Medium | Quality::High => Some(60),
         Quality::Ultra => None,
     }
 }
@@ -71,8 +76,8 @@ fn busy_fps(quality: Quality) -> Option<u32> {
 /// The most frames a second at `quality` and `pace`, with the camera
 /// moving the picture `camera_px` pixels a second (`None`: as many as the
 /// screen shows). Ultra is for the strongest phones and keeps more.
-pub fn fps(quality: Quality, pace: Pace, camera_px: f32) -> Option<u32> {
-    let busy = busy_fps(quality);
+pub fn fps(quality: Quality, low_60: bool, pace: Pace, camera_px: f32) -> Option<u32> {
+    let busy = busy_fps(quality, low_60);
     let base = match (pace, quality) {
         (Pace::Busy, _) => return busy,
         (Pace::Calm, Quality::Ultra) => 60,
@@ -127,8 +132,127 @@ pub fn graphics_for(fps: f32, quality: Quality, phone: bool) -> Option<Quality> 
     }
 }
 
+/// Holds sixty frames a second on a phone by drawing the 3D scene in fewer
+/// pixels: how long the frames take while something moves says when to go
+/// down a step; going back up is tried now and then, less and less often
+/// when it fails. A phone that can't keep up even with the fewest pixels
+/// gets a steady thirty instead (Low only): uneven frames look worse.
+#[derive(Debug, Clone)]
+pub struct Governor {
+    /// Steps down from the quality's own resolution.
+    step: usize,
+    /// The frames of the window being measured: how many, and their time.
+    frames: u32,
+    time: f32,
+    /// Good windows in a row, and how many before trying a step up.
+    good: u32,
+    patience: u32,
+    /// The last change was a step up (still to prove itself).
+    trying: bool,
+    /// Slow windows in a row on the last step.
+    hopeless: u32,
+    thirty: bool,
+    quality: Option<Quality>,
+}
+
+impl Default for Governor {
+    fn default() -> Self {
+        Governor {
+            step: 0,
+            frames: 0,
+            time: 0.0,
+            good: 0,
+            patience: FIRST_PATIENCE,
+            trying: false,
+            hopeless: 0,
+            thirty: false,
+            quality: None,
+        }
+    }
+}
+
+/// The share of the quality's resolution at each step (each side's).
+const STEPS: [f32; 5] = [1.0, 0.88, 0.77, 0.68, 0.6];
+/// Frames measured together: a third of a second at sixty.
+const WINDOW: u32 = 20;
+/// Longer than this a frame, on average, and a window missed sixty (one
+/// frame late in eight).
+const SLOW: f32 = 1.125 / 60.0;
+/// A single frame this long is a hitch (a screen loading), not the pace.
+const HITCH: f32 = 0.12;
+/// Good windows before the first step up is tried (some fifteen seconds of
+/// motion), and the most it grows to.
+const FIRST_PATIENCE: u32 = 45;
+const MOST_PATIENCE: u32 = 720;
+/// Slow windows on the last step before a steady thirty.
+const GIVE_UP: u32 = 6;
+
+impl Governor {
+    /// The share of the quality's resolution to draw the scene at.
+    pub fn scale(&self) -> f32 {
+        STEPS[self.step]
+    }
+
+    /// Sixty was given up on this phone (until the game is opened again or
+    /// the quality changes).
+    pub fn gave_up(&self) -> bool {
+        self.thirty
+    }
+
+    /// A frame drawn while something moves, meant to take a sixtieth of a
+    /// second, that took `dt`.
+    pub fn frame(&mut self, quality: Quality, dt: f32) {
+        if self.quality != Some(quality) {
+            *self = Governor { quality: Some(quality), ..Governor::default() };
+        }
+        if self.thirty || dt <= 0.0 || dt > HITCH {
+            return;
+        }
+        self.frames += 1;
+        self.time += dt;
+        if self.frames < WINDOW {
+            return;
+        }
+        let slow = self.time / self.frames as f32 > SLOW;
+        self.rest();
+        if slow {
+            self.good = 0;
+            if self.trying {
+                // One step too many: back, and longer until the next try.
+                self.trying = false;
+                self.patience = (self.patience * 2).min(MOST_PATIENCE);
+            }
+            if self.step + 1 < STEPS.len() {
+                self.step += 1;
+            } else {
+                self.hopeless += 1;
+                self.thirty = quality == Quality::Low && self.hopeless >= GIVE_UP;
+            }
+            return;
+        }
+        self.hopeless = 0;
+        self.good += 1;
+        if self.good >= 6 {
+            self.trying = false;
+        }
+        if self.step > 0 && self.good >= self.patience {
+            self.good = 0;
+            self.step -= 1;
+            self.trying = true;
+        }
+    }
+
+    /// Nothing to measure (the pace went down, the screen changed): the
+    /// window starts over.
+    pub fn rest(&mut self) {
+        self.frames = 0;
+        self.time = 0.0;
+    }
+}
+
 /// Paces the frames (see the module's notes).
 pub struct Pacer {
+    pub governor: Governor,
     /// The input subscriber (macroquad's), to see every touch and key; none
     /// when frames aren't paced (a computer: its events would pile up).
     subscriber: Option<usize>,
@@ -139,25 +263,37 @@ pub struct Pacer {
     /// moved over the time from one to the next.
     last_end: Option<Instant>,
     camera: Option<SceneCamera>,
+    /// The last frame was one of sixty a second.
+    was_60: bool,
 }
 
 impl Pacer {
     pub fn new() -> Pacer {
         let on = crate::channel::ANDROID || crate::dev::flag("SNOOK_LEGEND_PACE");
         Pacer {
+            governor: Governor::default(),
             subscriber: on.then(macroquad::input::utils::register_input_subscriber),
             last_input: Instant::now(),
             last_frame: None,
             last_end: None,
             camera: None,
+            was_60: false,
         }
     }
 
     /// The end of a frame, before it goes to the screen: waits as long as
     /// the pace leaves to spare. `busy`: something is moving (see
     /// [`Pace::Busy`]); `cam`: the scene's camera this frame; `measuring`:
-    /// the first start measures the graphics, at full speed.
-    pub fn end_frame(&mut self, quality: Quality, busy: bool, cam: &SceneCamera, measuring: bool) {
+    /// the first start measures the graphics, at full speed; `low_60`: Low
+    /// aims for sixty (see `Config::low_at_60`).
+    pub fn end_frame(
+        &mut self,
+        quality: Quality,
+        low_60: bool,
+        busy: bool,
+        cam: &SceneCamera,
+        measuring: bool,
+    ) {
         let Some(subscriber) = self.subscriber else { return };
         if touched(subscriber) || !touches().is_empty() {
             self.last_input = Instant::now();
@@ -167,7 +303,16 @@ impl Pacer {
         let camera = self.camera.replace(*cam);
         let camera = camera.map_or(0.0, |c| camera_px(&c, cam, dt, screen_height()));
         let pace = pace(self.last_input.elapsed().as_secs_f32(), busy);
-        let target = if measuring { None } else { fps(quality, pace, camera) };
+        let low_60 = low_60 && !self.governor.gave_up();
+        let target = if measuring { None } else { fps(quality, low_60, pace, camera) };
+        // (The whole of a frame at full pace, from one end to the next: the
+        // graphics card's share shows as the wait for the screen.)
+        if target == Some(60) && pace == Pace::Busy && self.was_60 {
+            self.governor.frame(quality, dt);
+        } else {
+            self.governor.rest();
+        }
+        self.was_60 = target == Some(60) && pace == Pace::Busy;
         let mut end = Instant::now();
         if let (Some(fps), Some(last)) = (target, self.last_frame) {
             let due = last + Duration::from_secs_f64(1.0 / f64::from(fps));
@@ -235,10 +380,12 @@ mod tests {
 
     #[test]
     fn each_quality_has_its_rates() {
-        let still = |q| fps(q, Pace::Still, 0.0);
-        let calm = |q| fps(q, Pace::Calm, 0.0);
-        let busy = |q| fps(q, Pace::Busy, 0.0);
+        let still = |q| fps(q, false, Pace::Still, 0.0);
+        let calm = |q| fps(q, false, Pace::Calm, 0.0);
+        let busy = |q| fps(q, false, Pace::Busy, 0.0);
         assert_eq!(busy(Quality::Low), Some(30));
+        assert_eq!(fps(Quality::Low, true, Pace::Busy, 0.0), Some(60));
+        assert_eq!(fps(Quality::Low, true, Pace::Calm, 0.0), Some(20));
         assert_eq!(busy(Quality::Medium), Some(60));
         assert_eq!(busy(Quality::High), Some(60));
         assert_eq!(busy(Quality::Ultra), None);
@@ -254,13 +401,66 @@ mod tests {
     fn a_turning_camera_gets_frames_but_never_more_than_busy() {
         // The menu's slow orbit (about 100 px a second on a phone): 30 a
         // second, 20 on Low.
-        assert_eq!(fps(Quality::Medium, Pace::Still, 100.0), Some(30));
-        assert_eq!(fps(Quality::Low, Pace::Still, 100.0), Some(20));
+        assert_eq!(fps(Quality::Medium, false, Pace::Still, 100.0), Some(30));
+        assert_eq!(fps(Quality::Low, false, Pace::Still, 100.0), Some(20));
         // A fast turn: all the quality allows.
-        assert_eq!(fps(Quality::Medium, Pace::Still, 1000.0), Some(60));
-        assert_eq!(fps(Quality::Low, Pace::Still, 1000.0), Some(30));
+        assert_eq!(fps(Quality::Medium, false, Pace::Still, 1000.0), Some(60));
+        assert_eq!(fps(Quality::Low, false, Pace::Still, 1000.0), Some(30));
         // A camera barely drifting changes nothing.
-        assert_eq!(fps(Quality::High, Pace::Still, 10.0), Some(15));
+        assert_eq!(fps(Quality::High, false, Pace::Still, 10.0), Some(15));
+    }
+
+    /// A phone that takes `ms(scale)` to draw a frame, for `secs` of motion.
+    fn play(g: &mut Governor, q: Quality, secs: f32, ms: impl Fn(f32) -> f32) {
+        let mut left = secs;
+        while left > 0.0 {
+            // Never faster than the screen's sixty.
+            let target: f32 = if g.gave_up() { 30.0 } else { 60.0 };
+            let dt = (ms(g.scale()) / 1000.0).max(1.0 / target);
+            g.frame(q, dt);
+            left -= dt;
+        }
+    }
+
+    #[test]
+    fn a_slow_phone_gets_fewer_pixels_until_it_keeps_sixty() {
+        // 12 ms of its own and 10 for the scene's pixels: 22 ms whole, 16.6
+        // at two thirds of each side.
+        let phone = |s: f32| 12.0 + 10.0 * s * s;
+        let mut g = Governor::default();
+        play(&mut g, Quality::Low, 5.0, phone);
+        assert!(phone(g.scale()) < 18.8 && g.scale() > 0.6, "{}", g.scale());
+        // It stays there: a step up is tried rarely, and taken back.
+        let settled = g.scale();
+        let (mut low, mut frames) = (0, 0);
+        for _ in 0..600 {
+            play(&mut g, Quality::Low, 0.5, phone);
+            frames += 1;
+            low += (g.scale() == settled) as u32;
+        }
+        assert!(low * 100 / frames >= 95, "{low} of {frames}");
+        assert!(!g.gave_up());
+        // The phone cools down: the whole resolution comes back.
+        play(&mut g, Quality::Low, 900.0, |_| 9.0);
+        assert_eq!(g.scale(), 1.0);
+    }
+
+    #[test]
+    fn a_phone_that_cant_gets_a_steady_thirty_and_a_fast_one_is_left_alone() {
+        let mut g = Governor::default();
+        play(&mut g, Quality::Low, 10.0, |s| 24.0 + 4.0 * s);
+        assert!(g.gave_up());
+        // Chosen anew: tried again. Above Low there is no thirty.
+        g.frame(Quality::Medium, 0.016);
+        assert!(!g.gave_up() && g.scale() == 1.0);
+        play(&mut g, Quality::Medium, 10.0, |s| 24.0 + 4.0 * s);
+        assert!(!g.gave_up() && g.scale() == 0.6);
+        // Fast, with a hitch now and then (a screen loading).
+        let mut g = Governor::default();
+        for k in 0..5_000 {
+            g.frame(Quality::Low, if k % 400 == 0 { 0.4 } else { 1.0 / 60.0 });
+        }
+        assert_eq!(g.scale(), 1.0);
     }
 
     #[test]

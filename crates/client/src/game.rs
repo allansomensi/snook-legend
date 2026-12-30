@@ -383,6 +383,11 @@ pub struct Match {
     /// A game against the computer: every stroke, for the server to check
     /// (it brings experience and coins, and counts for the missions).
     pub computer: Option<ComputerRun>,
+    /// A new player's first game: a few balls, already spread (see
+    /// [`EightBallGame::short`]).
+    pub short: bool,
+    /// Nobody is signed in: the short game's end offers an account.
+    pub offer_account: bool,
     /// An attempt at the daily challenge.
     pub daily: Option<DailyRun>,
     /// An attempt against the clock.
@@ -712,6 +717,8 @@ impl Match {
             });
         let mut m = Match {
             computer,
+            short: false,
+            offer_account: false,
             game: EightBallGame::new(seed, 0, settings.rules),
             names,
             controllers,
@@ -982,6 +989,30 @@ impl Match {
         }
     }
 
+    /// A new player's first game: short, against the gentlest opponent,
+    /// theirs to start.
+    pub fn first(name: &str, guide: AimGuide, rules: snook_legend_core::Rules, seed: u64) -> Match {
+        let first = snook_legend_proto::ladder::RUNGS[0];
+        let settings = MatchSettings {
+            mode: MatchMode::VsComputer(crate::opponents::Opponent::personality(first)),
+            names: [name.to_string(), String::new()],
+            guide,
+            shot_clock: None,
+            ladder: None,
+            rules,
+        };
+        let mut m = Match::new(&settings, seed);
+        m.game = EightBallGame::short(seed, 0, rules);
+        m.short = true;
+        // (Not one of the games the server checks: it starts otherwise.)
+        m.computer = None;
+        m.begin_turn();
+        // The cue already lies on the ball that is there to be made: one
+        // pull and it goes down.
+        m.aim.yaw = m.game.short_opening();
+        m
+    }
+
     /// A game against the computer saved by [`crate::saved`], picked up again.
     pub fn resume(saved: &crate::saved::SavedGame, guide: AimGuide) -> Match {
         let settings = MatchSettings {
@@ -997,6 +1028,7 @@ impl Match {
         m.intro_seen = true;
         m.ladder = saved.ladder.clone();
         m.computer = saved.computer.clone();
+        m.short = saved.short;
         if let Some(run) = &saved.ladder {
             m.controllers[1] = Controller::Computer(snook_legend_proto::ladder::tour_form(
                 &saved.opponent().player(),
@@ -1109,6 +1141,8 @@ impl Match {
         }
         let mut m = Match {
             computer: None,
+            short: false,
+            offer_account: false,
             cue_looks: [
                 (players[0].cue.clone(), players[0].chalk.clone()),
                 (players[1].cue.clone(), players[1].chalk.clone()),
@@ -1372,9 +1406,21 @@ impl Match {
             run.dealt = false;
             run.account.clear();
         }
+        // (After the short first game, a whole one.)
+        self.short = false;
+        let record = snook_legend_proto::replay::Replay::new(seed, breaker % 2, rules);
         if let Some(run) = self.computer.as_mut() {
-            run.record = snook_legend_proto::replay::Replay::new(seed, breaker % 2, rules);
+            run.record = record;
             run.sent = false;
+        } else if self.is_against_computer()
+            && let Some(o) = &self.opponent
+        {
+            let rung = self.ladder.as_ref().map(|run| run.rung);
+            self.computer = ComputerRun::code_of(o, rung).map(|opponent| ComputerRun {
+                opponent,
+                record,
+                sent: false,
+            });
         }
         self.stats = [ShotStats::default(); 2];
         self.visit_run = (0, 0);
@@ -2584,6 +2630,16 @@ impl Match {
 }
 
 impl Match {
+    /// Development aid: the opponent gives up (the player won).
+    pub fn debug_win(&mut self) {
+        self.game.abandon(1);
+        if let Some(over) = self.game.game_over() {
+            self.wins[over.winner] += 1;
+            self.games_played += 1;
+        }
+        self.phase = Phase::GameOver;
+    }
+
     /// Development aid (`--on-eight`): clears the solids so player 0 is on the
     /// 8-ball, to try the pocket call.
     /// Development aid: a made-up game's worth of shots for the end-of-game

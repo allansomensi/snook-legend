@@ -810,8 +810,11 @@ async fn leaving_the_search_withdraws_its_invitation() {
     alice.send(join).await;
     bob.expect("asked", |m| matches!(m, ServerMsg::Invited { .. })).await;
     alice.send(ClientMsg::QueueLeave).await;
-    bob.expect("withdrawn", |m| matches!(m, ServerMsg::InviteCancelled { from } if from == "alice"))
-        .await;
+    bob.expect(
+        "withdrawn",
+        |m| matches!(m, ServerMsg::InviteCancelled { from } if from == "alice"),
+    )
+    .await;
     bob.send(ClientMsg::AnswerInvite { from: "alice".into(), accept: true }).await;
     bob.expect("too late", |m| matches!(m, ServerMsg::InviteFailed { .. })).await;
 }

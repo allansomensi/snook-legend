@@ -145,6 +145,9 @@ pub struct Config {
     /// How far the tour has gone: a step a shot (see `hud::COACH_STEPS`),
     /// kept from one game to the next until it ends.
     pub coach_step: u8,
+    /// The first game (a short one against the computer, the very first
+    /// time the game opens) was given.
+    pub first_game: bool,
     pub show_help: bool,
     /// Pull the camera back to watch each shot.
     pub shot_camera: bool,
@@ -155,6 +158,9 @@ pub struct Config {
     /// A phone's graphics were looked at once for the lighter settings of
     /// version 0.14.8 (see [`Config::tune_for_phone`]).
     pub phone_tuned: bool,
+    /// Low graphics aim for sixty frames a second, the table drawn in fewer
+    /// pixels while the phone can't keep up (off: thirty, for the battery).
+    pub low_at_60: bool,
     pub language: crate::i18n::Lang,
     /// Darkened screen edges.
     pub vignette: bool,
@@ -332,12 +338,14 @@ impl Default for Config {
             // A first run: the first game shows where things are.
             coached: false,
             coach_step: 0,
+            first_game: false,
             show_help: false,
             shot_camera: true,
             camera_follow: false,
             graphics_checked: false,
             // (New settings start from a phone's defaults below.)
             phone_tuned: true,
+            low_at_60: true,
             language: crate::i18n::Lang::system(),
             vignette: true,
             // The pool hall around the table at first; the dark room is a
@@ -610,6 +618,7 @@ impl Config {
         let mut c = Config {
             last_version: String::new(),
             coached: true,
+            first_game: true,
             phone_tuned: false,
             ..Config::default()
         };
@@ -627,11 +636,13 @@ impl Config {
                 "guide" => c.guide = AimGuide::parse(v).unwrap_or(c.guide),
                 "head_string" => c.head_string = v == "true",
                 "coached" => c.coached = v != "false",
+                "first_game" => c.first_game = v != "false",
                 "coach_step" => c.coach_step = v.parse().unwrap_or(0),
                 "show_help" => c.show_help = v == "true",
                 "shot_camera" => c.shot_camera = v == "true",
                 "camera_follow" => c.camera_follow = v == "true",
                 "graphics_checked" => c.graphics_checked = v == "true",
+                "low_at_60" => c.low_at_60 = v != "false",
                 "phone_tuned" => c.phone_tuned = v == "true",
                 "language" => c.language = crate::i18n::Lang::parse(v).unwrap_or(c.language),
                 "vignette" => c.vignette = v == "true",
@@ -733,7 +744,7 @@ impl Config {
 
     pub fn to_text(&self) -> String {
         let mut text = format!(
-            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nphone_tuned = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
+            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nfirst_game = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nphone_tuned = {}\nlow_at_60 = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
              quality = {}\nmsaa = {}\nfullscreen = {}\nvolume = {:.2}\nserver = {}\nusername = {}\ntoken = {}\ntoken_server = {}\n\
              difficulty = {}\nopponent = {}\nshot_clock = {}\nlan_name = {}\ncloth = {}\ncue = {}\nchalk = {}\nballs = {}\neffect = {}\ntable = {}\nhall = {}\ncue_level = {}\nemail_offer_declined = {}\n\
              board_seen = {}\ntv_view = {}\ndesktop_notifications = {}\nfocus_mode = {}\nauto_update = {}\nlast_version = {}\nnext_breaker = {}\nrules = {}\ninterface_sounds = {}\nreduce_motion = {}\nchat_height = {:.0}\n\
@@ -744,11 +755,13 @@ impl Config {
             self.head_string,
             self.coached,
             self.coach_step,
+            self.first_game,
             self.show_help,
             self.shot_camera,
             self.camera_follow,
             self.graphics_checked,
             self.phone_tuned,
+            self.low_at_60,
             self.language.code(),
             self.vignette,
             self.focused_scene,
@@ -1070,6 +1083,9 @@ mod tests {
         // Someone who has played: no first-game pointers; a first run: yes.
         assert!(old.coached);
         assert!(!Config::default().coached);
+        // Only who has no settings yet is given the first game.
+        assert!(old.first_game && !Config::default().first_game);
+        assert!(!Config::parse(&Config::default().to_text()).first_game);
         assert!(!Config::parse(&Config::default().to_text()).coached);
         // The tour goes on where it was left.
         let mid = Config { coach_step: 4, ..Config::default() };

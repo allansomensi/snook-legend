@@ -62,6 +62,7 @@ mod medal_detail;
 mod medals;
 mod menu;
 mod more_halls;
+mod more_tables;
 mod msstore;
 mod net;
 mod notify;

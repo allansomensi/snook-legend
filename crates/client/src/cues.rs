@@ -45,6 +45,100 @@ pub(crate) fn hash(i: i32, j: i32) -> f32 {
     (h & 0xFFFF) as f32 / 65535.0
 }
 
+const WHITE: Color = Color::new(1.0, 1.0, 1.0, 1.0);
+
+/// How far along the forearm the newer styles are drawn to scale: their
+/// patterns are laid out in millimetres, so that a honeycomb's cells or a
+/// flower's petals keep their shape on the forearm and on the shorter
+/// sleeve alike (see [`to_scale`]).
+pub const FOREARM_MM: f32 = 288.0;
+/// The cue's girth where those patterns are laid out, in millimetres.
+const GIRTH_MM: f32 = 72.0;
+
+/// Whether a style's pattern is laid out to scale (in millimetres): `v`
+/// is then the distance along the part over [`FOREARM_MM`], whatever the
+/// part's own length.
+pub fn to_scale(style: CueStyle) -> bool {
+    matches!(
+        style,
+        CueStyle::Honeycomb
+            | CueStyle::Circuit
+            | CueStyle::Chevron
+            | CueStyle::Waves
+            | CueStyle::Feather
+            | CueStyle::Vines
+            | CueStyle::Blossom
+            | CueStyle::Argyle
+            | CueStyle::Constellation
+            | CueStyle::Topo
+            | CueStyle::Plasma
+            | CueStyle::Burl
+            | CueStyle::Mosaic
+            | CueStyle::Runes
+            | CueStyle::Bamboo
+            | CueStyle::Pixel
+            | CueStyle::Rosettes
+            | CueStyle::Braid
+    )
+}
+
+/// Smooth noise in 0..1, seamless round the cue: `x` repeats every
+/// `period` cells.
+fn vnoise(x: f32, y: f32, period: i32, seed: i32) -> f32 {
+    let (xf, yf) = (x.floor(), y.floor());
+    let (fx, fy) = (x - xf, y - yf);
+    let (sx, sy) = (fx * fx * (3.0 - 2.0 * fx), fy * fy * (3.0 - 2.0 * fy));
+    let (x0, y0) = (xf as i32, yf as i32);
+    let h = |i: i32, j: i32| hash(i.rem_euclid(period.max(1)) * 7919 + seed * 104_729, j);
+    let top = h(x0, y0) + (h(x0 + 1, y0) - h(x0, y0)) * sx;
+    let bottom = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * sx;
+    top + (bottom - top) * sy
+}
+
+/// The distance from `(px, py)` to the segment from `a` to `b`.
+fn to_segment(px: f32, py: f32, a: (f32, f32), b: (f32, f32)) -> f32 {
+    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+    let len = dx * dx + dy * dy;
+    let t =
+        if len > 0.0 { (((px - a.0) * dx + (py - a.1) * dy) / len).clamp(0.0, 1.0) } else { 0.0 };
+    ((px - a.0 - dx * t).powi(2) + (py - a.1 - dy * t).powi(2)).sqrt()
+}
+
+/// One point scattered in each cell of a grid laid round the cue (`n`
+/// cells round it, each `ch` mm long; `jitter`: how far a point strays
+/// from its cell's middle, 0 to 0.5): where the cell `(i, j)`'s point is,
+/// in millimetres, and its own random number.
+fn scatter_point(i: i32, j: i32, n: i32, ch: f32, jitter: f32, seed: i32) -> (f32, f32, f32) {
+    let cw = GIRTH_MM / n as f32;
+    let k = i.rem_euclid(n);
+    let jx = (hash(k * 31 + seed, j) - 0.5) * 2.0 * jitter;
+    let jy = (hash(j * 17 + seed + 3, k + 11) - 0.5) * 2.0 * jitter;
+    ((i as f32 + 0.5 + jx) * cw, (j as f32 + 0.5 + jy) * ch, hash(k + seed * 7, j * 3 + 1))
+}
+
+/// The scattered point nearest to `(x, y)` mm (see [`scatter_point`]): the
+/// offsets to it, its random number, and how much farther the next one is.
+fn scattered(x: f32, y: f32, n: i32, ch: f32, jitter: f32, seed: i32) -> (f32, f32, f32, f32) {
+    let cw = GIRTH_MM / n as f32;
+    let (ci, cj) = ((x / cw).floor() as i32, (y / ch).floor() as i32);
+    let mut best = (0.0, 0.0, 0.0);
+    let (mut d1, mut d2) = (f32::MAX, f32::MAX);
+    for i in ci - 1..=ci + 1 {
+        for j in cj - 1..=cj + 1 {
+            let (sx, sy, h) = scatter_point(i, j, n, ch, jitter, seed);
+            let d = ((x - sx).powi(2) + (y - sy).powi(2)).sqrt();
+            if d < d1 {
+                d2 = d1;
+                d1 = d;
+                best = (x - sx, y - sy, h);
+            } else if d < d2 {
+                d2 = d;
+            }
+        }
+    }
+    (best.0, best.1, best.2, d2 - d1)
+}
+
 /// Whether a style also paints the butt sleeve (the plainer ones keep it
 /// plain, as before).
 pub fn paints_sleeve(style: CueStyle) -> bool {
@@ -74,6 +168,12 @@ pub fn leather_wrap(style: CueStyle) -> bool {
             | CueStyle::Lava
             | CueStyle::Crystal
             | CueStyle::Gems
+            | CueStyle::Honeycomb
+            | CueStyle::Feather
+            | CueStyle::Mosaic
+            | CueStyle::Constellation
+            | CueStyle::Runes
+            | CueStyle::Circuit
     )
 }
 
@@ -459,6 +559,449 @@ pub fn pattern(style: CueStyle, p: Paint, u: f32, v: f32) -> Color {
                     1 => ring,
                     _ => Color::new(0.98, 0.96, 0.9, 1.0),
                 }
+            } else {
+                b
+            }
+        }
+        CueStyle::Honeycomb => {
+            // Six cells round the cue, each a little pot of honey: lighter
+            // at its heart, walled in the ring's metal.
+            let (px, py) = (u * 6.0, v * FOREARM_MM / 12.0);
+            let h = 1.732_050_8f32;
+            let cell = |ox: f32, oy: f32, which: i32| {
+                let (qx, qy) = (px - ox, py - oy);
+                let (gx, gy) = (qx.rem_euclid(1.0) - 0.5, qy.rem_euclid(h) - h / 2.0);
+                let id = (qx.div_euclid(1.0) as i32).rem_euclid(6) * 2 + which;
+                (gx, gy, hash(id, qy.div_euclid(h) as i32))
+            };
+            let (c0, c1) = (cell(0.0, 0.0, 0), cell(0.5, h / 2.0, 1));
+            let near = |c: (f32, f32, f32)| c.0 * c.0 + c.1 * c.1;
+            let (gx, gy, id) = if near(c0) < near(c1) { c0 } else { c1 };
+            let edge = 0.5 - gx.abs().max(gx.abs() * 0.5 + gy.abs() * 0.866_025_4);
+            if edge < 0.06 {
+                ring
+            } else if edge < 0.1 {
+                shade(b, -0.35)
+            } else {
+                shade(mix(b, a, 0.3 + 0.7 * id), 0.22 * (edge - 0.1) / 0.4)
+            }
+        }
+        CueStyle::Circuit => {
+            // Six traces running down the board, jogging aside now and
+            // then, with a soldered pad on most runs; a grid of vias
+            // between them.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let run = 24.0;
+            let (sg, f) = ((y / run).floor() as i32, (y / run).fract());
+            let mut trace = f32::MAX;
+            let mut pad = f32::MAX;
+            for k in 0..6 {
+                let base = (k as f32 + 0.5) * 12.0;
+                let off = |s: i32| ((hash(k * 31 + 7, s) * 3.0).floor() - 1.0) * 3.0;
+                let (o0, o1) = (off(sg), off(sg + 1));
+                let path = if f < 0.75 { o0 } else { o0 + (o1 - o0) * (f - 0.75) / 0.25 };
+                let wrap = |d: f32| (d + GIRTH_MM / 2.0).rem_euclid(GIRTH_MM) - GIRTH_MM / 2.0;
+                trace = trace.min(wrap(x - base - path).abs());
+                if hash(k, sg + 100) > 0.4 {
+                    let (dx, dy) = (wrap(x - base - o0), (f - 0.3) * run);
+                    pad = pad.min((dx * dx + dy * dy).sqrt());
+                }
+            }
+            if pad < 0.9 {
+                shade(b, -0.6)
+            } else if pad < 2.3 {
+                ring
+            } else if trace < 0.7 {
+                a
+            } else if trace < 1.9 {
+                mix(b, a, 0.4 * (1.0 - (trace - 0.7) / 1.2))
+            } else {
+                let via =
+                    ((x / 3.0).fract() - 0.5).abs() < 0.1 && ((y / 3.0).fract() - 0.5).abs() < 0.1;
+                if via { mix(b, a, 0.3) } else { b }
+            }
+        }
+        CueStyle::Chevron => {
+            // A herringbone of two woods, a fine line between the bands;
+            // each side of a zigzag cut the other way of the grain.
+            let k = (u * 6.0).fract();
+            let zig = (k - 0.5).abs() * 2.0;
+            let t = (v * FOREARM_MM / 14.0 + zig * 0.9).fract();
+            let lean = if k < 0.5 { 0.07 } else { -0.07 };
+            if t < 0.44 {
+                shade(a, lean)
+            } else if t < 0.5 || t >= 0.94 {
+                ring
+            } else {
+                b
+            }
+        }
+        CueStyle::Waves => {
+            // Rows of wave crests, each over the row before it: rings of
+            // the ring colour inside a rim of the accent's.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (r, step) = (9.0f32, 4.5f32);
+            let top = ((y + r) / step).floor() as i32;
+            let mut c = b;
+            for row in (top - 5..=top).rev() {
+                let cy = row as f32 * step;
+                let off = if row.rem_euclid(2) == 1 { r } else { 0.0 };
+                let dx = ((x - off) / (2.0 * r) + 0.5).rem_euclid(1.0) - 0.5;
+                let d = ((dx * 2.0 * r).powi(2) + (y - cy).powi(2)).sqrt();
+                if d < r && y <= cy {
+                    let k = d / r;
+                    c = if k > 0.86 {
+                        a
+                    } else if (k * 3.0 + 0.5).fract() < 0.5 {
+                        ring
+                    } else {
+                        b
+                    };
+                    break;
+                }
+            }
+            c
+        }
+        CueStyle::Feather => {
+            // The eyes of a peacock's train, in offset rows: a dark pupil,
+            // an iris of the ring colour, a halo of the accent's, and the
+            // fine barbs of the feather round it.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let row = (y / 30.0).floor() as i32;
+            let off = if row.rem_euclid(2) == 1 { 6.0 } else { 0.0 };
+            let ex = (((x + off) / 12.0).fract() - 0.5) * 12.0;
+            let ey = ((y / 30.0).fract() - 0.5) * 30.0;
+            let e = ((ex / 4.4).powi(2) + ((ey - 2.0) / 8.5).powi(2)).sqrt();
+            let pupil = ((ex / 1.9).powi(2) + ((ey - 3.4) / 3.0).powi(2)).sqrt();
+            if pupil < 1.0 {
+                shade(b, -0.55)
+            } else if e < 0.55 {
+                shade(ring, 0.25 * (1.0 - e / 0.55))
+            } else if e < 0.8 {
+                a
+            } else if e < 1.0 {
+                mix(a, b, 0.55)
+            } else if ex.abs() < 0.3 {
+                shade(a, -0.2)
+            } else if ((ex.abs() * 0.9 + ey * 0.55) / 1.3).rem_euclid(1.0) < 0.36 {
+                mix(b, a, 0.5)
+            } else {
+                b
+            }
+        }
+        CueStyle::Vines => {
+            // Two stems winding up the cue, a leaf at every turn on one
+            // side then the other, each with its vein.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let wrap = |d: f32| (d + GIRTH_MM / 2.0).rem_euclid(GIRTH_MM) - GIRTH_MM / 2.0;
+            let mut c = b;
+            'stems: for k in 0..2 {
+                let stem = |y: f32| {
+                    18.0 + 36.0 * k as f32
+                        + 8.0 * (y / FOREARM_MM * TAU * 3.0 + k as f32 * 3.1).sin()
+                };
+                let m = (y / 15.0).round() as i32;
+                for leaf in m - 1..=m + 1 {
+                    let ly = leaf as f32 * 15.0;
+                    let side = if (leaf + k).rem_euclid(2) == 0 { 1.0 } else { -1.0 };
+                    // The leaf's middle, and its axis (out and towards the tip).
+                    let (cx, cy) = (stem(ly) + side * 5.2, ly - 3.6);
+                    let (ax, ay) = (side * 0.82, -0.57);
+                    let (dx, dy) = (wrap(x - cx), y - cy);
+                    let (l, w) = (dx * ax + dy * ay, -dx * ay + dy * ax);
+                    let half = 2.5 * (1.0 - 0.4 * l / 5.6);
+                    if l.abs() < 5.6 && (l / 5.6).powi(2) + (w / half).powi(2) < 1.0 {
+                        c = if w.abs() < 0.32 {
+                            ring
+                        } else if w * side > 0.0 {
+                            shade(a, 0.14)
+                        } else {
+                            shade(a, -0.1)
+                        };
+                        break 'stems;
+                    }
+                }
+                if wrap(x - stem(y)).abs() < 0.85 {
+                    c = shade(a, -0.3);
+                    break;
+                }
+            }
+            c
+        }
+        CueStyle::Blossom => {
+            // Five-petalled flowers, each turned its own way, and loose
+            // petals drifting between them.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (dx, dy, h, _) = scattered(x, y, 4, 21.0, 0.28, 3);
+            let r = (dx * dx + dy * dy).sqrt();
+            let ang = dy.atan2(dx) + h * 6.0;
+            let reach = 5.2 + 1.6 * h;
+            let petal = reach * (0.42 + 0.58 * (ang * 2.5).cos().abs().powf(0.7));
+            if r < 1.0 {
+                ring
+            } else if r < petal {
+                // Paler at the rim, a blush towards the heart, a crease
+                // down the middle of each petal.
+                let crease = (ang * 2.5).sin().abs() < 0.07 && r > 1.6;
+                if crease { shade(a, -0.18) } else { shade(a, 0.3 * (r / reach) - 0.08) }
+            } else {
+                let (px, py, k, _) = scattered(x, y, 8, 11.0, 0.35, 17);
+                let (c, s) = ((k * 9.0).cos(), (k * 9.0).sin());
+                let (lx, ly) = (px * c - py * s, px * s + py * c);
+                if k > 0.62 && (lx / 1.7).powi(2) + (ly / 0.9).powi(2) < 1.0 {
+                    mix(a, WHITE, 0.35)
+                } else {
+                    b
+                }
+            }
+        }
+        CueStyle::Argyle => {
+            // Diamonds of two tones of the accent on the butt's ground,
+            // with fine stitched lines crossing through them.
+            let (px, py) = (u * 4.0, v * FOREARM_MM / 36.0);
+            let (p, q) = (px + py, px - py);
+            let (fp, fq) = (p.floor() as i32, q.floor() as i32);
+            let stitch =
+                ((p + 0.5).fract() - 0.5).abs().min(((q + 0.5).rem_euclid(1.0) - 0.5).abs());
+            if stitch < 0.028 && (py * 9.0).fract() < 0.62 {
+                ring
+            } else if (fp + fq).rem_euclid(2) == 0 {
+                if ((fp - fq).div_euclid(2)).rem_euclid(2) == 0 { a } else { shade(a, -0.45) }
+            } else {
+                b
+            }
+        }
+        CueStyle::Constellation => {
+            // Stars scattered over the night, the bright ones joined into
+            // figures by fine lines; star dust between.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (n, ch) = (4, 24.0f32);
+            let cw = GIRTH_MM / n as f32;
+            let (ci, cj) = ((x / cw).floor() as i32, (y / ch).floor() as i32);
+            let (mut star, mut size, mut line) = (f32::MAX, 0.0, f32::MAX);
+            for i in ci - 1..=ci + 1 {
+                for j in cj - 2..=cj + 1 {
+                    let (sx, sy, h) = scatter_point(i, j, n, ch, 0.36, 5);
+                    let d = ((x - sx).powi(2) + (y - sy).powi(2)).sqrt();
+                    if d < star {
+                        star = d;
+                        size = h;
+                    }
+                    let k = i.rem_euclid(n);
+                    if hash(k + 40, j) > 0.3 {
+                        let (tx, ty, _) = scatter_point(i, j + 1, n, ch, 0.36, 5);
+                        line = line.min(to_segment(x, y, (sx, sy), (tx, ty)));
+                    }
+                    if hash(k + 80, j) > 0.62 {
+                        let (tx, ty, _) = scatter_point(i + 1, j, n, ch, 0.36, 5);
+                        line = line.min(to_segment(x, y, (sx, sy), (tx, ty)));
+                    }
+                }
+            }
+            let sky = mix(b, a, 0.16 * vnoise(u * 5.0, y / 20.0, 5, 23));
+            let core = 0.55 + 0.75 * size;
+            if star < core {
+                mix(ring, WHITE, 0.6)
+            } else if star < core * 2.6 {
+                mix(sky, ring, 0.7 * (1.0 - (star - core) / (core * 1.6)).powi(2))
+            } else if line < 0.24 {
+                mix(sky, a, 0.75)
+            } else if hash((x / 0.9) as i32, (y / 0.9) as i32 + 7) > 0.992 {
+                mix(sky, WHITE, 0.65)
+            } else {
+                sky
+            }
+        }
+        CueStyle::Topo => {
+            // The lie of the land: contour lines, every fifth one bolder
+            // and of the ring colour, the heights shaded a little.
+            let y = v * FOREARM_MM;
+            let h = vnoise(u * 3.0, y / 40.0, 3, 3) * 0.78 + vnoise(u * 6.0, y / 22.0, 6, 5) * 0.22;
+            let k = h * 11.0;
+            let (level, f) = (k.floor() as i32, k.fract());
+            if level.rem_euclid(5) == 0 && f < 0.2 {
+                ring
+            } else if f < 0.13 {
+                a
+            } else {
+                shade(b, (h - 0.5) * 0.45)
+            }
+        }
+        CueStyle::Plasma => {
+            // Bands of colour flowing into each other round the cue: the
+            // butt's through the accent to the ring's, with a bright seam
+            // where they run hottest.
+            let x = u * TAU;
+            let w = v * FOREARM_MM / 288.0;
+            let t =
+                (x * 2.0 + w * 7.0 + 1.6 * (w * 9.0 - x).sin() + 0.8 * (x * 3.0 + w * 4.0).sin())
+                    .sin()
+                    * 0.5
+                    + 0.5;
+            let c = if t < 0.5 { mix(b, a, t * 2.0) } else { mix(a, ring, (t - 0.5) * 2.0) };
+            if t > 0.965 { mix(c, WHITE, 0.6) } else { c }
+        }
+        CueStyle::Burl => {
+            // Burl wood: the grain swirls round scattered eyes, in tight
+            // rings of the two tones.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (dx, dy, h, _) = scattered(x, y, 5, 17.0, 0.4, 9);
+            let d = (dx * dx + dy * dy).sqrt();
+            let warp = vnoise(u * 10.0, y / 7.0, 10, 9) * 3.2 + vnoise(u * 30.0, y / 2.5, 30, 4);
+            let rings = ((d + warp) / 2.1).fract();
+            let tone = 1.0 - (rings - 0.5).abs() * 2.0;
+            if d < 0.9 + 0.5 * h {
+                shade(b, -0.5)
+            } else {
+                mix(shade(b, -0.12), a, (0.15 + 0.75 * tone * tone) * (0.65 + 0.35 * h))
+            }
+        }
+        CueStyle::Mosaic => {
+            // Stained glass: little panes of five colours, each lit from
+            // its middle, set in dark lead.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (dx, dy, h, edge) = scattered(x, y, 8, 10.0, 0.42, 21);
+            if edge < 0.75 {
+                b
+            } else {
+                let pane = match (h * 5.0) as i32 {
+                    0 => a,
+                    1 => ring,
+                    2 => shade(a, 0.4),
+                    3 => shade(ring, -0.35),
+                    _ => mix(a, ring, 0.5),
+                };
+                shade(pane, 0.16 - 0.05 * (dx * dx + dy * dy).sqrt())
+            }
+        }
+        CueStyle::Runes => {
+            // Rows of signs cut into stone and lit from within: each a
+            // few strokes on a lattice, no two alike.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (row, fy) = ((y / 22.0).floor() as i32, (y / 22.0).fract());
+            let stone = shade(b, (hash((x * 2.0) as i32, (y * 2.0) as i32) - 0.5) * 0.1);
+            if !(0.045..=0.955).contains(&fy) {
+                return ring;
+            }
+            let col = (u * 6.0).floor() as i32;
+            let (gx, gy) = (((u * 6.0).fract() - 0.5) * 12.0, (fy - 0.5) * 22.0);
+            const STROKES: [((f32, f32), (f32, f32)); 9] = [
+                ((0.0, -6.5), (0.0, 6.5)),
+                ((0.0, -6.5), (2.6, -2.5)),
+                ((0.0, -1.5), (2.6, -5.5)),
+                ((0.0, -1.5), (2.6, 2.5)),
+                ((0.0, 2.5), (-2.6, 6.5)),
+                ((-2.6, -6.5), (0.0, -2.5)),
+                ((-2.6, -2.0), (2.6, 2.0)),
+                ((0.0, 6.5), (2.6, 2.5)),
+                ((-2.6, 2.5), (0.0, -1.5)),
+            ];
+            let bits = (hash(col.rem_euclid(6) * 13 + 5, row) * 511.0) as u32 | 0b1000;
+            let mut d = f32::MAX;
+            for (k, &(p0, p1)) in STROKES.iter().enumerate() {
+                // Most signs stand on a stem; the other strokes come and go.
+                if (k == 0 && bits % 4 != 0) || (k > 0 && bits >> k & 1 == 1) {
+                    d = d.min(to_segment(gx, gy, p0, p1));
+                }
+            }
+            if d < 0.22 {
+                mix(a, WHITE, 0.55)
+            } else if d < 0.55 {
+                a
+            } else if d < 1.7 {
+                mix(stone, a, 0.45 * (1.0 - (d - 0.55) / 1.15))
+            } else {
+                stone
+            }
+        }
+        CueStyle::Bamboo => {
+            // A cane: long joints, each of its own tone, swelling to a
+            // node ringed dark, with the fine fibres along it.
+            let y = v * FOREARM_MM;
+            let (joint, f) = ((y / 48.0).floor() as i32, (y / 48.0).fract());
+            let fibre =
+                (vnoise(u * 44.0, y / 26.0, 44, 7) - 0.5) * 0.16 + (hash(joint, 91) - 0.5) * 0.12;
+            if f < 0.03 {
+                shade(a, -0.35)
+            } else if f < 0.085 {
+                mix(b, a, 0.75 - 4.0 * (f - 0.03))
+            } else if f > 0.965 {
+                shade(b, 0.2)
+            } else {
+                // A scar where a branch grew, just past the node.
+                let at = hash(joint, 57);
+                let du = ((u - at + 0.5).rem_euclid(1.0) - 0.5) * GIRTH_MM;
+                let scar = (du / 2.2).powi(2) + (((f - 0.14) * 48.0) / 1.3).powi(2);
+                if scar < 1.0 { shade(a, -0.2) } else { shade(b, fibre) }
+            }
+        }
+        CueStyle::Pixel => {
+            // Square pixels, dithered from the butt colour to the accent
+            // and on to the ring's, with a white spark here and there.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let (i, j) = ((x / 3.0).floor() as i32, (y / 3.0).floor() as i32);
+            const BAYER: [[f32; 4]; 4] = [
+                [0.0, 8.0, 2.0, 10.0],
+                [12.0, 4.0, 14.0, 6.0],
+                [3.0, 11.0, 1.0, 9.0],
+                [15.0, 7.0, 13.0, 5.0],
+            ];
+            let drift = vnoise(i as f32 / 4.0, j as f32 / 5.0, 6, 11) - 0.5;
+            let level = (j as f32 * 3.0 / FOREARM_MM).min(1.0) * 2.1 + drift * 1.1;
+            let dither = BAYER[j.rem_euclid(4) as usize][i.rem_euclid(4) as usize] / 16.0;
+            let c = if hash(i.rem_euclid(24), j + 300) > 0.988 {
+                WHITE
+            } else {
+                match (level + dither).floor() as i32 {
+                    i32::MIN..=0 => b,
+                    1 => a,
+                    _ => ring,
+                }
+            };
+            // Each pixel a little tile: its far edges in shade.
+            let edge = (x / 3.0).fract() > 0.86 || (y / 3.0).fract() > 0.86;
+            if edge { shade(c, -0.22) } else { c }
+        }
+        CueStyle::Rosettes => {
+            // A big cat's coat: broken rings round a darker heart, and
+            // small spots between them, on short fur.
+            let (x, y) = (u * GIRTH_MM, v * FOREARM_MM);
+            let fur = shade(b, (vnoise(u * 40.0, y / 6.0, 40, 13) - 0.5) * 0.14);
+            let (dx, dy, h, _) = scattered(x, y, 5, 14.5, 0.3, 29);
+            let r = (dx * dx + dy * dy).sqrt();
+            let ang = dy.atan2(dx);
+            let outer = (3.7 + 1.1 * h) * (0.8 + 0.2 * (ang * 3.0 + h * 20.0).sin());
+            let gap = (ang * 2.0 + h * 9.0).sin() > 0.72;
+            if r < outer * 0.56 {
+                mix(fur, a, 0.85)
+            } else if r < outer && !gap {
+                ring
+            } else {
+                let (sx, sy, k, _) = scattered(x + 7.0, y + 7.0, 10, 7.2, 0.4, 41);
+                if k > 0.5 && r > outer + 1.2 && sx * sx + sy * sy < 0.9 + k { ring } else { fur }
+            }
+        }
+        CueStyle::Braid => {
+            // Three plaits side by side, each of two cords crossing over
+            // and under, with the twist of the cord on them.
+            let y = v * FOREARM_MM;
+            let lx = (u * 3.0).fract();
+            let ph = y / 17.0 * TAU;
+            let (s1, s2) = (0.5 + 0.27 * ph.sin(), 0.5 - 0.27 * ph.sin());
+            let over = ph.cos() > 0.0;
+            let (top, under) = if over { ((s1, a), (s2, ring)) } else { ((s2, ring), (s1, a)) };
+            let w = 0.17;
+            let twist = if (y / 1.5 + lx * 9.0).fract() < 0.5 { 0.07 } else { -0.07 };
+            let cord = |at: f32, c: Color, depth: f32| {
+                let k = (lx - at) / w;
+                shade(c, twist + 0.2 - 0.45 * k * k - depth)
+            };
+            if (lx - top.0).abs() < w {
+                cord(top.0, top.1, 0.0)
+            } else if (lx - under.0).abs() < w {
+                cord(under.0, under.1, 0.22)
+            } else if !(0.04..=0.96).contains(&lx) {
+                shade(b, -0.3)
             } else {
                 b
             }

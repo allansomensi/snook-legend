@@ -1446,6 +1446,16 @@ fn table_description(style: TableStyle) -> &'static str {
         TableStyle::Volcano => t("Black volcanic stone, cracked with molten orange"),
         TableStyle::Rustic => t("Rough pine on square posts, with iron castings"),
         TableStyle::Champion => t("Black lacquer and gold: the season champion's table"),
+        TableStyle::Zen => t("Black lacquer and vermilion on trestles like a temple gate"),
+        TableStyle::Pharaoh => t("Sandstone, lapis and gold on two leaning pylons"),
+        TableStyle::Forest => t("Live-edge oak on four tree trunks, bronze and leather nets"),
+        TableStyle::Starship => t("White hull panels on a floating pedestal ringed with light"),
+        TableStyle::Gothic => t("Dark oak carved in pointed arches, on clustered columns"),
+        TableStyle::Jade => t("Carved jade and gold on cabriole legs with golden feet"),
+        TableStyle::Galleon => t("Weathered ship's planks on four rum barrels hooped in iron"),
+        TableStyle::Synthwave => t("A laser grid on four blades of light, magenta and cyan"),
+        TableStyle::Midas => t("Brushed gold from rail to foot, with onyx sights"),
+        TableStyle::Monolith => t("Raw concrete on a single block, a line of warm light beneath"),
     }
 }
 

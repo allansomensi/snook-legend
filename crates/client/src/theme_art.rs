@@ -167,6 +167,76 @@ fn table_look(s: TableStyle) -> TableLook {
             metal: rgb(236, 186, 80),
             depth: 0.14,
         },
+        TableStyle::Zen => TableLook {
+            rail: rgb(16, 14, 14),
+            apron: rgb(18, 15, 15),
+            legs: rgb(16, 14, 14),
+            metal: rgb(166, 28, 20),
+            depth: 0.11,
+        },
+        TableStyle::Pharaoh => TableLook {
+            rail: rgb(206, 172, 116),
+            apron: rgb(196, 160, 104),
+            legs: rgb(190, 154, 100),
+            metal: rgb(228, 180, 74),
+            depth: 0.14,
+        },
+        TableStyle::Forest => TableLook {
+            rail: rgb(132, 86, 46),
+            apron: rgb(116, 74, 40),
+            legs: rgb(86, 66, 46),
+            metal: rgb(84, 66, 38),
+            depth: 0.13,
+        },
+        TableStyle::Starship => TableLook {
+            rail: rgb(230, 234, 242),
+            apron: rgb(206, 212, 224),
+            legs: rgb(214, 220, 232),
+            metal: rgb(80, 216, 255),
+            depth: 0.09,
+        },
+        TableStyle::Gothic => TableLook {
+            rail: rgb(58, 36, 22),
+            apron: rgb(40, 25, 16),
+            legs: rgb(46, 29, 18),
+            metal: rgb(40, 40, 44),
+            depth: 0.17,
+        },
+        TableStyle::Jade => TableLook {
+            rail: rgb(96, 176, 134),
+            apron: rgb(70, 150, 110),
+            legs: rgb(84, 164, 124),
+            metal: rgb(228, 180, 74),
+            depth: 0.13,
+        },
+        TableStyle::Galleon => TableLook {
+            rail: rgb(116, 96, 74),
+            apron: rgb(96, 78, 58),
+            legs: rgb(110, 76, 44),
+            metal: rgb(36, 34, 34),
+            depth: 0.14,
+        },
+        TableStyle::Synthwave => TableLook {
+            rail: rgb(16, 10, 28),
+            apron: rgb(12, 8, 22),
+            legs: rgb(14, 9, 26),
+            metal: rgb(255, 60, 200),
+            depth: 0.08,
+        },
+        TableStyle::Midas => TableLook {
+            rail: rgb(240, 194, 86),
+            apron: rgb(222, 172, 66),
+            legs: rgb(232, 184, 76),
+            metal: rgb(250, 210, 110),
+            depth: 0.16,
+        },
+        TableStyle::Monolith => TableLook {
+            rail: rgb(160, 158, 154),
+            apron: rgb(140, 138, 134),
+            legs: rgb(128, 126, 122),
+            metal: rgb(30, 30, 32),
+            depth: 0.11,
+        },
     }
 }
 
@@ -178,6 +248,9 @@ fn under_light(style: TableStyle) -> Option<Color> {
         TableStyle::Carbon => Some(rgb(255, 50, 30)),
         TableStyle::Ice => Some(rgb(140, 216, 255)),
         TableStyle::Volcano => Some(rgb(255, 120, 20)),
+        TableStyle::Starship => Some(rgb(90, 224, 255)),
+        TableStyle::Synthwave => Some(rgb(255, 60, 210)),
+        TableStyle::Monolith => Some(rgb(255, 200, 116)),
         _ => None,
     }
 }
@@ -306,6 +379,8 @@ pub fn table(r: Rect, style: TableStyle) {
         | TableStyle::Heritage
         | TableStyle::Deco
         | TableStyle::Marble
+        | TableStyle::Jade
+        | TableStyle::Midas
         | TableStyle::Champion => {
             let y = apron.y + apron.h * 0.55;
             let color =
@@ -339,6 +414,9 @@ pub fn table(r: Rect, style: TableStyle) {
         | TableStyle::Neon
         | TableStyle::Carbon
         | TableStyle::Ice
+        | TableStyle::Starship
+        | TableStyle::Synthwave
+        | TableStyle::Monolith
         | TableStyle::Volcano => {
             draw_line(apron.x, apron.y + 1.0, apron.x + apron.w, apron.y + 1.0, 1.4, lk.metal);
             if style == TableStyle::Volcano {
@@ -373,7 +451,72 @@ pub fn table(r: Rect, style: TableStyle) {
                 }
             }
         }
-        TableStyle::Classic | TableStyle::Rustic => {
+        TableStyle::Zen => {
+            // Vermilion borders and a line of gold waves on the lacquer.
+            for y in [apron.y + 1.5, apron.y + apron.h - 1.5] {
+                draw_line(apron.x, y, apron.x + apron.w, y, 1.6, lk.metal);
+            }
+            let n = (apron.w / 9.0).max(6.0) as i32;
+            for k in 0..n {
+                let x = apron.x + apron.w * (k as f32 + 0.5) / n as f32;
+                crate::paint::draw_circle_lines(
+                    x,
+                    apron.y + apron.h * 0.72,
+                    apron.h * 0.24,
+                    1.0,
+                    rgb(220, 170, 72),
+                );
+            }
+        }
+        TableStyle::Pharaoh => {
+            // A band of lapis and gold blocks, a gold line under it.
+            let n = (apron.w / 6.0).max(8.0) as i32;
+            for k in 0..n {
+                let x = apron.x + apron.w * k as f32 / n as f32;
+                let c = if k % 2 == 0 { rgb(24, 50, 142) } else { lk.metal };
+                draw_rectangle(x, apron.y + 2.0, apron.w / n as f32 - 0.8, apron.h * 0.3, c);
+            }
+            let y = apron.y + apron.h * 0.5;
+            draw_line(apron.x, y, apron.x + apron.w, y, 1.2, lk.metal);
+        }
+        TableStyle::Gothic => {
+            // Pointed arches cut into the oak.
+            let n = (apron.w / 9.0).max(6.0) as i32;
+            for k in 0..n {
+                let x = apron.x + apron.w * (k as f32 + 0.5) / n as f32;
+                let (hw, top, bottom) =
+                    (apron.w / n as f32 * 0.32, apron.y + 2.5, apron.y + apron.h - 2.0);
+                let spring = top + (bottom - top) * 0.45;
+                draw_rectangle(x - hw, spring, 2.0 * hw, bottom - spring, rgb(16, 10, 7));
+                draw_triangle(
+                    vec2(x - hw, spring),
+                    vec2(x + hw, spring),
+                    vec2(x, top),
+                    rgb(16, 10, 7),
+                );
+            }
+        }
+        TableStyle::Galleon => {
+            // Planks, their nails, a rope along the top.
+            draw_line(
+                apron.x,
+                apron.y + 2.0,
+                apron.x + apron.w,
+                apron.y + 2.0,
+                2.0,
+                rgb(170, 138, 86),
+            );
+            for k in 1..3 {
+                let y = apron.y + 2.0 + (apron.h - 2.0) * k as f32 / 3.0;
+                draw_line(apron.x, y, apron.x + apron.w, y, 1.0, rgba(20, 14, 10, 0.7));
+            }
+            let n = (apron.w / 12.0).max(5.0) as i32;
+            for k in 0..n {
+                let x = apron.x + apron.w * (k as f32 + 0.5) / n as f32;
+                draw_circle(x, apron.y + apron.h * 0.55, 0.9, lk.metal);
+            }
+        }
+        TableStyle::Classic | TableStyle::Rustic | TableStyle::Forest => {
             draw_rectangle(apron.x - 1.0, apron.y + apron.h - 2.5, apron.w + 2.0, 2.5, lk.rail);
             if style == TableStyle::Rustic {
                 // Rough planks.
@@ -483,8 +626,165 @@ pub fn table(r: Rect, style: TableStyle) {
                 rgb(200, 164, 104),
             );
         }
+        TableStyle::Zen => {
+            // Two posts under a beam whose ends reach past them.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.12);
+                let lw = w1 * 0.035;
+                draw_rectangle(x - lw / 2.0, leg_top, lw, leg_h, lk.legs);
+                draw_rectangle(x - lw * 1.6, floor - 2.5, lw * 3.2, 2.5, lk.legs);
+                draw_rectangle(x - lw * 2.0, floor - 2.5, 2.0, 2.5, lk.metal);
+                draw_rectangle(x + lw * 2.0 - 2.0, floor - 2.5, 2.0, 2.5, lk.metal);
+            }
+            let y = leg_top + leg_h * 0.45;
+            draw_line(c - w1 * 0.4, y, c + w1 * 0.4, y, 2.0, lk.legs);
+        }
+        TableStyle::Pharaoh => {
+            // Two pylons leaning in, a panel of lapis on each.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.13);
+                let (a, b) = (w1 * 0.085, w1 * 0.12);
+                quad(
+                    vec2(x - a, leg_top),
+                    vec2(x + a, leg_top),
+                    vec2(x + b, floor),
+                    vec2(x - b, floor),
+                    lk.legs,
+                );
+                draw_rectangle(x - a, leg_top, 2.0 * a, 2.0, lk.metal);
+                draw_rectangle(
+                    x - a * 0.4,
+                    leg_top + leg_h * 0.25,
+                    a * 0.8,
+                    leg_h * 0.55,
+                    rgb(24, 50, 142),
+                );
+            }
+        }
+        TableStyle::Forest => {
+            // Trunks spreading into roots at the floor.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.07);
+                let lw = w1 * 0.03;
+                quad(
+                    vec2(x - lw, leg_top),
+                    vec2(x + lw, leg_top),
+                    vec2(x + lw * 2.2, floor),
+                    vec2(x - lw * 2.2, floor),
+                    lk.legs,
+                );
+                draw_line(
+                    x - lw * 0.3,
+                    leg_top + 2.0,
+                    x - lw * 0.6,
+                    floor - 2.0,
+                    1.0,
+                    rgba(0, 0, 0, 0.35),
+                );
+                draw_circle(x + sx * -lw * 1.4, leg_top + leg_h * 0.45, 2.2, rgb(70, 110, 44));
+            }
+        }
+        TableStyle::Starship | TableStyle::Monolith => {
+            // One body under the middle.
+            let (a, b) = if style == TableStyle::Starship {
+                (w1 * 0.2, w1 * 0.3)
+            } else {
+                (w1 * 0.3, w1 * 0.3)
+            };
+            let top = leg_top + if style == TableStyle::Monolith { 2.0 } else { 0.0 };
+            quad(
+                vec2(c - b, top),
+                vec2(c + b, top),
+                vec2(c + a, top + leg_h * 0.5),
+                vec2(c - a, top + leg_h * 0.5),
+                lk.legs,
+            );
+            quad(
+                vec2(c - a, top + leg_h * 0.5),
+                vec2(c + a, top + leg_h * 0.5),
+                vec2(c + b, floor),
+                vec2(c - b, floor),
+                lk.legs,
+            );
+            if let Some(light) = under_light(style).filter(|_| style == TableStyle::Starship) {
+                draw_rectangle(c - a, top + leg_h * 0.5 - 0.8, 2.0 * a, 1.6, light);
+            }
+        }
+        TableStyle::Gothic => {
+            // Clustered columns: slim shafts side by side.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.07);
+                let lw = w1 * 0.05;
+                for k in -1..=1 {
+                    let fx = x + k as f32 * lw * 0.36;
+                    draw_rectangle(fx - lw * 0.14, leg_top + 2.0, lw * 0.28, leg_h - 4.0, lk.legs);
+                }
+                draw_rectangle(x - lw * 0.7, leg_top, lw * 1.4, 2.5, lk.legs);
+                draw_rectangle(x - lw * 0.7, floor - 2.5, lw * 1.4, 2.5, lk.legs);
+                draw_rectangle(
+                    x - lw * 0.55,
+                    leg_top + leg_h * 0.5,
+                    lw * 1.1,
+                    1.2,
+                    rgb(150, 116, 56),
+                );
+            }
+        }
+        TableStyle::Jade => {
+            // Cabriole legs on golden balls.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.07);
+                let lw = w1 * 0.05;
+                draw_rectangle(x - lw / 2.0, leg_top, lw, leg_h * 0.2, lk.legs);
+                draw_ellipse(
+                    x + sx * lw * 0.25,
+                    leg_top + leg_h * 0.34,
+                    lw * 0.5,
+                    leg_h * 0.2,
+                    lk.legs,
+                );
+                draw_line(
+                    x + sx * lw * 0.2,
+                    leg_top + leg_h * 0.4,
+                    x - sx * lw * 0.1,
+                    floor - 4.0,
+                    lw * 0.34,
+                    lk.legs,
+                );
+                draw_circle(x, floor - 2.2, 2.2, lk.metal);
+            }
+        }
+        TableStyle::Galleon => {
+            // Barrels, hooped.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.13);
+                let bw = w1 * 0.075;
+                draw_rectangle(x - bw * 0.8, leg_top, bw * 1.6, leg_h, lk.legs);
+                draw_ellipse(x, leg_top + leg_h * 0.5, bw, leg_h * 0.5, lk.legs);
+                for t in [0.2f32, 0.8] {
+                    let y = leg_top + leg_h * t;
+                    draw_line(x - bw * 0.92, y, x + bw * 0.92, y, 1.4, lk.metal);
+                }
+            }
+        }
+        TableStyle::Synthwave => {
+            // Raked blades, their outer edge lit.
+            for sx in [-1.0f32, 1.0] {
+                let x = c + sx * (w1 / 2.0 - w1 * 0.04);
+                let (top_in, foot_out, foot_in) =
+                    (x - sx * w1 * 0.16, x - sx * w1 * 0.08, x - sx * w1 * 0.12);
+                quad(
+                    vec2(x, leg_top),
+                    vec2(top_in, leg_top),
+                    vec2(foot_in, floor),
+                    vec2(foot_out, floor),
+                    lk.legs,
+                );
+                draw_line(x, leg_top, foot_out, floor, 1.4, lk.metal);
+            }
+        }
         _ => {
-            let carved = style == TableStyle::Club;
+            let carved = matches!(style, TableStyle::Club | TableStyle::Midas);
             for sx in [-1.0f32, 1.0] {
                 let x = c + sx * (w1 / 2.0 - w1 * 0.07);
                 let lw = w1 * if carved { 0.07 } else { 0.055 };

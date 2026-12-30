@@ -19,7 +19,9 @@
 use macroquad::prelude::{Color, Vec2, Vec3, vec2, vec3};
 use snook_legend_proto::shop::{CueStyle, Rarity};
 
-use crate::cues::{Design, Paint, hash, mix, paints_sleeve, pattern, shade, wrap_color};
+use crate::cues::{
+    Design, FOREARM_MM, Paint, hash, mix, paints_sleeve, pattern, shade, to_scale, wrap_color,
+};
 use crate::gfx::MeshBuilder;
 use crate::textures::Pixels;
 
@@ -438,8 +440,21 @@ fn worked(l: &Look, y: f32, u: f32, v: f32, length_mm: f32) -> (Color, Finish) {
     let d = &l.design;
     let p = d.paint;
     let style = d.style;
+    // The newer styles are laid out in millimetres, so the sleeve carries
+    // the forearm's pattern at the same scale.
+    let v = if to_scale(style) { v * length_mm / FOREARM_MM } else { v };
     let c = pattern(style, p, u, v);
     let finish = match style {
+        CueStyle::Feather if c != p.butt => Finish::Pearl,
+        CueStyle::Mosaic if c != p.butt => Finish::Pearl,
+        CueStyle::Honeycomb | CueStyle::Circuit | CueStyle::Argyle | CueStyle::Waves
+            if c == p.ring =>
+        {
+            ring_finish(p)
+        }
+        CueStyle::Chevron | CueStyle::Braid | CueStyle::Runes | CueStyle::Topo if c == p.ring => {
+            ring_finish(p)
+        }
         CueStyle::Chrome => {
             if c == p.accent {
                 Finish::Lacquer
@@ -468,6 +483,10 @@ fn worked(l: &Look, y: f32, u: f32, v: f32, length_mm: f32) -> (Color, Finish) {
             | CueStyle::Flame
             | CueStyle::Inlay
             | CueStyle::Gems
+            | CueStyle::Chevron
+            | CueStyle::Vines
+            | CueStyle::Blossom
+            | CueStyle::Braid
     );
     if wooden && c == p.butt {
         return (wood(c, u, y, 31, 1.0), finish);

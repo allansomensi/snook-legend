@@ -1375,7 +1375,7 @@ impl Match {
     /// Keeps a stroke of a game against the computer.
     fn record_stroke(&mut self, stroke: snook_legend_proto::replay::Stroke) {
         if let Some(run) = self.ladder.as_mut() {
-            run.record.strokes.push(stroke.clone());
+            run.record.strokes.push(stroke);
         }
         if let Some(run) = self.computer.as_mut() {
             run.record.strokes.push(stroke);

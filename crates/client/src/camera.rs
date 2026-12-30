@@ -806,10 +806,12 @@ mod tests {
                 ),
                 seed,
             );
-            let mut rig = CameraRig::default();
-            rig.tv = !own;
-            rig.tv_rolling = own;
-            rig.mode = CameraMode::Aim;
+            let mut rig = CameraRig {
+                tv: !own,
+                tv_rolling: own,
+                mode: CameraMode::Aim,
+                ..CameraRig::default()
+            };
             let dt = 1.0 / 60.0;
             for _ in 0..300 {
                 rig.update(dt, Some(&m), 0.0);

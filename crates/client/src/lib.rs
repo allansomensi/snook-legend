@@ -1066,7 +1066,7 @@ async fn game() {
             (config.streak_days, config.streak_day),
             online.tournaments(),
         ) {
-            android::set_reminders(&list, reminders::Reminders::channel());
+            android::set_reminders(&list, i18n::t("Reminders"));
         }
         // Any game against the computer just ended: the server checks it, for
         // the experience, the coins and the missions.

@@ -8,7 +8,7 @@
 //! no push service and no server take part.
 #![cfg_attr(not(any(test, target_os = "android")), allow(dead_code))]
 
-use crate::i18n::{t, tournament_name, tw};
+use crate::i18n::{tournament_name, tw};
 use crate::localtime::{Local, clock, local};
 use snook_legend_proto::{TournamentInfo, TournamentState};
 
@@ -113,11 +113,6 @@ impl Reminders {
         }
         self.set = Some(text.clone());
         Some(text)
-    }
-
-    /// What the phone's settings call them.
-    pub fn channel() -> &'static str {
-        t("Reminders")
     }
 }
 

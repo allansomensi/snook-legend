@@ -1198,15 +1198,12 @@ ends in {t}	{t} 후 종료
 {n} h	{n}시간
 {n} min	{n}분
 mission complete	미션 완료
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	미션은 끝까지 플레이한 레이팅 게임만 집계해요. 미션을 완료하면 바로 코인이 지급돼요.
 Nothing on the board right now.	지금은 게시판에 글이 없어요.
 Open tournaments	모집 중인 토너먼트
 {n}/{size} players	{n}/{size}명
 starts in {t}	{t} 후 시작
 entry {n} coins	참가비 {n} 코인
 See	보기
-Play {n} rated games	레이팅 게임 {n}판 플레이
-Win {n} rated games	레이팅 게임 {n}승
 Pot {n} balls	공 {n}개 넣기
 Pot {n} balls with spin	회전을 줘서 공 {n}개 넣기
 Pot 3 balls in a row in one visit	한 차례에 공 3개 연속 넣기
@@ -1261,7 +1258,6 @@ The chat was cleared by {name}.	{name} 님이 채팅을 지웠어요.
 Click again to clear	한 번 더 클릭하면 지워져요
 Clear the chat	채팅 지우기
 Players' chat (administrator)	플레이어 채팅 (관리자)
-Play the computer while you wait	기다리는 동안 컴퓨터와 대전
 Looking for an opponent… {t} · the game starts as soon as one is found	상대를 찾는 중… {t} · 상대를 찾으면 바로 게임이 시작돼요
 Stop	중지
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2826,3 +2822,27 @@ Send feedback	의견 보내기
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	버그, 아이디어, 바꾸고 싶은 점: {address}로 써 주세요. 게임을 만드는 사람에게 바로 갑니다.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend에서 나랑 3D 포켓볼 치자: 진짜 물리, 온라인, 휴대폰과 컴퓨터에서. {url}
 Reply	답장
+AI	AI
+All of today's missions	오늘의 미션 전부
+all of today's missions	오늘의 미션 전부
+Continue your game	게임 이어하기
+Create a free account	무료 계정 만들기
+Frames per second	초당 프레임
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	레이팅은 바뀌지 않아요. 경험치와 코인을 얻고, 상대를 찾으면 바로 초대가 와요. 이 게임은 저장돼요.
+Live now	지금 라이브
+Looking for an opponent… {t} · you'll be invited to play	상대를 찾는 중… {t} · 찾으면 초대가 와요
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	미션은 끝까지 플레이한 레이팅 게임과 컴퓨터 대전을 집계해요. 미션을 완료하면 바로 코인이 지급돼요.
+No one free yet? Play while we look	아직 상대가 없나요? 찾는 동안 플레이하세요
+Play again	다시 플레이
+Play people online, climb the leagues and keep what you win	온라인에서 사람들과 겨루고, 리그를 오르고, 얻은 것을 간직하세요
+Play the AI	AI와 대전
+Reminders	알림
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	게임을 닫았을 때 하루 최대 한 번: 연속 기록이 끊기기 직전, 주간 컵이 시작되기 직전.
+Your first game	첫 게임
+{name} starts at {t}. Come and play!	{name}, {t}에 시작해요. 함께해요!
+{n} days in a row! Open the game by {t} to keep your streak.	{n}일 연속! {t}까지 게임을 열어 기록을 지키세요.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60은 더 부드러워요. 휴대폰이 따라가지 못하면 테이블이 덜 선명해져요. 30은 배터리를 아껴요.
+Play {n} games	게임 {n}판 플레이
+Win {n} games	게임 {n}승
+Play the daily challenge	일일 챌린지 플레이
+Finish {n} drill sessions	훈련 {n}회 완료

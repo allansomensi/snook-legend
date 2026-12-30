@@ -457,7 +457,7 @@ SCREENS = {
         False,
         90,
     ),
-    "spectator": ([], {"SNOOK_LEGEND_SAMPLE_REPLAY": "1", "SNOOK_LEGEND_TV": "1"}, False, 150),
+    "spectator": ([], {"SNOOK_LEGEND_SAMPLE_REPLAY": "1", "SNOOK_LEGEND_TV": "1", "_ini": "tv_view = true"}, False, 150),
     "toasts": (["--screen", "toasts"], {}, True, 150),
 }
 

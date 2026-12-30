@@ -1013,6 +1013,12 @@ impl Online {
         !self.token.is_empty()
     }
 
+    /// The tournaments the server says are open or running.
+    #[cfg(target_os = "android")]
+    pub fn tournaments(&self) -> &[TournamentInfo] {
+        &self.tournaments
+    }
+
     /// The account of the saved session (its name, as last signed in).
     pub fn account_name(&self) -> &str {
         if self.signed_in_as.is_empty() { &self.username } else { &self.signed_in_as }
@@ -2210,7 +2216,14 @@ impl Online {
             | ServerMsg::AuctionUpdated { .. }
             | ServerMsg::Maintenance { .. }
             | ServerMsg::Supporters { .. }
-            | ServerMsg::DailyStreak { .. }) => self.ops_message(msg),
+            | ServerMsg::DailyStreak { .. }) => {
+                if let ServerMsg::DailyStreak { day, .. } = &msg {
+                    config.streak_days = *day;
+                    config.streak_day = crate::util::unix_now().div_euclid(86_400);
+                    save = true;
+                }
+                self.ops_message(msg);
+            }
             ServerMsg::AccountDeleted => {
                 self.forget_account();
                 self.auto_resume = false;

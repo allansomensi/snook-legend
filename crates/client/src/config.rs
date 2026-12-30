@@ -229,6 +229,16 @@ pub struct Config {
     /// Windows notifications when a friend comes online or a tournament
     /// is about to start (while the game is in the background).
     pub desktop_notifications: bool,
+    /// Reminders on a phone with the game closed (see `crate::reminders`).
+    pub reminders: bool,
+    /// The daily streak as the last bonus left it: its days, and the (UTC)
+    /// day of that bonus.
+    pub streak_days: u32,
+    pub streak_day: i64,
+    /// Games won on this device, for Google Play's review card, and the
+    /// (UTC) day it was last asked for (see `crate::share::Review`).
+    pub wins: u32,
+    pub review_day: i64,
     /// The interface's own sounds (the click of buttons, tabs and windows).
     pub interface_sounds: bool,
     /// Less motion in the interface: screens, dialogs, panes and lists
@@ -387,6 +397,11 @@ impl Default for Config {
             tv_own_games: false,
             camera_pov: false,
             desktop_notifications: true,
+            reminders: true,
+            streak_days: 0,
+            streak_day: 0,
+            wins: 0,
+            review_day: 0,
             interface_sounds: true,
             reduce_motion: false,
             chat_height: 0.0,
@@ -709,6 +724,11 @@ impl Config {
                 "tv_view" => c.tv_camera = v == "true",
                 "tv_own_games" => c.tv_own_games = v == "true",
                 "camera_pov" => c.camera_pov = v == "true",
+                "reminders" => c.reminders = v != "false",
+                "streak_days" => c.streak_days = v.parse().unwrap_or(0),
+                "streak_day" => c.streak_day = v.parse().unwrap_or(0),
+                "wins" => c.wins = v.parse().unwrap_or(0),
+                "review_day" => c.review_day = v.parse().unwrap_or(0),
                 "desktop_notifications" => c.desktop_notifications = v != "false",
                 "interface_sounds" => c.interface_sounds = v != "false",
                 "reduce_motion" => c.reduce_motion = v == "true",
@@ -819,6 +839,10 @@ impl Config {
         text.push_str(&format!(
             "show_reactions = {}\naim_color = {}\ntv_own_games = {}\ncamera_pov = {}\n",
             self.show_reactions, self.aim_color, self.tv_own_games, self.camera_pov
+        ));
+        text.push_str(&format!(
+            "reminders = {}\nstreak_days = {}\nstreak_day = {}\nwins = {}\nreview_day = {}\n",
+            self.reminders, self.streak_days, self.streak_day, self.wins, self.review_day
         ));
         text
     }

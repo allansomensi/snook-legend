@@ -121,7 +121,7 @@ async fn all_daily(server: &Server, user: &User, t: i64) {
         return;
     };
     let done = |m: &&Mission| rows.iter().any(|(_, c, n)| c == m.code && *n >= m.target);
-    if !today.iter().all(|m| done(m)) {
+    if !today.iter().all(done) {
         return;
     }
     // Keyed by the day: paid once.

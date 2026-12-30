@@ -77,6 +77,7 @@ mod profile;
 mod ranking;
 mod reactions;
 mod record;
+mod reminders;
 mod report;
 mod reveal;
 mod room;
@@ -465,6 +466,9 @@ async fn game() {
     let mut screen_kept_on: Option<bool> = None;
     // System notifications for a player in another window.
     let mut notifier = notify::Notifier::default();
+    let mut review = share::Review::default();
+    #[cfg(target_os = "android")]
+    let mut reminders = reminders::Reminders::default();
     // Where the profile and ranking go back to.
     let mut back_to_lounge = false;
     // A profile opened from the ranking or the inbox (or the shop from the
@@ -1027,6 +1031,42 @@ async fn game() {
                 };
                 m.notify(text, true);
             }
+        }
+        // Google Play's card to rate the game, after a win now and then
+        // (`share::Review`; elsewhere only the wins are counted).
+        let result = current.as_ref().filter(|_| !hidden).and_then(|m| {
+            let over = m.game.game_over()?;
+            match &m.online {
+                Some(o) => (!m.is_spectating()).then_some(over.winner == o.seat),
+                None => m.is_against_computer().then_some(over.winner == 0),
+            }
+        });
+        let calm = current
+            .as_ref()
+            .is_some_and(|m| !m.cup && m.online.as_ref().is_none_or(|o| o.tournament.is_none()));
+        let today = util::unix_now().div_euclid(86_400);
+        let (ask_review, wins_changed) = review.tick(dt, result, calm, &mut config, today);
+        if wins_changed {
+            config.save();
+        }
+        if ask_review {
+            #[cfg(target_os = "android")]
+            android::ask_review();
+        }
+        // The account left this device, and its streak with it.
+        if config.streak_days > 0 && !online.has_session() {
+            config.streak_days = 0;
+            config.save();
+        }
+        // What the phone reminds the player of once the game is closed.
+        #[cfg(target_os = "android")]
+        if let Some(list) = reminders.tick(
+            dt,
+            config.reminders && online.has_session(),
+            (config.streak_days, config.streak_day),
+            online.tournaments(),
+        ) {
+            android::set_reminders(&list, reminders::Reminders::channel());
         }
         // Any game against the computer just ended: the server checks it, for
         // the experience, the coins and the missions.

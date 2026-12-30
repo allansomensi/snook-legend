@@ -964,6 +964,18 @@ impl SettingsScreen {
                     t("Invites, friends coming online and games starting, while you're away."),
                     &mut config.desktop_notifications,
                 );
+                // The phone's alarms bring them: a computer has none.
+                if crate::touch::enabled() {
+                    switch_row(
+                        rows,
+                        ui,
+                        t("Reminders"),
+                        t(
+                            "With the game closed, at most one a day: your streak about to end, the weekly cup about to start.",
+                        ),
+                        &mut config.reminders,
+                    );
+                }
             }
         }
     }
@@ -1229,6 +1241,10 @@ fn defaults_keeping(config: &Config) -> Config {
         coached: keep.coached,
         coach_step: keep.coach_step,
         first_game: keep.first_game,
+        streak_days: keep.streak_days,
+        streak_day: keep.streak_day,
+        wins: keep.wins,
+        review_day: keep.review_day,
         next_breaker: keep.next_breaker,
         language: keep.language,
         last_version: keep.last_version,

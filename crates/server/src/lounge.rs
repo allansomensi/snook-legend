@@ -208,6 +208,10 @@ const IDLE_TURNS: u8 = 3;
 /// A player back at their turn after their connection dropped has at least
 /// this long to shoot (the shot clock waited for them meanwhile).
 const RECONNECT_CLOCK: Duration = Duration::from_secs(15);
+/// The most a player gets that way in one match, in times that long, all
+/// their dropped connections together: dropping again and again must not
+/// hold a game.
+const RECONNECT_EXTRAS: u32 = 2;
 /// The games of 0.12 and later open a match with its introduction (the two
 /// players face each other, a few seconds): the first shot clock waits for it.
 const MATCH_INTRO: Duration = Duration::from_secs(3);
@@ -346,6 +350,13 @@ struct Room {
     /// started: the live setting may change meanwhile).
     clock: Duration,
     disconnected: [Option<Instant>; 2],
+    /// How long the game stood still for each seat this match: their shot
+    /// clock had run out while they were away (see [`Room::held_since`]).
+    /// Past the reconnection grace, all together, the clock waits no more.
+    held: [Duration; 2],
+    /// The extra time each seat got to shoot after a dropped connection
+    /// this match (at most [`RECONNECT_EXTRAS`] times [`RECONNECT_CLOCK`]).
+    extra: [Duration; 2],
     finished: bool,
     rematch: [bool; 2],
     present: [bool; 2],
@@ -951,6 +962,8 @@ impl Lounge {
         let seat = room.seat_of(k);
         // (Signed in again from another place without dropping: the
         // opponent never saw them go.)
+        let nowi = Instant::now();
+        let held = room.held_since(seat, nowi);
         let was_away = room.disconnected[seat].take().is_some();
         let missed = room.chat_missed[seat].take();
         let mut clock_left = None;
@@ -967,8 +980,8 @@ impl Lounge {
         {
             // Back at their turn: the shot clock waited for them (see
             // `tick_inner`), and gives them a fair moment at least.
-            let least = Instant::now() + RECONNECT_CLOCK.min(self.settings.shot_clock);
-            room.deadline = room.deadline.max(least);
+            room.held[seat] += held;
+            room.fair_moment(seat, nowi, self.settings.shot_clock);
             clock_left =
                 Some(room.deadline.saturating_duration_since(Instant::now()).as_secs_f32());
         }
@@ -1430,6 +1443,22 @@ impl Lounge {
         }
         self.unpin_deleted(Some(id));
         self.keep_chat(&[id]);
+    }
+
+    /// The account `user` is deleted: what it wrote in the lounge goes (the
+    /// store's copy with the account).
+    pub fn forget_chat_of(&mut self, user: i64) {
+        let ids: Vec<u64> =
+            self.chat_authors.iter().filter(|(_, a)| **a == user).map(|(id, _)| *id).collect();
+        for id in ids {
+            self.chat_deleted.remove(&id);
+            self.chat_removed.insert(id);
+            self.unpin_deleted(Some(id));
+            self.broadcast(&ServerMsg::ChatRemoved { id });
+            self.chat.retain(|l| l.id != id);
+            self.chat_authors.remove(&id);
+            self.chat_removed.remove(&id);
+        }
     }
 
     /// The lounge chat as the staff see it: every line still kept, with its
@@ -2855,6 +2884,8 @@ impl Lounge {
             deadline: Instant::now() + MATCH_INTRO + self.settings.shot_clock,
             clock: self.settings.shot_clock,
             disconnected: [None, None],
+            held: [Duration::ZERO; 2],
+            extra: [Duration::ZERO; 2],
             finished: false,
             rematch: [false, false],
             present: [true, true],
@@ -3653,10 +3684,19 @@ impl Lounge {
                 continue;
             }
             // (The shot clock of a player whose connection dropped waits for
-            // them: the time to come back is the reconnection grace.)
-            let shooter_away = room.disconnected[room.game.current_player() % 2].is_some();
-            if room.busy.is_none() && nowi > room.deadline && !shooter_away {
-                timeouts.push(room.id);
+            // them: the time to come back is the reconnection grace, all
+            // their absences of the match together. Past it the clock runs,
+            // or a losing player could hold the game by dropping again and
+            // again.)
+            let shooter = room.game.current_player() % 2;
+            if nowi > room.deadline {
+                let held = room.held_since(shooter, nowi);
+                let waits = room.disconnected[shooter].is_some()
+                    && (room.grace_until.is_some() || room.held[shooter] + held <= grace);
+                if !waits {
+                    room.held[shooter] += held;
+                    timeouts.push(room.id);
+                }
             }
         }
         for id in dropped {
@@ -4053,6 +4093,8 @@ impl Lounge {
             deadline: nowi + RESTORE_GRACE + self.settings.shot_clock,
             clock: self.settings.shot_clock,
             disconnected: [Some(nowi), Some(nowi)],
+            held: [Duration::ZERO; 2],
+            extra: [Duration::ZERO; 2],
             finished: false,
             rematch: [false, false],
             present: [true, true],
@@ -4266,6 +4308,36 @@ impl Rebuilt {
 }
 
 impl Room {
+    /// How long the game has stood still for `seat`, away at their turn:
+    /// since their shot clock ran out, or they dropped if that came later.
+    /// (Zero after a restart, while the players find their way back.)
+    fn held_since(&self, seat: usize, now: Instant) -> Duration {
+        match self.disconnected[seat] {
+            Some(gone)
+                if self.grace_until.is_none()
+                    && self.busy.is_none()
+                    && self.game.current_player() % 2 == seat =>
+            {
+                now.saturating_duration_since(self.deadline.max(gone))
+            }
+            _ => Duration::ZERO,
+        }
+    }
+
+    /// A dropped connection at `seat`'s turn: at least [`RECONNECT_CLOCK`]
+    /// to shoot, as long as what they got this match is within
+    /// [`RECONNECT_EXTRAS`] times that.
+    fn fair_moment(&mut self, seat: usize, now: Instant, clock: Duration) {
+        let from = self.deadline.max(now);
+        let moment = RECONNECT_CLOCK.min(clock);
+        let wanted = (now + moment).saturating_duration_since(from);
+        let given = wanted.min((moment * RECONNECT_EXTRAS).saturating_sub(self.extra[seat]));
+        self.extra[seat] += given;
+        if !given.is_zero() {
+            self.deadline = from + given;
+        }
+    }
+
     fn seat_of(&self, k: &str) -> usize {
         match &self.doubles {
             Some(d) if self.keys[0] == k || d.partners[0] == k => 0,

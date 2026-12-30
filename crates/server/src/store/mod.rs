@@ -1730,6 +1730,11 @@ impl Store {
     pub async fn refund_payment(&self, id: &str) -> StoreResult<bool> {
         dispatch!(self, s => s.refund_payment(id))
     }
+    /// Marks a refunded payment paid again (its dispute was won); false if
+    /// it wasn't refunded (or is unknown).
+    pub async fn unrefund_payment(&self, id: &str) -> StoreResult<bool> {
+        dispatch!(self, s => s.unrefund_payment(id))
+    }
     pub async fn ledger(&self, user_id: i64, limit: u32) -> StoreResult<Vec<LedgerRow>> {
         dispatch!(self, s => s.ledger(user_id, limit))
     }

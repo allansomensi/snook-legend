@@ -1161,6 +1161,7 @@ Guests can't play for coins.	游客无法参加金币赛。
 Only items sold for coins can be given.	只能赠送用金币出售的物品。
 Password changed.	密码已修改。
 Passwords need 8 or more characters, not only digits.	密码至少需要8个字符，且不能全是数字。
+This password is too easy to guess. Choose another one.	这个密码太容易被猜到。请换一个。
 Recovery e-mail removed.	找回邮箱已移除。
 Recovery e-mail saved.	找回邮箱已保存。
 Something went wrong. Please try again.	出错了，请重试。
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	登录后即可购买金币。
 Sign in to become VIP.	登录后即可成为VIP。
 how play goes on after the break is undecided	开球后如何继续尚未决定
 Finish your game, and leave your table, the queue or your tournament first.	请先完成对局，并离开球台、匹配队列或锦标赛。
+You have the highest bid in an auction: wait for it to end first.	您在一场拍卖中出价最高：请先等它结束。
 That choice can't be made now.	现在无法做出该选择。
 That medal can't be.	该奖牌不存在。
 {name}'s tournament	{name}的锦标赛

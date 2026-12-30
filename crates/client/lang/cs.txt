@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Hosté nemůžou hrát o mince.
 Only items sold for coins can be given.	Darovat jde jen předměty, které se prodávají za mince.
 Password changed.	Heslo změněno.
 Passwords need 8 or more characters, not only digits.	Heslo musí mít aspoň 8 znaků, ne jen číslice.
+This password is too easy to guess. Choose another one.	Tohle heslo se dá snadno uhodnout. Zvol jiné.
 Recovery e-mail removed.	E-mail pro obnovení odstraněn.
 Recovery e-mail saved.	E-mail pro obnovení uložen.
 Something went wrong. Please try again.	Něco se pokazilo. Zkus to prosím znovu.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Pro nákup mincí se přihlas.
 Sign in to become VIP.	Pro získání VIP se přihlas.
 how play goes on after the break is undecided	ještě není rozhodnuto, jak hra po rozstřelu pokračuje
 Finish your game, and leave your table, the queue or your tournament first.	Nejdřív dohraj hru a opusť svůj stůl, frontu nebo turnaj.
+You have the highest bid in an auction: wait for it to end first.	V aukci máš nejvyšší nabídku: nejdřív počkej, až skončí.
 That choice can't be made now.	Tuto volbu teď nejde provést.
 That medal can't be.	Taková medaile neexistuje.
 {name}'s tournament	Turnaj hráče {name}

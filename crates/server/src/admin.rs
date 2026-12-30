@@ -24,7 +24,8 @@ use axum::routing::{get, post};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use snook_legend_proto::{
-    MAX_PASSWORD_BYTES, Role, Rules, Tier, clean_text, valid_password, valid_username,
+    COMMON_PASSWORD, MAX_PASSWORD_BYTES, Role, Rules, Tier, clean_text, common_password,
+    valid_password, valid_username,
 };
 
 use crate::store::{SessionKind, User};
@@ -1038,6 +1039,9 @@ async fn user_action(
             require_admin(&s)?;
             if !valid_password(&body.password) {
                 return Err(err(StatusCode::BAD_REQUEST, "Passwords need at least 8 characters."));
+            }
+            if common_password(&body.password) {
+                return Err(err(StatusCode::BAD_REQUEST, COMMON_PASSWORD));
             }
             let hash = server
                 .hash_password(&body.password)

@@ -270,6 +270,42 @@ async fn a_forgotten_password_is_chosen_again_by_email() {
     assert!(told.text.contains("ana"));
 }
 
+/// The confirmed address an account was recovered through is told when it
+/// no longer is (never one that wasn't confirmed), and a password anyone
+/// would guess is refused.
+#[tokio::test]
+async fn the_old_address_hears_that_it_was_replaced() {
+    let s = start().await;
+    let mut ana = Client::register(&s.url, "ana").await;
+    let set = |email: &str| ClientMsg::SetRecoveryEmail {
+        email: email.into(),
+        password: PASSWORD.into(),
+        lang: "en".into(),
+    };
+    ana.send(set("typo@example.com")).await;
+    ana.notice("Open the link").await;
+    ana.send(set("ana@example.com")).await;
+    ana.notice("Open the link").await;
+    let token = token_in_outbox(&s.server, "ana@example.com", "/confirm-email/");
+    let (code, _) = site(&s.host, "/api/account/confirm-email", json!({ "token": token })).await;
+    assert_eq!(code, 200);
+    // The same again changes nothing.
+    ana.send(set("Ana@example.com")).await;
+    ana.notice("Recovery e-mail saved").await;
+    ana.send(set("thief@example.com")).await;
+    ana.notice("Open the link").await;
+    outbox_reaches(&s.server, 4).await;
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    let told: Vec<_> =
+        s.server.mail.outbox().into_iter().filter(|m| m.text.contains("deixou de ser")).collect();
+    assert_eq!(told.len(), 1, "{told:#?}");
+    assert_eq!(told[0].to, "ana@example.com");
+    assert!(!told[0].text.contains("thief"), "the new one isn't told");
+
+    ana.send(ClientMsg::ChangePassword { old: PASSWORD.into(), new: "Senha123".into() }).await;
+    assert!(ana.error().await.contains("too easy to guess"));
+}
+
 #[tokio::test]
 async fn whether_an_account_exists_is_never_told() {
     let s = start().await;

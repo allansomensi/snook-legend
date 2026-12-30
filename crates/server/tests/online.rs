@@ -884,6 +884,43 @@ async fn disconnect_reconnect_and_abandon() {
     alice.expect("no invitations", |m| matches!(m, ServerMsg::InviteFailed { .. })).await;
 }
 
+/// A player who drops and comes back again and again at their turn doesn't
+/// hold the game: the shot clock waits for the reconnection grace in all,
+/// not for each time.
+#[tokio::test]
+async fn dropping_again_and_again_does_not_stop_the_clock() {
+    let settings = Settings {
+        reconnect_grace: Duration::from_secs(3),
+        shot_clock: Duration::from_secs(2),
+        ..Settings::default()
+    };
+    let url = start(settings).await;
+    let (mut a, ta) = Client::register(&url, "alice").await;
+    let (mut b, tb) = Client::register(&url, "bob").await;
+    let (game, sa, _) = start_match(&mut a, &mut b, "bob", "alice", true).await;
+    let (mut away, token, mut other) =
+        if game.current_player() == sa { (a, ta, b) } else { (b, tb, a) };
+    let start = std::time::Instant::now();
+    // The introduction, the clock, the grace and the moments to shoot, at
+    // the very most, with room for a busy machine; it went on for ever.
+    while start.elapsed() < Duration::from_secs(40) {
+        drop(away);
+        let until = tokio::time::Instant::now() + Duration::from_millis(1800);
+        while let Ok(msg) = tokio::time::timeout_at(until, other.ws.next()).await {
+            let Message::Text(text) = msg.expect("connected").unwrap() else { continue };
+            if let ServerMsg::TimeFoul { .. } = parse_server(text.as_str()).unwrap() {
+                // A single absence still had its grace.
+                assert!(start.elapsed() > Duration::from_secs(5), "{:?}", start.elapsed());
+                return;
+            }
+        }
+        away = Client::connect(&url).await;
+        away.send(ClientMsg::Resume { token: token.clone() }).await;
+        away.expect("rejoined", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
+    }
+    panic!("the game stood still for {:?}", start.elapsed());
+}
+
 /// Leaving a rated game costs more than losing it, but, as any loss (and as
 /// in doubles), never takes a rating below the floor.
 #[tokio::test]

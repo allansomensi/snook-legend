@@ -487,6 +487,17 @@ impl PgStore {
         Ok(BidOutcome::Placed { outbid, ends_at: new_end })
     }
 
+    pub async fn leads_auction(&self, user_id: i64) -> StoreResult<bool> {
+        let row = query(
+            "SELECT 1 FROM auctions
+             WHERE leader_id = $1 AND cancelled_at IS NULL AND settled_at IS NULL LIMIT 1",
+        )
+        .bind(user_id)
+        .fetch_optional(&self.pool)
+        .await?;
+        Ok(row.is_some())
+    }
+
     pub async fn cancel_auction(
         &self,
         id: i64,

@@ -433,3 +433,57 @@ async fn presents_paid_with_refunded_coins_go_back() {
     assert!(owned(&server.store.wallet(bob).await.unwrap(), c1), "paid with her own coins");
     assert_eq!(server.store.wallet(alice).await.unwrap().coins, 1000 - p1 as i64);
 }
+
+/// A dispute the bank decides for us gives back what it took, once; a
+/// refund made after that takes it again; one lost gives nothing.
+#[tokio::test]
+async fn a_dispute_won_gives_the_purchase_back() {
+    let (server, id) = setup().await;
+    let paid = checkout(id, "paid", "checkout.session.completed");
+    apply_event(&server, &paid).await.unwrap();
+    let event = |kind: &str, status: &str| json!({ "type": kind, "data": { "object": { "payment_intent": "pi_7", "status": status } } });
+    let coins = async || server.store.wallet(id).await.unwrap().coins;
+    // Won with nothing taken: nothing to give.
+    apply_event(&server, &event("charge.dispute.closed", "won")).await.unwrap();
+    assert_eq!(coins().await, 1300);
+    let dispute = event("charge.dispute.created", "needs_response");
+    apply_event(&server, &dispute).await.unwrap();
+    assert_eq!(coins().await, 0);
+    apply_event(&server, &event("charge.dispute.closed", "lost")).await.unwrap();
+    assert_eq!(coins().await, 0);
+    for _ in 0..2 {
+        apply_event(&server, &event("charge.dispute.closed", "won")).await.unwrap();
+    }
+    assert_eq!(coins().await, 1300, "once");
+    assert!(!server.store.payment("pi_7").await.unwrap().unwrap().refunded);
+    apply_event(&server, &dispute).await.unwrap(); // delivered late
+    assert_eq!(coins().await, 1300);
+    for _ in 0..2 {
+        apply_event(&server, &event("charge.refunded", "succeeded")).await.unwrap();
+    }
+    assert_eq!(coins().await, 0, "refunded after all");
+    apply_event(&server, &event("charge.dispute.closed", "won")).await.unwrap();
+    assert_eq!(coins().await, 0);
+}
+
+/// A VIP month in a dispute won comes back with the time it had left.
+#[tokio::test]
+async fn a_dispute_won_gives_the_vip_month_back() {
+    let (server, id) = setup().await;
+    let t = now();
+    let invoice = json!({ "type": "invoice.paid", "data": { "object": {
+        "id": "in_5", "customer": "cus_1", "subscription": "sub_1", "amount_paid": 1490,
+        "currency": "brl", "subscription_details": { "metadata": { "user_id": id.to_string() } },
+        "lines": { "data": [{ "period": { "start": t, "end": t + 30 * 86_400 } }] },
+    } } });
+    apply_event(&server, &invoice).await.unwrap();
+    let before = server.store.wallet(id).await.unwrap();
+    assert!(before.vip_until > t && before.coins > 0);
+    let event = |kind: &str| json!({ "type": kind, "data": { "object": { "invoice": "in_5", "status": "won" } } });
+    apply_event(&server, &event("charge.dispute.created")).await.unwrap();
+    assert!(server.store.wallet(id).await.unwrap().vip_until <= now());
+    apply_event(&server, &event("charge.dispute.closed")).await.unwrap();
+    let after = server.store.wallet(id).await.unwrap();
+    assert_eq!(after.coins, before.coins);
+    assert!((after.vip_until - before.vip_until).abs() < 86_400 + 60, "{after:?} {before:?}");
+}

@@ -28,8 +28,7 @@ use snook_legend_proto::doubles::{self, Lineup, MIN_PROTOCOL, Pair, Search};
 use snook_legend_proto::{ChatLine, MatchResult, ServerMsg};
 
 use super::{
-    ABANDON_RATING, Effect, Game, Lounge, Offer, RECONNECT_CLOCK, Room, cooldown_message, key,
-    queue_range,
+    ABANDON_RATING, Effect, Game, Lounge, Offer, Room, cooldown_message, key, queue_range,
 };
 use crate::now;
 use crate::store::{DOUBLES_START, DoublesRecord, Record, User};
@@ -800,8 +799,7 @@ impl Lounge {
                 }
             } else if was_shooter {
                 // The partner takes the visit, with a fair moment to shoot.
-                let least = Instant::now() + RECONNECT_CLOCK.min(self.settings.shot_clock);
-                room.deadline = room.deadline.max(least);
+                room.fair_moment(team, Instant::now(), self.settings.shot_clock);
             }
         }
         self.doubles_changed(id);
@@ -816,6 +814,8 @@ impl Lounge {
         let Some(d) = room.doubles.as_mut() else { return };
         let was_away = d.away[team][place].take().is_some();
         let missed = d.chat_missed[team][place].take();
+        let nowi = Instant::now();
+        let held = room.held_since(team, nowi);
         let team_back = room.disconnected[team].take().is_some() && !room.finished;
         // Rebuilt after a restart: once both teams are back, the clock
         // starts now.
@@ -824,6 +824,14 @@ impl Lounge {
             room.deadline = Instant::now() + self.settings.shot_clock;
             room.clock = self.settings.shot_clock;
             self.featured_dirty = true;
+        } else if team_back
+            && room.grace_until.is_none()
+            && room.busy.is_none()
+            && room.game.current_player() % 2 == team
+        {
+            // Back at their turn, as in a singles game.
+            room.held[team] += held;
+            room.fair_moment(team, nowi, self.settings.shot_clock);
         }
         let clock_left = room.deadline.saturating_duration_since(Instant::now()).as_secs_f32();
         let lines: Vec<ChatLine> = match missed {

@@ -667,7 +667,7 @@ async fn vip_gift_paid(
         .credit_vip(
             friend.id,
             VIP_MONTHLY_COINS as i64,
-            &format!("vip gift from {}", giver.username),
+            "vip gift",
             &format!("vipgift:{payment_id}"),
             now(),
             crate::store::VipChange::Add { from, secs: VIP_GIFT_SECS },
@@ -1089,28 +1089,7 @@ async fn apply(server: &Server, event: &Value) -> Result<(), String> {
             if kind == "charge.refunded" && obj["refunded"].as_bool() == Some(false) {
                 return Ok(());
             }
-            // Coin packs are recorded under the payment, VIP months under the
-            // invoice; a charge carries both ids.
-            let mut found = None;
-            for id in [str_of(obj, "payment_intent"), str_of(obj, "invoice")].into_iter().flatten()
-            {
-                if let Some(p) = server.store.payment(id).await.map_err(err)? {
-                    found = Some(p);
-                    break;
-                }
-            }
-            // A dispute names no invoice, and a charge no longer does on the
-            // newer API: a VIP month (recorded under its invoice) is found
-            // through the payment's invoice, asked from Stripe.
-            // Stripe that can't be asked now is asked again: the event fails
-            // and comes back (a month refunded is never kept by mistake).
-            if found.is_none()
-                && let (Some(stripe), Some(pi)) = (&server.stripe, str_of(obj, "payment_intent"))
-                && let Some(invoice) = stripe.invoice_of_payment(pi).await?
-            {
-                found = server.store.payment(&invoice).await.map_err(err)?;
-            }
-            let Some(p) = found else { return Ok(()) };
+            let Some(p) = payment_of(server, obj).await? else { return Ok(()) };
             // The welcome pack's items go back with its coins (whatever of
             // them is in use is no longer shown), unless another pack paid
             // for them too. Before the payment is marked refunded: a delivery
@@ -1124,8 +1103,12 @@ async fn apply(server: &Server, event: &Value) -> Result<(), String> {
             }
             let first = server.store.refund_payment(&p.id).await.map_err(err)?;
             // Keyed by the payment: taken back exactly once, even when an
-            // earlier delivery stopped half-way.
-            let reference = format!("refund:{}", p.id);
+            // earlier delivery stopped half-way. (Refunded after a dispute
+            // that was won, which gave it all again: once more.)
+            let won = server.store.ledger(p.user_id, 2000).await.map_err(err)?;
+            let won = won.iter().any(|l| l.reference.as_deref() == Some(&won_reference(&p.id)));
+            let again = if won && kind == "charge.refunded" { ":again" } else { "" };
+            let reference = format!("refund:{}{again}", p.id);
             let taken = server
                 .store
                 .credit(p.user_id, -p.coins, kind, Some(&reference), now())
@@ -1137,7 +1120,7 @@ async fn apply(server: &Server, event: &Value) -> Result<(), String> {
             // comes first does).
             if p.kind == "vip" || p.kind == "vip_gift" {
                 let vip = crate::store::VipChange::Take { secs: VIP_GIFT_SECS, floor: now() };
-                let back = format!("vipback:{}", p.id);
+                let back = format!("vipback:{}{again}", p.id);
                 server
                     .store
                     .credit_vip(p.user_id, 0, kind, &back, now(), vip)
@@ -1153,7 +1136,82 @@ async fn apply(server: &Server, event: &Value) -> Result<(), String> {
                 }
             }
         }
+        // The bank sided with us: the money is back, and so is what the
+        // dispute took (lost, or closed any other way: nothing changes).
+        "charge.dispute.closed" if str_of(obj, "status") == Some("won") => {
+            let Some(p) = payment_of(server, obj).await? else { return Ok(()) };
+            let ledger = server.store.ledger(p.user_id, 2000).await.map_err(err)?;
+            let line = |reference: String| {
+                ledger.iter().find(move |l| l.reference.as_deref() == Some(reference.as_str()))
+            };
+            // Only what a dispute took (not a refund made meanwhile).
+            let taken = line(format!("refund:{}", p.id))
+                .filter(|l| l.reason == "charge.dispute.created")
+                .map(|l| l.at);
+            let Some(taken_at) = taken else {
+                tracing::warn!(payment = %p.id, "dispute won, with nothing taken for it");
+                return Ok(());
+            };
+            if p.kind == "welcome" {
+                for code in WELCOME_ITEMS {
+                    server
+                        .store
+                        .grant_item(p.user_id, code, "welcome pack", now())
+                        .await
+                        .map_err(err)?;
+                }
+            }
+            server.store.unrefund_payment(&p.id).await.map_err(err)?;
+            // A VIP month: what was left of it when it was taken.
+            let left = if p.kind == "vip" || p.kind == "vip_gift" {
+                (p.at + VIP_GIFT_SECS - taken_at).clamp(0, VIP_GIFT_SECS)
+            } else {
+                0
+            };
+            let vip = crate::store::VipChange::Add { from: now(), secs: left };
+            let reference = won_reference(&p.id);
+            let given = if left > 0 {
+                server.store.credit_vip(p.user_id, p.coins, kind, &reference, now(), vip).await
+            } else {
+                server.store.credit(p.user_id, p.coins, kind, Some(&reference), now()).await
+            }
+            .map_err(err)?;
+            if given {
+                tracing::info!(user = p.user_id, payment = %p.id, "dispute won: given again");
+                if let Ok(Some(user)) = server.store.user_by_id(p.user_id).await {
+                    push_wallet(server, &user).await;
+                }
+            }
+        }
         _ => {}
     }
     Ok(())
+}
+
+/// The ledger's reference for what a dispute won gives back.
+fn won_reference(payment: &str) -> String {
+    format!("disputewon:{payment}")
+}
+
+/// The payment a charge or a dispute is about, if it is one of ours.
+async fn payment_of(server: &Server, obj: &Value) -> Result<Option<crate::store::Payment>, String> {
+    let err = |e: crate::store::StoreError| e.to_string();
+    // Coin packs are recorded under the payment, VIP months under the
+    // invoice; a charge carries both ids.
+    for id in [str_of(obj, "payment_intent"), str_of(obj, "invoice")].into_iter().flatten() {
+        if let Some(p) = server.store.payment(id).await.map_err(err)? {
+            return Ok(Some(p));
+        }
+    }
+    // A dispute names no invoice, and a charge no longer does on the
+    // newer API: a VIP month (recorded under its invoice) is found
+    // through the payment's invoice, asked from Stripe.
+    // Stripe that can't be asked now is asked again: the event fails
+    // and comes back (a month refunded is never kept by mistake).
+    if let (Some(stripe), Some(pi)) = (&server.stripe, str_of(obj, "payment_intent"))
+        && let Some(invoice) = stripe.invoice_of_payment(pi).await?
+    {
+        return server.store.payment(&invoice).await.map_err(err);
+    }
+    Ok(None)
 }

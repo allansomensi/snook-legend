@@ -38,7 +38,7 @@ pub(super) struct State {
     bids: Vec<(i64, i64, i64, i64)>,
     /// user -> (last day, streak)
     streaks: HashMap<i64, (i64, u32)>,
-    credits: HashSet<i64>,
+    pub(super) credits: HashSet<i64>,
 }
 
 impl MemoryStore {
@@ -342,6 +342,12 @@ impl MemoryStore {
             row.ends_at = now + extension;
         }
         Ok(BidOutcome::Placed { outbid, ends_at: row.ends_at })
+    }
+
+    pub fn leads_auction(&self, user_id: i64) -> StoreResult<bool> {
+        Ok(self.lock().ops.auctions.iter().any(|(r, _)| {
+            r.leader_id == Some(user_id) && r.cancelled_at.is_none() && r.settled_at.is_none()
+        }))
     }
 
     pub fn cancel_auction(&self, id: i64, at: i64) -> StoreResult<Option<Option<(i64, i64)>>> {

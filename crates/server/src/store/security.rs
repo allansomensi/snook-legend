@@ -78,6 +78,16 @@ impl Store {
     ) -> StoreResult<()> {
         dispatch!(self, s => s.replace_account_token(token_hash, user_id, purpose, email, now, expires_at))
     }
+    /// Whether a one-time link would work now (see
+    /// [`Store::take_account_token`]), without using it.
+    pub async fn account_token_works(
+        &self,
+        token_hash: &str,
+        purpose: TokenPurpose,
+        now: i64,
+    ) -> StoreResult<bool> {
+        dispatch!(self, s => s.account_token_works(token_hash, purpose, now))
+    }
     /// Uses a one-time link: the account and the address it was sent to,
     /// if it exists, is for `purpose` and has not expired. It works once.
     pub async fn take_account_token(

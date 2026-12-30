@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Gäster kan inte spela om mynt.
 Only items sold for coins can be given.	Bara föremål som säljs för mynt kan ges bort.
 Password changed.	Lösenordet har ändrats.
 Passwords need 8 or more characters, not only digits.	Lösenord behöver 8 eller fler tecken, inte bara siffror.
+This password is too easy to guess. Choose another one.	Det här lösenordet är för lätt att gissa. Välj ett annat.
 Recovery e-mail removed.	E-post för återställning borttagen.
 Recovery e-mail saved.	E-post för återställning sparad.
 Something went wrong. Please try again.	Något gick fel. Försök igen.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Logga in för att köpa mynt.
 Sign in to become VIP.	Logga in för att bli VIP.
 how play goes on after the break is undecided	hur spelet fortsätter efter utslaget är inte bestämt än
 Finish your game, and leave your table, the queue or your tournament first.	Avsluta ditt parti och lämna först ditt bord, kön eller din turnering.
+You have the highest bid in an auction: wait for it to end first.	Du har det högsta budet i en auktion: vänta först tills den är slut.
 That choice can't be made now.	Det valet kan inte göras nu.
 That medal can't be.	Den medaljen finns inte.
 {name}'s tournament	{name}s turnering

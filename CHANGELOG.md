@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Security and fairness
+- **A game can't be held by dropping the connection again and again**: the
+  shot clock waits 60 seconds in all for a player who drops at their turn,
+  every absence of the match together (doubles too); then it runs.
+- **Deleting an account** also takes away its inbox, the names and countries
+  it had, its line in the credits and its messages in the lounge's chat, for
+  accounts deleted before too. It waits for an auction the account leads.
+- **The old recovery e-mail is told** when it is replaced or removed.
+- Passwords anyone would guess first (`password123`, `senha123`…) are
+  refused where a password is chosen; those in use keep working.
+- A busy server no longer wastes the link that chooses a new password.
+- **A payment dispute won** gives back the coins, VIP time and welcome
+  pack it had taken. The Stripe webhook needs the event
+  `charge.dispute.closed` too (docs/DEPLOY.md).
+- A request whose body takes more than 30 seconds to arrive is closed.
+
 ## 0.14.8 (protocol 27)
 
 Rate, share and send feedback from Settings → Game, and a cooler Android

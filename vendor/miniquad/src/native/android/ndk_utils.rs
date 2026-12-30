@@ -73,13 +73,24 @@ macro_rules! call_bool_method {
 #[macro_export]
 macro_rules! get_utf_str {
     ($env:expr, $obj:expr) => {{
-        let cstr_dat = (**$env).GetStringUTFChars.unwrap()($env, $obj, std::ptr::null_mut());
-        let string = std::ffi::CStr::from_ptr(cstr_dat)
-            .to_str()
-            .unwrap()
-            .to_string();
-        (**$env).ReleaseStringUTFChars.unwrap()($env, $obj, cstr_dat);
-        string
+        // Snook Legend patch: the text comes over as UTF-16, Java's own.
+        // `GetStringUTFChars` gives "modified UTF-8", where an emoji is two
+        // surrogates of three bytes each: not UTF-8, and it panicked.
+        let len = (**$env).GetStringLength.unwrap()($env, $obj).max(0);
+        let mut units = vec![0u16; len as usize];
+        (**$env).GetStringRegion.unwrap()($env, $obj, 0, len, units.as_mut_ptr());
+        String::from_utf16_lossy(&units)
+    }};
+}
+
+#[macro_export]
+/// Snook Legend patch: a Java string with this text (a local reference,
+/// the caller's to delete), through UTF-16: `NewStringUTF` takes "modified
+/// UTF-8" and may abort the app on an emoji in plain UTF-8.
+macro_rules! new_string {
+    ($env:expr, $text:expr) => {{
+        let units: Vec<u16> = $text.encode_utf16().collect();
+        (**$env).NewString.unwrap()($env, units.as_ptr(), units.len() as _)
     }};
 }
 
@@ -99,5 +110,5 @@ macro_rules! new_local_ref {
 
 pub use {
     call_bool_method, call_int_method, call_method, call_object_method, call_void_method,
-    get_utf_str, new_global_ref, new_local_ref, new_object,
+    get_utf_str, new_global_ref, new_local_ref, new_object, new_string,
 };

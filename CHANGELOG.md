@@ -17,6 +17,13 @@
   pack it had taken. The Stripe webhook needs the event
   `charge.dispute.closed` too (docs/DEPLOY.md).
 - A request whose body takes more than 30 seconds to arrive is closed.
+- **Updates can be signed**: with a key in `crates/client/release-key.txt`
+  the game installs only a version signed with it (docs/RELEASING.md,
+  "Signing"). The workflows' actions are pinned to a commit.
+
+### Android
+- Pasting an emoji no longer closes the game, and one in a notification
+  or a shared text arrives whole.
 
 ## 0.14.8 (protocol 27)
 

@@ -433,18 +433,17 @@ impl crate::native::Clipboard for AndroidClipboard {
                 return None;
             }
 
-            let text = ndk_utils::get_utf_str!(env, text);
-            Some(text)
+            let string = ndk_utils::get_utf_str!(env, text);
+            (**env).DeleteLocalRef.unwrap()(env, text);
+            Some(string)
         }
     }
 
     fn set(&mut self, data: &str) {
-        let data = std::ffi::CString::new(data).unwrap();
         unsafe {
             let env = attach_jni_env();
 
-            let new_string_utf = (**env).NewStringUTF.unwrap();
-            let jtext = new_string_utf(env, data.as_ptr());
+            let jtext = ndk_utils::new_string!(env, data);
 
             ndk_utils::call_void_method!(
                 env,
@@ -453,6 +452,7 @@ impl crate::native::Clipboard for AndroidClipboard {
                 "(Ljava/lang/String;)V",
                 jtext
             );
+            (**env).DeleteLocalRef.unwrap()(env, jtext);
         }
     }
 }

@@ -1,6 +1,6 @@
 # Vendored crates
 
-`miniquad/` is miniquad 0.4.11 with eleven small fixes and two hooks, marked "Snook Legend patch" in the
+`miniquad/` is miniquad 0.4.11 with twelve small fixes and two hooks, marked "Snook Legend patch" in the
 source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
 
 - `src/graphics/gl.rs`: stream buffers are re-specified ("orphaned") on every
@@ -64,6 +64,9 @@ source (used through `[patch.crates-io]` in the workspace `Cargo.toml`):
   on. Upstream spun a whole core for as long as the app stayed in the
   background (warm phone, flat battery) while the game itself stood still
   until its window came back. The first waits for a window block too.
+- `src/native/android.rs` and `src/native/android/ndk_utils.rs`: text goes
+  to Java and comes back as UTF-16. Upstream used JNI's "modified UTF-8" as
+  if it were UTF-8: pasting an emoji closed the app.
 - `src/native/egl.rs` (Android, and Linux without GLX): a 24-bit depth
   buffer first (16 bits made the far walls of a 3D hall flicker through each
   other), then 16 bits, then either without multisampling, so no GPU fails

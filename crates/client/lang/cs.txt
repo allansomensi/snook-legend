@@ -2825,3 +2825,55 @@ Copy link	Kopírovat odkaz
 Send feedback	Poslat zpětnou vazbu
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Chyba, nápad, něco, co bys změnil: napiš na {address}, dostane to ten, kdo hru dělá.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Pojď si se mnou zahrát 3D kulečník ve hře Snook Legend: skutečná fyzika, online, na telefonu i počítači. {url}
+Bamboo	Bambus
+Herringbone	Rybí kost
+Argyle	Kosočtverce argyle
+Honeycomb	Včelí plástev
+Ivy	Břečťan
+Jungle	Džungle
+Blossom	Třešňový květ
+8-bit	8bitové
+Braided leather	Pletená kůže
+Leopard	Leopard
+Swell	Vlnobití
+Summit	Vrchol
+Burl walnut	Ořechová kořenice
+Temple gate	Chrámová brána
+Rum barrels	Sudy rumu
+Old forest	Starý les
+Gothic oak	Gotický dub
+Monolith	Monolit
+Pharaoh's pylons	Faraonovy pylony
+Laser grid	Laserová mříž
+Starship	Hvězdná loď
+Imperial jade	Císařský nefrit
+Solid gold	Ryzí zlato
+Wine cellar	Vinný sklep
+Old West saloon	Saloon z Divokého západu
+Glasshouse	Skleník
+Moon pavilion	Měsíční pavilon
+Castle keep	Hradní síň
+Captain's cabin	Kapitánova kajuta
+Pharaoh's tomb	Faraonova hrobka
+Aquarium	Akvárium
+Space station	Vesmírná stanice
+Black lacquer and vermilion on trestles like a temple gate	Černý lak a rumělka na kozách jako chrámová brána
+Sandstone, lapis and gold on two leaning pylons	Pískovec, lazurit a zlato na dvou nakloněných pylonech
+Live-edge oak on four tree trunks, bronze and leather nets	Dub s přírodní hranou na čtyřech kmenech, bronz a kožené síťky
+White hull panels on a floating pedestal ringed with light	Bílé panely trupu na vznášejícím se podstavci s prstencem světla
+Dark oak carved in pointed arches, on clustered columns	Tmavý dub vyřezávaný do lomených oblouků, na svazkových sloupech
+Carved jade and gold on cabriole legs with golden feet	Vyřezávaný nefrit a zlato na prohnutých nohách se zlatými patkami
+Weathered ship's planks on four rum barrels hooped in iron	Ošlehaná lodní prkna na čtyřech sudech rumu s železnými obručemi
+A laser grid on four blades of light, magenta and cyan	Laserová mříž na čtyřech čepelích světla, purpurová a azurová
+Brushed gold from rail to foot, with onyx sights	Kartáčované zlato od mantinelu po nohy, se značkami z onyxu
+Raw concrete on a single block, a line of warm light beneath	Surový beton na jediném bloku, pod ním linka teplého světla
+Brick vaults, oak barrels, racks of bottles and candlelight	Cihlové klenby, dubové sudy, regály lahví a světlo svíček
+Plank walls, swing doors, a piano and the desert at dusk	Prkenné stěny, lítačky, piano a poušť za soumraku
+An iron and glass vault full of palms and ferns in daylight	Klenba ze železa a skla plná palem a kapradin v denním světle
+Paper screens, tatami, lanterns and a garden under the full moon	Papírové stěny, tatami, lucerny a zahrada pod úplňkem
+Stone walls, banners, torches, stained glass and suits of armour	Kamenné zdi, korouhve, pochodně, vitráže a brnění
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Záďová okna na moře v měsíčním svitu, mapy, lucerny a truhly
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Pískovec, malované sloupy, stěny hieroglyfů a zlato ve světle ohně
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Skleněné stěny do temně modré vody, hejna ryb, korály a vlnící se světlo
+Walls of ice blocks, furs and the northern lights overhead	Stěny z ledových kvádrů, kožešiny a polární záře na nebi
+Hull panels, strips of light and a great window on a planet and the stars	Panely trupu, pásy světla a velké okno na planetu a hvězdy

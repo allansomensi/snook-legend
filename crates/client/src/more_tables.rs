@@ -901,14 +901,13 @@ pub(crate) fn legs(
                     WHITE,
                     1.2,
                 );
-                for y in [(y0 + y1) / 2.0] {
-                    metal.lathe(
-                        at + Vec3::Y * (y - 0.011),
-                        &[(0.0, 0.088), (0.011, 0.092), (0.022, 0.088)],
-                        segs,
-                        st.trim,
-                    );
-                }
+                let y = (y0 + y1) / 2.0;
+                metal.lathe(
+                    at + Vec3::Y * (y - 0.011),
+                    &[(0.0, 0.088), (0.011, 0.092), (0.022, 0.088)],
+                    segs,
+                    st.trim,
+                );
             }
         }
         Legs::Cabriole => {

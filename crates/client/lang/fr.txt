@@ -2825,3 +2825,55 @@ Copy link	Copier le lien
 Send feedback	Envoyer un avis
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un bug, une idée, quelque chose à changer : écrivez à {address}, qui arrive à la personne qui fait le jeu.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Viens jouer au billard 3D avec moi sur Snook Legend : vraie physique, en ligne, sur téléphone et ordinateur. {url}
+Bamboo	Bambou
+Herringbone	Chevrons
+Argyle	Losanges argyle
+Honeycomb	Nid d'abeilles
+Ivy	Lierre
+Jungle	Jungle
+Blossom	Fleur de cerisier
+8-bit	8 bits
+Braided leather	Cuir tressé
+Leopard	Léopard
+Swell	Houle
+Summit	Sommet
+Burl walnut	Loupe de noyer
+Temple gate	Porte du temple
+Rum barrels	Tonneaux de rhum
+Old forest	Vieille forêt
+Gothic oak	Chêne gothique
+Monolith	Monolithe
+Pharaoh's pylons	Pylônes du pharaon
+Laser grid	Grille laser
+Starship	Vaisseau spatial
+Imperial jade	Jade impérial
+Solid gold	Or massif
+Wine cellar	Cave à vin
+Old West saloon	Saloon du Far West
+Glasshouse	Serre
+Moon pavilion	Pavillon de la lune
+Castle keep	Château fort
+Captain's cabin	Cabine du capitaine
+Pharaoh's tomb	Tombeau du pharaon
+Aquarium	Aquarium
+Space station	Station spatiale
+Black lacquer and vermilion on trestles like a temple gate	Laque noire et vermillon sur des tréteaux, comme la porte d'un temple
+Sandstone, lapis and gold on two leaning pylons	Grès, lapis-lazuli et or sur deux pylônes inclinés
+Live-edge oak on four tree trunks, bronze and leather nets	Chêne à bord naturel sur quatre troncs, bronze et filets de cuir
+White hull panels on a floating pedestal ringed with light	Panneaux de coque blancs sur un piédestal flottant cerclé de lumière
+Dark oak carved in pointed arches, on clustered columns	Chêne sombre sculpté d'arcs brisés, sur des colonnes en faisceau
+Carved jade and gold on cabriole legs with golden feet	Jade sculpté et or sur des pieds cabriole aux sabots dorés
+Weathered ship's planks on four rum barrels hooped in iron	Planches de navire usées sur quatre tonneaux de rhum cerclés de fer
+A laser grid on four blades of light, magenta and cyan	Une grille laser sur quatre lames de lumière, magenta et cyan
+Brushed gold from rail to foot, with onyx sights	Or brossé de la bande aux pieds, avec des repères d'onyx
+Raw concrete on a single block, a line of warm light beneath	Béton brut sur un seul bloc, un trait de lumière chaude en dessous
+Brick vaults, oak barrels, racks of bottles and candlelight	Voûtes de brique, fûts de chêne, casiers à bouteilles et lueur des bougies
+Plank walls, swing doors, a piano and the desert at dusk	Murs de planches, portes battantes, un piano et le désert au crépuscule
+An iron and glass vault full of palms and ferns in daylight	Une voûte de fer et de verre pleine de palmiers et de fougères en plein jour
+Paper screens, tatami, lanterns and a garden under the full moon	Cloisons de papier, tatamis, lanternes et un jardin sous la pleine lune
+Stone walls, banners, torches, stained glass and suits of armour	Murs de pierre, bannières, torches, vitraux et armures
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Fenêtres de poupe sur une mer au clair de lune, cartes, lanternes et coffres
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Grès, colonnes peintes, murs de hiéroglyphes et or à la lueur du feu
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Parois de verre sur une eau bleu profond, bancs de poissons, corail et lumière ondoyante
+Walls of ice blocks, furs and the northern lights overhead	Murs de blocs de glace, fourrures et l'aurore boréale dans le ciel
+Hull panels, strips of light and a great window on a planet and the stars	Panneaux de coque, bandes de lumière et une grande baie sur une planète et les étoiles

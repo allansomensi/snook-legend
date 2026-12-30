@@ -1536,7 +1536,12 @@ mod tests {
                 assert_eq!(s.clamp(view), view, "{}: {label}", item.code);
             }
             if matches!(s.kind, Kind::Table | Kind::Cloth) {
-                assert_eq!(s.settings.len(), 10, "{}: the studio and the nine halls", item.code);
+                assert_eq!(
+                    s.settings.len(),
+                    1 + HallStyle::ALL.len(),
+                    "{}: the studio and every hall",
+                    item.code
+                );
             }
         }
         assert!(Showroom::open("frame_gold", &snook_legend_core::Table::default()).is_none());

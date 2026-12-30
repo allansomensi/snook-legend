@@ -2825,3 +2825,55 @@ Copy link	Link kopieren
 Send feedback	Feedback senden
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ein Fehler, eine Idee, etwas, das du ändern würdest: Schreib an {address}, das landet bei dem, der das Spiel macht.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Spiel mit mir 3D-Poolbillard in Snook Legend: echte Physik, online, auf Handy und Computer. {url}
+Bamboo	Bambus
+Herringbone	Fischgrät
+Argyle	Argyle-Rauten
+Honeycomb	Bienenwabe
+Ivy	Efeu
+Jungle	Dschungel
+Blossom	Kirschblüte
+8-bit	8-Bit
+Braided leather	Geflochtenes Leder
+Leopard	Leopard
+Swell	Dünung
+Summit	Gipfel
+Burl walnut	Nussbaum-Maser
+Temple gate	Tempeltor
+Rum barrels	Rumfässer
+Old forest	Alter Wald
+Gothic oak	Gotische Eiche
+Monolith	Monolith
+Pharaoh's pylons	Pylonen des Pharaos
+Laser grid	Lasergitter
+Starship	Sternenschiff
+Imperial jade	Kaiserliche Jade
+Solid gold	Massives Gold
+Wine cellar	Weinkeller
+Old West saloon	Wildwest-Saloon
+Glasshouse	Gewächshaus
+Moon pavilion	Mondpavillon
+Castle keep	Burgsaal
+Captain's cabin	Kapitänskajüte
+Pharaoh's tomb	Grab des Pharaos
+Aquarium	Aquarium
+Space station	Raumstation
+Black lacquer and vermilion on trestles like a temple gate	Schwarzer Lack und Zinnober auf Böcken wie ein Tempeltor
+Sandstone, lapis and gold on two leaning pylons	Sandstein, Lapislazuli und Gold auf zwei geneigten Pylonen
+Live-edge oak on four tree trunks, bronze and leather nets	Eiche mit Baumkante auf vier Baumstämmen, Bronze und Ledernetze
+White hull panels on a floating pedestal ringed with light	Weiße Rumpfplatten auf einem schwebenden Sockel mit Lichtring
+Dark oak carved in pointed arches, on clustered columns	Dunkle Eiche mit geschnitzten Spitzbögen auf Bündelsäulen
+Carved jade and gold on cabriole legs with golden feet	Geschnitzte Jade und Gold auf geschwungenen Beinen mit goldenen Füßen
+Weathered ship's planks on four rum barrels hooped in iron	Verwitterte Schiffsplanken auf vier Rumfässern mit Eisenreifen
+A laser grid on four blades of light, magenta and cyan	Ein Lasergitter auf vier Lichtklingen, Magenta und Cyan
+Brushed gold from rail to foot, with onyx sights	Gebürstetes Gold von der Bande bis zum Fuß, mit Marken aus Onyx
+Raw concrete on a single block, a line of warm light beneath	Roher Beton auf einem einzigen Block, darunter eine Linie warmen Lichts
+Brick vaults, oak barrels, racks of bottles and candlelight	Ziegelgewölbe, Eichenfässer, Flaschenregale und Kerzenlicht
+Plank walls, swing doors, a piano and the desert at dusk	Bretterwände, Schwingtüren, ein Klavier und die Wüste in der Dämmerung
+An iron and glass vault full of palms and ferns in daylight	Ein Gewölbe aus Eisen und Glas voller Palmen und Farne im Tageslicht
+Paper screens, tatami, lanterns and a garden under the full moon	Papierwände, Tatami, Laternen und ein Garten unter dem Vollmond
+Stone walls, banners, torches, stained glass and suits of armour	Steinmauern, Banner, Fackeln, Buntglas und Rüstungen
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Heckfenster auf ein mondbeschienenes Meer, Seekarten, Laternen und Seekisten
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Sandstein, bemalte Säulen, Wände voller Hieroglyphen und Gold im Feuerschein
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Glaswände vor tiefblauem Wasser, Fischschwärme, Korallen und flirrendes Licht
+Walls of ice blocks, furs and the northern lights overhead	Wände aus Eisblöcken, Felle und das Nordlicht am Himmel
+Hull panels, strips of light and a great window on a planet and the stars	Rumpfplatten, Lichtbänder und ein großes Fenster auf einen Planeten und die Sterne

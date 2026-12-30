@@ -2825,3 +2825,55 @@ Copy link	Link másolása
 Send feedback	Visszajelzés küldése
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Egy hiba, egy ötlet, valami, amin változtatnál: írj a(z) {address} címre, ami a játék készítőjéhez jut el.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Gyere, játssz velem 3D-s biliárdot a Snook Legendben: valódi fizika, online, telefonon és számítógépen. {url}
+Bamboo	Bambusz
+Herringbone	Halszálka
+Argyle	Argyle rombuszok
+Honeycomb	Méhsejt
+Ivy	Borostyán
+Jungle	Dzsungel
+Blossom	Cseresznyevirág
+8-bit	8 bites
+Braided leather	Fonott bőr
+Leopard	Leopárd
+Swell	Hullámzás
+Summit	Csúcs
+Burl walnut	Diógyökér
+Temple gate	Templomkapu
+Rum barrels	Rumoshordók
+Old forest	Öreg erdő
+Gothic oak	Gótikus tölgy
+Monolith	Monolit
+Pharaoh's pylons	A fáraó pülonjai
+Laser grid	Lézerrács
+Starship	Csillaghajó
+Imperial jade	Császári jáde
+Solid gold	Tömör arany
+Wine cellar	Borospince
+Old West saloon	Vadnyugati szalon
+Glasshouse	Üvegház
+Moon pavilion	Holdpavilon
+Castle keep	Várterem
+Captain's cabin	Kapitányi kabin
+Pharaoh's tomb	A fáraó sírja
+Aquarium	Akvárium
+Space station	Űrállomás
+Black lacquer and vermilion on trestles like a temple gate	Fekete lakk és cinóber bakokon, mint egy templomkapu
+Sandstone, lapis and gold on two leaning pylons	Homokkő, lazúrkő és arany két dőlt pülonon
+Live-edge oak on four tree trunks, bronze and leather nets	Természetes szélű tölgy négy fatörzsön, bronz és bőrhálók
+White hull panels on a floating pedestal ringed with light	Fehér hajótestpanelek fénygyűrűs, lebegő talapzaton
+Dark oak carved in pointed arches, on clustered columns	Csúcsívesre faragott sötét tölgy, kötegoszlopokon
+Carved jade and gold on cabriole legs with golden feet	Faragott jáde és arany, ívelt lábakon aranytalpakkal
+Weathered ship's planks on four rum barrels hooped in iron	Viharvert hajódeszkák négy vasabroncsos rumoshordón
+A laser grid on four blades of light, magenta and cyan	Lézerrács négy fénypengén, magenta és cián
+Brushed gold from rail to foot, with onyx sights	Szálcsiszolt arany a mandinertől a lábakig, ónix jelölőkkel
+Raw concrete on a single block, a line of warm light beneath	Nyers beton egyetlen tömbön, alatta meleg fénycsík
+Brick vaults, oak barrels, racks of bottles and candlelight	Téglaboltívek, tölgyfahordók, palackállványok és gyertyafény
+Plank walls, swing doors, a piano and the desert at dusk	Deszkafalak, lengőajtók, egy pianínó és a sivatag alkonyatkor
+An iron and glass vault full of palms and ferns in daylight	Pálmákkal és páfrányokkal teli vas-üveg boltozat nappali fényben
+Paper screens, tatami, lanterns and a garden under the full moon	Papírfalak, tatami, lámpások és kert a telihold alatt
+Stone walls, banners, torches, stained glass and suits of armour	Kőfalak, zászlók, fáklyák, ólomüveg és páncélok
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Tatablakok a holdfényes tengerre, térképek, lámpások és ládák
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Homokkő, festett oszlopok, hieroglifás falak és arany a tűz fényében
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Üvegfalak a mélykék vízre, halrajok, korallok és fodrozódó fény
+Walls of ice blocks, furs and the northern lights overhead	Jégtömb falak, prémek és a sarki fény az égen
+Hull panels, strips of light and a great window on a planet and the stars	Hajótestpanelek, fénycsíkok és nagy ablak egy bolygóra és a csillagokra

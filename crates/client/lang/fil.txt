@@ -2825,3 +2825,55 @@ Copy link	Kopyahin ang link
 Send feedback	Magpadala ng feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Isang bug, isang ideya, isang bagay na babaguhin mo: sumulat sa {address}, na direktang napupunta sa gumagawa ng laro.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Tara, laro tayo ng 3D pool sa Snook Legend: totoong physics, online, sa phone at computer. {url}
+Bamboo	Kawayan
+Herringbone	Herringbone
+Argyle	Mga diyamanteng argyle
+Honeycomb	Bahay-pukyutan
+Ivy	Ivy
+Jungle	Gubat
+Blossom	Bulaklak ng cherry
+8-bit	8-bit
+Braided leather	Tinirintas na katad
+Leopard	Leopardo
+Swell	Daluyong
+Summit	Tuktok
+Burl walnut	Burl na walnut
+Temple gate	Tarangkahan ng templo
+Rum barrels	Mga bariles ng rum
+Old forest	Lumang gubat
+Gothic oak	Gothic na oak
+Monolith	Monolito
+Pharaoh's pylons	Mga pylon ng paraon
+Laser grid	Laser na grid
+Starship	Sasakyang pangkalawakan
+Imperial jade	Imperyal na jade
+Solid gold	Purong ginto
+Wine cellar	Bodega ng alak
+Old West saloon	Saloon ng Old West
+Glasshouse	Bahay na salamin
+Moon pavilion	Pabilyon ng buwan
+Castle keep	Kastilyo
+Captain's cabin	Kabina ng kapitan
+Pharaoh's tomb	Libingan ng paraon
+Aquarium	Akwaryum
+Space station	Istasyon sa kalawakan
+Black lacquer and vermilion on trestles like a temple gate	Itim na lacquer at pulang bermilyon sa mga kabalyete na parang tarangkahan ng templo
+Sandstone, lapis and gold on two leaning pylons	Sandstone, lapis lazuli at ginto sa dalawang nakahilig na pylon
+Live-edge oak on four tree trunks, bronze and leather nets	Oak na may likas na gilid sa apat na puno ng kahoy, tanso at mga lambat na katad
+White hull panels on a floating pedestal ringed with light	Mga puting panel ng kasko sa lumulutang na pedestal na may singsing ng liwanag
+Dark oak carved in pointed arches, on clustered columns	Maitim na oak na inukit sa matutulis na arko, sa mga kumpol na haligi
+Carved jade and gold on cabriole legs with golden feet	Inukit na jade at ginto sa mga kurbadong paa na may gintong talampakan
+Weathered ship's planks on four rum barrels hooped in iron	Mga lumang tabla ng barko sa apat na bariles ng rum na may mga bakal na aro
+A laser grid on four blades of light, magenta and cyan	Laser na grid sa apat na talim ng liwanag, magenta at cyan
+Brushed gold from rail to foot, with onyx sights	Brushed na ginto mula baranda hanggang paa, na may mga markang onyx
+Raw concrete on a single block, a line of warm light beneath	Hilaw na kongkreto sa iisang bloke, may linya ng mainit na liwanag sa ilalim
+Brick vaults, oak barrels, racks of bottles and candlelight	Mga arkong ladrilyo, mga bariles na oak, mga estante ng bote at liwanag ng kandila
+Plank walls, swing doors, a piano and the desert at dusk	Mga dingding na tabla, mga pintong umiindayog, isang piyano at ang disyerto sa takipsilim
+An iron and glass vault full of palms and ferns in daylight	Bubong na bakal at salamin na puno ng mga palma at pako sa liwanag ng araw
+Paper screens, tatami, lanterns and a garden under the full moon	Mga panel na papel, tatami, mga parol at hardin sa ilalim ng kabilugan ng buwan
+Stone walls, banners, torches, stained glass and suits of armour	Mga pader na bato, mga bandila, mga sulo, stained glass at mga baluti
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Mga bintana sa popa na tanaw ang dagat sa liwanag ng buwan, mga mapa, mga parol at mga baul
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Sandstone, mga pintadong haligi, mga dingding ng hieroglyph at ginto sa liwanag ng apoy
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Mga dingding na salamin sa malalim na bughaw na tubig, mga kawan ng isda, korales at kumikislap na liwanag
+Walls of ice blocks, furs and the northern lights overhead	Mga pader na bloke ng yelo, mga balahibo at ang aurora sa langit
+Hull panels, strips of light and a great window on a planet and the stars	Mga panel ng kasko, mga guhit ng liwanag at malaking bintana sa isang planeta at mga bituin

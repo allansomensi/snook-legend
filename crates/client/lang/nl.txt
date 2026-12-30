@@ -2825,3 +2825,55 @@ Copy link	Link kopiëren
 Send feedback	Feedback sturen
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Een fout, een idee, iets wat je zou veranderen: schrijf naar {address}, dat komt bij wie het spel maakt.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Speel 3D-pool met me in Snook Legend: echte natuurkunde, online, op telefoon en computer. {url}
+Bamboo	Bamboe
+Herringbone	Visgraat
+Argyle	Argyle-ruiten
+Honeycomb	Honingraat
+Ivy	Klimop
+Jungle	Jungle
+Blossom	Kersenbloesem
+8-bit	8-bit
+Braided leather	Gevlochten leer
+Leopard	Luipaard
+Swell	Deining
+Summit	Top
+Burl walnut	Wortelnoten
+Temple gate	Tempelpoort
+Rum barrels	Rumvaten
+Old forest	Oud woud
+Gothic oak	Gotisch eiken
+Monolith	Monoliet
+Pharaoh's pylons	Pylonen van de farao
+Laser grid	Laserraster
+Starship	Sterrenschip
+Imperial jade	Keizerlijke jade
+Solid gold	Massief goud
+Wine cellar	Wijnkelder
+Old West saloon	Wildwestsaloon
+Glasshouse	Plantenkas
+Moon pavilion	Maanpaviljoen
+Castle keep	Burchtzaal
+Captain's cabin	Kapiteinshut
+Pharaoh's tomb	Graf van de farao
+Aquarium	Aquarium
+Space station	Ruimtestation
+Black lacquer and vermilion on trestles like a temple gate	Zwarte lak en vermiljoen op schragen als een tempelpoort
+Sandstone, lapis and gold on two leaning pylons	Zandsteen, lapis lazuli en goud op twee hellende pylonen
+Live-edge oak on four tree trunks, bronze and leather nets	Eiken met boomrand op vier boomstammen, brons en leren netten
+White hull panels on a floating pedestal ringed with light	Witte romppanelen op een zwevend voetstuk met een ring van licht
+Dark oak carved in pointed arches, on clustered columns	Donker eiken met gesneden spitsbogen op gebundelde zuilen
+Carved jade and gold on cabriole legs with golden feet	Gesneden jade en goud op cabriolepoten met gouden voeten
+Weathered ship's planks on four rum barrels hooped in iron	Verweerde scheepsplanken op vier rumvaten met ijzeren hoepels
+A laser grid on four blades of light, magenta and cyan	Een laserraster op vier bladen van licht, magenta en cyaan
+Brushed gold from rail to foot, with onyx sights	Geborsteld goud van band tot voet, met merktekens van onyx
+Raw concrete on a single block, a line of warm light beneath	Ruw beton op één blok, met een lijn warm licht eronder
+Brick vaults, oak barrels, racks of bottles and candlelight	Bakstenen gewelven, eiken vaten, flessenrekken en kaarslicht
+Plank walls, swing doors, a piano and the desert at dusk	Plankenwanden, klapdeuren, een piano en de woestijn in de schemering
+An iron and glass vault full of palms and ferns in daylight	Een gewelf van ijzer en glas vol palmen en varens in het daglicht
+Paper screens, tatami, lanterns and a garden under the full moon	Papieren schermen, tatami, lantaarns en een tuin onder de volle maan
+Stone walls, banners, torches, stained glass and suits of armour	Stenen muren, banieren, fakkels, glas in lood en harnassen
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Hekramen op een maanverlichte zee, kaarten, lantaarns en zeekisten
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Zandsteen, beschilderde zuilen, wanden vol hiërogliefen en goud in het vuurlicht
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Glazen wanden op diepblauw water, scholen vissen, koraal en rimpelend licht
+Walls of ice blocks, furs and the northern lights overhead	Muren van ijsblokken, vachten en het noorderlicht aan de hemel
+Hull panels, strips of light and a great window on a planet and the stars	Romppanelen, lichtstroken en een groot raam op een planeet en de sterren

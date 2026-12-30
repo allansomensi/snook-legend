@@ -2825,3 +2825,55 @@ Copy link	Kopiuj link
 Send feedback	Wyślij opinię
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Błąd, pomysł, coś, co byś zmienił: napisz na {address}, trafi to do osoby, która tworzy grę.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Zagraj ze mną w bilard 3D w Snook Legend: prawdziwa fizyka, online, na telefonie i komputerze. {url}
+Bamboo	Bambus
+Herringbone	Jodełka
+Argyle	Romby argyle
+Honeycomb	Plaster miodu
+Ivy	Bluszcz
+Jungle	Dżungla
+Blossom	Kwiat wiśni
+8-bit	8-bitowy
+Braided leather	Pleciona skóra
+Leopard	Lampart
+Swell	Martwa fala
+Summit	Szczyt
+Burl walnut	Czeczota orzechowa
+Temple gate	Brama świątyni
+Rum barrels	Beczki rumu
+Old forest	Stary las
+Gothic oak	Gotycki dąb
+Monolith	Monolit
+Pharaoh's pylons	Pylony faraona
+Laser grid	Siatka laserowa
+Starship	Gwiezdny statek
+Imperial jade	Cesarski jadeit
+Solid gold	Lite złoto
+Wine cellar	Piwnica z winem
+Old West saloon	Saloon z Dzikiego Zachodu
+Glasshouse	Szklarnia
+Moon pavilion	Pawilon księżycowy
+Castle keep	Zamek
+Captain's cabin	Kajuta kapitana
+Pharaoh's tomb	Grobowiec faraona
+Aquarium	Akwarium
+Space station	Stacja kosmiczna
+Black lacquer and vermilion on trestles like a temple gate	Czarna laka i cynober na kozłach niczym brama świątyni
+Sandstone, lapis and gold on two leaning pylons	Piaskowiec, lapis-lazuli i złoto na dwóch pochyłych pylonach
+Live-edge oak on four tree trunks, bronze and leather nets	Dąb z naturalną krawędzią na czterech pniach, brąz i skórzane siatki
+White hull panels on a floating pedestal ringed with light	Białe panele kadłuba na unoszącym się cokole z pierścieniem światła
+Dark oak carved in pointed arches, on clustered columns	Ciemny dąb rzeźbiony w ostre łuki, na kolumnach wiązkowych
+Carved jade and gold on cabriole legs with golden feet	Rzeźbiony jadeit i złoto na giętych nogach ze złotymi stopami
+Weathered ship's planks on four rum barrels hooped in iron	Zwietrzałe deski okrętowe na czterech beczkach rumu z żelaznymi obręczami
+A laser grid on four blades of light, magenta and cyan	Siatka laserowa na czterech ostrzach światła, magenta i cyjan
+Brushed gold from rail to foot, with onyx sights	Szczotkowane złoto od bandy po stopy, ze znacznikami z onyksu
+Raw concrete on a single block, a line of warm light beneath	Surowy beton na jednym bloku, pod nim linia ciepłego światła
+Brick vaults, oak barrels, racks of bottles and candlelight	Ceglane sklepienia, dębowe beczki, regały butelek i blask świec
+Plank walls, swing doors, a piano and the desert at dusk	Ściany z desek, wahadłowe drzwi, pianino i pustynia o zmierzchu
+An iron and glass vault full of palms and ferns in daylight	Sklepienie z żelaza i szkła pełne palm i paproci w świetle dnia
+Paper screens, tatami, lanterns and a garden under the full moon	Papierowe ścianki, tatami, latarnie i ogród pod pełnią księżyca
+Stone walls, banners, torches, stained glass and suits of armour	Kamienne mury, chorągwie, pochodnie, witraże i zbroje
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Okna rufowe na morze w blasku księżyca, mapy, latarnie i kufry
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Piaskowiec, malowane kolumny, ściany hieroglifów i złoto w blasku ognia
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Szklane ściany na głęboki błękit wody, ławice ryb, koralowce i falujące światło
+Walls of ice blocks, furs and the northern lights overhead	Ściany z bloków lodu, futra i zorza polarna na niebie
+Hull panels, strips of light and a great window on a planet and the stars	Panele kadłuba, pasy światła i wielkie okno na planetę i gwiazdy

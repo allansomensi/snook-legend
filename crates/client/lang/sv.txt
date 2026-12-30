@@ -2825,3 +2825,55 @@ Copy link	Kopiera länk
 Send feedback	Skicka feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	En bugg, en idé, något du skulle ändra: skriv till {address}, som når den som gör spelet.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Spela 3D-pool med mig i Snook Legend: verklig fysik, online, på mobil och dator. {url}
+Bamboo	Bambu
+Herringbone	Fiskben
+Argyle	Argylerutor
+Honeycomb	Bikaka
+Ivy	Murgröna
+Jungle	Djungel
+Blossom	Körsbärsblom
+8-bit	8-bitars
+Braided leather	Flätat läder
+Leopard	Leopard
+Swell	Dyning
+Summit	Topp
+Burl walnut	Valnötsrot
+Temple gate	Tempelport
+Rum barrels	Romfat
+Old forest	Gammelskog
+Gothic oak	Gotisk ek
+Monolith	Monolit
+Pharaoh's pylons	Faraos pyloner
+Laser grid	Laserrutnät
+Starship	Stjärnskepp
+Imperial jade	Kejserlig jade
+Solid gold	Massivt guld
+Wine cellar	Vinkällare
+Old West saloon	Vilda västern-saloon
+Glasshouse	Växthus
+Moon pavilion	Månpaviljong
+Castle keep	Borgsal
+Captain's cabin	Kaptenens hytt
+Pharaoh's tomb	Faraos grav
+Aquarium	Akvarium
+Space station	Rymdstation
+Black lacquer and vermilion on trestles like a temple gate	Svart lack och cinnober på bockar som en tempelport
+Sandstone, lapis and gold on two leaning pylons	Sandsten, lapis lazuli och guld på två lutande pyloner
+Live-edge oak on four tree trunks, bronze and leather nets	Ek med naturkant på fyra trädstammar, brons och lädernät
+White hull panels on a floating pedestal ringed with light	Vita skrovpaneler på en svävande piedestal med en ring av ljus
+Dark oak carved in pointed arches, on clustered columns	Mörk ek snidad i spetsbågar, på knippepelare
+Carved jade and gold on cabriole legs with golden feet	Snidad jade och guld på svängda ben med gyllene fötter
+Weathered ship's planks on four rum barrels hooped in iron	Väderbitna skeppsplankor på fyra romfat med järnband
+A laser grid on four blades of light, magenta and cyan	Ett laserrutnät på fyra blad av ljus, magenta och cyan
+Brushed gold from rail to foot, with onyx sights	Borstat guld från vall till fot, med märken av onyx
+Raw concrete on a single block, a line of warm light beneath	Rå betong på ett enda block, med en linje av varmt ljus under
+Brick vaults, oak barrels, racks of bottles and candlelight	Tegelvalv, ekfat, flaskhyllor och levande ljus
+Plank walls, swing doors, a piano and the desert at dusk	Plankväggar, svängdörrar, ett piano och öknen i skymningen
+An iron and glass vault full of palms and ferns in daylight	Ett valv av järn och glas fullt av palmer och ormbunkar i dagsljus
+Paper screens, tatami, lanterns and a garden under the full moon	Pappersskärmar, tatami, lyktor och en trädgård under fullmånen
+Stone walls, banners, torches, stained glass and suits of armour	Stenmurar, baner, facklor, målat glas och rustningar
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Akterfönster mot ett månbelyst hav, sjökort, lyktor och sjökistor
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Sandsten, målade kolonner, väggar av hieroglyfer och guld i eldsken
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Glasväggar mot djupblått vatten, fiskstim, koraller och böljande ljus
+Walls of ice blocks, furs and the northern lights overhead	Väggar av isblock, pälsar och norrskenet på himlen
+Hull panels, strips of light and a great window on a planet and the stars	Skrovpaneler, ljusband och ett stort fönster mot en planet och stjärnorna

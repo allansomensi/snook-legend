@@ -2825,3 +2825,55 @@ Copy link	Копировать ссылку
 Send feedback	Отправить отзыв
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ошибка, идея, что-то, что вы бы изменили: пишите на {address}, это прямо к тому, кто делает игру.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Сыграй со мной в 3D-бильярд в Snook Legend: реальная физика, онлайн, на телефоне и компьютере. {url}
+Bamboo	Бамбук
+Herringbone	Ёлочка
+Argyle	Ромбы аргайл
+Honeycomb	Соты
+Ivy	Плющ
+Jungle	Джунгли
+Blossom	Цветок вишни
+8-bit	8 бит
+Braided leather	Плетёная кожа
+Leopard	Леопард
+Swell	Зыбь
+Summit	Вершина
+Burl walnut	Кап ореха
+Temple gate	Храмовые врата
+Rum barrels	Бочки рома
+Old forest	Старый лес
+Gothic oak	Готический дуб
+Monolith	Монолит
+Pharaoh's pylons	Пилоны фараона
+Laser grid	Лазерная сетка
+Starship	Звездолёт
+Imperial jade	Императорский нефрит
+Solid gold	Чистое золото
+Wine cellar	Винный погреб
+Old West saloon	Салун Дикого Запада
+Glasshouse	Оранжерея
+Moon pavilion	Лунный павильон
+Castle keep	Замок
+Captain's cabin	Каюта капитана
+Pharaoh's tomb	Гробница фараона
+Aquarium	Аквариум
+Space station	Космическая станция
+Black lacquer and vermilion on trestles like a temple gate	Чёрный лак и киноварь на козлах, как храмовые врата
+Sandstone, lapis and gold on two leaning pylons	Песчаник, лазурит и золото на двух наклонных пилонах
+Live-edge oak on four tree trunks, bronze and leather nets	Дуб с живым краем на четырёх стволах, бронза и кожаные сетки
+White hull panels on a floating pedestal ringed with light	Белые панели корпуса на парящем постаменте с кольцом света
+Dark oak carved in pointed arches, on clustered columns	Тёмный дуб с резными стрельчатыми арками на пучковых колоннах
+Carved jade and gold on cabriole legs with golden feet	Резной нефрит и золото на гнутых ножках с золотыми опорами
+Weathered ship's planks on four rum barrels hooped in iron	Обветренные корабельные доски на четырёх бочках рома с железными обручами
+A laser grid on four blades of light, magenta and cyan	Лазерная сетка на четырёх клинках света, пурпур и циан
+Brushed gold from rail to foot, with onyx sights	Шлифованное золото от борта до ножек, с метками из оникса
+Raw concrete on a single block, a line of warm light beneath	Голый бетон на одном блоке, под ним линия тёплого света
+Brick vaults, oak barrels, racks of bottles and candlelight	Кирпичные своды, дубовые бочки, стеллажи бутылок и свет свечей
+Plank walls, swing doors, a piano and the desert at dusk	Дощатые стены, распашные дверцы, пианино и пустыня в сумерках
+An iron and glass vault full of palms and ferns in daylight	Свод из железа и стекла, полный пальм и папоротников, при свете дня
+Paper screens, tatami, lanterns and a garden under the full moon	Бумажные ширмы, татами, фонари и сад под полной луной
+Stone walls, banners, torches, stained glass and suits of armour	Каменные стены, знамёна, факелы, витражи и доспехи
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Кормовые окна на море в лунном свете, карты, фонари и сундуки
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Песчаник, расписные колонны, стены иероглифов и золото в свете огня
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Стеклянные стены в синюю глубину, стаи рыб, кораллы и рябь света
+Walls of ice blocks, furs and the northern lights overhead	Стены из ледяных блоков, меха и северное сияние в небе
+Hull panels, strips of light and a great window on a planet and the stars	Панели корпуса, полосы света и большое окно на планету и звёзды

@@ -2825,3 +2825,55 @@ Copy link	复制链接
 Send feedback	发送反馈
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	发现错误、有个想法或想改变什么：写信到 {address}，会直接送到制作游戏的人手里。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	来 Snook Legend 和我一起打3D台球吧：真实物理，在线对战，手机电脑都能玩。{url}
+Bamboo	竹
+Herringbone	人字纹
+Argyle	菱形格
+Honeycomb	蜂巢
+Ivy	常春藤
+Jungle	丛林
+Blossom	樱花
+8-bit	8位像素
+Braided leather	编织皮革
+Leopard	豹纹
+Swell	涌浪
+Summit	顶峰
+Burl walnut	胡桃树瘤
+Temple gate	神庙之门
+Rum barrels	朗姆酒桶
+Old forest	古老森林
+Gothic oak	哥特橡木
+Monolith	巨石
+Pharaoh's pylons	法老的塔门
+Laser grid	激光网格
+Starship	星舰
+Imperial jade	帝王翡翠
+Solid gold	纯金
+Wine cellar	酒窖
+Old West saloon	西部酒馆
+Glasshouse	玻璃温室
+Moon pavilion	望月亭
+Castle keep	城堡
+Captain's cabin	船长室
+Pharaoh's tomb	法老之墓
+Aquarium	水族馆
+Space station	空间站
+Black lacquer and vermilion on trestles like a temple gate	黑漆与朱红，架在神庙之门般的支架上
+Sandstone, lapis and gold on two leaning pylons	砂岩、青金石与黄金，立在两座倾斜的塔门上
+Live-edge oak on four tree trunks, bronze and leather nets	四根树干托起的自然边橡木，青铜与皮网
+White hull panels on a floating pedestal ringed with light	白色船体面板，浮在环绕光圈的基座上
+Dark oak carved in pointed arches, on clustered columns	深色橡木雕出尖拱，立在束柱之上
+Carved jade and gold on cabriole legs with golden feet	雕花翡翠与黄金，弯腿配金足
+Weathered ship's planks on four rum barrels hooped in iron	饱经风霜的船板，架在四只铁箍朗姆酒桶上
+A laser grid on four blades of light, magenta and cyan	四片光刃托起的激光网格，洋红与青色
+Brushed gold from rail to foot, with onyx sights	从台边到桌脚的拉丝黄金，缟玛瑙标记
+Raw concrete on a single block, a line of warm light beneath	清水混凝土压在一整块基座上，下方一线暖光
+Brick vaults, oak barrels, racks of bottles and candlelight	砖砌拱顶、橡木桶、酒架与烛光
+Plank walls, swing doors, a piano and the desert at dusk	木板墙、弹簧门、钢琴与黄昏的沙漠
+An iron and glass vault full of palms and ferns in daylight	铁与玻璃的拱顶，日光下满是棕榈与蕨类
+Paper screens, tatami, lanterns and a garden under the full moon	纸拉门、榻榻米、灯笼与满月下的庭院
+Stone walls, banners, torches, stained glass and suits of armour	石墙、旗帜、火把、彩色玻璃与盔甲
+Stern windows on a moonlit sea, charts, lanterns and sea chests	船尾窗外是月光下的大海，海图、提灯与箱子
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	砂岩、彩绘立柱、象形文字墙与火光中的黄金
+Glass walls on deep blue water, shoals of fish, coral and rippling light	玻璃墙外是深蓝的海水，鱼群、珊瑚与粼粼波光
+Walls of ice blocks, furs and the northern lights overhead	冰砖墙、毛皮与天空中的极光
+Hull panels, strips of light and a great window on a planet and the stars	船体面板、光带，以及一扇望向行星与群星的大窗

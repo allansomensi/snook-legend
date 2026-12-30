@@ -2825,3 +2825,55 @@ Copy link	Αντιγραφή συνδέσμου
 Send feedback	Αποστολή σχολίων
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ένα σφάλμα, μια ιδέα, κάτι που θα άλλαζες: γράψε στο {address}, που φτάνει σε αυτόν που φτιάχνει το παιχνίδι.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Έλα να παίξουμε μπιλιάρδο 3D στο Snook Legend: αληθινή φυσική, online, σε κινητό και υπολογιστή. {url}
+Bamboo	Μπαμπού
+Herringbone	Ψαροκόκαλο
+Argyle	Ρόμβοι argyle
+Honeycomb	Κηρήθρα
+Ivy	Κισσός
+Jungle	Ζούγκλα
+Blossom	Άνθος κερασιάς
+8-bit	8-bit
+Braided leather	Πλεγμένο δέρμα
+Leopard	Λεοπάρδαλη
+Swell	Φουσκοθαλασσιά
+Summit	Κορυφή
+Burl walnut	Ρίζα καρυδιάς
+Temple gate	Πύλη του ναού
+Rum barrels	Βαρέλια ρούμι
+Old forest	Παλιό δάσος
+Gothic oak	Γοτθική δρυς
+Monolith	Μονόλιθος
+Pharaoh's pylons	Πυλώνες του φαραώ
+Laser grid	Πλέγμα λέιζερ
+Starship	Αστρόπλοιο
+Imperial jade	Αυτοκρατορικός νεφρίτης
+Solid gold	Ατόφιο χρυσάφι
+Wine cellar	Κελάρι κρασιών
+Old West saloon	Σαλούν της Άγριας Δύσης
+Glasshouse	Θερμοκήπιο
+Moon pavilion	Περίπτερο του φεγγαριού
+Castle keep	Κάστρο
+Captain's cabin	Καμπίνα του καπετάνιου
+Pharaoh's tomb	Τάφος του φαραώ
+Aquarium	Ενυδρείο
+Space station	Διαστημικός σταθμός
+Black lacquer and vermilion on trestles like a temple gate	Μαύρη λάκα και κιννάβαρι πάνω σε καβαλέτα, σαν πύλη ναού
+Sandstone, lapis and gold on two leaning pylons	Ψαμμίτης, λάπις λάζουλι και χρυσός πάνω σε δύο γερτούς πυλώνες
+Live-edge oak on four tree trunks, bronze and leather nets	Δρυς με φυσική ακμή πάνω σε τέσσερις κορμούς, μπρούντζος και δερμάτινα δίχτυα
+White hull panels on a floating pedestal ringed with light	Λευκά πάνελ σκάφους πάνω σε αιωρούμενο βάθρο με δακτύλιο φωτός
+Dark oak carved in pointed arches, on clustered columns	Σκούρα δρυς σκαλισμένη σε οξυκόρυφα τόξα, πάνω σε δεσμωτούς κίονες
+Carved jade and gold on cabriole legs with golden feet	Σκαλιστός νεφρίτης και χρυσός σε καμπυλωτά πόδια με χρυσές απολήξεις
+Weathered ship's planks on four rum barrels hooped in iron	Φθαρμένα σανίδια καραβιού πάνω σε τέσσερα βαρέλια ρούμι με σιδερένια στεφάνια
+A laser grid on four blades of light, magenta and cyan	Πλέγμα λέιζερ πάνω σε τέσσερις λεπίδες φωτός, ματζέντα και κυανό
+Brushed gold from rail to foot, with onyx sights	Βουρτσισμένος χρυσός από τη σπόντα ως τα πόδια, με σημάδια από όνυχα
+Raw concrete on a single block, a line of warm light beneath	Ανεπίχριστο μπετόν πάνω σε έναν μόνο όγκο, με μια γραμμή ζεστού φωτός από κάτω
+Brick vaults, oak barrels, racks of bottles and candlelight	Πλίνθινοι θόλοι, δρύινα βαρέλια, ράφια με μπουκάλια και φως κεριών
+Plank walls, swing doors, a piano and the desert at dusk	Σανιδένιοι τοίχοι, πόρτες σαλούν, ένα πιάνο και η έρημος το σούρουπο
+An iron and glass vault full of palms and ferns in daylight	Θόλος από σίδερο και γυαλί γεμάτος φοίνικες και φτέρες στο φως της μέρας
+Paper screens, tatami, lanterns and a garden under the full moon	Χάρτινα πετάσματα, τατάμι, φανάρια και κήπος κάτω από την πανσέληνο
+Stone walls, banners, torches, stained glass and suits of armour	Πέτρινοι τοίχοι, λάβαρα, δάδες, βιτρό και πανοπλίες
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Παράθυρα της πρύμνης σε φεγγαρόλουστη θάλασσα, χάρτες, φανάρια και μπαούλα
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Ψαμμίτης, ζωγραφιστοί κίονες, τοίχοι με ιερογλυφικά και χρυσός στο φως της φωτιάς
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Γυάλινοι τοίχοι σε βαθύ γαλάζιο νερό, κοπάδια ψαριών, κοράλλια και κυματιστό φως
+Walls of ice blocks, furs and the northern lights overhead	Τοίχοι από όγκους πάγου, γούνες και το βόρειο σέλας στον ουρανό
+Hull panels, strips of light and a great window on a planet and the stars	Πάνελ σκάφους, λωρίδες φωτός και ένα μεγάλο παράθυρο σε έναν πλανήτη και τα αστέρια

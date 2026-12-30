@@ -2825,3 +2825,55 @@ Copy link	Bağlantıyı kopyala
 Send feedback	Geri bildirim gönder
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bir hata, bir fikir, değiştireceğin bir şey: {address} adresine yaz, oyunu yapan kişiye ulaşır.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend'da benimle 3D bilardo oyna: gerçek fizik, çevrim içi, telefonda ve bilgisayarda. {url}
+Bamboo	Bambu
+Herringbone	Balıksırtı
+Argyle	Argyle baklavalar
+Honeycomb	Petek
+Ivy	Sarmaşık
+Jungle	Orman
+Blossom	Kiraz çiçeği
+8-bit	8 bit
+Braided leather	Örgü deri
+Leopard	Leopar
+Swell	Ölü dalga
+Summit	Zirve
+Burl walnut	Ceviz kökü
+Temple gate	Tapınak kapısı
+Rum barrels	Rom fıçıları
+Old forest	Kadim orman
+Gothic oak	Gotik meşe
+Monolith	Monolit
+Pharaoh's pylons	Firavunun pilonları
+Laser grid	Lazer ızgara
+Starship	Yıldız gemisi
+Imperial jade	İmparatorluk yeşimi
+Solid gold	Som altın
+Wine cellar	Şarap mahzeni
+Old West saloon	Vahşi Batı salonu
+Glasshouse	Limonluk
+Moon pavilion	Ay köşkü
+Castle keep	Şato
+Captain's cabin	Kaptan kamarası
+Pharaoh's tomb	Firavunun mezarı
+Aquarium	Akvaryum
+Space station	Uzay istasyonu
+Black lacquer and vermilion on trestles like a temple gate	Tapınak kapısı gibi sehpalar üzerinde siyah lake ve zincifre
+Sandstone, lapis and gold on two leaning pylons	İki eğik pilon üzerinde kumtaşı, lapis lazuli ve altın
+Live-edge oak on four tree trunks, bronze and leather nets	Dört ağaç gövdesi üzerinde doğal kenarlı meşe, bronz ve deri fileler
+White hull panels on a floating pedestal ringed with light	Işık halkalı, havada duran bir kaide üzerinde beyaz gövde panelleri
+Dark oak carved in pointed arches, on clustered columns	Demet sütunlar üzerinde sivri kemerlerle oyulmuş koyu meşe
+Carved jade and gold on cabriole legs with golden feet	Altın ayaklı kıvrık bacaklar üzerinde oyma yeşim ve altın
+Weathered ship's planks on four rum barrels hooped in iron	Demir çemberli dört rom fıçısı üzerinde yıpranmış gemi tahtaları
+A laser grid on four blades of light, magenta and cyan	Dört ışık bıçağı üzerinde lazer ızgara, macenta ve camgöbeği
+Brushed gold from rail to foot, with onyx sights	Banttan ayağa fırçalanmış altın, oniks işaretlerle
+Raw concrete on a single block, a line of warm light beneath	Tek bir blok üzerinde çıplak beton, altında sıcak bir ışık çizgisi
+Brick vaults, oak barrels, racks of bottles and candlelight	Tuğla tonozlar, meşe fıçılar, şişe rafları ve mum ışığı
+Plank walls, swing doors, a piano and the desert at dusk	Tahta duvarlar, çarpma kapılar, bir piyano ve alacakaranlıkta çöl
+An iron and glass vault full of palms and ferns in daylight	Gün ışığında palmiyeler ve eğreltilerle dolu demir ve cam bir tonoz
+Paper screens, tatami, lanterns and a garden under the full moon	Kâğıt paravanlar, tatami, fenerler ve dolunay altında bir bahçe
+Stone walls, banners, torches, stained glass and suits of armour	Taş duvarlar, sancaklar, meşaleler, vitraylar ve zırhlar
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Ay ışığındaki denize bakan kıç pencereleri, haritalar, fenerler ve sandıklar
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Kumtaşı, boyalı sütunlar, hiyeroglif duvarlar ve ateş ışığında altın
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Derin mavi suya bakan cam duvarlar, balık sürüleri, mercanlar ve dalgalanan ışık
+Walls of ice blocks, furs and the northern lights overhead	Buz bloklarından duvarlar, kürkler ve gökte kuzey ışıkları
+Hull panels, strips of light and a great window on a planet and the stars	Gövde panelleri, ışık şeritleri ve bir gezegenle yıldızlara bakan büyük bir pencere

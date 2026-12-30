@@ -2825,3 +2825,55 @@ Copy link	Copiar link
 Send feedback	Enviar sugestões
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Um defeito, uma ideia, algo que você mudaria: escreva para {address}, que chega a quem faz o jogo.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Vem jogar sinuca 3D comigo no Snook Legend: física real, online, no celular e no computador. {url}
+Bamboo	Bambu
+Herringbone	Espinha de peixe
+Argyle	Xadrez argyle
+Honeycomb	Favo de mel
+Ivy	Hera
+Jungle	Selva
+Blossom	Flor de cerejeira
+8-bit	8 bits
+Braided leather	Couro trançado
+Leopard	Leopardo
+Swell	Ondulação
+Summit	Cume
+Burl walnut	Nogueira rádica
+Temple gate	Portal do templo
+Rum barrels	Barris de rum
+Old forest	Floresta antiga
+Gothic oak	Carvalho gótico
+Monolith	Monólito
+Pharaoh's pylons	Pilones do faraó
+Laser grid	Grade de laser
+Starship	Nave estelar
+Imperial jade	Jade imperial
+Solid gold	Ouro maciço
+Wine cellar	Adega
+Old West saloon	Saloon do Velho Oeste
+Glasshouse	Estufa
+Moon pavilion	Pavilhão da lua
+Castle keep	Castelo
+Captain's cabin	Cabine do capitão
+Pharaoh's tomb	Tumba do faraó
+Aquarium	Aquário
+Space station	Estação espacial
+Black lacquer and vermilion on trestles like a temple gate	Laca preta e vermelhão sobre cavaletes, como o portal de um templo
+Sandstone, lapis and gold on two leaning pylons	Arenito, lápis-lazúli e ouro sobre dois pilones inclinados
+Live-edge oak on four tree trunks, bronze and leather nets	Carvalho de borda natural sobre quatro troncos, bronze e redes de couro
+White hull panels on a floating pedestal ringed with light	Painéis brancos de casco sobre um pedestal flutuante com anel de luz
+Dark oak carved in pointed arches, on clustered columns	Carvalho escuro entalhado em arcos ogivais, sobre colunas agrupadas
+Carved jade and gold on cabriole legs with golden feet	Jade entalhado e ouro sobre pés cabriolé com ponteiras douradas
+Weathered ship's planks on four rum barrels hooped in iron	Tábuas de navio gastas sobre quatro barris de rum com aros de ferro
+A laser grid on four blades of light, magenta and cyan	Uma grade de laser sobre quatro lâminas de luz, magenta e ciano
+Brushed gold from rail to foot, with onyx sights	Ouro escovado da tabela aos pés, com marcas de ônix
+Raw concrete on a single block, a line of warm light beneath	Concreto aparente sobre um único bloco, com uma linha de luz quente embaixo
+Brick vaults, oak barrels, racks of bottles and candlelight	Abóbadas de tijolo, barris de carvalho, estantes de garrafas e luz de velas
+Plank walls, swing doors, a piano and the desert at dusk	Paredes de tábuas, portas vaivém, um piano e o deserto ao entardecer
+An iron and glass vault full of palms and ferns in daylight	Uma abóbada de ferro e vidro cheia de palmeiras e samambaias à luz do dia
+Paper screens, tatami, lanterns and a garden under the full moon	Painéis de papel, tatame, lanternas e um jardim sob a lua cheia
+Stone walls, banners, torches, stained glass and suits of armour	Paredes de pedra, estandartes, tochas, vitrais e armaduras
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Janelas de popa para o mar ao luar, mapas, lanternas e baús
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Arenito, colunas pintadas, paredes de hieróglifos e ouro à luz do fogo
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Paredes de vidro para a água azul profunda, cardumes, corais e luz ondulante
+Walls of ice blocks, furs and the northern lights overhead	Paredes de blocos de gelo, peles e a aurora boreal no céu
+Hull panels, strips of light and a great window on a planet and the stars	Painéis de casco, faixas de luz e uma grande janela para um planeta e as estrelas

@@ -900,7 +900,7 @@ pub fn pattern(style: CueStyle, p: Paint, u: f32, v: f32) -> Color {
             let mut d = f32::MAX;
             for (k, &(p0, p1)) in STROKES.iter().enumerate() {
                 // Most signs stand on a stem; the other strokes come and go.
-                if (k == 0 && bits % 4 != 0) || (k > 0 && bits >> k & 1 == 1) {
+                if (k == 0 && !bits.is_multiple_of(4)) || (k > 0 && bits >> k & 1 == 1) {
                     d = d.min(to_segment(gx, gy, p0, p1));
                 }
             }

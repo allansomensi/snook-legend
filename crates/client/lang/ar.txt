@@ -2825,3 +2825,55 @@ Copy link	نسخ الرابط
 Send feedback	أرسل ملاحظاتك
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	خلل، فكرة، شيء تودّ تغييره: اكتب إلى {address}، فهو يصل إلى من يصنع اللعبة.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	تعال العب البلياردو ثلاثي الأبعاد معي في Snook Legend: فيزياء حقيقية، عبر الإنترنت، على الهاتف والحاسوب. {url}
+Bamboo	خيزران
+Herringbone	عظم السمكة
+Argyle	معيّنات أرغايل
+Honeycomb	خلية نحل
+Ivy	لبلاب
+Jungle	أدغال
+Blossom	زهر الكرز
+8-bit	8 بت
+Braided leather	جلد مجدول
+Leopard	فهد
+Swell	موج هادئ
+Summit	القمة
+Burl walnut	جذر الجوز
+Temple gate	بوابة المعبد
+Rum barrels	براميل الرم
+Old forest	الغابة العتيقة
+Gothic oak	بلوط قوطي
+Monolith	المونوليث
+Pharaoh's pylons	صروح الفرعون
+Laser grid	شبكة ليزر
+Starship	سفينة النجوم
+Imperial jade	يشم إمبراطوري
+Solid gold	ذهب خالص
+Wine cellar	قبو النبيذ
+Old West saloon	حانة الغرب القديم
+Glasshouse	بيت زجاجي
+Moon pavilion	جناح القمر
+Castle keep	القلعة
+Captain's cabin	قمرة القبطان
+Pharaoh's tomb	مقبرة الفرعون
+Aquarium	حوض الأسماك
+Space station	محطة فضائية
+Black lacquer and vermilion on trestles like a temple gate	ورنيش أسود وقرمزي على حوامل كبوابة معبد
+Sandstone, lapis and gold on two leaning pylons	حجر رملي ولازورد وذهب على صرحين مائلين
+Live-edge oak on four tree trunks, bronze and leather nets	بلوط بحافة طبيعية على أربعة جذوع، برونز وشباك جلدية
+White hull panels on a floating pedestal ringed with light	ألواح هيكل بيضاء على قاعدة عائمة تطوقها حلقة ضوء
+Dark oak carved in pointed arches, on clustered columns	بلوط داكن منحوت بأقواس مدببة على أعمدة متجمعة
+Carved jade and gold on cabriole legs with golden feet	يشم منحوت وذهب على أرجل منحنية بأقدام ذهبية
+Weathered ship's planks on four rum barrels hooped in iron	ألواح سفينة عتيقة على أربعة براميل رم بأطواق حديدية
+A laser grid on four blades of light, magenta and cyan	شبكة ليزر على أربعة نصال من الضوء، أرجواني وسماوي
+Brushed gold from rail to foot, with onyx sights	ذهب مصقول بالفرشاة من الحافة إلى القدم، بعلامات من العقيق
+Raw concrete on a single block, a line of warm light beneath	خرسانة خام على كتلة واحدة، وتحتها خط من الضوء الدافئ
+Brick vaults, oak barrels, racks of bottles and candlelight	أقبية من الطوب وبراميل بلوط ورفوف زجاجات وضوء الشموع
+Plank walls, swing doors, a piano and the desert at dusk	جدران خشبية وأبواب متأرجحة وبيانو والصحراء عند الغسق
+An iron and glass vault full of palms and ferns in daylight	قبة من الحديد والزجاج مليئة بالنخيل والسراخس في ضوء النهار
+Paper screens, tatami, lanterns and a garden under the full moon	حواجز ورقية وتاتامي وفوانيس وحديقة تحت البدر
+Stone walls, banners, torches, stained glass and suits of armour	جدران حجرية ورايات ومشاعل وزجاج ملون ودروع
+Stern windows on a moonlit sea, charts, lanterns and sea chests	نوافذ المؤخرة على بحر مقمر وخرائط وفوانيس وصناديق
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	حجر رملي وأعمدة ملونة وجدران من الهيروغليفية وذهب في ضوء النار
+Glass walls on deep blue water, shoals of fish, coral and rippling light	جدران زجاجية على مياه زرقاء عميقة وأسراب أسماك ومرجان وضوء متموج
+Walls of ice blocks, furs and the northern lights overhead	جدران من كتل الجليد وفراء والشفق القطبي في السماء
+Hull panels, strips of light and a great window on a planet and the stars	ألواح هيكل وأشرطة ضوء ونافذة كبيرة على كوكب والنجوم

@@ -2825,3 +2825,55 @@ Copy link	リンクをコピー
 Send feedback	フィードバックを送る
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	不具合、アイデア、変えてほしいこと：{address} に書いてください。ゲームを作っている本人に届きます。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legendで一緒に3Dビリヤードをしよう：本物の物理、オンライン、スマホでもパソコンでも。{url}
+Bamboo	竹
+Herringbone	ヘリンボーン
+Argyle	アーガイル
+Honeycomb	ハニカム
+Ivy	ツタ
+Jungle	ジャングル
+Blossom	桜の花
+8-bit	8ビット
+Braided leather	編み革
+Leopard	ヒョウ
+Swell	うねり
+Summit	頂
+Burl walnut	ウォールナットの瘤杢
+Temple gate	神殿の門
+Rum barrels	ラム樽
+Old forest	古い森
+Gothic oak	ゴシックオーク
+Monolith	モノリス
+Pharaoh's pylons	ファラオの塔門
+Laser grid	レーザーグリッド
+Starship	宇宙船
+Imperial jade	皇帝の翡翠
+Solid gold	純金
+Wine cellar	ワインセラー
+Old West saloon	西部の酒場
+Glasshouse	温室
+Moon pavilion	月見の東屋
+Castle keep	城の大広間
+Captain's cabin	船長室
+Pharaoh's tomb	ファラオの墓
+Aquarium	水族館
+Space station	宇宙ステーション
+Black lacquer and vermilion on trestles like a temple gate	神殿の門のような架台に、黒漆と朱
+Sandstone, lapis and gold on two leaning pylons	傾いた二つの塔門に、砂岩とラピスラズリと金
+Live-edge oak on four tree trunks, bronze and leather nets	四本の木の幹に載る耳付きオーク、ブロンズと革のネット
+White hull panels on a floating pedestal ringed with light	光の輪をまとって浮かぶ台座に、白い船体パネル
+Dark oak carved in pointed arches, on clustered columns	束ね柱の上に、尖頭アーチを彫った濃いオーク
+Carved jade and gold on cabriole legs with golden feet	金の足先を持つ猫脚に、彫刻した翡翠と金
+Weathered ship's planks on four rum barrels hooped in iron	鉄のたがを締めた四つのラム樽に、風雨にさらされた船板
+A laser grid on four blades of light, magenta and cyan	四枚の光の刃に載るレーザーグリッド、マゼンタとシアン
+Brushed gold from rail to foot, with onyx sights	レールから脚までヘアライン仕上げの金、オニキスの目印
+Raw concrete on a single block, a line of warm light beneath	一つの塊に載る打ち放しコンクリート、下に暖かな光の線
+Brick vaults, oak barrels, racks of bottles and candlelight	レンガのヴォールト、オーク樽、ボトルの棚、ろうそくの灯り
+Plank walls, swing doors, a piano and the desert at dusk	板壁、スイングドア、ピアノ、夕暮れの砂漠
+An iron and glass vault full of palms and ferns in daylight	ヤシとシダでいっぱいの、昼の光が差す鉄とガラスのヴォールト
+Paper screens, tatami, lanterns and a garden under the full moon	障子、畳、灯籠、満月の下の庭
+Stone walls, banners, torches, stained glass and suits of armour	石壁、旗、松明、ステンドグラス、甲冑
+Stern windows on a moonlit sea, charts, lanterns and sea chests	月夜の海を望む船尾の窓、海図、ランタン、宝箱
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	砂岩、彩色された柱、ヒエログリフの壁、火明かりに輝く金
+Glass walls on deep blue water, shoals of fish, coral and rippling light	深い青の水を望むガラスの壁、魚の群れ、サンゴ、揺らめく光
+Walls of ice blocks, furs and the northern lights overhead	氷のブロックの壁、毛皮、空にはオーロラ
+Hull panels, strips of light and a great window on a planet and the stars	船体パネル、光の帯、惑星と星々を望む大きな窓

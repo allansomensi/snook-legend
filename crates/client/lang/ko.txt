@@ -2825,3 +2825,55 @@ Copy link	링크 복사
 Send feedback	의견 보내기
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	버그, 아이디어, 바꾸고 싶은 점: {address}로 써 주세요. 게임을 만드는 사람에게 바로 갑니다.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend에서 나랑 3D 포켓볼 치자: 진짜 물리, 온라인, 휴대폰과 컴퓨터에서. {url}
+Bamboo	대나무
+Herringbone	헤링본
+Argyle	아가일
+Honeycomb	벌집
+Ivy	담쟁이
+Jungle	정글
+Blossom	벚꽃
+8-bit	8비트
+Braided leather	꼰 가죽
+Leopard	표범
+Swell	너울
+Summit	정상
+Burl walnut	호두나무 옹이결
+Temple gate	신전의 문
+Rum barrels	럼주 통
+Old forest	오래된 숲
+Gothic oak	고딕 오크
+Monolith	모놀리스
+Pharaoh's pylons	파라오의 탑문
+Laser grid	레이저 격자
+Starship	우주선
+Imperial jade	황제의 비취
+Solid gold	순금
+Wine cellar	와인 저장고
+Old West saloon	서부 시대 살롱
+Glasshouse	온실
+Moon pavilion	달맞이 정자
+Castle keep	성
+Captain's cabin	선장실
+Pharaoh's tomb	파라오의 무덤
+Aquarium	수족관
+Space station	우주 정거장
+Black lacquer and vermilion on trestles like a temple gate	신전의 문 같은 받침대 위에 검은 옻칠과 주홍
+Sandstone, lapis and gold on two leaning pylons	기울어진 두 탑문 위에 사암과 청금석과 금
+Live-edge oak on four tree trunks, bronze and leather nets	나무 기둥 네 개 위의 자연 모서리 오크, 청동과 가죽 그물
+White hull panels on a floating pedestal ringed with light	빛의 고리를 두르고 떠 있는 받침 위에 흰 선체 패널
+Dark oak carved in pointed arches, on clustered columns	다발 기둥 위에 뾰족 아치를 새긴 짙은 오크
+Carved jade and gold on cabriole legs with golden feet	금빛 발이 달린 곡선 다리 위에 조각한 비취와 금
+Weathered ship's planks on four rum barrels hooped in iron	쇠테를 두른 럼주 통 네 개 위에 낡은 배 널빤지
+A laser grid on four blades of light, magenta and cyan	빛의 날 네 개 위의 레이저 격자, 마젠타와 시안
+Brushed gold from rail to foot, with onyx sights	레일에서 다리까지 헤어라인 금, 오닉스 표식
+Raw concrete on a single block, a line of warm light beneath	한 덩어리 위에 얹은 노출 콘크리트, 아래에는 따뜻한 빛의 선
+Brick vaults, oak barrels, racks of bottles and candlelight	벽돌 아치 천장, 오크 통, 병 선반, 촛불
+Plank walls, swing doors, a piano and the desert at dusk	널빤지 벽, 여닫이문, 피아노, 해 질 녘의 사막
+An iron and glass vault full of palms and ferns in daylight	야자와 고사리가 가득한 낮의 철과 유리 온실 천장
+Paper screens, tatami, lanterns and a garden under the full moon	장지문, 다다미, 등롱, 보름달 아래의 정원
+Stone walls, banners, torches, stained glass and suits of armour	돌벽, 깃발, 횃불, 스테인드글라스, 갑옷
+Stern windows on a moonlit sea, charts, lanterns and sea chests	달빛 바다가 보이는 선미 창, 해도, 랜턴, 궤짝
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	사암, 채색 기둥, 상형문자 벽, 불빛에 빛나는 금
+Glass walls on deep blue water, shoals of fish, coral and rippling light	깊고 푸른 물이 보이는 유리벽, 물고기 떼, 산호, 일렁이는 빛
+Walls of ice blocks, furs and the northern lights overhead	얼음 블록 벽, 모피, 하늘에는 오로라
+Hull panels, strips of light and a great window on a planet and the stars	선체 패널, 빛의 띠, 행성과 별이 보이는 큰 창

@@ -2825,3 +2825,55 @@ Copy link	Copia link
 Send feedback	Invia un feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un bug, un'idea, qualcosa che cambieresti: scrivi a {address}, che arriva a chi fa il gioco.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Vieni a giocare a biliardo 3D con me su Snook Legend: fisica reale, online, su telefono e computer. {url}
+Bamboo	Bambù
+Herringbone	Spina di pesce
+Argyle	Rombi argyle
+Honeycomb	Nido d'ape
+Ivy	Edera
+Jungle	Giungla
+Blossom	Fiore di ciliegio
+8-bit	8 bit
+Braided leather	Cuoio intrecciato
+Leopard	Leopardo
+Swell	Onda lunga
+Summit	Vetta
+Burl walnut	Radica di noce
+Temple gate	Porta del tempio
+Rum barrels	Barili di rum
+Old forest	Foresta antica
+Gothic oak	Rovere gotico
+Monolith	Monolite
+Pharaoh's pylons	Piloni del faraone
+Laser grid	Griglia laser
+Starship	Astronave
+Imperial jade	Giada imperiale
+Solid gold	Oro massiccio
+Wine cellar	Cantina
+Old West saloon	Saloon del Vecchio West
+Glasshouse	Serra
+Moon pavilion	Padiglione della luna
+Castle keep	Castello
+Captain's cabin	Cabina del capitano
+Pharaoh's tomb	Tomba del faraone
+Aquarium	Acquario
+Space station	Stazione spaziale
+Black lacquer and vermilion on trestles like a temple gate	Lacca nera e vermiglio su cavalletti, come la porta di un tempio
+Sandstone, lapis and gold on two leaning pylons	Arenaria, lapislazzuli e oro su due piloni inclinati
+Live-edge oak on four tree trunks, bronze and leather nets	Rovere dal bordo naturale su quattro tronchi, bronzo e reti di cuoio
+White hull panels on a floating pedestal ringed with light	Pannelli bianchi di scafo su un piedistallo sospeso cinto di luce
+Dark oak carved in pointed arches, on clustered columns	Rovere scuro intagliato ad archi acuti, su colonne a fascio
+Carved jade and gold on cabriole legs with golden feet	Giada intagliata e oro su gambe cabriole con piedi dorati
+Weathered ship's planks on four rum barrels hooped in iron	Tavole di nave consumate su quattro barili di rum cerchiati di ferro
+A laser grid on four blades of light, magenta and cyan	Una griglia laser su quattro lame di luce, magenta e ciano
+Brushed gold from rail to foot, with onyx sights	Oro spazzolato dalla sponda ai piedi, con segni di onice
+Raw concrete on a single block, a line of warm light beneath	Cemento grezzo su un unico blocco, con una linea di luce calda sotto
+Brick vaults, oak barrels, racks of bottles and candlelight	Volte di mattoni, botti di rovere, scaffali di bottiglie e luce di candele
+Plank walls, swing doors, a piano and the desert at dusk	Pareti di assi, porte a vento, un pianoforte e il deserto al tramonto
+An iron and glass vault full of palms and ferns in daylight	Una volta di ferro e vetro piena di palme e felci alla luce del giorno
+Paper screens, tatami, lanterns and a garden under the full moon	Pannelli di carta, tatami, lanterne e un giardino sotto la luna piena
+Stone walls, banners, torches, stained glass and suits of armour	Mura di pietra, stendardi, torce, vetrate e armature
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Finestre di poppa su un mare al chiaro di luna, carte, lanterne e bauli
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Arenaria, colonne dipinte, pareti di geroglifici e oro alla luce del fuoco
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Pareti di vetro sull'acqua blu profondo, banchi di pesci, corallo e luce increspata
+Walls of ice blocks, furs and the northern lights overhead	Mura di blocchi di ghiaccio, pellicce e l'aurora boreale nel cielo
+Hull panels, strips of light and a great window on a planet and the stars	Pannelli di scafo, strisce di luce e una grande vetrata su un pianeta e le stelle

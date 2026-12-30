@@ -2825,3 +2825,55 @@ Copy link	Sao chép liên kết
 Send feedback	Gửi góp ý
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Một lỗi, một ý tưởng, điều bạn muốn thay đổi: hãy viết tới {address}, thư sẽ đến tận người làm trò chơi.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Chơi bi-a 3D với mình trong Snook Legend nhé: vật lý thật, trực tuyến, trên điện thoại và máy tính. {url}
+Bamboo	Tre
+Herringbone	Xương cá
+Argyle	Ca rô argyle
+Honeycomb	Tổ ong
+Ivy	Thường xuân
+Jungle	Rừng rậm
+Blossom	Hoa anh đào
+8-bit	8-bit
+Braided leather	Da bện
+Leopard	Báo hoa mai
+Swell	Sóng lừng
+Summit	Đỉnh núi
+Burl walnut	Gỗ nu óc chó
+Temple gate	Cổng đền
+Rum barrels	Thùng rượu rum
+Old forest	Rừng già
+Gothic oak	Gỗ sồi Gothic
+Monolith	Khối đá
+Pharaoh's pylons	Tháp môn của pharaoh
+Laser grid	Lưới laser
+Starship	Phi thuyền
+Imperial jade	Ngọc bích hoàng gia
+Solid gold	Vàng ròng
+Wine cellar	Hầm rượu
+Old West saloon	Quán rượu miền Tây
+Glasshouse	Nhà kính
+Moon pavilion	Đình ngắm trăng
+Castle keep	Lâu đài
+Captain's cabin	Buồng thuyền trưởng
+Pharaoh's tomb	Lăng mộ pharaoh
+Aquarium	Thủy cung
+Space station	Trạm vũ trụ
+Black lacquer and vermilion on trestles like a temple gate	Sơn mài đen và đỏ son trên giá đỡ như cổng đền
+Sandstone, lapis and gold on two leaning pylons	Sa thạch, ngọc lưu ly và vàng trên hai tháp môn nghiêng
+Live-edge oak on four tree trunks, bronze and leather nets	Gỗ sồi giữ mép tự nhiên trên bốn thân cây, đồng và lưới da
+White hull panels on a floating pedestal ringed with light	Tấm vỏ tàu trắng trên bệ lơ lửng viền vòng sáng
+Dark oak carved in pointed arches, on clustered columns	Gỗ sồi sẫm chạm vòm nhọn, trên những cột chụm
+Carved jade and gold on cabriole legs with golden feet	Ngọc bích chạm khắc và vàng trên chân cong đế vàng
+Weathered ship's planks on four rum barrels hooped in iron	Ván tàu sờn cũ trên bốn thùng rượu rum đai sắt
+A laser grid on four blades of light, magenta and cyan	Lưới laser trên bốn lưỡi ánh sáng, hồng cánh sen và lục lam
+Brushed gold from rail to foot, with onyx sights	Vàng xước từ băng đến chân, với các mốc bằng mã não
+Raw concrete on a single block, a line of warm light beneath	Bê tông trần trên một khối duy nhất, bên dưới là một vệt sáng ấm
+Brick vaults, oak barrels, racks of bottles and candlelight	Vòm gạch, thùng gỗ sồi, kệ chai và ánh nến
+Plank walls, swing doors, a piano and the desert at dusk	Tường ván, cửa lật, đàn piano và sa mạc lúc chạng vạng
+An iron and glass vault full of palms and ferns in daylight	Mái vòm sắt và kính đầy cọ và dương xỉ trong ánh sáng ban ngày
+Paper screens, tatami, lanterns and a garden under the full moon	Vách giấy, chiếu tatami, đèn lồng và khu vườn dưới trăng tròn
+Stone walls, banners, torches, stained glass and suits of armour	Tường đá, cờ hiệu, đuốc, kính màu và áo giáp
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Cửa sổ đuôi tàu nhìn ra biển dưới trăng, hải đồ, đèn lồng và rương
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Sa thạch, cột sơn vẽ, tường chữ tượng hình và vàng trong ánh lửa
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Tường kính nhìn ra làn nước xanh thẳm, đàn cá, san hô và ánh sáng lung linh
+Walls of ice blocks, furs and the northern lights overhead	Tường bằng khối băng, lông thú và cực quang trên bầu trời
+Hull panels, strips of light and a great window on a planet and the stars	Tấm vỏ tàu, dải đèn và cửa sổ lớn nhìn ra một hành tinh và các vì sao

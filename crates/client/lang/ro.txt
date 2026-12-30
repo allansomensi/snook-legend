@@ -2825,3 +2825,55 @@ Copy link	Copiază linkul
 Send feedback	Trimite feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	O eroare, o idee, ceva ce ai schimba: scrie la {address}, ajunge la cel care face jocul.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Hai să jucăm biliard 3D în Snook Legend: fizică reală, online, pe telefon și calculator. {url}
+Bamboo	Bambus
+Herringbone	Spic de grâu
+Argyle	Romburi argyle
+Honeycomb	Fagure
+Ivy	Iederă
+Jungle	Junglă
+Blossom	Floare de cireș
+8-bit	8 biți
+Braided leather	Piele împletită
+Leopard	Leopard
+Swell	Hulă
+Summit	Culme
+Burl walnut	Rădăcină de nuc
+Temple gate	Poarta templului
+Rum barrels	Butoaie de rom
+Old forest	Pădure bătrână
+Gothic oak	Stejar gotic
+Monolith	Monolit
+Pharaoh's pylons	Pilonii faraonului
+Laser grid	Grilă laser
+Starship	Navă stelară
+Imperial jade	Jad imperial
+Solid gold	Aur masiv
+Wine cellar	Cramă
+Old West saloon	Saloon din Vestul Sălbatic
+Glasshouse	Seră
+Moon pavilion	Pavilionul lunii
+Castle keep	Castel
+Captain's cabin	Cabina căpitanului
+Pharaoh's tomb	Mormântul faraonului
+Aquarium	Acvariu
+Space station	Stație spațială
+Black lacquer and vermilion on trestles like a temple gate	Lac negru și roșu-cinabru pe capre, ca poarta unui templu
+Sandstone, lapis and gold on two leaning pylons	Gresie, lapislazuli și aur pe doi piloni înclinați
+Live-edge oak on four tree trunks, bronze and leather nets	Stejar cu margine naturală pe patru trunchiuri, bronz și plase de piele
+White hull panels on a floating pedestal ringed with light	Panouri albe de cocă pe un piedestal plutitor încins cu lumină
+Dark oak carved in pointed arches, on clustered columns	Stejar închis sculptat în arce frânte, pe coloane în mănunchi
+Carved jade and gold on cabriole legs with golden feet	Jad sculptat și aur pe picioare cabriole cu tălpi aurii
+Weathered ship's planks on four rum barrels hooped in iron	Scânduri de corabie roase de vreme pe patru butoaie de rom cu cercuri de fier
+A laser grid on four blades of light, magenta and cyan	O grilă laser pe patru lame de lumină, magenta și cyan
+Brushed gold from rail to foot, with onyx sights	Aur periat de la mantă până la picioare, cu repere de onix
+Raw concrete on a single block, a line of warm light beneath	Beton brut pe un singur bloc, cu o linie de lumină caldă dedesubt
+Brick vaults, oak barrels, racks of bottles and candlelight	Bolți de cărămidă, butoaie de stejar, rafturi de sticle și lumină de lumânări
+Plank walls, swing doors, a piano and the desert at dusk	Pereți de scânduri, uși batante, un pian și deșertul la asfințit
+An iron and glass vault full of palms and ferns in daylight	O boltă de fier și sticlă plină de palmieri și ferigi în lumina zilei
+Paper screens, tatami, lanterns and a garden under the full moon	Panouri de hârtie, tatami, felinare și o grădină sub luna plină
+Stone walls, banners, torches, stained glass and suits of armour	Ziduri de piatră, steaguri, torțe, vitralii și armuri
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Ferestre de pupa spre marea sub clar de lună, hărți, felinare și cufere
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Gresie, coloane pictate, pereți de hieroglife și aur în lumina focului
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Pereți de sticlă spre apa albastră adâncă, bancuri de pești, corali și lumină unduitoare
+Walls of ice blocks, furs and the northern lights overhead	Ziduri din blocuri de gheață, blănuri și aurora boreală pe cer
+Hull panels, strips of light and a great window on a planet and the stars	Panouri de cocă, benzi de lumină și o fereastră mare spre o planetă și stele

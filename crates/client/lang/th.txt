@@ -2825,3 +2825,55 @@ Copy link	คัดลอกลิงก์
 Send feedback	ส่งความคิดเห็น
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	ข้อผิดพลาด ไอเดีย หรือสิ่งที่อยากให้เปลี่ยน: เขียนถึง {address} ซึ่งส่งตรงถึงคนที่ทำเกมนี้
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	มาเล่นพูล 3D กับฉันใน Snook Legend: ฟิสิกส์สมจริง ออนไลน์ บนมือถือและคอมพิวเตอร์ {url}
+Bamboo	ไผ่
+Herringbone	ลายก้างปลา
+Argyle	ลายข้าวหลามตัดอาร์ไกล์
+Honeycomb	รังผึ้ง
+Ivy	ไม้เลื้อยไอวี่
+Jungle	ป่าดงดิบ
+Blossom	ดอกซากุระ
+8-bit	8 บิต
+Braided leather	หนังถัก
+Leopard	เสือดาว
+Swell	คลื่นทะเล
+Summit	ยอดเขา
+Burl walnut	ไม้วอลนัตลายตา
+Temple gate	ประตูวิหาร
+Rum barrels	ถังเหล้ารัม
+Old forest	ป่าเก่าแก่
+Gothic oak	ไม้โอ๊กโกธิค
+Monolith	แท่งหินเดี่ยว
+Pharaoh's pylons	เสาประตูของฟาโรห์
+Laser grid	ตารางเลเซอร์
+Starship	ยานอวกาศ
+Imperial jade	หยกจักรพรรดิ
+Solid gold	ทองคำแท้
+Wine cellar	ห้องเก็บไวน์
+Old West saloon	ซาลูนตะวันตก
+Glasshouse	เรือนกระจก
+Moon pavilion	ศาลาชมจันทร์
+Castle keep	ปราสาท
+Captain's cabin	ห้องกัปตันเรือ
+Pharaoh's tomb	สุสานฟาโรห์
+Aquarium	พิพิธภัณฑ์สัตว์น้ำ
+Space station	สถานีอวกาศ
+Black lacquer and vermilion on trestles like a temple gate	แล็กเกอร์ดำและสีแดงชาดบนขาตั้งเหมือนประตูวิหาร
+Sandstone, lapis and gold on two leaning pylons	หินทราย ลาพิสลาซูลี และทองบนเสาเอียงสองต้น
+Live-edge oak on four tree trunks, bronze and leather nets	ไม้โอ๊กขอบธรรมชาติบนลำต้นไม้สี่ต้น ทองสัมฤทธิ์และตาข่ายหนัง
+White hull panels on a floating pedestal ringed with light	แผ่นลำตัวยานสีขาวบนแท่นลอยล้อมด้วยวงแสง
+Dark oak carved in pointed arches, on clustered columns	ไม้โอ๊กสีเข้มแกะเป็นซุ้มโค้งแหลม บนเสากลุ่ม
+Carved jade and gold on cabriole legs with golden feet	หยกแกะสลักและทองบนขาโค้งปลายเท้าทอง
+Weathered ship's planks on four rum barrels hooped in iron	ไม้กระดานเรือเก่าบนถังเหล้ารัมสี่ใบรัดห่วงเหล็ก
+A laser grid on four blades of light, magenta and cyan	ตารางเลเซอร์บนใบมีดแสงสี่ใบ สีม่วงแดงและฟ้าอมเขียว
+Brushed gold from rail to foot, with onyx sights	ทองขัดลายเส้นจากขอบโต๊ะถึงขา พร้อมหมุดโอนิกซ์
+Raw concrete on a single block, a line of warm light beneath	คอนกรีตเปลือยบนแท่งเดียว มีเส้นแสงอุ่นอยู่ด้านล่าง
+Brick vaults, oak barrels, racks of bottles and candlelight	เพดานโค้งอิฐ ถังไม้โอ๊ก ชั้นวางขวด และแสงเทียน
+Plank walls, swing doors, a piano and the desert at dusk	ผนังไม้กระดาน ประตูบานสวิง เปียโน และทะเลทรายยามพลบค่ำ
+An iron and glass vault full of palms and ferns in daylight	หลังคาโค้งเหล็กและกระจก เต็มไปด้วยปาล์มและเฟิร์นในแสงกลางวัน
+Paper screens, tatami, lanterns and a garden under the full moon	ฉากกระดาษ เสื่อทาทามิ โคมไฟ และสวนใต้แสงจันทร์เต็มดวง
+Stone walls, banners, torches, stained glass and suits of armour	กำแพงหิน ธงทิว คบเพลิง กระจกสี และชุดเกราะ
+Stern windows on a moonlit sea, charts, lanterns and sea chests	หน้าต่างท้ายเรือมองทะเลใต้แสงจันทร์ แผนที่ โคมไฟ และหีบ
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	หินทราย เสาทาสี ผนังอักษรภาพ และทองในแสงไฟ
+Glass walls on deep blue water, shoals of fish, coral and rippling light	ผนังกระจกมองน้ำสีน้ำเงินเข้ม ฝูงปลา ปะการัง และแสงระยิบระยับ
+Walls of ice blocks, furs and the northern lights overhead	ผนังก้อนน้ำแข็ง ขนสัตว์ และแสงเหนือบนท้องฟ้า
+Hull panels, strips of light and a great window on a planet and the stars	แผ่นลำตัวยาน แถบไฟ และหน้าต่างบานใหญ่มองดาวเคราะห์และดวงดาว

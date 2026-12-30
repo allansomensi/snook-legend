@@ -64,16 +64,55 @@ struct TvState {
     time: f32,
     /// Shots shown so far (picks the angle of the next one).
     shots: u32,
+    /// Where the shot was aimed (the yaw as it was struck).
+    yaw: f32,
     /// The establishing shot of this turn is over.
     close: bool,
     /// The previous frame's angle (a change is a cut).
     angle: u8,
-    /// Seconds since the last cut (an angle is held a while).
-    held: f32,
-    /// The pocket a ball is heading for, watched from behind it: its
-    /// centre (world), the ball, and how long since that ball went down.
-    pocket: Option<(Vec3, snook_legend_core::BallId, f32)>,
+    /// When this shot's cue ball reached something (seconds into it).
+    hit: Option<f32>,
+    /// This shot's cut: to the pocket a ball was heading for. One a shot.
+    pocket: Option<PocketView>,
 }
+
+/// A ball watched into its pocket, from behind it.
+#[derive(Debug, Clone, Copy)]
+struct PocketView {
+    /// The pocket's centre (world).
+    hole: Vec3,
+    ball: snook_legend_core::BallId,
+    /// From the ball to the pocket as the camera went there: where the
+    /// camera stands doesn't swing with the ball's last steps.
+    back: Vec3,
+    /// How long since the ball went down (or stopped short).
+    over: Option<f32>,
+}
+
+/// What the broadcast shows this frame.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum TvShot {
+    /// The view it had, still (the stroke is seen whole, from where the
+    /// shooter was watched).
+    Hold,
+    /// The camera moves to `eye` looking at `look`, at `rate` a second; a
+    /// change of `angle` is a cut.
+    To { eye: Vec3, look: Vec3, fov: f32, rate: f32, angle: u8 },
+}
+
+/// The angles (see [`TvShot::To`]).
+const ANGLE_TABLE: u8 = 1;
+const ANGLE_SHOULDER: u8 = 2;
+const ANGLE_POCKET: u8 = 6;
+
+/// The cue ball is watched at least this long before the camera moves, and
+/// this long at most when it reaches nothing (seconds).
+const STROKE_MIN: f32 = 0.35;
+const STROKE_MAX: f32 = 1.6;
+/// A cut to a pocket needs the ball this far from it, in seconds: time to
+/// see it come, not so long that the rest of the shot is missed.
+const POCKET_SOON: f64 = 0.55;
+const POCKET_LATE: f64 = 1.9;
 
 pub const DEFAULT_PITCH: f32 = 0.42;
 pub const DEFAULT_DISTANCE: f32 = 1.75;
@@ -263,110 +302,70 @@ impl CameraRig {
         e
     }
 
-    /// The broadcast's view of `m`: (eye, target, field of view, angle),
-    /// directed as on television. A turn opens on the whole table, the
-    /// camera craning slowly down; then over the shooter's shoulder,
-    /// pushing in while they aim. When the balls roll: a ball on its way
-    /// to a pocket is watched from behind that pocket, low on the cloth,
-    /// until it drops (and a moment after); otherwise the play is followed
-    /// from above, from a high corner tracking along the rail, or from
-    /// high behind the shot, in turn. An angle is held a while (no cut
-    /// flickers), and the camera drifts a little, as if held.
-    fn tv_view(&mut self, dt: f32, m: &Match) -> (Vec3, Vec3, f32, u8) {
+    /// The broadcast's view of `m`, directed as on television. A turn opens
+    /// on the whole table, the camera craning slowly down; then over the
+    /// shooter's shoulder, pushing in while they aim. The stroke is seen
+    /// whole from there: the camera stays until the cue ball reaches a ball
+    /// (or a cushion), then rises behind the shot and follows the play in
+    /// one movement. One cut a shot at the most: to a pocket a ball is
+    /// surely heading for, in time to see it come and drop; from there the
+    /// camera lifts to what is still rolling.
+    fn tv_view(&mut self, dt: f32, m: &Match) -> TvShot {
         use snook_legend_core::BallId;
         let center = vec3(0.0, TABLE_HEIGHT, 0.0);
-        let rolling = matches!(m.phase, Phase::Simulating(_) | Phase::Pause(_));
+        let rolling = balls_roll(m);
         let st = &mut self.tv_state;
         if rolling != st.rolling {
             st.rolling = rolling;
             st.time = 0.0;
             st.close = false;
+            st.hit = None;
             st.pocket = None;
             if rolling {
                 st.shots += 1;
+                st.yaw = -(m.aim.yaw as f32);
             }
         }
         st.time += dt;
-        st.held += dt;
         let t = st.time;
         // A camera held by hand: a slow, small drift.
         let drift =
             vec3((t * 0.7).sin() * 0.018, (t * 0.9).sin() * 0.008, (t * 0.55).cos() * 0.018);
-        let ease = |x: f32| {
-            let x = x.clamp(0.0, 1.0);
-            x * x * (3.0 - 2.0 * x)
-        };
         let cue = to_world(m.game.ball(BallId::CUE).position);
-        let yaw = -(m.aim.yaw as f32);
+        let yaw = if rolling { st.yaw } else { -(m.aim.yaw as f32) };
         let forward = vec3(yaw.cos(), 0.0, yaw.sin());
         let side = if m.game.current_player() == 0 { 1.0 } else { -1.0 };
         if !rolling {
             // While the shooter studies the table: the whole table, the
             // camera craning down.
             if !st.close && t < 2.6 {
-                let k = ease(t / 2.6);
+                let k = smooth(t / 2.6);
                 let high = vec3(-0.45 * side, 1.6, 2.15 * side);
                 let low = vec3(-0.3 * side, 1.15, 1.75 * side);
                 let eye = center + high.lerp(low, k) + drift;
-                return (eye, center + vec3(0.0, -0.05, 0.0), 44f32.to_radians(), 1);
+                let look = center + vec3(0.0, -0.05, 0.0);
+                let fov = 44f32.to_radians();
+                return TvShot::To { eye, look, fov, rate: 3.0, angle: ANGLE_TABLE };
             }
             st.close = true;
             // Over the shoulder, pushing in slowly.
-            let k = ease((t - 2.6) / 5.0);
+            let k = smooth((t - 2.6) / 5.0);
             let (pitch, dist) = (0.36 - 0.06 * k, 1.45 - 0.35 * k);
             let eye = cue - forward * dist * pitch.cos() + Vec3::Y * dist * pitch.sin() + drift;
-            let look = cue + forward * 0.55;
-            return (Self::constrain(eye), look, 46f32.to_radians(), 2);
+            return TvShot::To {
+                eye: Self::constrain(eye),
+                look: cue + forward * 0.55,
+                fov: 46f32.to_radians(),
+                rate: 3.0,
+                angle: ANGLE_SHOULDER,
+            };
         }
         let balls = m.balls();
-        // A ball heading for a pocket: watched from behind the pocket.
-        if st.pocket.is_none() && st.held > 0.6 {
-            let table = m.game.table();
-            let mut best: Option<(f64, Vec3, BallId)> = None;
-            for b in balls.iter().filter(|b| b.in_play() && b.id != BallId::CUE) {
-                let v = b.velocity.truncate();
-                let speed = v.length();
-                if speed < 0.25 {
-                    continue;
-                }
-                let dir = v / speed;
-                for p in &table.pockets {
-                    let rel = p.hole_center - b.position.truncate();
-                    let along = rel.dot(dir);
-                    let off = (rel - dir * along).length();
-                    // On its way, close enough to be sure, far enough to see.
-                    if along > 0.15 && along < 1.5 && off < 0.05 {
-                        let when = along / speed;
-                        if best.is_none_or(|(w, ..)| when < w) {
-                            best = Some((when, crate::coords::surface(p.hole_center, 0.0), b.id));
-                        }
-                    }
-                }
-            }
-            if let Some((_, hole, id)) = best {
-                st.pocket = Some((hole, id, -1.0));
-            }
+        if st.hit.is_none() && (reached_something(balls, forward) || t > STROKE_MAX) {
+            st.hit = Some(t);
         }
-        if let Some((hole, id, down)) = st.pocket.as_mut() {
-            let ball = balls.iter().find(|b| b.id == *id);
-            let gone = ball.is_none_or(|b| !b.in_play());
-            if gone && *down < 0.0 {
-                *down = 0.0;
-            }
-            if *down >= 0.0 {
-                *down += dt;
-            }
-            let at = ball.filter(|b| b.in_play()).map(|b| to_world(b.position)).unwrap_or(*hole);
-            // Behind the pocket, low, looking back along the ball's way.
-            let back = (*hole - at).with_y(0.0).normalize_or(Vec3::X);
-            let eye = *hole + back * 0.55 + Vec3::Y * 0.34;
-            let look = at.lerp(*hole, 0.45) + Vec3::Y * 0.01;
-            let still = ball.is_some_and(|b| b.in_play() && b.velocity.length() < 0.05);
-            if *down < 0.9 && !still {
-                return (eye, look, 40f32.to_radians(), 6);
-            }
-            st.pocket = None;
-        }
+        let Some(hit) = st.hit.filter(|_| t >= STROKE_MIN) else { return TvShot::Hold };
+        let since = t - hit.max(STROKE_MIN);
         // The balls in motion: where the action is.
         let moving: Vec<Vec3> = balls
             .iter()
@@ -379,26 +378,51 @@ impl CameraRig {
             moving.iter().fold(Vec3::ZERO, |a, p| a + *p) / moving.len() as f32
         };
         let look = center.lerp(vec3(action.x, TABLE_HEIGHT, action.z), 0.45);
-        match st.shots % 3 {
-            // From above, under the ceiling (the same framing as 40° from
-            // 2.9 m over the cloth).
-            0 => {
-                let height = TOP_MAX_EYE_Y - TABLE_HEIGHT;
-                let fov = 2.0 * (2.9 * 20f32.to_radians().tan() / height).atan();
-                (center + Vec3::Y * height, center, fov, 3)
+        if st.pocket.is_none() && since > 0.25 {
+            st.pocket = pocket_ahead(m, balls);
+        }
+        if let Some(p) = st.pocket.as_mut() {
+            let ball = balls.iter().find(|b| b.id == p.ball).filter(|b| b.in_play());
+            if p.over.is_none() && ball.is_none_or(|b| b.velocity.length() < 0.05) {
+                p.over = Some(0.0);
             }
-            // From a high corner, tracking along the rail after the play.
-            1 => {
-                let x = (2.1 * side + action.x * 0.35).clamp(-2.4, 2.4);
-                let corner = vec3(x, TABLE_HEIGHT + 1.3, -1.4 * side) + drift;
-                (corner, look, 44f32.to_radians(), 4)
+            if let Some(over) = p.over.as_mut() {
+                *over += dt;
             }
-            _ => {
-                let (pitch, dist) = (0.78f32, 2.5f32);
-                let eye =
-                    look - forward * dist * pitch.cos() + Vec3::Y * dist * pitch.sin() + drift;
-                (Self::constrain(eye), look, 48f32.to_radians(), 5)
+            // Behind the pocket, low, looking back along the ball's way,
+            // until it is down and a moment after.
+            if p.over.is_none_or(|over| over < 0.7) {
+                let at = ball.map_or(p.hole, |b| to_world(b.position));
+                return TvShot::To {
+                    eye: p.hole + p.back * 0.55 + Vec3::Y * 0.34,
+                    look: at.lerp(p.hole, 0.45) + Vec3::Y * 0.01,
+                    fov: 40f32.to_radians(),
+                    rate: 3.0,
+                    angle: ANGLE_POCKET,
+                };
             }
+            // Then up from there, to the rest of the shot (no other cut).
+            return TvShot::To {
+                eye: p.hole + p.back * 1.0 + Vec3::Y * 1.1 + drift,
+                look,
+                fov: 46f32.to_radians(),
+                rate: 1.6 * smooth((p.over.unwrap_or(0.7) - 0.7) / 0.6),
+                angle: ANGLE_POCKET,
+            };
+        }
+        // Up behind the shot, a little to one side or the other in turn,
+        // starting gently.
+        let turn = if st.shots.is_multiple_of(2) { 0.32 } else { -0.32 };
+        let (sin, cos) = (yaw + turn).sin_cos();
+        let (pitch, dist) = (0.66f32, 2.35f32);
+        let eye =
+            look - vec3(cos, 0.0, sin) * dist * pitch.cos() + Vec3::Y * dist * pitch.sin() + drift;
+        TvShot::To {
+            eye: Self::constrain(eye),
+            look,
+            fov: 48f32.to_radians(),
+            rate: 2.0 * smooth(since / 0.8),
+            angle: st.angle,
         }
     }
 
@@ -422,30 +446,45 @@ impl CameraRig {
         }
         // The broadcast: watching a game, or the player's own while the
         // balls roll.
-        let rolling = m.is_some_and(|m| matches!(m.phase, Phase::Simulating(_) | Phase::Pause(_)));
-        if (self.tv || (self.tv_rolling && rolling))
+        let rolling = m.is_some_and(balls_roll);
+        let directed = if (self.tv || (self.tv_rolling && rolling))
             && !self.top_only
             && !self.tv_paused
             && let Some(m) = m
         {
-            let (eye, target, fov, angle) = self.tv_view(dt, m);
-            let cut = angle != self.tv_state.angle || !self.initialised;
-            if cut {
-                self.tv_state.held = 0.0;
+            let started = rolling && !self.tv_state.rolling;
+            let shot = self.tv_view(dt, m);
+            let own = !self.tv;
+            if started && own && self.initialised {
+                // The lens the player aimed through, as the broadcast
+                // counts it (for the width of a window taller than wide):
+                // the picture stays as it is when the balls start.
+                self.fovy = 2.0 * ((self.fovy / 2.0).tan() * lens_width()).atan();
             }
-            self.tv_state.angle = angle;
-            if cut {
-                // A cut: straight to the new angle, as on television.
-                self.eye = eye;
-                self.target = target;
-                self.fovy = fov;
-                self.initialised = true;
-            } else {
-                // Within one angle the camera glides after the play.
-                let k = 1.0 - (-dt * 3.0).exp();
-                self.eye = self.eye.lerp(eye, k);
-                self.target = self.target.lerp(target, k);
-                self.fovy += (fov - self.fovy) * k;
+            // A player who aims from above has the whole table in sight:
+            // they stay there, but for a ball watched into its pocket.
+            let above = own && self.mode == CameraMode::Top && self.tv_state.pocket.is_none();
+            (!above).then_some(shot)
+        } else {
+            None
+        };
+        if let Some(shot) = directed {
+            match shot {
+                TvShot::Hold if self.initialised => {}
+                TvShot::Hold => {
+                    self.initialised = false;
+                }
+                TvShot::To { eye, look, fov, rate, angle } => {
+                    let cut = angle != self.tv_state.angle || !self.initialised;
+                    self.tv_state.angle = angle;
+                    // A cut: straight to the new angle, as on television.
+                    // Within one angle the camera glides after the play.
+                    let k = if cut { 1.0 } else { 1.0 - (-dt * rate).exp() };
+                    self.eye = self.eye.lerp(eye, k);
+                    self.target = self.target.lerp(look, k);
+                    self.fovy += (fov - self.fovy) * k;
+                    self.initialised = true;
+                }
             }
             self.up = Vec3::Y;
             let dir = (self.target - self.eye).normalize_or(Vec3::NEG_Z);
@@ -453,21 +492,19 @@ impl CameraRig {
             // much of the table as a square one: the angles are framed
             // for their width; from straight above, the table stands up
             // the window, its long side along the long side.
-            let aspect = screen_width().max(1.0) / screen_height().max(1.0);
+            let aspect = aspect();
             let up = match (dir.cross(Vec3::Y).length() < 1e-3, aspect < 1.0) {
                 (true, true) => Vec3::X,
                 (true, false) => Vec3::NEG_Z,
                 _ => Vec3::Y,
             };
-            let fovy = if aspect < 1.0 {
-                2.0 * ((self.fovy / 2.0).tan() / aspect).atan()
-            } else {
-                self.fovy
-            };
+            let fovy = 2.0 * ((self.fovy / 2.0).tan() / lens_width()).atan();
             return SceneCamera { eye: self.eye, target: self.target, up, fovy };
         }
-        // Back from the broadcast: the next one starts with a wide shot.
+        // Back from the broadcast: the next one starts with a wide shot, and
+        // the player's next stroke as a new one.
         self.tv_state.angle = 0;
+        self.tv_state.rolling &= rolling;
         let center = vec3(0.0, TABLE_HEIGHT, 0.0);
         let mut rate = 7.0;
         let mut top_fov = TOP_FOV;
@@ -629,6 +666,85 @@ impl CameraRig {
     }
 }
 
+/// Eased at both ends, from 0 to 1.
+fn smooth(x: f32) -> f32 {
+    let x = x.clamp(0.0, 1.0);
+    x * x * (3.0 - 2.0 * x)
+}
+
+/// A shot is being played: the balls roll, or its result is read.
+fn balls_roll(m: &Match) -> bool {
+    matches!(m.phase, Phase::Simulating(_) | Phase::Settling(_) | Phase::Pause(_))
+}
+
+/// How much of its height the lens is framed for, by the window's width: a
+/// window taller than wide sees across as much as a square one.
+fn lens_width() -> f32 {
+    aspect().min(1.0)
+}
+
+/// The window's width over its height (a test has no window).
+fn aspect() -> f32 {
+    if cfg!(test) {
+        return 16.0 / 9.0;
+    }
+    screen_width().max(1.0) / screen_height().max(1.0)
+}
+
+/// The cue ball, struck along `forward`, reached a ball or a cushion:
+/// another ball moves, or the cue ball goes another way (a side spin's
+/// swerve isn't one) or stopped.
+fn reached_something(balls: &[snook_legend_core::Ball], forward: Vec3) -> bool {
+    balls.iter().any(|b| {
+        let v = b.velocity;
+        if b.id != snook_legend_core::BallId::CUE {
+            return b.in_play() && v.length() > 0.02;
+        }
+        let flat = crate::coords::dir_to_world(v).with_y(0.0);
+        !b.in_play() || flat.length() < 0.02 || flat.normalize().dot(forward) < 0.8
+    })
+}
+
+/// A ball surely on its way to a pocket, in time to be watched there: the
+/// first to arrive.
+fn pocket_ahead(m: &Match, balls: &[snook_legend_core::Ball]) -> Option<PocketView> {
+    let table = m.game.table();
+    let mut best: Option<(f64, PocketView)> = None;
+    for b in balls.iter().filter(|b| b.in_play() && b.id != snook_legend_core::BallId::CUE) {
+        let v = b.velocity.truncate();
+        let speed = v.length();
+        if speed < 0.25 {
+            continue;
+        }
+        let (dir, at) = (v / speed, b.position.truncate());
+        for p in &table.pockets {
+            let rel = p.hole_center - at;
+            let along = rel.dot(dir);
+            let off = (rel - dir * along).length();
+            let when = along / speed;
+            if !(POCKET_SOON..POCKET_LATE).contains(&when) || off > 0.05 {
+                continue;
+            }
+            // Nothing in its way.
+            let blocked = balls.iter().any(|o| {
+                let r = o.position.truncate() - at;
+                let a = r.dot(dir);
+                o.id != b.id
+                    && o.in_play()
+                    && a > 0.0
+                    && a < along
+                    && (r - dir * a).length() < 2.0 * table.spec.ball_radius
+            });
+            if !blocked && best.is_none_or(|(w, _)| when < w) {
+                let hole = crate::coords::surface(p.hole_center, 0.0);
+                let back = (hole - to_world(b.position)).with_y(0.0).normalize_or(Vec3::X);
+                best = Some((when, PocketView { hole, ball: b.id, back, over: None }));
+            }
+        }
+    }
+    best.map(|(_, p)| p)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -659,6 +775,69 @@ mod tests {
         assert_eq!(rig.mode, CameraMode::Aim);
         assert!(rig.distance <= zoomed && rig.distance >= 0.55, "{}", rig.distance);
         assert_eq!(rig.focus, focus);
+    }
+
+    fn ball(id: u8, x: f64, v: (f64, f64)) -> snook_legend_core::Ball {
+        let id = snook_legend_core::BallId(id);
+        let mut b = snook_legend_core::Ball::at_rest(id, ::glam::DVec2::new(x, 0.0), 0.028);
+        b.velocity = ::glam::DVec3::new(v.0, v.1, 0.0);
+        b
+    }
+
+    #[test]
+    fn the_stroke_lasts_until_the_cue_ball_reaches_something() {
+        let along = Vec3::X;
+        assert!(!reached_something(&[ball(0, 0.0, (2.0, 0.1)), ball(1, 0.5, (0.0, 0.0))], along));
+        assert!(reached_something(&[ball(0, 0.4, (1.0, 0.0)), ball(1, 0.5, (1.0, 0.0))], along));
+        assert!(reached_something(&[ball(0, 1.0, (-1.5, 0.0))], along), "off a cushion");
+    }
+
+    /// Through whole shots, frame by frame: the view doesn't change as the
+    /// ball is struck, and never cuts but once, to a pocket.
+    #[test]
+    fn a_shot_is_seen_whole_with_one_cut_at_most() {
+        let mut pockets = 0;
+        for seed in 1..=12u64 {
+            let own = seed % 2 == 0;
+            let mut m = Match::new(
+                &crate::MatchSettings::from_config(
+                    crate::MatchMode::HotSeat,
+                    &crate::config::Config::default(),
+                ),
+                seed,
+            );
+            let mut rig = CameraRig::default();
+            rig.tv = !own;
+            rig.tv_rolling = own;
+            rig.mode = CameraMode::Aim;
+            let dt = 1.0 / 60.0;
+            for _ in 0..300 {
+                rig.update(dt, Some(&m), 0.0);
+            }
+            m.aim.power = 0.35 + 0.05 * seed as f32;
+            assert!(m.shoot());
+            let mut before = (rig.eye, rig.target);
+            let mut jumps = Vec::new();
+            let mut frame = 0;
+            while balls_roll(&m) && frame < 3000 {
+                let cam = rig.update(dt, Some(&m), 0.0);
+                let struck = rig.tv_state.hit.is_none();
+                let moved = (cam.eye - before.0).length();
+                if struck {
+                    assert!(moved < 1e-4, "still while the cue ball is on its way");
+                }
+                if moved > 0.12 {
+                    jumps.push((frame, rig.tv_state.pocket.is_some()));
+                }
+                before = (cam.eye, cam.target);
+                m.update(dt);
+                frame += 1;
+            }
+            assert!(frame > 60, "{frame}");
+            assert!(jumps.len() <= 1 && jumps.iter().all(|(_, pocket)| *pocket), "{jumps:?}");
+            pockets += jumps.len();
+        }
+        assert!(pockets > 0, "a ball watched into its pocket now and then");
     }
 
     #[test]

@@ -19,7 +19,10 @@ use crate::scene::LAMP_Y;
 use crate::textures;
 
 /// The two textures of each hall made side by side (they take a while).
-fn both<A: Send, B: Send>(a: impl FnOnce() -> A + Send, b: impl FnOnce() -> B + Send) -> (A, B) {
+pub(crate) fn both<A: Send, B: Send>(
+    a: impl FnOnce() -> A + Send,
+    b: impl FnOnce() -> B + Send,
+) -> (A, B) {
     std::thread::scope(|s| {
         let a = s.spawn(a);
         let b = s.spawn(b);
@@ -29,7 +32,7 @@ fn both<A: Send, B: Send>(a: impl FnOnce() -> A + Send, b: impl FnOnce() -> B + 
 
 /// A box lying along a wall: `along` metres along it, `y` up, `out` from
 /// it into the room, of size (along, up, out).
-fn wall_box(
+pub(crate) fn wall_box(
     mb: &mut MeshBuilder,
     w: &Wall,
     along: f32,
@@ -46,7 +49,7 @@ fn wall_box(
 /// A wall between heights `y0` and `y1` with rectangular openings: `holes`
 /// are (from, to, bottom, top) along the wall, in order.
 #[allow(clippy::too_many_arguments)]
-fn wall_with_holes(
+pub(crate) fn wall_with_holes(
     mb: &mut MeshBuilder,
     w: &Wall,
     holes: &[(f32, f32, f32, f32)],
@@ -78,7 +81,7 @@ fn wall_with_holes(
 /// wall is `depth` thick) and the bars of the glazing, `cols` × `rows`
 /// panes.
 #[allow(clippy::too_many_arguments)]
-fn window_frame(
+pub(crate) fn window_frame(
     mb: &mut MeshBuilder,
     w: &Wall,
     (a, b, lo, hi): (f32, f32, f32, f32),
@@ -106,7 +109,13 @@ fn window_frame(
 }
 
 /// A fire in a firebox facing `out`: logs on a grate, flames and embers.
-fn fire(dark: &mut MeshBuilder, flames: &mut MeshBuilder, at: Vec3, out: Vec3, width: f32) {
+pub(crate) fn fire(
+    dark: &mut MeshBuilder,
+    flames: &mut MeshBuilder,
+    at: Vec3,
+    out: Vec3,
+    width: f32,
+) {
     let side = Vec3::Y.cross(out).normalize_or_zero();
     for (d, h, s) in [(0.0f32, 0.08f32, -0.35f32), (0.08, 0.08, 0.3), (0.03, 0.15, 0.0)] {
         let c = at + out * d + Vec3::Y * h + side * s * width * 0.2;
@@ -150,7 +159,7 @@ fn fire(dark: &mut MeshBuilder, flames: &mut MeshBuilder, at: Vec3, out: Vec3, w
 /// Three shades over the table on a bar: the shape of each (a lathe
 /// profile from its rim up), their colour and the inner glow.
 #[allow(clippy::too_many_arguments)]
-fn shades_on_bar(
+pub(crate) fn shades_on_bar(
     kit: &mut Kit,
     quality: Quality,
     reach: f32,
@@ -555,7 +564,7 @@ pub fn lodge_lamp(kit: &mut Kit, quality: Quality, reach: f32) {
 // --- The neon arcade -----------------------------------------------------------
 
 /// A neon tube between points (it shines by itself).
-fn neon(mb: &mut MeshBuilder, path: &[Vec3], color: Color) {
+pub(crate) fn neon(mb: &mut MeshBuilder, path: &[Vec3], color: Color) {
     for w in path.windows(2) {
         tube(mb, w[0], w[1], 0.011, 6, color);
     }
@@ -951,7 +960,7 @@ pub fn arcade_lamp(kit: &mut Kit, reach: f32) {
 // --- The art deco lounge -------------------------------------------------------
 
 /// A sunburst mirror: a round glass and gilt rays, on a wall facing `n`.
-fn sunburst(gold: &mut MeshBuilder, mirror: &mut MeshBuilder, c: Vec3, n: Vec3, r: f32) {
+pub(crate) fn sunburst(gold: &mut MeshBuilder, mirror: &mut MeshBuilder, c: Vec3, n: Vec3, r: f32) {
     disc_facing(mirror, c + n * 0.03, n, r * 0.45, 32, rgb(150, 160, 170));
     let side = Vec3::Y.cross(n).normalize_or_zero();
     hoop_facing(gold, c + n * 0.03, n, r * 0.47, 0.012);
@@ -971,7 +980,7 @@ fn sunburst(gold: &mut MeshBuilder, mirror: &mut MeshBuilder, c: Vec3, n: Vec3, 
 }
 
 /// A ring of tube in the plane facing `n`.
-fn hoop_facing(mb: &mut MeshBuilder, c: Vec3, n: Vec3, radius: f32, r: f32) {
+pub(crate) fn hoop_facing(mb: &mut MeshBuilder, c: Vec3, n: Vec3, radius: f32, r: f32) {
     let side = Vec3::Y.cross(n).normalize_or_zero();
     let up = n.cross(side);
     for k in 0..32 {

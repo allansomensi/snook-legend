@@ -467,10 +467,39 @@ pub enum HallStyle {
     /// dark stands, banners and the scoreboard, TV lighting. Official
     /// tournaments' finals are played in it.
     Arena,
+    /// A wine cellar: brick vaults, oak barrels, racks of bottles, candles.
+    Cellar,
+    /// An Old West saloon: plank walls, swing doors, a piano, a wagon-wheel
+    /// chandelier, the desert at dusk outside.
+    Saloon,
+    /// A Victorian glasshouse: an iron and glass vault, palms and ferns,
+    /// daylight, a tiled floor.
+    Greenhouse,
+    /// A pavilion in a moonlit garden: paper screens, tatami, paper lanterns, a
+    /// bonsai, a full moon outside.
+    Pavilion,
+    /// The great hall of a castle: stone walls, banners, torches, stained
+    /// glass, suits of armour.
+    Castle,
+    /// The captain's cabin of a sailing ship: stern windows on a moonlit sea,
+    /// charts, lanterns, chests.
+    Cabin,
+    /// A pharaoh's tomb: sandstone, painted columns, walls of hieroglyphs,
+    /// braziers, gold.
+    Tomb,
+    /// An aquarium: glass walls on deep blue water, shoals of fish, coral,
+    /// rippling light.
+    Aquarium,
+    /// A palace of ice under the northern lights: walls of ice blocks, furs,
+    /// cold blue light.
+    Ice,
+    /// A space station: hull panels, a great window on a planet and the stars,
+    /// strips of light.
+    Station,
 }
 
 impl HallStyle {
-    pub const ALL: [HallStyle; 9] = [
+    pub const ALL: [HallStyle; 19] = [
         HallStyle::Pool,
         HallStyle::Beach,
         HallStyle::Club,
@@ -480,6 +509,16 @@ impl HallStyle {
         HallStyle::Deco,
         HallStyle::Penthouse,
         HallStyle::Arena,
+        HallStyle::Cellar,
+        HallStyle::Saloon,
+        HallStyle::Greenhouse,
+        HallStyle::Pavilion,
+        HallStyle::Castle,
+        HallStyle::Cabin,
+        HallStyle::Tomb,
+        HallStyle::Aquarium,
+        HallStyle::Ice,
+        HallStyle::Station,
     ];
 }
 
@@ -2266,6 +2305,16 @@ pub const ITEMS: &[Item] = &[
     hall("hall_lodge", "Mountain lodge", Price::Coins(6500), HallStyle::Lodge),
     hall("hall_arcade", "Neon arcade", Price::Coins(7000), HallStyle::Arcade),
     hall("hall_deco", "Art deco lounge", Price::Coins(8000), HallStyle::Deco),
+    hall("hall_cellar", "Wine cellar", Price::Coins(7500), HallStyle::Cellar),
+    hall("hall_saloon", "Old West saloon", Price::Coins(8500), HallStyle::Saloon),
+    hall("hall_greenhouse", "Glasshouse", Price::Coins(9000), HallStyle::Greenhouse),
+    hall("hall_pavilion", "Moon pavilion", Price::Coins(9500), HallStyle::Pavilion),
+    hall("hall_castle", "Castle keep", Price::Coins(10000), HallStyle::Castle),
+    hall("hall_cabin", "Captain's cabin", Price::Coins(11000), HallStyle::Cabin),
+    hall("hall_tomb", "Pharaoh's tomb", Price::Coins(12000), HallStyle::Tomb),
+    hall("hall_aquarium", "Aquarium", Price::Coins(14000), HallStyle::Aquarium),
+    hall("hall_ice", "Ice palace", Price::Coins(16000), HallStyle::Ice),
+    hall("hall_station", "Space station", Price::Coins(20000), HallStyle::Station),
     hall("hall_penthouse", "Skyline penthouse", Price::Vip, HallStyle::Penthouse),
     hall("hall_arena", "Pro arena", Price::Earned, HallStyle::Arena),
     // Frames.

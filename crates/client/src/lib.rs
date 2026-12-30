@@ -39,7 +39,17 @@ mod game;
 // Not wired to the game yet.
 mod gamepad;
 mod gfx;
+mod hall_aquarium;
+mod hall_cabin;
+mod hall_castle;
+mod hall_cellar;
+mod hall_greenhouse;
+mod hall_ice;
+mod hall_pavilion;
+mod hall_saloon;
+mod hall_station;
 mod hall_textures;
+mod hall_tomb;
 mod halls;
 mod hud;
 mod i18n;

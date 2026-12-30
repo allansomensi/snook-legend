@@ -1470,6 +1470,24 @@ fn hall_description(style: HallStyle) -> &'static str {
         HallStyle::Deco => t("A marble chessboard floor, gold, velvet and mirrors"),
         HallStyle::Penthouse => t("Glass walls on the city at night, pale marble and oak"),
         HallStyle::Arena => t("The table alone under the spotlight, dark stands and TV lights"),
+        HallStyle::Cellar => t("Brick vaults, oak barrels, racks of bottles and candlelight"),
+        HallStyle::Saloon => t("Plank walls, swing doors, a piano and the desert at dusk"),
+        HallStyle::Greenhouse => t("An iron and glass vault full of palms and ferns in daylight"),
+        HallStyle::Pavilion => {
+            t("Paper screens, tatami, lanterns and a garden under the full moon")
+        }
+        HallStyle::Castle => t("Stone walls, banners, torches, stained glass and suits of armour"),
+        HallStyle::Cabin => t("Stern windows on a moonlit sea, charts, lanterns and sea chests"),
+        HallStyle::Tomb => {
+            t("Sandstone, painted columns, walls of hieroglyphs and gold in firelight")
+        }
+        HallStyle::Aquarium => {
+            t("Glass walls on deep blue water, shoals of fish, coral and rippling light")
+        }
+        HallStyle::Ice => t("Walls of ice blocks, furs and the northern lights overhead"),
+        HallStyle::Station => {
+            t("Hull panels, strips of light and a great window on a planet and the stars")
+        }
     }
 }
 

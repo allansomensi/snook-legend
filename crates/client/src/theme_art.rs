@@ -9,21 +9,21 @@ use snook_legend_proto::shop::{HallStyle, TableStyle};
 use crate::paint::{draw_circle, draw_ellipse, draw_line, draw_rectangle, draw_triangle};
 use crate::ui::{rrect, rrect_gradient};
 
-fn rgb(r: u8, g: u8, b: u8) -> Color {
+pub(crate) fn rgb(r: u8, g: u8, b: u8) -> Color {
     Color::from_rgba(r, g, b, 255)
 }
 
-fn rgba(r: u8, g: u8, b: u8, a: f32) -> Color {
+pub(crate) fn rgba(r: u8, g: u8, b: u8, a: f32) -> Color {
     Color::new(r as f32 / 255.0, g as f32 / 255.0, b as f32 / 255.0, a)
 }
 
-fn quad(a: Vec2, b: Vec2, c: Vec2, d: Vec2, color: Color) {
+pub(crate) fn quad(a: Vec2, b: Vec2, c: Vec2, d: Vec2, color: Color) {
     draw_triangle(a, b, c, color);
     draw_triangle(a, c, d, color);
 }
 
 /// A vertical gradient in `r` (no rounding), in bands.
-fn gradient(r: Rect, top: Color, bottom: Color, bands: u32) {
+pub(crate) fn gradient(r: Rect, top: Color, bottom: Color, bands: u32) {
     for k in 0..bands {
         let t = (k as f32 + 0.5) / bands as f32;
         let c = Color::new(
@@ -877,7 +877,7 @@ fn little_table(c: Vec2, w: f32) {
 }
 
 /// Lamp shades over the table: `color`, with a warm glow under them.
-fn shades(c: Vec2, w: f32, color: Color, top: f32) {
+pub(crate) fn shades(c: Vec2, w: f32, color: Color, top: f32) {
     for k in -1..=1 {
         let x = c.x + k as f32 * w * 0.22;
         draw_line(x, top, x, c.y, 1.0, rgba(20, 16, 12, 0.9));
@@ -1540,6 +1540,16 @@ pub fn hall(r: Rect, style: HallStyle) {
                 rgb(255, 255, 255),
             );
         }
+        HallStyle::Cellar => crate::hall_cellar::picture(wall, floor, table_c, table_w),
+        HallStyle::Saloon => crate::hall_saloon::picture(wall, floor, table_c, table_w),
+        HallStyle::Greenhouse => crate::hall_greenhouse::picture(wall, floor, table_c, table_w),
+        HallStyle::Pavilion => crate::hall_pavilion::picture(wall, floor, table_c, table_w),
+        HallStyle::Castle => crate::hall_castle::picture(wall, floor, table_c, table_w),
+        HallStyle::Cabin => crate::hall_cabin::picture(wall, floor, table_c, table_w),
+        HallStyle::Tomb => crate::hall_tomb::picture(wall, floor, table_c, table_w),
+        HallStyle::Aquarium => crate::hall_aquarium::picture(wall, floor, table_c, table_w),
+        HallStyle::Ice => crate::hall_ice::picture(wall, floor, table_c, table_w),
+        HallStyle::Station => crate::hall_station::picture(wall, floor, table_c, table_w),
     }
     little_table(table_c, table_w);
 }

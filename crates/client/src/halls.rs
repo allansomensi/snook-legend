@@ -64,6 +64,46 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
             crate::arena_hall::arena(&mut kit, quality, table);
             crate::arena_hall::arena_lamp(&mut kit, reach);
         }
+        HallStyle::Cellar => {
+            crate::hall_cellar::room(&mut kit, quality, table);
+            crate::hall_cellar::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Saloon => {
+            crate::hall_saloon::room(&mut kit, quality, table);
+            crate::hall_saloon::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Greenhouse => {
+            crate::hall_greenhouse::room(&mut kit, quality, table);
+            crate::hall_greenhouse::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Pavilion => {
+            crate::hall_pavilion::room(&mut kit, quality, table);
+            crate::hall_pavilion::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Castle => {
+            crate::hall_castle::room(&mut kit, quality, table);
+            crate::hall_castle::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Cabin => {
+            crate::hall_cabin::room(&mut kit, quality, table);
+            crate::hall_cabin::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Tomb => {
+            crate::hall_tomb::room(&mut kit, quality, table);
+            crate::hall_tomb::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Aquarium => {
+            crate::hall_aquarium::room(&mut kit, quality, table);
+            crate::hall_aquarium::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Ice => {
+            crate::hall_ice::room(&mut kit, quality, table);
+            crate::hall_ice::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Station => {
+            crate::hall_station::room(&mut kit, quality, table);
+            crate::hall_station::lamp(&mut kit, quality, reach);
+        }
     }
     if quality >= Quality::High {
         let (shade, warm) = match style {
@@ -76,6 +116,16 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
             HallStyle::Deco => (0.16, Color::new(1.0, 0.88, 0.68, 1.0)),
             HallStyle::Penthouse => (0.1, Color::new(1.0, 0.95, 0.85, 1.0)),
             HallStyle::Arena => (0.2, Color::new(0.96, 0.97, 1.0, 1.0)),
+            HallStyle::Cellar => crate::hall_cellar::haze(),
+            HallStyle::Saloon => crate::hall_saloon::haze(),
+            HallStyle::Greenhouse => crate::hall_greenhouse::haze(),
+            HallStyle::Pavilion => crate::hall_pavilion::haze(),
+            HallStyle::Castle => crate::hall_castle::haze(),
+            HallStyle::Cabin => crate::hall_cabin::haze(),
+            HallStyle::Tomb => crate::hall_tomb::haze(),
+            HallStyle::Aquarium => crate::hall_aquarium::haze(),
+            HallStyle::Ice => crate::hall_ice::haze(),
+            HallStyle::Station => crate::hall_station::haze(),
         };
         match style {
             // Long lamps (a canopy, a box, a bar) light a long block of haze.
@@ -91,7 +141,7 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
 
 /// The haze under a long lamp of half size `half`: four soft sheets that
 /// spread down to the cloth, fading at their ends and towards the cloth.
-fn box_haze(kit: &mut Kit, half: Vec2, color: Color) {
+pub(crate) fn box_haze(kit: &mut Kit, half: Vec2, color: Color) {
     let mut haze = MeshBuilder::default();
     let (top, bottom) = (LAMP_Y - 0.01, TABLE_HEIGHT + 0.04);
     let spread = 0.4;
@@ -141,7 +191,7 @@ fn box_haze(kit: &mut Kit, half: Vec2, color: Color) {
 /// The haze in the light under the lamp over the table: a soft cone from
 /// each shade down to the cloth, and a halo under each shade (High, Ultra).
 /// `shade`: the shade's radius.
-fn lamp_haze(kit: &mut Kit, quality: Quality, reach: f32, shade: f32, color: Color) {
+pub(crate) fn lamp_haze(kit: &mut Kit, quality: Quality, reach: f32, shade: f32, color: Color) {
     let mut haze = MeshBuilder::default();
     let segs = if quality == Quality::Ultra { 40 } else { 24 };
     let (top, bottom) = (LAMP_Y - 0.01, TABLE_HEIGHT + 0.04);
@@ -177,6 +227,16 @@ pub fn tint(style: HallStyle) -> Vec3 {
         HallStyle::Deco => vec3(0.09, 0.08, 0.06),
         HallStyle::Penthouse => vec3(0.10, 0.11, 0.15),
         HallStyle::Arena => vec3(0.04, 0.05, 0.10),
+        HallStyle::Cellar => crate::hall_cellar::tint(),
+        HallStyle::Saloon => crate::hall_saloon::tint(),
+        HallStyle::Greenhouse => crate::hall_greenhouse::tint(),
+        HallStyle::Pavilion => crate::hall_pavilion::tint(),
+        HallStyle::Castle => crate::hall_castle::tint(),
+        HallStyle::Cabin => crate::hall_cabin::tint(),
+        HallStyle::Tomb => crate::hall_tomb::tint(),
+        HallStyle::Aquarium => crate::hall_aquarium::tint(),
+        HallStyle::Ice => crate::hall_ice::tint(),
+        HallStyle::Station => crate::hall_station::tint(),
     }
 }
 
@@ -193,6 +253,16 @@ pub fn mirror_fade(style: HallStyle) -> f32 {
         HallStyle::Deco => 0.7,
         HallStyle::Penthouse => 0.8,
         HallStyle::Arena => 1.0,
+        HallStyle::Cellar => crate::hall_cellar::MIRROR_FADE,
+        HallStyle::Saloon => crate::hall_saloon::MIRROR_FADE,
+        HallStyle::Greenhouse => crate::hall_greenhouse::MIRROR_FADE,
+        HallStyle::Pavilion => crate::hall_pavilion::MIRROR_FADE,
+        HallStyle::Castle => crate::hall_castle::MIRROR_FADE,
+        HallStyle::Cabin => crate::hall_cabin::MIRROR_FADE,
+        HallStyle::Tomb => crate::hall_tomb::MIRROR_FADE,
+        HallStyle::Aquarium => crate::hall_aquarium::MIRROR_FADE,
+        HallStyle::Ice => crate::hall_ice::MIRROR_FADE,
+        HallStyle::Station => crate::hall_station::MIRROR_FADE,
     }
 }
 
@@ -2138,16 +2208,7 @@ mod tests {
         };
         for q in [Quality::Low, Quality::Medium, Quality::High, Quality::Ultra] {
             let pool = budget(q);
-            for style in [
-                HallStyle::Beach,
-                HallStyle::Club,
-                HallStyle::Loft,
-                HallStyle::Lodge,
-                HallStyle::Arcade,
-                HallStyle::Deco,
-                HallStyle::Penthouse,
-                HallStyle::Arena,
-            ] {
+            for style in HallStyle::ALL.into_iter().filter(|s| *s != HallStyle::Pool) {
                 let kit = build(q, table, style);
                 let verts: usize = kit.parts.iter().map(|p| p.mesh.len()).sum();
                 eprintln!("{style:?} {q:?}: {verts} vertices (pool hall {pool})");

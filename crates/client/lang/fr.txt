@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} est sur la 8 : poche annoncée {pocket}
+Reply	Répondre
+AI	IA
+All of today's missions	Toutes les missions du jour
+all of today's missions	toutes les missions du jour
+Continue your game	Reprendre votre partie
+Create a free account	Créer un compte gratuit
+Frames per second	Images par seconde
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Votre classement ne change pas. Elle rapporte de l'expérience et des pièces, et vous êtes invité à jouer dès qu'un adversaire est trouvé : cette partie reste enregistrée.
+Live now	En direct
+Looking for an opponent… {t} · you'll be invited to play	Recherche d'un adversaire… {t} · vous serez invité à jouer
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Les missions comptent les parties classées et contre l'ordinateur, jouées jusqu'au bout. Les pièces arrivent dès qu'une mission est accomplie.
+No one free yet? Play while we look	Personne de libre ? Jouez en attendant
+Play again	Rejouer
+Play people online, climb the leagues and keep what you win	Jouez en ligne, montez dans les ligues et gardez ce que vous gagnez
+Play the AI	Affronter l'IA
+Reminders	Rappels
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Jeu fermé, un par jour au maximum : votre série sur le point de s'arrêter, la coupe de la semaine sur le point de commencer.
+Your first game	Votre première partie
+{name} starts at {t}. Come and play!	{name} commence à {t}. Venez jouer !
+{n} days in a row! Open the game by {t} to keep your streak.	{n} jours d'affilée ! Ouvrez le jeu avant {t} pour garder votre série.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 est plus fluide : la table perd en netteté si le téléphone ne suit pas. 30 économise la batterie.
+Play {n} games	Jouez {n} parties
+Win {n} games	Gagnez {n} parties
+Play the daily challenge	Jouez le défi du jour
+Finish {n} drill sessions	Terminez {n} séances d'exercices
 On the 8-ball: {pocket} pocket	Sur la 8 : poche {pocket}
 Show ping	Afficher le ping
 Your connection's delay, in online games.	La latence de votre connexion, dans les parties en ligne.
@@ -2821,28 +2846,3 @@ Copy link	Copier le lien
 Send feedback	Envoyer un avis
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un bug, une idée, quelque chose à changer : écrivez à {address}, qui arrive à la personne qui fait le jeu.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Viens jouer au billard 3D avec moi sur Snook Legend : vraie physique, en ligne, sur téléphone et ordinateur. {url}
-Reply	Répondre
-AI	IA
-All of today's missions	Toutes les missions du jour
-all of today's missions	toutes les missions du jour
-Continue your game	Reprendre votre partie
-Create a free account	Créer un compte gratuit
-Frames per second	Images par seconde
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Votre classement ne change pas. Elle rapporte de l'expérience et des pièces, et vous êtes invité à jouer dès qu'un adversaire est trouvé : cette partie reste enregistrée.
-Live now	En direct
-Looking for an opponent… {t} · you'll be invited to play	Recherche d'un adversaire… {t} · vous serez invité à jouer
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Les missions comptent les parties classées et contre l'ordinateur, jouées jusqu'au bout. Les pièces arrivent dès qu'une mission est accomplie.
-No one free yet? Play while we look	Personne de libre ? Jouez en attendant
-Play again	Rejouer
-Play people online, climb the leagues and keep what you win	Jouez en ligne, montez dans les ligues et gardez ce que vous gagnez
-Play the AI	Affronter l'IA
-Reminders	Rappels
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Jeu fermé, un par jour au maximum : votre série sur le point de s'arrêter, la coupe de la semaine sur le point de commencer.
-Your first game	Votre première partie
-{name} starts at {t}. Come and play!	{name} commence à {t}. Venez jouer !
-{n} days in a row! Open the game by {t} to keep your streak.	{n} jours d'affilée ! Ouvrez le jeu avant {t} pour garder votre série.
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 est plus fluide : la table perd en netteté si le téléphone ne suit pas. 30 économise la batterie.
-Play {n} games	Jouez {n} parties
-Win {n} games	Gagnez {n} parties
-Play the daily challenge	Jouez le défi du jour
-Finish {n} drill sessions	Terminez {n} séances d'exercices

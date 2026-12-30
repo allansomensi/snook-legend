@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} di bola 8: lubang pilihan {pocket}
+Reply	Balas
+AI	AI
+All of today's missions	Semua misi hari ini
+all of today's missions	semua misi hari ini
+Continue your game	Lanjutkan game-mu
+Create a free account	Buat akun gratis
+Frames per second	Frame per detik
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Rating-mu tidak berubah. Kamu mendapat pengalaman dan koin, dan diundang bermain begitu lawan ditemukan: game ini tetap tersimpan.
+Live now	Sedang berlangsung
+Looking for an opponent… {t} · you'll be invited to play	Mencari lawan… {t} · kamu akan diundang bermain
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Misi menghitung game ranked dan game melawan komputer yang dimainkan sampai selesai. Koin langsung masuk begitu satu misi selesai.
+No one free yet? Play while we look	Belum ada yang kosong? Main sambil kami mencari
+Play again	Main lagi
+Play people online, climb the leagues and keep what you win	Main online dengan orang lain, naik liga, dan simpan yang kamu menangkan
+Play the AI	Lawan AI
+Reminders	Pengingat
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Saat game ditutup, paling banyak satu per hari: rentetan harimu hampir putus, piala mingguan hampir dimulai.
+Your first game	Game pertamamu
+{name} starts at {t}. Come and play!	{name} dimulai pukul {t}. Ayo main!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} hari berturut-turut! Buka game sebelum {t} untuk menjaga rentetanmu.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 lebih mulus: meja jadi kurang tajam jika ponsel tidak sanggup. 30 menghemat baterai.
+Play {n} games	Mainkan {n} game
+Win {n} games	Menangkan {n} game
+Play the daily challenge	Mainkan tantangan harian
+Finish {n} drill sessions	Selesaikan {n} sesi latihan
 On the 8-ball: {pocket} pocket	Di bola 8: lubang {pocket}
 Show ping	Tampilkan ping
 Your connection's delay, in online games.	Jeda koneksimu dalam game online.
@@ -2821,28 +2846,3 @@ Copy link	Salin tautan
 Send feedback	Kirim masukan
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bug, ide, sesuatu yang ingin kamu ubah: tulis ke {address}, langsung sampai ke pembuat game.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Ayo main biliar 3D denganku di Snook Legend: fisika nyata, online, di ponsel dan komputer. {url}
-Reply	Balas
-AI	AI
-All of today's missions	Semua misi hari ini
-all of today's missions	semua misi hari ini
-Continue your game	Lanjutkan game-mu
-Create a free account	Buat akun gratis
-Frames per second	Frame per detik
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Rating-mu tidak berubah. Kamu mendapat pengalaman dan koin, dan diundang bermain begitu lawan ditemukan: game ini tetap tersimpan.
-Live now	Sedang berlangsung
-Looking for an opponent… {t} · you'll be invited to play	Mencari lawan… {t} · kamu akan diundang bermain
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Misi menghitung game ranked dan game melawan komputer yang dimainkan sampai selesai. Koin langsung masuk begitu satu misi selesai.
-No one free yet? Play while we look	Belum ada yang kosong? Main sambil kami mencari
-Play again	Main lagi
-Play people online, climb the leagues and keep what you win	Main online dengan orang lain, naik liga, dan simpan yang kamu menangkan
-Play the AI	Lawan AI
-Reminders	Pengingat
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Saat game ditutup, paling banyak satu per hari: rentetan harimu hampir putus, piala mingguan hampir dimulai.
-Your first game	Game pertamamu
-{name} starts at {t}. Come and play!	{name} dimulai pukul {t}. Ayo main!
-{n} days in a row! Open the game by {t} to keep your streak.	{n} hari berturut-turut! Buka game sebelum {t} untuk menjaga rentetanmu.
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 lebih mulus: meja jadi kurang tajam jika ponsel tidak sanggup. 30 menghemat baterai.
-Play {n} games	Mainkan {n} game
-Win {n} games	Menangkan {n} game
-Play the daily challenge	Mainkan tantangan harian
-Finish {n} drill sessions	Selesaikan {n} sesi latihan

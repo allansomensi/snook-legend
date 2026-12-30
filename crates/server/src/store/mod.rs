@@ -385,7 +385,7 @@ pub struct Cohort {
 
 /// Percent of `came` in `eligible` (None without any).
 pub fn percent(came: i64, eligible: i64) -> Option<f64> {
-    (eligible > 0).then(|| came as f64 * 100.0 / eligible as f64)
+    (eligible > 0).then_some(came as f64 * 100.0 / eligible as f64)
 }
 
 /// One hour of activity (`hour` is Unix seconds / 3600).

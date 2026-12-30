@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} 8 নম্বর বলে: ঘোষিত পকেট {pocket}
+Reply	উত্তর দিন
+AI	AI
+All of today's missions	আজকের সব মিশন
+all of today's missions	আজকের সব মিশন
+Continue your game	আপনার গেম চালিয়ে যান
+Create a free account	বিনামূল্যে অ্যাকাউন্ট তৈরি করুন
+Frames per second	প্রতি সেকেন্ডে ফ্রেম
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	এতে আপনার রেটিং বদলায় না। অভিজ্ঞতা ও কয়েন পাওয়া যায়, আর প্রতিপক্ষ পেলেই খেলার আমন্ত্রণ আসবে: এই গেমটি সেভ থাকবে।
+Live now	এখন লাইভ
+Looking for an opponent… {t} · you'll be invited to play	প্রতিপক্ষ খোঁজা হচ্ছে… {t} · আপনাকে খেলার আমন্ত্রণ জানানো হবে
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	মিশনে শেষ পর্যন্ত খেলা রেটেড গেম ও কম্পিউটারের বিরুদ্ধে গেম গণনা হয়। একটি মিশন সম্পন্ন হলেই কয়েন চলে আসে।
+No one free yet? Play while we look	এখনও কেউ ফাঁকা নেই? আমরা খুঁজতে খুঁজতে খেলুন
+Play again	আবার খেলুন
+Play people online, climb the leagues and keep what you win	অনলাইনে মানুষের সঙ্গে খেলুন, লিগে উপরে উঠুন আর যা জিতবেন তা রাখুন
+Play the AI	AI-এর সঙ্গে খেলুন
+Reminders	রিমাইন্ডার
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	গেম বন্ধ থাকলে, দিনে সর্বোচ্চ একটি: আপনার টানা দিনের ধারা শেষ হতে চললে বা সাপ্তাহিক কাপ শুরু হতে চললে।
+Your first game	আপনার প্রথম গেম
+{name} starts at {t}. Come and play!	{name} শুরু হবে {t}-এ। খেলতে আসুন!
+{n} days in a row! Open the game by {t} to keep your streak.	টানা {n} দিন! ধারা বজায় রাখতে {t}-এর মধ্যে গেম খুলুন।
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 বেশি মসৃণ: ফোন তাল মেলাতে না পারলে টেবিল কম স্পষ্ট হয়। 30 ব্যাটারি বাঁচায়।
+Play {n} games	{n}টি গেম খেলুন
+Win {n} games	{n}টি গেম জিতুন
+Play the daily challenge	আজকের চ্যালেঞ্জ খেলুন
+Finish {n} drill sessions	{n}টি ড্রিল সেশন শেষ করুন
 On the 8-ball: {pocket} pocket	8 নম্বর বলে: পকেট {pocket}
 Show ping	পিং দেখান
 Your connection's delay, in online games.	অনলাইন গেমে আপনার সংযোগের বিলম্ব।
@@ -2821,28 +2846,3 @@ Copy link	লিংক কপি করুন
 Send feedback	মতামত পাঠান
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	কোনো বাগ, কোনো আইডিয়া, এমন কিছু যা আপনি বদলাতে চান: {address}-এ লিখুন, যা সরাসরি গেমের নির্মাতার কাছে পৌঁছায়।
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend-এ আমার সাথে 3D পুল খেলো: আসল পদার্থবিদ্যা, অনলাইন, ফোন আর কম্পিউটারে। {url}
-Reply	উত্তর দিন
-AI	AI
-All of today's missions	আজকের সব মিশন
-all of today's missions	আজকের সব মিশন
-Continue your game	আপনার গেম চালিয়ে যান
-Create a free account	বিনামূল্যে অ্যাকাউন্ট তৈরি করুন
-Frames per second	প্রতি সেকেন্ডে ফ্রেম
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	এতে আপনার রেটিং বদলায় না। অভিজ্ঞতা ও কয়েন পাওয়া যায়, আর প্রতিপক্ষ পেলেই খেলার আমন্ত্রণ আসবে: এই গেমটি সেভ থাকবে।
-Live now	এখন লাইভ
-Looking for an opponent… {t} · you'll be invited to play	প্রতিপক্ষ খোঁজা হচ্ছে… {t} · আপনাকে খেলার আমন্ত্রণ জানানো হবে
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	মিশনে শেষ পর্যন্ত খেলা রেটেড গেম ও কম্পিউটারের বিরুদ্ধে গেম গণনা হয়। একটি মিশন সম্পন্ন হলেই কয়েন চলে আসে।
-No one free yet? Play while we look	এখনও কেউ ফাঁকা নেই? আমরা খুঁজতে খুঁজতে খেলুন
-Play again	আবার খেলুন
-Play people online, climb the leagues and keep what you win	অনলাইনে মানুষের সঙ্গে খেলুন, লিগে উপরে উঠুন আর যা জিতবেন তা রাখুন
-Play the AI	AI-এর সঙ্গে খেলুন
-Reminders	রিমাইন্ডার
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	গেম বন্ধ থাকলে, দিনে সর্বোচ্চ একটি: আপনার টানা দিনের ধারা শেষ হতে চললে বা সাপ্তাহিক কাপ শুরু হতে চললে।
-Your first game	আপনার প্রথম গেম
-{name} starts at {t}. Come and play!	{name} শুরু হবে {t}-এ। খেলতে আসুন!
-{n} days in a row! Open the game by {t} to keep your streak.	টানা {n} দিন! ধারা বজায় রাখতে {t}-এর মধ্যে গেম খুলুন।
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 বেশি মসৃণ: ফোন তাল মেলাতে না পারলে টেবিল কম স্পষ্ট হয়। 30 ব্যাটারি বাঁচায়।
-Play {n} games	{n}টি গেম খেলুন
-Win {n} games	{n}টি গেম জিতুন
-Play the daily challenge	আজকের চ্যালেঞ্জ খেলুন
-Finish {n} drill sessions	{n}টি ড্রিল সেশন শেষ করুন

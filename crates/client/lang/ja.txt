@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name}は8番狙い：{pocket}をコール
+Reply	返信
+AI	AI
+All of today's missions	今日のミッションすべて
+all of today's missions	今日のミッションすべて
+Continue your game	対戦を続ける
+Create a free account	無料アカウントを作成
+Frames per second	フレームレート
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	レートは変わりません。経験値とコインがもらえ、対戦相手が見つかり次第招待が届きます。この対戦は保存されます。
+Live now	ライブ中
+Looking for an opponent… {t} · you'll be invited to play	対戦相手を探しています… {t} · 見つかると招待が届きます
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	ミッションは最後までプレイしたレート戦とコンピューター戦をカウントします。達成するとすぐにコインが届きます。
+No one free yet? Play while we look	まだ相手がいない？探している間にプレイ
+Play again	もう一度プレイ
+Play people online, climb the leagues and keep what you win	オンラインで対戦し、リーグを上がり、獲得したものを残そう
+Play the AI	AIと対戦
+Reminders	リマインダー
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	ゲームを閉じているとき、1日1回まで：連続記録が途切れそうなとき、週間カップがまもなく始まるとき。
+Your first game	はじめての対戦
+{name} starts at {t}. Come and play!	{name}は{t}に開始です。参加しよう！
+{n} days in a row! Open the game by {t} to keep your streak.	{n}日連続！{t}までにゲームを開いて記録を守ろう。
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60のほうがなめらかです。端末が追いつかないとテーブルの鮮明さが下がります。30はバッテリーを節約します。
+Play {n} games	{n}回プレイする
+Win {n} games	{n}勝する
+Play the daily challenge	デイリーチャレンジをプレイする
+Finish {n} drill sessions	ドリルを{n}回終える
 On the 8-ball: {pocket} pocket	8番狙い：{pocket}ポケット
 Show ping	Pingを表示
 Your connection's delay, in online games.	オンライン対戦での通信の遅延です。
@@ -2821,28 +2846,3 @@ Copy link	リンクをコピー
 Send feedback	フィードバックを送る
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	不具合、アイデア、変えてほしいこと：{address} に書いてください。ゲームを作っている本人に届きます。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legendで一緒に3Dビリヤードをしよう：本物の物理、オンライン、スマホでもパソコンでも。{url}
-Reply	返信
-AI	AI
-All of today's missions	今日のミッションすべて
-all of today's missions	今日のミッションすべて
-Continue your game	対戦を続ける
-Create a free account	無料アカウントを作成
-Frames per second	フレームレート
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	レートは変わりません。経験値とコインがもらえ、対戦相手が見つかり次第招待が届きます。この対戦は保存されます。
-Live now	ライブ中
-Looking for an opponent… {t} · you'll be invited to play	対戦相手を探しています… {t} · 見つかると招待が届きます
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	ミッションは最後までプレイしたレート戦とコンピューター戦をカウントします。達成するとすぐにコインが届きます。
-No one free yet? Play while we look	まだ相手がいない？探している間にプレイ
-Play again	もう一度プレイ
-Play people online, climb the leagues and keep what you win	オンラインで対戦し、リーグを上がり、獲得したものを残そう
-Play the AI	AIと対戦
-Reminders	リマインダー
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	ゲームを閉じているとき、1日1回まで：連続記録が途切れそうなとき、週間カップがまもなく始まるとき。
-Your first game	はじめての対戦
-{name} starts at {t}. Come and play!	{name}は{t}に開始です。参加しよう！
-{n} days in a row! Open the game by {t} to keep your streak.	{n}日連続！{t}までにゲームを開いて記録を守ろう。
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60のほうがなめらかです。端末が追いつかないとテーブルの鮮明さが下がります。30はバッテリーを節約します。
-Play {n} games	{n}回プレイする
-Win {n} games	{n}勝する
-Play the daily challenge	デイリーチャレンジをプレイする
-Finish {n} drill sessions	ドリルを{n}回終える

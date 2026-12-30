@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	Ο/Η {name} είναι στην 8: δηλωμένη τρύπα {pocket}
+Reply	Απάντηση
+AI	AI
+All of today's missions	Όλες οι σημερινές αποστολές
+all of today's missions	όλες οι σημερινές αποστολές
+Continue your game	Συνέχισε την παρτίδα σου
+Create a free account	Δημιούργησε δωρεάν λογαριασμό
+Frames per second	Καρέ ανά δευτερόλεπτο
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Δεν αλλάζει τη βαθμολογία σου. Δίνει εμπειρία και νομίσματα, και θα λάβεις πρόσκληση μόλις βρεθεί αντίπαλος: αυτή η παρτίδα μένει αποθηκευμένη.
+Live now	Ζωντανά τώρα
+Looking for an opponent… {t} · you'll be invited to play	Αναζήτηση αντιπάλου… {t} · θα λάβεις πρόσκληση για παιχνίδι
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Οι αποστολές μετρούν βαθμολογημένες παρτίδες και παρτίδες με τον υπολογιστή που παίχτηκαν ως το τέλος. Τα νομίσματα έρχονται μόλις ολοκληρωθεί μία.
+No one free yet? Play while we look	Κανείς διαθέσιμος ακόμα; Παίξε όσο ψάχνουμε
+Play again	Παίξε ξανά
+Play people online, climb the leagues and keep what you win	Παίξε με άλλους online, ανέβα στις λίγκες και κράτα ό,τι κερδίζεις
+Play the AI	Παίξε με την AI
+Reminders	Υπενθυμίσεις
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Με το παιχνίδι κλειστό, το πολύ μία την ημέρα: το σερί σου πάει να τελειώσει, το εβδομαδιαίο κύπελλο πάει να αρχίσει.
+Your first game	Η πρώτη σου παρτίδα
+{name} starts at {t}. Come and play!	{name}: έναρξη στις {t}. Έλα να παίξεις!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} μέρες στη σειρά! Άνοιξε το παιχνίδι ως τις {t} για να κρατήσεις το σερί σου.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	Τα 60 είναι πιο ομαλά: το τραπέζι χάνει ευκρίνεια αν το κινητό δεν προλαβαίνει. Τα 30 εξοικονομούν μπαταρία.
+Play {n} games	Παίξε παρτίδες: {n}
+Win {n} games	Κέρδισε παρτίδες: {n}
+Play the daily challenge	Παίξε την πρόκληση της ημέρας
+Finish {n} drill sessions	Ολοκλήρωσε ασκήσεις: {n}
 On the 8-ball: {pocket} pocket	Στη μπάλα 8: τρύπα {pocket}
 Show ping	Εμφάνιση ping
 Your connection's delay, in online games.	Η καθυστέρηση της σύνδεσής σου στα online παιχνίδια.
@@ -2821,28 +2846,3 @@ Copy link	Αντιγραφή συνδέσμου
 Send feedback	Αποστολή σχολίων
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ένα σφάλμα, μια ιδέα, κάτι που θα άλλαζες: γράψε στο {address}, που φτάνει σε αυτόν που φτιάχνει το παιχνίδι.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Έλα να παίξουμε μπιλιάρδο 3D στο Snook Legend: αληθινή φυσική, online, σε κινητό και υπολογιστή. {url}
-Reply	Απάντηση
-AI	AI
-All of today's missions	Όλες οι σημερινές αποστολές
-all of today's missions	όλες οι σημερινές αποστολές
-Continue your game	Συνέχισε την παρτίδα σου
-Create a free account	Δημιούργησε δωρεάν λογαριασμό
-Frames per second	Καρέ ανά δευτερόλεπτο
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Δεν αλλάζει τη βαθμολογία σου. Δίνει εμπειρία και νομίσματα, και θα λάβεις πρόσκληση μόλις βρεθεί αντίπαλος: αυτή η παρτίδα μένει αποθηκευμένη.
-Live now	Ζωντανά τώρα
-Looking for an opponent… {t} · you'll be invited to play	Αναζήτηση αντιπάλου… {t} · θα λάβεις πρόσκληση για παιχνίδι
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Οι αποστολές μετρούν βαθμολογημένες παρτίδες και παρτίδες με τον υπολογιστή που παίχτηκαν ως το τέλος. Τα νομίσματα έρχονται μόλις ολοκληρωθεί μία.
-No one free yet? Play while we look	Κανείς διαθέσιμος ακόμα; Παίξε όσο ψάχνουμε
-Play again	Παίξε ξανά
-Play people online, climb the leagues and keep what you win	Παίξε με άλλους online, ανέβα στις λίγκες και κράτα ό,τι κερδίζεις
-Play the AI	Παίξε με την AI
-Reminders	Υπενθυμίσεις
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Με το παιχνίδι κλειστό, το πολύ μία την ημέρα: το σερί σου πάει να τελειώσει, το εβδομαδιαίο κύπελλο πάει να αρχίσει.
-Your first game	Η πρώτη σου παρτίδα
-{name} starts at {t}. Come and play!	{name}: έναρξη στις {t}. Έλα να παίξεις!
-{n} days in a row! Open the game by {t} to keep your streak.	{n} μέρες στη σειρά! Άνοιξε το παιχνίδι ως τις {t} για να κρατήσεις το σερί σου.
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	Τα 60 είναι πιο ομαλά: το τραπέζι χάνει ευκρίνεια αν το κινητό δεν προλαβαίνει. Τα 30 εξοικονομούν μπαταρία.
-Play {n} games	Παίξε παρτίδες: {n}
-Win {n} games	Κέρδισε παρτίδες: {n}
-Play the daily challenge	Παίξε την πρόκληση της ημέρας
-Finish {n} drill sessions	Ολοκλήρωσε ασκήσεις: {n}

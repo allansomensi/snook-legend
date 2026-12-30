@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} está na bola 8: cantou o buraco {pocket}
+Reply	Responder
+AI	IA
+All of today's missions	Todas as missões de hoje
+all of today's missions	todas as missões de hoje
+Continue your game	Continuar a tua partida
+Create a free account	Criar uma conta grátis
+Frames per second	Fotogramas por segundo
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Não altera o teu rating. Rende experiência e moedas, e recebes um convite assim que aparecer um adversário: esta partida fica guardada.
+Live now	Em direto agora
+Looking for an opponent… {t} · you'll be invited to play	À procura de adversário… {t} · serás convidado a jogar
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	As missões contam partidas com rating e contra o computador, jogadas até ao fim. As moedas chegam assim que uma estiver cumprida.
+No one free yet? Play while we look	Ainda ninguém livre? Joga enquanto procuramos
+Play again	Jogar de novo
+Play people online, climb the leagues and keep what you win	Joga com pessoas online, sobe nas ligas e guarda o que ganhares
+Play the AI	Jogar contra a IA
+Reminders	Lembretes
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Com o jogo fechado, no máximo um por dia: a tua sequência prestes a acabar, a taça da semana prestes a começar.
+Your first game	A tua primeira partida
+{name} starts at {t}. Come and play!	{name} começa às {t}. Vem jogar!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dias seguidos! Abre o jogo até às {t} para manteres a sequência.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 é mais fluido: a mesa perde alguma nitidez se o telemóvel não acompanhar. 30 poupa bateria.
+Play {n} games	Joga {n} partidas
+Win {n} games	Vence {n} partidas
+Play the daily challenge	Joga o desafio do dia
+Finish {n} drill sessions	Termina {n} sessões de treino
 On the 8-ball: {pocket} pocket	Na bola 8: buraco {pocket}
 Show ping	Mostrar ping
 Your connection's delay, in online games.	O atraso da tua ligação nas partidas online.
@@ -2821,28 +2846,3 @@ Copy link	Copiar ligação
 Send feedback	Enviar sugestões
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Um erro, uma ideia, algo que mudarias: escreve para {address}, que chega a quem faz o jogo.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Vem jogar bilhar 3D comigo no Snook Legend: física a sério, online, no telemóvel e no computador. {url}
-Reply	Responder
-AI	IA
-All of today's missions	Todas as missões de hoje
-all of today's missions	todas as missões de hoje
-Continue your game	Continuar a tua partida
-Create a free account	Criar uma conta grátis
-Frames per second	Fotogramas por segundo
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Não altera o teu rating. Rende experiência e moedas, e recebes um convite assim que aparecer um adversário: esta partida fica guardada.
-Live now	Em direto agora
-Looking for an opponent… {t} · you'll be invited to play	À procura de adversário… {t} · serás convidado a jogar
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	As missões contam partidas com rating e contra o computador, jogadas até ao fim. As moedas chegam assim que uma estiver cumprida.
-No one free yet? Play while we look	Ainda ninguém livre? Joga enquanto procuramos
-Play again	Jogar de novo
-Play people online, climb the leagues and keep what you win	Joga com pessoas online, sobe nas ligas e guarda o que ganhares
-Play the AI	Jogar contra a IA
-Reminders	Lembretes
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Com o jogo fechado, no máximo um por dia: a tua sequência prestes a acabar, a taça da semana prestes a começar.
-Your first game	A tua primeira partida
-{name} starts at {t}. Come and play!	{name} começa às {t}. Vem jogar!
-{n} days in a row! Open the game by {t} to keep your streak.	{n} dias seguidos! Abre o jogo até às {t} para manteres a sequência.
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 é mais fluido: a mesa perde alguma nitidez se o telemóvel não acompanhar. 30 poupa bateria.
-Play {n} games	Joga {n} partidas
-Win {n} games	Vence {n} partidas
-Play the daily challenge	Joga o desafio do dia
-Finish {n} drill sessions	Termina {n} sessões de treino

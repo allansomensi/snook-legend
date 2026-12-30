@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} chỉ còn bi số 8: lỗ chỉ định {pocket}
+Reply	Trả lời
+AI	AI
+All of today's missions	Tất cả nhiệm vụ hôm nay
+all of today's missions	tất cả nhiệm vụ hôm nay
+Continue your game	Chơi tiếp ván của bạn
+Create a free account	Tạo tài khoản miễn phí
+Frames per second	Khung hình mỗi giây
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Điểm xếp hạng không đổi. Bạn nhận kinh nghiệm và xu, và được mời chơi ngay khi tìm thấy đối thủ: ván này vẫn được lưu.
+Live now	Đang trực tiếp
+Looking for an opponent… {t} · you'll be invited to play	Đang tìm đối thủ… {t} · bạn sẽ được mời chơi
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Nhiệm vụ tính các ván xếp hạng và ván đấu với máy được chơi đến cuối. Xu sẽ đến ngay khi bạn hoàn thành một nhiệm vụ.
+No one free yet? Play while we look	Chưa có ai rảnh? Chơi trong lúc chúng tôi tìm
+Play again	Chơi lại
+Play people online, climb the leagues and keep what you win	Chơi trực tuyến với mọi người, leo hạng và giữ những gì bạn thắng
+Play the AI	Đấu với AI
+Reminders	Lời nhắc
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Khi trò chơi đã đóng, tối đa một lần mỗi ngày: chuỗi ngày của bạn sắp đứt, cúp hằng tuần sắp bắt đầu.
+Your first game	Ván đầu tiên của bạn
+{name} starts at {t}. Come and play!	{name} bắt đầu lúc {t}. Vào chơi nhé!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} ngày liên tiếp! Mở trò chơi trước {t} để giữ chuỗi.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 mượt hơn: bàn kém nét hơn nếu điện thoại không theo kịp. 30 tiết kiệm pin.
+Play {n} games	Chơi {n} ván
+Win {n} games	Thắng {n} ván
+Play the daily challenge	Chơi thử thách hằng ngày
+Finish {n} drill sessions	Hoàn thành {n} buổi luyện tập
 On the 8-ball: {pocket} pocket	Bi số 8: lỗ {pocket}
 Show ping	Hiện ping
 Your connection's delay, in online games.	Độ trễ kết nối của bạn trong các ván trực tuyến.
@@ -2821,28 +2846,3 @@ Copy link	Sao chép liên kết
 Send feedback	Gửi góp ý
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Một lỗi, một ý tưởng, điều bạn muốn thay đổi: hãy viết tới {address}, thư sẽ đến tận người làm trò chơi.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Chơi bi-a 3D với mình trong Snook Legend nhé: vật lý thật, trực tuyến, trên điện thoại và máy tính. {url}
-Reply	Trả lời
-AI	AI
-All of today's missions	Tất cả nhiệm vụ hôm nay
-all of today's missions	tất cả nhiệm vụ hôm nay
-Continue your game	Chơi tiếp ván của bạn
-Create a free account	Tạo tài khoản miễn phí
-Frames per second	Khung hình mỗi giây
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Điểm xếp hạng không đổi. Bạn nhận kinh nghiệm và xu, và được mời chơi ngay khi tìm thấy đối thủ: ván này vẫn được lưu.
-Live now	Đang trực tiếp
-Looking for an opponent… {t} · you'll be invited to play	Đang tìm đối thủ… {t} · bạn sẽ được mời chơi
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Nhiệm vụ tính các ván xếp hạng và ván đấu với máy được chơi đến cuối. Xu sẽ đến ngay khi bạn hoàn thành một nhiệm vụ.
-No one free yet? Play while we look	Chưa có ai rảnh? Chơi trong lúc chúng tôi tìm
-Play again	Chơi lại
-Play people online, climb the leagues and keep what you win	Chơi trực tuyến với mọi người, leo hạng và giữ những gì bạn thắng
-Play the AI	Đấu với AI
-Reminders	Lời nhắc
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Khi trò chơi đã đóng, tối đa một lần mỗi ngày: chuỗi ngày của bạn sắp đứt, cúp hằng tuần sắp bắt đầu.
-Your first game	Ván đầu tiên của bạn
-{name} starts at {t}. Come and play!	{name} bắt đầu lúc {t}. Vào chơi nhé!
-{n} days in a row! Open the game by {t} to keep your streak.	{n} ngày liên tiếp! Mở trò chơi trước {t} để giữ chuỗi.
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 mượt hơn: bàn kém nét hơn nếu điện thoại không theo kịp. 30 tiết kiệm pin.
-Play {n} games	Chơi {n} ván
-Win {n} games	Thắng {n} ván
-Play the daily challenge	Chơi thử thách hằng ngày
-Finish {n} drill sessions	Hoàn thành {n} buổi luyện tập

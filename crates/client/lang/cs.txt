@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} hraje na osmičku: ohlášená díra {pocket}
+Reply	Odpovědět
+AI	AI
+All of today's missions	Všechny dnešní mise
+all of today's missions	všechny dnešní mise
+Continue your game	Pokračovat ve hře
+Create a free account	Vytvořit účet zdarma
+Frames per second	Snímky za sekundu
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Tvůj rating se nezmění. Získáš zkušenosti a mince a jakmile se najde soupeř, dostaneš pozvánku: tato hra zůstane uložená.
+Live now	Právě živě
+Looking for an opponent… {t} · you'll be invited to play	Hledáme soupeře… {t} · dostaneš pozvánku ke hře
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Mise počítají hodnocené hry a hry proti počítači dohrané do konce. Mince dorazí, jakmile je mise splněná.
+No one free yet? Play while we look	Nikdo není volný? Hraj, než někoho najdeme
+Play again	Hrát znovu
+Play people online, climb the leagues and keep what you win	Hraj s lidmi online, stoupej v ligách a nech si, co vyhraješ
+Play the AI	Hrát proti AI
+Reminders	Připomínky
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Když je hra zavřená, nejvýš jedna denně: tvoje série brzy skončí, týdenní pohár brzy začne.
+Your first game	Tvoje první hra
+{name} starts at {t}. Come and play!	{name} začíná v {t}. Přijď si zahrát!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dní v řadě! Otevři hru do {t}, ať o sérii nepřijdeš.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 je plynulejší: stůl bude méně ostrý, když telefon nestíhá. 30 šetří baterii.
+Play {n} games	Odehraj her: {n}
+Win {n} games	Vyhraj her: {n}
+Play the daily challenge	Zahraj si denní výzvu
+Finish {n} drill sessions	Dokonči cvičení: {n}
 On the 8-ball: {pocket} pocket	Na osmičku: díra {pocket}
 Show ping	Zobrazit ping
 Your connection's delay, in online games.	Zpoždění tvého připojení v online hrách.
@@ -2821,28 +2846,3 @@ Copy link	Kopírovat odkaz
 Send feedback	Poslat zpětnou vazbu
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Chyba, nápad, něco, co bys změnil: napiš na {address}, dostane to ten, kdo hru dělá.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Pojď si se mnou zahrát 3D kulečník ve hře Snook Legend: skutečná fyzika, online, na telefonu i počítači. {url}
-Reply	Odpovědět
-AI	AI
-All of today's missions	Všechny dnešní mise
-all of today's missions	všechny dnešní mise
-Continue your game	Pokračovat ve hře
-Create a free account	Vytvořit účet zdarma
-Frames per second	Snímky za sekundu
-It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Tvůj rating se nezmění. Získáš zkušenosti a mince a jakmile se najde soupeř, dostaneš pozvánku: tato hra zůstane uložená.
-Live now	Právě živě
-Looking for an opponent… {t} · you'll be invited to play	Hledáme soupeře… {t} · dostaneš pozvánku ke hře
-Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Mise počítají hodnocené hry a hry proti počítači dohrané do konce. Mince dorazí, jakmile je mise splněná.
-No one free yet? Play while we look	Nikdo není volný? Hraj, než někoho najdeme
-Play again	Hrát znovu
-Play people online, climb the leagues and keep what you win	Hraj s lidmi online, stoupej v ligách a nech si, co vyhraješ
-Play the AI	Hrát proti AI
-Reminders	Připomínky
-With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Když je hra zavřená, nejvýš jedna denně: tvoje série brzy skončí, týdenní pohár brzy začne.
-Your first game	Tvoje první hra
-{name} starts at {t}. Come and play!	{name} začíná v {t}. Přijď si zahrát!
-{n} days in a row! Open the game by {t} to keep your streak.	{n} dní v řadě! Otevři hru do {t}, ať o sérii nepřijdeš.
-60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 je plynulejší: stůl bude méně ostrý, když telefon nestíhá. 30 šetří baterii.
-Play {n} games	Odehraj her: {n}
-Win {n} games	Vyhraj her: {n}
-Play the daily challenge	Zahraj si denní výzvu
-Finish {n} drill sessions	Dokonči cvičení: {n}

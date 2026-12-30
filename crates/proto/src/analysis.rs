@@ -449,10 +449,10 @@ fn aimed_pocket(
     // Off one cushion: aim at the pocket's mirror image in that cushion.
     // Which cushion the ball reaches first.
     let hit = [
-        (dir.x > 0.0).then(|| (hx - from.x) / dir.x),
-        (dir.x < 0.0).then(|| (-hx - from.x) / dir.x),
-        (dir.y > 0.0).then(|| (hy - from.y) / dir.y),
-        (dir.y < 0.0).then(|| (-hy - from.y) / dir.y),
+        (dir.x > 0.0).then_some((hx - from.x) / dir.x),
+        (dir.x < 0.0).then_some((-hx - from.x) / dir.x),
+        (dir.y > 0.0).then_some((hy - from.y) / dir.y),
+        (dir.y < 0.0).then_some((-hy - from.y) / dir.y),
     ];
     let (rail, t) = hit
         .iter()

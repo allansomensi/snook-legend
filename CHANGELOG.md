@@ -21,6 +21,15 @@
   the game installs only a version signed with it (docs/RELEASING.md,
   "Signing"). The workflows' actions are pinned to a commit.
 
+### The game
+- **One result panel**: "You win!" or "You lost" large, the score, the
+  rematch, and the game in numbers under them, where two loose panels were.
+- **Passwords can be shown**: an eye at the end of every password's field.
+- **The keyboard reaches everything**: sliders take the focus and the arrows
+  move them; the arrows also go from one thing to the next, in lists too.
+- On a phone, larger second lines in the menu, the lounge and the settings,
+  and nicknames, the computer's name and a cue's record no longer cut short.
+
 ### Android
 - Pasting an emoji no longer closes the game, and one in a notification
   or a shared text arrives whole.

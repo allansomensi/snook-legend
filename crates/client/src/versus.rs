@@ -340,6 +340,13 @@ impl Versus {
             // As many lines as fit above the strength pips (a nickname cut
             // short with room to spare under it read as a mistake).
             let max_lines = (((card_h - 17.0 - 31.0) / 15.0).floor() as usize).clamp(1, 3);
+            // A phone's short card: the pips go beside the name, and a long
+            // nickname has their line too.
+            let pips_w = strength.map_or(12.0, |_| opponents::strength_width(7.0));
+            let beside = lines.len() > max_lines
+                && max_lines == 1
+                && ui.text_size(&name, size, true).x + 8.0 + pips_w <= room;
+            let max_lines = if beside { 2 } else { max_lines };
             for (n, line) in lines.iter().take(max_lines).enumerate() {
                 let line = if n + 1 == max_lines && lines.len() > max_lines {
                     ui.ellipsize(&format!("{line}…"), room, 12.0)
@@ -348,16 +355,20 @@ impl Versus {
                 };
                 ui.text(&line, tx, cell.y + 31.0 + n as f32 * 15.0, 12.0, MUTED, false);
             }
-            let pip_y = cell.y + card_h - 13.0;
+            let pip_y = if beside { cell.y + 19.0 } else { cell.y + card_h - 13.0 };
             match strength {
                 Some(s) => {
-                    opponents::draw_strength(tx, pip_y, s, 7.0);
+                    let px = if beside { tx + room - pips_w } else { tx };
+                    opponents::draw_strength(px, pip_y, s, 7.0);
                     if hover {
-                        let pips = Rect::new(tx, pip_y - 6.0, opponents::strength_width(7.0), 12.0);
+                        let pips = Rect::new(px, pip_y - 6.0, pips_w, 12.0);
                         if ui.hovering(pips) {
                             tip = Some((opponents::strength_label(s), pips));
                         }
                     }
+                }
+                None if beside => {
+                    crate::icons::draw(Icon::Globe, vec2(tx + room - 6.0, pip_y), 12.0, MUTED);
                 }
                 None => {
                     crate::icons::draw(Icon::Globe, vec2(tx + 6.0, pip_y), 12.0, MUTED);

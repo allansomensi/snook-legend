@@ -2792,21 +2792,28 @@ fn cue_card(ui: &mut Ui, p: &Profile, r: Rect) {
     rrect(bar, 2.0, Color::new(1.0, 1.0, 1.0, 0.1));
     rrect(Rect::new(bar.x, bar.y, bar.w * progress, bar.h), 2.0, GOLD);
     // Its record: games, wins and balls made with it.
+    let mut most_y = r.y + 88.0;
     if let Some(s) = p.cue_stats.iter().find(|s| s.code == code).filter(|s| s.games > 0) {
         let rate = s.wins * 100 / s.games;
         let text = tw(
             "{games} games · {rate}% won · {balls} balls made",
             &[("games", &s.games), ("rate", &rate), ("balls", &s.potted)],
         );
-        let (text, size) = ui.fitted(&text, 12.0, room, false);
-        ui.text(&text, x, r.y + 68.0, size, CREAM, false);
+        // Over two lines rather than cut short.
+        let lines = ui.wrap(&text, room, 12.0);
+        for (k, line) in lines.iter().take(2).enumerate() {
+            ui.text(line, x, r.y + 66.0 + k as f32 * 15.0, 12.0, CREAM, false);
+        }
+        most_y += 15.0 * (lines.len().clamp(1, 2) - 1) as f32;
     }
     if let Some((best, n)) = p.cue_wins.first().filter(|(c, n)| c != code && *n > wins(code)) {
         let best = shop::item(best).map_or(best.as_str(), |i| t(i.name));
         let text =
             tw("Most wins: {cue} (level {n})", &[("cue", &best), ("n", &shop::cue_level(*n))]);
         let (text, size) = ui.fitted(&text, 12.0, room, false);
-        ui.text(&text, x, r.y + 88.0, size, MUTED, false);
+        if most_y + size <= r.y + r.h {
+            ui.text(&text, x, most_y, size, MUTED, false);
+        }
     }
 }
 

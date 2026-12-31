@@ -225,6 +225,116 @@ pub fn valid_password(password: &str) -> bool {
         && !password.chars().all(|c| Some(c) == first)
 }
 
+/// What a player is told of a [`common_password`].
+pub const COMMON_PASSWORD: &str = "This password is too easy to guess. Choose another one.";
+
+/// Passwords that follow every rule of [`valid_password`] and are among the
+/// first anyone tries: those of the lists of leaked passwords (in English,
+/// Portuguese and Spanish), the keyboard's rows and the game's own name.
+const COMMON_PASSWORDS: &[&str] = &[
+    "1q2w3e4r",
+    "1q2w3e4r5t",
+    "1qaz2wsx",
+    "1qazxsw2",
+    "a1b2c3d4",
+    "abc12345",
+    "abc123456",
+    "abcd1234",
+    "abcdefgh",
+    "admin123",
+    "administrator",
+    "alexandre",
+    "asdf1234",
+    "asdfasdf",
+    "asdfghjk",
+    "asdfghjkl",
+    "baseball",
+    "basketball",
+    "beatriz1",
+    "billiards",
+    "brasil123",
+    "changeme",
+    "charlie1",
+    "computer",
+    "contrasena",
+    "contraseña",
+    "corinthians",
+    "corinthians1",
+    "dragon123",
+    "eunaosei",
+    "flamengo",
+    "flamengo1",
+    "flamengo10",
+    "football",
+    "football1",
+    "gabriel1",
+    "gabriel123",
+    "iloveyou",
+    "iloveyou1",
+    "internet",
+    "jesus123",
+    "jesuscristo",
+    "letmein1",
+    "liverpool",
+    "manchester",
+    "michael1",
+    "minecraft",
+    "mudar123",
+    "palmeiras",
+    "pass1234",
+    "passw0rd",
+    "password",
+    "password!",
+    "password1",
+    "password12",
+    "password123",
+    "password1234",
+    "pokemon1",
+    "princesa",
+    "princess",
+    "princess1",
+    "q1w2e3r4",
+    "q1w2e3r4t5",
+    "qazwsxedc",
+    "qwer1234",
+    "qwert123",
+    "qwert12345",
+    "qwerty12",
+    "qwerty123",
+    "qwerty1234",
+    "qwertyui",
+    "qwertyuiop",
+    "sample123",
+    "saopaulo",
+    "senha123",
+    "senha1234",
+    "senha12345",
+    "senhasenha",
+    "sinuca123",
+    "snooklegend",
+    "snooklegend1",
+    "snooklegend123",
+    "starwars",
+    "sunshine",
+    "superman",
+    "superman1",
+    "teamomucho",
+    "teste123",
+    "trustno1",
+    "welcome1",
+    "welcome123",
+    "whatever",
+    "zaq12wsx",
+    "zxcvbnm1",
+    "zxcvbnm123",
+];
+
+/// Whether `password` is one of the first anyone would guess (however its
+/// letters are cased). Asked where a password is chosen, never at sign-in.
+pub fn common_password(password: &str) -> bool {
+    COMMON_PASSWORDS.contains(&password.to_lowercase().as_str())
+}
+
 /// A country code from [`COUNTRIES`] (or the empty string: not set).
 pub fn valid_country(code: &str) -> bool {
     code.is_empty() || country_index(code).is_some()
@@ -3343,6 +3453,11 @@ mod tests {
         assert!(!valid_password("１２３４５６７８"));
         assert!(valid_password("çãõéçãõé"));
         assert!(!valid_password(&"é".repeat(37)), "74 bytes");
+        assert!(common_password("Password123") && common_password("senha123"));
+        assert!(!common_password("secret12"));
+        for p in COMMON_PASSWORDS {
+            assert!(valid_password(p) && p.to_lowercase() == *p, "{p}: never reached");
+        }
     }
 
     #[test]

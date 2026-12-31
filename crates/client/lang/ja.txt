@@ -1161,6 +1161,7 @@ Guests can't play for coins.	ゲストはコインを賭けてプレイできま
 Only items sold for coins can be given.	プレゼントできるのは、コインで販売されているアイテムだけです。
 Password changed.	パスワードを変更しました。
 Passwords need 8 or more characters, not only digits.	パスワードは8文字以上必要で、数字だけは使えません。
+This password is too easy to guess. Choose another one.	このパスワードは推測されやすすぎます。別のものを選んでください。
 Recovery e-mail removed.	復旧用メールを削除しました。
 Recovery e-mail saved.	復旧用メールを保存しました。
 Something went wrong. Please try again.	問題が発生しました。もう一度お試しください。
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	コインを購入するにはログインしてくださ�
 Sign in to become VIP.	VIPになるにはログインしてください。
 how play goes on after the break is undecided	ブレイク後の続け方がまだ決まっていません
 Finish your game, and leave your table, the queue or your tournament first.	先にゲームを終え、テーブル、待機列、トーナメントから抜けてください。
+You have the highest bid in an auction: wait for it to end first.	オークションで最高額を入札中です。先に終了をお待ちください。
 That choice can't be made now.	今はその選択はできません。
 That medal can't be.	そのメダルは存在しません。
 {name}'s tournament	{name}のトーナメント

@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Vendégek nem játszhatnak érmékért.
 Only items sold for coins can be given.	Csak érmékért kapható tárgyakat lehet ajándékozni.
 Password changed.	Jelszó módosítva.
 Passwords need 8 or more characters, not only digits.	A jelszó legalább 8 karakter legyen, ne csak számjegy.
+This password is too easy to guess. Choose another one.	Ezt a jelszót túl könnyű kitalálni. Válassz másikat.
 Recovery e-mail removed.	Helyreállítási e-mail eltávolítva.
 Recovery e-mail saved.	Helyreállítási e-mail mentve.
 Something went wrong. Please try again.	Hiba történt. Próbáld újra.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Jelentkezz be az érmevásárláshoz.
 Sign in to become VIP.	Jelentkezz be, hogy VIP lehess.
 how play goes on after the break is undecided	még nem dőlt el, hogyan folytatódik a játék a kezdőlökés után
 Finish your game, and leave your table, the queue or your tournament first.	Előbb fejezd be a játszmádat, és hagyd el az asztalodat, a várakozási sort vagy a versenyedet.
+You have the highest bid in an auction: wait for it to end first.	Egy árverésen tiéd a legmagasabb licit: előbb várd meg, amíg véget ér.
 That choice can't be made now.	Ez a választás most nem lehetséges.
 That medal can't be.	Ilyen érem nem létezik.
 {name}'s tournament	{name} versenye

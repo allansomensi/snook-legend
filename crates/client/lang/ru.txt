@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Гости не могут играть на мон
 Only items sold for coins can be given.	Дарить можно только предметы, которые продаются за монеты.
 Password changed.	Пароль изменён.
 Passwords need 8 or more characters, not only digits.	Пароль: 8 символов или больше, не только цифры.
+This password is too easy to guess. Choose another one.	Этот пароль слишком легко угадать. Выберите другой.
 Recovery e-mail removed.	Почта для восстановления удалена.
 Recovery e-mail saved.	Почта для восстановления сохранена.
 Something went wrong. Please try again.	Что-то пошло не так. Попробуйте ещё раз.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Войдите, чтобы купить монеты.
 Sign in to become VIP.	Войдите, чтобы стать VIP.
 how play goes on after the break is undecided	ещё не решено, как продолжится игра после разбоя
 Finish your game, and leave your table, the queue or your tournament first.	Сначала доиграйте партию и покиньте стол, очередь или турнир.
+You have the highest bid in an auction: wait for it to end first.	У вас самая высокая ставка на аукционе: сначала дождитесь его окончания.
 That choice can't be made now.	Этот выбор сейчас недоступен.
 That medal can't be.	Такой медали не существует.
 {name}'s tournament	Турнир игрока {name}

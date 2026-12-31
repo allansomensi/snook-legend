@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Invitații nu pot juca pe monede.
 Only items sold for coins can be given.	Se pot dărui doar obiectele care se vând pe monede.
 Password changed.	Parola a fost schimbată.
 Passwords need 8 or more characters, not only digits.	Parola trebuie să aibă 8 sau mai multe caractere, nu doar cifre.
+This password is too easy to guess. Choose another one.	Această parolă este prea ușor de ghicit. Alege alta.
 Recovery e-mail removed.	E-mailul de recuperare a fost eliminat.
 Recovery e-mail saved.	E-mailul de recuperare a fost salvat.
 Something went wrong. Please try again.	Ceva n-a mers bine. Încearcă din nou.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Conectează-te ca să cumperi monede.
 Sign in to become VIP.	Conectează-te ca să devii VIP.
 how play goes on after the break is undecided	încă nu s-a decis cum continuă jocul după spargere
 Finish your game, and leave your table, the queue or your tournament first.	Termină-ți partida și părăsește mai întâi masa, coada sau turneul.
+You have the highest bid in an auction: wait for it to end first.	Ai cea mai mare ofertă la o licitație: așteaptă mai întâi să se termine.
 That choice can't be made now.	Alegerea nu poate fi făcută acum.
 That medal can't be.	Medalia nu există.
 {name}'s tournament	Turneul lui {name}

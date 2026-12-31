@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Gli ospiti non possono giocare per monete.
 Only items sold for coins can be given.	Si possono regalare solo oggetti venduti per monete.
 Password changed.	Password cambiata.
 Passwords need 8 or more characters, not only digits.	La password deve avere almeno 8 caratteri, non solo cifre.
+This password is too easy to guess. Choose another one.	Questa password è troppo facile da indovinare. Scegline un'altra.
 Recovery e-mail removed.	E-mail di recupero rimossa.
 Recovery e-mail saved.	E-mail di recupero salvata.
 Something went wrong. Please try again.	Qualcosa è andato storto. Riprova.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Accedi per comprare monete.
 Sign in to become VIP.	Accedi per diventare VIP.
 how play goes on after the break is undecided	non si è ancora deciso come continua il gioco dopo la spaccata
 Finish your game, and leave your table, the queue or your tournament first.	Prima finisci la partita e lascia il tavolo, la coda o il torneo.
+You have the highest bid in an auction: wait for it to end first.	Hai l'offerta più alta in un'asta: aspetta prima che finisca.
 That choice can't be made now.	Questa scelta non si può fare ora.
 That medal can't be.	Quella medaglia non esiste.
 {name}'s tournament	Torneo di {name}

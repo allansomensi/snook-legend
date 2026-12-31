@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Misafirler jetonla oynayamaz.
 Only items sold for coins can be given.	Yalnızca jetonla satılan eşyalar hediye edilebilir.
 Password changed.	Şifre değiştirildi.
 Passwords need 8 or more characters, not only digits.	Şifre en az 8 karakter olmalı ve yalnızca rakamlardan oluşmamalı.
+This password is too easy to guess. Choose another one.	Bu şifreyi tahmin etmek çok kolay. Başka bir tane seç.
 Recovery e-mail removed.	Kurtarma e-postası kaldırıldı.
 Recovery e-mail saved.	Kurtarma e-postası kaydedildi.
 Something went wrong. Please try again.	Bir sorun oluştu. Lütfen tekrar dene.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Jeton satın almak için giriş yap.
 Sign in to become VIP.	VIP olmak için giriş yap.
 how play goes on after the break is undecided	açılıştan sonra oyunun nasıl devam edeceğine henüz karar verilmedi
 Finish your game, and leave your table, the queue or your tournament first.	Önce oyununu bitir; masandan, sıradan veya turnuvandan çık.
+You have the highest bid in an auction: wait for it to end first.	Bir açık artırmada en yüksek teklif senin: önce bitmesini bekle.
 That choice can't be made now.	Bu seçim şu anda yapılamaz.
 That medal can't be.	Böyle bir madalya olamaz.
 {name}'s tournament	Turnuva: {name}

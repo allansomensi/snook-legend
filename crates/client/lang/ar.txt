@@ -1161,6 +1161,7 @@ Guests can't play for coins.	لا يمكن للضيوف اللعب مقابل ا
 Only items sold for coins can be given.	لا يمكن إهداء إلا العناصر التي تباع بالعملات.
 Password changed.	تم تغيير كلمة المرور.
 Passwords need 8 or more characters, not only digits.	يجب أن تتكون كلمة المرور من 8 أحرف أو أكثر، لا أرقام فقط.
+This password is too easy to guess. Choose another one.	كلمة المرور هذه سهلة التخمين. اختر كلمة أخرى.
 Recovery e-mail removed.	تمت إزالة بريد الاسترداد.
 Recovery e-mail saved.	تم حفظ بريد الاسترداد.
 Something went wrong. Please try again.	حدث خلل ما. يرجى المحاولة مرة أخرى.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	سجل الدخول لشراء العملات.
 Sign in to become VIP.	سجل الدخول لتصبح عضو VIP.
 how play goes on after the break is undecided	لم يحسم بعد كيف يستمر اللعب بعد الافتتاحية
 Finish your game, and leave your table, the queue or your tournament first.	أكمل مباراتك، وغادر طاولتك أو قائمة الانتظار أو بطولتك أولا.
+You have the highest bid in an auction: wait for it to end first.	لديك أعلى مزايدة في مزاد: انتظر حتى ينتهي أولا.
 That choice can't be made now.	لا يمكن اتخاذ هذا الاختيار الآن.
 That medal can't be.	هذه الميدالية غير ممكنة.
 {name}'s tournament	بطولة {name}

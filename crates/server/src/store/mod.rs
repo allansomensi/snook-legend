@@ -385,7 +385,7 @@ pub struct Cohort {
 
 /// Percent of `came` in `eligible` (None without any).
 pub fn percent(came: i64, eligible: i64) -> Option<f64> {
-    (eligible > 0).then(|| came as f64 * 100.0 / eligible as f64)
+    (eligible > 0).then_some(came as f64 * 100.0 / eligible as f64)
 }
 
 /// One hour of activity (`hour` is Unix seconds / 3600).
@@ -1729,6 +1729,11 @@ impl Store {
     /// Marks a payment refunded; false if it already was (or is unknown).
     pub async fn refund_payment(&self, id: &str) -> StoreResult<bool> {
         dispatch!(self, s => s.refund_payment(id))
+    }
+    /// Marks a refunded payment paid again (its dispute was won); false if
+    /// it wasn't refunded (or is unknown).
+    pub async fn unrefund_payment(&self, id: &str) -> StoreResult<bool> {
+        dispatch!(self, s => s.unrefund_payment(id))
     }
     pub async fn ledger(&self, user_id: i64, limit: u32) -> StoreResult<Vec<LedgerRow>> {
         dispatch!(self, s => s.ledger(user_id, limit))

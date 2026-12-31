@@ -643,6 +643,10 @@ impl Store {
     ) -> StoreResult<BidOutcome> {
         dispatch!(self, s => s.bid(id, user_id, amount, now, window, extension))
     }
+    /// Whether `user_id` has the highest bid in an auction not settled yet.
+    pub async fn leads_auction(&self, user_id: i64) -> StoreResult<bool> {
+        dispatch!(self, s => s.leads_auction(user_id))
+    }
     /// Calls an auction off (not settled yet), giving the leader's coins
     /// back: Some(the leader and bid given back), None when it can't be.
     pub async fn cancel_auction(

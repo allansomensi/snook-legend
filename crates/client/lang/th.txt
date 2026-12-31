@@ -1161,6 +1161,7 @@ Guests can't play for coins.	ผู้เยี่ยมชม​เล่น​
 Only items sold for coins can be given.	มอบ​เป็น​ของขวัญ​ได้​เฉพาะ​ไอเท็ม​ที่​ขาย​ด้วย​เหรียญ
 Password changed.	เปลี่ยน​รหัสผ่าน​แล้ว
 Passwords need 8 or more characters, not only digits.	รหัสผ่าน​ต้อง​มี 8 ตัวอักษร​ขึ้นไป และ​ไม่​ใช่​ตัวเลข​ล้วน
+This password is too easy to guess. Choose another one.	รหัสผ่าน​นี้​เดา​ง่าย​เกินไป เลือก​รหัส​อื่น
 Recovery e-mail removed.	ลบ​อีเมล​กู้​คืน​บัญชี​แล้ว
 Recovery e-mail saved.	บันทึก​อีเมล​กู้​คืน​บัญชี​แล้ว
 Something went wrong. Please try again.	เกิด​ข้อผิดพลาด โปรด​ลอง​อีกครั้ง
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	เข้าสู่ระบบ​เพื่อ​ซ�
 Sign in to become VIP.	เข้าสู่ระบบ​เพื่อ​สมัคร VIP
 how play goes on after the break is undecided	ยัง​ไม่​ได้​เลือก​วิธี​เล่น​ต่อ​หลัง​การ​เบรก
 Finish your game, and leave your table, the queue or your tournament first.	จบเกม​ของ​คุณ และ​ออกจาก​โต๊ะ คิว หรือ​ทัวร์นาเมนต์​ก่อน
+You have the highest bid in an auction: wait for it to end first.	คุณ​เป็น​ผู้​เสนอ​ราคา​สูงสุด​ใน​การประมูล: รอ​ให้​จบ​ก่อน
 That choice can't be made now.	ตอนนี้​เลือก​แบบ​นั้น​ไม่​ได้
 That medal can't be.	เหรียญรางวัล​นั้น​เป็นไปไม่ได้
 {name}'s tournament	ทัวร์นาเมนต์ของ {name}

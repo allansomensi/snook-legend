@@ -1161,6 +1161,7 @@ Guests can't play for coins.	Гості не можуть грати на мон
 Only items sold for coins can be given.	Дарувати можна лише предмети, що продаються за монети.
 Password changed.	Пароль змінено.
 Passwords need 8 or more characters, not only digits.	Пароль має містити 8 або більше символів, не лише цифри.
+This password is too easy to guess. Choose another one.	Цей пароль надто легко вгадати. Виберіть інший.
 Recovery e-mail removed.	Пошту для відновлення видалено.
 Recovery e-mail saved.	Пошту для відновлення збережено.
 Something went wrong. Please try again.	Щось пішло не так. Спробуйте ще раз.
@@ -2041,6 +2042,7 @@ Sign in to buy coins.	Увійдіть, щоб купити монети.
 Sign in to become VIP.	Увійдіть, щоб стати VIP.
 how play goes on after the break is undecided	як продовжити гру після розбиття, ще не вирішено
 Finish your game, and leave your table, the queue or your tournament first.	Спершу завершіть партію й покиньте стіл, чергу або турнір.
+You have the highest bid in an auction: wait for it to end first.	У вас найвища ставка на аукціоні: спершу дочекайтеся його завершення.
 That choice can't be made now.	Цей вибір зараз неможливий.
 That medal can't be.	Такої медалі не може бути.
 {name}'s tournament	Турнір {name}

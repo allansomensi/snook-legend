@@ -653,6 +653,7 @@ Username	ইউজারনেম
 Usernames have 3–16 letters, digits or underscores.	ইউজারনেমে 3–16টি অক্ষর, সংখ্যা বা আন্ডারস্কোর থাকে।
 {keys} (jump & massé)	{keys} (জাম্প ও মাসে)
 You win!	আপনি জিতেছেন!
+You lost	আপনি হেরেছেন
 Your name	আপনার নাম
 Your opponent went back to the lounge.	আপনার প্রতিপক্ষ লাউঞ্জে ফিরে গেছেন।
 Your turn	আপনার পালা
@@ -2827,3 +2828,5 @@ Copy link	লিংক কপি করুন
 Send feedback	মতামত পাঠান
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	কোনো বাগ, কোনো আইডিয়া, এমন কিছু যা আপনি বদলাতে চান: {address}-এ লিখুন, যা সরাসরি গেমের নির্মাতার কাছে পৌঁছায়।
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend-এ আমার সাথে 3D পুল খেলো: আসল পদার্থবিদ্যা, অনলাইন, ফোন আর কম্পিউটারে। {url}
+Show password	পাসওয়ার্ড দেখান
+Hide password	পাসওয়ার্ড লুকান

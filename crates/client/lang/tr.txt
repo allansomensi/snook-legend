@@ -653,6 +653,7 @@ Username	Kullanıcı adı
 Usernames have 3–16 letters, digits or underscores.	Kullanıcı adları 3–16 harf, rakam veya alt çizgiden oluşur.
 {keys} (jump & massé)	{keys} (zıplatma ve masse)
 You win!	Kazandın!
+You lost	Kaybettin
 Your name	Adın
 Your opponent went back to the lounge.	Rakibin lobiye döndü.
 Your turn	Sıra sende
@@ -2827,3 +2828,5 @@ Copy link	Bağlantıyı kopyala
 Send feedback	Geri bildirim gönder
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bir hata, bir fikir, değiştireceğin bir şey: {address} adresine yaz, oyunu yapan kişiye ulaşır.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend'da benimle 3D bilardo oyna: gerçek fizik, çevrim içi, telefonda ve bilgisayarda. {url}
+Show password	Şifreyi göster
+Hide password	Şifreyi gizle

@@ -532,6 +532,12 @@ pub fn keyboard_pan() -> f32 {
     f32::from_bits(KEYBOARD_PAN.load(std::sync::atomic::Ordering::Relaxed))
 }
 
+/// The size of second lines and hints: a little larger on a phone, held at
+/// arm's length with a screen a few centimetres tall.
+pub fn small_text() -> f32 {
+    if crate::touch::enabled() { 13.5 } else { 12.0 }
+}
+
 pub fn update_scale(preference: f32) {
     let (sw, sh) = (screen_width().max(1.0), screen_height().max(1.0));
     // A touch screen: as large as the screens allow, MIN_UI_HEIGHT units
@@ -645,6 +651,12 @@ pub struct Ui {
     area_first: Option<(u64, usize)>,
     /// The focused single-line field's first character in view, likewise.
     input_first: Option<(u64, usize)>,
+    /// The password field whose text is shown, and the frame it was last
+    /// drawn in; and, for the one being drawn, the room its eye takes at
+    /// the end and whether its text shows.
+    revealed: Option<(u64, u64)>,
+    password_end: f32,
+    password_shown: bool,
     /// A chat log held by a finger: (log, where the press was, its scroll
     /// then, whether it became a drag).
     log_grab: Option<(u64, f32, usize, bool)>,
@@ -717,6 +729,9 @@ impl Ui {
             cursor_owner: None,
             area_first: None,
             input_first: None,
+            revealed: None,
+            password_end: 0.0,
+            password_shown: false,
             log_grab: None,
             overlays: std::cell::RefCell::new(Vec::new()),
             panels: std::cell::RefCell::new(Vec::new()),
@@ -1738,9 +1753,36 @@ impl Ui {
         self.input(id, r, value, max_len, false)
     }
 
-    /// Like [`Ui::text_input`], but shows dots instead of the characters.
+    /// Like [`Ui::text_input`], but shows dots instead of the characters,
+    /// with an eye at its end to read them (until it is pressed again, the
+    /// field is emptied or its screen left).
     pub fn password_input(&mut self, id: u64, r: Rect, value: &mut String, max_len: usize) -> bool {
-        self.input(id, r, value, max_len, true)
+        let frame = self.frame;
+        let shown = self.revealed.is_some_and(|(f, seen)| f == id && frame <= seen + 1)
+            && !value.is_empty();
+        if shown {
+            self.revealed = Some((id, frame));
+        }
+        self.password_end = if value.is_empty() { 0.0 } else { r.h - 4.0 };
+        self.password_shown = shown;
+        let enter = self.input(id, r, value, max_len, true);
+        if self.password_end > 0.0 {
+            let eye = Rect::new(r.x + r.w - r.h + 2.0, r.y + 2.0, r.h - 4.0, r.h - 4.0);
+            let tip = if shown {
+                crate::i18n::t("Hide password")
+            } else {
+                crate::i18n::t("Show password")
+            };
+            if self.icon_button_ex(eye, crate::icons::Icon::Eye, tip, true, true) {
+                self.revealed = (!shown).then_some((id, frame));
+            }
+            if !shown {
+                // Struck through: what is there can't be seen.
+                let (c, d) = (vec2(eye.x + eye.w / 2.0, eye.y + eye.h / 2.0), eye.h * 0.24);
+                draw_line(c.x - d, c.y - d, c.x + d, c.y + d, 1.8, CREAM);
+            }
+        }
+        enter
     }
 
     /// How tall a [`Ui::text_area`] `width` wide is with `value` in it: a
@@ -2052,7 +2094,7 @@ impl Ui {
     /// repeat (macroquad reports only the first press).
     fn key_fires(&mut self, key: KeyCode) -> bool {
         let now = get_time();
-        if is_key_pressed(key) {
+        if key_pressed(key) {
             self.repeat = Some((key, now + 0.45));
             return true;
         }
@@ -2096,12 +2138,18 @@ impl Ui {
         if self.focus == Some(id) {
             submitted = self.edit(value, max_len, masked);
         }
-        let shown: Vec<char> =
-            if masked { vec!['•'; value.chars().count()] } else { value.chars().collect() };
+        let shown: Vec<char> = if masked && !self.password_shown {
+            vec!['•'; value.chars().count()]
+        } else {
+            value.chars().collect()
+        };
+        // A password's eye, at the end of its field, is no part of it.
+        let end = if masked { self.password_end } else { 0.0 };
+        let text_r = Rect::new(r.x, r.y, r.w - end, r.h);
         let stops = caret_stops(&shown, masked);
         // Scroll so the caret stays visible: as much text as fits, ending
         // at the caret when the caret would be off the right edge.
-        let room = r.w - 20.0;
+        let room = r.w - 20.0 - end;
         let caret = if self.focus == Some(id) { self.cursor.min(shown.len()) } else { shown.len() };
         let width_of = |ui: &Ui, a: usize, b: usize| {
             ui.text_size(&shown[a..b].iter().collect::<String>(), size, false).x
@@ -2148,7 +2196,7 @@ impl Ui {
         };
         // Focus changes after typing is handled, so nothing typed is lost.
         if self.field_press() {
-            if self.field_hit(r) {
+            if self.field_hit(text_r) {
                 self.field_tapped = true;
                 if self.focus != Some(id) {
                     while get_char_pressed().is_some() {}
@@ -2191,6 +2239,9 @@ impl Ui {
                         self.active = Some(id);
                     }
                 }
+            } else if self.focus == Some(id) && end > 0.0 && self.field_hit(r) {
+                // The eye: the field keeps the keyboard.
+                self.field_tapped = true;
             } else if self.focus == Some(id) {
                 self.focus = None;
                 self.anchor = None;
@@ -2254,6 +2305,7 @@ impl Ui {
         self.anchor = self.anchor.map(|a| stop_at(&stops, a));
         let mut changed = false;
         let mut typed: Vec<char> = Vec::new();
+        typed.extend(motion::scripted_text().chars());
         while let Some(c) = get_char_pressed() {
             if takes_char(c, ON_SCREEN_ERASE) && !ctrl {
                 typed.push(c);

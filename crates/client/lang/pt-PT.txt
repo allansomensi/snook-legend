@@ -653,6 +653,7 @@ Username	Nome de utilizador
 Usernames have 3–16 letters, digits or underscores.	Os nomes de utilizador têm 3 a 16 letras, algarismos ou sublinhados.
 {keys} (jump & massé)	{keys} (salto e massé)
 You win!	Ganhaste!
+You lost	Perdeste
 Your name	O teu nome
 Your opponent went back to the lounge.	O teu adversário voltou ao salão.
 Your turn	A tua vez
@@ -2827,3 +2828,5 @@ Copy link	Copiar ligação
 Send feedback	Enviar sugestões
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Um erro, uma ideia, algo que mudarias: escreve para {address}, que chega a quem faz o jogo.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Vem jogar bilhar 3D comigo no Snook Legend: física a sério, online, no telemóvel e no computador. {url}
+Show password	Mostrar palavra-passe
+Hide password	Ocultar palavra-passe

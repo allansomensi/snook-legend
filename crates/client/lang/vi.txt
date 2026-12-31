@@ -653,6 +653,7 @@ Username	Tên người dùng
 Usernames have 3–16 letters, digits or underscores.	Tên người dùng gồm 3–16 chữ cái, chữ số hoặc dấu gạch dưới.
 {keys} (jump & massé)	{keys} (nhảy bi & massé)
 You win!	Bạn thắng!
+You lost	Bạn đã thua
 Your name	Tên của bạn
 Your opponent went back to the lounge.	Đối thủ của bạn đã quay về sảnh.
 Your turn	Lượt của bạn
@@ -2827,3 +2828,5 @@ Copy link	Sao chép liên kết
 Send feedback	Gửi góp ý
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Một lỗi, một ý tưởng, điều bạn muốn thay đổi: hãy viết tới {address}, thư sẽ đến tận người làm trò chơi.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Chơi bi-a 3D với mình trong Snook Legend nhé: vật lý thật, trực tuyến, trên điện thoại và máy tính. {url}
+Show password	Hiện mật khẩu
+Hide password	Ẩn mật khẩu

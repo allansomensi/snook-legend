@@ -653,6 +653,7 @@ Username	ชื่อผู้ใช้
 Usernames have 3–16 letters, digits or underscores.	ชื่อผู้ใช้​ต้อง​มี 3–16 ตัว: ตัวอักษร ตัวเลข หรือ​ขีด​ล่าง
 {keys} (jump & massé)	{keys} (ลูกกระโดด​และ​มาสเซ่)
 You win!	คุณชนะ!
+You lost	คุณแพ้
 Your name	ชื่อ​ของ​คุณ
 Your opponent went back to the lounge.	คู่แข่ง​ของ​คุณ​กลับ​ไป​ที่​ล็อบบี้​แล้ว
 Your turn	ตา​ของ​คุณ
@@ -2827,3 +2828,5 @@ Copy link	คัดลอกลิงก์
 Send feedback	ส่งความคิดเห็น
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	ข้อผิดพลาด ไอเดีย หรือสิ่งที่อยากให้เปลี่ยน: เขียนถึง {address} ซึ่งส่งตรงถึงคนที่ทำเกมนี้
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	มาเล่นพูล 3D กับฉันใน Snook Legend: ฟิสิกส์สมจริง ออนไลน์ บนมือถือและคอมพิวเตอร์ {url}
+Show password	แสดงรหัสผ่าน
+Hide password	ซ่อนรหัสผ่าน

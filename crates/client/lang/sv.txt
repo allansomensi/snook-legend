@@ -653,6 +653,7 @@ Username	Användarnamn
 Usernames have 3–16 letters, digits or underscores.	Användarnamn har 3–16 bokstäver, siffror eller understreck.
 {keys} (jump & massé)	{keys} (hopp och massé)
 You win!	Du vann!
+You lost	Du förlorade
 Your name	Ditt namn
 Your opponent went back to the lounge.	Din motståndare gick tillbaka till loungen.
 Your turn	Din tur
@@ -2827,3 +2828,5 @@ Copy link	Kopiera länk
 Send feedback	Skicka feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	En bugg, en idé, något du skulle ändra: skriv till {address}, som når den som gör spelet.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Spela 3D-pool med mig i Snook Legend: verklig fysik, online, på mobil och dator. {url}
+Show password	Visa lösenord
+Hide password	Dölj lösenord

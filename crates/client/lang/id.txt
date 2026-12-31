@@ -653,6 +653,7 @@ Username	Nama pengguna
 Usernames have 3–16 letters, digits or underscores.	Nama pengguna terdiri dari 3–16 huruf, angka, atau garis bawah.
 {keys} (jump & massé)	{keys} (jump & massé)
 You win!	Kamu menang!
+You lost	Kamu kalah
 Your name	Namamu
 Your opponent went back to the lounge.	Lawanmu kembali ke lobi.
 Your turn	Giliranmu
@@ -2827,3 +2828,5 @@ Copy link	Salin tautan
 Send feedback	Kirim masukan
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bug, ide, sesuatu yang ingin kamu ubah: tulis ke {address}, langsung sampai ke pembuat game.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Ayo main biliar 3D denganku di Snook Legend: fisika nyata, online, di ponsel dan komputer. {url}
+Show password	Tampilkan kata sandi
+Hide password	Sembunyikan kata sandi

@@ -653,6 +653,7 @@ Username	Uživatelské jméno
 Usernames have 3–16 letters, digits or underscores.	Uživatelská jména mají 3–16 písmen, číslic nebo podtržítek.
 {keys} (jump & massé)	{keys} (skok a massé)
 You win!	Vyhráváš!
+You lost	Prohra
 Your name	Tvoje jméno
 Your opponent went back to the lounge.	Soupeř se vrátil do herny.
 Your turn	Jsi na tahu
@@ -2827,3 +2828,5 @@ Copy link	Kopírovat odkaz
 Send feedback	Poslat zpětnou vazbu
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Chyba, nápad, něco, co bys změnil: napiš na {address}, dostane to ten, kdo hru dělá.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Pojď si se mnou zahrát 3D kulečník ve hře Snook Legend: skutečná fyzika, online, na telefonu i počítači. {url}
+Show password	Zobrazit heslo
+Hide password	Skrýt heslo

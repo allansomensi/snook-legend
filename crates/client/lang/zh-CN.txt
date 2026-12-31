@@ -653,6 +653,7 @@ Username	用户名
 Usernames have 3–16 letters, digits or underscores.	用户名须为3–16个字母、数字或下划线。
 {keys} (jump & massé)	{keys}（跳球和扎杆）
 You win!	你赢了！
+You lost	你输了
 Your name	你的名字
 Your opponent went back to the lounge.	你的对手已返回大厅。
 Your turn	轮到你
@@ -2827,3 +2828,5 @@ Copy link	复制链接
 Send feedback	发送反馈
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	发现错误、有个想法或想改变什么：写信到 {address}，会直接送到制作游戏的人手里。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	来 Snook Legend 和我一起打3D台球吧：真实物理，在线对战，手机电脑都能玩。{url}
+Show password	显示密码
+Hide password	隐藏密码

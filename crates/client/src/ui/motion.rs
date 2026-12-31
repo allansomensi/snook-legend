@@ -736,6 +736,8 @@ thread_local! {
     /// the mouse's back button.
     static SCRIPT_KEYS: std::cell::RefCell<(Vec<KeyCode>, bool, bool)> =
         const { std::cell::RefCell::new((Vec::new(), false, false)) };
+    static SCRIPT_TEXT: std::cell::RefCell<String> =
+        const { std::cell::RefCell::new(String::new()) };
 }
 
 /// The script pressed `key` this frame.
@@ -748,6 +750,11 @@ pub(super) fn scripted_shift() -> bool {
     SCRIPT_KEYS.with(|k| k.borrow().1)
 }
 
+/// What the script types this frame.
+pub(super) fn scripted_text() -> String {
+    SCRIPT_TEXT.with(|t| std::mem::take(&mut *t.borrow_mut()))
+}
+
 /// The script pressed the mouse's back button this frame.
 pub(super) fn scripted_back() -> bool {
     SCRIPT_KEYS.with(|k| k.borrow().2)
@@ -758,8 +765,8 @@ pub(super) fn scripted_back() -> bool {
 /// `40:move 600 300;45:wheel -3;50:down;52:up` (interface units; the wheel
 /// in the platform's raw steps, -1 a notch down on Linux); keys too
 /// (`60:key tab`, `61:key shift+tab`, `62:key enter`: tab, enter, space,
-/// escape and the arrows) and the mouse's back button (`70:back`). None: no
-/// script.
+/// escape and the arrows), text (`65:type Ana`) and the mouse's back button
+/// (`70:back`). None: no script.
 pub(super) fn scripted_input(frame: u64) -> Option<Scripted> {
     SCRIPT.with(|cell| {
         let mut cell = cell.borrow_mut();
@@ -821,6 +828,9 @@ pub(super) fn scripted_input(frame: u64) -> Option<Scripted> {
                     keys.1 |= shift;
                 }
                 Some("back") => keys.2 = true,
+                Some("type") => SCRIPT_TEXT.with(|t| {
+                    *t.borrow_mut() = words.collect::<Vec<_>>().join(" ");
+                }),
                 _ => {}
             }
         }

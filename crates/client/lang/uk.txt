@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Піск�
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Скляні стіни в синю глибину, зграї риб, корали і брижі світла
 Walls of ice blocks, furs and the northern lights overhead	Стіни з крижаних блоків, хутра і північне сяйво в небі
 Hull panels, strips of light and a great window on a planet and the stars	Панелі корпусу, смуги світла і велике вікно на планету і зорі
+Pinstripe	Тонка смужка
+Woodland camo	Лісовий камуфляж
+Picnic	Пікнік
+Sandstone	Пісковик
+Houndstooth	Гусяча лапка
+Tartan	Тартан
+Winter knit	Зимова в'язка
+Lucky dice	Щасливі кості
+Autumn leaves	Осіннє листя
+Zebra	Зебра
+Tumbling blocks	Кубики маркетрі
+Tribal bands	Племінні візерунки
+Card shark	Картковий ас
+Blue lagoon	Блакитна лагуна
+Snow camo	Сніжний камуфляж
+Greek key	Грецький меандр
+Bengal	Бенгал
+Soundwave	Звукова хвиля
+Celtic knot	Кельтський вузол
+Tortoiseshell	Черепаховий панцир
+Carbon twill	Карбон твіл
+Viper	Гадюка
+Navigator	Навігатор
+Art deco	Ар-деко
+Titanium	Титан
+Ice comet	Крижана комета
+Moon phases	Фази місяця
+Moorish star	Мавританська зірка
+Bass drop	Басовий удар
+Hypercube	Гіперкуб
+Coral snake	Коралова змія
+Kintsugi	Кінцуґі
+Fire opal	Вогняний опал
+Malachite	Малахіт
+Lapis lazuli	Лазурит
+Royal tartan	Королівський тартан
+King cobra	Королівська кобра
+Abyss	Безодня
+High roller	Великий гравець
+Agate	Агат
+Golden age	Золота доба
+Stardust	Зоряний пил
+Labyrinth	Лабіринт
+Blood moon	Кривавий місяць
+Astrolabe	Астролябія
+Oil slick	Масляна пляма
+Golden tiger	Золотий тигр
+Druid	Друїд
+Sultan	Султан
+Black opal	Чорний опал
+Grand library	Велика бібліотека
+Jazz club	Джаз-клуб
+Fifties diner	Дайнер п'ятдесятих
+Treehouse	Будиночок на дереві
+Metro station	Станція метро
+Motor garage	Автомайстерня
+Viking longhouse	Довгий дім вікінгів
+Crystal mine	Кришталева шахта
+Moroccan riad	Марокканський ріад
+Lighthouse	Маяк
+Grand casino	Гранд-казино
+Natural history museum	Музей природознавства
+Jungle temple	Храм у джунглях
+Observatory	Обсерваторія
+Opera house	Оперний театр
+Volcano forge	Вулканічна кузня
+Wizard's tower	Вежа чарівника
+Smugglers' cove	Бухта контрабандистів
+Neon alley	Неоновий провулок
+Olympus	Олімп
+Two storeys of books, rolling ladders, a globe and green reading lamps	Два яруси книжок, пересувні драбини, глобус і зелені настільні лампи
+A stage with a piano and a double bass, red curtains and spotlights	Сцена з роялем і контрабасом, червона завіса і софіти
+Chrome, a chequered floor, red booths, neon and the highway at night	Хром, шахова підлога, червоні диванчики, неон і нічне шосе
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Дощатий настил довкола могутнього стовбура, мотузяні мости, ліхтарі та крони лісу
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Глазурована плитка, склепінчаста платформа, потяг на зупинці й темний тунель
+A classic racing car, tool chests, tyres and a workbench under strip lights	Класичний гоночний автомобіль, ящики з інструментами, шини й верстак під лампами
+Carved dragon posts, round shields, furs and firelight by the fjord	Різьблені стовпи з драконами, круглі щити, хутра й відблиски вогню біля фіорду
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Дерев'яне кріплення, рейки й вагонетка, золоті жили та сяйливі кристали
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Стіни в кахлях, підковоподібні арки, фонтан і ажурні латунні ліхтарі
+The great lens, brass, a spiral stair and a stormy sea all round	Велетенська лінза, латунь, гвинтові сходи й штормове море довкола
+A roulette wheel, card tables, chandeliers, red carpet and gold	Рулетка, картярські столи, люстри, червоний килим і золото
+A great dinosaur skeleton, glass cases, marble and moonlight	Велетенський скелет динозавра, скляні вітрини, мармур і місячне сяйво
+Mossy stone, great carved faces, roots, vines and a waterfall	Замшілий камінь, величезні висічені обличчя, коріння, ліани й водоспад
+A dome open on the Milky Way, a great brass telescope and an orrery	Купол, відкритий на Чумацький Шлях, великий латунний телескоп і модель планет
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Сцена оперного театру: оксамитова завіса, позолочені ложі й вогні рампи
+Black basalt, rivers of lava, a great anvil and glowing steel	Чорний базальт, ріки лави, велике ковадло й розпечена сталь
+Potions, a great book, a crystal ball, floating candles and a starry window	Зілля, велика книга, кришталева куля, свічки в повітрі й зоряне вікно
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Морська печера з кораблем на якорі, скарби, смолоскипи й захід сонця вдалині
+Wet paving, neon signs, paper lanterns and towers in the rain	Мокра бруківка, неонові вивіски, паперові ліхтарі й вежі під дощем
+White marble columns, gold and statues above a sea of clouds at sunrise	Колони білого мармуру, золото й статуї над морем хмар на світанку

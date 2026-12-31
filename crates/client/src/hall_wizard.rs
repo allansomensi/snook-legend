@@ -599,7 +599,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     signs.quad(
         [vec3(-r, 0.004, r), vec3(r, 0.004, r), vec3(r, 0.004, -r), vec3(-r, 0.004, -r)],
         [vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, 0.0), vec2(0.0, 0.0)],
-        Color::new(0.72, 0.5, 1.0, 0.7),
+        Color::new(0.72, 0.5, 1.0, 0.32),
     );
     kit.add(signs, circle_tex, Surface::UNLIT, Layer::Blended);
 

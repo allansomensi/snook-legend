@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	หิน
 Glass walls on deep blue water, shoals of fish, coral and rippling light	ผนังกระจกมองน้ำสีน้ำเงินเข้ม ฝูงปลา ปะการัง และแสงระยิบระยับ
 Walls of ice blocks, furs and the northern lights overhead	ผนังก้อนน้ำแข็ง ขนสัตว์ และแสงเหนือบนท้องฟ้า
 Hull panels, strips of light and a great window on a planet and the stars	แผ่นลำตัวยาน แถบไฟ และหน้าต่างบานใหญ่มองดาวเคราะห์และดวงดาว
+Pinstripe	ลายริ้วเส้นเล็ก
+Woodland camo	ลายพรางป่า
+Picnic	ปิกนิก
+Sandstone	หินทราย
+Houndstooth	ลายฮาวด์สทูธ
+Tartan	ลายสก็อต
+Winter knit	ไหมพรมฤดูหนาว
+Lucky dice	ลูกเต๋านำโชค
+Autumn leaves	ใบไม้ร่วง
+Zebra	ม้าลาย
+Tumbling blocks	ลูกบาศก์ลวงตา
+Tribal bands	ลายชนเผ่า
+Card shark	เซียนไพ่
+Blue lagoon	ลากูนสีฟ้า
+Snow camo	ลายพรางหิมะ
+Greek key	ลายกรีก
+Bengal	เบงกอล
+Soundwave	คลื่นเสียง
+Celtic knot	ปมเคลต์
+Tortoiseshell	กระดองเต่า
+Carbon twill	คาร์บอนลายทแยง
+Viper	งูพิษ
+Navigator	นักเดินเรือ
+Art deco	อาร์ตเดโค
+Titanium	ไทเทเนียม
+Ice comet	ดาวหางน้ำแข็ง
+Moon phases	ข้างขึ้นข้างแรม
+Moorish star	ดาวมัวร์
+Bass drop	เบสกระหึ่ม
+Hypercube	ไฮเปอร์คิวบ์
+Coral snake	งูปะการัง
+Kintsugi	คินสึงิ
+Fire opal	โอปอลไฟ
+Malachite	มาลาไคต์
+Lapis lazuli	ลาพิสลาซูลี
+Royal tartan	ลายสก็อตราชวงศ์
+King cobra	จงอาง
+Abyss	ห้วงลึก
+High roller	นักพนันมือหนัก
+Agate	โมรา
+Golden age	ยุคทอง
+Stardust	ละอองดาว
+Labyrinth	เขาวงกต
+Blood moon	จันทร์สีเลือด
+Astrolabe	แอสโตรเลบ
+Oil slick	คราบน้ำมันสีรุ้ง
+Golden tiger	เสือทอง
+Druid	ดรูอิด
+Sultan	สุลต่าน
+Black opal	โอปอลดำ
+Grand library	หอสมุดใหญ่
+Jazz club	แจ๊สคลับ
+Fifties diner	ไดเนอร์ยุคฟิฟตี้
+Treehouse	บ้านต้นไม้
+Metro station	สถานีรถไฟใต้ดิน
+Motor garage	อู่ซ่อมรถ
+Viking longhouse	เรือนยาวไวกิ้ง
+Crystal mine	เหมืองคริสตัล
+Moroccan riad	ริยาดโมร็อกโก
+Lighthouse	ประภาคาร
+Grand casino	แกรนด์คาสิโน
+Natural history museum	พิพิธภัณฑ์ธรรมชาติวิทยา
+Jungle temple	วิหารกลางป่า
+Observatory	หอดูดาว
+Opera house	โรงอุปรากร
+Volcano forge	โรงตีเหล็กภูเขาไฟ
+Wizard's tower	หอคอยพ่อมด
+Smugglers' cove	อ่าวโจรลักลอบ
+Neon alley	ตรอกนีออน
+Olympus	โอลิมปัส
+Two storeys of books, rolling ladders, a globe and green reading lamps	หนังสือสองชั้น บันไดเลื่อน ลูกโลก และโคมไฟอ่านหนังสือสีเขียว
+A stage with a piano and a double bass, red curtains and spotlights	เวทีที่มีเปียโนกับดับเบิลเบส ม่านแดง และสปอตไลต์
+Chrome, a chequered floor, red booths, neon and the highway at night	โครเมียม พื้นลายตารางหมากรุก ที่นั่งบูธสีแดง นีออน และทางหลวงยามค่ำคืน
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	พื้นไม้กระดานรอบลำต้นใหญ่ สะพานเชือก โคมไฟ และเรือนยอดของป่า
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	กระเบื้องเคลือบ ชานชาลาเพดานโค้ง รถไฟที่จอดนิ่ง และอุโมงค์มืด
+A classic racing car, tool chests, tyres and a workbench under strip lights	รถแข่งคลาสสิก ตู้เครื่องมือ ยางรถ และโต๊ะช่างใต้หลอดไฟ
+Carved dragon posts, round shields, furs and firelight by the fjord	เสาแกะสลักรูปมังกร โล่กลม ขนสัตว์ และแสงไฟริมฟยอร์ด
+Timber props, rails and an ore cart, veins of gold and glowing crystals	เสาไม้ค้ำ รางและรถเข็นแร่ สายแร่ทองคำ และคริสตัลเรืองแสง
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	ผนังกระเบื้อง ซุ้มโค้งเกือกม้า น้ำพุ และโคมทองเหลืองฉลุลาย
+The great lens, brass, a spiral stair and a stormy sea all round	เลนส์ยักษ์ ทองเหลือง บันไดเวียน และทะเลพายุรอบด้าน
+A roulette wheel, card tables, chandeliers, red carpet and gold	วงล้อรูเล็ตต์ โต๊ะไพ่ โคมระย้า พรมแดง และทองคำ
+A great dinosaur skeleton, glass cases, marble and moonlight	โครงกระดูกไดโนเสาร์ยักษ์ ตู้กระจก หินอ่อน และแสงจันทร์
+Mossy stone, great carved faces, roots, vines and a waterfall	หินปกคลุมด้วยมอส ใบหน้าแกะสลักขนาดใหญ่ รากไม้ เถาวัลย์ และน้ำตก
+A dome open on the Milky Way, a great brass telescope and an orrery	โดมที่เปิดสู่ทางช้างเผือก กล้องโทรทรรศน์ทองเหลืองขนาดใหญ่ และแบบจำลองระบบสุริยะ
+The stage of an opera house: velvet curtains, gilded boxes and footlights	เวทีโรงอุปรากร: ม่านกำมะหยี่ ที่นั่งบ็อกซ์ปิดทอง และไฟหน้าเวที
+Black basalt, rivers of lava, a great anvil and glowing steel	หินบะซอลต์ดำ ธารลาวา ทั่งขนาดใหญ่ และเหล็กกล้าร้อนแดง
+Potions, a great book, a crystal ball, floating candles and a starry window	ยาวิเศษ หนังสือเล่มใหญ่ ลูกแก้วคริสตัล เทียนลอยได้ และหน้าต่างดาวพราว
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	ถ้ำทะเลที่มีเรือทอดสมอ ขุมทรัพย์ คบเพลิง และอาทิตย์อัสดงเบื้องหลัง
+Wet paving, neon signs, paper lanterns and towers in the rain	พื้นถนนเปียกฝน ป้ายนีออน โคมกระดาษ และตึกสูงกลางสายฝน
+White marble columns, gold and statues above a sea of clouds at sunrise	เสาหินอ่อนสีขาว ทองคำ และรูปปั้นเหนือทะเลเมฆยามอรุณรุ่ง

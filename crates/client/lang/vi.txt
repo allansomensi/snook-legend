@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Sa thạc
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Tường kính nhìn ra làn nước xanh thẳm, đàn cá, san hô và ánh sáng lung linh
 Walls of ice blocks, furs and the northern lights overhead	Tường bằng khối băng, lông thú và cực quang trên bầu trời
 Hull panels, strips of light and a great window on a planet and the stars	Tấm vỏ tàu, dải đèn và cửa sổ lớn nhìn ra một hành tinh và các vì sao
+Pinstripe	Sọc mảnh
+Woodland camo	Rằn ri rừng
+Picnic	Dã ngoại
+Sandstone	Sa thạch
+Houndstooth	Răng cưa
+Tartan	Kẻ ô Scotland
+Winter knit	Len mùa đông
+Lucky dice	Xúc xắc may mắn
+Autumn leaves	Lá mùa thu
+Zebra	Ngựa vằn
+Tumbling blocks	Khối lập phương
+Tribal bands	Hoa văn bộ lạc
+Card shark	Cao thủ bài
+Blue lagoon	Đầm phá xanh
+Snow camo	Rằn ri tuyết
+Greek key	Hoa văn Hy Lạp
+Bengal	Bengal
+Soundwave	Sóng âm
+Celtic knot	Nút thắt Celtic
+Tortoiseshell	Đồi mồi
+Carbon twill	Carbon vân chéo
+Viper	Rắn lục
+Navigator	Hoa tiêu
+Art deco	Art deco
+Titanium	Titan
+Ice comet	Sao chổi băng
+Moon phases	Tuần trăng
+Moorish star	Sao Moor
+Bass drop	Nhịp bass
+Hypercube	Siêu lập phương
+Coral snake	Rắn san hô
+Kintsugi	Kintsugi
+Fire opal	Opal lửa
+Malachite	Khổng tước thạch
+Lapis lazuli	Ngọc lưu ly
+Royal tartan	Kẻ ô hoàng gia
+King cobra	Hổ mang chúa
+Abyss	Vực thẳm
+High roller	Tay chơi lớn
+Agate	Mã não
+Golden age	Thời hoàng kim
+Stardust	Bụi sao
+Labyrinth	Mê cung
+Blood moon	Trăng máu
+Astrolabe	Thước trắc tinh
+Oil slick	Váng dầu
+Golden tiger	Hổ vàng
+Druid	Tu sĩ Druid
+Sultan	Sultan
+Black opal	Opal đen
+Grand library	Đại thư viện
+Jazz club	Câu lạc bộ jazz
+Fifties diner	Quán ăn thập niên 50
+Treehouse	Nhà trên cây
+Metro station	Ga tàu điện ngầm
+Motor garage	Xưởng sửa xe
+Viking longhouse	Nhà dài Viking
+Crystal mine	Mỏ pha lê
+Moroccan riad	Riad Ma-rốc
+Lighthouse	Hải đăng
+Grand casino	Sòng bạc lớn
+Natural history museum	Bảo tàng lịch sử tự nhiên
+Jungle temple	Đền trong rừng rậm
+Observatory	Đài thiên văn
+Opera house	Nhà hát opera
+Volcano forge	Lò rèn núi lửa
+Wizard's tower	Tháp phù thủy
+Smugglers' cove	Vịnh buôn lậu
+Neon alley	Hẻm đèn neon
+Olympus	Olympus
+Two storeys of books, rolling ladders, a globe and green reading lamps	Hai tầng sách, thang trượt, quả địa cầu và đèn đọc sách màu xanh lục
+A stage with a piano and a double bass, red curtains and spotlights	Sân khấu với dương cầm và đại hồ cầm, rèm đỏ và đèn chiếu
+Chrome, a chequered floor, red booths, neon and the highway at night	Crôm, sàn ô cờ, ghế băng đỏ, đèn neon và xa lộ về đêm
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Sàn ván quanh thân cây lớn, cầu dây, đèn lồng và tán rừng
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Gạch men bóng, sân ga mái vòm, đoàn tàu đang đỗ và đường hầm tối
+A classic racing car, tool chests, tyres and a workbench under strip lights	Xe đua cổ điển, tủ đồ nghề, lốp xe và bàn thợ dưới đèn tuýp
+Carved dragon posts, round shields, furs and firelight by the fjord	Cột chạm đầu rồng, khiên tròn, da thú và ánh lửa bên vịnh hẹp
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Cột chống gỗ, đường ray và xe goòng, mạch vàng và pha lê phát sáng
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Tường ốp gạch men, vòm móng ngựa, đài phun nước và đèn lồng đồng chạm thủng
+The great lens, brass, a spiral stair and a stormy sea all round	Thấu kính lớn, đồng thau, cầu thang xoắn và biển giông bão bốn bề
+A roulette wheel, card tables, chandeliers, red carpet and gold	Bàn roulette, bàn chơi bài, đèn chùm, thảm đỏ và vàng
+A great dinosaur skeleton, glass cases, marble and moonlight	Bộ xương khủng long khổng lồ, tủ kính, đá cẩm thạch và ánh trăng
+Mossy stone, great carved faces, roots, vines and a waterfall	Đá phủ rêu, những gương mặt chạm khắc khổng lồ, rễ cây, dây leo và thác nước
+A dome open on the Milky Way, a great brass telescope and an orrery	Mái vòm mở ra dải Ngân Hà, kính thiên văn lớn bằng đồng thau và mô hình hệ Mặt Trời
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Sân khấu nhà hát opera: màn nhung, lô ghế mạ vàng và đèn sân khấu
+Black basalt, rivers of lava, a great anvil and glowing steel	Đá bazan đen, sông dung nham, chiếc đe lớn và thép nung đỏ
+Potions, a great book, a crystal ball, floating candles and a starry window	Độc dược, cuốn sách lớn, quả cầu pha lê, nến lơ lửng và cửa sổ đầy sao
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Hang biển với con tàu thả neo, kho báu, đuốc và hoàng hôn phía xa
+Wet paving, neon signs, paper lanterns and towers in the rain	Đường lát ướt mưa, biển hiệu neon, đèn lồng giấy và cao ốc trong mưa
+White marble columns, gold and statues above a sea of clouds at sunrise	Cột cẩm thạch trắng, vàng và tượng trên biển mây lúc bình minh

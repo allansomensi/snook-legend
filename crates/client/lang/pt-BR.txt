@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Arenito, 
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Paredes de vidro para a água azul profunda, cardumes, corais e luz ondulante
 Walls of ice blocks, furs and the northern lights overhead	Paredes de blocos de gelo, peles e a aurora boreal no céu
 Hull panels, strips of light and a great window on a planet and the stars	Painéis de casco, faixas de luz e uma grande janela para um planeta e as estrelas
+Pinstripe	Risca de giz
+Woodland camo	Camuflagem de mata
+Picnic	Piquenique
+Sandstone	Arenito
+Houndstooth	Pied-de-poule
+Tartan	Tartã
+Winter knit	Tricô de inverno
+Lucky dice	Dados da sorte
+Autumn leaves	Folhas de outono
+Zebra	Zebra
+Tumbling blocks	Cubos de marchetaria
+Tribal bands	Faixas tribais
+Card shark	Rei do baralho
+Blue lagoon	Lagoa azul
+Snow camo	Camuflagem de neve
+Greek key	Grega
+Bengal	Bengala
+Soundwave	Onda sonora
+Celtic knot	Nó celta
+Tortoiseshell	Tartaruga
+Carbon twill	Carbono sarjado
+Viper	Víbora
+Navigator	Navegador
+Art deco	Art déco
+Titanium	Titânio
+Ice comet	Cometa de gelo
+Moon phases	Fases da lua
+Moorish star	Estrela mourisca
+Bass drop	Grave pesado
+Hypercube	Hipercubo
+Coral snake	Cobra-coral
+Kintsugi	Kintsugi
+Fire opal	Opala de fogo
+Malachite	Malaquita
+Lapis lazuli	Lápis-lazúli
+Royal tartan	Tartã real
+King cobra	Cobra-real
+Abyss	Abismo
+High roller	Apostador de elite
+Agate	Ágata
+Golden age	Era de ouro
+Stardust	Poeira estelar
+Labyrinth	Labirinto
+Blood moon	Lua de sangue
+Astrolabe	Astrolábio
+Oil slick	Mancha de óleo
+Golden tiger	Tigre dourado
+Druid	Druida
+Sultan	Sultão
+Black opal	Opala negra
+Grand library	Grande biblioteca
+Jazz club	Clube de jazz
+Fifties diner	Lanchonete dos anos 50
+Treehouse	Casa na árvore
+Metro station	Estação de metrô
+Motor garage	Oficina mecânica
+Viking longhouse	Casa longa viking
+Crystal mine	Mina de cristais
+Moroccan riad	Riad marroquino
+Lighthouse	Farol
+Grand casino	Grande cassino
+Natural history museum	Museu de história natural
+Jungle temple	Templo na selva
+Observatory	Observatório
+Opera house	Casa de ópera
+Volcano forge	Forja do vulcão
+Wizard's tower	Torre do mago
+Smugglers' cove	Enseada dos contrabandistas
+Neon alley	Beco de neon
+Olympus	Olimpo
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dois andares de livros, escadas deslizantes, um globo e luminárias verdes de leitura
+A stage with a piano and a double bass, red curtains and spotlights	Palco com piano e contrabaixo, cortinas vermelhas e holofotes
+Chrome, a chequered floor, red booths, neon and the highway at night	Cromados, piso xadrez, sofás vermelhos, neon e a rodovia à noite
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Tábuas ao redor de um grande tronco, pontes de corda, lanternas e a copa da floresta
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Azulejos esmaltados, plataforma abobadada, um trem parado e o túnel escuro
+A classic racing car, tool chests, tyres and a workbench under strip lights	Carro de corrida clássico, carrinhos de ferramentas, pneus e bancada sob lâmpadas fluorescentes
+Carved dragon posts, round shields, furs and firelight by the fjord	Postes entalhados com dragões, escudos redondos, peles e luz de fogueira à beira do fiorde
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Escoras de madeira, trilhos e um vagonete, veios de ouro e cristais brilhantes
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Paredes de azulejos, arcos em ferradura, uma fonte e lanternas de latão vazado
+The great lens, brass, a spiral stair and a stormy sea all round	A grande lente, latão, escada em caracol e mar tempestuoso ao redor
+A roulette wheel, card tables, chandeliers, red carpet and gold	Roleta, mesas de carteado, lustres, tapete vermelho e ouro
+A great dinosaur skeleton, glass cases, marble and moonlight	Grande esqueleto de dinossauro, vitrines, mármore e luar
+Mossy stone, great carved faces, roots, vines and a waterfall	Pedra coberta de musgo, grandes rostos esculpidos, raízes, cipós e uma cachoeira
+A dome open on the Milky Way, a great brass telescope and an orrery	Cúpula aberta para a Via Láctea, grande telescópio de latão e um planetário mecânico
+The stage of an opera house: velvet curtains, gilded boxes and footlights	O palco de uma casa de ópera: cortinas de veludo, camarotes dourados e luzes da ribalta
+Black basalt, rivers of lava, a great anvil and glowing steel	Basalto negro, rios de lava, uma grande bigorna e aço incandescente
+Potions, a great book, a crystal ball, floating candles and a starry window	Poções, um grande livro, bola de cristal, velas flutuantes e uma janela estrelada
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Gruta marinha com um navio ancorado, tesouros, tochas e o pôr do sol ao fundo
+Wet paving, neon signs, paper lanterns and towers in the rain	Calçamento molhado, letreiros de neon, lanternas de papel e torres na chuva
+White marble columns, gold and statues above a sea of clouds at sunrise	Colunas de mármore branco, ouro e estátuas acima de um mar de nuvens ao nascer do sol

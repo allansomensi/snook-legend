@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Piaskowie
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Szklane ściany na głęboki błękit wody, ławice ryb, koralowce i falujące światło
 Walls of ice blocks, furs and the northern lights overhead	Ściany z bloków lodu, futra i zorza polarna na niebie
 Hull panels, strips of light and a great window on a planet and the stars	Panele kadłuba, pasy światła i wielkie okno na planetę i gwiazdy
+Pinstripe	Prążki
+Woodland camo	Leśny kamuflaż
+Picnic	Piknik
+Sandstone	Piaskowiec
+Houndstooth	Pepitka
+Tartan	Tartan
+Winter knit	Zimowy splot
+Lucky dice	Szczęśliwe kości
+Autumn leaves	Jesienne liście
+Zebra	Zebra
+Tumbling blocks	Spadające kostki
+Tribal bands	Plemienne pasy
+Card shark	Karciany rekin
+Blue lagoon	Błękitna laguna
+Snow camo	Śnieżny kamuflaż
+Greek key	Grecki meander
+Bengal	Bengal
+Soundwave	Fala dźwiękowa
+Celtic knot	Węzeł celtycki
+Tortoiseshell	Szylkret
+Carbon twill	Karbonowy skos
+Viper	Żmija
+Navigator	Nawigator
+Art deco	Art déco
+Titanium	Tytan
+Ice comet	Lodowa kometa
+Moon phases	Fazy księżyca
+Moorish star	Mauretańska gwiazda
+Bass drop	Uderzenie basu
+Hypercube	Hipersześcian
+Coral snake	Wąż koralowy
+Kintsugi	Kintsugi
+Fire opal	Opal ognisty
+Malachite	Malachit
+Lapis lazuli	Lapis lazuli
+Royal tartan	Królewski tartan
+King cobra	Kobra królewska
+Abyss	Otchłań
+High roller	Gracz o wysokie stawki
+Agate	Agat
+Golden age	Złoty wiek
+Stardust	Gwiezdny pył
+Labyrinth	Labirynt
+Blood moon	Krwawy księżyc
+Astrolabe	Astrolabium
+Oil slick	Plama oleju
+Golden tiger	Złoty tygrys
+Druid	Druid
+Sultan	Sułtan
+Black opal	Czarny opal
+Grand library	Wielka biblioteka
+Jazz club	Klub jazzowy
+Fifties diner	Diner z lat 50.
+Treehouse	Domek na drzewie
+Metro station	Stacja metra
+Motor garage	Warsztat samochodowy
+Viking longhouse	Długi dom wikingów
+Crystal mine	Kopalnia kryształów
+Moroccan riad	Marokański riad
+Lighthouse	Latarnia morska
+Grand casino	Wielkie kasyno
+Natural history museum	Muzeum historii naturalnej
+Jungle temple	Świątynia w dżungli
+Observatory	Obserwatorium
+Opera house	Opera
+Volcano forge	Wulkaniczna kuźnia
+Wizard's tower	Wieża czarodzieja
+Smugglers' cove	Zatoka przemytników
+Neon alley	Neonowy zaułek
+Olympus	Olimp
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dwa piętra książek, przesuwne drabiny, globus i zielone lampy do czytania
+A stage with a piano and a double bass, red curtains and spotlights	Scena z fortepianem i kontrabasem, czerwone kurtyny i reflektory
+Chrome, a chequered floor, red booths, neon and the highway at night	Chrom, podłoga w szachownicę, czerwone loże, neony i nocna autostrada
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Deski wokół potężnego pnia, mosty linowe, latarnie i korony drzew
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Glazurowane kafle, sklepiony peron, stojący pociąg i ciemny tunel
+A classic racing car, tool chests, tyres and a workbench under strip lights	Klasyczny samochód wyścigowy, skrzynie narzędziowe, opony i stół warsztatowy pod świetlówkami
+Carved dragon posts, round shields, furs and firelight by the fjord	Rzeźbione słupy ze smokami, okrągłe tarcze, futra i blask ognia nad fiordem
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Drewniane stemple, szyny i wózek z rudą, żyły złota i świecące kryształy
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Ściany w kaflach, łuki podkowiaste, fontanna i ażurowe mosiężne latarnie
+The great lens, brass, a spiral stair and a stormy sea all round	Wielka soczewka, mosiądz, kręcone schody i wzburzone morze dookoła
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ruletka, stoły karciane, żyrandole, czerwony dywan i złoto
+A great dinosaur skeleton, glass cases, marble and moonlight	Wielki szkielet dinozaura, szklane gabloty, marmur i światło księżyca
+Mossy stone, great carved faces, roots, vines and a waterfall	Omszały kamień, wielkie rzeźbione twarze, korzenie, liany i wodospad
+A dome open on the Milky Way, a great brass telescope and an orrery	Kopuła otwarta na Drogę Mleczną, wielki mosiężny teleskop i planetarium mechaniczne
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Scena opery: aksamitne kurtyny, złocone loże i światła rampy
+Black basalt, rivers of lava, a great anvil and glowing steel	Czarny bazalt, rzeki lawy, wielkie kowadło i rozżarzona stal
+Potions, a great book, a crystal ball, floating candles and a starry window	Eliksiry, wielka księga, kryształowa kula, unoszące się świece i gwiaździste okno
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Morska grota ze statkiem na kotwicy, skarby, pochodnie i zachód słońca w oddali
+Wet paving, neon signs, paper lanterns and towers in the rain	Mokry bruk, neonowe szyldy, papierowe lampiony i wieżowce w deszczu
+White marble columns, gold and statues above a sea of clouds at sunrise	Kolumny z białego marmuru, złoto i posągi nad morzem chmur o wschodzie słońca

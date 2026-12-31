@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	बलु
 Glass walls on deep blue water, shoals of fish, coral and rippling light	गहरे नीले पानी की ओर काँच की दीवारें, मछलियों के झुंड, मूँगा और लहराती रोशनी
 Walls of ice blocks, furs and the northern lights overhead	बर्फ़ की सिल्लियों की दीवारें, फ़र और आसमान में उत्तरी रोशनी
 Hull panels, strips of light and a great window on a planet and the stars	यान के पैनल, रोशनी की पट्टियाँ और एक ग्रह और तारों की ओर बड़ी खिड़की
+Pinstripe	पिनस्ट्राइप
+Woodland camo	जंगल कैमो
+Picnic	पिकनिक
+Sandstone	बलुआ पत्थर
+Houndstooth	हाउंडस्टूथ
+Tartan	टार्टन
+Winter knit	सर्दियों की बुनाई
+Lucky dice	भाग्यशाली पासे
+Autumn leaves	पतझड़ के पत्ते
+Zebra	ज़ेबरा
+Tumbling blocks	लुढ़कते घन
+Tribal bands	कबीलाई पट्टियाँ
+Card shark	ताश का उस्ताद
+Blue lagoon	नीला लैगून
+Snow camo	बर्फ़ीला कैमो
+Greek key	ग्रीक की
+Bengal	बंगाल
+Soundwave	ध्वनि तरंग
+Celtic knot	केल्टिक गाँठ
+Tortoiseshell	कछुआ खोल
+Carbon twill	कार्बन ट्विल
+Viper	वाइपर
+Navigator	नाविक
+Art deco	आर्ट डेको
+Titanium	टाइटेनियम
+Ice comet	बर्फ़ीला धूमकेतु
+Moon phases	चंद्र कलाएँ
+Moorish star	मूरिश सितारा
+Bass drop	बेस ड्रॉप
+Hypercube	हाइपरक्यूब
+Coral snake	मूंगा साँप
+Kintsugi	किंत्सुगी
+Fire opal	अग्नि ओपल
+Malachite	मैलाकाइट
+Lapis lazuli	लाजवर्द
+Royal tartan	शाही टार्टन
+King cobra	किंग कोबरा
+Abyss	अथाह गहराई
+High roller	बड़ा दाँवबाज़
+Agate	अकीक
+Golden age	स्वर्ण युग
+Stardust	तारों की धूल
+Labyrinth	भूलभुलैया
+Blood moon	रक्त चंद्र
+Astrolabe	एस्ट्रोलेब
+Oil slick	तेल की चमक
+Golden tiger	सुनहरा बाघ
+Druid	ड्रुइड
+Sultan	सुल्तान
+Black opal	काला ओपल
+Grand library	भव्य पुस्तकालय
+Jazz club	जैज़ क्लब
+Fifties diner	पचास के दशक का डाइनर
+Treehouse	ट्रीहाउस
+Metro station	मेट्रो स्टेशन
+Motor garage	मोटर गैराज
+Viking longhouse	वाइकिंग लॉन्गहाउस
+Crystal mine	क्रिस्टल की खदान
+Moroccan riad	मोरक्कन रियाद
+Lighthouse	लाइटहाउस
+Grand casino	भव्य कसीनो
+Natural history museum	प्राकृतिक इतिहास संग्रहालय
+Jungle temple	जंगल का मंदिर
+Observatory	वेधशाला
+Opera house	ओपेरा हाउस
+Volcano forge	ज्वालामुखी की भट्ठी
+Wizard's tower	जादूगर की मीनार
+Smugglers' cove	तस्करों की खाड़ी
+Neon alley	नियॉन गली
+Olympus	ओलिंपस
+Two storeys of books, rolling ladders, a globe and green reading lamps	किताबों की दो मंज़िलें, सरकती सीढ़ियाँ, एक ग्लोब और हरे रीडिंग लैंप
+A stage with a piano and a double bass, red curtains and spotlights	पियानो और डबल बास वाला मंच, लाल परदे और स्पॉटलाइट
+Chrome, a chequered floor, red booths, neon and the highway at night	क्रोम, शतरंजी फ़र्श, लाल बूथ, नियॉन और रात का हाइवे
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	विशाल तने के चारों ओर तख़्ते, रस्सी के पुल, लालटेनें और जंगल की छतरी
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	चमकदार टाइलें, मेहराबदार प्लेटफ़ॉर्म, खड़ी ट्रेन और अँधेरी सुरंग
+A classic racing car, tool chests, tyres and a workbench under strip lights	क्लासिक रेसिंग कार, औज़ारों की पेटियाँ, टायर और ट्यूबलाइट के नीचे वर्कबेंच
+Carved dragon posts, round shields, furs and firelight by the fjord	ड्रैगन की नक्काशी वाले खंभे, गोल ढालें, फ़र और फ़्योर्ड किनारे आग की रोशनी
+Timber props, rails and an ore cart, veins of gold and glowing crystals	लकड़ी की टेकें, पटरियाँ और अयस्क की गाड़ी, सोने की शिराएँ और दमकते क्रिस्टल
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	टाइलों वाली दीवारें, नालनुमा मेहराबें, एक फ़व्वारा और जालीदार पीतल की लालटेनें
+The great lens, brass, a spiral stair and a stormy sea all round	विशाल लेंस, पीतल, घुमावदार सीढ़ी और चारों ओर तूफ़ानी समुद्र
+A roulette wheel, card tables, chandeliers, red carpet and gold	रूलेट व्हील, ताश की मेज़ें, झूमर, लाल क़ालीन और सोना
+A great dinosaur skeleton, glass cases, marble and moonlight	डायनासोर का विशाल कंकाल, काँच के शोकेस, संगमरमर और चाँदनी
+Mossy stone, great carved faces, roots, vines and a waterfall	काई लगा पत्थर, तराशे हुए विशाल चेहरे, जड़ें, बेलें और एक झरना
+A dome open on the Milky Way, a great brass telescope and an orrery	आकाशगंगा की ओर खुला गुंबद, पीतल की बड़ी दूरबीन और सौरमंडल का मॉडल
+The stage of an opera house: velvet curtains, gilded boxes and footlights	ओपेरा हाउस का मंच: मखमली परदे, सुनहरे बॉक्स और फ़ुटलाइट
+Black basalt, rivers of lava, a great anvil and glowing steel	काला बेसाल्ट, लावा की नदियाँ, विशाल निहाई और दहकता इस्पात
+Potions, a great book, a crystal ball, floating candles and a starry window	जादुई घोल, एक बड़ी किताब, क्रिस्टल बॉल, हवा में तैरती मोमबत्तियाँ और तारों भरी खिड़की
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	लंगर डाले जहाज़ वाली समुद्री गुफा, ख़ज़ाना, मशालें और उस पार सूर्यास्त
+Wet paving, neon signs, paper lanterns and towers in the rain	भीगा फ़र्श, नियॉन साइन, काग़ज़ की लालटेनें और बारिश में ऊँची इमारतें
+White marble columns, gold and statues above a sea of clouds at sunrise	सफ़ेद संगमरमर के स्तंभ, सोना और सूर्योदय के समय बादलों के समुद्र के ऊपर मूर्तियाँ

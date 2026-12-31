@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	বেল
 Glass walls on deep blue water, shoals of fish, coral and rippling light	গভীর নীল জলের দিকে কাচের দেয়াল, মাছের ঝাঁক, প্রবাল আর ঢেউ খেলানো আলো
 Walls of ice blocks, furs and the northern lights overhead	বরফের চাঁইয়ের দেয়াল, পশম আর আকাশে মেরুজ্যোতি
 Hull panels, strips of light and a great window on a planet and the stars	যানের প্যানেল, আলোর ফালি আর একটি গ্রহ ও তারার দিকে বড় জানালা
+Pinstripe	পিনস্ট্রাইপ
+Woodland camo	বনের ক্যামো
+Picnic	পিকনিক
+Sandstone	বেলেপাথর
+Houndstooth	হাউন্ডস্টুথ
+Tartan	টার্টান
+Winter knit	শীতের উল
+Lucky dice	ভাগ্যের পাশা
+Autumn leaves	শরতের পাতা
+Zebra	জেব্রা
+Tumbling blocks	গড়ানো ঘনক
+Tribal bands	আদিবাসী নকশা
+Card shark	তাসের ওস্তাদ
+Blue lagoon	নীল লেগুন
+Snow camo	তুষার ক্যামো
+Greek key	গ্রিক কি
+Bengal	বেঙ্গল
+Soundwave	শব্দতরঙ্গ
+Celtic knot	কেল্টিক গিঁট
+Tortoiseshell	কচ্ছপের খোল
+Carbon twill	কার্বন টুইল
+Viper	ভাইপার
+Navigator	নাবিক
+Art deco	আর্ট ডেকো
+Titanium	টাইটানিয়াম
+Ice comet	বরফের ধূমকেতু
+Moon phases	চাঁদের কলা
+Moorish star	মুরিশ তারা
+Bass drop	বেস ড্রপ
+Hypercube	হাইপারকিউব
+Coral snake	প্রবাল সাপ
+Kintsugi	কিনৎসুগি
+Fire opal	অগ্নি ওপাল
+Malachite	ম্যালাকাইট
+Lapis lazuli	লাপিস লাজুলি
+Royal tartan	রাজকীয় টার্টান
+King cobra	শঙ্খচূড়
+Abyss	অতল গহ্বর
+High roller	বড় জুয়াড়ি
+Agate	অকীক
+Golden age	স্বর্ণযুগ
+Stardust	তারার ধুলো
+Labyrinth	গোলকধাঁধা
+Blood moon	রক্তচন্দ্র
+Astrolabe	অ্যাস্ট্রোল্যাব
+Oil slick	তেলের রংধনু
+Golden tiger	সোনালি বাঘ
+Druid	ড্রুইড
+Sultan	সুলতান
+Black opal	কালো ওপাল
+Grand library	বিশাল গ্রন্থাগার
+Jazz club	জ্যাজ ক্লাব
+Fifties diner	পঞ্চাশের দশকের ডাইনার
+Treehouse	গাছবাড়ি
+Metro station	মেট্রো স্টেশন
+Motor garage	মোটর গ্যারেজ
+Viking longhouse	ভাইকিং লংহাউস
+Crystal mine	স্ফটিকের খনি
+Moroccan riad	মরক্কোর রিয়াদ
+Lighthouse	বাতিঘর
+Grand casino	গ্র্যান্ড ক্যাসিনো
+Natural history museum	প্রাকৃতিক ইতিহাস জাদুঘর
+Jungle temple	জঙ্গলের মন্দির
+Observatory	মানমন্দির
+Opera house	অপেরা হাউস
+Volcano forge	আগ্নেয়গিরির কামারশালা
+Wizard's tower	জাদুকরের মিনার
+Smugglers' cove	চোরাকারবারিদের খাঁড়ি
+Neon alley	নিয়ন গলি
+Olympus	অলিম্পাস
+Two storeys of books, rolling ladders, a globe and green reading lamps	দুই তলা জুড়ে বই, চাকাওয়ালা মই, একটি গ্লোব আর সবুজ পড়ার বাতি
+A stage with a piano and a double bass, red curtains and spotlights	পিয়ানো আর ডাবল বেস সাজানো মঞ্চ, লাল পর্দা আর স্পটলাইট
+Chrome, a chequered floor, red booths, neon and the highway at night	ক্রোম, দাবার ছকের মেঝে, লাল বুথ, নিয়ন আর রাতের হাইওয়ে
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	বিশাল গুঁড়ি ঘিরে তক্তা, দড়ির সেতু, লণ্ঠন আর বনের চাঁদোয়া
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	চকচকে টালি, খিলান-ছাদের প্ল্যাটফর্ম, থেমে থাকা ট্রেন আর অন্ধকার সুড়ঙ্গ
+A classic racing car, tool chests, tyres and a workbench under strip lights	ক্লাসিক রেসিং কার, যন্ত্রপাতির বাক্স, টায়ার আর টিউবলাইটের নিচে কাজের টেবিল
+Carved dragon posts, round shields, furs and firelight by the fjord	ড্রাগন খোদাই করা খুঁটি, গোল ঢাল, পশম আর ফিয়র্ডের ধারে আগুনের আলো
+Timber props, rails and an ore cart, veins of gold and glowing crystals	কাঠের ঠেকনা, রেললাইন আর আকরিকের গাড়ি, সোনার শিরা আর জ্বলজ্বলে স্ফটিক
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	টালি বসানো দেয়াল, ঘোড়ার নালের মতো খিলান, একটি ফোয়ারা আর জালিকাটা পিতলের লণ্ঠন
+The great lens, brass, a spiral stair and a stormy sea all round	বিশাল লেন্স, পিতল, প্যাঁচানো সিঁড়ি আর চারদিকে ঝোড়ো সমুদ্র
+A roulette wheel, card tables, chandeliers, red carpet and gold	রুলেট চাকা, তাসের টেবিল, ঝাড়বাতি, লাল গালিচা আর সোনা
+A great dinosaur skeleton, glass cases, marble and moonlight	ডাইনোসরের বিশাল কঙ্কাল, কাচের শোকেস, মার্বেল আর চাঁদের আলো
+Mossy stone, great carved faces, roots, vines and a waterfall	শ্যাওলা ধরা পাথর, খোদাই করা বিশাল মুখ, শিকড়, লতা আর একটি ঝরনা
+A dome open on the Milky Way, a great brass telescope and an orrery	ছায়াপথের দিকে খোলা গম্বুজ, পিতলের বড় দূরবিন আর সৌরজগতের মডেল
+The stage of an opera house: velvet curtains, gilded boxes and footlights	অপেরা হাউসের মঞ্চ: মখমলের পর্দা, সোনালি বক্স আর ফুটলাইট
+Black basalt, rivers of lava, a great anvil and glowing steel	কালো ব্যাসল্ট, লাভার নদী, বিশাল নেহাই আর গনগনে ইস্পাত
+Potions, a great book, a crystal ball, floating candles and a starry window	জাদুর আরক, একটি বিশাল বই, স্ফটিকের গোলক, ভাসমান মোমবাতি আর তারাভরা জানালা
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	নোঙর করা জাহাজসহ সমুদ্রগুহা, গুপ্তধন, মশাল আর ওপারে সূর্যাস্ত
+Wet paving, neon signs, paper lanterns and towers in the rain	ভেজা পথ, নিয়ন সাইন, কাগজের লণ্ঠন আর বৃষ্টিতে উঁচু দালান
+White marble columns, gold and statues above a sea of clouds at sunrise	সাদা মার্বেলের স্তম্ভ, সোনা আর সূর্যোদয়ে মেঘের সমুদ্রের ওপরে মূর্তি

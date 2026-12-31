@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Zandsteen
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Glazen wanden op diepblauw water, scholen vissen, koraal en rimpelend licht
 Walls of ice blocks, furs and the northern lights overhead	Muren van ijsblokken, vachten en het noorderlicht aan de hemel
 Hull panels, strips of light and a great window on a planet and the stars	Romppanelen, lichtstroken en een groot raam op een planeet en de sterren
+Pinstripe	Krijtstreep
+Woodland camo	Boscamouflage
+Picnic	Picknick
+Sandstone	Zandsteen
+Houndstooth	Pied-de-poule
+Tartan	Tartan
+Winter knit	Winterbreisel
+Lucky dice	Geluksdobbelstenen
+Autumn leaves	Herfstbladeren
+Zebra	Zebra
+Tumbling blocks	Tuimelende blokken
+Tribal bands	Stambanden
+Card shark	Kaarthaai
+Blue lagoon	Blauwe lagune
+Snow camo	Sneeuwcamouflage
+Greek key	Griekse sleutel
+Bengal	Bengaal
+Soundwave	Geluidsgolf
+Celtic knot	Keltische knoop
+Tortoiseshell	Schildpad
+Carbon twill	Carbon keper
+Viper	Adder
+Navigator	Navigator
+Art deco	Art deco
+Titanium	Titanium
+Ice comet	IJskomeet
+Moon phases	Maanfasen
+Moorish star	Moorse ster
+Bass drop	Bassdrop
+Hypercube	Hyperkubus
+Coral snake	Koraalslang
+Kintsugi	Kintsugi
+Fire opal	Vuuropaal
+Malachite	Malachiet
+Lapis lazuli	Lapis lazuli
+Royal tartan	Koninklijke tartan
+King cobra	Koningscobra
+Abyss	Afgrond
+High roller	High roller
+Agate	Agaat
+Golden age	Gouden eeuw
+Stardust	Sterrenstof
+Labyrinth	Labyrint
+Blood moon	Bloedmaan
+Astrolabe	Astrolabium
+Oil slick	Olievlek
+Golden tiger	Gouden tijger
+Druid	Druïde
+Sultan	Sultan
+Black opal	Zwarte opaal
+Grand library	Grote bibliotheek
+Jazz club	Jazzclub
+Fifties diner	Fifties diner
+Treehouse	Boomhut
+Metro station	Metrostation
+Motor garage	Autogarage
+Viking longhouse	Vikinghal
+Crystal mine	Kristalmijn
+Moroccan riad	Marokkaanse riad
+Lighthouse	Vuurtoren
+Grand casino	Groot casino
+Natural history museum	Natuurhistorisch museum
+Jungle temple	Jungletempel
+Observatory	Sterrenwacht
+Opera house	Operahuis
+Volcano forge	Vulkaansmidse
+Wizard's tower	Tovenaarstoren
+Smugglers' cove	Smokkelaarsbaai
+Neon alley	Neonsteeg
+Olympus	Olympus
+Two storeys of books, rolling ladders, a globe and green reading lamps	Twee verdiepingen boeken, rolladders, een wereldbol en groene leeslampen
+A stage with a piano and a double bass, red curtains and spotlights	Een podium met piano en contrabas, rode gordijnen en spotlights
+Chrome, a chequered floor, red booths, neon and the highway at night	Chroom, een geblokte vloer, rode zitbanken, neon en de snelweg bij nacht
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Planken rond een machtige stam, touwbruggen, lantaarns en het bladerdak van het bos
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Geglazuurde tegels, een gewelfd perron, een stilstaande trein en de donkere tunnel
+A classic racing car, tool chests, tyres and a workbench under strip lights	Een klassieke racewagen, gereedschapskisten, banden en een werkbank onder tl-licht
+Carved dragon posts, round shields, furs and firelight by the fjord	Gesneden drakenpalen, ronde schilden, vachten en vuurgloed aan de fjord
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Stutbalken, rails en een ertskar, goudaders en gloeiende kristallen
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Betegelde wanden, hoefijzerbogen, een fontein en opengewerkte koperen lantaarns
+The great lens, brass, a spiral stair and a stormy sea all round	De grote lens, koper, een wenteltrap en rondom een stormachtige zee
+A roulette wheel, card tables, chandeliers, red carpet and gold	Een roulettewiel, kaarttafels, kroonluchters, rode loper en goud
+A great dinosaur skeleton, glass cases, marble and moonlight	Een groot dinosaurusskelet, vitrines, marmer en maanlicht
+Mossy stone, great carved faces, roots, vines and a waterfall	Bemoste steen, grote gebeeldhouwde gezichten, wortels, lianen en een waterval
+A dome open on the Milky Way, a great brass telescope and an orrery	Een koepel open naar de Melkweg, een grote koperen telescoop en een planetarium
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Het toneel van een operahuis: fluwelen gordijnen, vergulde loges en voetlicht
+Black basalt, rivers of lava, a great anvil and glowing steel	Zwart basalt, rivieren van lava, een groot aambeeld en gloeiend staal
+Potions, a great book, a crystal ball, floating candles and a starry window	Toverdranken, een groot boek, een kristallen bol, zwevende kaarsen en een sterrenraam
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Een zeegrot met een schip voor anker, schatten, fakkels en daarachter de zonsondergang
+Wet paving, neon signs, paper lanterns and towers in the rain	Natte straatstenen, neonreclames, papieren lantaarns en torens in de regen
+White marble columns, gold and statues above a sea of clouds at sunrise	Witmarmeren zuilen, goud en beelden boven een wolkenzee bij zonsopgang

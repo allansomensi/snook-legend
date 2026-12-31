@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Gresie, c
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Pereți de sticlă spre apa albastră adâncă, bancuri de pești, corali și lumină unduitoare
 Walls of ice blocks, furs and the northern lights overhead	Ziduri din blocuri de gheață, blănuri și aurora boreală pe cer
 Hull panels, strips of light and a great window on a planet and the stars	Panouri de cocă, benzi de lumină și o fereastră mare spre o planetă și stele
+Pinstripe	Dungi fine
+Woodland camo	Camuflaj de pădure
+Picnic	Picnic
+Sandstone	Gresie
+Houndstooth	Pepit
+Tartan	Tartan
+Winter knit	Tricot de iarnă
+Lucky dice	Zaruri norocoase
+Autumn leaves	Frunze de toamnă
+Zebra	Zebră
+Tumbling blocks	Cuburi în marchetărie
+Tribal bands	Benzi tribale
+Card shark	Rechinul cărților
+Blue lagoon	Laguna albastră
+Snow camo	Camuflaj de zăpadă
+Greek key	Cheie grecească
+Bengal	Bengal
+Soundwave	Undă sonoră
+Celtic knot	Nod celtic
+Tortoiseshell	Baga
+Carbon twill	Carbon twill
+Viper	Viperă
+Navigator	Navigator
+Art deco	Art deco
+Titanium	Titan
+Ice comet	Cometă de gheață
+Moon phases	Fazele lunii
+Moorish star	Stea maură
+Bass drop	Bas adânc
+Hypercube	Hipercub
+Coral snake	Șarpe coral
+Kintsugi	Kintsugi
+Fire opal	Opal de foc
+Malachite	Malachit
+Lapis lazuli	Lapis lazuli
+Royal tartan	Tartan regal
+King cobra	Cobra regală
+Abyss	Abis
+High roller	Mare jucător
+Agate	Agat
+Golden age	Epoca de aur
+Stardust	Praf de stele
+Labyrinth	Labirint
+Blood moon	Lună sângerie
+Astrolabe	Astrolab
+Oil slick	Pată de ulei
+Golden tiger	Tigrul auriu
+Druid	Druid
+Sultan	Sultan
+Black opal	Opal negru
+Grand library	Marea bibliotecă
+Jazz club	Club de jazz
+Fifties diner	Diner din anii '50
+Treehouse	Casă în copac
+Metro station	Stație de metrou
+Motor garage	Atelier auto
+Viking longhouse	Casă lungă vikingă
+Crystal mine	Mină de cristale
+Moroccan riad	Riad marocan
+Lighthouse	Far
+Grand casino	Marele cazinou
+Natural history museum	Muzeu de istorie naturală
+Jungle temple	Templu în junglă
+Observatory	Observator
+Opera house	Operă
+Volcano forge	Forja vulcanului
+Wizard's tower	Turnul vrăjitorului
+Smugglers' cove	Golful contrabandiștilor
+Neon alley	Aleea cu neoane
+Olympus	Olimp
+Two storeys of books, rolling ladders, a globe and green reading lamps	Două etaje de cărți, scări culisante, un glob și lămpi verzi de citit
+A stage with a piano and a double bass, red curtains and spotlights	Scenă cu pian și contrabas, cortine roșii și reflectoare
+Chrome, a chequered floor, red booths, neon and the highway at night	Crom, podea în carouri, separeuri roșii, neon și șoseaua în noapte
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Scânduri în jurul unui trunchi uriaș, poduri de frânghie, felinare și coronamentul pădurii
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Faianță smălțuită, peron boltit, un tren oprit și tunelul întunecat
+A classic racing car, tool chests, tyres and a workbench under strip lights	Mașină de curse clasică, dulapuri de scule, anvelope și banc de lucru sub neoane
+Carved dragon posts, round shields, furs and firelight by the fjord	Stâlpi sculptați cu dragoni, scuturi rotunde, blănuri și lumina focului lângă fiord
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Stâlpi de lemn, șine și un vagonet, filoane de aur și cristale strălucitoare
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Pereți cu faianță, arce în potcoavă, o fântână și felinare de alamă traforată
+The great lens, brass, a spiral stair and a stormy sea all round	Marea lentilă, alamă, scară în spirală și mare furtunoasă de jur împrejur
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ruletă, mese de cărți, candelabre, covor roșu și aur
+A great dinosaur skeleton, glass cases, marble and moonlight	Schelet uriaș de dinozaur, vitrine de sticlă, marmură și lumina lunii
+Mossy stone, great carved faces, roots, vines and a waterfall	Piatră acoperită de mușchi, chipuri mari sculptate, rădăcini, liane și o cascadă
+A dome open on the Milky Way, a great brass telescope and an orrery	Cupolă deschisă spre Calea Lactee, telescop mare de alamă și un planetariu mecanic
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Scena unei opere: cortine de catifea, loje aurite și luminile rampei
+Black basalt, rivers of lava, a great anvil and glowing steel	Bazalt negru, râuri de lavă, o nicovală uriașă și oțel incandescent
+Potions, a great book, a crystal ball, floating candles and a starry window	Poțiuni, o carte mare, glob de cristal, lumânări plutitoare și o fereastră înstelată
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Peșteră marină cu o corabie ancorată, comori, torțe și apusul în depărtare
+Wet paving, neon signs, paper lanterns and towers in the rain	Pavaj ud, firme de neon, felinare de hârtie și turnuri în ploaie
+White marble columns, gold and statues above a sea of clouds at sunrise	Coloane de marmură albă, aur și statui deasupra unei mări de nori la răsărit

@@ -2877,3 +2877,93 @@ Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Homokkő,
 Glass walls on deep blue water, shoals of fish, coral and rippling light	Üvegfalak a mélykék vízre, halrajok, korallok és fodrozódó fény
 Walls of ice blocks, furs and the northern lights overhead	Jégtömb falak, prémek és a sarki fény az égen
 Hull panels, strips of light and a great window on a planet and the stars	Hajótestpanelek, fénycsíkok és nagy ablak egy bolygóra és a csillagokra
+Pinstripe	Hajszálcsík
+Woodland camo	Erdei terepminta
+Picnic	Piknik
+Sandstone	Homokkő
+Houndstooth	Tyúklábminta
+Tartan	Skót kockás
+Winter knit	Téli kötött
+Lucky dice	Szerencsekocka
+Autumn leaves	Őszi levelek
+Zebra	Zebra
+Tumbling blocks	Guruló kockák
+Tribal bands	Törzsi sávok
+Card shark	Kártyacápa
+Blue lagoon	Kék lagúna
+Snow camo	Havas terepminta
+Greek key	Görög meander
+Bengal	Bengáli
+Soundwave	Hanghullám
+Celtic knot	Kelta csomó
+Tortoiseshell	Teknőcpáncél
+Carbon twill	Karbon sávoly
+Viper	Vipera
+Navigator	Navigátor
+Art deco	Art deco
+Titanium	Titán
+Ice comet	Jégüstökös
+Moon phases	Holdfázisok
+Moorish star	Mór csillag
+Bass drop	Basszus
+Hypercube	Hiperkocka
+Coral snake	Korallkígyó
+Kintsugi	Kincugi
+Fire opal	Tűzopál
+Malachite	Malachit
+Lapis lazuli	Lazúrkő
+Royal tartan	Királyi skót kockás
+King cobra	Királykobra
+Abyss	Mélység
+High roller	Nagy játékos
+Agate	Achát
+Golden age	Aranykor
+Stardust	Csillagpor
+Labyrinth	Labirintus
+Blood moon	Vérhold
+Astrolabe	Asztrolábium
+Oil slick	Olajfolt
+Golden tiger	Arany tigris
+Druid	Druida
+Sultan	Szultán
+Black opal	Fekete opál
+Grand library	Nagy könyvtár
+Jazz club	Jazzklub
+Fifties diner	Ötvenes évekbeli büfé
+Treehouse	Lombház
+Metro station	Metróállomás
+Motor garage	Autóműhely
+Viking longhouse	Viking hosszúház
+Crystal mine	Kristálybánya
+Moroccan riad	Marokkói riad
+Lighthouse	Világítótorony
+Grand casino	Nagy kaszinó
+Natural history museum	Természettudományi múzeum
+Jungle temple	Dzsungeltemplom
+Observatory	Csillagvizsgáló
+Opera house	Operaház
+Volcano forge	Vulkáni kovácsműhely
+Wizard's tower	Varázslótorony
+Smugglers' cove	Csempészöböl
+Neon alley	Neonsikátor
+Olympus	Olümposz
+Two storeys of books, rolling ladders, a globe and green reading lamps	Kétszintnyi könyv, gurulós létrák, földgömb és zöld olvasólámpák
+A stage with a piano and a double bass, red curtains and spotlights	Színpad zongorával és nagybőgővel, vörös függönyök és reflektorok
+Chrome, a chequered floor, red booths, neon and the highway at night	Króm, kockás padló, piros bokszok, neon és az éjszakai országút
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Deszkák egy hatalmas törzs körül, kötélhidak, lámpások és az erdő lombkoronája
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Mázas csempék, boltíves peron, álló szerelvény és a sötét alagút
+A classic racing car, tool chests, tyres and a workbench under strip lights	Klasszikus versenyautó, szerszámosládák, gumik és munkapad fénycsövek alatt
+Carved dragon posts, round shields, furs and firelight by the fjord	Faragott sárkányos oszlopok, kerek pajzsok, prémek és tűzfény a fjord partján
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Fa támgerendák, sínek és csille, aranyerek és izzó kristályok
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Csempézett falak, patkóívek, szökőkút és áttört rézlámpások
+The great lens, brass, a spiral stair and a stormy sea all round	A nagy lencse, sárgaréz, csigalépcső és körös-körül viharos tenger
+A roulette wheel, card tables, chandeliers, red carpet and gold	Rulettkerék, kártyaasztalok, csillárok, vörös szőnyeg és arany
+A great dinosaur skeleton, glass cases, marble and moonlight	Hatalmas dinoszauruszcsontváz, üvegtárlók, márvány és holdfény
+Mossy stone, great carved faces, roots, vines and a waterfall	Mohos kő, hatalmas faragott arcok, gyökerek, indák és vízesés
+A dome open on the Milky Way, a great brass telescope and an orrery	A Tejútra nyíló kupola, nagy sárgaréz távcső és planetárium
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Egy operaház színpada: bársonyfüggönyök, aranyozott páholyok és rivaldafény
+Black basalt, rivers of lava, a great anvil and glowing steel	Fekete bazalt, lávafolyamok, hatalmas üllő és izzó acél
+Potions, a great book, a crystal ball, floating candles and a starry window	Bájitalok, egy nagy könyv, kristálygömb, lebegő gyertyák és csillagos ablak
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Tengeri barlang horgonyzó hajóval, kincsek, fáklyák és mögötte a naplemente
+Wet paving, neon signs, paper lanterns and towers in the rain	Nedves kövezet, neonfeliratok, papírlámpások és tornyok az esőben
+White marble columns, gold and statues above a sea of clouds at sunrise	Fehér márványoszlopok, arany és szobrok a felhőtenger fölött napkeltekor

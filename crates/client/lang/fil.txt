@@ -2849,5 +2849,147 @@ Copy link	Kopyahin ang link
 Send feedback	Magpadala ng feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Isang bug, isang ideya, isang bagay na babaguhin mo: sumulat sa {address}, na direktang napupunta sa gumagawa ng laro.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Tara, laro tayo ng 3D pool sa Snook Legend: totoong physics, online, sa phone at computer. {url}
+Bamboo	Kawayan
+Herringbone	Herringbone
+Argyle	Mga diyamanteng argyle
+Honeycomb	Bahay-pukyutan
+Ivy	Ivy
+Jungle	Gubat
+Blossom	Bulaklak ng cherry
+8-bit	8-bit
+Braided leather	Tinirintas na katad
+Leopard	Leopardo
+Swell	Daluyong
+Summit	Tuktok
+Burl walnut	Burl na walnut
+Temple gate	Tarangkahan ng templo
+Rum barrels	Mga bariles ng rum
+Old forest	Lumang gubat
+Gothic oak	Gothic na oak
+Monolith	Monolito
+Pharaoh's pylons	Mga pylon ng paraon
+Laser grid	Laser na grid
+Starship	Sasakyang pangkalawakan
+Imperial jade	Imperyal na jade
+Solid gold	Purong ginto
+Wine cellar	Bodega ng alak
+Old West saloon	Saloon ng Old West
+Glasshouse	Bahay na salamin
+Moon pavilion	Pabilyon ng buwan
+Castle keep	Kastilyo
+Captain's cabin	Kabina ng kapitan
+Pharaoh's tomb	Libingan ng paraon
+Aquarium	Akwaryum
+Space station	Istasyon sa kalawakan
+Black lacquer and vermilion on trestles like a temple gate	Itim na lacquer at pulang bermilyon sa mga kabalyete na parang tarangkahan ng templo
+Sandstone, lapis and gold on two leaning pylons	Sandstone, lapis lazuli at ginto sa dalawang nakahilig na pylon
+Live-edge oak on four tree trunks, bronze and leather nets	Oak na may likas na gilid sa apat na puno ng kahoy, tanso at mga lambat na katad
+White hull panels on a floating pedestal ringed with light	Mga puting panel ng kasko sa lumulutang na pedestal na may singsing ng liwanag
+Dark oak carved in pointed arches, on clustered columns	Maitim na oak na inukit sa matutulis na arko, sa mga kumpol na haligi
+Carved jade and gold on cabriole legs with golden feet	Inukit na jade at ginto sa mga kurbadong paa na may gintong talampakan
+Weathered ship's planks on four rum barrels hooped in iron	Mga lumang tabla ng barko sa apat na bariles ng rum na may mga bakal na aro
+A laser grid on four blades of light, magenta and cyan	Laser na grid sa apat na talim ng liwanag, magenta at cyan
+Brushed gold from rail to foot, with onyx sights	Brushed na ginto mula baranda hanggang paa, na may mga markang onyx
+Raw concrete on a single block, a line of warm light beneath	Hilaw na kongkreto sa iisang bloke, may linya ng mainit na liwanag sa ilalim
+Brick vaults, oak barrels, racks of bottles and candlelight	Mga arkong ladrilyo, mga bariles na oak, mga estante ng bote at liwanag ng kandila
+Plank walls, swing doors, a piano and the desert at dusk	Mga dingding na tabla, mga pintong umiindayog, isang piyano at ang disyerto sa takipsilim
+An iron and glass vault full of palms and ferns in daylight	Bubong na bakal at salamin na puno ng mga palma at pako sa liwanag ng araw
+Paper screens, tatami, lanterns and a garden under the full moon	Mga panel na papel, tatami, mga parol at hardin sa ilalim ng kabilugan ng buwan
+Stone walls, banners, torches, stained glass and suits of armour	Mga pader na bato, mga bandila, mga sulo, stained glass at mga baluti
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Mga bintana sa popa na tanaw ang dagat sa liwanag ng buwan, mga mapa, mga parol at mga baul
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Sandstone, mga pintadong haligi, mga dingding ng hieroglyph at ginto sa liwanag ng apoy
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Mga dingding na salamin sa malalim na bughaw na tubig, mga kawan ng isda, korales at kumikislap na liwanag
+Walls of ice blocks, furs and the northern lights overhead	Mga pader na bloke ng yelo, mga balahibo at ang aurora sa langit
+Hull panels, strips of light and a great window on a planet and the stars	Mga panel ng kasko, mga guhit ng liwanag at malaking bintana sa isang planeta at mga bituin
+Pinstripe	Pinstripe
+Woodland camo	Camo ng gubat
+Picnic	Piknik
+Sandstone	Batong buhangin
+Houndstooth	Houndstooth
+Tartan	Tartan
+Winter knit	Niting pantaglamig
+Lucky dice	Suwerteng dais
+Autumn leaves	Mga dahon ng taglagas
+Zebra	Sebra
+Tumbling blocks	Gumugulong na kubo
+Tribal bands	Mga guhit ng tribo
+Card shark	Hari ng baraha
+Blue lagoon	Bughaw na lagoon
+Snow camo	Camo ng niyebe
+Greek key	Susing Griyego
+Bengal	Bengal
+Soundwave	Alon ng tunog
+Celtic knot	Buhol na Celtic
+Tortoiseshell	Kabibi ng pagong
+Carbon twill	Carbon twill
+Viper	Ulupong
+Navigator	Nabigador
+Art deco	Art deco
+Titanium	Titanium
+Ice comet	Kometang yelo
+Moon phases	Mga yugto ng buwan
+Moorish star	Bituing Moro
+Bass drop	Bagsak ng bass
+Hypercube	Hypercube
+Coral snake	Ahas na korales
+Kintsugi	Kintsugi
+Fire opal	Opalong apoy
+Malachite	Malachite
+Lapis lazuli	Lapis lazuli
+Royal tartan	Maharlikang tartan
+King cobra	Haring kobra
+Abyss	Kailaliman
+High roller	Malakas tumaya
+Agate	Agata
+Golden age	Gintong panahon
+Stardust	Alikabok ng bituin
+Labyrinth	Laberinto
+Blood moon	Pulang buwan
+Astrolabe	Astrolabyo
+Oil slick	Kinang ng langis
+Golden tiger	Gintong tigre
+Druid	Druid
+Sultan	Sultan
+Black opal	Itim na opalo
+Grand library	Dakilang aklatan
+Jazz club	Jazz club
+Fifties diner	Diner ng dekada singkuwenta
+Treehouse	Bahay sa puno
+Metro station	Istasyon ng metro
+Motor garage	Talyer ng kotse
+Viking longhouse	Mahabang bahay ng mga Viking
+Crystal mine	Minahan ng kristal
+Moroccan riad	Riad ng Morocco
+Lighthouse	Parola
+Grand casino	Malaking casino
+Natural history museum	Museo ng likas na kasaysayan
+Jungle temple	Templo sa gubat
+Observatory	Obserbatoryo
+Opera house	Bahay-opera
+Volcano forge	Pandayan sa bulkan
+Wizard's tower	Tore ng salamangkero
+Smugglers' cove	Look ng mga smuggler
+Neon alley	Eskinitang neon
+Olympus	Olympus
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dalawang palapag ng mga aklat, mga de-gulong na hagdan, isang globo at mga berdeng ilaw-pambasa
+A stage with a piano and a double bass, red curtains and spotlights	Entabladong may piyano at double bass, mga pulang kurtina at mga spotlight
+Chrome, a chequered floor, red booths, neon and the highway at night	Chrome, sahig na parang dama, mga pulang upuang booth, neon at ang highway sa gabi
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Mga tabla sa paligid ng malaking puno, mga tulay na lubid, mga parol at ang kulandong ng gubat
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Makikintab na baldosa, plataporma na may arkong kisame, tren na nakahinto at ang madilim na lagusan
+A classic racing car, tool chests, tyres and a workbench under strip lights	Klasikong kotseng pangkarera, mga kahon ng kasangkapan, mga gulong at mesang gawaan sa ilalim ng mga fluorescent
+Carved dragon posts, round shields, furs and firelight by the fjord	Mga posteng may ukit na dragon, mga bilog na kalasag, mga balahibo at liwanag ng apoy sa tabi ng fjord
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Mga suhay na kahoy, riles at karitong pangmina, mga ugat ng ginto at mga kumikinang na kristal
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Mga dingding na baldosa, mga arkong hugis-bakal ng kabayo, isang fountain at mga butas-butas na parol na tanso
+The great lens, brass, a spiral stair and a stormy sea all round	Ang malaking lente, tanso, paikot na hagdan at maunos na dagat sa paligid
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ruleta, mga mesa ng baraha, mga aranya, pulang alpombra at ginto
+A great dinosaur skeleton, glass cases, marble and moonlight	Malaking kalansay ng dinosauro, mga estanteng salamin, marmol at liwanag ng buwan
+Mossy stone, great carved faces, roots, vines and a waterfall	Malumot na bato, malalaking mukhang inukit, mga ugat, mga baging at isang talon
+A dome open on the Milky Way, a great brass telescope and an orrery	Simboryong bukas sa Milky Way, malaking teleskopyong tanso at isang modelo ng mga planeta
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Ang entablado ng isang bahay-opera: mga kurtinang pelus, mga ginintuang palko at mga ilaw sa paanan
+Black basalt, rivers of lava, a great anvil and glowing steel	Itim na basalto, mga ilog ng lava, isang malaking palihan at nagbabagang bakal
+Potions, a great book, a crystal ball, floating candles and a starry window	Mga gayuma, isang malaking aklat, bolang kristal, mga lumulutang na kandila at bintanang puno ng bituin
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Kuweba sa dagat na may barkong nakaangkla, kayamanan, mga sulo at ang takipsilim sa kabila
+Wet paving, neon signs, paper lanterns and towers in the rain	Basang bangketa, mga karatulang neon, mga parol na papel at mga tore sa ulan
+White marble columns, gold and statues above a sea of clouds at sunrise	Mga haliging puting marmol, ginto at mga estatwa sa ibabaw ng dagat ng ulap sa bukang-liwayway
 Show password	Ipakita ang password
 Hide password	Itago ang password

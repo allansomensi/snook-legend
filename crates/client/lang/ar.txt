@@ -2849,5 +2849,147 @@ Copy link	نسخ الرابط
 Send feedback	أرسل ملاحظاتك
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	خلل، فكرة، شيء تودّ تغييره: اكتب إلى {address}، فهو يصل إلى من يصنع اللعبة.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	تعال العب البلياردو ثلاثي الأبعاد معي في Snook Legend: فيزياء حقيقية، عبر الإنترنت، على الهاتف والحاسوب. {url}
+Bamboo	خيزران
+Herringbone	عظم السمكة
+Argyle	معيّنات أرغايل
+Honeycomb	خلية نحل
+Ivy	لبلاب
+Jungle	أدغال
+Blossom	زهر الكرز
+8-bit	8 بت
+Braided leather	جلد مجدول
+Leopard	فهد
+Swell	موج هادئ
+Summit	القمة
+Burl walnut	جذر الجوز
+Temple gate	بوابة المعبد
+Rum barrels	براميل الرم
+Old forest	الغابة العتيقة
+Gothic oak	بلوط قوطي
+Monolith	المونوليث
+Pharaoh's pylons	صروح الفرعون
+Laser grid	شبكة ليزر
+Starship	سفينة النجوم
+Imperial jade	يشم إمبراطوري
+Solid gold	ذهب خالص
+Wine cellar	قبو النبيذ
+Old West saloon	حانة الغرب القديم
+Glasshouse	بيت زجاجي
+Moon pavilion	جناح القمر
+Castle keep	القلعة
+Captain's cabin	قمرة القبطان
+Pharaoh's tomb	مقبرة الفرعون
+Aquarium	حوض الأسماك
+Space station	محطة فضائية
+Black lacquer and vermilion on trestles like a temple gate	ورنيش أسود وقرمزي على حوامل كبوابة معبد
+Sandstone, lapis and gold on two leaning pylons	حجر رملي ولازورد وذهب على صرحين مائلين
+Live-edge oak on four tree trunks, bronze and leather nets	بلوط بحافة طبيعية على أربعة جذوع، برونز وشباك جلدية
+White hull panels on a floating pedestal ringed with light	ألواح هيكل بيضاء على قاعدة عائمة تطوقها حلقة ضوء
+Dark oak carved in pointed arches, on clustered columns	بلوط داكن منحوت بأقواس مدببة على أعمدة متجمعة
+Carved jade and gold on cabriole legs with golden feet	يشم منحوت وذهب على أرجل منحنية بأقدام ذهبية
+Weathered ship's planks on four rum barrels hooped in iron	ألواح سفينة عتيقة على أربعة براميل رم بأطواق حديدية
+A laser grid on four blades of light, magenta and cyan	شبكة ليزر على أربعة نصال من الضوء، أرجواني وسماوي
+Brushed gold from rail to foot, with onyx sights	ذهب مصقول بالفرشاة من الحافة إلى القدم، بعلامات من العقيق
+Raw concrete on a single block, a line of warm light beneath	خرسانة خام على كتلة واحدة، وتحتها خط من الضوء الدافئ
+Brick vaults, oak barrels, racks of bottles and candlelight	أقبية من الطوب وبراميل بلوط ورفوف زجاجات وضوء الشموع
+Plank walls, swing doors, a piano and the desert at dusk	جدران خشبية وأبواب متأرجحة وبيانو والصحراء عند الغسق
+An iron and glass vault full of palms and ferns in daylight	قبة من الحديد والزجاج مليئة بالنخيل والسراخس في ضوء النهار
+Paper screens, tatami, lanterns and a garden under the full moon	حواجز ورقية وتاتامي وفوانيس وحديقة تحت البدر
+Stone walls, banners, torches, stained glass and suits of armour	جدران حجرية ورايات ومشاعل وزجاج ملون ودروع
+Stern windows on a moonlit sea, charts, lanterns and sea chests	نوافذ المؤخرة على بحر مقمر وخرائط وفوانيس وصناديق
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	حجر رملي وأعمدة ملونة وجدران من الهيروغليفية وذهب في ضوء النار
+Glass walls on deep blue water, shoals of fish, coral and rippling light	جدران زجاجية على مياه زرقاء عميقة وأسراب أسماك ومرجان وضوء متموج
+Walls of ice blocks, furs and the northern lights overhead	جدران من كتل الجليد وفراء والشفق القطبي في السماء
+Hull panels, strips of light and a great window on a planet and the stars	ألواح هيكل وأشرطة ضوء ونافذة كبيرة على كوكب والنجوم
+Pinstripe	خطوط رفيعة
+Woodland camo	تمويه الغابة
+Picnic	نزهة
+Sandstone	حجر رملي
+Houndstooth	نقشة بيبيتا
+Tartan	ترتان
+Winter knit	صوف الشتاء
+Lucky dice	نرد الحظ
+Autumn leaves	أوراق الخريف
+Zebra	حمار وحشي
+Tumbling blocks	مكعبات متدحرجة
+Tribal bands	نقوش قبلية
+Card shark	محترف الورق
+Blue lagoon	البحيرة الزرقاء
+Snow camo	تمويه الثلج
+Greek key	المفتاح الإغريقي
+Bengal	نمر البنغال
+Soundwave	موجة صوتية
+Celtic knot	عقدة سلتية
+Tortoiseshell	صدفة السلحفاة
+Carbon twill	كربون مضلّع
+Viper	أفعى
+Navigator	الملّاح
+Art deco	آرت ديكو
+Titanium	تيتانيوم
+Ice comet	مذنّب جليدي
+Moon phases	أطوار القمر
+Moorish star	نجمة أندلسية
+Bass drop	إيقاع الباص
+Hypercube	مكعب فائق
+Coral snake	أفعى المرجان
+Kintsugi	كينتسوغي
+Fire opal	أوبال ناري
+Malachite	ملكيت
+Lapis lazuli	لازورد
+Royal tartan	ترتان ملكي
+King cobra	الكوبرا الملكية
+Abyss	الهاوية
+High roller	مقامر كبير
+Agate	عقيق
+Golden age	العصر الذهبي
+Stardust	غبار النجوم
+Labyrinth	المتاهة
+Blood moon	قمر الدم
+Astrolabe	أسطرلاب
+Oil slick	بقعة زيت
+Golden tiger	النمر الذهبي
+Druid	درويد
+Sultan	السلطان
+Black opal	أوبال أسود
+Grand library	المكتبة الكبرى
+Jazz club	نادي الجاز
+Fifties diner	مطعم الخمسينيات
+Treehouse	بيت الشجرة
+Metro station	محطة المترو
+Motor garage	ورشة السيارات
+Viking longhouse	البيت الطويل للفايكنغ
+Crystal mine	منجم البلّور
+Moroccan riad	رياض مغربي
+Lighthouse	المنارة
+Grand casino	الكازينو الكبير
+Natural history museum	متحف التاريخ الطبيعي
+Jungle temple	معبد الأدغال
+Observatory	المرصد
+Opera house	دار الأوبرا
+Volcano forge	مَسبك البركان
+Wizard's tower	برج الساحر
+Smugglers' cove	خليج المهرّبين
+Neon alley	زقاق النيون
+Olympus	الأوليمب
+Two storeys of books, rolling ladders, a globe and green reading lamps	طابقان من الكتب وسلالم منزلقة وكرة أرضية ومصابيح قراءة خضراء
+A stage with a piano and a double bass, red curtains and spotlights	مسرح عليه بيانو وكونترباص وستائر حمراء وأضواء كاشفة
+Chrome, a chequered floor, red booths, neon and the highway at night	كروم وأرضية شطرنجية ومقصورات حمراء ونيون والطريق السريع ليلاً
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	ألواح خشبية حول جذع عظيم وجسور من حبال وفوانيس وظُلّة الغابة
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	بلاط مزجّج ورصيف مقبّب وقطار متوقف والنفق المظلم
+A classic racing car, tool chests, tyres and a workbench under strip lights	سيارة سباق كلاسيكية وخزائن عُدّة وإطارات ومنضدة عمل تحت مصابيح الفلورسنت
+Carved dragon posts, round shields, furs and firelight by the fjord	أعمدة منحوتة برؤوس تنانين ودروع مستديرة وفراء وضوء النار عند المضيق
+Timber props, rails and an ore cart, veins of gold and glowing crystals	دعامات خشبية وسكة وعربة خام وعروق ذهب وبلّورات متوهجة
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	جدران من الزليج وأقواس حدوية ونافورة وفوانيس نحاسية مخرّمة
+The great lens, brass, a spiral stair and a stormy sea all round	العدسة العظيمة ونحاس أصفر ودرج حلزوني وبحر عاصف من كل جانب
+A roulette wheel, card tables, chandeliers, red carpet and gold	عجلة روليت وطاولات ورق وثريات وسجاد أحمر وذهب
+A great dinosaur skeleton, glass cases, marble and moonlight	هيكل ديناصور عظيم وخزائن زجاجية ورخام وضوء القمر
+Mossy stone, great carved faces, roots, vines and a waterfall	حجر مكسوّ بالطحالب ووجوه منحوتة عظيمة وجذور ونباتات متسلقة وشلال
+A dome open on the Milky Way, a great brass telescope and an orrery	قبة مفتوحة على درب التبانة وتلسكوب نحاسي كبير ونموذج للمجموعة الشمسية
+The stage of an opera house: velvet curtains, gilded boxes and footlights	خشبة دار أوبرا: ستائر مخملية ومقصورات مذهّبة وأضواء المسرح الأمامية
+Black basalt, rivers of lava, a great anvil and glowing steel	بازلت أسود وأنهار من الحمم وسندان عظيم وفولاذ متوهج
+Potions, a great book, a crystal ball, floating candles and a starry window	جرعات سحرية وكتاب عظيم وكرة بلّورية وشموع عائمة ونافذة مرصّعة بالنجوم
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	كهف بحري فيه سفينة راسية وكنز ومشاعل والغروب في الأفق
+Wet paving, neon signs, paper lanterns and towers in the rain	رصيف مبلّل ولافتات نيون وفوانيس ورقية وأبراج تحت المطر
+White marble columns, gold and statues above a sea of clouds at sunrise	أعمدة من الرخام الأبيض وذهب وتماثيل فوق بحر من الغيوم عند الشروق
 Show password	إظهار كلمة المرور
 Hide password	إخفاء كلمة المرور

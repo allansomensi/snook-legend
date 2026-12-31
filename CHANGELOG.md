@@ -87,6 +87,17 @@ counted).
 - On a phone, larger second lines in the menu, the lounge and the settings,
   and nicknames, the computer's name and a cue's record no longer cut short.
 
+### The shop
+- **Ninety new cues**: eighty for coins (from 800 to 50,000) and ten secret
+  ones, each given by a secret achievement and never sold. Forty-four new
+  patterns, from honeycomb and stained glass to tartan, opal and Celtic knot.
+- **Ten new tables**: Temple gate, Rum barrels, Old forest, Gothic oak,
+  Monolith, Pharaoh's pylons, Laser grid, Starship, Imperial jade and Solid
+  gold, with nine new kinds of legs.
+- **Thirty new halls**: from the Wine cellar, the Aquarium and the Space
+  station to the Grand library, the Jazz club, the Volcano forge, the
+  Wizard's tower and Olympus. Names and descriptions in the 26 languages.
+
 ## 0.14.8 (protocol 27)
 
 Rate, share and send feedback from Settings → Game, and a cooler Android

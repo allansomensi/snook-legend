@@ -2849,5 +2849,147 @@ Copy link	링크 복사
 Send feedback	의견 보내기
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	버그, 아이디어, 바꾸고 싶은 점: {address}로 써 주세요. 게임을 만드는 사람에게 바로 갑니다.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend에서 나랑 3D 포켓볼 치자: 진짜 물리, 온라인, 휴대폰과 컴퓨터에서. {url}
+Bamboo	대나무
+Herringbone	헤링본
+Argyle	아가일
+Honeycomb	벌집
+Ivy	담쟁이
+Jungle	정글
+Blossom	벚꽃
+8-bit	8비트
+Braided leather	꼰 가죽
+Leopard	표범
+Swell	너울
+Summit	정상
+Burl walnut	호두나무 옹이결
+Temple gate	신전의 문
+Rum barrels	럼주 통
+Old forest	오래된 숲
+Gothic oak	고딕 오크
+Monolith	모놀리스
+Pharaoh's pylons	파라오의 탑문
+Laser grid	레이저 격자
+Starship	우주선
+Imperial jade	황제의 비취
+Solid gold	순금
+Wine cellar	와인 저장고
+Old West saloon	서부 시대 살롱
+Glasshouse	온실
+Moon pavilion	달맞이 정자
+Castle keep	성
+Captain's cabin	선장실
+Pharaoh's tomb	파라오의 무덤
+Aquarium	수족관
+Space station	우주 정거장
+Black lacquer and vermilion on trestles like a temple gate	신전의 문 같은 받침대 위에 검은 옻칠과 주홍
+Sandstone, lapis and gold on two leaning pylons	기울어진 두 탑문 위에 사암과 청금석과 금
+Live-edge oak on four tree trunks, bronze and leather nets	나무 기둥 네 개 위의 자연 모서리 오크, 청동과 가죽 그물
+White hull panels on a floating pedestal ringed with light	빛의 고리를 두르고 떠 있는 받침 위에 흰 선체 패널
+Dark oak carved in pointed arches, on clustered columns	다발 기둥 위에 뾰족 아치를 새긴 짙은 오크
+Carved jade and gold on cabriole legs with golden feet	금빛 발이 달린 곡선 다리 위에 조각한 비취와 금
+Weathered ship's planks on four rum barrels hooped in iron	쇠테를 두른 럼주 통 네 개 위에 낡은 배 널빤지
+A laser grid on four blades of light, magenta and cyan	빛의 날 네 개 위의 레이저 격자, 마젠타와 시안
+Brushed gold from rail to foot, with onyx sights	레일에서 다리까지 헤어라인 금, 오닉스 표식
+Raw concrete on a single block, a line of warm light beneath	한 덩어리 위에 얹은 노출 콘크리트, 아래에는 따뜻한 빛의 선
+Brick vaults, oak barrels, racks of bottles and candlelight	벽돌 아치 천장, 오크 통, 병 선반, 촛불
+Plank walls, swing doors, a piano and the desert at dusk	널빤지 벽, 여닫이문, 피아노, 해 질 녘의 사막
+An iron and glass vault full of palms and ferns in daylight	야자와 고사리가 가득한 낮의 철과 유리 온실 천장
+Paper screens, tatami, lanterns and a garden under the full moon	장지문, 다다미, 등롱, 보름달 아래의 정원
+Stone walls, banners, torches, stained glass and suits of armour	돌벽, 깃발, 횃불, 스테인드글라스, 갑옷
+Stern windows on a moonlit sea, charts, lanterns and sea chests	달빛 바다가 보이는 선미 창, 해도, 랜턴, 궤짝
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	사암, 채색 기둥, 상형문자 벽, 불빛에 빛나는 금
+Glass walls on deep blue water, shoals of fish, coral and rippling light	깊고 푸른 물이 보이는 유리벽, 물고기 떼, 산호, 일렁이는 빛
+Walls of ice blocks, furs and the northern lights overhead	얼음 블록 벽, 모피, 하늘에는 오로라
+Hull panels, strips of light and a great window on a planet and the stars	선체 패널, 빛의 띠, 행성과 별이 보이는 큰 창
+Pinstripe	핀스트라이프
+Woodland camo	우드랜드 위장
+Picnic	피크닉
+Sandstone	사암
+Houndstooth	하운드투스
+Tartan	타탄
+Winter knit	겨울 니트
+Lucky dice	행운의 주사위
+Autumn leaves	단풍잎
+Zebra	얼룩말
+Tumbling blocks	쪽매 큐브
+Tribal bands	부족 문양
+Card shark	카드의 달인
+Blue lagoon	푸른 석호
+Snow camo	설원 위장
+Greek key	그리스 문양
+Bengal	벵골
+Soundwave	음파
+Celtic knot	켈트 매듭
+Tortoiseshell	대모갑
+Carbon twill	카본 트윌
+Viper	살무사
+Navigator	항해사
+Art deco	아르데코
+Titanium	티타늄
+Ice comet	얼음 혜성
+Moon phases	달의 위상
+Moorish star	무어의 별
+Bass drop	베이스 드롭
+Hypercube	하이퍼큐브
+Coral snake	산호뱀
+Kintsugi	킨츠기
+Fire opal	파이어 오팔
+Malachite	공작석
+Lapis lazuli	청금석
+Royal tartan	로열 타탄
+King cobra	킹코브라
+Abyss	심연
+High roller	하이 롤러
+Agate	마노
+Golden age	황금시대
+Stardust	별가루
+Labyrinth	미궁
+Blood moon	블러드문
+Astrolabe	아스트롤라베
+Oil slick	오일 슬릭
+Golden tiger	황금 호랑이
+Druid	드루이드
+Sultan	술탄
+Black opal	블랙 오팔
+Grand library	대도서관
+Jazz club	재즈 클럽
+Fifties diner	50년대 다이너
+Treehouse	나무 위의 집
+Metro station	지하철역
+Motor garage	자동차 정비소
+Viking longhouse	바이킹 롱하우스
+Crystal mine	수정 광산
+Moroccan riad	모로코 리야드
+Lighthouse	등대
+Grand casino	그랜드 카지노
+Natural history museum	자연사 박물관
+Jungle temple	정글 사원
+Observatory	천문대
+Opera house	오페라 하우스
+Volcano forge	화산 대장간
+Wizard's tower	마법사의 탑
+Smugglers' cove	밀수꾼의 만
+Neon alley	네온 골목
+Olympus	올림포스
+Two storeys of books, rolling ladders, a globe and green reading lamps	2층 높이의 서가, 이동식 사다리, 지구본, 초록색 독서등
+A stage with a piano and a double bass, red curtains and spotlights	피아노와 콘트라베이스가 놓인 무대, 붉은 커튼, 스포트라이트
+Chrome, a chequered floor, red booths, neon and the highway at night	크롬, 체크무늬 바닥, 빨간 부스 좌석, 네온, 밤의 고속도로
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	거대한 나무줄기를 두른 마루, 밧줄 다리, 랜턴, 숲의 우듬지
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	유약 타일, 아치 천장 승강장, 멈춰 선 열차, 어두운 터널
+A classic racing car, tool chests, tyres and a workbench under strip lights	클래식 경주차, 공구함, 타이어, 형광등 아래 작업대
+Carved dragon posts, round shields, furs and firelight by the fjord	용을 새긴 기둥, 둥근 방패, 모피, 피오르 옆의 불빛
+Timber props, rails and an ore cart, veins of gold and glowing crystals	갱목, 선로와 광차, 금맥, 빛나는 수정
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	타일 벽, 말굽 모양 아치, 분수, 투각 황동 랜턴
+The great lens, brass, a spiral stair and a stormy sea all round	거대한 렌즈, 황동, 나선 계단, 사방의 폭풍우 치는 바다
+A roulette wheel, card tables, chandeliers, red carpet and gold	룰렛 휠, 카드 테이블, 샹들리에, 레드 카펫, 황금
+A great dinosaur skeleton, glass cases, marble and moonlight	거대한 공룡 골격, 유리 진열장, 대리석, 달빛
+Mossy stone, great carved faces, roots, vines and a waterfall	이끼 낀 돌, 거대한 얼굴 조각, 나무뿌리, 덩굴, 폭포
+A dome open on the Milky Way, a great brass telescope and an orrery	은하수를 향해 열린 돔, 커다란 황동 망원경, 태양계 모형
+The stage of an opera house: velvet curtains, gilded boxes and footlights	오페라 하우스의 무대: 벨벳 커튼, 금빛 박스석, 풋라이트
+Black basalt, rivers of lava, a great anvil and glowing steel	검은 현무암, 용암의 강, 거대한 모루, 달아오른 강철
+Potions, a great book, a crystal ball, floating candles and a starry window	물약, 커다란 책, 수정 구슬, 떠다니는 촛불, 별이 빛나는 창
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	배가 정박한 바다 동굴, 보물, 횃불, 그 너머의 노을
+Wet paving, neon signs, paper lanterns and towers in the rain	젖은 포장길, 네온 간판, 종이 등불, 빗속의 고층 빌딩
+White marble columns, gold and statues above a sea of clouds at sunrise	흰 대리석 기둥, 황금과 조각상, 해돋이의 구름바다 위
 Show password	비밀번호 표시
 Hide password	비밀번호 숨기기

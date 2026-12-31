@@ -2849,5 +2849,147 @@ Copy link	লিংক কপি করুন
 Send feedback	মতামত পাঠান
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	কোনো বাগ, কোনো আইডিয়া, এমন কিছু যা আপনি বদলাতে চান: {address}-এ লিখুন, যা সরাসরি গেমের নির্মাতার কাছে পৌঁছায়।
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend-এ আমার সাথে 3D পুল খেলো: আসল পদার্থবিদ্যা, অনলাইন, ফোন আর কম্পিউটারে। {url}
+Bamboo	বাঁশ
+Herringbone	হেরিংবোন
+Argyle	আর্গাইল
+Honeycomb	মৌচাক
+Ivy	আইভি লতা
+Jungle	জঙ্গল
+Blossom	চেরি ফুল
+8-bit	৮-বিট
+Braided leather	বোনা চামড়া
+Leopard	চিতাবাঘ
+Swell	ঢেউ
+Summit	শিখর
+Burl walnut	আখরোটের গিঁট
+Temple gate	মন্দিরের তোরণ
+Rum barrels	রামের পিপে
+Old forest	প্রাচীন বন
+Gothic oak	গথিক ওক
+Monolith	একশিলা
+Pharaoh's pylons	ফারাওয়ের তোরণ
+Laser grid	লেজার গ্রিড
+Starship	নক্ষত্রযান
+Imperial jade	রাজকীয় জেড
+Solid gold	নিরেট সোনা
+Wine cellar	মদের ভাঁড়ার
+Old West saloon	ওয়াইল্ড ওয়েস্ট সেলুন
+Glasshouse	কাচঘর
+Moon pavilion	চাঁদের মণ্ডপ
+Castle keep	দুর্গ
+Captain's cabin	ক্যাপ্টেনের কেবিন
+Pharaoh's tomb	ফারাওয়ের সমাধি
+Aquarium	অ্যাকোয়ারিয়াম
+Space station	মহাকাশ স্টেশন
+Black lacquer and vermilion on trestles like a temple gate	মন্দিরের তোরণের মতো পায়ার উপর কালো ল্যাকার আর সিঁদুরে লাল
+Sandstone, lapis and gold on two leaning pylons	দুটি হেলানো তোরণের উপর বেলেপাথর, লাপিস লাজুলি আর সোনা
+Live-edge oak on four tree trunks, bronze and leather nets	চারটি গাছের গুঁড়ির উপর প্রাকৃতিক কিনারার ওক, ব্রোঞ্জ আর চামড়ার জাল
+White hull panels on a floating pedestal ringed with light	আলোর বলয়ে ঘেরা ভাসমান বেদির উপর সাদা যানের প্যানেল
+Dark oak carved in pointed arches, on clustered columns	গুচ্ছ স্তম্ভের উপর সূচালো খিলানে খোদাই করা গাঢ় ওক
+Carved jade and gold on cabriole legs with golden feet	সোনালি পায়ের বাঁকানো পায়ায় খোদাই করা জেড আর সোনা
+Weathered ship's planks on four rum barrels hooped in iron	লোহার বেড় দেওয়া চারটি রামের পিপের উপর জাহাজের পুরোনো তক্তা
+A laser grid on four blades of light, magenta and cyan	আলোর চারটি ফলার উপর লেজার গ্রিড, ম্যাজেন্টা আর সায়ান
+Brushed gold from rail to foot, with onyx sights	রেল থেকে পায়া পর্যন্ত ব্রাশ করা সোনা, অনিক্সের চিহ্ন সহ
+Raw concrete on a single block, a line of warm light beneath	একটিমাত্র খণ্ডের উপর খোলা কংক্রিট, নিচে উষ্ণ আলোর রেখা
+Brick vaults, oak barrels, racks of bottles and candlelight	ইটের খিলান, ওকের পিপে, বোতলের তাক আর মোমবাতির আলো
+Plank walls, swing doors, a piano and the desert at dusk	তক্তার দেয়াল, দোলানো দরজা, একটি পিয়ানো আর গোধূলির মরুভূমি
+An iron and glass vault full of palms and ferns in daylight	দিনের আলোয় তাল আর ফার্নে ভরা লোহা আর কাচের খিলান
+Paper screens, tatami, lanterns and a garden under the full moon	কাগজের পর্দা, তাতামি, লণ্ঠন আর পূর্ণিমার নিচে বাগান
+Stone walls, banners, torches, stained glass and suits of armour	পাথরের দেয়াল, পতাকা, মশাল, রঙিন কাচ আর বর্ম
+Stern windows on a moonlit sea, charts, lanterns and sea chests	চাঁদের আলোয় সমুদ্রের দিকে জানালা, মানচিত্র, লণ্ঠন আর সিন্দুক
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	বেলেপাথর, রঙিন স্তম্ভ, চিত্রলিপির দেয়াল আর আগুনের আলোয় সোনা
+Glass walls on deep blue water, shoals of fish, coral and rippling light	গভীর নীল জলের দিকে কাচের দেয়াল, মাছের ঝাঁক, প্রবাল আর ঢেউ খেলানো আলো
+Walls of ice blocks, furs and the northern lights overhead	বরফের চাঁইয়ের দেয়াল, পশম আর আকাশে মেরুজ্যোতি
+Hull panels, strips of light and a great window on a planet and the stars	যানের প্যানেল, আলোর ফালি আর একটি গ্রহ ও তারার দিকে বড় জানালা
+Pinstripe	পিনস্ট্রাইপ
+Woodland camo	বনের ক্যামো
+Picnic	পিকনিক
+Sandstone	বেলেপাথর
+Houndstooth	হাউন্ডস্টুথ
+Tartan	টার্টান
+Winter knit	শীতের উল
+Lucky dice	ভাগ্যের পাশা
+Autumn leaves	শরতের পাতা
+Zebra	জেব্রা
+Tumbling blocks	গড়ানো ঘনক
+Tribal bands	আদিবাসী নকশা
+Card shark	তাসের ওস্তাদ
+Blue lagoon	নীল লেগুন
+Snow camo	তুষার ক্যামো
+Greek key	গ্রিক কি
+Bengal	বেঙ্গল
+Soundwave	শব্দতরঙ্গ
+Celtic knot	কেল্টিক গিঁট
+Tortoiseshell	কচ্ছপের খোল
+Carbon twill	কার্বন টুইল
+Viper	ভাইপার
+Navigator	নাবিক
+Art deco	আর্ট ডেকো
+Titanium	টাইটানিয়াম
+Ice comet	বরফের ধূমকেতু
+Moon phases	চাঁদের কলা
+Moorish star	মুরিশ তারা
+Bass drop	বেস ড্রপ
+Hypercube	হাইপারকিউব
+Coral snake	প্রবাল সাপ
+Kintsugi	কিনৎসুগি
+Fire opal	অগ্নি ওপাল
+Malachite	ম্যালাকাইট
+Lapis lazuli	লাপিস লাজুলি
+Royal tartan	রাজকীয় টার্টান
+King cobra	শঙ্খচূড়
+Abyss	অতল গহ্বর
+High roller	বড় জুয়াড়ি
+Agate	অকীক
+Golden age	স্বর্ণযুগ
+Stardust	তারার ধুলো
+Labyrinth	গোলকধাঁধা
+Blood moon	রক্তচন্দ্র
+Astrolabe	অ্যাস্ট্রোল্যাব
+Oil slick	তেলের রংধনু
+Golden tiger	সোনালি বাঘ
+Druid	ড্রুইড
+Sultan	সুলতান
+Black opal	কালো ওপাল
+Grand library	বিশাল গ্রন্থাগার
+Jazz club	জ্যাজ ক্লাব
+Fifties diner	পঞ্চাশের দশকের ডাইনার
+Treehouse	গাছবাড়ি
+Metro station	মেট্রো স্টেশন
+Motor garage	মোটর গ্যারেজ
+Viking longhouse	ভাইকিং লংহাউস
+Crystal mine	স্ফটিকের খনি
+Moroccan riad	মরক্কোর রিয়াদ
+Lighthouse	বাতিঘর
+Grand casino	গ্র্যান্ড ক্যাসিনো
+Natural history museum	প্রাকৃতিক ইতিহাস জাদুঘর
+Jungle temple	জঙ্গলের মন্দির
+Observatory	মানমন্দির
+Opera house	অপেরা হাউস
+Volcano forge	আগ্নেয়গিরির কামারশালা
+Wizard's tower	জাদুকরের মিনার
+Smugglers' cove	চোরাকারবারিদের খাঁড়ি
+Neon alley	নিয়ন গলি
+Olympus	অলিম্পাস
+Two storeys of books, rolling ladders, a globe and green reading lamps	দুই তলা জুড়ে বই, চাকাওয়ালা মই, একটি গ্লোব আর সবুজ পড়ার বাতি
+A stage with a piano and a double bass, red curtains and spotlights	পিয়ানো আর ডাবল বেস সাজানো মঞ্চ, লাল পর্দা আর স্পটলাইট
+Chrome, a chequered floor, red booths, neon and the highway at night	ক্রোম, দাবার ছকের মেঝে, লাল বুথ, নিয়ন আর রাতের হাইওয়ে
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	বিশাল গুঁড়ি ঘিরে তক্তা, দড়ির সেতু, লণ্ঠন আর বনের চাঁদোয়া
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	চকচকে টালি, খিলান-ছাদের প্ল্যাটফর্ম, থেমে থাকা ট্রেন আর অন্ধকার সুড়ঙ্গ
+A classic racing car, tool chests, tyres and a workbench under strip lights	ক্লাসিক রেসিং কার, যন্ত্রপাতির বাক্স, টায়ার আর টিউবলাইটের নিচে কাজের টেবিল
+Carved dragon posts, round shields, furs and firelight by the fjord	ড্রাগন খোদাই করা খুঁটি, গোল ঢাল, পশম আর ফিয়র্ডের ধারে আগুনের আলো
+Timber props, rails and an ore cart, veins of gold and glowing crystals	কাঠের ঠেকনা, রেললাইন আর আকরিকের গাড়ি, সোনার শিরা আর জ্বলজ্বলে স্ফটিক
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	টালি বসানো দেয়াল, ঘোড়ার নালের মতো খিলান, একটি ফোয়ারা আর জালিকাটা পিতলের লণ্ঠন
+The great lens, brass, a spiral stair and a stormy sea all round	বিশাল লেন্স, পিতল, প্যাঁচানো সিঁড়ি আর চারদিকে ঝোড়ো সমুদ্র
+A roulette wheel, card tables, chandeliers, red carpet and gold	রুলেট চাকা, তাসের টেবিল, ঝাড়বাতি, লাল গালিচা আর সোনা
+A great dinosaur skeleton, glass cases, marble and moonlight	ডাইনোসরের বিশাল কঙ্কাল, কাচের শোকেস, মার্বেল আর চাঁদের আলো
+Mossy stone, great carved faces, roots, vines and a waterfall	শ্যাওলা ধরা পাথর, খোদাই করা বিশাল মুখ, শিকড়, লতা আর একটি ঝরনা
+A dome open on the Milky Way, a great brass telescope and an orrery	ছায়াপথের দিকে খোলা গম্বুজ, পিতলের বড় দূরবিন আর সৌরজগতের মডেল
+The stage of an opera house: velvet curtains, gilded boxes and footlights	অপেরা হাউসের মঞ্চ: মখমলের পর্দা, সোনালি বক্স আর ফুটলাইট
+Black basalt, rivers of lava, a great anvil and glowing steel	কালো ব্যাসল্ট, লাভার নদী, বিশাল নেহাই আর গনগনে ইস্পাত
+Potions, a great book, a crystal ball, floating candles and a starry window	জাদুর আরক, একটি বিশাল বই, স্ফটিকের গোলক, ভাসমান মোমবাতি আর তারাভরা জানালা
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	নোঙর করা জাহাজসহ সমুদ্রগুহা, গুপ্তধন, মশাল আর ওপারে সূর্যাস্ত
+Wet paving, neon signs, paper lanterns and towers in the rain	ভেজা পথ, নিয়ন সাইন, কাগজের লণ্ঠন আর বৃষ্টিতে উঁচু দালান
+White marble columns, gold and statues above a sea of clouds at sunrise	সাদা মার্বেলের স্তম্ভ, সোনা আর সূর্যোদয়ে মেঘের সমুদ্রের ওপরে মূর্তি
 Show password	পাসওয়ার্ড দেখান
 Hide password	পাসওয়ার্ড লুকান

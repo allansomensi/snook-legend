@@ -2849,5 +2849,147 @@ Copy link	复制链接
 Send feedback	发送反馈
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	发现错误、有个想法或想改变什么：写信到 {address}，会直接送到制作游戏的人手里。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	来 Snook Legend 和我一起打3D台球吧：真实物理，在线对战，手机电脑都能玩。{url}
+Bamboo	竹
+Herringbone	人字纹
+Argyle	菱形格
+Honeycomb	蜂巢
+Ivy	常春藤
+Jungle	丛林
+Blossom	樱花
+8-bit	8位像素
+Braided leather	编织皮革
+Leopard	豹纹
+Swell	涌浪
+Summit	顶峰
+Burl walnut	胡桃树瘤
+Temple gate	神庙之门
+Rum barrels	朗姆酒桶
+Old forest	古老森林
+Gothic oak	哥特橡木
+Monolith	巨石
+Pharaoh's pylons	法老的塔门
+Laser grid	激光网格
+Starship	星舰
+Imperial jade	帝王翡翠
+Solid gold	纯金
+Wine cellar	酒窖
+Old West saloon	西部酒馆
+Glasshouse	玻璃温室
+Moon pavilion	望月亭
+Castle keep	城堡
+Captain's cabin	船长室
+Pharaoh's tomb	法老之墓
+Aquarium	水族馆
+Space station	空间站
+Black lacquer and vermilion on trestles like a temple gate	黑漆与朱红，架在神庙之门般的支架上
+Sandstone, lapis and gold on two leaning pylons	砂岩、青金石与黄金，立在两座倾斜的塔门上
+Live-edge oak on four tree trunks, bronze and leather nets	四根树干托起的自然边橡木，青铜与皮网
+White hull panels on a floating pedestal ringed with light	白色船体面板，浮在环绕光圈的基座上
+Dark oak carved in pointed arches, on clustered columns	深色橡木雕出尖拱，立在束柱之上
+Carved jade and gold on cabriole legs with golden feet	雕花翡翠与黄金，弯腿配金足
+Weathered ship's planks on four rum barrels hooped in iron	饱经风霜的船板，架在四只铁箍朗姆酒桶上
+A laser grid on four blades of light, magenta and cyan	四片光刃托起的激光网格，洋红与青色
+Brushed gold from rail to foot, with onyx sights	从台边到桌脚的拉丝黄金，缟玛瑙标记
+Raw concrete on a single block, a line of warm light beneath	清水混凝土压在一整块基座上，下方一线暖光
+Brick vaults, oak barrels, racks of bottles and candlelight	砖砌拱顶、橡木桶、酒架与烛光
+Plank walls, swing doors, a piano and the desert at dusk	木板墙、弹簧门、钢琴与黄昏的沙漠
+An iron and glass vault full of palms and ferns in daylight	铁与玻璃的拱顶，日光下满是棕榈与蕨类
+Paper screens, tatami, lanterns and a garden under the full moon	纸拉门、榻榻米、灯笼与满月下的庭院
+Stone walls, banners, torches, stained glass and suits of armour	石墙、旗帜、火把、彩色玻璃与盔甲
+Stern windows on a moonlit sea, charts, lanterns and sea chests	船尾窗外是月光下的大海，海图、提灯与箱子
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	砂岩、彩绘立柱、象形文字墙与火光中的黄金
+Glass walls on deep blue water, shoals of fish, coral and rippling light	玻璃墙外是深蓝的海水，鱼群、珊瑚与粼粼波光
+Walls of ice blocks, furs and the northern lights overhead	冰砖墙、毛皮与天空中的极光
+Hull panels, strips of light and a great window on a planet and the stars	船体面板、光带，以及一扇望向行星与群星的大窗
+Pinstripe	细条纹
+Woodland camo	丛林迷彩
+Picnic	野餐格
+Sandstone	砂岩
+Houndstooth	千鸟格
+Tartan	苏格兰格
+Winter knit	冬日针织
+Lucky dice	幸运骰子
+Autumn leaves	秋叶
+Zebra	斑马
+Tumbling blocks	立体方块
+Tribal bands	部落纹
+Card shark	牌桌高手
+Blue lagoon	蓝色潟湖
+Snow camo	雪地迷彩
+Greek key	希腊回纹
+Bengal	孟加拉虎
+Soundwave	声波
+Celtic knot	凯尔特结
+Tortoiseshell	玳瑁
+Carbon twill	碳纤斜纹
+Viper	蝰蛇
+Navigator	领航者
+Art deco	装饰艺术
+Titanium	钛金
+Ice comet	冰彗星
+Moon phases	月相
+Moorish star	摩尔之星
+Bass drop	重低音
+Hypercube	超立方体
+Coral snake	珊瑚蛇
+Kintsugi	金缮
+Fire opal	火欧泊
+Malachite	孔雀石
+Lapis lazuli	青金石
+Royal tartan	皇家格纹
+King cobra	眼镜王蛇
+Abyss	深渊
+High roller	豪赌客
+Agate	玛瑙
+Golden age	黄金时代
+Stardust	星尘
+Labyrinth	迷宫
+Blood moon	血月
+Astrolabe	星盘
+Oil slick	油彩
+Golden tiger	金虎
+Druid	德鲁伊
+Sultan	苏丹
+Black opal	黑欧泊
+Grand library	大图书馆
+Jazz club	爵士俱乐部
+Fifties diner	五十年代餐车
+Treehouse	树屋
+Metro station	地铁站
+Motor garage	汽车修理厂
+Viking longhouse	维京长屋
+Crystal mine	水晶矿洞
+Moroccan riad	摩洛哥庭院
+Lighthouse	灯塔
+Grand casino	大赌场
+Natural history museum	自然历史博物馆
+Jungle temple	丛林神庙
+Observatory	天文台
+Opera house	歌剧院
+Volcano forge	火山锻造场
+Wizard's tower	巫师塔
+Smugglers' cove	走私者海湾
+Neon alley	霓虹小巷
+Olympus	奥林匹斯
+Two storeys of books, rolling ladders, a globe and green reading lamps	两层书架、滑动梯、地球仪与绿色阅读灯
+A stage with a piano and a double bass, red curtains and spotlights	摆着钢琴和低音提琴的舞台、红色幕布与聚光灯
+Chrome, a chequered floor, red booths, neon and the highway at night	镀铬、棋盘格地板、红色卡座、霓虹与夜色中的公路
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	环绕巨树的木板平台、绳桥、灯笼与林冠
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	釉面瓷砖、拱顶站台、停靠的列车与幽暗的隧道
+A classic racing car, tool chests, tyres and a workbench under strip lights	经典赛车、工具柜、轮胎与灯管下的工作台
+Carved dragon posts, round shields, furs and firelight by the fjord	龙纹雕柱、圆盾、兽皮与峡湾边的火光
+Timber props, rails and an ore cart, veins of gold and glowing crystals	坑木、铁轨与矿车、金矿脉与发光的水晶
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	瓷砖墙、马蹄形拱门、喷泉与镂空铜灯
+The great lens, brass, a spiral stair and a stormy sea all round	巨大的透镜、黄铜、旋转楼梯与四周汹涌的大海
+A roulette wheel, card tables, chandeliers, red carpet and gold	轮盘、牌桌、枝形吊灯、红地毯与黄金
+A great dinosaur skeleton, glass cases, marble and moonlight	巨大的恐龙骨架、玻璃展柜、大理石与月光
+Mossy stone, great carved faces, roots, vines and a waterfall	青苔石壁、巨型石雕面孔、树根、藤蔓与瀑布
+A dome open on the Milky Way, a great brass telescope and an orrery	向银河敞开的穹顶、巨大的黄铜望远镜与太阳系仪
+The stage of an opera house: velvet curtains, gilded boxes and footlights	歌剧院的舞台：天鹅绒幕布、镀金包厢与脚灯
+Black basalt, rivers of lava, a great anvil and glowing steel	黑色玄武岩、熔岩河、巨大的铁砧与炽热的钢铁
+Potions, a great book, a crystal ball, floating candles and a starry window	魔药、巨大的魔法书、水晶球、悬浮的蜡烛与星空之窗
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	停泊着帆船的海蚀洞、宝藏、火把与远处的落日
+Wet paving, neon signs, paper lanterns and towers in the rain	湿漉漉的石板路、霓虹招牌、纸灯笼与雨中的高楼
+White marble columns, gold and statues above a sea of clouds at sunrise	白色大理石柱、黄金与雕像，日出时分的云海之上
 Show password	显示密码
 Hide password	隐藏密码

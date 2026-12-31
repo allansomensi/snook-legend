@@ -2849,5 +2849,147 @@ Copy link	Kopiuj link
 Send feedback	Wyślij opinię
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Błąd, pomysł, coś, co byś zmienił: napisz na {address}, trafi to do osoby, która tworzy grę.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Zagraj ze mną w bilard 3D w Snook Legend: prawdziwa fizyka, online, na telefonie i komputerze. {url}
+Bamboo	Bambus
+Herringbone	Jodełka
+Argyle	Romby argyle
+Honeycomb	Plaster miodu
+Ivy	Bluszcz
+Jungle	Dżungla
+Blossom	Kwiat wiśni
+8-bit	8-bitowy
+Braided leather	Pleciona skóra
+Leopard	Lampart
+Swell	Martwa fala
+Summit	Szczyt
+Burl walnut	Czeczota orzechowa
+Temple gate	Brama świątyni
+Rum barrels	Beczki rumu
+Old forest	Stary las
+Gothic oak	Gotycki dąb
+Monolith	Monolit
+Pharaoh's pylons	Pylony faraona
+Laser grid	Siatka laserowa
+Starship	Gwiezdny statek
+Imperial jade	Cesarski jadeit
+Solid gold	Lite złoto
+Wine cellar	Piwnica z winem
+Old West saloon	Saloon z Dzikiego Zachodu
+Glasshouse	Szklarnia
+Moon pavilion	Pawilon księżycowy
+Castle keep	Zamek
+Captain's cabin	Kajuta kapitana
+Pharaoh's tomb	Grobowiec faraona
+Aquarium	Akwarium
+Space station	Stacja kosmiczna
+Black lacquer and vermilion on trestles like a temple gate	Czarna laka i cynober na kozłach niczym brama świątyni
+Sandstone, lapis and gold on two leaning pylons	Piaskowiec, lapis-lazuli i złoto na dwóch pochyłych pylonach
+Live-edge oak on four tree trunks, bronze and leather nets	Dąb z naturalną krawędzią na czterech pniach, brąz i skórzane siatki
+White hull panels on a floating pedestal ringed with light	Białe panele kadłuba na unoszącym się cokole z pierścieniem światła
+Dark oak carved in pointed arches, on clustered columns	Ciemny dąb rzeźbiony w ostre łuki, na kolumnach wiązkowych
+Carved jade and gold on cabriole legs with golden feet	Rzeźbiony jadeit i złoto na giętych nogach ze złotymi stopami
+Weathered ship's planks on four rum barrels hooped in iron	Zwietrzałe deski okrętowe na czterech beczkach rumu z żelaznymi obręczami
+A laser grid on four blades of light, magenta and cyan	Siatka laserowa na czterech ostrzach światła, magenta i cyjan
+Brushed gold from rail to foot, with onyx sights	Szczotkowane złoto od bandy po stopy, ze znacznikami z onyksu
+Raw concrete on a single block, a line of warm light beneath	Surowy beton na jednym bloku, pod nim linia ciepłego światła
+Brick vaults, oak barrels, racks of bottles and candlelight	Ceglane sklepienia, dębowe beczki, regały butelek i blask świec
+Plank walls, swing doors, a piano and the desert at dusk	Ściany z desek, wahadłowe drzwi, pianino i pustynia o zmierzchu
+An iron and glass vault full of palms and ferns in daylight	Sklepienie z żelaza i szkła pełne palm i paproci w świetle dnia
+Paper screens, tatami, lanterns and a garden under the full moon	Papierowe ścianki, tatami, latarnie i ogród pod pełnią księżyca
+Stone walls, banners, torches, stained glass and suits of armour	Kamienne mury, chorągwie, pochodnie, witraże i zbroje
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Okna rufowe na morze w blasku księżyca, mapy, latarnie i kufry
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Piaskowiec, malowane kolumny, ściany hieroglifów i złoto w blasku ognia
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Szklane ściany na głęboki błękit wody, ławice ryb, koralowce i falujące światło
+Walls of ice blocks, furs and the northern lights overhead	Ściany z bloków lodu, futra i zorza polarna na niebie
+Hull panels, strips of light and a great window on a planet and the stars	Panele kadłuba, pasy światła i wielkie okno na planetę i gwiazdy
+Pinstripe	Prążki
+Woodland camo	Leśny kamuflaż
+Picnic	Piknik
+Sandstone	Piaskowiec
+Houndstooth	Pepitka
+Tartan	Tartan
+Winter knit	Zimowy splot
+Lucky dice	Szczęśliwe kości
+Autumn leaves	Jesienne liście
+Zebra	Zebra
+Tumbling blocks	Spadające kostki
+Tribal bands	Plemienne pasy
+Card shark	Karciany rekin
+Blue lagoon	Błękitna laguna
+Snow camo	Śnieżny kamuflaż
+Greek key	Grecki meander
+Bengal	Bengal
+Soundwave	Fala dźwiękowa
+Celtic knot	Węzeł celtycki
+Tortoiseshell	Szylkret
+Carbon twill	Karbonowy skos
+Viper	Żmija
+Navigator	Nawigator
+Art deco	Art déco
+Titanium	Tytan
+Ice comet	Lodowa kometa
+Moon phases	Fazy księżyca
+Moorish star	Mauretańska gwiazda
+Bass drop	Uderzenie basu
+Hypercube	Hipersześcian
+Coral snake	Wąż koralowy
+Kintsugi	Kintsugi
+Fire opal	Opal ognisty
+Malachite	Malachit
+Lapis lazuli	Lapis lazuli
+Royal tartan	Królewski tartan
+King cobra	Kobra królewska
+Abyss	Otchłań
+High roller	Gracz o wysokie stawki
+Agate	Agat
+Golden age	Złoty wiek
+Stardust	Gwiezdny pył
+Labyrinth	Labirynt
+Blood moon	Krwawy księżyc
+Astrolabe	Astrolabium
+Oil slick	Plama oleju
+Golden tiger	Złoty tygrys
+Druid	Druid
+Sultan	Sułtan
+Black opal	Czarny opal
+Grand library	Wielka biblioteka
+Jazz club	Klub jazzowy
+Fifties diner	Diner z lat 50.
+Treehouse	Domek na drzewie
+Metro station	Stacja metra
+Motor garage	Warsztat samochodowy
+Viking longhouse	Długi dom wikingów
+Crystal mine	Kopalnia kryształów
+Moroccan riad	Marokański riad
+Lighthouse	Latarnia morska
+Grand casino	Wielkie kasyno
+Natural history museum	Muzeum historii naturalnej
+Jungle temple	Świątynia w dżungli
+Observatory	Obserwatorium
+Opera house	Opera
+Volcano forge	Wulkaniczna kuźnia
+Wizard's tower	Wieża czarodzieja
+Smugglers' cove	Zatoka przemytników
+Neon alley	Neonowy zaułek
+Olympus	Olimp
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dwa piętra książek, przesuwne drabiny, globus i zielone lampy do czytania
+A stage with a piano and a double bass, red curtains and spotlights	Scena z fortepianem i kontrabasem, czerwone kurtyny i reflektory
+Chrome, a chequered floor, red booths, neon and the highway at night	Chrom, podłoga w szachownicę, czerwone loże, neony i nocna autostrada
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Deski wokół potężnego pnia, mosty linowe, latarnie i korony drzew
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Glazurowane kafle, sklepiony peron, stojący pociąg i ciemny tunel
+A classic racing car, tool chests, tyres and a workbench under strip lights	Klasyczny samochód wyścigowy, skrzynie narzędziowe, opony i stół warsztatowy pod świetlówkami
+Carved dragon posts, round shields, furs and firelight by the fjord	Rzeźbione słupy ze smokami, okrągłe tarcze, futra i blask ognia nad fiordem
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Drewniane stemple, szyny i wózek z rudą, żyły złota i świecące kryształy
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Ściany w kaflach, łuki podkowiaste, fontanna i ażurowe mosiężne latarnie
+The great lens, brass, a spiral stair and a stormy sea all round	Wielka soczewka, mosiądz, kręcone schody i wzburzone morze dookoła
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ruletka, stoły karciane, żyrandole, czerwony dywan i złoto
+A great dinosaur skeleton, glass cases, marble and moonlight	Wielki szkielet dinozaura, szklane gabloty, marmur i światło księżyca
+Mossy stone, great carved faces, roots, vines and a waterfall	Omszały kamień, wielkie rzeźbione twarze, korzenie, liany i wodospad
+A dome open on the Milky Way, a great brass telescope and an orrery	Kopuła otwarta na Drogę Mleczną, wielki mosiężny teleskop i planetarium mechaniczne
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Scena opery: aksamitne kurtyny, złocone loże i światła rampy
+Black basalt, rivers of lava, a great anvil and glowing steel	Czarny bazalt, rzeki lawy, wielkie kowadło i rozżarzona stal
+Potions, a great book, a crystal ball, floating candles and a starry window	Eliksiry, wielka księga, kryształowa kula, unoszące się świece i gwiaździste okno
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Morska grota ze statkiem na kotwicy, skarby, pochodnie i zachód słońca w oddali
+Wet paving, neon signs, paper lanterns and towers in the rain	Mokry bruk, neonowe szyldy, papierowe lampiony i wieżowce w deszczu
+White marble columns, gold and statues above a sea of clouds at sunrise	Kolumny z białego marmuru, złoto i posągi nad morzem chmur o wschodzie słońca
 Show password	Pokaż hasło
 Hide password	Ukryj hasło

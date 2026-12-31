@@ -25,7 +25,7 @@ fn rgb(r: u8, g: u8, b: u8) -> Color {
 
 /// The legs.
 #[derive(Clone, Copy, PartialEq)]
-enum Legs {
+pub(crate) enum Legs {
     /// Turned balusters under a square block (rings in `ring` if any).
     Turned,
     /// Tapered square posts on metal feet, tied by canes near the floor.
@@ -42,11 +42,30 @@ enum Legs {
     Steel,
     /// Fluted columns with a gilt base and capital.
     Column,
+    /// The legs of the newer tables, built in [`crate::more_tables`]: two
+    /// trestles like a temple gate.
+    Trestle,
+    /// Two battered pylons across the table.
+    Pylon,
+    /// Four tree trunks.
+    Trunk,
+    /// One oval pedestal under the middle.
+    Pedestal,
+    /// Clustered columns: a core and four slim shafts.
+    Cluster,
+    /// Cabriole legs: an S-curve on a ball foot.
+    Cabriole,
+    /// Four barrels.
+    Barrel,
+    /// Four raked blades.
+    Blade,
+    /// One block under the middle, set back.
+    Plinth,
 }
 
 /// What the side of the table below the rail is made of.
 #[derive(Clone, Copy, PartialEq)]
-enum Apron {
+pub(crate) enum Apron {
     /// Wood with a small lip at the bottom.
     Lip,
     /// Bamboo canes side by side.
@@ -59,11 +78,14 @@ enum Apron {
     Plain,
     /// A riveted steel plate.
     Plate,
+    /// A panel with the style's own picture on it (see
+    /// [`crate::more_tables::skirt`]): carved arches, a frieze, planks.
+    Panel,
 }
 
 /// What the rails and the body are made of (the texture laid on them).
 #[derive(Clone, Copy, PartialEq)]
-enum Finish {
+pub(crate) enum Finish {
     /// Wood, of the style's two tones.
     Wood,
     /// Polished stone: the light tone, veined with the dark one.
@@ -74,46 +96,59 @@ enum Finish {
     Lava,
     /// Frosted lacquer: soft crystals of the two tones.
     Frost,
+    /// Sandstone: fine strata of the two tones.
+    Sandstone,
+    /// A ship's hull: panels of the light tone, seams of the dark one.
+    Hull,
+    /// A dark ground (the light tone) ruled with glowing lines of the
+    /// other.
+    Grid,
+    /// Brushed metal of the two tones.
+    Metal,
+    /// Cast concrete.
+    Concrete,
+    /// Bark: ridges running up the trunk.
+    Bark,
 }
 
 /// The metal (or leather) on the rail around the pockets.
 #[derive(Clone, Copy, PartialEq)]
-enum Pockets {
+pub(crate) enum Pockets {
     /// Metal plates with a leather lip round the hole.
     Plates,
     /// Leather over the pockets and nets inside.
     Nets,
 }
 
-struct Style {
+pub(crate) struct Style {
     /// Rail wood: light and dark tones, grain seed.
-    rail: ([f32; 3], [f32; 3], u32),
+    pub(crate) rail: ([f32; 3], [f32; 3], u32),
     /// Legs (and the apron, unless bamboo).
-    body: ([f32; 3], [f32; 3], u32),
-    wood: Surface,
+    pub(crate) body: ([f32; 3], [f32; 3], u32),
+    pub(crate) wood: Surface,
     /// Castings: colour and finish.
-    cast: Color,
-    cast_surface: Surface,
+    pub(crate) cast: Color,
+    pub(crate) cast_surface: Surface,
     /// The lip round each hole.
-    lip: Color,
-    lip_surface: Surface,
-    sights: Color,
+    pub(crate) lip: Color,
+    pub(crate) lip_surface: Surface,
+    pub(crate) sights: Color,
     /// Diamond-shaped sights (else round).
-    diamonds: bool,
+    pub(crate) diamonds: bool,
     /// A second metal for rings, feet and trims.
-    trim: Color,
-    legs: Legs,
+    pub(crate) trim: Color,
+    pub(crate) legs: Legs,
     /// Metal rings on turned legs.
-    leg_rings: bool,
-    apron: Apron,
-    apron_h: f32,
-    pockets: Pockets,
+    pub(crate) leg_rings: bool,
+    pub(crate) apron: Apron,
+    pub(crate) apron_h: f32,
+    pub(crate) pockets: Pockets,
     /// The rails' and body's material (wood for all but the newest).
-    finish: Finish,
+    pub(crate) finish: Finish,
     /// The colour of the light under a slim apron.
-    glow: Color,
+    pub(crate) glow: Color,
     /// The bead along the apron is gilt.
-    gilt: bool,
+    pub(crate) gilt: bool,
 }
 
 /// What every style shares unless it says otherwise.
@@ -464,6 +499,7 @@ fn style(s: TableStyle) -> Style {
             glow: PLAIN.1,
             gilt: true,
         },
+        other => crate::more_tables::style(other),
     }
 }
 
@@ -472,9 +508,13 @@ pub fn build(table: &Table, quality: Quality, theme: TableStyle) -> Kit {
     let st = style(theme);
     let mut kit = Kit::default();
     let rail_tex = kit.texture(material(st.finish, st.rail), true);
-    let body_tex = kit.texture(material(st.finish, st.body), true);
+    let body_tex = kit.texture(
+        material(crate::more_tables::leg_finish(theme).unwrap_or(st.finish), st.body),
+        true,
+    );
     let apron_tex = match st.apron {
         Apron::Bamboo => kit.texture(bamboo(), true),
+        Apron::Panel => kit.texture(crate::more_tables::skirt(theme), true),
         _ => rail_tex,
     };
     let spec = table.spec;
@@ -517,7 +557,12 @@ pub fn build(table: &Table, quality: Quality, theme: TableStyle) -> Kit {
     // Where the rail band ends and the apron begins.
     let split = y - 0.012;
     // The apron's texture scale (bamboo canes ~3.5 cm wide).
-    let apron_uv = if st.apron == Apron::Bamboo { 1.0 / 0.28 } else { 0.7 };
+    let apron_uv = match st.apron {
+        Apron::Bamboo => 1.0 / 0.28,
+        // (A panel's picture once from the rail down to the apron's edge.)
+        Apron::Panel => 1.0 / (apron - 0.012),
+        _ => 0.7,
+    };
     for k in 0..n {
         let k1 = (k + 1) % n;
         let (o0, o1, i0, i1) = (outer[k], outer[k1], inner[k], inner[k1]);
@@ -572,6 +617,7 @@ pub fn build(table: &Table, quality: Quality, theme: TableStyle) -> Kit {
         // The apron, set back a little under a bamboo or slim rail.
         let inset = match st.apron {
             Apron::Bamboo => 0.012,
+            Apron::Panel => 0.008,
             Apron::Slim => 0.02,
             _ => 0.0,
         };
@@ -591,7 +637,7 @@ pub fn build(table: &Table, quality: Quality, theme: TableStyle) -> Kit {
             _ => 0.0,
         };
         let apron_mesh = match st.apron {
-            Apron::Bamboo => &mut skirt,
+            Apron::Bamboo | Apron::Panel => &mut skirt,
             Apron::Plate => &mut plate,
             _ => &mut rail,
         };
@@ -852,7 +898,7 @@ pub fn build(table: &Table, quality: Quality, theme: TableStyle) -> Kit {
 }
 
 /// A box tapering from `w0` (bottom) to `w1` (top), square in plan.
-fn tapered_post(mb: &mut MeshBuilder, at: Vec3, h: f32, w0: f32, w1: f32, color: Color) {
+pub(crate) fn tapered_post(mb: &mut MeshBuilder, at: Vec3, h: f32, w0: f32, w1: f32, color: Color) {
     let c = |sx: f32, sz: f32, y: f32| {
         let half = (w0 + (w1 - w0) * (y / h)) / 2.0;
         at + vec3(sx * half, y, sz * half)
@@ -1047,6 +1093,17 @@ fn legs(kit: &mut Kit, st: &Style, quality: Quality, l: f32, w: f32, bottom: f32
         }
         Legs::Block | Legs::Twist | Legs::Steel | Legs::Column => {
             more_legs(&mut legs, &mut metal, st, quality, l, w, leg_h);
+        }
+        Legs::Trestle
+        | Legs::Pylon
+        | Legs::Trunk
+        | Legs::Pedestal
+        | Legs::Cluster
+        | Legs::Cabriole
+        | Legs::Barrel
+        | Legs::Blade
+        | Legs::Plinth => {
+            crate::more_tables::legs(kit, st, quality, l, w, leg_h, tex);
         }
         Legs::Slab => {
             for sx in [1.0f32, -1.0] {
@@ -1474,6 +1531,7 @@ fn material(finish: Finish, (light, dark, seed): ([f32; 3], [f32; 3], u32)) -> P
             let t = 0.35 * drift + if crystal > 0.8 { -0.25 } else { 0.0 };
             lerp3(light, dark, t)
         }),
+        other => crate::more_tables::material(other, (light, dark, seed)),
     }
 }
 

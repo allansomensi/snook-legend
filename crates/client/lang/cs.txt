@@ -2849,5 +2849,147 @@ Copy link	Kopírovat odkaz
 Send feedback	Poslat zpětnou vazbu
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Chyba, nápad, něco, co bys změnil: napiš na {address}, dostane to ten, kdo hru dělá.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Pojď si se mnou zahrát 3D kulečník ve hře Snook Legend: skutečná fyzika, online, na telefonu i počítači. {url}
+Bamboo	Bambus
+Herringbone	Rybí kost
+Argyle	Kosočtverce argyle
+Honeycomb	Včelí plástev
+Ivy	Břečťan
+Jungle	Džungle
+Blossom	Třešňový květ
+8-bit	8bitové
+Braided leather	Pletená kůže
+Leopard	Leopard
+Swell	Vlnobití
+Summit	Vrchol
+Burl walnut	Ořechová kořenice
+Temple gate	Chrámová brána
+Rum barrels	Sudy rumu
+Old forest	Starý les
+Gothic oak	Gotický dub
+Monolith	Monolit
+Pharaoh's pylons	Faraonovy pylony
+Laser grid	Laserová mříž
+Starship	Hvězdná loď
+Imperial jade	Císařský nefrit
+Solid gold	Ryzí zlato
+Wine cellar	Vinný sklep
+Old West saloon	Saloon z Divokého západu
+Glasshouse	Skleník
+Moon pavilion	Měsíční pavilon
+Castle keep	Hradní síň
+Captain's cabin	Kapitánova kajuta
+Pharaoh's tomb	Faraonova hrobka
+Aquarium	Akvárium
+Space station	Vesmírná stanice
+Black lacquer and vermilion on trestles like a temple gate	Černý lak a rumělka na kozách jako chrámová brána
+Sandstone, lapis and gold on two leaning pylons	Pískovec, lazurit a zlato na dvou nakloněných pylonech
+Live-edge oak on four tree trunks, bronze and leather nets	Dub s přírodní hranou na čtyřech kmenech, bronz a kožené síťky
+White hull panels on a floating pedestal ringed with light	Bílé panely trupu na vznášejícím se podstavci s prstencem světla
+Dark oak carved in pointed arches, on clustered columns	Tmavý dub vyřezávaný do lomených oblouků, na svazkových sloupech
+Carved jade and gold on cabriole legs with golden feet	Vyřezávaný nefrit a zlato na prohnutých nohách se zlatými patkami
+Weathered ship's planks on four rum barrels hooped in iron	Ošlehaná lodní prkna na čtyřech sudech rumu s železnými obručemi
+A laser grid on four blades of light, magenta and cyan	Laserová mříž na čtyřech čepelích světla, purpurová a azurová
+Brushed gold from rail to foot, with onyx sights	Kartáčované zlato od mantinelu po nohy, se značkami z onyxu
+Raw concrete on a single block, a line of warm light beneath	Surový beton na jediném bloku, pod ním linka teplého světla
+Brick vaults, oak barrels, racks of bottles and candlelight	Cihlové klenby, dubové sudy, regály lahví a světlo svíček
+Plank walls, swing doors, a piano and the desert at dusk	Prkenné stěny, lítačky, piano a poušť za soumraku
+An iron and glass vault full of palms and ferns in daylight	Klenba ze železa a skla plná palem a kapradin v denním světle
+Paper screens, tatami, lanterns and a garden under the full moon	Papírové stěny, tatami, lucerny a zahrada pod úplňkem
+Stone walls, banners, torches, stained glass and suits of armour	Kamenné zdi, korouhve, pochodně, vitráže a brnění
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Záďová okna na moře v měsíčním svitu, mapy, lucerny a truhly
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Pískovec, malované sloupy, stěny hieroglyfů a zlato ve světle ohně
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Skleněné stěny do temně modré vody, hejna ryb, korály a vlnící se světlo
+Walls of ice blocks, furs and the northern lights overhead	Stěny z ledových kvádrů, kožešiny a polární záře na nebi
+Hull panels, strips of light and a great window on a planet and the stars	Panely trupu, pásy světla a velké okno na planetu a hvězdy
+Pinstripe	Proužek
+Woodland camo	Lesní maskáč
+Picnic	Piknik
+Sandstone	Pískovec
+Houndstooth	Kohoutí stopa
+Tartan	Tartan
+Winter knit	Zimní pletenina
+Lucky dice	Šťastné kostky
+Autumn leaves	Podzimní listí
+Zebra	Zebra
+Tumbling blocks	Padající kostky
+Tribal bands	Kmenové pruhy
+Card shark	Karbaník
+Blue lagoon	Modrá laguna
+Snow camo	Zimní maskáč
+Greek key	Řecký meandr
+Bengal	Bengál
+Soundwave	Zvuková vlna
+Celtic knot	Keltský uzel
+Tortoiseshell	Želvovina
+Carbon twill	Karbonový kepr
+Viper	Zmije
+Navigator	Navigátor
+Art deco	Art deco
+Titanium	Titan
+Ice comet	Ledová kometa
+Moon phases	Fáze Měsíce
+Moorish star	Maurská hvězda
+Bass drop	Basová vlna
+Hypercube	Hyperkrychle
+Coral snake	Korálovec
+Kintsugi	Kincugi
+Fire opal	Ohnivý opál
+Malachite	Malachit
+Lapis lazuli	Lapis lazuli
+Royal tartan	Královský tartan
+King cobra	Kobra královská
+Abyss	Propast
+High roller	Velký hráč
+Agate	Achát
+Golden age	Zlatý věk
+Stardust	Hvězdný prach
+Labyrinth	Labyrint
+Blood moon	Krvavý měsíc
+Astrolabe	Astroláb
+Oil slick	Olejová skvrna
+Golden tiger	Zlatý tygr
+Druid	Druid
+Sultan	Sultán
+Black opal	Černý opál
+Grand library	Velká knihovna
+Jazz club	Jazzový klub
+Fifties diner	Diner z padesátých let
+Treehouse	Dům na stromě
+Metro station	Stanice metra
+Motor garage	Autodílna
+Viking longhouse	Vikingský dlouhý dům
+Crystal mine	Křišťálový důl
+Moroccan riad	Marocký rijád
+Lighthouse	Maják
+Grand casino	Velké kasino
+Natural history museum	Přírodovědné muzeum
+Jungle temple	Chrám v džungli
+Observatory	Hvězdárna
+Opera house	Opera
+Volcano forge	Sopečná kovárna
+Wizard's tower	Čarodějova věž
+Smugglers' cove	Pašerácká zátoka
+Neon alley	Neonová ulička
+Olympus	Olymp
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dvě patra knih, pojízdné žebříky, glóbus a zelené lampy na čtení
+A stage with a piano and a double bass, red curtains and spotlights	Pódium s klavírem a kontrabasem, rudé závěsy a reflektory
+Chrome, a chequered floor, red booths, neon and the highway at night	Chrom, šachovnicová podlaha, červené boxy, neon a noční dálnice
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Prkna kolem mohutného kmene, provazové mosty, lucerny a koruny stromů
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Glazované kachle, klenuté nástupiště, stojící vlak a temný tunel
+A classic racing car, tool chests, tyres and a workbench under strip lights	Klasický závodní vůz, skříně s nářadím, pneumatiky a ponk pod zářivkami
+Carved dragon posts, round shields, furs and firelight by the fjord	Vyřezávané sloupy s draky, kulaté štíty, kožešiny a svit ohně u fjordu
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Dřevěná výdřeva, koleje a důlní vozík, zlaté žíly a zářící krystaly
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Kachlové stěny, podkovovité oblouky, fontána a prolamované mosazné lucerny
+The great lens, brass, a spiral stair and a stormy sea all round	Velká čočka, mosaz, točité schodiště a rozbouřené moře kolem dokola
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ruleta, karetní stoly, lustry, červený koberec a zlato
+A great dinosaur skeleton, glass cases, marble and moonlight	Velká kostra dinosaura, skleněné vitríny, mramor a měsíční svit
+Mossy stone, great carved faces, roots, vines and a waterfall	Mechem porostlý kámen, velké tesané tváře, kořeny, liány a vodopád
+A dome open on the Milky Way, a great brass telescope and an orrery	Kopule otevřená k Mléčné dráze, velký mosazný dalekohled a planetostroj
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Jeviště opery: sametové opony, zlacené lóže a světla rampy
+Black basalt, rivers of lava, a great anvil and glowing steel	Černý čedič, řeky lávy, velká kovadlina a žhnoucí ocel
+Potions, a great book, a crystal ball, floating candles and a starry window	Lektvary, velká kniha, křišťálová koule, vznášející se svíčky a hvězdné okno
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Mořská jeskyně s lodí na kotvě, poklady, pochodně a západ slunce v dálce
+Wet paving, neon signs, paper lanterns and towers in the rain	Mokrá dlažba, neonové nápisy, papírové lampiony a věže v dešti
+White marble columns, gold and statues above a sea of clouds at sunrise	Sloupy z bílého mramoru, zlato a sochy nad mořem mraků za úsvitu
 Show password	Zobrazit heslo
 Hide password	Skrýt heslo

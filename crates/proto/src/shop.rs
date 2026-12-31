@@ -128,11 +128,131 @@ pub enum CueStyle {
     Web,
     /// Strings of little triangular flags (the festas juninas' bunting).
     Bunting,
+    /// A honeycomb: cells tinted with the accent colour, their walls of the
+    /// ring colour.
+    Honeycomb,
+    /// A circuit board: traces of the accent colour running along the cue,
+    /// with pads of the ring colour.
+    Circuit,
+    /// Marquetry in a herringbone: zigzag bands of the accent colour.
+    Chevron,
+    /// Rows of overlapping wave crests, ringed in the accent colour.
+    Waves,
+    /// The eyes of a peacock's feathers, from the accent to the ring colour.
+    Feather,
+    /// A climbing vine of the accent colour, its leaves veined in the ring's.
+    Vines,
+    /// Five-petalled flowers of the accent colour, and loose petals.
+    Blossom,
+    /// A lattice of diamonds of the accent colour, crossed by fine lines of
+    /// the ring's.
+    Argyle,
+    /// A night sky of stars (the ring colour) joined by fine lines of the
+    /// accent colour.
+    Constellation,
+    /// The contour lines of a map, of the accent colour, every fifth of the
+    /// ring's.
+    Topo,
+    /// Bands of colour flowing into each other, from the butt's through the
+    /// accent to the ring colour.
+    Plasma,
+    /// Burl wood: swirls and eyes of the accent colour in the butt's.
+    Burl,
+    /// Stained glass: little panes of the accent and the ring colours, leaded
+    /// in the butt's.
+    Mosaic,
+    /// Rows of carved signs glowing in the accent colour.
+    Runes,
+    /// A bamboo cane: segments of the butt colour, nodes of the accent's.
+    Bamboo,
+    /// Square pixels, dithered from the butt to the accent colour, with
+    /// sparks of the ring's.
+    Pixel,
+    /// A big cat's coat: rosettes of the ring colour round a heart of the
+    /// accent's.
+    Rosettes,
+    /// Braided cords of the accent and the ring colours.
+    Braid,
+    /// A woven plaid: broad bands of the accent colour and fine lines of the
+    /// ring's crossing over the butt's.
+    Tartan,
+    /// A houndstooth check of the accent colour, with a fine overcheck of the
+    /// ring's.
+    Houndstooth,
+    /// Greek keys of the ring colour running along the cue, between stripes
+    /// of the accent's.
+    Meander,
+    /// Art-deco fans: wedges of the accent colour, rimmed and rayed in the
+    /// ring's.
+    Deco,
+    /// A lattice of eight-pointed stars of the accent colour and crosses of
+    /// the butt's, outlined in the ring's.
+    Girih,
+    /// Camouflage: blotches of the accent, the ring and a dark tone over the
+    /// butt colour.
+    Camo,
+    /// A tiger's coat: tapering stripes of the ring colour, the ground paling
+    /// to the accent's on the belly.
+    Tiger,
+    /// Opal: flakes of fire from the accent to the ring colour, glowing in a
+    /// stone of the butt's.
+    Opal,
+    /// Carbon fibre in a twill weave, lit by the accent colour, with a
+    /// tracer thread of the ring's.
+    Twill,
+    /// A sound wave: bars of the accent colour swelling along the cue, their
+    /// peaks of the ring's.
+    Soundwave,
+    /// The four suits of a pack of cards: hearts and diamonds of the accent
+    /// colour, spades and clubs of the ring's.
+    Suits,
+    /// Dice of the accent and the ring colours, tumbled over the butt's.
+    Dice,
+    /// A snake's skin: small scales, with diamonds of the accent colour
+    /// edged in the ring's down its back.
+    Serpent,
+    /// Fallen maple leaves, from the accent to the ring colour.
+    Leaves,
+    /// Water of the accent colour rippling with light, and bubbles of the
+    /// ring's.
+    Bubbles,
+    /// Tortoiseshell: clouds of the butt colour melting through the accent
+    /// to the ring's.
+    Tortoise,
+    /// Marquetry of tumbling blocks, in three woods: the accent, the butt and
+    /// the ring colours.
+    Marquetry,
+    /// Knitted wool: a ground of the butt colour, with bands of the accent's
+    /// patterned in the ring's.
+    Knit,
+    /// Comets of the ring colour, their tails of the accent's, across a
+    /// night sky.
+    Comet,
+    /// The phases of the moon (the accent colour) along the cue, ringed in
+    /// the ring's.
+    Moons,
+    /// Compass roses of the accent colour on a chart of the butt's, ruled in
+    /// the ring's.
+    Compass,
+    /// Interlaced ribbons of the accent colour, a line of the ring's down
+    /// each.
+    Celtic,
+    /// Bands of triangles, zigzags, dots and diamonds of the accent colour,
+    /// parted by bands of the ring's.
+    Tribal,
+    /// Fine lines of the accent colour along the cue, every third bolder and
+    /// of the ring's.
+    Pinstripe,
+    /// Layers of rock, from the butt's through the accent to the ring colour.
+    Strata,
+    /// Anodised metal, its colour running from the butt's through the accent
+    /// to the ring's and back.
+    Anodized,
 }
 
 impl CueStyle {
     /// Every style (the shop's tests check each one is drawn).
-    pub const ALL: [CueStyle; 22] = [
+    pub const ALL: [CueStyle; 66] = [
         CueStyle::Plain,
         CueStyle::Points,
         CueStyle::Spiral,
@@ -155,6 +275,50 @@ impl CueStyle {
         CueStyle::Snowflake,
         CueStyle::Web,
         CueStyle::Bunting,
+        CueStyle::Honeycomb,
+        CueStyle::Circuit,
+        CueStyle::Chevron,
+        CueStyle::Waves,
+        CueStyle::Feather,
+        CueStyle::Vines,
+        CueStyle::Blossom,
+        CueStyle::Argyle,
+        CueStyle::Constellation,
+        CueStyle::Topo,
+        CueStyle::Plasma,
+        CueStyle::Burl,
+        CueStyle::Mosaic,
+        CueStyle::Runes,
+        CueStyle::Bamboo,
+        CueStyle::Pixel,
+        CueStyle::Rosettes,
+        CueStyle::Braid,
+        CueStyle::Tartan,
+        CueStyle::Houndstooth,
+        CueStyle::Meander,
+        CueStyle::Deco,
+        CueStyle::Girih,
+        CueStyle::Camo,
+        CueStyle::Tiger,
+        CueStyle::Opal,
+        CueStyle::Twill,
+        CueStyle::Soundwave,
+        CueStyle::Suits,
+        CueStyle::Dice,
+        CueStyle::Serpent,
+        CueStyle::Leaves,
+        CueStyle::Bubbles,
+        CueStyle::Tortoise,
+        CueStyle::Marquetry,
+        CueStyle::Knit,
+        CueStyle::Comet,
+        CueStyle::Moons,
+        CueStyle::Compass,
+        CueStyle::Celtic,
+        CueStyle::Tribal,
+        CueStyle::Pinstripe,
+        CueStyle::Strata,
+        CueStyle::Anodized,
     ];
 }
 
@@ -327,10 +491,30 @@ pub enum TableStyle {
     Rustic,
     /// Black lacquer and gold: the season champion's table.
     Champion,
+    /// Black lacquer and vermilion on trestle legs, like a temple gate.
+    Zen,
+    /// Sandstone, lapis and gold on two battered pylons.
+    Pharaoh,
+    /// Live-edge oak on four tree trunks, bronze and leather nets.
+    Forest,
+    /// White hull panels on one floating pedestal, a ring of cyan light.
+    Starship,
+    /// Dark oak carved in pointed arches, on clustered columns.
+    Gothic,
+    /// Carved jade and gold on cabriole legs with golden feet.
+    Jade,
+    /// Weathered ship's planks on four rum barrels hooped in iron.
+    Galleon,
+    /// A laser grid on four blades of light, magenta and cyan.
+    Synthwave,
+    /// Brushed gold from rail to foot, onyx sights.
+    Midas,
+    /// Raw concrete on a single block, a line of warm light under it.
+    Monolith,
 }
 
 impl TableStyle {
-    pub const ALL: [TableStyle; 17] = [
+    pub const ALL: [TableStyle; 27] = [
         TableStyle::Classic,
         TableStyle::Beach,
         TableStyle::Club,
@@ -348,6 +532,16 @@ impl TableStyle {
         TableStyle::Volcano,
         TableStyle::Rustic,
         TableStyle::Champion,
+        TableStyle::Zen,
+        TableStyle::Pharaoh,
+        TableStyle::Forest,
+        TableStyle::Starship,
+        TableStyle::Gothic,
+        TableStyle::Jade,
+        TableStyle::Galleon,
+        TableStyle::Synthwave,
+        TableStyle::Midas,
+        TableStyle::Monolith,
     ];
 }
 
@@ -374,10 +568,99 @@ pub enum HallStyle {
     /// dark stands, banners and the scoreboard, TV lighting. Official
     /// tournaments' finals are played in it.
     Arena,
+    /// A wine cellar: brick vaults, oak barrels, racks of bottles, candles.
+    Cellar,
+    /// An Old West saloon: plank walls, swing doors, a piano, a wagon-wheel
+    /// chandelier, the desert at dusk outside.
+    Saloon,
+    /// A Victorian glasshouse: an iron and glass vault, palms and ferns,
+    /// daylight, a tiled floor.
+    Greenhouse,
+    /// A pavilion in a moonlit garden: paper screens, tatami, paper lanterns, a
+    /// bonsai, a full moon outside.
+    Pavilion,
+    /// The great hall of a castle: stone walls, banners, torches, stained
+    /// glass, suits of armour.
+    Castle,
+    /// The captain's cabin of a sailing ship: stern windows on a moonlit sea,
+    /// charts, lanterns, chests.
+    Cabin,
+    /// A pharaoh's tomb: sandstone, painted columns, walls of hieroglyphs,
+    /// braziers, gold.
+    Tomb,
+    /// An aquarium: glass walls on deep blue water, shoals of fish, coral,
+    /// rippling light.
+    Aquarium,
+    /// A palace of ice under the northern lights: walls of ice blocks, furs,
+    /// cold blue light.
+    Ice,
+    /// A space station: hull panels, a great window on a planet and the stars,
+    /// strips of light.
+    Station,
+    /// A grand old library: two storeys of bookshelves, rolling ladders, a
+    /// gallery, a globe, green reading lamps.
+    Library,
+    /// A jazz club after hours: a small stage with a piano, a double bass and
+    /// drums, red curtains, round tables, smoke in the spotlights.
+    Jazz,
+    /// A fifties diner at night: chrome, a chequered floor, red booths, a long
+    /// counter with stools, neon, the highway outside.
+    Diner,
+    /// A treehouse high in the canopy: plank walls round a great trunk, rope
+    /// bridges, lanterns, the forest at golden hour.
+    Treehouse,
+    /// An old metro station: glazed tiles, a vaulted platform, a train at rest,
+    /// the dark tunnel, enamel signs.
+    Metro,
+    /// A motor garage: a classic racing car on a lift, tool chests, tyres, a
+    /// workbench, a roller door on the evening.
+    Garage,
+    /// A Viking longhouse: carved posts and dragon heads, round shields, furs,
+    /// fire baskets, the fjord through the great door.
+    Longhouse,
+    /// A mine deep in the rock: timber props, rails and an ore cart, veins of
+    /// gold, glowing crystals, miners' lanterns.
+    Mine,
+    /// The courtyard of a riad at dusk: tiled walls, horseshoe arches, a
+    /// fountain, pierced brass lanterns, orange trees.
+    Riad,
+    /// The lantern room of a lighthouse: the great lens turning light, glass
+    /// all round on a stormy sea, brass and a spiral stair.
+    Lighthouse,
+    /// A grand casino: a roulette table, card tables, chandeliers, a deep red
+    /// carpet, gold and mirrors.
+    Casino,
+    /// A natural history museum at night: the skeleton of a great dinosaur,
+    /// glass cases, marble, a skylight on the moon.
+    Museum,
+    /// A ruined temple in the jungle: mossy stone, great carved faces, roots
+    /// and vines, a waterfall, shafts of sun.
+    Temple,
+    /// An observatory: a dome open on the Milky Way, a great brass telescope,
+    /// star charts, an orrery.
+    Observatory,
+    /// The stage of an opera house: red velvet curtains, gilded boxes, rows of
+    /// seats in the dark, footlights.
+    Theatre,
+    /// A forge inside a volcano: black basalt, rivers of lava, a great anvil,
+    /// chains, glowing steel.
+    Forge,
+    /// A wizard's tower: shelves of potions, a great book on a lectern, a
+    /// crystal ball, floating candles, a starry window.
+    Wizard,
+    /// A sea cave: a ship at anchor in the turquoise water, chests of treasure,
+    /// barrels, torches, the mouth of the cave on the sunset.
+    Cove,
+    /// A city alley on a rainy night: wet paving, neon signs, food stalls with
+    /// paper lanterns, steam, towers above.
+    Alley,
+    /// A temple above the clouds at sunrise: white marble columns, gold,
+    /// statues, a sea of clouds all round.
+    Olympus,
 }
 
 impl HallStyle {
-    pub const ALL: [HallStyle; 9] = [
+    pub const ALL: [HallStyle; 39] = [
         HallStyle::Pool,
         HallStyle::Beach,
         HallStyle::Club,
@@ -387,6 +670,36 @@ impl HallStyle {
         HallStyle::Deco,
         HallStyle::Penthouse,
         HallStyle::Arena,
+        HallStyle::Cellar,
+        HallStyle::Saloon,
+        HallStyle::Greenhouse,
+        HallStyle::Pavilion,
+        HallStyle::Castle,
+        HallStyle::Cabin,
+        HallStyle::Tomb,
+        HallStyle::Aquarium,
+        HallStyle::Ice,
+        HallStyle::Station,
+        HallStyle::Library,
+        HallStyle::Jazz,
+        HallStyle::Diner,
+        HallStyle::Treehouse,
+        HallStyle::Metro,
+        HallStyle::Garage,
+        HallStyle::Longhouse,
+        HallStyle::Mine,
+        HallStyle::Riad,
+        HallStyle::Lighthouse,
+        HallStyle::Casino,
+        HallStyle::Museum,
+        HallStyle::Temple,
+        HallStyle::Observatory,
+        HallStyle::Theatre,
+        HallStyle::Forge,
+        HallStyle::Wizard,
+        HallStyle::Cove,
+        HallStyle::Alley,
+        HallStyle::Olympus,
     ];
 }
 
@@ -689,6 +1002,15 @@ const IVORY: [u8; 3] = [246, 242, 228];
 use BallFinish::{Crystal as Cut, Galaxy, Glow, Marble as Veined};
 use BallFinish::{Gloss, Matte, Metal, Pearl};
 use CueStyle::{
+    Anodized, Bubbles, Camo, Celtic, Comet, Compass, Deco, Dice, Girih, Houndstooth, Knit, Leaves,
+    Marquetry, Meander, Moons, Opal, Pinstripe, Serpent, Soundwave, Strata, Suits, Tartan, Tiger,
+    Tortoise, Tribal, Twill,
+};
+use CueStyle::{
+    Argyle, Bamboo, Blossom, Braid, Burl, Chevron, Circuit, Constellation, Feather, Honeycomb,
+    Mosaic, Pixel, Plasma, Rosettes, Runes, Topo, Vines, Waves,
+};
+use CueStyle::{
     Aurora, Bunting, Chrome, Confetti, Crystal, Damascus, Filigree, Flame, Gems, Inlay, Lava,
     Lightning, Marble, Nebula, Plain, Points, Scales, Snowflake, Spiral, Stripes, Weave, Web,
 };
@@ -785,6 +1107,51 @@ pub const ITEMS: &[Item] = &[
         Plain,
     ),
     cue(
+        "cue_pinstripe",
+        "Pinstripe",
+        Price::Coins(800),
+        [22, 28, 52],
+        [214, 214, 220],
+        [214, 170, 80],
+        Pinstripe,
+    ),
+    cue(
+        "cue_bamboo",
+        "Bamboo",
+        Price::Coins(900),
+        [204, 176, 104],
+        [128, 100, 46],
+        [64, 50, 24],
+        Bamboo,
+    ),
+    cue(
+        "cue_mint",
+        "Mint",
+        Price::Coins(1000),
+        [226, 240, 230],
+        [60, 170, 130],
+        [240, 240, 236],
+        Spiral,
+    ),
+    cue(
+        "cue_camo",
+        "Woodland camo",
+        Price::Coins(1100),
+        [86, 92, 52],
+        [52, 60, 34],
+        [150, 128, 84],
+        Camo,
+    ),
+    cue(
+        "cue_picnic",
+        "Picnic",
+        Price::Coins(1200),
+        [244, 240, 232],
+        [206, 40, 44],
+        [150, 20, 30],
+        Tartan,
+    ),
+    cue(
         "cue_rosewood",
         "Rosewood",
         Price::Coins(1250),
@@ -792,6 +1159,24 @@ pub const ITEMS: &[Item] = &[
         [40, 18, 12],
         [200, 170, 110],
         Points,
+    ),
+    cue(
+        "cue_sunset",
+        "Sunset",
+        Price::Coins(1250),
+        [64, 22, 44],
+        [255, 130, 60],
+        [255, 210, 120],
+        Points,
+    ),
+    cue(
+        "cue_sandstone",
+        "Sandstone",
+        Price::Coins(1400),
+        [150, 80, 50],
+        [222, 150, 90],
+        [246, 214, 160],
+        Strata,
     ),
     cue(
         "cue_walnut",
@@ -803,6 +1188,33 @@ pub const ITEMS: &[Item] = &[
         Points,
     ),
     cue(
+        "cue_houndstooth",
+        "Houndstooth",
+        Price::Coins(1600),
+        [236, 230, 218],
+        [24, 22, 24],
+        [190, 30, 40],
+        Houndstooth,
+    ),
+    cue(
+        "cue_herringbone",
+        "Herringbone",
+        Price::Coins(1750),
+        [92, 56, 30],
+        [214, 180, 128],
+        [30, 20, 12],
+        Chevron,
+    ),
+    cue(
+        "cue_tartan",
+        "Tartan",
+        Price::Coins(1900),
+        [20, 70, 44],
+        [170, 24, 34],
+        [236, 200, 90],
+        Tartan,
+    ),
+    cue(
         "cue_ebony",
         "Ebony & silver",
         Price::Coins(2000),
@@ -810,6 +1222,24 @@ pub const ITEMS: &[Item] = &[
         [60, 60, 66],
         [200, 205, 215],
         Plain,
+    ),
+    cue(
+        "cue_argyle",
+        "Argyle",
+        Price::Coins(2000),
+        [18, 30, 70],
+        [176, 32, 44],
+        [236, 226, 200],
+        Argyle,
+    ),
+    cue(
+        "cue_knit",
+        "Winter knit",
+        Price::Coins(2100),
+        [168, 28, 36],
+        [240, 236, 226],
+        [30, 80, 60],
+        Knit,
     ),
     cue(
         "cue_zebra",
@@ -821,6 +1251,24 @@ pub const ITEMS: &[Item] = &[
         Spiral,
     ),
     cue(
+        "cue_dice",
+        "Lucky dice",
+        Price::Coins(2300),
+        [16, 70, 44],
+        [240, 236, 224],
+        [190, 26, 36],
+        Dice,
+    ),
+    cue(
+        "cue_autumn",
+        "Autumn leaves",
+        Price::Coins(2400),
+        [58, 36, 22],
+        [200, 50, 24],
+        [240, 170, 40],
+        Leaves,
+    ),
+    cue(
         "cue_bocote",
         "Bocote",
         Price::Coins(2500),
@@ -828,6 +1276,51 @@ pub const ITEMS: &[Item] = &[
         [30, 20, 12],
         [200, 160, 80],
         Points,
+    ),
+    cue(
+        "cue_savanna",
+        "Zebra",
+        Price::Coins(2600),
+        [240, 238, 230],
+        [226, 220, 206],
+        [22, 20, 22],
+        Tiger,
+    ),
+    cue(
+        "cue_honeycomb",
+        "Honeycomb",
+        Price::Coins(2750),
+        [44, 28, 10],
+        [240, 170, 30],
+        [250, 214, 110],
+        Honeycomb,
+    ),
+    cue(
+        "cue_ivy",
+        "Ivy",
+        Price::Coins(2750),
+        [226, 206, 160],
+        [40, 110, 50],
+        [150, 200, 90],
+        Vines,
+    ),
+    cue(
+        "cue_blocks",
+        "Tumbling blocks",
+        Price::Coins(2800),
+        [150, 96, 50],
+        [230, 200, 150],
+        [52, 30, 18],
+        Marquetry,
+    ),
+    cue(
+        "cue_tribal",
+        "Tribal bands",
+        Price::Coins(2900),
+        [40, 24, 16],
+        [214, 120, 50],
+        [236, 222, 190],
+        Tribal,
     ),
     cue(
         "cue_carbon",
@@ -857,6 +1350,42 @@ pub const ITEMS: &[Item] = &[
         Points,
     ),
     cue(
+        "cue_jungle",
+        "Jungle",
+        Price::Coins(3000),
+        [18, 44, 26],
+        [110, 210, 90],
+        [240, 200, 80],
+        Vines,
+    ),
+    cue(
+        "cue_cards",
+        "Card shark",
+        Price::Coins(3200),
+        [240, 236, 226],
+        [200, 26, 36],
+        [20, 20, 24],
+        Suits,
+    ),
+    cue(
+        "cue_blossom",
+        "Blossom",
+        Price::Coins(3250),
+        [60, 24, 34],
+        [248, 170, 196],
+        [255, 226, 120],
+        Blossom,
+    ),
+    cue(
+        "cue_lagoon",
+        "Blue lagoon",
+        Price::Coins(3400),
+        [10, 110, 130],
+        [120, 230, 220],
+        [236, 250, 250],
+        Bubbles,
+    ),
+    cue(
         "cue_jade",
         "Jade",
         Price::Coins(3500),
@@ -864,6 +1393,24 @@ pub const ITEMS: &[Item] = &[
         [200, 230, 210],
         [190, 150, 70],
         Points,
+    ),
+    cue(
+        "cue_pixel",
+        "8-bit",
+        Price::Coins(3500),
+        [22, 18, 64],
+        [60, 220, 120],
+        [255, 90, 200],
+        Pixel,
+    ),
+    cue(
+        "cue_snow_camo",
+        "Snow camo",
+        Price::Coins(3600),
+        [232, 236, 240],
+        [170, 180, 190],
+        [110, 122, 134],
+        Camo,
     ),
     cue(
         "cue_ivory",
@@ -875,6 +1422,24 @@ pub const ITEMS: &[Item] = &[
         Points,
     ),
     cue(
+        "cue_braid",
+        "Braided leather",
+        Price::Coins(3750),
+        [40, 24, 14],
+        [156, 94, 46],
+        [214, 166, 100],
+        Braid,
+    ),
+    cue(
+        "cue_meander",
+        "Greek key",
+        Price::Coins(3800),
+        [240, 238, 230],
+        [196, 160, 80],
+        [20, 50, 130],
+        Meander,
+    ),
+    cue(
         "cue_tiger",
         "Tiger",
         Price::Coins(4000),
@@ -882,6 +1447,33 @@ pub const ITEMS: &[Item] = &[
         [20, 16, 12],
         [20, 16, 12],
         Spiral,
+    ),
+    cue(
+        "cue_bengal",
+        "Bengal",
+        Price::Coins(4200),
+        [226, 120, 30],
+        [250, 226, 180],
+        [24, 16, 12],
+        Tiger,
+    ),
+    cue(
+        "cue_leopard",
+        "Leopard",
+        Price::Coins(4250),
+        [216, 164, 84],
+        [156, 100, 42],
+        [30, 20, 12],
+        Rosettes,
+    ),
+    cue(
+        "cue_soundwave",
+        "Soundwave",
+        Price::Coins(4400),
+        [14, 16, 26],
+        [40, 200, 255],
+        [236, 250, 255],
+        Soundwave,
     ),
     cue(
         "cue_amethyst",
@@ -893,6 +1485,42 @@ pub const ITEMS: &[Item] = &[
         Points,
     ),
     cue(
+        "cue_swell",
+        "Swell",
+        Price::Coins(4500),
+        [240, 240, 232],
+        [24, 70, 140],
+        [124, 174, 222],
+        Waves,
+    ),
+    cue(
+        "cue_celtic",
+        "Celtic knot",
+        Price::Coins(4600),
+        [16, 30, 70],
+        [190, 196, 206],
+        [240, 244, 250],
+        Celtic,
+    ),
+    cue(
+        "cue_summit",
+        "Summit",
+        Price::Coins(4750),
+        [30, 50, 40],
+        [200, 220, 160],
+        [255, 140, 60],
+        Topo,
+    ),
+    cue(
+        "cue_tortoise",
+        "Tortoiseshell",
+        Price::Coins(4800),
+        [30, 14, 8],
+        [176, 90, 24],
+        [246, 190, 90],
+        Tortoise,
+    ),
+    cue(
         "cue_arctic",
         "Arctic carbon",
         Price::Coins(5000),
@@ -900,6 +1528,51 @@ pub const ITEMS: &[Item] = &[
         [60, 140, 220],
         [40, 44, 50],
         Weave,
+    ),
+    cue_carbon(
+        "cue_twill",
+        "Carbon twill",
+        Price::Coins(5200),
+        [20, 22, 26],
+        [110, 116, 128],
+        [40, 120, 230],
+        Twill,
+    ),
+    cue(
+        "cue_viper",
+        "Viper",
+        Price::Coins(5400),
+        [40, 90, 40],
+        [190, 220, 90],
+        [16, 40, 20],
+        Serpent,
+    ),
+    cue_carbon(
+        "cue_circuit",
+        "Circuit",
+        Price::Coins(5500),
+        [8, 40, 30],
+        [60, 230, 140],
+        [236, 196, 96],
+        Circuit,
+    ),
+    cue(
+        "cue_burl",
+        "Burl walnut",
+        Price::Coins(5500),
+        [70, 40, 20],
+        [182, 120, 58],
+        [236, 200, 120],
+        Burl,
+    ),
+    cue(
+        "cue_navigator",
+        "Navigator",
+        Price::Coins(5800),
+        [226, 208, 168],
+        [150, 40, 36],
+        [30, 50, 90],
+        Compass,
     ),
     cue(
         "cue_inferno",
@@ -910,6 +1583,15 @@ pub const ITEMS: &[Item] = &[
         [250, 200, 60],
         Spiral,
     ),
+    cue_carbon(
+        "cue_plasma",
+        "Plasma",
+        Price::Coins(6000),
+        [40, 10, 90],
+        [255, 60, 160],
+        [60, 220, 255],
+        Plasma,
+    ),
     cue(
         "cue_welcome",
         "First break",
@@ -918,6 +1600,42 @@ pub const ITEMS: &[Item] = &[
         [40, 190, 200],
         [235, 235, 228],
         Spiral,
+    ),
+    cue_carbon(
+        "cue_deco",
+        "Art deco",
+        Price::Coins(6200),
+        [12, 12, 14],
+        [20, 90, 84],
+        [226, 186, 90],
+        Deco,
+    ),
+    cue_carbon(
+        "cue_titanium",
+        "Titanium",
+        Price::Coins(6400),
+        [150, 156, 166],
+        [60, 90, 200],
+        [150, 70, 190],
+        Anodized,
+    ),
+    cue_carbon(
+        "cue_comet",
+        "Ice comet",
+        Price::Coins(6800),
+        [8, 12, 36],
+        [80, 170, 255],
+        [230, 244, 255],
+        Comet,
+    ),
+    cue_carbon(
+        "cue_moons",
+        "Moon phases",
+        Price::Coins(7200),
+        [12, 14, 30],
+        [226, 226, 214],
+        [200, 205, 215],
+        Moons,
     ),
     cue_carbon(
         "cue_phoenix",
@@ -938,6 +1656,15 @@ pub const ITEMS: &[Item] = &[
         Marble,
     ),
     cue_carbon(
+        "cue_moorish",
+        "Moorish star",
+        Price::Coins(7600),
+        [240, 236, 224],
+        [20, 80, 160],
+        [226, 186, 90],
+        Girih,
+    ),
+    cue_carbon(
         "cue_dragon",
         "Dragon scale",
         Price::Coins(8000),
@@ -956,6 +1683,42 @@ pub const ITEMS: &[Item] = &[
         Chrome,
     ),
     cue_carbon(
+        "cue_bass",
+        "Bass drop",
+        Price::Coins(8000),
+        [16, 6, 24],
+        [255, 40, 160],
+        [255, 230, 80],
+        Soundwave,
+    ),
+    cue_carbon(
+        "cue_hypercube",
+        "Hypercube",
+        Price::Coins(8200),
+        [60, 30, 150],
+        [60, 220, 255],
+        [14, 10, 40],
+        Marquetry,
+    ),
+    cue_carbon(
+        "cue_coral_snake",
+        "Coral snake",
+        Price::Coins(8400),
+        [200, 30, 30],
+        [250, 210, 60],
+        [16, 14, 14],
+        Serpent,
+    ),
+    cue_carbon(
+        "cue_kintsugi",
+        "Kintsugi",
+        Price::Coins(8800),
+        [232, 228, 216],
+        [190, 140, 50],
+        [250, 220, 130],
+        Lava,
+    ),
+    cue_carbon(
         "cue_galaxy",
         "Galaxy",
         Price::Coins(9000),
@@ -963,6 +1726,69 @@ pub const ITEMS: &[Item] = &[
         [150, 70, 220],
         [190, 200, 255],
         Nebula,
+    ),
+    cue_carbon(
+        "cue_mosaic",
+        "Stained glass",
+        Price::Coins(6500),
+        [16, 16, 20],
+        [40, 120, 220],
+        [230, 60, 50],
+        Mosaic,
+    ),
+    cue_carbon(
+        "cue_peacock",
+        "Peacock",
+        Price::Coins(7500),
+        [8, 50, 60],
+        [30, 190, 150],
+        [64, 84, 224],
+        Feather,
+    ),
+    cue_carbon(
+        "cue_constellation",
+        "Constellation",
+        Price::Coins(8500),
+        [8, 10, 34],
+        [150, 190, 255],
+        [255, 236, 170],
+        Constellation,
+    ),
+    cue_carbon(
+        "cue_fire_opal",
+        "Fire opal",
+        Price::Coins(9200),
+        [250, 236, 220],
+        [255, 90, 30],
+        [60, 220, 200],
+        Opal,
+    ),
+    cue_carbon(
+        "cue_runes",
+        "Runestone",
+        Price::Coins(9500),
+        [40, 44, 50],
+        [90, 230, 255],
+        [150, 160, 170],
+        Runes,
+    ),
+    cue_carbon(
+        "cue_malachite",
+        "Malachite",
+        Price::Coins(9600),
+        [4, 50, 36],
+        [60, 200, 140],
+        [226, 186, 90],
+        Burl,
+    ),
+    cue_carbon(
+        "cue_lapis",
+        "Lapis lazuli",
+        Price::Coins(9800),
+        [20, 40, 130],
+        [226, 186, 90],
+        [236, 200, 110],
+        Marble,
     ),
     cue_carbon(
         "cue_royal",
@@ -1052,6 +1878,78 @@ pub const ITEMS: &[Item] = &[
     ),
     // The collector's cues: very dear, each a piece of craft.
     cue_carbon(
+        "cue_royal_tartan",
+        "Royal tartan",
+        Price::Coins(10_500),
+        [84, 36, 140],
+        [26, 14, 56],
+        [226, 186, 90],
+        Tartan,
+    ),
+    cue_carbon(
+        "cue_snow_leopard",
+        "Snow leopard",
+        Price::Coins(11_000),
+        [232, 234, 238],
+        [150, 156, 170],
+        [40, 44, 54],
+        Rosettes,
+    ),
+    cue_carbon(
+        "cue_koi",
+        "Koi pond",
+        Price::Coins(12_000),
+        [14, 40, 70],
+        [240, 120, 40],
+        [246, 240, 226],
+        Waves,
+    ),
+    cue_carbon(
+        "cue_cobra",
+        "King cobra",
+        Price::Coins(12_500),
+        [14, 14, 16],
+        [226, 186, 90],
+        [250, 236, 170],
+        Serpent,
+    ),
+    cue_carbon(
+        "cue_abyss",
+        "Abyss",
+        Price::Coins(13_000),
+        [4, 8, 30],
+        [30, 90, 200],
+        [120, 255, 220],
+        Bubbles,
+    ),
+    cue_carbon(
+        "cue_high_roller",
+        "High roller",
+        Price::Coins(13_500),
+        [12, 12, 14],
+        [220, 30, 50],
+        [226, 186, 90],
+        Suits,
+    ),
+    cue_carbon(
+        "cue_overclock",
+        "Overclock",
+        Price::Coins(14_000),
+        [10, 10, 14],
+        [255, 70, 40],
+        [214, 220, 232],
+        Circuit,
+    ),
+    cue_carbon(
+        "cue_agate",
+        "Agate",
+        Price::Coins(14_500),
+        [30, 20, 80],
+        [90, 140, 230],
+        [240, 236, 250],
+        Strata,
+    ),
+    cue_carbon(
         "cue_filigree",
         "Gold filigree",
         Price::Coins(15_000),
@@ -1059,6 +1957,33 @@ pub const ITEMS: &[Item] = &[
         [232, 186, 84],
         [246, 214, 130],
         Filigree,
+    ),
+    cue_carbon(
+        "cue_golden_age",
+        "Golden age",
+        Price::Coins(15_500),
+        [6, 50, 40],
+        [226, 186, 90],
+        [250, 236, 170],
+        Deco,
+    ),
+    cue_carbon(
+        "cue_supernova",
+        "Supernova",
+        Price::Coins(16_000),
+        [20, 4, 10],
+        [255, 140, 30],
+        [255, 240, 180],
+        Plasma,
+    ),
+    cue_carbon(
+        "cue_stardust",
+        "Stardust",
+        Price::Coins(17_000),
+        [30, 8, 40],
+        [255, 170, 60],
+        [255, 244, 200],
+        Comet,
     ),
     cue_carbon(
         "cue_thunder",
@@ -1070,6 +1995,15 @@ pub const ITEMS: &[Item] = &[
         Lightning,
     ),
     cue_carbon(
+        "cue_rose_window",
+        "Rose window",
+        Price::Coins(19_000),
+        [20, 12, 8],
+        [200, 40, 60],
+        [246, 190, 60],
+        Mosaic,
+    ),
+    cue_carbon(
         "cue_damascus",
         "Damascus steel",
         Price::Coins(20_000),
@@ -1077,6 +2011,15 @@ pub const ITEMS: &[Item] = &[
         [168, 174, 186],
         [36, 38, 42],
         Damascus,
+    ),
+    cue_carbon(
+        "cue_labyrinth",
+        "Labyrinth",
+        Price::Coins(21_000),
+        [14, 14, 18],
+        [120, 20, 30],
+        [226, 186, 90],
+        Meander,
     ),
     cue_carbon(
         "cue_glacier",
@@ -1088,6 +2031,24 @@ pub const ITEMS: &[Item] = &[
         Crystal,
     ),
     cue_carbon(
+        "cue_blood_moon",
+        "Blood moon",
+        Price::Coins(23_000),
+        [20, 4, 8],
+        [230, 70, 40],
+        [250, 200, 120],
+        Moons,
+    ),
+    cue_carbon(
+        "cue_zodiac",
+        "Zodiac",
+        Price::Coins(24_000),
+        [30, 8, 40],
+        [255, 200, 110],
+        [236, 196, 96],
+        Constellation,
+    ),
+    cue_carbon(
         "cue_abalone",
         "Abalone",
         Price::Coins(25_000),
@@ -1095,6 +2056,33 @@ pub const ITEMS: &[Item] = &[
         [120, 220, 210],
         [214, 150, 230],
         Inlay,
+    ),
+    cue_carbon(
+        "cue_astrolabe",
+        "Astrolabe",
+        Price::Coins(26_000),
+        [10, 20, 50],
+        [226, 186, 90],
+        [236, 200, 110],
+        Compass,
+    ),
+    cue_carbon(
+        "cue_oil_slick",
+        "Oil slick",
+        Price::Coins(27_500),
+        [20, 24, 30],
+        [40, 210, 170],
+        [230, 60, 200],
+        Anodized,
+    ),
+    cue_carbon(
+        "cue_oracle",
+        "Oracle",
+        Price::Coins(28_000),
+        [16, 10, 30],
+        [200, 120, 255],
+        [236, 196, 96],
+        Runes,
     ),
     cue_carbon(
         "cue_volcano",
@@ -1106,6 +2094,15 @@ pub const ITEMS: &[Item] = &[
         Lava,
     ),
     cue_carbon(
+        "cue_golden_tiger",
+        "Golden tiger",
+        Price::Coins(32_000),
+        [14, 12, 12],
+        [40, 30, 20],
+        [236, 186, 70],
+        Tiger,
+    ),
+    cue_carbon(
         "cue_aurora",
         "Aurora",
         Price::Coins(35_000),
@@ -1113,6 +2110,51 @@ pub const ITEMS: &[Item] = &[
         [60, 240, 170],
         [190, 90, 255],
         Aurora,
+    ),
+    cue_carbon(
+        "cue_druid",
+        "Druid",
+        Price::Coins(37_000),
+        [36, 22, 14],
+        [40, 150, 80],
+        [236, 196, 96],
+        Celtic,
+    ),
+    cue_carbon(
+        "cue_pharaoh",
+        "Pharaoh",
+        Price::Coins(40_000),
+        [16, 40, 110],
+        [236, 190, 80],
+        [226, 180, 74],
+        Chevron,
+    ),
+    cue_carbon(
+        "cue_sultan",
+        "Sultan",
+        Price::Coins(42_000),
+        [8, 50, 60],
+        [150, 20, 50],
+        [226, 186, 90],
+        Girih,
+    ),
+    cue_carbon(
+        "cue_paradise",
+        "Bird of paradise",
+        Price::Coins(45_000),
+        [50, 8, 20],
+        [255, 150, 30],
+        [240, 200, 90],
+        Feather,
+    ),
+    cue_carbon(
+        "cue_black_opal",
+        "Black opal",
+        Price::Coins(50_000),
+        [10, 12, 24],
+        [30, 120, 255],
+        [60, 255, 140],
+        Opal,
     ),
     cue_carbon(
         "cue_emperor",
@@ -1186,6 +2228,97 @@ pub const ITEMS: &[Item] = &[
         [120, 255, 90],
         [220, 255, 200],
         Lava,
+    ),
+    // The other secrets' cues: never sold, each comes with its feat.
+    cue_carbon(
+        "cue_trident",
+        "Trident",
+        Price::Achievement("secret_three_in_one"),
+        [6, 30, 60],
+        [40, 200, 190],
+        [226, 186, 90],
+        Plasma,
+    ),
+    cue_carbon(
+        "cue_thunderclap",
+        "Thunderclap",
+        Price::Achievement("secret_thunder_break"),
+        [30, 30, 44],
+        [255, 230, 90],
+        [255, 255, 230],
+        Lightning,
+    ),
+    cue_carbon(
+        "cue_lucky_eight",
+        "Lucky eight",
+        Price::Achievement("secret_spotted_eight"),
+        [12, 12, 14],
+        [240, 240, 236],
+        [200, 30, 40],
+        Honeycomb,
+    ),
+    cue_carbon(
+        "cue_bandit",
+        "Bandit",
+        Price::Achievement("secret_steal"),
+        [14, 14, 16],
+        [210, 210, 214],
+        [200, 30, 40],
+        Argyle,
+    ),
+    cue_carbon(
+        "cue_long_road",
+        "Long road",
+        Price::Achievement("secret_marathon"),
+        [60, 40, 24],
+        [236, 200, 140],
+        [226, 186, 90],
+        Topo,
+    ),
+    cue_carbon(
+        "cue_ricochet",
+        "Ricochet",
+        Price::Achievement("secret_bank_eight"),
+        [10, 60, 40],
+        [246, 240, 220],
+        [226, 186, 90],
+        Chevron,
+    ),
+    cue_carbon(
+        "cue_sidewinder",
+        "Sidewinder",
+        Price::Achievement("secret_kick_eight"),
+        [90, 70, 30],
+        [40, 30, 16],
+        [226, 196, 120],
+        Waves,
+    ),
+    cue_carbon(
+        "cue_flawless",
+        "Flawless",
+        Price::Achievement("secret_flawless"),
+        [236, 244, 250],
+        [170, 220, 255],
+        [255, 255, 255],
+        Crystal,
+    ),
+    cue_carbon(
+        "cue_serpentine",
+        "Serpentine",
+        Price::Achievement("secret_masse"),
+        [20, 10, 40],
+        [180, 255, 90],
+        [236, 196, 96],
+        Braid,
+    ),
+    cue_carbon(
+        "cue_scrap_iron",
+        "Scrap iron",
+        Price::Achievement("secret_ugly"),
+        [70, 40, 24],
+        [176, 100, 52],
+        [120, 120, 124],
+        Damascus,
     ),
     // Only won: the season's champion, and the events and cups the game
     // holds through the year.
@@ -1786,6 +2919,16 @@ pub const ITEMS: &[Item] = &[
     table("table_carbon", "Carbon racer", Price::Coins(10_000), TableStyle::Carbon),
     table("table_neon", "Neon night", Price::Coins(12_000), TableStyle::Neon),
     table("table_marble", "Carrara marble", Price::Coins(15_000), TableStyle::Marble),
+    table("table_zen", "Temple gate", Price::Coins(5000), TableStyle::Zen),
+    table("table_galleon", "Rum barrels", Price::Coins(6000), TableStyle::Galleon),
+    table("table_forest", "Old forest", Price::Coins(6500), TableStyle::Forest),
+    table("table_gothic", "Gothic oak", Price::Coins(8000), TableStyle::Gothic),
+    table("table_monolith", "Monolith", Price::Coins(9000), TableStyle::Monolith),
+    table("table_pharaoh", "Pharaoh's pylons", Price::Coins(11_000), TableStyle::Pharaoh),
+    table("table_synthwave", "Laser grid", Price::Coins(12_000), TableStyle::Synthwave),
+    table("table_starship", "Starship", Price::Coins(14_000), TableStyle::Starship),
+    table("table_jade", "Imperial jade", Price::Coins(16_000), TableStyle::Jade),
+    table("table_midas", "Solid gold", Price::Coins(25_000), TableStyle::Midas),
     table("table_volcano", "Volcano", Price::Achievement("secret_comeback"), TableStyle::Volcano),
     table("table_champion", "Champion's gold", Price::Earned, TableStyle::Champion),
     table("table_ice", "Ice palace", Price::Earned, TableStyle::Ice),
@@ -1798,6 +2941,36 @@ pub const ITEMS: &[Item] = &[
     hall("hall_lodge", "Mountain lodge", Price::Coins(6500), HallStyle::Lodge),
     hall("hall_arcade", "Neon arcade", Price::Coins(7000), HallStyle::Arcade),
     hall("hall_deco", "Art deco lounge", Price::Coins(8000), HallStyle::Deco),
+    hall("hall_cellar", "Wine cellar", Price::Coins(7500), HallStyle::Cellar),
+    hall("hall_saloon", "Old West saloon", Price::Coins(8500), HallStyle::Saloon),
+    hall("hall_greenhouse", "Glasshouse", Price::Coins(9000), HallStyle::Greenhouse),
+    hall("hall_pavilion", "Moon pavilion", Price::Coins(9500), HallStyle::Pavilion),
+    hall("hall_castle", "Castle keep", Price::Coins(10000), HallStyle::Castle),
+    hall("hall_cabin", "Captain's cabin", Price::Coins(11000), HallStyle::Cabin),
+    hall("hall_tomb", "Pharaoh's tomb", Price::Coins(12000), HallStyle::Tomb),
+    hall("hall_aquarium", "Aquarium", Price::Coins(14000), HallStyle::Aquarium),
+    hall("hall_ice", "Ice palace", Price::Coins(16000), HallStyle::Ice),
+    hall("hall_station", "Space station", Price::Coins(20000), HallStyle::Station),
+    hall("hall_library", "Grand library", Price::Coins(8000), HallStyle::Library),
+    hall("hall_jazz", "Jazz club", Price::Coins(8500), HallStyle::Jazz),
+    hall("hall_diner", "Fifties diner", Price::Coins(9000), HallStyle::Diner),
+    hall("hall_treehouse", "Treehouse", Price::Coins(9500), HallStyle::Treehouse),
+    hall("hall_metro", "Metro station", Price::Coins(10000), HallStyle::Metro),
+    hall("hall_garage", "Motor garage", Price::Coins(10500), HallStyle::Garage),
+    hall("hall_longhouse", "Viking longhouse", Price::Coins(11000), HallStyle::Longhouse),
+    hall("hall_mine", "Crystal mine", Price::Coins(11500), HallStyle::Mine),
+    hall("hall_riad", "Moroccan riad", Price::Coins(12000), HallStyle::Riad),
+    hall("hall_lighthouse", "Lighthouse", Price::Coins(12500), HallStyle::Lighthouse),
+    hall("hall_casino", "Grand casino", Price::Coins(13000), HallStyle::Casino),
+    hall("hall_museum", "Natural history museum", Price::Coins(14000), HallStyle::Museum),
+    hall("hall_temple", "Jungle temple", Price::Coins(15000), HallStyle::Temple),
+    hall("hall_observatory", "Observatory", Price::Coins(16000), HallStyle::Observatory),
+    hall("hall_theatre", "Opera house", Price::Coins(17000), HallStyle::Theatre),
+    hall("hall_forge", "Volcano forge", Price::Coins(18000), HallStyle::Forge),
+    hall("hall_wizard", "Wizard's tower", Price::Coins(20000), HallStyle::Wizard),
+    hall("hall_cove", "Smugglers' cove", Price::Coins(22000), HallStyle::Cove),
+    hall("hall_alley", "Neon alley", Price::Coins(25000), HallStyle::Alley),
+    hall("hall_olympus", "Olympus", Price::Coins(30000), HallStyle::Olympus),
     hall("hall_penthouse", "Skyline penthouse", Price::Vip, HallStyle::Penthouse),
     hall("hall_arena", "Pro arena", Price::Earned, HallStyle::Arena),
     // Frames.

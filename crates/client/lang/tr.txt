@@ -2849,5 +2849,147 @@ Copy link	Bağlantıyı kopyala
 Send feedback	Geri bildirim gönder
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bir hata, bir fikir, değiştireceğin bir şey: {address} adresine yaz, oyunu yapan kişiye ulaşır.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend'da benimle 3D bilardo oyna: gerçek fizik, çevrim içi, telefonda ve bilgisayarda. {url}
+Bamboo	Bambu
+Herringbone	Balıksırtı
+Argyle	Argyle baklavalar
+Honeycomb	Petek
+Ivy	Sarmaşık
+Jungle	Orman
+Blossom	Kiraz çiçeği
+8-bit	8 bit
+Braided leather	Örgü deri
+Leopard	Leopar
+Swell	Ölü dalga
+Summit	Zirve
+Burl walnut	Ceviz kökü
+Temple gate	Tapınak kapısı
+Rum barrels	Rom fıçıları
+Old forest	Kadim orman
+Gothic oak	Gotik meşe
+Monolith	Monolit
+Pharaoh's pylons	Firavunun pilonları
+Laser grid	Lazer ızgara
+Starship	Yıldız gemisi
+Imperial jade	İmparatorluk yeşimi
+Solid gold	Som altın
+Wine cellar	Şarap mahzeni
+Old West saloon	Vahşi Batı salonu
+Glasshouse	Limonluk
+Moon pavilion	Ay köşkü
+Castle keep	Şato
+Captain's cabin	Kaptan kamarası
+Pharaoh's tomb	Firavunun mezarı
+Aquarium	Akvaryum
+Space station	Uzay istasyonu
+Black lacquer and vermilion on trestles like a temple gate	Tapınak kapısı gibi sehpalar üzerinde siyah lake ve zincifre
+Sandstone, lapis and gold on two leaning pylons	İki eğik pilon üzerinde kumtaşı, lapis lazuli ve altın
+Live-edge oak on four tree trunks, bronze and leather nets	Dört ağaç gövdesi üzerinde doğal kenarlı meşe, bronz ve deri fileler
+White hull panels on a floating pedestal ringed with light	Işık halkalı, havada duran bir kaide üzerinde beyaz gövde panelleri
+Dark oak carved in pointed arches, on clustered columns	Demet sütunlar üzerinde sivri kemerlerle oyulmuş koyu meşe
+Carved jade and gold on cabriole legs with golden feet	Altın ayaklı kıvrık bacaklar üzerinde oyma yeşim ve altın
+Weathered ship's planks on four rum barrels hooped in iron	Demir çemberli dört rom fıçısı üzerinde yıpranmış gemi tahtaları
+A laser grid on four blades of light, magenta and cyan	Dört ışık bıçağı üzerinde lazer ızgara, macenta ve camgöbeği
+Brushed gold from rail to foot, with onyx sights	Banttan ayağa fırçalanmış altın, oniks işaretlerle
+Raw concrete on a single block, a line of warm light beneath	Tek bir blok üzerinde çıplak beton, altında sıcak bir ışık çizgisi
+Brick vaults, oak barrels, racks of bottles and candlelight	Tuğla tonozlar, meşe fıçılar, şişe rafları ve mum ışığı
+Plank walls, swing doors, a piano and the desert at dusk	Tahta duvarlar, çarpma kapılar, bir piyano ve alacakaranlıkta çöl
+An iron and glass vault full of palms and ferns in daylight	Gün ışığında palmiyeler ve eğreltilerle dolu demir ve cam bir tonoz
+Paper screens, tatami, lanterns and a garden under the full moon	Kâğıt paravanlar, tatami, fenerler ve dolunay altında bir bahçe
+Stone walls, banners, torches, stained glass and suits of armour	Taş duvarlar, sancaklar, meşaleler, vitraylar ve zırhlar
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Ay ışığındaki denize bakan kıç pencereleri, haritalar, fenerler ve sandıklar
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Kumtaşı, boyalı sütunlar, hiyeroglif duvarlar ve ateş ışığında altın
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Derin mavi suya bakan cam duvarlar, balık sürüleri, mercanlar ve dalgalanan ışık
+Walls of ice blocks, furs and the northern lights overhead	Buz bloklarından duvarlar, kürkler ve gökte kuzey ışıkları
+Hull panels, strips of light and a great window on a planet and the stars	Gövde panelleri, ışık şeritleri ve bir gezegenle yıldızlara bakan büyük bir pencere
+Pinstripe	İnce çizgili
+Woodland camo	Orman kamuflajı
+Picnic	Piknik
+Sandstone	Kumtaşı
+Houndstooth	Kazayağı
+Tartan	Ekose
+Winter knit	Kış örgüsü
+Lucky dice	Şanslı zarlar
+Autumn leaves	Sonbahar yaprakları
+Zebra	Zebra
+Tumbling blocks	Yuvarlanan küpler
+Tribal bands	Kabile şeritleri
+Card shark	Kâğıt ustası
+Blue lagoon	Mavi lagün
+Snow camo	Kar kamuflajı
+Greek key	Yunan anahtarı
+Bengal	Bengal
+Soundwave	Ses dalgası
+Celtic knot	Kelt düğümü
+Tortoiseshell	Bağa
+Carbon twill	Karbon dimi
+Viper	Engerek
+Navigator	Kılavuz
+Art deco	Art deco
+Titanium	Titanyum
+Ice comet	Buz kuyrukluyıldızı
+Moon phases	Ayın evreleri
+Moorish star	Endülüs yıldızı
+Bass drop	Bas vuruşu
+Hypercube	Hiperküp
+Coral snake	Mercan yılanı
+Kintsugi	Kintsugi
+Fire opal	Ateş opali
+Malachite	Malakit
+Lapis lazuli	Lapis lazuli
+Royal tartan	Kraliyet ekosesi
+King cobra	Kral kobra
+Abyss	Uçurum
+High roller	Büyük kumarbaz
+Agate	Akik
+Golden age	Altın çağ
+Stardust	Yıldız tozu
+Labyrinth	Labirent
+Blood moon	Kanlı ay
+Astrolabe	Usturlap
+Oil slick	Yağ lekesi
+Golden tiger	Altın kaplan
+Druid	Druid
+Sultan	Sultan
+Black opal	Siyah opal
+Grand library	Büyük kütüphane
+Jazz club	Caz kulübü
+Fifties diner	Ellilerden diner
+Treehouse	Ağaç ev
+Metro station	Metro istasyonu
+Motor garage	Oto tamirhanesi
+Viking longhouse	Viking uzun evi
+Crystal mine	Kristal madeni
+Moroccan riad	Fas riadı
+Lighthouse	Deniz feneri
+Grand casino	Büyük kumarhane
+Natural history museum	Doğa tarihi müzesi
+Jungle temple	Orman tapınağı
+Observatory	Gözlemevi
+Opera house	Opera binası
+Volcano forge	Volkan demirhanesi
+Wizard's tower	Büyücünün kulesi
+Smugglers' cove	Kaçakçılar koyu
+Neon alley	Neon sokağı
+Olympus	Olimpos
+Two storeys of books, rolling ladders, a globe and green reading lamps	İki kat dolusu kitap, kayar merdivenler, bir yerküre ve yeşil okuma lambaları
+A stage with a piano and a double bass, red curtains and spotlights	Piyanolu ve kontrbaslı bir sahne, kırmızı perdeler ve spot ışıkları
+Chrome, a chequered floor, red booths, neon and the highway at night	Krom, damalı zemin, kırmızı localar, neon ve gece vakti otoyol
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Dev bir gövdenin çevresinde tahtalar, halat köprüler, fenerler ve ormanın yaprak örtüsü
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Sırlı çiniler, tonozlu peron, bekleyen bir tren ve karanlık tünel
+A classic racing car, tool chests, tyres and a workbench under strip lights	Klasik bir yarış arabası, takım dolapları, lastikler ve floresanların altında bir tezgâh
+Carved dragon posts, round shields, furs and firelight by the fjord	Ejderha oymalı direkler, yuvarlak kalkanlar, kürkler ve fiyort kıyısında ateş ışığı
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Ahşap destekler, raylar ve bir maden arabası, altın damarları ve parlayan kristaller
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Çinili duvarlar, at nalı kemerler, bir çeşme ve delikli pirinç fenerler
+The great lens, brass, a spiral stair and a stormy sea all round	Büyük mercek, pirinç, sarmal merdiven ve dört yanda fırtınalı deniz
+A roulette wheel, card tables, chandeliers, red carpet and gold	Rulet çarkı, kart masaları, avizeler, kırmızı halı ve altın
+A great dinosaur skeleton, glass cases, marble and moonlight	Dev bir dinozor iskeleti, cam vitrinler, mermer ve ay ışığı
+Mossy stone, great carved faces, roots, vines and a waterfall	Yosunlu taş, oyma dev yüzler, kökler, sarmaşıklar ve bir şelale
+A dome open on the Milky Way, a great brass telescope and an orrery	Samanyolu'na açılan bir kubbe, büyük pirinç bir teleskop ve bir gezegen modeli
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Bir opera binasının sahnesi: kadife perdeler, yaldızlı localar ve sahne ışıkları
+Black basalt, rivers of lava, a great anvil and glowing steel	Siyah bazalt, lav nehirleri, dev bir örs ve kor hâlinde çelik
+Potions, a great book, a crystal ball, floating candles and a starry window	İksirler, büyük bir kitap, kristal küre, havada süzülen mumlar ve yıldızlı bir pencere
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Demirlemiş bir gemili deniz mağarası, hazine, meşaleler ve ötede gün batımı
+Wet paving, neon signs, paper lanterns and towers in the rain	Islak kaldırım taşları, neon tabelalar, kâğıt fenerler ve yağmurda kuleler
+White marble columns, gold and statues above a sea of clouds at sunrise	Beyaz mermer sütunlar, altın ve gün doğumunda bulut denizinin üstünde heykeller
 Show password	Şifreyi göster
 Hide password	Şifreyi gizle

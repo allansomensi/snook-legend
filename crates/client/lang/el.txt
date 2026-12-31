@@ -2849,5 +2849,147 @@ Copy link	Αντιγραφή συνδέσμου
 Send feedback	Αποστολή σχολίων
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ένα σφάλμα, μια ιδέα, κάτι που θα άλλαζες: γράψε στο {address}, που φτάνει σε αυτόν που φτιάχνει το παιχνίδι.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Έλα να παίξουμε μπιλιάρδο 3D στο Snook Legend: αληθινή φυσική, online, σε κινητό και υπολογιστή. {url}
+Bamboo	Μπαμπού
+Herringbone	Ψαροκόκαλο
+Argyle	Ρόμβοι argyle
+Honeycomb	Κηρήθρα
+Ivy	Κισσός
+Jungle	Ζούγκλα
+Blossom	Άνθος κερασιάς
+8-bit	8-bit
+Braided leather	Πλεγμένο δέρμα
+Leopard	Λεοπάρδαλη
+Swell	Φουσκοθαλασσιά
+Summit	Κορυφή
+Burl walnut	Ρίζα καρυδιάς
+Temple gate	Πύλη του ναού
+Rum barrels	Βαρέλια ρούμι
+Old forest	Παλιό δάσος
+Gothic oak	Γοτθική δρυς
+Monolith	Μονόλιθος
+Pharaoh's pylons	Πυλώνες του φαραώ
+Laser grid	Πλέγμα λέιζερ
+Starship	Αστρόπλοιο
+Imperial jade	Αυτοκρατορικός νεφρίτης
+Solid gold	Ατόφιο χρυσάφι
+Wine cellar	Κελάρι κρασιών
+Old West saloon	Σαλούν της Άγριας Δύσης
+Glasshouse	Θερμοκήπιο
+Moon pavilion	Περίπτερο του φεγγαριού
+Castle keep	Κάστρο
+Captain's cabin	Καμπίνα του καπετάνιου
+Pharaoh's tomb	Τάφος του φαραώ
+Aquarium	Ενυδρείο
+Space station	Διαστημικός σταθμός
+Black lacquer and vermilion on trestles like a temple gate	Μαύρη λάκα και κιννάβαρι πάνω σε καβαλέτα, σαν πύλη ναού
+Sandstone, lapis and gold on two leaning pylons	Ψαμμίτης, λάπις λάζουλι και χρυσός πάνω σε δύο γερτούς πυλώνες
+Live-edge oak on four tree trunks, bronze and leather nets	Δρυς με φυσική ακμή πάνω σε τέσσερις κορμούς, μπρούντζος και δερμάτινα δίχτυα
+White hull panels on a floating pedestal ringed with light	Λευκά πάνελ σκάφους πάνω σε αιωρούμενο βάθρο με δακτύλιο φωτός
+Dark oak carved in pointed arches, on clustered columns	Σκούρα δρυς σκαλισμένη σε οξυκόρυφα τόξα, πάνω σε δεσμωτούς κίονες
+Carved jade and gold on cabriole legs with golden feet	Σκαλιστός νεφρίτης και χρυσός σε καμπυλωτά πόδια με χρυσές απολήξεις
+Weathered ship's planks on four rum barrels hooped in iron	Φθαρμένα σανίδια καραβιού πάνω σε τέσσερα βαρέλια ρούμι με σιδερένια στεφάνια
+A laser grid on four blades of light, magenta and cyan	Πλέγμα λέιζερ πάνω σε τέσσερις λεπίδες φωτός, ματζέντα και κυανό
+Brushed gold from rail to foot, with onyx sights	Βουρτσισμένος χρυσός από τη σπόντα ως τα πόδια, με σημάδια από όνυχα
+Raw concrete on a single block, a line of warm light beneath	Ανεπίχριστο μπετόν πάνω σε έναν μόνο όγκο, με μια γραμμή ζεστού φωτός από κάτω
+Brick vaults, oak barrels, racks of bottles and candlelight	Πλίνθινοι θόλοι, δρύινα βαρέλια, ράφια με μπουκάλια και φως κεριών
+Plank walls, swing doors, a piano and the desert at dusk	Σανιδένιοι τοίχοι, πόρτες σαλούν, ένα πιάνο και η έρημος το σούρουπο
+An iron and glass vault full of palms and ferns in daylight	Θόλος από σίδερο και γυαλί γεμάτος φοίνικες και φτέρες στο φως της μέρας
+Paper screens, tatami, lanterns and a garden under the full moon	Χάρτινα πετάσματα, τατάμι, φανάρια και κήπος κάτω από την πανσέληνο
+Stone walls, banners, torches, stained glass and suits of armour	Πέτρινοι τοίχοι, λάβαρα, δάδες, βιτρό και πανοπλίες
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Παράθυρα της πρύμνης σε φεγγαρόλουστη θάλασσα, χάρτες, φανάρια και μπαούλα
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Ψαμμίτης, ζωγραφιστοί κίονες, τοίχοι με ιερογλυφικά και χρυσός στο φως της φωτιάς
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Γυάλινοι τοίχοι σε βαθύ γαλάζιο νερό, κοπάδια ψαριών, κοράλλια και κυματιστό φως
+Walls of ice blocks, furs and the northern lights overhead	Τοίχοι από όγκους πάγου, γούνες και το βόρειο σέλας στον ουρανό
+Hull panels, strips of light and a great window on a planet and the stars	Πάνελ σκάφους, λωρίδες φωτός και ένα μεγάλο παράθυρο σε έναν πλανήτη και τα αστέρια
+Pinstripe	Λεπτή ρίγα
+Woodland camo	Παραλλαγή δάσους
+Picnic	Πικνίκ
+Sandstone	Ψαμμίτης
+Houndstooth	Πιε-ντε-πουλ
+Tartan	Ταρτάν
+Winter knit	Χειμωνιάτικο πλεκτό
+Lucky dice	Τυχερά ζάρια
+Autumn leaves	Φθινοπωρινά φύλλα
+Zebra	Ζέβρα
+Tumbling blocks	Κύβοι παρκετί
+Tribal bands	Φυλετικές λωρίδες
+Card shark	Χαρτοπαίχτης
+Blue lagoon	Γαλάζια λιμνοθάλασσα
+Snow camo	Παραλλαγή χιονιού
+Greek key	Μαίανδρος
+Bengal	Βεγγάλη
+Soundwave	Ηχητικό κύμα
+Celtic knot	Κέλτικος κόμπος
+Tortoiseshell	Ταρταρούγα
+Carbon twill	Ανθρακόνημα τουίλ
+Viper	Οχιά
+Navigator	Θαλασσοπόρος
+Art deco	Αρ ντεκό
+Titanium	Τιτάνιο
+Ice comet	Παγωμένος κομήτης
+Moon phases	Φάσεις της σελήνης
+Moorish star	Μαυριτανικό αστέρι
+Bass drop	Μπάσο
+Hypercube	Υπερκύβος
+Coral snake	Κοραλλόφιδο
+Kintsugi	Κιντσούγκι
+Fire opal	Οπάλιο της φωτιάς
+Malachite	Μαλαχίτης
+Lapis lazuli	Λάπις λάζουλι
+Royal tartan	Βασιλικό ταρτάν
+King cobra	Βασιλική κόμπρα
+Abyss	Άβυσσος
+High roller	Μεγάλος παίκτης
+Agate	Αχάτης
+Golden age	Χρυσή εποχή
+Stardust	Αστερόσκονη
+Labyrinth	Λαβύρινθος
+Blood moon	Ματωμένο φεγγάρι
+Astrolabe	Αστρολάβος
+Oil slick	Κηλίδα λαδιού
+Golden tiger	Χρυσός τίγρης
+Druid	Δρυΐδης
+Sultan	Σουλτάνος
+Black opal	Μαύρο οπάλιο
+Grand library	Μεγάλη βιβλιοθήκη
+Jazz club	Τζαζ κλαμπ
+Fifties diner	Ντάινερ του '50
+Treehouse	Δεντρόσπιτο
+Metro station	Σταθμός μετρό
+Motor garage	Συνεργείο αυτοκινήτων
+Viking longhouse	Μακρύ σπίτι των Βίκινγκ
+Crystal mine	Ορυχείο κρυστάλλων
+Moroccan riad	Μαροκινό ριάντ
+Lighthouse	Φάρος
+Grand casino	Μεγάλο καζίνο
+Natural history museum	Μουσείο φυσικής ιστορίας
+Jungle temple	Ναός της ζούγκλας
+Observatory	Αστεροσκοπείο
+Opera house	Όπερα
+Volcano forge	Σιδηρουργείο του ηφαιστείου
+Wizard's tower	Πύργος του μάγου
+Smugglers' cove	Όρμος των λαθρεμπόρων
+Neon alley	Σοκάκι με νέον
+Olympus	Όλυμπος
+Two storeys of books, rolling ladders, a globe and green reading lamps	Δύο όροφοι με βιβλία, κυλιόμενες σκάλες, μια υδρόγειος και πράσινα φωτιστικά ανάγνωσης
+A stage with a piano and a double bass, red curtains and spotlights	Σκηνή με πιάνο και κοντραμπάσο, κόκκινες κουρτίνες και προβολείς
+Chrome, a chequered floor, red booths, neon and the highway at night	Χρώμιο, δάπεδο σκακιέρα, κόκκινα σεπαρέ, νέον και ο αυτοκινητόδρομος τη νύχτα
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Σανίδες γύρω από έναν μεγάλο κορμό, σχοινένιες γέφυρες, φανάρια και ο θόλος του δάσους
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Εφυαλωμένα πλακάκια, θολωτή αποβάθρα, ένας σταματημένος συρμός και η σκοτεινή σήραγγα
+A classic racing car, tool chests, tyres and a workbench under strip lights	Κλασικό αγωνιστικό αυτοκίνητο, εργαλειοθήκες, λάστιχα και πάγκος εργασίας κάτω από λάμπες φθορισμού
+Carved dragon posts, round shields, furs and firelight by the fjord	Σκαλιστοί στύλοι με δράκους, στρογγυλές ασπίδες, γούνες και φως φωτιάς δίπλα στο φιόρδ
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Ξύλινα υποστυλώματα, ράγες και βαγονέτο, φλέβες χρυσού και λαμπεροί κρύσταλλοι
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Τοίχοι με πλακάκια, πεταλόμορφες αψίδες, ένα σιντριβάνι και διάτρητα μπρούντζινα φανάρια
+The great lens, brass, a spiral stair and a stormy sea all round	Ο μεγάλος φακός, μπρούντζος, ελικοειδής σκάλα και φουρτουνιασμένη θάλασσα ολόγυρα
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ρουλέτα, τραπέζια χαρτιών, πολυέλαιοι, κόκκινο χαλί και χρυσός
+A great dinosaur skeleton, glass cases, marble and moonlight	Μεγάλος σκελετός δεινοσαύρου, γυάλινες προθήκες, μάρμαρο και φεγγαρόφωτο
+Mossy stone, great carved faces, roots, vines and a waterfall	Πέτρα με βρύα, μεγάλα σκαλιστά πρόσωπα, ρίζες, αναρριχητικά και ένας καταρράκτης
+A dome open on the Milky Way, a great brass telescope and an orrery	Θόλος ανοιχτός στον Γαλαξία, μεγάλο μπρούντζινο τηλεσκόπιο και ένα πλανητάριο
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Η σκηνή μιας όπερας: βελούδινες αυλαίες, επίχρυσα θεωρεία και φώτα της ράμπας
+Black basalt, rivers of lava, a great anvil and glowing steel	Μαύρος βασάλτης, ποτάμια λάβας, ένα μεγάλο αμόνι και πυρακτωμένο ατσάλι
+Potions, a great book, a crystal ball, floating candles and a starry window	Φίλτρα, ένα μεγάλο βιβλίο, κρυστάλλινη σφαίρα, κεριά που αιωρούνται και ένα έναστρο παράθυρο
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Θαλάσσια σπηλιά με ένα πλοίο αραγμένο, θησαυροί, δάδες και το ηλιοβασίλεμα πέρα
+Wet paving, neon signs, paper lanterns and towers in the rain	Βρεγμένο λιθόστρωτο, πινακίδες νέον, χάρτινα φανάρια και πύργοι στη βροχή
+White marble columns, gold and statues above a sea of clouds at sunrise	Λευκοί μαρμάρινοι κίονες, χρυσός και αγάλματα πάνω από μια θάλασσα σύννεφων την ανατολή
 Show password	Εμφάνιση κωδικού
 Hide password	Απόκρυψη κωδικού

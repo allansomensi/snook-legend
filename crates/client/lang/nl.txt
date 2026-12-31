@@ -2849,5 +2849,147 @@ Copy link	Link kopiëren
 Send feedback	Feedback sturen
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Een fout, een idee, iets wat je zou veranderen: schrijf naar {address}, dat komt bij wie het spel maakt.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Speel 3D-pool met me in Snook Legend: echte natuurkunde, online, op telefoon en computer. {url}
+Bamboo	Bamboe
+Herringbone	Visgraat
+Argyle	Argyle-ruiten
+Honeycomb	Honingraat
+Ivy	Klimop
+Jungle	Jungle
+Blossom	Kersenbloesem
+8-bit	8-bit
+Braided leather	Gevlochten leer
+Leopard	Luipaard
+Swell	Deining
+Summit	Top
+Burl walnut	Wortelnoten
+Temple gate	Tempelpoort
+Rum barrels	Rumvaten
+Old forest	Oud woud
+Gothic oak	Gotisch eiken
+Monolith	Monoliet
+Pharaoh's pylons	Pylonen van de farao
+Laser grid	Laserraster
+Starship	Sterrenschip
+Imperial jade	Keizerlijke jade
+Solid gold	Massief goud
+Wine cellar	Wijnkelder
+Old West saloon	Wildwestsaloon
+Glasshouse	Plantenkas
+Moon pavilion	Maanpaviljoen
+Castle keep	Burchtzaal
+Captain's cabin	Kapiteinshut
+Pharaoh's tomb	Graf van de farao
+Aquarium	Aquarium
+Space station	Ruimtestation
+Black lacquer and vermilion on trestles like a temple gate	Zwarte lak en vermiljoen op schragen als een tempelpoort
+Sandstone, lapis and gold on two leaning pylons	Zandsteen, lapis lazuli en goud op twee hellende pylonen
+Live-edge oak on four tree trunks, bronze and leather nets	Eiken met boomrand op vier boomstammen, brons en leren netten
+White hull panels on a floating pedestal ringed with light	Witte romppanelen op een zwevend voetstuk met een ring van licht
+Dark oak carved in pointed arches, on clustered columns	Donker eiken met gesneden spitsbogen op gebundelde zuilen
+Carved jade and gold on cabriole legs with golden feet	Gesneden jade en goud op cabriolepoten met gouden voeten
+Weathered ship's planks on four rum barrels hooped in iron	Verweerde scheepsplanken op vier rumvaten met ijzeren hoepels
+A laser grid on four blades of light, magenta and cyan	Een laserraster op vier bladen van licht, magenta en cyaan
+Brushed gold from rail to foot, with onyx sights	Geborsteld goud van band tot voet, met merktekens van onyx
+Raw concrete on a single block, a line of warm light beneath	Ruw beton op één blok, met een lijn warm licht eronder
+Brick vaults, oak barrels, racks of bottles and candlelight	Bakstenen gewelven, eiken vaten, flessenrekken en kaarslicht
+Plank walls, swing doors, a piano and the desert at dusk	Plankenwanden, klapdeuren, een piano en de woestijn in de schemering
+An iron and glass vault full of palms and ferns in daylight	Een gewelf van ijzer en glas vol palmen en varens in het daglicht
+Paper screens, tatami, lanterns and a garden under the full moon	Papieren schermen, tatami, lantaarns en een tuin onder de volle maan
+Stone walls, banners, torches, stained glass and suits of armour	Stenen muren, banieren, fakkels, glas in lood en harnassen
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Hekramen op een maanverlichte zee, kaarten, lantaarns en zeekisten
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Zandsteen, beschilderde zuilen, wanden vol hiërogliefen en goud in het vuurlicht
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Glazen wanden op diepblauw water, scholen vissen, koraal en rimpelend licht
+Walls of ice blocks, furs and the northern lights overhead	Muren van ijsblokken, vachten en het noorderlicht aan de hemel
+Hull panels, strips of light and a great window on a planet and the stars	Romppanelen, lichtstroken en een groot raam op een planeet en de sterren
+Pinstripe	Krijtstreep
+Woodland camo	Boscamouflage
+Picnic	Picknick
+Sandstone	Zandsteen
+Houndstooth	Pied-de-poule
+Tartan	Tartan
+Winter knit	Winterbreisel
+Lucky dice	Geluksdobbelstenen
+Autumn leaves	Herfstbladeren
+Zebra	Zebra
+Tumbling blocks	Tuimelende blokken
+Tribal bands	Stambanden
+Card shark	Kaarthaai
+Blue lagoon	Blauwe lagune
+Snow camo	Sneeuwcamouflage
+Greek key	Griekse sleutel
+Bengal	Bengaal
+Soundwave	Geluidsgolf
+Celtic knot	Keltische knoop
+Tortoiseshell	Schildpad
+Carbon twill	Carbon keper
+Viper	Adder
+Navigator	Navigator
+Art deco	Art deco
+Titanium	Titanium
+Ice comet	IJskomeet
+Moon phases	Maanfasen
+Moorish star	Moorse ster
+Bass drop	Bassdrop
+Hypercube	Hyperkubus
+Coral snake	Koraalslang
+Kintsugi	Kintsugi
+Fire opal	Vuuropaal
+Malachite	Malachiet
+Lapis lazuli	Lapis lazuli
+Royal tartan	Koninklijke tartan
+King cobra	Koningscobra
+Abyss	Afgrond
+High roller	High roller
+Agate	Agaat
+Golden age	Gouden eeuw
+Stardust	Sterrenstof
+Labyrinth	Labyrint
+Blood moon	Bloedmaan
+Astrolabe	Astrolabium
+Oil slick	Olievlek
+Golden tiger	Gouden tijger
+Druid	Druïde
+Sultan	Sultan
+Black opal	Zwarte opaal
+Grand library	Grote bibliotheek
+Jazz club	Jazzclub
+Fifties diner	Fifties diner
+Treehouse	Boomhut
+Metro station	Metrostation
+Motor garage	Autogarage
+Viking longhouse	Vikinghal
+Crystal mine	Kristalmijn
+Moroccan riad	Marokkaanse riad
+Lighthouse	Vuurtoren
+Grand casino	Groot casino
+Natural history museum	Natuurhistorisch museum
+Jungle temple	Jungletempel
+Observatory	Sterrenwacht
+Opera house	Operahuis
+Volcano forge	Vulkaansmidse
+Wizard's tower	Tovenaarstoren
+Smugglers' cove	Smokkelaarsbaai
+Neon alley	Neonsteeg
+Olympus	Olympus
+Two storeys of books, rolling ladders, a globe and green reading lamps	Twee verdiepingen boeken, rolladders, een wereldbol en groene leeslampen
+A stage with a piano and a double bass, red curtains and spotlights	Een podium met piano en contrabas, rode gordijnen en spotlights
+Chrome, a chequered floor, red booths, neon and the highway at night	Chroom, een geblokte vloer, rode zitbanken, neon en de snelweg bij nacht
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Planken rond een machtige stam, touwbruggen, lantaarns en het bladerdak van het bos
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Geglazuurde tegels, een gewelfd perron, een stilstaande trein en de donkere tunnel
+A classic racing car, tool chests, tyres and a workbench under strip lights	Een klassieke racewagen, gereedschapskisten, banden en een werkbank onder tl-licht
+Carved dragon posts, round shields, furs and firelight by the fjord	Gesneden drakenpalen, ronde schilden, vachten en vuurgloed aan de fjord
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Stutbalken, rails en een ertskar, goudaders en gloeiende kristallen
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Betegelde wanden, hoefijzerbogen, een fontein en opengewerkte koperen lantaarns
+The great lens, brass, a spiral stair and a stormy sea all round	De grote lens, koper, een wenteltrap en rondom een stormachtige zee
+A roulette wheel, card tables, chandeliers, red carpet and gold	Een roulettewiel, kaarttafels, kroonluchters, rode loper en goud
+A great dinosaur skeleton, glass cases, marble and moonlight	Een groot dinosaurusskelet, vitrines, marmer en maanlicht
+Mossy stone, great carved faces, roots, vines and a waterfall	Bemoste steen, grote gebeeldhouwde gezichten, wortels, lianen en een waterval
+A dome open on the Milky Way, a great brass telescope and an orrery	Een koepel open naar de Melkweg, een grote koperen telescoop en een planetarium
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Het toneel van een operahuis: fluwelen gordijnen, vergulde loges en voetlicht
+Black basalt, rivers of lava, a great anvil and glowing steel	Zwart basalt, rivieren van lava, een groot aambeeld en gloeiend staal
+Potions, a great book, a crystal ball, floating candles and a starry window	Toverdranken, een groot boek, een kristallen bol, zwevende kaarsen en een sterrenraam
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Een zeegrot met een schip voor anker, schatten, fakkels en daarachter de zonsondergang
+Wet paving, neon signs, paper lanterns and towers in the rain	Natte straatstenen, neonreclames, papieren lantaarns en torens in de regen
+White marble columns, gold and statues above a sea of clouds at sunrise	Witmarmeren zuilen, goud en beelden boven een wolkenzee bij zonsopgang
 Show password	Wachtwoord tonen
 Hide password	Wachtwoord verbergen

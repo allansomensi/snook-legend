@@ -2849,5 +2849,147 @@ Copy link	Salin tautan
 Send feedback	Kirim masukan
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Bug, ide, sesuatu yang ingin kamu ubah: tulis ke {address}, langsung sampai ke pembuat game.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Ayo main biliar 3D denganku di Snook Legend: fisika nyata, online, di ponsel dan komputer. {url}
+Bamboo	Bambu
+Herringbone	Tulang ikan
+Argyle	Wajik argyle
+Honeycomb	Sarang lebah
+Ivy	Tanaman ivy
+Jungle	Rimba
+Blossom	Bunga sakura
+8-bit	8-bit
+Braided leather	Kulit anyaman
+Leopard	Macan tutul
+Swell	Alun
+Summit	Puncak
+Burl walnut	Kayu walnut burl
+Temple gate	Gerbang kuil
+Rum barrels	Tong rum
+Old forest	Hutan tua
+Gothic oak	Ek gotik
+Monolith	Monolit
+Pharaoh's pylons	Pilon firaun
+Laser grid	Kisi laser
+Starship	Kapal bintang
+Imperial jade	Giok kekaisaran
+Solid gold	Emas murni
+Wine cellar	Gudang anggur
+Old West saloon	Saloon Wild West
+Glasshouse	Rumah kaca
+Moon pavilion	Paviliun bulan
+Castle keep	Kastel
+Captain's cabin	Kabin kapten
+Pharaoh's tomb	Makam firaun
+Aquarium	Akuarium
+Space station	Stasiun luar angkasa
+Black lacquer and vermilion on trestles like a temple gate	Pernis hitam dan merah terang di atas kuda-kuda seperti gerbang kuil
+Sandstone, lapis and gold on two leaning pylons	Batu pasir, lapis lazuli, dan emas di atas dua pilon miring
+Live-edge oak on four tree trunks, bronze and leather nets	Kayu ek bertepi alami di atas empat batang pohon, perunggu dan jaring kulit
+White hull panels on a floating pedestal ringed with light	Panel lambung putih di atas alas melayang bercincin cahaya
+Dark oak carved in pointed arches, on clustered columns	Kayu ek gelap berukir lengkung runcing, di atas tiang berkelompok
+Carved jade and gold on cabriole legs with golden feet	Giok berukir dan emas di atas kaki melengkung berujung emas
+Weathered ship's planks on four rum barrels hooped in iron	Papan kapal lapuk di atas empat tong rum bersimpai besi
+A laser grid on four blades of light, magenta and cyan	Kisi laser di atas empat bilah cahaya, magenta dan sian
+Brushed gold from rail to foot, with onyx sights	Emas berserat dari bantalan hingga kaki, dengan penanda oniks
+Raw concrete on a single block, a line of warm light beneath	Beton polos di atas satu balok, dengan garis cahaya hangat di bawahnya
+Brick vaults, oak barrels, racks of bottles and candlelight	Kubah bata, tong kayu ek, rak botol, dan cahaya lilin
+Plank walls, swing doors, a piano and the desert at dusk	Dinding papan, pintu ayun, piano, dan gurun saat senja
+An iron and glass vault full of palms and ferns in daylight	Kubah besi dan kaca penuh palem dan pakis di siang hari
+Paper screens, tatami, lanterns and a garden under the full moon	Sekat kertas, tatami, lentera, dan taman di bawah bulan purnama
+Stone walls, banners, torches, stained glass and suits of armour	Dinding batu, panji, obor, kaca patri, dan baju zirah
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Jendela buritan menghadap laut bermandi cahaya bulan, peta, lentera, dan peti
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Batu pasir, tiang berlukis, dinding hieroglif, dan emas dalam cahaya api
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Dinding kaca menghadap air biru dalam, kawanan ikan, karang, dan cahaya beriak
+Walls of ice blocks, furs and the northern lights overhead	Dinding balok es, bulu binatang, dan aurora di langit
+Hull panels, strips of light and a great window on a planet and the stars	Panel lambung, garis cahaya, dan jendela besar menghadap planet dan bintang
+Pinstripe	Garis halus
+Woodland camo	Kamuflase hutan
+Picnic	Piknik
+Sandstone	Batu pasir
+Houndstooth	Houndstooth
+Tartan	Tartan
+Winter knit	Rajutan musim dingin
+Lucky dice	Dadu keberuntungan
+Autumn leaves	Daun musim gugur
+Zebra	Zebra
+Tumbling blocks	Kubus bergulir
+Tribal bands	Pita suku
+Card shark	Jago kartu
+Blue lagoon	Laguna biru
+Snow camo	Kamuflase salju
+Greek key	Kunci Yunani
+Bengal	Benggala
+Soundwave	Gelombang suara
+Celtic knot	Simpul Keltik
+Tortoiseshell	Kulit penyu
+Carbon twill	Karbon twill
+Viper	Ular beludak
+Navigator	Navigator
+Art deco	Art deco
+Titanium	Titanium
+Ice comet	Komet es
+Moon phases	Fase bulan
+Moorish star	Bintang Moor
+Bass drop	Dentum bas
+Hypercube	Hiperkubus
+Coral snake	Ular karang
+Kintsugi	Kintsugi
+Fire opal	Opal api
+Malachite	Malakit
+Lapis lazuli	Lapis lazuli
+Royal tartan	Tartan kerajaan
+King cobra	Raja kobra
+Abyss	Jurang laut
+High roller	Penjudi kelas atas
+Agate	Akik
+Golden age	Zaman keemasan
+Stardust	Debu bintang
+Labyrinth	Labirin
+Blood moon	Bulan darah
+Astrolabe	Astrolab
+Oil slick	Kilau minyak
+Golden tiger	Harimau emas
+Druid	Druid
+Sultan	Sultan
+Black opal	Opal hitam
+Grand library	Perpustakaan agung
+Jazz club	Klub jazz
+Fifties diner	Diner tahun 50-an
+Treehouse	Rumah pohon
+Metro station	Stasiun metro
+Motor garage	Bengkel mobil
+Viking longhouse	Rumah panjang Viking
+Crystal mine	Tambang kristal
+Moroccan riad	Riad Maroko
+Lighthouse	Mercusuar
+Grand casino	Kasino megah
+Natural history museum	Museum sejarah alam
+Jungle temple	Kuil rimba
+Observatory	Observatorium
+Opera house	Gedung opera
+Volcano forge	Pandai besi gunung berapi
+Wizard's tower	Menara penyihir
+Smugglers' cove	Teluk penyelundup
+Neon alley	Lorong neon
+Olympus	Olimpus
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dua lantai buku, tangga geser, bola dunia, dan lampu baca hijau
+A stage with a piano and a double bass, red curtains and spotlights	Panggung dengan piano dan kontrabas, tirai merah, dan lampu sorot
+Chrome, a chequered floor, red booths, neon and the highway at night	Krom, lantai kotak-kotak, bilik merah, neon, dan jalan raya di malam hari
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Papan mengelilingi batang raksasa, jembatan tali, lentera, dan kanopi hutan
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Ubin berglasir, peron berkubah, kereta yang berhenti, dan terowongan gelap
+A classic racing car, tool chests, tyres and a workbench under strip lights	Mobil balap klasik, lemari perkakas, ban, dan meja kerja di bawah lampu neon
+Carved dragon posts, round shields, furs and firelight by the fjord	Tiang berukir naga, perisai bundar, bulu binatang, dan cahaya api di tepi fyord
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Penyangga kayu, rel dan gerobak bijih, urat emas, dan kristal berpendar
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Dinding berubin, lengkung tapal kuda, air mancur, dan lentera kuningan berlubang
+The great lens, brass, a spiral stair and a stormy sea all round	Lensa raksasa, kuningan, tangga spiral, dan laut berbadai di sekeliling
+A roulette wheel, card tables, chandeliers, red carpet and gold	Roda rolet, meja kartu, lampu gantung, karpet merah, dan emas
+A great dinosaur skeleton, glass cases, marble and moonlight	Kerangka dinosaurus raksasa, lemari kaca, marmer, dan cahaya bulan
+Mossy stone, great carved faces, roots, vines and a waterfall	Batu berlumut, wajah-wajah pahatan raksasa, akar, sulur, dan air terjun
+A dome open on the Milky Way, a great brass telescope and an orrery	Kubah terbuka ke Bima Sakti, teleskop kuningan besar, dan model tata surya
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Panggung gedung opera: tirai beludru, balkon berlapis emas, dan lampu panggung
+Black basalt, rivers of lava, a great anvil and glowing steel	Basal hitam, sungai lava, paron raksasa, dan baja membara
+Potions, a great book, a crystal ball, floating candles and a starry window	Ramuan, buku besar, bola kristal, lilin melayang, dan jendela berbintang
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Gua laut dengan kapal berlabuh, harta karun, obor, dan matahari terbenam di kejauhan
+Wet paving, neon signs, paper lanterns and towers in the rain	Jalan batu basah, papan neon, lentera kertas, dan menara di tengah hujan
+White marble columns, gold and statues above a sea of clouds at sunrise	Pilar marmer putih, emas, dan patung di atas lautan awan saat matahari terbit
 Show password	Tampilkan kata sandi
 Hide password	Sembunyikan kata sandi

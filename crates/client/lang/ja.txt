@@ -2849,5 +2849,147 @@ Copy link	リンクをコピー
 Send feedback	フィードバックを送る
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	不具合、アイデア、変えてほしいこと：{address} に書いてください。ゲームを作っている本人に届きます。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legendで一緒に3Dビリヤードをしよう：本物の物理、オンライン、スマホでもパソコンでも。{url}
+Bamboo	竹
+Herringbone	ヘリンボーン
+Argyle	アーガイル
+Honeycomb	ハニカム
+Ivy	ツタ
+Jungle	ジャングル
+Blossom	桜の花
+8-bit	8ビット
+Braided leather	編み革
+Leopard	ヒョウ
+Swell	うねり
+Summit	頂
+Burl walnut	ウォールナットの瘤杢
+Temple gate	神殿の門
+Rum barrels	ラム樽
+Old forest	古い森
+Gothic oak	ゴシックオーク
+Monolith	モノリス
+Pharaoh's pylons	ファラオの塔門
+Laser grid	レーザーグリッド
+Starship	宇宙船
+Imperial jade	皇帝の翡翠
+Solid gold	純金
+Wine cellar	ワインセラー
+Old West saloon	西部の酒場
+Glasshouse	温室
+Moon pavilion	月見の東屋
+Castle keep	城の大広間
+Captain's cabin	船長室
+Pharaoh's tomb	ファラオの墓
+Aquarium	水族館
+Space station	宇宙ステーション
+Black lacquer and vermilion on trestles like a temple gate	神殿の門のような架台に、黒漆と朱
+Sandstone, lapis and gold on two leaning pylons	傾いた二つの塔門に、砂岩とラピスラズリと金
+Live-edge oak on four tree trunks, bronze and leather nets	四本の木の幹に載る耳付きオーク、ブロンズと革のネット
+White hull panels on a floating pedestal ringed with light	光の輪をまとって浮かぶ台座に、白い船体パネル
+Dark oak carved in pointed arches, on clustered columns	束ね柱の上に、尖頭アーチを彫った濃いオーク
+Carved jade and gold on cabriole legs with golden feet	金の足先を持つ猫脚に、彫刻した翡翠と金
+Weathered ship's planks on four rum barrels hooped in iron	鉄のたがを締めた四つのラム樽に、風雨にさらされた船板
+A laser grid on four blades of light, magenta and cyan	四枚の光の刃に載るレーザーグリッド、マゼンタとシアン
+Brushed gold from rail to foot, with onyx sights	レールから脚までヘアライン仕上げの金、オニキスの目印
+Raw concrete on a single block, a line of warm light beneath	一つの塊に載る打ち放しコンクリート、下に暖かな光の線
+Brick vaults, oak barrels, racks of bottles and candlelight	レンガのヴォールト、オーク樽、ボトルの棚、ろうそくの灯り
+Plank walls, swing doors, a piano and the desert at dusk	板壁、スイングドア、ピアノ、夕暮れの砂漠
+An iron and glass vault full of palms and ferns in daylight	ヤシとシダでいっぱいの、昼の光が差す鉄とガラスのヴォールト
+Paper screens, tatami, lanterns and a garden under the full moon	障子、畳、灯籠、満月の下の庭
+Stone walls, banners, torches, stained glass and suits of armour	石壁、旗、松明、ステンドグラス、甲冑
+Stern windows on a moonlit sea, charts, lanterns and sea chests	月夜の海を望む船尾の窓、海図、ランタン、宝箱
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	砂岩、彩色された柱、ヒエログリフの壁、火明かりに輝く金
+Glass walls on deep blue water, shoals of fish, coral and rippling light	深い青の水を望むガラスの壁、魚の群れ、サンゴ、揺らめく光
+Walls of ice blocks, furs and the northern lights overhead	氷のブロックの壁、毛皮、空にはオーロラ
+Hull panels, strips of light and a great window on a planet and the stars	船体パネル、光の帯、惑星と星々を望む大きな窓
+Pinstripe	ピンストライプ
+Woodland camo	ウッドランド迷彩
+Picnic	ピクニック
+Sandstone	砂岩
+Houndstooth	千鳥格子
+Tartan	タータン
+Winter knit	ウィンターニット
+Lucky dice	ラッキーダイス
+Autumn leaves	紅葉
+Zebra	ゼブラ
+Tumbling blocks	寄木キューブ
+Tribal bands	トライバルバンド
+Card shark	カードシャーク
+Blue lagoon	ブルーラグーン
+Snow camo	スノー迷彩
+Greek key	グリークキー
+Bengal	ベンガル
+Soundwave	サウンドウェーブ
+Celtic knot	ケルティックノット
+Tortoiseshell	べっ甲
+Carbon twill	カーボンツイル
+Viper	バイパー
+Navigator	ナビゲーター
+Art deco	アールデコ
+Titanium	チタン
+Ice comet	アイスコメット
+Moon phases	月の満ち欠け
+Moorish star	ムーア風の星
+Bass drop	ベースドロップ
+Hypercube	ハイパーキューブ
+Coral snake	サンゴヘビ
+Kintsugi	金継ぎ
+Fire opal	ファイアオパール
+Malachite	マラカイト
+Lapis lazuli	ラピスラズリ
+Royal tartan	ロイヤルタータン
+King cobra	キングコブラ
+Abyss	深淵
+High roller	ハイローラー
+Agate	瑪瑙
+Golden age	黄金時代
+Stardust	スターダスト
+Labyrinth	ラビリンス
+Blood moon	ブラッドムーン
+Astrolabe	アストロラーベ
+Oil slick	オイルスリック
+Golden tiger	ゴールデンタイガー
+Druid	ドルイド
+Sultan	スルタン
+Black opal	ブラックオパール
+Grand library	大図書館
+Jazz club	ジャズクラブ
+Fifties diner	50年代のダイナー
+Treehouse	ツリーハウス
+Metro station	地下鉄の駅
+Motor garage	ガレージ
+Viking longhouse	ヴァイキングのロングハウス
+Crystal mine	水晶鉱山
+Moroccan riad	モロッコのリヤド
+Lighthouse	灯台
+Grand casino	グランドカジノ
+Natural history museum	自然史博物館
+Jungle temple	ジャングルの神殿
+Observatory	天文台
+Opera house	オペラハウス
+Volcano forge	火山の鍛冶場
+Wizard's tower	魔法使いの塔
+Smugglers' cove	密輸人の入り江
+Neon alley	ネオン横丁
+Olympus	オリュンポス
+Two storeys of books, rolling ladders, a globe and green reading lamps	二層の書架、移動はしご、地球儀、緑の読書灯
+A stage with a piano and a double bass, red curtains and spotlights	ピアノとコントラバスのステージ、赤いカーテン、スポットライト
+Chrome, a chequered floor, red booths, neon and the highway at night	クロム、市松模様の床、赤いボックス席、ネオン、夜のハイウェイ
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	大木を囲む板張りの床、吊り橋、ランタン、森の樹冠
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	艶やかなタイル、アーチ天井のホーム、停車中の列車、暗いトンネル
+A classic racing car, tool chests, tyres and a workbench under strip lights	クラシックなレーシングカー、工具箱、タイヤ、蛍光灯の下の作業台
+Carved dragon posts, round shields, furs and firelight by the fjord	竜を彫った柱、丸い盾、毛皮、フィヨルドのほとりの炎の明かり
+Timber props, rails and an ore cart, veins of gold and glowing crystals	坑木、レールとトロッコ、金の鉱脈、輝く水晶
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	タイル張りの壁、馬蹄形アーチ、噴水、透かし彫りの真鍮ランタン
+The great lens, brass, a spiral stair and a stormy sea all round	巨大なレンズ、真鍮、らせん階段、四方に広がる嵐の海
+A roulette wheel, card tables, chandeliers, red carpet and gold	ルーレット、カードテーブル、シャンデリア、赤い絨毯と黄金
+A great dinosaur skeleton, glass cases, marble and moonlight	巨大な恐竜の骨格、ガラスケース、大理石、月明かり
+Mossy stone, great carved faces, roots, vines and a waterfall	苔むした石、巨大な顔の彫刻、木の根、つる草、滝
+A dome open on the Milky Way, a great brass telescope and an orrery	天の川に開いたドーム、真鍮の大望遠鏡、太陽系儀
+The stage of an opera house: velvet curtains, gilded boxes and footlights	オペラハウスの舞台：ビロードの幕、金箔のボックス席、フットライト
+Black basalt, rivers of lava, a great anvil and glowing steel	黒い玄武岩、溶岩の川、大きな金床、赤熱した鋼
+Potions, a great book, a crystal ball, floating candles and a starry window	魔法薬、大きな書物、水晶玉、宙に浮くろうそく、星空の窓
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	船が停泊する海の洞窟、財宝、たいまつ、その先の夕焼け
+Wet paving, neon signs, paper lanterns and towers in the rain	濡れた石畳、ネオン看板、提灯、雨にけむる高層ビル
+White marble columns, gold and statues above a sea of clouds at sunrise	白大理石の列柱、黄金と彫像、日の出の雲海の上
 Show password	パスワードを表示
 Hide password	パスワードを隠す

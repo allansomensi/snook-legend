@@ -2849,5 +2849,147 @@ Copy link	Копировать ссылку
 Send feedback	Отправить отзыв
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ошибка, идея, что-то, что вы бы изменили: пишите на {address}, это прямо к тому, кто делает игру.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Сыграй со мной в 3D-бильярд в Snook Legend: реальная физика, онлайн, на телефоне и компьютере. {url}
+Bamboo	Бамбук
+Herringbone	Ёлочка
+Argyle	Ромбы аргайл
+Honeycomb	Соты
+Ivy	Плющ
+Jungle	Джунгли
+Blossom	Цветок вишни
+8-bit	8 бит
+Braided leather	Плетёная кожа
+Leopard	Леопард
+Swell	Зыбь
+Summit	Вершина
+Burl walnut	Кап ореха
+Temple gate	Храмовые врата
+Rum barrels	Бочки рома
+Old forest	Старый лес
+Gothic oak	Готический дуб
+Monolith	Монолит
+Pharaoh's pylons	Пилоны фараона
+Laser grid	Лазерная сетка
+Starship	Звездолёт
+Imperial jade	Императорский нефрит
+Solid gold	Чистое золото
+Wine cellar	Винный погреб
+Old West saloon	Салун Дикого Запада
+Glasshouse	Оранжерея
+Moon pavilion	Лунный павильон
+Castle keep	Замок
+Captain's cabin	Каюта капитана
+Pharaoh's tomb	Гробница фараона
+Aquarium	Аквариум
+Space station	Космическая станция
+Black lacquer and vermilion on trestles like a temple gate	Чёрный лак и киноварь на козлах, как храмовые врата
+Sandstone, lapis and gold on two leaning pylons	Песчаник, лазурит и золото на двух наклонных пилонах
+Live-edge oak on four tree trunks, bronze and leather nets	Дуб с живым краем на четырёх стволах, бронза и кожаные сетки
+White hull panels on a floating pedestal ringed with light	Белые панели корпуса на парящем постаменте с кольцом света
+Dark oak carved in pointed arches, on clustered columns	Тёмный дуб с резными стрельчатыми арками на пучковых колоннах
+Carved jade and gold on cabriole legs with golden feet	Резной нефрит и золото на гнутых ножках с золотыми опорами
+Weathered ship's planks on four rum barrels hooped in iron	Обветренные корабельные доски на четырёх бочках рома с железными обручами
+A laser grid on four blades of light, magenta and cyan	Лазерная сетка на четырёх клинках света, пурпур и циан
+Brushed gold from rail to foot, with onyx sights	Шлифованное золото от борта до ножек, с метками из оникса
+Raw concrete on a single block, a line of warm light beneath	Голый бетон на одном блоке, под ним линия тёплого света
+Brick vaults, oak barrels, racks of bottles and candlelight	Кирпичные своды, дубовые бочки, стеллажи бутылок и свет свечей
+Plank walls, swing doors, a piano and the desert at dusk	Дощатые стены, распашные дверцы, пианино и пустыня в сумерках
+An iron and glass vault full of palms and ferns in daylight	Свод из железа и стекла, полный пальм и папоротников, при свете дня
+Paper screens, tatami, lanterns and a garden under the full moon	Бумажные ширмы, татами, фонари и сад под полной луной
+Stone walls, banners, torches, stained glass and suits of armour	Каменные стены, знамёна, факелы, витражи и доспехи
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Кормовые окна на море в лунном свете, карты, фонари и сундуки
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Песчаник, расписные колонны, стены иероглифов и золото в свете огня
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Стеклянные стены в синюю глубину, стаи рыб, кораллы и рябь света
+Walls of ice blocks, furs and the northern lights overhead	Стены из ледяных блоков, меха и северное сияние в небе
+Hull panels, strips of light and a great window on a planet and the stars	Панели корпуса, полосы света и большое окно на планету и звёзды
+Pinstripe	Тонкая полоска
+Woodland camo	Лесной камуфляж
+Picnic	Пикник
+Sandstone	Песчаник
+Houndstooth	Гусиная лапка
+Tartan	Тартан
+Winter knit	Зимняя вязка
+Lucky dice	Счастливые кости
+Autumn leaves	Осенние листья
+Zebra	Зебра
+Tumbling blocks	Кубики маркетри
+Tribal bands	Племенные узоры
+Card shark	Карточная акула
+Blue lagoon	Голубая лагуна
+Snow camo	Снежный камуфляж
+Greek key	Греческий меандр
+Bengal	Бенгал
+Soundwave	Звуковая волна
+Celtic knot	Кельтский узел
+Tortoiseshell	Черепаховый панцирь
+Carbon twill	Карбон твил
+Viper	Гадюка
+Navigator	Навигатор
+Art deco	Ар-деко
+Titanium	Титан
+Ice comet	Ледяная комета
+Moon phases	Фазы луны
+Moorish star	Мавританская звезда
+Bass drop	Басовый удар
+Hypercube	Гиперкуб
+Coral snake	Коралловая змея
+Kintsugi	Кинцуги
+Fire opal	Огненный опал
+Malachite	Малахит
+Lapis lazuli	Лазурит
+Royal tartan	Королевский тартан
+King cobra	Королевская кобра
+Abyss	Бездна
+High roller	Крупный игрок
+Agate	Агат
+Golden age	Золотой век
+Stardust	Звёздная пыль
+Labyrinth	Лабиринт
+Blood moon	Кровавая луна
+Astrolabe	Астролябия
+Oil slick	Масляная плёнка
+Golden tiger	Золотой тигр
+Druid	Друид
+Sultan	Султан
+Black opal	Чёрный опал
+Grand library	Большая библиотека
+Jazz club	Джаз-клуб
+Fifties diner	Дайнер пятидесятых
+Treehouse	Дом на дереве
+Metro station	Станция метро
+Motor garage	Автомастерская
+Viking longhouse	Длинный дом викингов
+Crystal mine	Хрустальная шахта
+Moroccan riad	Марокканский риад
+Lighthouse	Маяк
+Grand casino	Гранд-казино
+Natural history museum	Музей естественной истории
+Jungle temple	Храм в джунглях
+Observatory	Обсерватория
+Opera house	Оперный театр
+Volcano forge	Вулканическая кузница
+Wizard's tower	Башня волшебника
+Smugglers' cove	Бухта контрабандистов
+Neon alley	Неоновый переулок
+Olympus	Олимп
+Two storeys of books, rolling ladders, a globe and green reading lamps	Два яруса книг, передвижные лестницы, глобус и зелёные настольные лампы
+A stage with a piano and a double bass, red curtains and spotlights	Сцена с роялем и контрабасом, красный занавес и софиты
+Chrome, a chequered floor, red booths, neon and the highway at night	Хром, шахматный пол, красные диванчики, неон и ночное шоссе
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Дощатый настил вокруг могучего ствола, верёвочные мосты, фонари и кроны леса
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Глазурованная плитка, сводчатая платформа, стоящий поезд и тёмный тоннель
+A classic racing car, tool chests, tyres and a workbench under strip lights	Классический гоночный автомобиль, ящики с инструментами, шины и верстак под лампами
+Carved dragon posts, round shields, furs and firelight by the fjord	Резные столбы с драконами, круглые щиты, шкуры и отблески огня у фьорда
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Деревянная крепь, рельсы и вагонетка, золотые жилы и светящиеся кристаллы
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Стены в изразцах, подковообразные арки, фонтан и ажурные латунные фонари
+The great lens, brass, a spiral stair and a stormy sea all round	Огромная линза, латунь, винтовая лестница и штормовое море вокруг
+A roulette wheel, card tables, chandeliers, red carpet and gold	Рулетка, карточные столы, люстры, красный ковёр и золото
+A great dinosaur skeleton, glass cases, marble and moonlight	Огромный скелет динозавра, стеклянные витрины, мрамор и лунный свет
+Mossy stone, great carved faces, roots, vines and a waterfall	Замшелый камень, огромные высеченные лики, корни, лианы и водопад
+A dome open on the Milky Way, a great brass telescope and an orrery	Купол, открытый на Млечный Путь, большой латунный телескоп и модель планет
+The stage of an opera house: velvet curtains, gilded boxes and footlights	Сцена оперного театра: бархатный занавес, золочёные ложи и огни рампы
+Black basalt, rivers of lava, a great anvil and glowing steel	Чёрный базальт, реки лавы, огромная наковальня и раскалённая сталь
+Potions, a great book, a crystal ball, floating candles and a starry window	Зелья, огромная книга, хрустальный шар, парящие свечи и звёздное окно
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Морская пещера с кораблём на якоре, сокровища, факелы и закат вдали
+Wet paving, neon signs, paper lanterns and towers in the rain	Мокрая мостовая, неоновые вывески, бумажные фонари и башни под дождём
+White marble columns, gold and statues above a sea of clouds at sunrise	Колонны белого мрамора, золото и статуи над морем облаков на рассвете
 Show password	Показать пароль
 Hide password	Скрыть пароль

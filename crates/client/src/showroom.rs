@@ -1446,6 +1446,16 @@ fn table_description(style: TableStyle) -> &'static str {
         TableStyle::Volcano => t("Black volcanic stone, cracked with molten orange"),
         TableStyle::Rustic => t("Rough pine on square posts, with iron castings"),
         TableStyle::Champion => t("Black lacquer and gold: the season champion's table"),
+        TableStyle::Zen => t("Black lacquer and vermilion on trestles like a temple gate"),
+        TableStyle::Pharaoh => t("Sandstone, lapis and gold on two leaning pylons"),
+        TableStyle::Forest => t("Live-edge oak on four tree trunks, bronze and leather nets"),
+        TableStyle::Starship => t("White hull panels on a floating pedestal ringed with light"),
+        TableStyle::Gothic => t("Dark oak carved in pointed arches, on clustered columns"),
+        TableStyle::Jade => t("Carved jade and gold on cabriole legs with golden feet"),
+        TableStyle::Galleon => t("Weathered ship's planks on four rum barrels hooped in iron"),
+        TableStyle::Synthwave => t("A laser grid on four blades of light, magenta and cyan"),
+        TableStyle::Midas => t("Brushed gold from rail to foot, with onyx sights"),
+        TableStyle::Monolith => t("Raw concrete on a single block, a line of warm light beneath"),
     }
 }
 
@@ -1460,6 +1470,72 @@ fn hall_description(style: HallStyle) -> &'static str {
         HallStyle::Deco => t("A marble chessboard floor, gold, velvet and mirrors"),
         HallStyle::Penthouse => t("Glass walls on the city at night, pale marble and oak"),
         HallStyle::Arena => t("The table alone under the spotlight, dark stands and TV lights"),
+        HallStyle::Cellar => t("Brick vaults, oak barrels, racks of bottles and candlelight"),
+        HallStyle::Saloon => t("Plank walls, swing doors, a piano and the desert at dusk"),
+        HallStyle::Greenhouse => t("An iron and glass vault full of palms and ferns in daylight"),
+        HallStyle::Pavilion => {
+            t("Paper screens, tatami, lanterns and a garden under the full moon")
+        }
+        HallStyle::Castle => t("Stone walls, banners, torches, stained glass and suits of armour"),
+        HallStyle::Cabin => t("Stern windows on a moonlit sea, charts, lanterns and sea chests"),
+        HallStyle::Tomb => {
+            t("Sandstone, painted columns, walls of hieroglyphs and gold in firelight")
+        }
+        HallStyle::Aquarium => {
+            t("Glass walls on deep blue water, shoals of fish, coral and rippling light")
+        }
+        HallStyle::Ice => t("Walls of ice blocks, furs and the northern lights overhead"),
+        HallStyle::Station => {
+            t("Hull panels, strips of light and a great window on a planet and the stars")
+        }
+        HallStyle::Library => {
+            t("Two storeys of books, rolling ladders, a globe and green reading lamps")
+        }
+        HallStyle::Jazz => t("A stage with a piano and a double bass, red curtains and spotlights"),
+        HallStyle::Diner => {
+            t("Chrome, a chequered floor, red booths, neon and the highway at night")
+        }
+        HallStyle::Treehouse => {
+            t("Planks round a great trunk, rope bridges, lanterns and the forest canopy")
+        }
+        HallStyle::Metro => {
+            t("Glazed tiles, a vaulted platform, a train at rest and the dark tunnel")
+        }
+        HallStyle::Garage => {
+            t("A classic racing car, tool chests, tyres and a workbench under strip lights")
+        }
+        HallStyle::Longhouse => {
+            t("Carved dragon posts, round shields, furs and firelight by the fjord")
+        }
+        HallStyle::Mine => {
+            t("Timber props, rails and an ore cart, veins of gold and glowing crystals")
+        }
+        HallStyle::Riad => {
+            t("Tiled walls, horseshoe arches, a fountain and pierced brass lanterns")
+        }
+        HallStyle::Lighthouse => {
+            t("The great lens, brass, a spiral stair and a stormy sea all round")
+        }
+        HallStyle::Casino => t("A roulette wheel, card tables, chandeliers, red carpet and gold"),
+        HallStyle::Museum => t("A great dinosaur skeleton, glass cases, marble and moonlight"),
+        HallStyle::Temple => t("Mossy stone, great carved faces, roots, vines and a waterfall"),
+        HallStyle::Observatory => {
+            t("A dome open on the Milky Way, a great brass telescope and an orrery")
+        }
+        HallStyle::Theatre => {
+            t("The stage of an opera house: velvet curtains, gilded boxes and footlights")
+        }
+        HallStyle::Forge => t("Black basalt, rivers of lava, a great anvil and glowing steel"),
+        HallStyle::Wizard => {
+            t("Potions, a great book, a crystal ball, floating candles and a starry window")
+        }
+        HallStyle::Cove => {
+            t("A sea cave with a ship at anchor, treasure, torches and the sunset beyond")
+        }
+        HallStyle::Alley => t("Wet paving, neon signs, paper lanterns and towers in the rain"),
+        HallStyle::Olympus => {
+            t("White marble columns, gold and statues above a sea of clouds at sunrise")
+        }
     }
 }
 
@@ -1508,7 +1584,12 @@ mod tests {
                 assert_eq!(s.clamp(view), view, "{}: {label}", item.code);
             }
             if matches!(s.kind, Kind::Table | Kind::Cloth) {
-                assert_eq!(s.settings.len(), 10, "{}: the studio and the nine halls", item.code);
+                assert_eq!(
+                    s.settings.len(),
+                    1 + HallStyle::ALL.len(),
+                    "{}: the studio and every hall",
+                    item.code
+                );
             }
         }
         assert!(Showroom::open("frame_gold", &snook_legend_core::Table::default()).is_none());

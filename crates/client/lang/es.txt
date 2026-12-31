@@ -2849,5 +2849,147 @@ Copy link	Copiar enlace
 Send feedback	Enviar comentarios
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Un fallo, una idea, algo que cambiarías: escribe a {address}, que llega a quien hace el juego.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Ven a jugar al billar 3D conmigo en Snook Legend: física real, en línea, en móviles y ordenadores. {url}
+Bamboo	Bambú
+Herringbone	Espiga
+Argyle	Rombos argyle
+Honeycomb	Panal
+Ivy	Hiedra
+Jungle	Selva
+Blossom	Flor de cerezo
+8-bit	8 bits
+Braided leather	Cuero trenzado
+Leopard	Leopardo
+Swell	Oleaje
+Summit	Cumbre
+Burl walnut	Raíz de nogal
+Temple gate	Puerta del templo
+Rum barrels	Barriles de ron
+Old forest	Bosque antiguo
+Gothic oak	Roble gótico
+Monolith	Monolito
+Pharaoh's pylons	Pilonos del faraón
+Laser grid	Rejilla láser
+Starship	Nave estelar
+Imperial jade	Jade imperial
+Solid gold	Oro macizo
+Wine cellar	Bodega
+Old West saloon	Saloon del Viejo Oeste
+Glasshouse	Invernadero
+Moon pavilion	Pabellón de la luna
+Castle keep	Castillo
+Captain's cabin	Camarote del capitán
+Pharaoh's tomb	Tumba del faraón
+Aquarium	Acuario
+Space station	Estación espacial
+Black lacquer and vermilion on trestles like a temple gate	Laca negra y bermellón sobre caballetes, como la puerta de un templo
+Sandstone, lapis and gold on two leaning pylons	Arenisca, lapislázuli y oro sobre dos pilonos inclinados
+Live-edge oak on four tree trunks, bronze and leather nets	Roble de borde natural sobre cuatro troncos, bronce y redes de cuero
+White hull panels on a floating pedestal ringed with light	Paneles blancos de casco sobre un pedestal flotante con un anillo de luz
+Dark oak carved in pointed arches, on clustered columns	Roble oscuro tallado en arcos apuntados, sobre columnas agrupadas
+Carved jade and gold on cabriole legs with golden feet	Jade tallado y oro sobre patas cabriolé con pies dorados
+Weathered ship's planks on four rum barrels hooped in iron	Tablones de barco gastados sobre cuatro barriles de ron con aros de hierro
+A laser grid on four blades of light, magenta and cyan	Una rejilla láser sobre cuatro hojas de luz, magenta y cian
+Brushed gold from rail to foot, with onyx sights	Oro cepillado de la banda a las patas, con marcas de ónix
+Raw concrete on a single block, a line of warm light beneath	Hormigón visto sobre un solo bloque, con una línea de luz cálida debajo
+Brick vaults, oak barrels, racks of bottles and candlelight	Bóvedas de ladrillo, barricas de roble, botelleros y luz de velas
+Plank walls, swing doors, a piano and the desert at dusk	Paredes de tablas, puertas batientes, un piano y el desierto al atardecer
+An iron and glass vault full of palms and ferns in daylight	Una bóveda de hierro y cristal llena de palmeras y helechos a la luz del día
+Paper screens, tatami, lanterns and a garden under the full moon	Paneles de papel, tatami, farolillos y un jardín bajo la luna llena
+Stone walls, banners, torches, stained glass and suits of armour	Muros de piedra, estandartes, antorchas, vidrieras y armaduras
+Stern windows on a moonlit sea, charts, lanterns and sea chests	Ventanas de popa sobre el mar a la luz de la luna, cartas, faroles y cofres
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	Arenisca, columnas pintadas, paredes de jeroglíficos y oro a la luz del fuego
+Glass walls on deep blue water, shoals of fish, coral and rippling light	Paredes de cristal sobre el agua azul profundo, bancos de peces, coral y luz ondulante
+Walls of ice blocks, furs and the northern lights overhead	Muros de bloques de hielo, pieles y la aurora boreal en el cielo
+Hull panels, strips of light and a great window on a planet and the stars	Paneles de casco, tiras de luz y un gran ventanal sobre un planeta y las estrellas
+Pinstripe	Raya diplomática
+Woodland camo	Camuflaje de bosque
+Picnic	Pícnic
+Sandstone	Arenisca
+Houndstooth	Pata de gallo
+Tartan	Tartán
+Winter knit	Punto de invierno
+Lucky dice	Dados de la suerte
+Autumn leaves	Hojas de otoño
+Zebra	Cebra
+Tumbling blocks	Cubos de marquetería
+Tribal bands	Bandas tribales
+Card shark	Tahúr
+Blue lagoon	Laguna azul
+Snow camo	Camuflaje de nieve
+Greek key	Greca griega
+Bengal	Bengala
+Soundwave	Onda sonora
+Celtic knot	Nudo celta
+Tortoiseshell	Carey
+Carbon twill	Sarga de carbono
+Viper	Víbora
+Navigator	Navegante
+Art deco	Art déco
+Titanium	Titanio
+Ice comet	Cometa de hielo
+Moon phases	Fases de la luna
+Moorish star	Estrella morisca
+Bass drop	Golpe de bajo
+Hypercube	Hipercubo
+Coral snake	Serpiente de coral
+Kintsugi	Kintsugi
+Fire opal	Ópalo de fuego
+Malachite	Malaquita
+Lapis lazuli	Lapislázuli
+Royal tartan	Tartán real
+King cobra	Cobra real
+Abyss	Abismo
+High roller	Gran apostador
+Agate	Ágata
+Golden age	Edad dorada
+Stardust	Polvo de estrellas
+Labyrinth	Laberinto
+Blood moon	Luna de sangre
+Astrolabe	Astrolabio
+Oil slick	Mancha de aceite
+Golden tiger	Tigre dorado
+Druid	Druida
+Sultan	Sultán
+Black opal	Ópalo negro
+Grand library	Gran biblioteca
+Jazz club	Club de jazz
+Fifties diner	Diner de los cincuenta
+Treehouse	Casa del árbol
+Metro station	Estación de metro
+Motor garage	Taller mecánico
+Viking longhouse	Casa larga vikinga
+Crystal mine	Mina de cristal
+Moroccan riad	Riad marroquí
+Lighthouse	Faro
+Grand casino	Gran casino
+Natural history museum	Museo de historia natural
+Jungle temple	Templo de la selva
+Observatory	Observatorio
+Opera house	Teatro de la ópera
+Volcano forge	Fragua del volcán
+Wizard's tower	Torre del mago
+Smugglers' cove	Cala de los contrabandistas
+Neon alley	Callejón de neón
+Olympus	Olimpo
+Two storeys of books, rolling ladders, a globe and green reading lamps	Dos pisos de libros, escaleras correderas, un globo terráqueo y lámparas de lectura verdes
+A stage with a piano and a double bass, red curtains and spotlights	Escenario con piano y contrabajo, cortinas rojas y focos
+Chrome, a chequered floor, red booths, neon and the highway at night	Cromo, suelo ajedrezado, reservados rojos, neón y la carretera de noche
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	Tablones en torno a un gran tronco, puentes de cuerda, faroles y el dosel del bosque
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	Azulejos vidriados, andén abovedado, un tren detenido y el túnel oscuro
+A classic racing car, tool chests, tyres and a workbench under strip lights	Coche de carreras clásico, carros de herramientas, neumáticos y banco de trabajo bajo fluorescentes
+Carved dragon posts, round shields, furs and firelight by the fjord	Postes tallados con dragones, escudos redondos, pieles y luz de hoguera junto al fiordo
+Timber props, rails and an ore cart, veins of gold and glowing crystals	Puntales de madera, raíles y una vagoneta, vetas de oro y cristales luminosos
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	Paredes de azulejos, arcos de herradura, una fuente y faroles de latón calado
+The great lens, brass, a spiral stair and a stormy sea all round	La gran lente, latón, escalera de caracol y un mar tempestuoso alrededor
+A roulette wheel, card tables, chandeliers, red carpet and gold	Ruleta, mesas de cartas, lámparas de araña, alfombra roja y oro
+A great dinosaur skeleton, glass cases, marble and moonlight	Gran esqueleto de dinosaurio, vitrinas, mármol y luz de luna
+Mossy stone, great carved faces, roots, vines and a waterfall	Piedra musgosa, grandes rostros tallados, raíces, lianas y una cascada
+A dome open on the Milky Way, a great brass telescope and an orrery	Cúpula abierta a la Vía Láctea, gran telescopio de latón y un planetario mecánico
+The stage of an opera house: velvet curtains, gilded boxes and footlights	El escenario de un teatro de ópera: telones de terciopelo, palcos dorados y candilejas
+Black basalt, rivers of lava, a great anvil and glowing steel	Basalto negro, ríos de lava, un gran yunque y acero al rojo
+Potions, a great book, a crystal ball, floating candles and a starry window	Pociones, un gran libro, bola de cristal, velas flotantes y una ventana estrellada
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Cueva marina con un barco anclado, tesoros, antorchas y el atardecer al fondo
+Wet paving, neon signs, paper lanterns and towers in the rain	Adoquines mojados, letreros de neón, farolillos de papel y torres bajo la lluvia
+White marble columns, gold and statues above a sea of clouds at sunrise	Columnas de mármol blanco, oro y estatuas sobre un mar de nubes al amanecer
 Show password	Mostrar contraseña
 Hide password	Ocultar contraseña

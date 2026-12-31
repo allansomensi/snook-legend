@@ -2849,5 +2849,147 @@ Copy link	लिंक कॉपी करें
 Send feedback	सुझाव भेजें
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	कोई बग, कोई आइडिया, कुछ जो आप बदलना चाहें: {address} पर लिखें, जो सीधे गेम बनाने वाले तक पहुँचता है।
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legend में मेरे साथ 3D पूल खेलो: असली भौतिकी, ऑनलाइन, फ़ोन और कंप्यूटर पर। {url}
+Bamboo	बाँस
+Herringbone	हेरिंगबोन
+Argyle	आर्गाइल
+Honeycomb	मधुकोश
+Ivy	आइवी बेल
+Jungle	जंगल
+Blossom	चेरी का फूल
+8-bit	8-बिट
+Braided leather	गुँथा चमड़ा
+Leopard	तेंदुआ
+Swell	लहर
+Summit	शिखर
+Burl walnut	अखरोट की गाँठ
+Temple gate	मंदिर का द्वार
+Rum barrels	रम के पीपे
+Old forest	पुराना वन
+Gothic oak	गॉथिक ओक
+Monolith	एकाश्म
+Pharaoh's pylons	फ़राओ के तोरण
+Laser grid	लेज़र ग्रिड
+Starship	तारायान
+Imperial jade	शाही जेड
+Solid gold	ठोस सोना
+Wine cellar	शराब का तहख़ाना
+Old West saloon	वाइल्ड वेस्ट सैलून
+Glasshouse	काँच घर
+Moon pavilion	चंद्र मंडप
+Castle keep	क़िला
+Captain's cabin	कप्तान का केबिन
+Pharaoh's tomb	फ़राओ का मक़बरा
+Aquarium	एक्वेरियम
+Space station	अंतरिक्ष स्टेशन
+Black lacquer and vermilion on trestles like a temple gate	मंदिर के द्वार जैसे पायों पर काला लाख और सिंदूरी रंग
+Sandstone, lapis and gold on two leaning pylons	दो झुके तोरणों पर बलुआ पत्थर, लाजवर्द और सोना
+Live-edge oak on four tree trunks, bronze and leather nets	चार तनों पर प्राकृतिक किनारे वाला ओक, काँसा और चमड़े के जाल
+White hull panels on a floating pedestal ringed with light	रोशनी के छल्ले वाले तैरते आधार पर सफ़ेद यान के पैनल
+Dark oak carved in pointed arches, on clustered columns	गुच्छेदार खंभों पर नुकीली मेहराबों में तराशा गहरा ओक
+Carved jade and gold on cabriole legs with golden feet	सुनहरे पंजों वाले घुमावदार पायों पर तराशा जेड और सोना
+Weathered ship's planks on four rum barrels hooped in iron	लोहे के छल्लों वाले रम के चार पीपों पर जहाज़ के घिसे तख़्ते
+A laser grid on four blades of light, magenta and cyan	रोशनी के चार फलकों पर लेज़र ग्रिड, मैजेंटा और सियान
+Brushed gold from rail to foot, with onyx sights	रेल से पायों तक ब्रश किया सोना, ओनिक्स के निशानों के साथ
+Raw concrete on a single block, a line of warm light beneath	एक ही खंड पर कच्चा कंक्रीट, नीचे गर्म रोशनी की एक रेखा
+Brick vaults, oak barrels, racks of bottles and candlelight	ईंट की मेहराबें, ओक के पीपे, बोतलों के रैक और मोमबत्ती की रोशनी
+Plank walls, swing doors, a piano and the desert at dusk	तख़्तों की दीवारें, झूलते दरवाज़े, एक पियानो और साँझ का रेगिस्तान
+An iron and glass vault full of palms and ferns in daylight	दिन की रोशनी में ताड़ और फ़र्न से भरा लोहे और काँच का गुंबद
+Paper screens, tatami, lanterns and a garden under the full moon	काग़ज़ के पर्दे, तातामी, लालटेनें और पूर्णिमा के नीचे बग़ीचा
+Stone walls, banners, torches, stained glass and suits of armour	पत्थर की दीवारें, झंडे, मशालें, रंगीन काँच और कवच
+Stern windows on a moonlit sea, charts, lanterns and sea chests	चाँदनी में समुद्र की ओर खुलती खिड़कियाँ, नक़्शे, लालटेनें और संदूक़
+Sandstone, painted columns, walls of hieroglyphs and gold in firelight	बलुआ पत्थर, रंगे खंभे, चित्रलिपि की दीवारें और आग की रोशनी में सोना
+Glass walls on deep blue water, shoals of fish, coral and rippling light	गहरे नीले पानी की ओर काँच की दीवारें, मछलियों के झुंड, मूँगा और लहराती रोशनी
+Walls of ice blocks, furs and the northern lights overhead	बर्फ़ की सिल्लियों की दीवारें, फ़र और आसमान में उत्तरी रोशनी
+Hull panels, strips of light and a great window on a planet and the stars	यान के पैनल, रोशनी की पट्टियाँ और एक ग्रह और तारों की ओर बड़ी खिड़की
+Pinstripe	पिनस्ट्राइप
+Woodland camo	जंगल कैमो
+Picnic	पिकनिक
+Sandstone	बलुआ पत्थर
+Houndstooth	हाउंडस्टूथ
+Tartan	टार्टन
+Winter knit	सर्दियों की बुनाई
+Lucky dice	भाग्यशाली पासे
+Autumn leaves	पतझड़ के पत्ते
+Zebra	ज़ेबरा
+Tumbling blocks	लुढ़कते घन
+Tribal bands	कबीलाई पट्टियाँ
+Card shark	ताश का उस्ताद
+Blue lagoon	नीला लैगून
+Snow camo	बर्फ़ीला कैमो
+Greek key	ग्रीक की
+Bengal	बंगाल
+Soundwave	ध्वनि तरंग
+Celtic knot	केल्टिक गाँठ
+Tortoiseshell	कछुआ खोल
+Carbon twill	कार्बन ट्विल
+Viper	वाइपर
+Navigator	नाविक
+Art deco	आर्ट डेको
+Titanium	टाइटेनियम
+Ice comet	बर्फ़ीला धूमकेतु
+Moon phases	चंद्र कलाएँ
+Moorish star	मूरिश सितारा
+Bass drop	बेस ड्रॉप
+Hypercube	हाइपरक्यूब
+Coral snake	मूंगा साँप
+Kintsugi	किंत्सुगी
+Fire opal	अग्नि ओपल
+Malachite	मैलाकाइट
+Lapis lazuli	लाजवर्द
+Royal tartan	शाही टार्टन
+King cobra	किंग कोबरा
+Abyss	अथाह गहराई
+High roller	बड़ा दाँवबाज़
+Agate	अकीक
+Golden age	स्वर्ण युग
+Stardust	तारों की धूल
+Labyrinth	भूलभुलैया
+Blood moon	रक्त चंद्र
+Astrolabe	एस्ट्रोलेब
+Oil slick	तेल की चमक
+Golden tiger	सुनहरा बाघ
+Druid	ड्रुइड
+Sultan	सुल्तान
+Black opal	काला ओपल
+Grand library	भव्य पुस्तकालय
+Jazz club	जैज़ क्लब
+Fifties diner	पचास के दशक का डाइनर
+Treehouse	ट्रीहाउस
+Metro station	मेट्रो स्टेशन
+Motor garage	मोटर गैराज
+Viking longhouse	वाइकिंग लॉन्गहाउस
+Crystal mine	क्रिस्टल की खदान
+Moroccan riad	मोरक्कन रियाद
+Lighthouse	लाइटहाउस
+Grand casino	भव्य कसीनो
+Natural history museum	प्राकृतिक इतिहास संग्रहालय
+Jungle temple	जंगल का मंदिर
+Observatory	वेधशाला
+Opera house	ओपेरा हाउस
+Volcano forge	ज्वालामुखी की भट्ठी
+Wizard's tower	जादूगर की मीनार
+Smugglers' cove	तस्करों की खाड़ी
+Neon alley	नियॉन गली
+Olympus	ओलिंपस
+Two storeys of books, rolling ladders, a globe and green reading lamps	किताबों की दो मंज़िलें, सरकती सीढ़ियाँ, एक ग्लोब और हरे रीडिंग लैंप
+A stage with a piano and a double bass, red curtains and spotlights	पियानो और डबल बास वाला मंच, लाल परदे और स्पॉटलाइट
+Chrome, a chequered floor, red booths, neon and the highway at night	क्रोम, शतरंजी फ़र्श, लाल बूथ, नियॉन और रात का हाइवे
+Planks round a great trunk, rope bridges, lanterns and the forest canopy	विशाल तने के चारों ओर तख़्ते, रस्सी के पुल, लालटेनें और जंगल की छतरी
+Glazed tiles, a vaulted platform, a train at rest and the dark tunnel	चमकदार टाइलें, मेहराबदार प्लेटफ़ॉर्म, खड़ी ट्रेन और अँधेरी सुरंग
+A classic racing car, tool chests, tyres and a workbench under strip lights	क्लासिक रेसिंग कार, औज़ारों की पेटियाँ, टायर और ट्यूबलाइट के नीचे वर्कबेंच
+Carved dragon posts, round shields, furs and firelight by the fjord	ड्रैगन की नक्काशी वाले खंभे, गोल ढालें, फ़र और फ़्योर्ड किनारे आग की रोशनी
+Timber props, rails and an ore cart, veins of gold and glowing crystals	लकड़ी की टेकें, पटरियाँ और अयस्क की गाड़ी, सोने की शिराएँ और दमकते क्रिस्टल
+Tiled walls, horseshoe arches, a fountain and pierced brass lanterns	टाइलों वाली दीवारें, नालनुमा मेहराबें, एक फ़व्वारा और जालीदार पीतल की लालटेनें
+The great lens, brass, a spiral stair and a stormy sea all round	विशाल लेंस, पीतल, घुमावदार सीढ़ी और चारों ओर तूफ़ानी समुद्र
+A roulette wheel, card tables, chandeliers, red carpet and gold	रूलेट व्हील, ताश की मेज़ें, झूमर, लाल क़ालीन और सोना
+A great dinosaur skeleton, glass cases, marble and moonlight	डायनासोर का विशाल कंकाल, काँच के शोकेस, संगमरमर और चाँदनी
+Mossy stone, great carved faces, roots, vines and a waterfall	काई लगा पत्थर, तराशे हुए विशाल चेहरे, जड़ें, बेलें और एक झरना
+A dome open on the Milky Way, a great brass telescope and an orrery	आकाशगंगा की ओर खुला गुंबद, पीतल की बड़ी दूरबीन और सौरमंडल का मॉडल
+The stage of an opera house: velvet curtains, gilded boxes and footlights	ओपेरा हाउस का मंच: मखमली परदे, सुनहरे बॉक्स और फ़ुटलाइट
+Black basalt, rivers of lava, a great anvil and glowing steel	काला बेसाल्ट, लावा की नदियाँ, विशाल निहाई और दहकता इस्पात
+Potions, a great book, a crystal ball, floating candles and a starry window	जादुई घोल, एक बड़ी किताब, क्रिस्टल बॉल, हवा में तैरती मोमबत्तियाँ और तारों भरी खिड़की
+A sea cave with a ship at anchor, treasure, torches and the sunset beyond	लंगर डाले जहाज़ वाली समुद्री गुफा, ख़ज़ाना, मशालें और उस पार सूर्यास्त
+Wet paving, neon signs, paper lanterns and towers in the rain	भीगा फ़र्श, नियॉन साइन, काग़ज़ की लालटेनें और बारिश में ऊँची इमारतें
+White marble columns, gold and statues above a sea of clouds at sunrise	सफ़ेद संगमरमर के स्तंभ, सोना और सूर्योदय के समय बादलों के समुद्र के ऊपर मूर्तियाँ
 Show password	पासवर्ड दिखाएँ
 Hide password	पासवर्ड छिपाएँ

@@ -313,15 +313,29 @@ async fn start_match(
 async fn play(
     a: &mut Client,
     b: &mut Client,
+    game: EightBallGame,
+    sa: usize,
+    n: usize,
+) -> EightBallGame {
+    play_at(a, b, game, sa, n, 1.0).await
+}
+
+/// [`play`] with the strokes at `pace` times their speed: gentle ones (0.1)
+/// pot nothing, whatever the rack, so the game can't end within them.
+async fn play_at(
+    a: &mut Client,
+    b: &mut Client,
     mut game: EightBallGame,
     sa: usize,
     n: usize,
+    pace: f64,
 ) -> EightBallGame {
     for k in 0..n {
         if game.game_over().is_some() {
             break;
         }
-        let d = ai::decide(&game, Difficulty::Hard, k as u64);
+        let mut d = ai::decide(&game, Difficulty::Hard, k as u64);
+        d.shot.speed *= pace;
         let msg = ClientMsg::Shoot {
             turn: game.shots_taken(),
             shot: d.shot,
@@ -449,7 +463,8 @@ async fn reports_carry_the_game_and_the_staff_can_watch_it() {
 
     // During a game: the game in progress goes with it.
     let (game, sa) = start_match(&mut ana, &mut bia, "bia", "ana").await;
-    let game = play(&mut ana, &mut bia, game, sa, 3).await;
+    let game = play_at(&mut ana, &mut bia, game, sa, 3, 0.1).await;
+    assert!(game.game_over().is_none());
     bia.send(ClientMsg::Report {
         username: "ana".into(),
         reason: ReportReason::Cheating,

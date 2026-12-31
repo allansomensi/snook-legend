@@ -212,6 +212,10 @@ const RECONNECT_CLOCK: Duration = Duration::from_secs(15);
 /// their dropped connections together: dropping again and again must not
 /// hold a game.
 const RECONNECT_EXTRAS: u32 = 2;
+/// Two connections dropped this close to each other left together (the same
+/// outage, both apps closed): neither wins by the other's leaving, unless
+/// they come back. Further apart, whoever left first loses as always.
+const LEFT_TOGETHER: Duration = Duration::from_secs(2);
 /// The games of 0.12 and later open a match with its introduction (the two
 /// players face each other, a few seconds): the first shot clock waits for it.
 const MATCH_INTRO: Duration = Duration::from_secs(3);
@@ -3677,7 +3681,13 @@ impl Lounge {
                 dropped.push(room.id);
                 continue;
             }
-            if let Some(seat) = (0..2).find(|s| gone(*s)) {
+            // (Both dropped at almost the same moment, and only one is past
+            // the grace so far: the other's runs out within a moment too.)
+            let together = match room.disconnected {
+                [Some(a), Some(b)] => a.max(b) - a.min(b) <= LEFT_TOGETHER,
+                _ => false,
+            };
+            if let Some(seat) = (0..2).find(|s| gone(*s) && !together) {
                 room.game.abandon(seat);
                 room.replay.strokes.push(Stroke::Abandon { seat });
                 finished.push((room.id, seat));

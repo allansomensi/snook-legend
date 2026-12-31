@@ -6,6 +6,9 @@
 - **A game can't be held by dropping the connection again and again**: the
   shot clock waits 60 seconds in all for a player who drops at their turn,
   every absence of the match together (doubles too); then it runs.
+- **Two players who drop at almost the same moment** and don't come back
+  leave a game without a result (in a tournament, a match nobody came to):
+  sometimes the one dropped a blink later won it.
 - **Deleting an account** also takes away its inbox, the names and countries
   it had, its line in the credits and its messages in the lounge's chat, for
   accounts deleted before too. It waits for an auction the account leads.

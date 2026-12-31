@@ -91,8 +91,9 @@ shooter                     server                         opponent
 ## Matches
 
 - The shot clock runs on the server (it waits while the shooter's
-  connection is down: the reconnection grace is their limit, and back at
-  their turn they have at least 15 s; the opponent gets
+  connection is down: the reconnection grace is their limit, for one
+  absence and for all those of the match together, and back at their turn
+  they have at least 15 s, twice a match at most; the opponent gets
   `opponent_connection { connected: true, clock_left }`; the first shot's
   clock also waits the 3 s of the match's introduction); when it runs out the server plays a full-power shot where the
   player was aiming (under the official rules it is a foul instead:
@@ -155,7 +156,23 @@ shooter                     server                         opponent
   `crates/server/src/msstore.rs`.
 - `queue_join { rated, rules }` / `queue_leave`: "Play now", which pairs
   only players of the same rules; the server sends `queue { searching,
-  waited_secs, range }` and then `match_started`.
+  waited_secs, range }` and then `match_started`. With `vs_computer: true`
+  the player is in a game against the AI meanwhile: an opponent found is not
+  a match yet but an invitation (to both, when both are playing the AI), and
+  the search goes on until it is accepted. An invitation not answered in 40
+  seconds isn't repeated between the two for two minutes, nor a declined one
+  for five (`QUEUE_ASK_FOR` and the constants beside it in `lounge.rs`).
+- `computer_game { opponent, replay }`: a game against the computer, played
+  to the end, with its seed and strokes. The server plays it again (the same
+  physics, the same AI: `check_game` in `crates/proto/src/ladder.rs`) and
+  only then gives experience, coins and the missions' progress. A game counts
+  once (`computer_games`, by player and seed) and only the day's first ten
+  do; nothing touches the rating or the statistics. A result the server
+  doesn't find itself brings nothing.
+- Missions (`crates/proto/src/missions.rs`): three a day and the week's.
+  They count rated games and checked games against the computer, the daily
+  challenge and finished drills; the third of the day brings `coins_earned
+  { reason: "missions" }`, ten coins more.
 - `react { code }` sends a reaction to the table (`reaction { seat, code }`
   to both players). Codes and what unlocks each are in
   `crates/proto/src/reactions.rs`; the server drops locked ones and allows a
@@ -182,8 +199,9 @@ Rated games use Elo (`snook_legend_core::rating`). See `docs/DEPLOY.md` for limi
   JSON, at most 8 KB) → `settings_saved { updated_at }`; after signing in
   the server sends `settings { data, updated_at }` (empty, at 0, when none).
   The game keeps the newest (see `crates/client/src/sync.rs`).
-- Private messages: `dm_send { to, text }` → `dm { message }` to both
-  (stored for a player who is offline); `dm_history { with, before }` →
+- Private messages: `dm_send { to, text, reply_to }` → `dm { message }` to both
+  (stored for a player who is offline; `reply_to`: the message of the
+  conversation it answers, if any, quoted in the message's `reply`); `dm_history { with, before }` →
   `dm_history { with, messages, more }` (50 a page); `dm_read { with }`;
   `dm_threads` → `dm_threads { threads }` (also after signing in when there
   are some). The game shows them in the inbox (Messages) and over the

@@ -737,6 +737,94 @@ async fn play_now_pairs_players_of_the_same_mode() {
     carol.expect("left", |m| matches!(m, ServerMsg::Queue { searching: false, .. })).await;
 }
 
+/// Searching while playing the computer: the opponent found is an
+/// invitation (accept or decline), and the game being played isn't taken
+/// away.
+#[tokio::test]
+async fn play_now_asks_who_is_playing_the_computer() {
+    let url = start(Settings::default()).await;
+    let (mut alice, _) = Client::register(&url, "alice").await;
+    let (mut bob, _) = Client::register(&url, "bob").await;
+    let busy = ClientMsg::SetActivity {
+        vs_computer: true,
+        away: false,
+        focus: false,
+        pastime: Default::default(),
+    };
+    let join = ClientMsg::QueueJoin { rated: true, rules: Rules::Brazilian };
+    let searching = |m: &ServerMsg| matches!(m, ServerMsg::Queue { searching: true, .. });
+    let from = |name: &'static str| {
+        move |m: &ServerMsg| match m {
+            ServerMsg::Invited { from, rated, .. } => from == name && *rated,
+            ServerMsg::MatchStarted { .. } => panic!("started without asking"),
+            _ => false,
+        }
+    };
+    bob.send(join.clone()).await;
+    bob.expect("searching", searching).await;
+    bob.send(busy.clone()).await;
+    // (Another connection's messages may overtake it: heard first.)
+    alice
+        .expect("bob playing the computer", |m| {
+            matches!(m, ServerMsg::PlayerUpdated { player } if player.username == "bob" && player.vs_computer)
+        })
+        .await;
+    // Alice comes: Bob is asked, and says no; both go on searching.
+    alice.send(join.clone()).await;
+    bob.expect("the invitation", from("alice")).await;
+    bob.send(ClientMsg::AnswerInvite { from: "alice".into(), accept: false }).await;
+    alice
+        .expect("still searching, told nothing", |m| match m {
+            ServerMsg::InviteDeclined { .. } | ServerMsg::MatchStarted { .. } => {
+                panic!("unexpected {m:?}")
+            }
+            m => searching(m),
+        })
+        .await;
+    // Carol comes: Bob is asked again (another player), says yes and plays.
+    let (mut carol, _) = Client::register(&url, "carol").await;
+    alice.send(ClientMsg::QueueLeave).await;
+    alice.expect("left", |m| matches!(m, ServerMsg::Queue { searching: false, .. })).await;
+    // She is playing the computer too: both are asked, and both must agree.
+    carol.send(busy).await;
+    carol.send(join).await;
+    bob.expect("the invitation", from("carol")).await;
+    carol.expect("the invitation", from("bob")).await;
+    bob.send(ClientMsg::AnswerInvite { from: "carol".into(), accept: true }).await;
+    carol.send(ClientMsg::AnswerInvite { from: "bob".into(), accept: true }).await;
+    for c in [&mut bob, &mut carol] {
+        c.expect("the game", |m| matches!(m, ServerMsg::MatchStarted { rated: true, .. })).await;
+    }
+}
+
+/// Leaving the search withdraws the invitation it had sent.
+#[tokio::test]
+async fn leaving_the_search_withdraws_its_invitation() {
+    let url = start(Settings::default()).await;
+    let (mut alice, _) = Client::register(&url, "alice").await;
+    let (mut bob, _) = Client::register(&url, "bob").await;
+    let join = ClientMsg::QueueJoin { rated: false, rules: Rules::Brazilian };
+    bob.send(ClientMsg::SetActivity {
+        vs_computer: true,
+        away: false,
+        focus: false,
+        pastime: Default::default(),
+    })
+    .await;
+    bob.send(join.clone()).await;
+    bob.expect("searching", |m| matches!(m, ServerMsg::Queue { searching: true, .. })).await;
+    alice.send(join).await;
+    bob.expect("asked", |m| matches!(m, ServerMsg::Invited { .. })).await;
+    alice.send(ClientMsg::QueueLeave).await;
+    bob.expect(
+        "withdrawn",
+        |m| matches!(m, ServerMsg::InviteCancelled { from } if from == "alice"),
+    )
+    .await;
+    bob.send(ClientMsg::AnswerInvite { from: "alice".into(), accept: true }).await;
+    bob.expect("too late", |m| matches!(m, ServerMsg::InviteFailed { .. })).await;
+}
+
 #[tokio::test]
 async fn login_errors_and_validation() {
     let url = start(Settings::default()).await;
@@ -882,6 +970,45 @@ async fn disconnect_reconnect_and_abandon() {
     assert!(message.starts_with("You left a game in progress"), "{message}");
     alice.send(ClientMsg::Invite { to: "bob".into(), rated: false, rules: Rules::Brazilian }).await;
     alice.expect("no invitations", |m| matches!(m, ServerMsg::InviteFailed { .. })).await;
+}
+
+/// A player who drops and comes back again and again at their turn doesn't
+/// hold the game: the shot clock waits for the reconnection grace in all,
+/// not for each time.
+#[tokio::test]
+async fn dropping_again_and_again_does_not_stop_the_clock() {
+    let settings = Settings {
+        reconnect_grace: Duration::from_secs(3),
+        shot_clock: Duration::from_secs(2),
+        ..Settings::default()
+    };
+    let url = start(settings).await;
+    let (mut a, ta) = Client::register(&url, "alice").await;
+    let (mut b, tb) = Client::register(&url, "bob").await;
+    let (game, sa, _) = start_match(&mut a, &mut b, "bob", "alice", true).await;
+    let (mut away, token, mut other) =
+        if game.current_player() == sa { (a, ta, b) } else { (b, tb, a) };
+    let start = std::time::Instant::now();
+    // The introduction, the clock, the grace and the moments to shoot are
+    // some twelve seconds, with room here for a busy machine (and before
+    // the server refuses so many connections from one address); it went on
+    // for ever.
+    while start.elapsed() < Duration::from_secs(20) {
+        drop(away);
+        let until = tokio::time::Instant::now() + Duration::from_millis(1800);
+        while let Ok(msg) = tokio::time::timeout_at(until, other.ws.next()).await {
+            let Message::Text(text) = msg.expect("connected").unwrap() else { continue };
+            if let ServerMsg::TimeFoul { .. } = parse_server(text.as_str()).unwrap() {
+                // A single absence still had its grace.
+                assert!(start.elapsed() > Duration::from_secs(5), "{:?}", start.elapsed());
+                return;
+            }
+        }
+        away = Client::connect(&url).await;
+        away.send(ClientMsg::Resume { token: token.clone() }).await;
+        away.expect("rejoined", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
+    }
+    panic!("the game stood still for {:?}", start.elapsed());
 }
 
 /// Leaving a rated game costs more than losing it, but, as any loss (and as
@@ -2301,7 +2428,7 @@ async fn knockouts_move_on_and_are_announced_when_they_change() {
 #[tokio::test]
 async fn a_tournament_game_both_players_left_is_settled() {
     let settings = Settings {
-        reconnect_grace: Duration::from_millis(500),
+        reconnect_grace: Duration::from_secs(3),
         tournament_no_show: Duration::from_millis(500),
         ..Settings::default()
     };
@@ -2319,6 +2446,9 @@ async fn a_tournament_game_both_players_left_is_settled() {
     ana.expect("final", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
     ben.expect("final", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
     drop(ana);
+    // (Several of the server's ticks apart: the first one's time runs out
+    // before the second one's, and that must not make a champion.)
+    tokio::time::sleep(Duration::from_millis(400)).await;
     drop(ben);
     let ServerMsg::TournamentUpdated { tournament } = cid
         .expect("finished", |m| {

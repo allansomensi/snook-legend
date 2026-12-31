@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} está na bola 8: cantou o buraco {pocket}
+Reply	Responder
+AI	IA
+All of today's missions	Todas as missões de hoje
+all of today's missions	todas as missões de hoje
+Continue your game	Continuar a tua partida
+Create a free account	Criar uma conta grátis
+Frames per second	Fotogramas por segundo
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Não altera o teu rating. Rende experiência e moedas, e recebes um convite assim que aparecer um adversário: esta partida fica guardada.
+Live now	Em direto agora
+Looking for an opponent… {t} · you'll be invited to play	À procura de adversário… {t} · serás convidado a jogar
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	As missões contam partidas com rating e contra o computador, jogadas até ao fim. As moedas chegam assim que uma estiver cumprida.
+No one free yet? Play while we look	Ainda ninguém livre? Joga enquanto procuramos
+Play again	Jogar de novo
+Play people online, climb the leagues and keep what you win	Joga com pessoas online, sobe nas ligas e guarda o que ganhares
+Play the AI	Jogar contra a IA
+Reminders	Lembretes
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Com o jogo fechado, no máximo um por dia: a tua sequência prestes a acabar, a taça da semana prestes a começar.
+Your first game	A tua primeira partida
+{name} starts at {t}. Come and play!	{name} começa às {t}. Vem jogar!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dias seguidos! Abre o jogo até às {t} para manteres a sequência.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 é mais fluido: a mesa perde alguma nitidez se o telemóvel não acompanhar. 30 poupa bateria.
+Play {n} games	Joga {n} partidas
+Win {n} games	Vence {n} partidas
+Play the daily challenge	Joga o desafio do dia
+Finish {n} drill sessions	Termina {n} sessões de treino
 On the 8-ball: {pocket} pocket	Na bola 8: buraco {pocket}
 Show ping	Mostrar ping
 Your connection's delay, in online games.	O atraso da tua ligação nas partidas online.
@@ -653,6 +678,7 @@ Username	Nome de utilizador
 Usernames have 3–16 letters, digits or underscores.	Os nomes de utilizador têm 3 a 16 letras, algarismos ou sublinhados.
 {keys} (jump & massé)	{keys} (salto e massé)
 You win!	Ganhaste!
+You lost	Perdeste
 Your name	O teu nome
 Your opponent went back to the lounge.	O teu adversário voltou ao salão.
 Your turn	A tua vez
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Os convidados não podem jogar por moedas.
 Only items sold for coins can be given.	Só se podem oferecer artigos vendidos por moedas.
 Password changed.	Palavra-passe alterada.
 Passwords need 8 or more characters, not only digits.	As palavras-passe precisam de 8 ou mais caracteres, não só algarismos.
+This password is too easy to guess. Choose another one.	Esta palavra-passe é demasiado fácil de adivinhar. Escolhe outra.
 Recovery e-mail removed.	E-mail de recuperação removido.
 Recovery e-mail saved.	E-mail de recuperação guardado.
 Something went wrong. Please try again.	Algo correu mal. Tenta novamente.
@@ -1198,15 +1225,12 @@ ends in {t}	termina dentro de {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	missão cumprida
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	As missões contam partidas com rating jogadas até ao fim. As moedas chegam assim que uma estiver cumprida.
 Nothing on the board right now.	Nada no mural por agora.
 Open tournaments	Torneios abertos
 {n}/{size} players	{n}/{size} jogadores
 starts in {t}	começa dentro de {t}
 entry {n} coins	inscrição {n} moedas
 See	Ver
-Play {n} rated games	Joga {n} partidas com rating
-Win {n} rated games	Vence {n} partidas com rating
 Pot {n} balls	Mete {n} bolas
 Pot {n} balls with spin	Mete {n} bolas com efeito
 Pot 3 balls in a row in one visit	Mete 3 bolas seguidas numa só vez
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	O chat foi limpo por {name}.
 Click again to clear	Clica outra vez para limpar
 Clear the chat	Limpar o chat
 Players' chat (administrator)	Chat dos jogadores (administrador)
-Play the computer while you wait	Jogar contra o computador enquanto esperas
 Looking for an opponent… {t} · the game starts as soon as one is found	À procura de adversário… {t} · a partida começa assim que for encontrado
 Stop	Parar
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Inicia sessão para comprar moedas.
 Sign in to become VIP.	Inicia sessão para te tornares VIP.
 how play goes on after the break is undecided	ainda não está decidido como continua o jogo depois da abertura
 Finish your game, and leave your table, the queue or your tournament first.	Termina primeiro a tua partida e sai da tua mesa, da fila ou do teu torneio.
+You have the highest bid in an auction: wait for it to end first.	Tens a licitação mais alta de um leilão: espera primeiro que termine.
 That choice can't be made now.	Essa escolha não pode ser feita agora.
 That medal can't be.	Essa medalha não existe.
 {name}'s tournament	Torneio de {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Poç
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Gruta marinha com um navio fundeado, tesouros, tochas e o pôr do sol ao fundo
 Wet paving, neon signs, paper lanterns and towers in the rain	Calçada molhada, letreiros de néon, lanternas de papel e torres à chuva
 White marble columns, gold and statues above a sea of clouds at sunrise	Colunas de mármore branco, ouro e estátuas acima de um mar de nuvens ao nascer do sol
+Show password	Mostrar palavra-passe
+Hide password	Ocultar palavra-passe

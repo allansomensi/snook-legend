@@ -265,6 +265,11 @@ pub struct Online {
     pub invite_dialog: Option<InviteDialog>,
     /// Invitations waiting for an answer, oldest first.
     incoming: Vec<Invite>,
+    /// "Play now"s asked for (another computer opponent each).
+    searches: usize,
+    /// Who the game kept against the computer is against (picked up again
+    /// by "Play while we look").
+    pub kept_opponent: Option<crate::opponents::Opponent>,
     /// Where the invitation cards were last drawn: under them nothing else
     /// takes the pointer (see [`Online::invite_cards_cover`]).
     invite_area: Option<Rect>,
@@ -654,7 +659,7 @@ const FEE_HINT: &str = "The fees make the prize: 70% to the champion, 20% to the
 
 /// After this long without an opponent, "Play now" offers a game against
 /// the computer while it keeps looking.
-const PRACTICE_AFTER_SECS: u32 = 30;
+const PRACTICE_AFTER_SECS: u32 = 10;
 
 /// How the server starts a warning from the staff.
 const STAFF_WARNING: &str = "Warning from the staff: ";
@@ -838,6 +843,8 @@ impl Online {
             rules: Rules::default(),
             rules_sent: None,
             invite_dialog: None,
+            searches: 0,
+            kept_opponent: None,
             incoming: Vec::new(),
             invite_area: None,
             invite_sound: false,
@@ -1006,6 +1013,12 @@ impl Online {
         !self.token.is_empty()
     }
 
+    /// The tournaments the server says are open or running.
+    #[cfg(target_os = "android")]
+    pub fn tournaments(&self) -> &[TournamentInfo] {
+        &self.tournaments
+    }
+
     /// The account of the saved session (its name, as last signed in).
     pub fn account_name(&self) -> &str {
         if self.signed_in_as.is_empty() { &self.username } else { &self.signed_in_as }
@@ -1126,6 +1139,40 @@ impl Online {
     pub fn has_achievement(&self, code: &str) -> bool {
         self.me.as_ref().is_some_and(|me| me.username == self.achievements_of)
             && self.achievements.iter().any(|c| c == code)
+    }
+
+    /// The game on the lounge's TV, for the main menu to offer: someone
+    /// else's, being played now.
+    pub fn live_game(&self) -> Option<snook_legend_proto::FeaturedMatch> {
+        if !self.signed_in() || self.lan {
+            return None;
+        }
+        // (Development aid, screenshots: SNOOK_LEGEND_FEATURED makes one up
+        // from whoever is in the lounge.)
+        if self.featured.is_none()
+            && crate::dev::flag("SNOOK_LEGEND_FEATURED")
+            && let [.., a, b] = self.players.as_slice()
+        {
+            return Some(snook_legend_proto::FeaturedMatch {
+                match_id: 0,
+                players: [a.clone(), b.clone()],
+                rated: true,
+                rules: self.rules,
+                spectators: 4,
+            });
+        }
+        let me = self.me.as_ref()?;
+        self.featured.clone().filter(|f| f.players.iter().all(|p| p.username != me.username))
+    }
+
+    /// Watches the game on the lounge's TV.
+    pub fn watch(&mut self, match_id: u64) {
+        self.send(ClientMsg::WatchMatch { match_id });
+    }
+
+    /// The sign-in screen opens on "Create account".
+    pub fn open_register(&mut self) {
+        self.register = true;
     }
 
     /// The account signed in on the online server (not a guest, not on a LAN).
@@ -1355,7 +1402,11 @@ impl Online {
             .is_some_and(|m| m.is_against_computer() || (m.practice && !m.free_play));
         // Focus mode, during a game played here: no invitations (the
         // server turns them away, and withdraws those waiting).
-        let focus = config.focus_mode && current.as_ref().is_some_and(|m| m.is_played_offline());
+        // (Not while "Play now" looks for an opponent: the invitation it
+        // brings was asked for.)
+        let focus = config.focus_mode
+            && self.queue.is_none()
+            && current.as_ref().is_some_and(|m| m.is_played_offline());
         // What exactly, for their friends ("In the daily challenge").
         let pastime = current.as_ref().map_or(Default::default(), crate::dm::pastime);
         let activity = (vs_computer, self.away, focus, pastime);
@@ -1824,8 +1875,9 @@ impl Online {
                 // In focus mode during a game nothing calls for attention:
                 // the invitation waits for the game's end (the server turns
                 // away the ones that come once it knows).
-                let focused =
-                    config.focus_mode && current.as_ref().is_some_and(Match::is_focus_game);
+                let focused = config.focus_mode
+                    && self.queue.is_none()
+                    && current.as_ref().is_some_and(Match::is_focus_game);
                 if !focused {
                     self.attention = Some(tw("{name} invites you to play.", &[("name", &from)]));
                     self.invite_sound = true;
@@ -2100,6 +2152,7 @@ impl Online {
                     "refund" => t("entry fee back"),
                     "level" => t("new level"),
                     "league" => t("new league"),
+                    "missions" => t("all of today's missions"),
                     "mission" => {
                         if self.side != Side::Missions {
                             self.mission_done = true;
@@ -2163,7 +2216,14 @@ impl Online {
             | ServerMsg::AuctionUpdated { .. }
             | ServerMsg::Maintenance { .. }
             | ServerMsg::Supporters { .. }
-            | ServerMsg::DailyStreak { .. }) => self.ops_message(msg),
+            | ServerMsg::DailyStreak { .. }) => {
+                if let ServerMsg::DailyStreak { day, .. } = &msg {
+                    config.streak_days = *day;
+                    config.streak_day = crate::util::unix_now().div_euclid(86_400);
+                    save = true;
+                }
+                self.ops_message(msg);
+            }
             ServerMsg::AccountDeleted => {
                 self.forget_account();
                 self.auto_resume = false;
@@ -4840,10 +4900,33 @@ impl Online {
                 ui.text(&count, bar.x + bar.w + 10.0, bar.y - 3.0, 12.0, MUTED, false);
                 y += card.h + 8.0;
             }
+            // Something more for all of the day's.
+            if std::ptr::eq(list, &v.daily) && !list.is_empty() {
+                let done = list
+                    .iter()
+                    .filter(|s| {
+                        snook_legend_proto::missions::mission(&s.code)
+                            .is_some_and(|m| s.progress >= m.target)
+                    })
+                    .count();
+                let all = done == list.len();
+                let bar = Rect::new(area.x, y, area.w, 32.0);
+                rrect(bar, 8.0, Color::new(GOLD.r, GOLD.g, GOLD.b, if all { 0.16 } else { 0.07 }));
+                let cy = bar.y + bar.h / 2.0;
+                let reward = format!("+{}", snook_legend_proto::missions::ALL_DAILY_REWARD);
+                let rx = bar.x + bar.w - 16.0 - ui.text_size(&reward, 14.0, true).x;
+                ui.text(&reward, rx, cy - 7.0, 14.0, GOLD, true);
+                let icon = if all { Icon::Check } else { Icon::Coin };
+                crate::icons::draw(icon, vec2(rx - 15.0, cy), 16.0, GOLD);
+                let text = format!("{} · {done}/{}", t("All of today's missions"), list.len());
+                let (text, size) = fit_text(ui, &text, 13.0, rx - 40.0 - bar.x, true);
+                ui.text(&text, bar.x + 14.0, cy - size / 2.0, size, CREAM, true);
+                y += bar.h + 8.0;
+            }
             y += 10.0;
         }
         let note = t(
-            "Missions count rated games played to the end. The coins arrive as soon as one is complete.",
+            "Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.",
         );
         for (i, line) in ui.wrap(note, area.w - 4.0, 12.0).iter().enumerate() {
             if y + i as f32 * 16.0 > area.y + area.h - 14.0 {
@@ -5026,18 +5109,29 @@ impl Online {
     /// "Play now": one click to be paired with someone of a similar rating.
     /// Seconds "Play now" has been looking for an opponent.
     pub fn queue_secs(&self) -> Option<u32> {
+        // (Development aid, screenshots: SNOOK_LEGEND_SEARCHING=<seconds>.)
+        if let Some(secs) = crate::dev::var("SNOOK_LEGEND_SEARCHING") {
+            return secs.parse().ok();
+        }
         self.queue.map(|(_, _, waited, _, at)| waited + at.elapsed().as_secs() as u32)
     }
 
     /// While a game against the computer fills the wait: the search, under
     /// the top bar, with a way to stop it.
-    pub fn draw_queue_banner(&mut self, ui: &mut Ui) {
+    /// `asks`: the game on the table is one the server won't take away (the
+    /// opponent found comes as an invitation).
+    pub fn draw_queue_banner(&mut self, ui: &mut Ui, asks: bool) {
         let Some(secs) = self.queue_secs() else { return };
         let sw = crate::ui::vw();
-        let text = tw(
-            "Looking for an opponent… {t} · the game starts as soon as one is found",
-            &[("t", &format!("{}:{:02}", secs / 60, secs % 60))],
-        );
+        let time = format!("{}:{:02}", secs / 60, secs % 60);
+        let text = if asks {
+            tw("Looking for an opponent… {t} · you'll be invited to play", &[("t", &time)])
+        } else {
+            tw(
+                "Looking for an opponent… {t} · the game starts as soon as one is found",
+                &[("t", &time)],
+            )
+        };
         let w = (ui.text_size(&text, 13.0, false).x + 130.0).min(sw - 20.0);
         let r = Rect::new((sw - w) / 2.0, 92.0, w, 34.0);
         rrect(r, 8.0, Color::new(0.06, 0.2, 0.12, 0.92));
@@ -5166,6 +5260,7 @@ impl Online {
             None => {
                 if ui.hero_button(r, Some(Icon::Play), t("Play now")) {
                     let rated = self.rated_games && !self.lan;
+                    self.searches = self.searches.wrapping_add(1);
                     self.send(ClientMsg::QueueJoin { rated, rules: self.rules });
                 }
                 // How many are looking for an opponent under these rules.
@@ -5210,9 +5305,10 @@ impl Online {
                 };
                 let sub = format!("{sub} · {}", crate::i18n::rules_name_inline(rules));
                 let cw = 100.0f32.min(r.w * 0.3);
+                let (sub, sub_size) = fit_text(ui, &sub, 12.0, r.w - cw - 56.0, false);
                 let (title, size) = ui.fitted(&title, 14.0, r.w - cw - 56.0, true);
                 ui.text(&title, r.x + 40.0, r.y + 7.0, size, CREAM, true);
-                ui.text(&sub, r.x + 40.0, r.y + r.h - 19.0, 12.0, MUTED, false);
+                ui.text(&sub, r.x + 40.0, r.y + r.h - 19.0, sub_size, MUTED, false);
                 if ui.button(
                     Rect::new(r.x + r.w - cw - 8.0, r.y + 7.0, cw, r.h - 14.0),
                     t("Cancel"),
@@ -5225,31 +5321,89 @@ impl Online {
         }
     }
 
+    /// Who the computer is while "Play now" finds nobody: at the player's
+    /// own level, another one each search.
+    pub fn ai_opponent(&self) -> crate::opponents::Opponent {
+        let rating = self.me.as_ref().map_or(1200, |me| me.rating_in(self.rules));
+        let p = crate::opponents::for_rating(rating, self.searches);
+        crate::opponents::Opponent::personality(p.code)
+    }
+
+    /// Nobody came yet: a game against the computer, said to be one, while
+    /// the search goes on. Returns the card's height.
+    fn draw_ai_offer(
+        &mut self,
+        ui: &mut Ui,
+        x: f32,
+        y: f32,
+        w: f32,
+    ) -> (f32, Option<OnlineAction>) {
+        let opponent = self.kept_opponent.clone().unwrap_or_else(|| self.ai_opponent());
+        let kept = self.kept_opponent.is_some();
+        let (pad, bh) = (12.0, 38.0);
+        let r = Rect::new(x, y, w, pad + 48.0 + 10.0 + bh + pad);
+        let green = Color::new(0.35, 0.8, 0.5, 1.0);
+        crate::ui::rrect_gradient(
+            r,
+            12.0,
+            Color::new(0.08, 0.17, 0.11, 1.0),
+            Color::new(0.06, 0.07, 0.045, 1.0),
+        );
+        crate::ui::top_light(r, 12.0, 0.08);
+        rrect_lines(r, 12.0, 1.0, Color::new(green.r, green.g, green.b, 0.5));
+        let c = vec2(r.x + pad + 24.0, r.y + pad + 24.0);
+        crate::opponents::draw_portrait(&opponent, c, 24.0);
+        let tx = c.x + 24.0 + 12.0;
+        let text_w = r.x + r.w - pad - tx;
+        let title = t("No one free yet? Play while we look");
+        let (title, size) = fit_text(ui, title, 15.0, text_w, true);
+        ui.text(&title, tx, r.y + pad + 4.0, size, CREAM, true);
+        let sub =
+            format!("{} · {}", opponent.display_name(), crate::opponents::ai_label(&opponent));
+        let (sub, size) = fit_text(ui, &sub, 13.0, text_w, false);
+        ui.text(&sub, tx, r.y + pad + 27.0, size, GOLD, false);
+        let by = r.y + r.h - pad - bh;
+        let bw = (r.w - pad * 2.0 - 8.0) / 2.0;
+        let mut action = None;
+        let b = Rect::new(r.x + pad, by, bw, bh);
+        let (label, _) = ui.fitted(t("Practise while you wait"), 14.0, bw - 16.0, true);
+        if ui.button(b, &label, true) {
+            action = Some(OnlineAction::FreeTableWhileWaiting);
+        }
+        let b = Rect::new(b.x + bw + 8.0, by, bw, bh);
+        let label = if kept { t("Continue your game") } else { t("Play the AI") };
+        let (label, _) = ui.fitted(label, 15.0, bw - 16.0, true);
+        if ui.primary_button(b, &label) {
+            action = Some(OnlineAction::PracticeWhileWaiting);
+        }
+        if ui.hovering(b) {
+            let tip = t(
+                "It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.",
+            );
+            ui.tooltip(tip, b);
+        }
+        (r.h, action)
+    }
+
     fn draw_players(&mut self, ui: &mut Ui, area: Rect) -> Option<OnlineAction> {
         let mut y = area.y;
         let mut action = None;
-        // Nobody yet after half a minute: a game against the computer while
-        // the search goes on.
         // Searching: a table to practise on at once (the game starts as
-        // soon as an opponent is found); after half a minute, the computer
-        // too.
-        if self.queue_secs().is_some() && !self.lan {
-            let computer = self.queue_secs().is_some_and(|s| s >= PRACTICE_AFTER_SECS);
-            let half = if computer { (area.w - 8.0) / 2.0 } else { area.w };
-            let b = Rect::new(area.x, y, half, 36.0);
-            let (label, _) = ui.fitted(t("Practise while you wait"), 15.0, half - 16.0, true);
-            if ui.button(b, &label, true) {
-                action = Some(OnlineAction::FreeTableWhileWaiting);
-            }
-            if computer {
-                let b = Rect::new(area.x + half + 8.0, y, half, 36.0);
-                let (label, _) =
-                    ui.fitted(t("Play the computer while you wait"), 15.0, half - 16.0, true);
+        // soon as an opponent is found); after a few seconds with nobody, a
+        // game against the computer while the search goes on.
+        if let Some(secs) = self.queue_secs().filter(|_| !self.lan) {
+            if secs >= PRACTICE_AFTER_SECS {
+                let (h, picked) = self.draw_ai_offer(ui, area.x, y, area.w);
+                action = picked;
+                y += h + 12.0;
+            } else {
+                let b = Rect::new(area.x, y, area.w, 36.0);
+                let (label, _) = ui.fitted(t("Practise while you wait"), 15.0, b.w - 16.0, true);
                 if ui.button(b, &label, true) {
-                    action = Some(OnlineAction::PracticeWhileWaiting);
+                    action = Some(OnlineAction::FreeTableWhileWaiting);
                 }
+                y += 36.0 + 12.0;
             }
-            y += 36.0 + 12.0;
         }
         // Who is here, and the way to post a note (a note up, or being
         // written, takes a bar of its own).
@@ -5609,8 +5763,9 @@ impl Online {
             px += crate::rulesui::tag(ui, table.rules, px, r.y + 33.5, 12.0) + 10.0;
             let tier = table.host.tier_in(table.rules);
             let name = t(tier.name());
-            if px + ui.text_size(name, 12.0, false).x < text_right - lock_w {
-                ui.text(name, px, r.y + 26.0, 12.0, MUTED, false);
+            let small = crate::ui::small_text();
+            if px + ui.text_size(name, small, false).x < text_right - lock_w {
+                ui.text(name, px, r.y + 26.0, small, MUTED, false);
             }
             if table.private && !joining {
                 let c = vec2(text_right - 8.0, r.y + r.h / 2.0);
@@ -6262,7 +6417,14 @@ impl Online {
                     let (shown, size) =
                         fit_text(ui, name, 15.0, button.x - 12.0 - (r.x + 28.0), true);
                     ui.text(&shown, r.x + 28.0, r.y + 5.0, size, MUTED, true);
-                    ui.text(t("request sent"), r.x + 28.0, r.y + 23.0, 12.0, MUTED, false);
+                    ui.text(
+                        t("request sent"),
+                        r.x + 28.0,
+                        r.y + 23.0,
+                        crate::ui::small_text(),
+                        MUTED,
+                        false,
+                    );
                     if ui.icon_button_ex(x_r, Icon::Close, t("Cancel request"), true, true) {
                         remove = Some(name.clone());
                     }

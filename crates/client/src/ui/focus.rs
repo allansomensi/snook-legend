@@ -1,7 +1,8 @@
 //! The keyboard's focus: Tab and Shift+Tab go through what can be pressed
 //! on the screen (buttons, tabs, switches, rows, text fields) in the order
 //! it is drawn, Enter or Space presses the one focused, the arrows go
-//! along a row of tabs or a segmented control (choosing as they go). A ring
+//! along a row of tabs or a segmented control (choosing as they go), move a
+//! slider's value, and elsewhere go to the nearest thing that way. A ring
 //! shows where the focus is, only while the keyboard is used: the pointer
 //! hides it again.
 //!
@@ -34,6 +35,8 @@ pub(super) struct Item {
     pub selected: bool,
     /// A text field (the key is its id).
     pub field: bool,
+    /// A slider: left and right move its value.
+    pub slider: bool,
 }
 
 /// The keyboard's focus (kept by [`Ui`]).
@@ -46,6 +49,8 @@ pub(super) struct Nav {
     pub visible: bool,
     /// Pressed with Enter or Space (or chosen with an arrow) this frame.
     pub hit: Option<u64>,
+    /// The slider the arrows moved this frame, and which way (-1 or 1).
+    pub nudge: Option<(u64, f32)>,
     /// The focus moved this frame (a list scrolls to it).
     pub moved: bool,
     /// Enter and Space, or the arrows, went to the focus this frame.
@@ -84,6 +89,7 @@ impl Ui {
         let nav = &mut self.kb;
         nav.prev = std::mem::take(nav.items.get_mut());
         nav.hit = None;
+        nav.nudge = None;
         nav.moved = false;
         nav.keys_taken = false;
         nav.arrows_taken = false;
@@ -183,7 +189,49 @@ impl Ui {
                         nav.moved = true;
                     }
                 }
+                return;
             }
+        }
+        // Elsewhere: a slider's value, or the nearest thing that way (held
+        // down, it goes on). With nothing that way, a list scrolls.
+        for (key, dir) in [
+            (KeyCode::Left, (-1, 0)),
+            (KeyCode::Right, (1, 0)),
+            (KeyCode::Up, (0, -1)),
+            (KeyCode::Down, (0, 1)),
+        ] {
+            if !is_key_down(key) && !key_pressed(key) {
+                continue;
+            }
+            let slides = item.slider && dir.1 == 0;
+            let next = nearest(&self.kb.prev, i, dir);
+            if !slides && next.is_none() {
+                continue;
+            }
+            self.kb.arrows_taken = true;
+            if !self.key_fires(key) {
+                return;
+            }
+            if slides {
+                self.kb.nudge = Some((item.key, dir.0 as f32));
+            } else if let Some(next) = next {
+                self.focus_on(next);
+            }
+            return;
+        }
+    }
+
+    /// The focus goes to the last frame's item `i`.
+    fn focus_on(&mut self, i: usize) {
+        let it = self.kb.prev[i];
+        self.kb.current = Some(it.key);
+        self.kb.moved = true;
+        if it.field {
+            self.focus = Some(it.key);
+            self.cursor_owner = None;
+        } else if self.focus.is_some_and(|f| f < super::MODAL_FOCUS) {
+            self.focus = None;
+            self.anchor = None;
         }
     }
 
@@ -234,6 +282,10 @@ impl Ui {
             return true;
         }
         let Some((dx, dy)) = dir else { return false };
+        if item.slider && dy == 0 {
+            nav.nudge = Some((item.key, dx as f32));
+            return true;
+        }
         // Along a row of tabs, its way: the next tab, chosen.
         if let Some((g, down)) = item.group {
             let step = if down { dy } else { dx };
@@ -256,16 +308,7 @@ impl Ui {
             }
         }
         if let Some(next) = nearest(&nav.prev, i, (dx, dy)) {
-            let it = nav.prev[next];
-            nav.current = Some(it.key);
-            nav.moved = true;
-            if it.field {
-                self.focus = Some(it.key);
-                self.cursor_owner = None;
-            } else if field.is_some() {
-                self.focus = None;
-                self.anchor = None;
-            }
+            self.focus_on(next);
         }
         true
     }
@@ -281,6 +324,12 @@ impl Ui {
             let at = Rect::new(r.x, r.y + nav.shift.get(), r.w, r.h);
             motion::rect_key(motion::id("focus"), at)
         });
+        self.note_item(key, r, field.is_some(), false);
+        nav.hit == Some(key)
+    }
+
+    fn note_item(&self, key: u64, r: Rect, field: bool, slider: bool) {
+        let nav = &self.kb;
         let mut items = nav.items.borrow_mut();
         if !items.iter().rev().take(4).any(|it| it.key == key) {
             items.push(Item {
@@ -289,10 +338,23 @@ impl Ui {
                 local: r,
                 group: nav.group.get(),
                 selected: nav.selected.get(),
-                field: field.is_some(),
+                field,
+                slider,
             });
         }
-        nav.hit == Some(key)
+    }
+
+    /// Notes the slider `id` (drawn on `r`) as something that takes the
+    /// focus; which way the arrows moved it this frame (-1, 0 or 1). Known
+    /// by its id: the interface's size moves its own slider about.
+    pub fn slider_focus(&self, id: u64, r: Rect) -> f32 {
+        let nav = &self.kb;
+        if nav.off || nav.inert.get() > 0 {
+            return 0.0;
+        }
+        let key = motion::id("slider") ^ id;
+        self.note_item(key, r, false, true);
+        nav.nudge.filter(|(k, _)| *k == key).map_or(0.0, |(_, way)| way)
     }
 
     /// `r` has the keyboard's focus, and its ring shows.
@@ -335,9 +397,10 @@ impl Ui {
         self.kb.keys_taken
     }
 
-    /// The arrows went along a row of tabs this frame (a list under them
-    /// does not scroll).
-    pub(super) fn arrows_taken(&self) -> bool {
+    /// The arrows were the focus's this frame: along a row of tabs, on a
+    /// slider, to the next thing (a list under them does not scroll, and a
+    /// screen's own use of them waits).
+    pub fn arrows_taken(&self) -> bool {
         self.kb.arrows_taken
     }
 
@@ -514,12 +577,13 @@ mod tests {
             group: group.map(|g| (g, false)),
             selected,
             field: false,
+            slider: false,
         }
     }
 
     fn at(key: u64, x: f32, y: f32) -> Item {
         let r = Rect::new(x, y, 100.0, 30.0);
-        Item { key, screen: r, local: r, group: None, selected: false, field: false }
+        Item { key, screen: r, local: r, group: None, selected: false, field: false, slider: false }
     }
 
     #[test]

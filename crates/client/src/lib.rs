@@ -108,6 +108,7 @@ mod profile;
 mod ranking;
 mod reactions;
 mod record;
+mod reminders;
 mod report;
 mod reveal;
 mod room;
@@ -118,6 +119,7 @@ mod scoreboard;
 mod settings;
 mod setup;
 mod share;
+mod sheet;
 mod shop;
 mod showroom;
 mod studio;
@@ -388,6 +390,22 @@ async fn game() {
     next_frame().await;
 
     let mut config = Config::load();
+    // The very first start: straight into a short game against the computer,
+    // no form before it. The rules most people around the player know
+    // (they can switch in the menu at any time). (Development aid,
+    // screenshots: SNOOK_LEGEND_FIRST_GAME gives it whatever the settings.)
+    let first_game =
+        (!config.first_game && options.screenshot.is_none() && options.screen.is_none())
+            || crate::dev::flag("SNOOK_LEGEND_FIRST_GAME");
+    if first_game {
+        config.first_game = true;
+        if config.rules.is_none() {
+            let brazilian =
+                matches!(config.language, i18n::Lang::Portuguese | i18n::Lang::EuropeanPortuguese);
+            config.set_rules(if brazilian { Rules::Brazilian } else { Rules::Official });
+        }
+        config.save();
+    }
     i18n::set_lang(config.language);
     avatars::set_mine(&config.avatar);
     // Development aid: SNOOK_LEGEND_AVATARS opens the settings with the
@@ -437,6 +455,8 @@ async fn game() {
     // The saved game against the computer (object balls left), and what the
     // last save was taken at.
     let mut saved_balls = saved::load().map(|s| s.balls_left());
+    // (`online.kept_opponent` says who that game is against.)
+    let mut kept_known = false;
     let mut save_key = None;
     // A new game against the computer asked for while one is saved: it
     // waits for the player to say which one (the new one takes the save's
@@ -477,6 +497,9 @@ async fn game() {
     let mut screen_kept_on: Option<bool> = None;
     // System notifications for a player in another window.
     let mut notifier = notify::Notifier::default();
+    let mut review = share::Review::default();
+    #[cfg(target_os = "android")]
+    let mut reminders = reminders::Reminders::default();
     // Where the profile and ranking go back to.
     let mut back_to_lounge = false;
     // A profile opened from the ranking or the inbox (or the shop from the
@@ -618,6 +641,16 @@ async fn game() {
             screen = Screen::Profile;
         }
         _ => {}
+    }
+    if first_game {
+        let seed = game::clock_seed();
+        let mut m = Match::first(&config.player_name, config.guide, config.rules(), seed);
+        // (Development aid, screenshots: SNOOK_LEGEND_FIRST_OVER, its end.)
+        if crate::dev::flag("SNOOK_LEGEND_FIRST_OVER") {
+            m.debug_shots();
+            m.debug_win();
+        }
+        current = Some(m);
     }
     // The ladder against the computer, and the claim of its reward.
     let mut ladder_progress = ladder::Progress::load();
@@ -979,6 +1012,15 @@ async fn game() {
             hud = Hud::new(config.show_help);
             rig.reset();
         }
+        // Who the game kept against the computer is against ("Play while we
+        // look" picks it up): read once, as the search begins or the table
+        // is left.
+        if current.is_some() || online.queue_secs().is_none() {
+            kept_known = false;
+        } else if !kept_known {
+            kept_known = true;
+            online.kept_opponent = saved::load().map(|s| s.opponent());
+        }
         let in_online_match = current.as_ref().is_some_and(|m| m.is_online());
         if in_online_match != was_online_match {
             hud = Hud::new(config.show_help);
@@ -1020,6 +1062,50 @@ async fn game() {
                 };
                 m.notify(text, true);
             }
+        }
+        // Google Play's card to rate the game, after a win now and then
+        // (`share::Review`; elsewhere only the wins are counted).
+        let result = current.as_ref().filter(|_| !hidden).and_then(|m| {
+            let over = m.game.game_over()?;
+            match &m.online {
+                Some(o) => (!m.is_spectating()).then_some(over.winner == o.seat),
+                None => m.is_against_computer().then_some(over.winner == 0),
+            }
+        });
+        let calm = current
+            .as_ref()
+            .is_some_and(|m| !m.cup && m.online.as_ref().is_none_or(|o| o.tournament.is_none()));
+        let today = util::unix_now().div_euclid(86_400);
+        let (ask_review, wins_changed) = review.tick(dt, result, calm, &mut config, today);
+        if wins_changed {
+            config.save();
+        }
+        if ask_review {
+            #[cfg(target_os = "android")]
+            android::ask_review();
+        }
+        // The account left this device, and its streak with it.
+        if config.streak_days > 0 && !online.has_session() {
+            config.streak_days = 0;
+            config.save();
+        }
+        // What the phone reminds the player of once the game is closed.
+        #[cfg(target_os = "android")]
+        if let Some(list) = reminders.tick(
+            dt,
+            config.reminders && online.has_session(),
+            (config.streak_days, config.streak_day),
+            online.tournaments(),
+        ) {
+            android::set_reminders(&list, i18n::t("Reminders"));
+        }
+        // Any game against the computer just ended: the server checks it, for
+        // the experience, the coins and the missions.
+        if let Some(m) = current.as_mut()
+            && m.game.game_over().is_some()
+            && m.is_against_computer()
+        {
+            send_computer_game(m, &mut online, &mut unsent_runs);
         }
         // A rematch at this computer: the break alternates on from it (the
         // next game started is broken by the one who doesn't break this one).
@@ -1140,6 +1226,7 @@ async fn game() {
                         )
                     ),
                     (None, true) => i18n::t("Tournament").to_string(),
+                    (None, false) if m.short => i18n::t("Your first game").to_string(),
                     (None, false) => i18n::t("Against the computer").to_string(),
                 };
                 let intro = intro::Intro::vs_computer(me, &o, m.game.rules(), context);
@@ -1346,6 +1433,7 @@ async fn game() {
                 v.parse::<f32>().map_or(1.0, |v| v.clamp(0.25, 1.0))
             } else if crate::channel::ANDROID {
                 post::phone_scene_scale(config.quality, screen_width(), screen_height())
+                    * pacer.governor.scale()
             } else {
                 1.0
             };
@@ -1383,6 +1471,7 @@ async fn game() {
         }
         if let Some(m) = current.as_mut() {
             m.talk = config.opponent_talk;
+            m.offer_account = m.short && online.account().is_none();
             m.head_string = config.head_string;
             // The first games against the computer or two players here: the
             // tour's pointers, a step for each shot the player takes (kept
@@ -1676,8 +1765,8 @@ async fn game() {
                         config.save();
                     }
                     // Passing the time while "Play now" looks for an opponent.
-                    if m.practice {
-                        online.draw_queue_banner(&mut ui);
+                    if !m.is_online() && online.queue_secs().is_some() {
+                        online.draw_queue_banner(&mut ui, m.is_against_computer());
                     }
                     match action {
                         HudAction::DrillAgain(code) if has_account(&online) => {
@@ -1716,6 +1805,14 @@ async fn game() {
                                 hud = Hud::new(config.show_help);
                                 rig.reset();
                             }
+                        }
+                        HudAction::CreateAccount => {
+                            current = None;
+                            hud = Hud::new(config.show_help);
+                            rig.reset();
+                            online.connect();
+                            online.open_register();
+                            screen = Screen::Online;
                         }
                         HudAction::NextStage(k) => {
                             // The next opponent of the tour, if it is open.
@@ -1756,7 +1853,10 @@ async fn game() {
                             // Back from a replay: to the profile it was opened
                             // from; from a game while waiting: to the lounge.
                             let replay = m.is_replay();
-                            let practice = m.practice;
+                            // (Or a game to pass the time while the search
+                            // goes on.)
+                            let practice = m.practice
+                                || (m.is_against_computer() && online.queue_secs().is_some());
                             // Left half way through a daily attempt: what was
                             // made so far still counts.
                             let daily = m.daily.is_some();
@@ -1767,7 +1867,9 @@ async fn game() {
                             send_run(m, &mut online, &mut unsent_runs);
                             // From a game against the computer: back to its
                             // screen (the ladder, after a ladder game).
-                            let versus = m.is_against_computer().then(|| {
+                            // (The first game's end: the main menu, where
+                            // everything is.)
+                            let versus = (m.is_against_computer() && !m.short).then(|| {
                                 let tab = if m.ladder.is_some() {
                                     versus::Tab::Ladder
                                 } else if cup.as_ref().is_some_and(|c| {
@@ -1830,7 +1932,9 @@ async fn game() {
                             // Focus mode: no invitations while a game is
                             // played (the server turns them away; one that
                             // slipped through waits for the game's end).
-                            let focus = config.focus_mode && m.is_focus_game();
+                            let focus = config.focus_mode
+                                && m.is_focus_game()
+                                && online.queue_secs().is_none();
                             if !m.is_online() {
                                 // Any game here (the computer, a tournament
                                 // or the tour against it, two players, a
@@ -1907,12 +2011,7 @@ async fn game() {
                                 }
                                 MenuAction::ContinueGame => match saved::load() {
                                     Some(s) => {
-                                        let mut m = Match::resume(&s, config.guide);
-                                        // The tournament's game, picked up here.
-                                        if cup.as_ref().is_some_and(|c| c.playing == Some(s.seed)) {
-                                            m.make_cup_game();
-                                        }
-                                        current = Some(m);
+                                        current = Some(resume_saved(&s, &config, cup.as_ref()));
                                         save_key = None;
                                         hud = Hud::new(config.show_help);
                                         rig.reset();
@@ -1963,6 +2062,10 @@ async fn game() {
                                 }
                                 MenuAction::Update => {
                                     online.quit_for_update = update::start();
+                                }
+                                MenuAction::Watch(id) => {
+                                    online.watch(id);
+                                    next = Some(Screen::Online);
                                 }
                                 MenuAction::Note(a) => match online.note_action(a) {
                                     Some(OnlineAction::ShopVip) => {
@@ -2174,18 +2277,27 @@ async fn game() {
                                 next = Some(Screen::Shop);
                             }
                             OnlineAction::PracticeWhileWaiting => {
-                                // The opponent last picked against the computer.
-                                let code = opponents::chosen(&config.opponent).code;
-                                let mut settings = MatchSettings::from_config(
-                                    MatchMode::VsComputer(opponents::Opponent::personality(code)),
-                                    &config,
-                                );
-                                if let Some(me) = online.me.as_ref() {
-                                    settings.names[0] = me.username.clone();
-                                }
-                                let mut m = Match::new(&settings, game::clock_seed());
-                                m.practice = true;
+                                // The game kept against the computer, picked up
+                                // again, or a new one at the player's level: an
+                                // ordinary game, saved when a person comes.
+                                let m = match saved::load() {
+                                    Some(s) => resume_saved(&s, &config, cup.as_ref()),
+                                    None => {
+                                        let mut settings = MatchSettings::from_config(
+                                            MatchMode::VsComputer(online.ai_opponent()),
+                                            &config,
+                                        );
+                                        settings.rules = online.rules;
+                                        if let Some(me) = online.me.as_ref() {
+                                            settings.names[0] = me.username.clone();
+                                        }
+                                        let mut m = Match::new(&settings, game::clock_seed());
+                                        alternate_break(&mut m, &mut config);
+                                        m
+                                    }
+                                };
                                 current = Some(m);
+                                save_key = None;
                                 hud = Hud::new(config.show_help);
                                 rig.reset();
                             }
@@ -2462,7 +2574,7 @@ async fn game() {
 
         // (The first start measures the graphics on the menu, unpaced.)
         let measuring = !config.graphics_checked
-            && current.is_none()
+            && current.as_ref().is_none_or(|m| m.short)
             && !settings_open
             && options.screenshot.is_none();
         if measuring {
@@ -2633,11 +2745,7 @@ async fn game() {
                 Some(Some(false)) => {
                     replace_save = None;
                     if let Some(s) = saved::load() {
-                        let mut m = Match::resume(&s, config.guide);
-                        if cup.as_ref().is_some_and(|c| c.playing == Some(s.seed)) {
-                            m.make_cup_game();
-                        }
-                        current = Some(m);
+                        current = Some(resume_saved(&s, &config, cup.as_ref()));
                         save_key = None;
                         hud = Hud::new(config.show_help);
                         rig.reset();
@@ -2689,7 +2797,9 @@ async fn game() {
         if let Some(saved) = invite_cover {
             ui.resume_input(saved);
         }
-        let focus = config.focus_mode && current.as_ref().is_some_and(Match::is_focus_game);
+        let focus = config.focus_mode
+            && online.queue_secs().is_none()
+            && current.as_ref().is_some_and(Match::is_focus_game);
         // In the lounge: under the side's tabs, which stay in reach.
         if current.is_none()
             && matches!(screen, Screen::Online)
@@ -2896,7 +3006,7 @@ async fn game() {
             || fade > 0.0
             || screen_fade < 1.0
             || online.league_up_showing();
-        pacer.end_frame(config.quality, busy, &cam, measuring);
+        pacer.end_frame(config.quality, config.low_at_60, busy, &cam, measuring);
         next_frame().await;
         retired.clear();
     }
@@ -3083,6 +3193,41 @@ fn send_run(
     }
     unsent.push((account, msg));
     online.toast(i18n::t("Your strokes will be sent when you're back online."), false);
+}
+
+/// The game kept against the computer, picked up again (the tournament's,
+/// at its form).
+fn resume_saved(s: &saved::SavedGame, config: &Config, cup: Option<&cup::Cup>) -> Match {
+    let mut m = Match::resume(s, config.guide);
+    if cup.is_some_and(|c| c.playing == Some(s.seed)) {
+        m.make_cup_game();
+    }
+    m
+}
+
+/// A game against the computer is over: sent to the server to be checked,
+/// now or once the account is back online (nobody signed in: it brings
+/// nothing).
+fn send_computer_game(
+    m: &mut Match,
+    online: &mut Online,
+    unsent: &mut Vec<(String, snook_legend_proto::ClientMsg)>,
+) {
+    let Some(run) = m.computer.as_mut().filter(|r| !r.sent) else { return };
+    run.sent = true;
+    let Some(account) = online.account().map(str::to_string) else { return };
+    let msg = snook_legend_proto::ClientMsg::ComputerGame {
+        opponent: run.opponent.clone(),
+        replay: run.record.clone(),
+    };
+    if signed_in_as(online, &account) {
+        online.send(msg);
+        return;
+    }
+    if unsent.len() >= 8 {
+        unsent.remove(0);
+    }
+    unsent.push((account, msg));
 }
 
 /// How long the game is off the screen (a phone, in the recent apps)

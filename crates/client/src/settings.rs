@@ -79,7 +79,6 @@ const GUTTER: f32 = 24.0;
 const HEADING_H: f32 = 25.0;
 const SECTION_GAP: f32 = 16.0;
 const LABEL: f32 = 15.0;
-const HINT: f32 = 12.0;
 
 #[derive(Default)]
 pub struct SettingsScreen {
@@ -433,6 +432,19 @@ impl SettingsScreen {
                         config.quality = Quality::ALL[i];
                         config.msaa = config.quality.default_msaa().min(MOST_SAMPLES);
                     }
+                }
+                // (A phone's: a computer draws as its screen does.)
+                if config.quality == Quality::Low
+                    && (crate::channel::ANDROID || crate::touch::enabled())
+                    && let Some((_, c)) = rows.row(
+                        ui,
+                        t("Frames per second"),
+                        t("60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery."),
+                        Control::Wide(32.0),
+                    )
+                    && let Some(i) = ui.segmented(c, &["30", "60"], config.low_at_60 as usize)
+                {
+                    config.low_at_60 = i == 1;
                 }
                 let restart = config.msaa != startup_msaa;
                 let hint = if restart {
@@ -951,6 +963,18 @@ impl SettingsScreen {
                     t("Invites, friends coming online and games starting, while you're away."),
                     &mut config.desktop_notifications,
                 );
+                // The phone's alarms bring them: a computer has none.
+                if crate::touch::enabled() {
+                    switch_row(
+                        rows,
+                        ui,
+                        t("Reminders"),
+                        t(
+                            "With the game closed, at most one a day: your streak about to end, the weekly cup about to start.",
+                        ),
+                        &mut config.reminders,
+                    );
+                }
             }
         }
     }
@@ -1215,6 +1239,11 @@ fn defaults_keeping(config: &Config) -> Config {
         // The first-game pointers were seen: not shown again.
         coached: keep.coached,
         coach_step: keep.coach_step,
+        first_game: keep.first_game,
+        streak_days: keep.streak_days,
+        streak_day: keep.streak_day,
+        wins: keep.wins,
+        review_day: keep.review_day,
         next_breaker: keep.next_breaker,
         language: keep.language,
         last_version: keep.last_version,
@@ -1405,13 +1434,18 @@ impl Rows {
         enabled: bool,
         clickable: bool,
     ) -> Option<(Rect, Rect)> {
+        let hint_size = crate::ui::small_text();
         let size = control.size(self.w);
         let text_w = self.w - 2.0 * CARD_PAD - size.x - GUTTER;
         let label_lines = ui.wrap(label, text_w, LABEL);
-        let hint_lines = if hint.is_empty() { Vec::new() } else { ui.wrap(hint, text_w, HINT) };
+        let hint_lines =
+            if hint.is_empty() { Vec::new() } else { ui.wrap(hint, text_w, hint_size) };
         let label_h = label_lines.len() as f32 * (LABEL + 4.0) - 4.0;
-        let hint_h =
-            if hint_lines.is_empty() { 0.0 } else { 3.0 + hint_lines.len() as f32 * (HINT + 3.0) };
+        let hint_h = if hint_lines.is_empty() {
+            0.0
+        } else {
+            3.0 + hint_lines.len() as f32 * (hint_size + 3.0)
+        };
         let text_h = label_h + hint_h;
         let h = (text_h.max(size.y) + 2.0 * ROW_PAD).max(ROW_MIN_H);
         let row = Rect::new(self.x, self.y, self.w, h);
@@ -1447,8 +1481,8 @@ impl Rows {
         }
         ty -= 1.0;
         for line in &hint_lines {
-            ui.text(line, row.x + CARD_PAD, ty, HINT, fade(hint_color), false);
-            ty += HINT + 3.0;
+            ui.text(line, row.x + CARD_PAD, ty, hint_size, fade(hint_color), false);
+            ty += hint_size + 3.0;
         }
         let place = Rect::new(
             row.x + row.w - CARD_PAD - size.x,
@@ -1520,9 +1554,13 @@ fn slider(
     let hit = Rect::new(r.x, r.y - 4.0, r.w - value_w, r.h + 8.0);
     let drag = ui.drag_area(id, hit);
     let at = |p: Vec2| min + ((p.x - track_r.x) / track_r.w).clamp(0.0, 1.0) * (max - min);
+    // The arrows, a twentieth at a time (as fine as the values are kept).
+    let way = ui.slider_focus(id, hit);
+    let step = ((max - min) / 20.0).max(0.05);
     let (v, released) = match drag {
         Drag::Held(p) => (at(p), false),
         Drag::Released(p) => (at(p), true),
+        _ if way != 0.0 => ((value + way * step).clamp(min, max), true),
         _ => (value, false),
     };
     let k = ((v - min) / (max - min)).clamp(0.0, 1.0);

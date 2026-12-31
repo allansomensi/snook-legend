@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} est sur la 8 : poche annoncée {pocket}
+Reply	Répondre
+AI	IA
+All of today's missions	Toutes les missions du jour
+all of today's missions	toutes les missions du jour
+Continue your game	Reprendre votre partie
+Create a free account	Créer un compte gratuit
+Frames per second	Images par seconde
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Votre classement ne change pas. Elle rapporte de l'expérience et des pièces, et vous êtes invité à jouer dès qu'un adversaire est trouvé : cette partie reste enregistrée.
+Live now	En direct
+Looking for an opponent… {t} · you'll be invited to play	Recherche d'un adversaire… {t} · vous serez invité à jouer
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Les missions comptent les parties classées et contre l'ordinateur, jouées jusqu'au bout. Les pièces arrivent dès qu'une mission est accomplie.
+No one free yet? Play while we look	Personne de libre ? Jouez en attendant
+Play again	Rejouer
+Play people online, climb the leagues and keep what you win	Jouez en ligne, montez dans les ligues et gardez ce que vous gagnez
+Play the AI	Affronter l'IA
+Reminders	Rappels
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Jeu fermé, un par jour au maximum : votre série sur le point de s'arrêter, la coupe de la semaine sur le point de commencer.
+Your first game	Votre première partie
+{name} starts at {t}. Come and play!	{name} commence à {t}. Venez jouer !
+{n} days in a row! Open the game by {t} to keep your streak.	{n} jours d'affilée ! Ouvrez le jeu avant {t} pour garder votre série.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 est plus fluide : la table perd en netteté si le téléphone ne suit pas. 30 économise la batterie.
+Play {n} games	Jouez {n} parties
+Win {n} games	Gagnez {n} parties
+Play the daily challenge	Jouez le défi du jour
+Finish {n} drill sessions	Terminez {n} séances d'exercices
 On the 8-ball: {pocket} pocket	Sur la 8 : poche {pocket}
 Show ping	Afficher le ping
 Your connection's delay, in online games.	La latence de votre connexion, dans les parties en ligne.
@@ -653,6 +678,7 @@ Username	Nom d'utilisateur
 Usernames have 3–16 letters, digits or underscores.	Les noms d'utilisateur ont 3–16 lettres, chiffres ou tirets bas.
 {keys} (jump & massé)	{keys} (sauté et massé)
 You win!	Vous avez gagné !
+You lost	Vous avez perdu
 Your name	Votre nom
 Your opponent went back to the lounge.	Votre adversaire est retourné au salon.
 Your turn	À vous de jouer
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Les invités ne peuvent pas jouer de pièces.
 Only items sold for coins can be given.	Seuls les objets vendus contre des pièces peuvent être offerts.
 Password changed.	Mot de passe modifié.
 Passwords need 8 or more characters, not only digits.	Le mot de passe doit avoir au moins 8 caractères, pas seulement des chiffres.
+This password is too easy to guess. Choose another one.	Ce mot de passe est trop facile à deviner. Choisissez-en un autre.
 Recovery e-mail removed.	E-mail de récupération supprimé.
 Recovery e-mail saved.	E-mail de récupération enregistré.
 Something went wrong. Please try again.	Une erreur s'est produite. Veuillez réessayer.
@@ -1198,15 +1225,12 @@ ends in {t}	se termine dans {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	mission accomplie
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Les missions comptent les parties classées jouées jusqu'au bout. Les pièces arrivent dès qu'une mission est accomplie.
 Nothing on the board right now.	Rien au tableau pour le moment.
 Open tournaments	Tournois ouverts
 {n}/{size} players	{n}/{size} joueurs
 starts in {t}	commence dans {t}
 entry {n} coins	inscription {n} pièces
 See	Voir
-Play {n} rated games	Jouez {n} parties classées
-Win {n} rated games	Gagnez {n} parties classées
 Pot {n} balls	Empochez {n} billes
 Pot {n} balls with spin	Empochez {n} billes avec effet
 Pot 3 balls in a row in one visit	Empochez 3 billes d'affilée dans le même tour
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	Le chat a été vidé par {name}.
 Click again to clear	Cliquez à nouveau pour vider
 Clear the chat	Vider le chat
 Players' chat (administrator)	Chat des joueurs (administrateur)
-Play the computer while you wait	Affronter l'ordinateur en attendant
 Looking for an opponent… {t} · the game starts as soon as one is found	Recherche d'un adversaire… {t} · la partie commence dès qu'il est trouvé
 Stop	Arrêter
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Connectez-vous pour acheter des pièces.
 Sign in to become VIP.	Connectez-vous pour devenir VIP.
 how play goes on after the break is undecided	la suite du jeu après la casse n'est pas encore décidée
 Finish your game, and leave your table, the queue or your tournament first.	Terminez d'abord votre partie, et quittez votre table, la file d'attente ou votre tournoi.
+You have the highest bid in an auction: wait for it to end first.	Vous avez la meilleure enchère d'une vente : attendez d'abord qu'elle se termine.
 That choice can't be made now.	Ce choix ne peut pas être fait maintenant.
 That medal can't be.	Cette médaille n'existe pas.
 {name}'s tournament	Tournoi de {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Poti
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Grotte marine avec un navire à l'ancre, trésor, torches et coucher de soleil au loin
 Wet paving, neon signs, paper lanterns and towers in the rain	Pavés mouillés, enseignes au néon, lanternes en papier et tours sous la pluie
 White marble columns, gold and statues above a sea of clouds at sunrise	Colonnes de marbre blanc, or et statues au-dessus d'une mer de nuages au lever du soleil
+Show password	Afficher le mot de passe
+Hide password	Masquer le mot de passe

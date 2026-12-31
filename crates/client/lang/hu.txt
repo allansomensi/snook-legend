@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} a 8-asra jön: bemondott lyuk: {pocket}
+Reply	Válasz
+AI	MI
+All of today's missions	A mai nap összes küldetése
+all of today's missions	a mai nap összes küldetése
+Continue your game	Játszma folytatása
+Create a free account	Ingyenes fiók létrehozása
+Frames per second	Képkocka másodpercenként
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Nem változtatja meg az értékszámodat. Tapasztalatot és érméket ad, és meghívást kapsz, amint van ellenfél: ez a játszma mentve marad.
+Live now	Most élőben
+Looking for an opponent… {t} · you'll be invited to play	Ellenfél keresése… {t} · meghívást kapsz a játékra
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	A küldetések a végigjátszott értékelt és gép elleni játszmákat számolják. Az érmék azonnal megérkeznek, amint egy teljesül.
+No one free yet? Play while we look	Még senki sem szabad? Játssz, amíg keresünk
+Play again	Új játszma
+Play people online, climb the leagues and keep what you win	Játssz másokkal online, juss feljebb a ligákban, és tartsd meg, amit nyersz
+Play the AI	Játék az MI ellen
+Reminders	Emlékeztetők
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Bezárt játéknál, naponta legfeljebb egy: ha a sorozatod mindjárt véget ér, vagy a heti kupa mindjárt kezdődik.
+Your first game	Az első játszmád
+{name} starts at {t}. Come and play!	{name}: kezdés {t}. Gyere játszani!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} nap egymás után! Nyisd meg a játékot eddig: {t}, hogy megmaradjon a sorozatod.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	A 60 simább: az asztal kevésbé éles, ha a telefon nem bírja. A 30 kíméli az akkumulátort.
+Play {n} games	Játssz {n} játszmát
+Win {n} games	Nyerj {n} játszmát
+Play the daily challenge	Játszd le a napi kihívást
+Finish {n} drill sessions	Fejezz be {n} gyakorlást
 On the 8-ball: {pocket} pocket	A 8-as jön: {pocket}
 Show ping	Ping mutatása
 Your connection's delay, in online games.	A kapcsolatod késleltetése online játszmákban.
@@ -653,6 +678,7 @@ Username	Felhasználónév
 Usernames have 3–16 letters, digits or underscores.	A felhasználónév 3–16 betűből, számjegyből vagy aláhúzásjelből áll.
 {keys} (jump & massé)	{keys} (ugratás és massé)
 You win!	Nyertél!
+You lost	Vesztettél
 Your name	A neved
 Your opponent went back to the lounge.	Az ellenfeled visszament a társalgóba.
 Your turn	Te jössz
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Vendégek nem játszhatnak érmékért.
 Only items sold for coins can be given.	Csak érmékért kapható tárgyakat lehet ajándékozni.
 Password changed.	Jelszó módosítva.
 Passwords need 8 or more characters, not only digits.	A jelszó legalább 8 karakter legyen, ne csak számjegy.
+This password is too easy to guess. Choose another one.	Ezt a jelszót túl könnyű kitalálni. Válassz másikat.
 Recovery e-mail removed.	Helyreállítási e-mail eltávolítva.
 Recovery e-mail saved.	Helyreállítási e-mail mentve.
 Something went wrong. Please try again.	Hiba történt. Próbáld újra.
@@ -1198,15 +1225,12 @@ ends in {t}	vége: {t} múlva
 {n} h	{n} ó
 {n} min	{n} perc
 mission complete	küldetés teljesítve
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	A küldetések a végigjátszott értékelt játszmákat számolják. Az érmék azonnal megérkeznek, amint egy teljesül.
 Nothing on the board right now.	Most nincs semmi a hirdetőtáblán.
 Open tournaments	Nyitott versenyek
 {n}/{size} players	{n}/{size} játékos
 starts in {t}	kezdés: {t} múlva
 entry {n} coins	nevezési díj: {n} érme
 See	Megnézem
-Play {n} rated games	Játssz {n} értékelt játszmát
-Win {n} rated games	Nyerj {n} értékelt játszmát
 Pot {n} balls	Rakj el {n} golyót
 Pot {n} balls with spin	Rakj el {n} golyót csavarral
 Pot 3 balls in a row in one visit	Rakj el 3 golyót egymás után egy körben
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	A csevegést törölte: {name}.
 Click again to clear	Kattints újra a törléshez
 Clear the chat	Csevegés törlése
 Players' chat (administrator)	Játékosok csevegése (adminisztrátor)
-Play the computer while you wait	Játssz a gép ellen, amíg vársz
 Looking for an opponent… {t} · the game starts as soon as one is found	Ellenfél keresése… {t} · a játszma azonnal indul, amint találunk valakit
 Stop	Leállítás
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Jelentkezz be az érmevásárláshoz.
 Sign in to become VIP.	Jelentkezz be, hogy VIP lehess.
 how play goes on after the break is undecided	még nem dőlt el, hogyan folytatódik a játék a kezdőlökés után
 Finish your game, and leave your table, the queue or your tournament first.	Előbb fejezd be a játszmádat, és hagyd el az asztalodat, a várakozási sort vagy a versenyedet.
+You have the highest bid in an auction: wait for it to end first.	Egy árverésen tiéd a legmagasabb licit: előbb várd meg, amíg véget ér.
 That choice can't be made now.	Ez a választás most nem lehetséges.
 That medal can't be.	Ilyen érem nem létezik.
 {name}'s tournament	{name} versenye
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Báj
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Tengeri barlang horgonyzó hajóval, kincsek, fáklyák és mögötte a naplemente
 Wet paving, neon signs, paper lanterns and towers in the rain	Nedves kövezet, neonfeliratok, papírlámpások és tornyok az esőben
 White marble columns, gold and statues above a sea of clouds at sunrise	Fehér márványoszlopok, arany és szobrok a felhőtenger fölött napkeltekor
+Show password	Jelszó megjelenítése
+Hide password	Jelszó elrejtése

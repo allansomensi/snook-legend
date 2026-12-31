@@ -111,6 +111,8 @@ struct Inner {
     ladder_claims: HashMap<i64, (u64, u32, i64)>,
     /// (user, rack) -> (breaker, issued at).
     ladder_tickets: HashMap<(i64, u64), (usize, i64)>,
+    /// (user, rack) -> the day it was counted.
+    computer_games: HashMap<(i64, u64), i64>,
     /// (user, tournament) -> (medal, when)
     cup_medals: HashMap<(i64, u64), (snook_legend_proto::cup::Medal, i64)>,
     /// Presents (names and countries filled in when read).
@@ -602,6 +604,24 @@ impl MemoryStore {
         Ok(self.lock().ladder_claims.get(&user_id).map(|c| c.2))
     }
 
+    pub fn computer_game(
+        &self,
+        user_id: i64,
+        seed: u64,
+        day: i64,
+        cap: u32,
+        _at: i64,
+    ) -> StoreResult<bool> {
+        let mut s = self.lock();
+        let games = &mut s.computer_games;
+        let today = games.iter().filter(|((u, _), d)| *u == user_id && **d == day).count();
+        if today >= cap as usize || games.contains_key(&(user_id, seed)) {
+            return Ok(false);
+        }
+        games.insert((user_id, seed), day);
+        Ok(true)
+    }
+
     pub fn issue_ladder_ticket(
         &self,
         user_id: i64,
@@ -930,6 +950,8 @@ impl MemoryStore {
         s.dms.retain(|m| m.from != user_id && m.to != user_id);
         s.shot_weeks.retain(|(u, _), _| *u != user_id);
         s.client_history.remove(&user_id);
+        s.moderation.forget(user_id);
+        s.ops.credits.remove(&user_id);
         s.sessions.retain(|_, v| v.0 != user_id);
         Self::forget_security(&mut s, user_id, true);
         s.friendships.retain(|(a, b), _| *a != user_id && *b != user_id);
@@ -937,6 +959,7 @@ impl MemoryStore {
         s.achievements.remove(&user_id);
         s.ladder_claims.remove(&user_id);
         s.ladder_tickets.retain(|(u, _), _| *u != user_id);
+        s.computer_games.retain(|(u, _), _| *u != user_id);
         s.cup_medals.retain(|(u, _), _| *u != user_id);
         s.staff_notes.retain(|n| n.user_id != user_id);
         // What they wrote with their presents goes with them.
@@ -2060,6 +2083,17 @@ impl MemoryStore {
         match s.payments.iter_mut().find(|p| p.id == id) {
             Some(p) if !p.refunded => {
                 p.refunded = true;
+                Ok(true)
+            }
+            _ => Ok(false),
+        }
+    }
+
+    pub fn unrefund_payment(&self, id: &str) -> StoreResult<bool> {
+        let mut s = self.lock();
+        match s.payments.iter_mut().find(|p| p.id == id) {
+            Some(p) if p.refunded => {
+                p.refunded = false;
                 Ok(true)
             }
             _ => Ok(false),

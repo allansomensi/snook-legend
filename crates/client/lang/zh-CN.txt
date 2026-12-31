@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name}打8号球：指定{pocket}
+Reply	回复
+AI	AI
+All of today's missions	今日全部任务
+all of today's missions	今日全部任务
+Continue your game	继续你的对局
+Create a free account	注册免费账号
+Frames per second	每秒帧数
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	不影响你的积分。可获得经验和金币，一找到对手就会邀请你：这局会保存。
+Live now	正在直播
+Looking for an opponent… {t} · you'll be invited to play	正在寻找对手… {t} · 找到后会邀请你
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	任务统计打完的积分赛和人机对局。完成任务后金币会立即到账。
+No one free yet? Play while we look	暂时没人有空？边等边玩
+Play again	再来一局
+Play people online, climb the leagues and keep what you win	与真人在线对战，提升段位，保留你赢得的一切
+Play the AI	与 AI 对战
+Reminders	提醒
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	游戏关闭时，每天最多一条：连续天数即将中断，或每周杯赛即将开始。
+Your first game	你的第一局
+{name} starts at {t}. Come and play!	{name}将于{t}开始。来玩吧！
+{n} days in a row! Open the game by {t} to keep your streak.	连续{n}天！请在{t}前打开游戏，保持连续记录。
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 更流畅：手机跟不上时，球桌清晰度会降低。30 更省电。
+Play {n} games	进行{n}局比赛
+Win {n} games	赢得{n}局比赛
+Play the daily challenge	完成每日挑战
+Finish {n} drill sessions	完成{n}次训练
 On the 8-ball: {pocket} pocket	打8号球：{pocket}
 Show ping	显示延迟
 Your connection's delay, in online games.	在线对局中你的网络延迟。
@@ -653,6 +678,7 @@ Username	用户名
 Usernames have 3–16 letters, digits or underscores.	用户名须为3–16个字母、数字或下划线。
 {keys} (jump & massé)	{keys}（跳球和扎杆）
 You win!	你赢了！
+You lost	你输了
 Your name	你的名字
 Your opponent went back to the lounge.	你的对手已返回大厅。
 Your turn	轮到你
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	游客无法参加金币赛。
 Only items sold for coins can be given.	只能赠送用金币出售的物品。
 Password changed.	密码已修改。
 Passwords need 8 or more characters, not only digits.	密码至少需要8个字符，且不能全是数字。
+This password is too easy to guess. Choose another one.	这个密码太容易被猜到。请换一个。
 Recovery e-mail removed.	找回邮箱已移除。
 Recovery e-mail saved.	找回邮箱已保存。
 Something went wrong. Please try again.	出错了，请重试。
@@ -1198,15 +1225,12 @@ ends in {t}	{t}后结束
 {n} h	{n}小时
 {n} min	{n}分钟
 mission complete	任务完成
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	任务只统计打完的积分赛。完成任务后金币会立即到账。
 Nothing on the board right now.	留言板上暂时没有内容。
 Open tournaments	报名中的锦标赛
 {n}/{size} players	{n}/{size}名玩家
 starts in {t}	{t}后开始
 entry {n} coins	报名费{n}金币
 See	查看
-Play {n} rated games	进行{n}局积分赛
-Win {n} rated games	赢得{n}局积分赛
 Pot {n} balls	打进{n}颗球
 Pot {n} balls with spin	使用杆法打进{n}颗球
 Pot 3 balls in a row in one visit	一杆内连续打进3颗球
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	{name}清空了聊天。
 Click again to clear	再次点击以清空
 Clear the chat	清空聊天
 Players' chat (administrator)	玩家聊天（管理员）
-Play the computer while you wait	等待时与电脑对战
 Looking for an opponent… {t} · the game starts as soon as one is found	正在匹配对手…{t} · 找到对手后对局立即开始
 Stop	停止
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	登录后即可购买金币。
 Sign in to become VIP.	登录后即可成为VIP。
 how play goes on after the break is undecided	开球后如何继续尚未决定
 Finish your game, and leave your table, the queue or your tournament first.	请先完成对局，并离开球台、匹配队列或锦标赛。
+You have the highest bid in an auction: wait for it to end first.	您在一场拍卖中出价最高：请先等它结束。
 That choice can't be made now.	现在无法做出该选择。
 That medal can't be.	该奖牌不存在。
 {name}'s tournament	{name}的锦标赛
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	魔�
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	停泊着帆船的海蚀洞、宝藏、火把与远处的落日
 Wet paving, neon signs, paper lanterns and towers in the rain	湿漉漉的石板路、霓虹招牌、纸灯笼与雨中的高楼
 White marble columns, gold and statues above a sea of clouds at sunrise	白色大理石柱、黄金与雕像，日出时分的云海之上
+Show password	显示密码
+Hide password	隐藏密码

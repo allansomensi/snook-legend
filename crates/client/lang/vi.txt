@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} chỉ còn bi số 8: lỗ chỉ định {pocket}
+Reply	Trả lời
+AI	AI
+All of today's missions	Tất cả nhiệm vụ hôm nay
+all of today's missions	tất cả nhiệm vụ hôm nay
+Continue your game	Chơi tiếp ván của bạn
+Create a free account	Tạo tài khoản miễn phí
+Frames per second	Khung hình mỗi giây
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Điểm xếp hạng không đổi. Bạn nhận kinh nghiệm và xu, và được mời chơi ngay khi tìm thấy đối thủ: ván này vẫn được lưu.
+Live now	Đang trực tiếp
+Looking for an opponent… {t} · you'll be invited to play	Đang tìm đối thủ… {t} · bạn sẽ được mời chơi
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Nhiệm vụ tính các ván xếp hạng và ván đấu với máy được chơi đến cuối. Xu sẽ đến ngay khi bạn hoàn thành một nhiệm vụ.
+No one free yet? Play while we look	Chưa có ai rảnh? Chơi trong lúc chúng tôi tìm
+Play again	Chơi lại
+Play people online, climb the leagues and keep what you win	Chơi trực tuyến với mọi người, leo hạng và giữ những gì bạn thắng
+Play the AI	Đấu với AI
+Reminders	Lời nhắc
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Khi trò chơi đã đóng, tối đa một lần mỗi ngày: chuỗi ngày của bạn sắp đứt, cúp hằng tuần sắp bắt đầu.
+Your first game	Ván đầu tiên của bạn
+{name} starts at {t}. Come and play!	{name} bắt đầu lúc {t}. Vào chơi nhé!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} ngày liên tiếp! Mở trò chơi trước {t} để giữ chuỗi.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 mượt hơn: bàn kém nét hơn nếu điện thoại không theo kịp. 30 tiết kiệm pin.
+Play {n} games	Chơi {n} ván
+Win {n} games	Thắng {n} ván
+Play the daily challenge	Chơi thử thách hằng ngày
+Finish {n} drill sessions	Hoàn thành {n} buổi luyện tập
 On the 8-ball: {pocket} pocket	Bi số 8: lỗ {pocket}
 Show ping	Hiện ping
 Your connection's delay, in online games.	Độ trễ kết nối của bạn trong các ván trực tuyến.
@@ -653,6 +678,7 @@ Username	Tên người dùng
 Usernames have 3–16 letters, digits or underscores.	Tên người dùng gồm 3–16 chữ cái, chữ số hoặc dấu gạch dưới.
 {keys} (jump & massé)	{keys} (nhảy bi & massé)
 You win!	Bạn thắng!
+You lost	Bạn đã thua
 Your name	Tên của bạn
 Your opponent went back to the lounge.	Đối thủ của bạn đã quay về sảnh.
 Your turn	Lượt của bạn
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Khách không thể chơi ăn xu.
 Only items sold for coins can be given.	Chỉ vật phẩm bán bằng xu mới có thể tặng.
 Password changed.	Đã đổi mật khẩu.
 Passwords need 8 or more characters, not only digits.	Mật khẩu cần từ 8 ký tự trở lên, không chỉ gồm chữ số.
+This password is too easy to guess. Choose another one.	Mật khẩu này quá dễ đoán. Hãy chọn mật khẩu khác.
 Recovery e-mail removed.	Đã xóa email khôi phục.
 Recovery e-mail saved.	Đã lưu email khôi phục.
 Something went wrong. Please try again.	Đã có lỗi xảy ra. Vui lòng thử lại.
@@ -1198,15 +1225,12 @@ ends in {t}	kết thúc sau {t}
 {n} h	{n} giờ
 {n} min	{n} phút
 mission complete	đã hoàn thành nhiệm vụ
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Nhiệm vụ tính các ván xếp hạng được chơi đến cuối. Xu sẽ đến ngay khi bạn hoàn thành một nhiệm vụ.
 Nothing on the board right now.	Bảng tin hiện chưa có gì.
 Open tournaments	Giải đấu đang mở
 {n}/{size} players	{n}/{size} người chơi
 starts in {t}	bắt đầu sau {t}
 entry {n} coins	phí tham gia {n} xu
 See	Xem
-Play {n} rated games	Chơi {n} ván xếp hạng
-Win {n} rated games	Thắng {n} ván xếp hạng
 Pot {n} balls	Ăn {n} bi
 Pot {n} balls with spin	Ăn {n} bi có xoáy
 Pot 3 balls in a row in one visit	Ăn 3 bi liên tiếp trong một lượt
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	Đoạn chat đã được {name} xóa sạch.
 Click again to clear	Bấm lần nữa để xóa sạch
 Clear the chat	Xóa sạch đoạn chat
 Players' chat (administrator)	Chat của người chơi (quản trị viên)
-Play the computer while you wait	Đấu với máy trong lúc chờ
 Looking for an opponent… {t} · the game starts as soon as one is found	Đang tìm đối thủ… {t} · ván đấu bắt đầu ngay khi tìm thấy
 Stop	Dừng
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Đăng nhập để mua xu.
 Sign in to become VIP.	Đăng nhập để trở thành VIP.
 how play goes on after the break is undecided	chưa quyết định cách tiếp tục ván sau cú phá bi
 Finish your game, and leave your table, the queue or your tournament first.	Hãy chơi xong ván, và rời bàn, hàng chờ hoặc giải đấu trước.
+You have the highest bid in an auction: wait for it to end first.	Bạn đang có giá cao nhất trong một phiên đấu giá: hãy chờ phiên kết thúc trước.
 That choice can't be made now.	Hiện không thể chọn như vậy.
 That medal can't be.	Huy chương đó không tồn tại.
 {name}'s tournament	Giải đấu của {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Đ�
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Hang biển với con tàu thả neo, kho báu, đuốc và hoàng hôn phía xa
 Wet paving, neon signs, paper lanterns and towers in the rain	Đường lát ướt mưa, biển hiệu neon, đèn lồng giấy và cao ốc trong mưa
 White marble columns, gold and statues above a sea of clouds at sunrise	Cột cẩm thạch trắng, vàng và tượng trên biển mây lúc bình minh
+Show password	Hiện mật khẩu
+Hide password	Ẩn mật khẩu

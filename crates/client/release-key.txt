@@ -1,0 +1,4 @@
+# The public keys releases are signed with, one a line, in hexadecimal.
+# The first is the one release.yml signs with; the others are still taken.
+# While there is none, the game checks a release's checksum alone.
+# How to make one: docs/RELEASING.md, "Signing".

@@ -56,6 +56,19 @@ impl MemoryStore {
         Ok(())
     }
 
+    pub fn account_token_works(
+        &self,
+        hash: &str,
+        purpose: TokenPurpose,
+        now: i64,
+    ) -> StoreResult<bool> {
+        Ok(self
+            .lock()
+            .account_tokens
+            .get(hash)
+            .is_some_and(|t| t.purpose == purpose && t.expires_at > now))
+    }
+
     pub fn take_account_token(
         &self,
         hash: &str,

@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} speelt op de 8, aangegeven: {pocket}
+Reply	Beantwoorden
+AI	AI
+All of today's missions	Alle missies van vandaag
+all of today's missions	alle missies van vandaag
+Continue your game	Ga verder met je partij
+Create a free account	Maak een gratis account
+Frames per second	Beelden per seconde
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Je rating verandert niet. Je verdient ervaring en munten, en je wordt uitgenodigd zodra er een tegenstander is: deze partij blijft bewaard.
+Live now	Nu live
+Looking for an opponent… {t} · you'll be invited to play	Tegenstander zoeken… {t} · je wordt uitgenodigd om te spelen
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Missies tellen ratingpartijen en partijen tegen de computer die zijn uitgespeeld. De munten komen binnen zodra er een voltooid is.
+No one free yet? Play while we look	Nog niemand vrij? Speel terwijl wij zoeken
+Play again	Opnieuw spelen
+Play people online, climb the leagues and keep what you win	Speel online tegen anderen, klim in de klassen en houd wat je wint
+Play the AI	Speel tegen de AI
+Reminders	Herinneringen
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Met het spel gesloten, hoogstens één per dag: je reeks loopt bijna af, de weekbeker begint bijna.
+Your first game	Je eerste partij
+{name} starts at {t}. Come and play!	{name} begint om {t}. Kom spelen!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dagen op rij! Open het spel vóór {t} om je reeks te houden.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 is vloeiender: de tafel wordt minder scherp als de telefoon het niet bijhoudt. 30 spaart de batterij.
+Play {n} games	Speel {n} partijen
+Win {n} games	Win {n} partijen
+Play the daily challenge	Speel de dagelijkse uitdaging
+Finish {n} drill sessions	Voltooi {n} oefensessies
 On the 8-ball: {pocket} pocket	Op de 8-bal: {pocket}
 Show ping	Ping tonen
 Your connection's delay, in online games.	De vertraging van je verbinding in online partijen.
@@ -653,6 +678,7 @@ Username	Gebruikersnaam
 Usernames have 3–16 letters, digits or underscores.	Gebruikersnamen hebben 3–16 letters, cijfers of underscores.
 {keys} (jump & massé)	{keys} (springen en massé)
 You win!	Je hebt gewonnen!
+You lost	Je hebt verloren
 Your name	Je naam
 Your opponent went back to the lounge.	Je tegenstander is teruggegaan naar de lounge.
 Your turn	Jouw beurt
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Gasten kunnen niet om munten spelen.
 Only items sold for coins can be given.	Alleen items die voor munten worden verkocht, kun je cadeau geven.
 Password changed.	Wachtwoord gewijzigd.
 Passwords need 8 or more characters, not only digits.	Wachtwoorden hebben 8 of meer tekens nodig, niet alleen cijfers.
+This password is too easy to guess. Choose another one.	Dit wachtwoord is te makkelijk te raden. Kies een ander.
 Recovery e-mail removed.	Herstel-e-mailadres verwijderd.
 Recovery e-mail saved.	Herstel-e-mailadres opgeslagen.
 Something went wrong. Please try again.	Er ging iets mis. Probeer het opnieuw.
@@ -1198,15 +1225,12 @@ ends in {t}	eindigt over {t}
 {n} h	{n} u
 {n} min	{n} min
 mission complete	missie voltooid
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Missies tellen ratingpartijen die zijn uitgespeeld. De munten komen binnen zodra er een voltooid is.
 Nothing on the board right now.	Nu niets op het prikbord.
 Open tournaments	Open toernooien
 {n}/{size} players	{n}/{size} spelers
 starts in {t}	begint over {t}
 entry {n} coins	inleg {n} munten
 See	Bekijken
-Play {n} rated games	Speel {n} ratingpartijen
-Win {n} rated games	Win {n} ratingpartijen
 Pot {n} balls	Pot {n} ballen
 Pot {n} balls with spin	Pot {n} ballen met effect
 Pot 3 balls in a row in one visit	Pot 3 ballen op rij in één beurt
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	De chat is gewist door {name}.
 Click again to clear	Klik nogmaals om te wissen
 Clear the chat	Chat wissen
 Players' chat (administrator)	Spelerschat (beheerder)
-Play the computer while you wait	Speel tegen de computer terwijl je wacht
 Looking for an opponent… {t} · the game starts as soon as one is found	Tegenstander zoeken… {t} · de partij begint zodra er een is gevonden
 Stop	Stoppen
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Log in om munten te kopen.
 Sign in to become VIP.	Log in om VIP te worden.
 how play goes on after the break is undecided	hoe het spel na de afstoot verdergaat, is nog niet gekozen
 Finish your game, and leave your table, the queue or your tournament first.	Maak eerst je partij af en verlaat je tafel, de wachtrij of je toernooi.
+You have the highest bid in an auction: wait for it to end first.	Je hebt het hoogste bod in een veiling: wacht eerst tot die is afgelopen.
 That choice can't be made now.	Die keuze kan nu niet worden gemaakt.
 That medal can't be.	Die medaille bestaat niet.
 {name}'s tournament	Toernooi van {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Tove
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Een zeegrot met een schip voor anker, schatten, fakkels en daarachter de zonsondergang
 Wet paving, neon signs, paper lanterns and towers in the rain	Natte straatstenen, neonreclames, papieren lantaarns en torens in de regen
 White marble columns, gold and statues above a sea of clouds at sunrise	Witmarmeren zuilen, goud en beelden boven een wolkenzee bij zonsopgang
+Show password	Wachtwoord tonen
+Hide password	Wachtwoord verbergen

@@ -334,6 +334,9 @@ async fn players_bid_and_are_told_when_outbid() {
     // (With the daily bonus of signing in.)
     assert_eq!(s.server.store.wallet(ana).await.unwrap().coins, 1005, "ana's coins back");
     assert_eq!(s.server.store.wallet(bob).await.unwrap().coins, 895);
+    // Leading an auction, an account can't be deleted.
+    b.send(ClientMsg::DeleteAccount { password: PASSWORD.into() }).await;
+    assert!(b.error().await.contains("highest bid"));
     // Called off from the portal: bob's coins come back too.
     let (code, v) =
         request(&s.host, "POST", &format!("/admin/api/auctions/{id}/cancel"), &boss, "").await;

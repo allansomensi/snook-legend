@@ -269,7 +269,7 @@ segura da Stripe (cartão, Pix, boleto): o jogo nunca vê dados de cartão.
    - Eventos: `checkout.session.completed`,
      `checkout.session.async_payment_succeeded`, `invoice.paid`,
      `customer.subscription.deleted`, `charge.refunded`,
-     `charge.dispute.created`.
+     `charge.dispute.created`, `charge.dispute.closed`.
    Copie o **Signing secret** (`whsec_…`).
 7. No **Render → snook-legend-server → Environment**, adicione:
 

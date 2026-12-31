@@ -1,5 +1,103 @@
 # Changelog
 
+## Not released yet (protocol 27)
+
+A game that doesn't need somebody online: a first game the moment it is
+opened, the AI in the queue while nobody comes, missions that can always be
+done, the game being played now on the main menu. Answers to a message in
+the inbox and its scroll put right, a broadcast camera that shows the
+stroke whole, Low graphics at 60 frames, and on Android two reminders and
+Google Play's review card. The same protocol (27); migrations 0043 (what a
+private message answers) and 0044 (the games against the computer already
+counted).
+
+### Playing with nobody online
+- **The first game right away**: the first start opens a short game against
+  the gentlest opponent (three balls each and the 8, already spread, with a
+  ball to make on the first shot), before any account. It is played under
+  the Brazilian rule in Portuguese and the official rules in the other
+  languages; at its end the game offers a free account.
+- **The AI while "Play now" looks**: after ten seconds without an opponent,
+  a game against the AI, labelled as such and picked by the player's rating.
+  The search goes on: when a person turns up, both are asked, and the game
+  against the AI stays saved. It doesn't change the rating and has no chat.
+- **Games against the computer count**: experience and coins (less than
+  against people, up to ten games and twelve coins a day), once the server
+  has played the game again from its strokes and found the same result.
+- **Missions without an opponent**: they count games against the computer
+  too, two new ones ask for the daily challenge and for drills, and the
+  three of the day bring ten coins more.
+- **The game being played now**, a card on the main menu: one press to
+  watch it (nothing there when nobody plays).
+
+### Messages
+- **Answer a message** in the inbox, as in the messaging apps: the arrow
+  beside it (a swipe on a phone) quotes it over the new one; a press on the
+  quote goes to the message.
+- **Long conversations scroll properly**: the bar's handle keeps its size
+  and its place under the finger while older messages load.
+- **No more thin bars** at the edge of emoji, reactions and flags (seen in
+  full screen at some sizes): each picture has its own edge in the sheet.
+
+### On the table
+- **The broadcast camera shows the stroke whole**: it is behind the cue
+  before the stroke and stays until the balls have met; from then on it cuts
+  once at most, to the pocket a ball goes into.
+- **Low graphics at 60 frames a second**, or 30 to save the battery
+  (Settings → Graphics, on phones): the table is drawn in fewer pixels while
+  the phone can't keep up, and at a steady 30 if that isn't enough.
+
+### Android
+- **Two reminders** with the game closed: the daily streak about to end and
+  the weekly cup about to start. At most one a day, never at night, and a
+  switch in Settings turns them off. The phone's own alarms bring them.
+- **Google Play's review card** after a win, from the third on, at most
+  every two months; Google decides whether it shows.
+- Pasting an emoji no longer closes the game, and one in a notification
+  or a shared text arrives whole.
+
+### Security and fairness
+- **A game can't be held by dropping the connection again and again**: the
+  shot clock waits 60 seconds in all for a player who drops at their turn,
+  every absence of the match together (doubles too); then it runs.
+- **Two players who drop at almost the same moment** and don't come back
+  leave a game without a result (in a tournament, a match nobody came to):
+  sometimes the one dropped a blink later won it.
+- **Deleting an account** also takes away its inbox, the names and countries
+  it had, its line in the credits and its messages in the lounge's chat, for
+  accounts deleted before too. It waits for an auction the account leads.
+- **The old recovery e-mail is told** when it is replaced or removed.
+- Passwords anyone would guess first (`password123`, `senha123`…) are
+  refused where a password is chosen; those in use keep working.
+- A busy server no longer wastes the link that chooses a new password.
+- **A payment dispute won** gives back the coins, VIP time and welcome
+  pack it had taken. The Stripe webhook needs the event
+  `charge.dispute.closed` too (docs/DEPLOY.md).
+- A request whose body takes more than 30 seconds to arrive is closed.
+- **Updates can be signed**: with a key in `crates/client/release-key.txt`
+  the game installs only a version signed with it (docs/RELEASING.md,
+  "Signing"). The workflows' actions are pinned to a commit.
+
+### The game
+- **One result panel**: "You win!" or "You lost" large, the score, the
+  rematch, and the game in numbers under them, where two loose panels were.
+- **Passwords can be shown**: an eye at the end of every password's field.
+- **The keyboard reaches everything**: sliders take the focus and the arrows
+  move them; the arrows also go from one thing to the next, in lists too.
+- On a phone, larger second lines in the menu, the lounge and the settings,
+  and nicknames, the computer's name and a cue's record no longer cut short.
+
+### The shop
+- **Ninety new cues**: eighty for coins (from 800 to 50,000) and ten secret
+  ones, each given by a secret achievement and never sold. Forty-four new
+  patterns, from honeycomb and stained glass to tartan, opal and Celtic knot.
+- **Ten new tables**: Temple gate, Rum barrels, Old forest, Gothic oak,
+  Monolith, Pharaoh's pylons, Laser grid, Starship, Imperial jade and Solid
+  gold, with nine new kinds of legs.
+- **Thirty new halls**: from the Wine cellar, the Aquarium and the Space
+  station to the Grand library, the Jazz club, the Volcano forge, the
+  Wizard's tower and Olympus. Names and descriptions in the 26 languages.
+
 ## 0.14.8 (protocol 27)
 
 Rate, share and send feedback from Settings → Game, and a cooler Android

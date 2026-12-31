@@ -103,8 +103,8 @@ pub fn draw_picker(ui: &mut Ui, current: Lang) -> Option<Lang> {
             let top = p.sel.saturating_sub(visible / 2) as f32 * ROW_H;
             p.first.jump_to(top);
         }
-        let down = is_key_pressed(KeyCode::Down);
-        let up = is_key_pressed(KeyCode::Up);
+        let down = is_key_pressed(KeyCode::Down) && !ui.arrows_taken();
+        let up = is_key_pressed(KeyCode::Up) && !ui.arrows_taken();
         if down {
             p.sel = (p.sel + 1).min(count - 1);
         }

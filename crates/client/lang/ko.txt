@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} 님 8번 공 차례: 지정 포켓 {pocket}
+Reply	답장
+AI	AI
+All of today's missions	오늘의 미션 전부
+all of today's missions	오늘의 미션 전부
+Continue your game	게임 이어하기
+Create a free account	무료 계정 만들기
+Frames per second	초당 프레임
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	레이팅은 바뀌지 않아요. 경험치와 코인을 얻고, 상대를 찾으면 바로 초대가 와요. 이 게임은 저장돼요.
+Live now	지금 라이브
+Looking for an opponent… {t} · you'll be invited to play	상대를 찾는 중… {t} · 찾으면 초대가 와요
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	미션은 끝까지 플레이한 레이팅 게임과 컴퓨터 대전을 집계해요. 미션을 완료하면 바로 코인이 지급돼요.
+No one free yet? Play while we look	아직 상대가 없나요? 찾는 동안 플레이하세요
+Play again	다시 플레이
+Play people online, climb the leagues and keep what you win	온라인에서 사람들과 겨루고, 리그를 오르고, 얻은 것을 간직하세요
+Play the AI	AI와 대전
+Reminders	알림
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	게임을 닫았을 때 하루 최대 한 번: 연속 기록이 끊기기 직전, 주간 컵이 시작되기 직전.
+Your first game	첫 게임
+{name} starts at {t}. Come and play!	{name}, {t}에 시작해요. 함께해요!
+{n} days in a row! Open the game by {t} to keep your streak.	{n}일 연속! {t}까지 게임을 열어 기록을 지키세요.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60은 더 부드러워요. 휴대폰이 따라가지 못하면 테이블이 덜 선명해져요. 30은 배터리를 아껴요.
+Play {n} games	게임 {n}판 플레이
+Win {n} games	게임 {n}승
+Play the daily challenge	일일 챌린지 플레이
+Finish {n} drill sessions	훈련 {n}회 완료
 On the 8-ball: {pocket} pocket	8번 공 차례: {pocket} 포켓
 Show ping	핑 표시
 Your connection's delay, in online games.	온라인 게임의 연결 지연 시간이에요.
@@ -653,6 +678,7 @@ Username	사용자 이름
 Usernames have 3–16 letters, digits or underscores.	사용자 이름은 문자, 숫자, 밑줄(_)로 3–16자여야 해요.
 {keys} (jump & massé)	{keys} (점프 & 마세)
 You win!	승리했어요!
+You lost	패배했습니다
 Your name	내 이름
 Your opponent went back to the lounge.	상대가 라운지로 돌아갔어요.
 Your turn	내 차례
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	게스트는 코인을 걸고 플레이할 수 없�
 Only items sold for coins can be given.	코인으로 판매하는 아이템만 선물할 수 있어요.
 Password changed.	비밀번호를 변경했어요.
 Passwords need 8 or more characters, not only digits.	비밀번호는 8자 이상이어야 하고, 숫자만으로는 안 돼요.
+This password is too easy to guess. Choose another one.	이 비밀번호는 추측하기 너무 쉽습니다. 다른 비밀번호를 선택하세요.
 Recovery e-mail removed.	복구 이메일을 삭제했어요.
 Recovery e-mail saved.	복구 이메일을 저장했어요.
 Something went wrong. Please try again.	문제가 생겼어요. 다시 시도하세요.
@@ -1198,15 +1225,12 @@ ends in {t}	{t} 후 종료
 {n} h	{n}시간
 {n} min	{n}분
 mission complete	미션 완료
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	미션은 끝까지 플레이한 레이팅 게임만 집계해요. 미션을 완료하면 바로 코인이 지급돼요.
 Nothing on the board right now.	지금은 게시판에 글이 없어요.
 Open tournaments	모집 중인 토너먼트
 {n}/{size} players	{n}/{size}명
 starts in {t}	{t} 후 시작
 entry {n} coins	참가비 {n} 코인
 See	보기
-Play {n} rated games	레이팅 게임 {n}판 플레이
-Win {n} rated games	레이팅 게임 {n}승
 Pot {n} balls	공 {n}개 넣기
 Pot {n} balls with spin	회전을 줘서 공 {n}개 넣기
 Pot 3 balls in a row in one visit	한 차례에 공 3개 연속 넣기
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	{name} 님이 채팅을 지웠어요.
 Click again to clear	한 번 더 클릭하면 지워져요
 Clear the chat	채팅 지우기
 Players' chat (administrator)	플레이어 채팅 (관리자)
-Play the computer while you wait	기다리는 동안 컴퓨터와 대전
 Looking for an opponent… {t} · the game starts as soon as one is found	상대를 찾는 중… {t} · 상대를 찾으면 바로 게임이 시작돼요
 Stop	중지
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	코인을 구매하려면 로그인하세요.
 Sign in to become VIP.	VIP가 되려면 로그인하세요.
 how play goes on after the break is undecided	브레이크 후 진행 방법이 아직 정해지지 않았어요
 Finish your game, and leave your table, the queue or your tournament first.	먼저 게임을 끝내고 테이블, 대기열, 토너먼트에서 나가세요.
+You have the highest bid in an auction: wait for it to end first.	경매에서 최고 입찰자입니다. 먼저 경매가 끝날 때까지 기다리세요.
 That choice can't be made now.	지금은 그 선택을 할 수 없어요.
 That medal can't be.	존재할 수 없는 메달이에요.
 {name}'s tournament	{name} 님의 토너먼트
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	물�
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	배가 정박한 바다 동굴, 보물, 횃불, 그 너머의 노을
 Wet paving, neon signs, paper lanterns and towers in the rain	젖은 포장길, 네온 간판, 종이 등불, 빗속의 고층 빌딩
 White marble columns, gold and statues above a sea of clouds at sunrise	흰 대리석 기둥, 황금과 조각상, 해돋이의 구름바다 위
+Show password	비밀번호 표시
+Hide password	비밀번호 숨기기

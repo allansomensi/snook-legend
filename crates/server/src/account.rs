@@ -4,7 +4,8 @@
 use std::sync::Arc;
 
 use snook_legend_proto::{
-    ClientMsg, MAX_NAME_CHANGES, MAX_PASSWORD_BYTES, ServerMsg, valid_password, valid_username,
+    COMMON_PASSWORD, ClientMsg, MAX_NAME_CHANGES, MAX_PASSWORD_BYTES, ServerMsg, common_password,
+    valid_password, valid_username,
 };
 
 use crate::store::{Rename, User, day_of};
@@ -18,6 +19,11 @@ pub const COINS_PER_GAME: i64 = 2;
 pub const COINS_PER_WIN: i64 = 4;
 /// Most coins a day from games (the daily bonus is on top).
 pub const DAILY_EARN_CAP: i64 = 24;
+/// A game against the computer, lost and won, and the most of the day's
+/// coins that may come from them.
+pub const COINS_PER_COMPUTER_GAME: i64 = 1;
+pub const COINS_PER_COMPUTER_WIN: i64 = 2;
+pub const COMPUTER_EARN_CAP: i64 = 12;
 pub const DAILY_BONUS: i64 = 5;
 /// A game this short (in shots) earns nothing: it was arranged or abandoned.
 pub const MIN_SHOTS_FOR_COINS: u32 = 8;
@@ -124,6 +130,10 @@ pub async fn handle(
                 error("Passwords need 8 or more characters, not only digits.");
                 return false;
             }
+            if common_password(&new) {
+                error(COMMON_PASSWORD);
+                return false;
+            }
             if !password_ok(server, &fresh, &old, ip, &error).await {
                 return false;
             }
@@ -173,9 +183,18 @@ pub async fn handle(
                 error("That doesn't look like an e-mail address.");
                 return false;
             }
+            // The address there was, if it was confirmed, hears of it.
+            let confirmed = server.store.confirmed_email(me.id).await.ok().flatten();
+            let old = fresh.recovery_email.clone().filter(|old| {
+                crate::recovery::email_confirmed(&fresh, confirmed.as_deref())
+                    && !email.as_deref().is_some_and(|e| e.eq_ignore_ascii_case(old))
+            });
             if server.store.set_recovery_email(me.id, email.as_deref()).await.is_err() {
                 error("Something went wrong. Please try again.");
                 return false;
+            }
+            if let Some(old) = old {
+                crate::recovery::notify_email_changed(server, &fresh, old);
             }
             let mut fresh = fresh;
             fresh.recovery_email = email.clone();
@@ -252,6 +271,19 @@ pub async fn handle(
                 );
                 return false;
             }
+            // Nor while leading an auction: the item would go to an account
+            // that is gone, and whoever was outbid lose it for nothing.
+            match server.store.leads_auction(me.id).await {
+                Ok(false) => {}
+                Ok(true) => {
+                    error("You have the highest bid in an auction: wait for it to end first.");
+                    return false;
+                }
+                Err(_) => {
+                    error("Something went wrong. Please try again.");
+                    return false;
+                }
+            }
             // A VIP subscription would go on billing an account that is
             // gone (and that can no longer reach the page to cancel it): it
             // ends first, or the account stays.
@@ -272,6 +304,7 @@ pub async fn handle(
                 error("Something went wrong. Please try again.");
                 return false;
             }
+            server.with(|l| l.forget_chat_of(me.id));
             tracing::info!(user = me.id, "account deleted");
             server.invalidate_leaderboard();
             send(ServerMsg::AccountDeleted);
@@ -443,6 +476,25 @@ pub async fn game_coins(server: &Server, user: &User, won: bool) {
         }),
         Ok(_) => {}
         Err(e) => tracing::error!("coins for a game: {e}"),
+    }
+}
+
+/// Coins for a game against the computer the server has checked: fewer than
+/// a rated one's, and only while the day's games haven't paid
+/// [`COMPUTER_EARN_CAP`] (the rest of the day's cap is for games between
+/// people).
+pub async fn computer_coins(server: &Server, user: &User, won: bool) {
+    let boost = server.boost(snook_legend_proto::events::EventKind::Coins) as i64;
+    let amount = if won { COINS_PER_COMPUTER_WIN } else { COINS_PER_COMPUTER_GAME } * boost;
+    let t = now();
+    let cap = COMPUTER_EARN_CAP * boost;
+    match server.store.earn(user.id, day_of(t), amount, cap, "computer game", t).await {
+        Ok(n) if n > 0 => server.with(|l| {
+            let reason = if won { "win" } else { "game" }.to_string();
+            l.notify(&user.username, ServerMsg::CoinsEarned { amount: n as u32, reason })
+        }),
+        Ok(_) => {}
+        Err(e) => tracing::error!("coins for a game against the computer: {e}"),
     }
 }
 

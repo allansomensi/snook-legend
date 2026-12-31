@@ -42,6 +42,8 @@ pub enum MenuAction {
     Quit,
     /// The inbox (signed in; else the sign-in first).
     Inbox,
+    /// Watches the game being played now (its number).
+    Watch(u64),
 }
 
 #[derive(Default)]
@@ -180,6 +182,67 @@ impl Metrics {
 
 use crate::ui::mix;
 
+/// The height of the live game's card.
+const LIVE_H: f32 = 158.0;
+
+/// The game being played now: who against whom, how many watch, and the
+/// way in (the whole card). True when it is chosen.
+fn live_card(ui: &mut Ui, f: &snook_legend_proto::FeaturedMatch, r: Rect) -> bool {
+    let hover = ui.hovering(r);
+    let lit = ui.hover_anim(r, hover);
+    let pressed = hover && is_mouse_button_down(MouseButton::Left);
+    ui.block(r);
+    card_surface(r, 12.0, false, lit, pressed);
+    let pad = 14.0;
+    // "LIVE", the dot beating, and what kind of game it is.
+    let beat = 0.5 + 0.5 * (get_time() as f32 * 2.5).sin();
+    let red = crate::ui::ALERT;
+    let cy = r.y + pad + 6.0;
+    draw_circle(r.x + pad + 4.0, cy, 4.0, Color { a: 0.55 + 0.45 * beat, ..red });
+    draw_circle_lines(
+        r.x + pad + 4.0,
+        cy,
+        4.0 + 4.0 * beat,
+        1.0,
+        Color { a: 0.5 * (1.0 - beat), ..red },
+    );
+    let label = t("Live now").to_uppercase();
+    ui.text(&label, r.x + pad + 16.0, crate::ranking::text_y(cy, 12.0), 12.0, red, true);
+    let used = pad + 16.0 + ui.text_size(&label, 12.0, true).x + 12.0;
+    let watching = tw("{n} watching", &[("n", &f.spectators)]);
+    let (watching, size) = ui.fitted(&watching, 12.0, r.w - used - pad, false);
+    let ww = ui.text_size(&watching, size, false).x;
+    ui.text(&watching, r.x + r.w - pad - ww, crate::ranking::text_y(cy, size), size, MUTED, false);
+    // The two of them, face to face.
+    let mid = r.x + r.w / 2.0;
+    let ay = r.y + 54.0;
+    let half = (r.w - pad * 2.0 - 44.0) / 2.0;
+    for (k, p) in f.players.iter().enumerate() {
+        let cx = if k == 0 { r.x + pad + half / 2.0 } else { r.x + r.w - pad - half / 2.0 };
+        crate::avatars::draw(&p.avatar, vec2(cx, ay), 18.0);
+        let (name, size) = ui.fitted(&p.username, 14.0, half, true);
+        let name = ui.ellipsize(&name, half, size);
+        ui.text_centered(&name, cx, r.y + 77.0, size, CREAM, true);
+        let rating = p.rating_in(f.rules).to_string();
+        ui.text_centered(&rating, cx, r.y + 95.0, 12.0, GOLD, true);
+    }
+    let vs = t("vs").to_uppercase();
+    ui.text_centered(&vs, mid, crate::ranking::text_y(ay, 15.0), 15.0, GOLD, true);
+    // The way in.
+    let b = Rect::new(r.x + pad, r.y + r.h - 38.0, r.w - pad * 2.0, 28.0);
+    rrect(b, 7.0, Color::new(GOLD.r, GOLD.g, GOLD.b, 0.10 + 0.14 * lit));
+    let watch = t("Watch");
+    let tw_ = ui.text_size(watch, 14.0, true).x;
+    let bc = b.y + b.h / 2.0;
+    crate::icons::draw_filled(Icon::Play, vec2(mid - tw_ / 2.0 - 8.0, bc), 12.0, GOLD);
+    ui.text(watch, mid - tw_ / 2.0 + 4.0, crate::ranking::text_y(bc, 14.0), 14.0, GOLD, true);
+    if ui.activated(r, hover) {
+        ui.note_click();
+        return true;
+    }
+    false
+}
+
 /// The surface of a card of the menu: a soft shadow, a body lit from above
 /// with a faint light along its top edge, and an edge that turns gold as
 /// the pointer comes (`a`, 0..1). The first card is green.
@@ -215,7 +278,7 @@ fn card_surface(card: Rect, radius: f32, primary: bool, a: f32, pressed: bool) {
 }
 
 /// Room kept for the player card at the top right.
-const CARD_W: f32 = 280.0;
+const CARD_W: f32 = 296.0;
 const EDGE: f32 = 20.0;
 
 impl Menu {
@@ -413,14 +476,9 @@ impl Menu {
             );
             let sub_color =
                 if k == 0 && waiting > 0 { GOLD } else { Color::new(0.85, 0.8, 0.72, 0.85) };
-            ui.text(
-                &ui.ellipsize(sub, text_room, 13.0),
-                card.x + 70.0,
-                card.y + lines + 26.0,
-                13.0,
-                sub_color,
-                false,
-            );
+            // (Whole if it can be, a little smaller, before it is cut.)
+            let (sub, sub_size) = ui.fitted(sub, crate::ui::small_text() + 1.0, text_room, false);
+            ui.text(&sub, card.x + 70.0, card.y + lines + 26.0, sub_size, sub_color, false);
             if let Some(n) = &count {
                 // Left of the chevron.
                 let right = card.x + card.w - 44.0;
@@ -516,7 +574,7 @@ impl Menu {
             [(quit_named, 22.0, 10.0), (quit_named, 12.0, 10.0), (quit_icon, 12.0, 9.0)]
         {
             let room = room_for(quit_w);
-            let mut size = 12.0f32;
+            let mut size = crate::ui::small_text();
             while size >= smallest {
                 let widths = natural(size, pad);
                 if widths.iter().sum::<f32>() <= room + 0.5 {
@@ -666,10 +724,21 @@ impl Menu {
         let sw = crate::ui::vw();
         let w = 320.0f32.min(sw * 0.3);
         let x = sw - w - EDGE;
-        if (notes.is_empty() && events.is_empty()) || x < menu_right + 24.0 {
+        let live = online.live_game();
+        if (notes.is_empty() && events.is_empty() && live.is_none()) || x < menu_right + 24.0 {
             return;
         }
         let mut y = top;
+        // A game being played now: there is always something to watch while
+        // it lasts.
+        if let Some(f) = live
+            && y + LIVE_H <= bottom
+        {
+            if live_card(ui, &f, Rect::new(x, y, w, LIVE_H)) {
+                *action = MenuAction::Watch(f.match_id);
+            }
+            y += LIVE_H + 18.0;
+        }
         // The staff's events first: double experience, a themed cup…
         if !events.is_empty() {
             ui.text(t("Events"), x + 2.0, y, 15.0, GOLD, true);
@@ -757,7 +826,7 @@ impl Menu {
         let text_x = r.x + 66.0;
         // The league's emblem stands at the right, over the chevron's place.
         let emblem = if league.is_some() { 54.0 } else { 0.0 };
-        let text_w = r.w - 66.0 - if league.is_some() { emblem + 8.0 } else { 34.0 };
+        let text_w = r.w - 66.0 - if league.is_some() { emblem + 18.0 } else { 34.0 };
         let busy = match online.stage {
             _ if online.me.is_some() || online.outdated => None,
             Stage::Connecting | Stage::Authenticating if online.has_session() => {

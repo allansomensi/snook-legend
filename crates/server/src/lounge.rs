@@ -208,6 +208,14 @@ const IDLE_TURNS: u8 = 3;
 /// A player back at their turn after their connection dropped has at least
 /// this long to shoot (the shot clock waited for them meanwhile).
 const RECONNECT_CLOCK: Duration = Duration::from_secs(15);
+/// The most a player gets that way in one match, in times that long, all
+/// their dropped connections together: dropping again and again must not
+/// hold a game.
+const RECONNECT_EXTRAS: u32 = 2;
+/// Two connections dropped this close to each other left together (the same
+/// outage, both apps closed): neither wins by the other's leaving, unless
+/// they come back. Further apart, whoever left first loses as always.
+const LEFT_TOGETHER: Duration = Duration::from_secs(2);
 /// The games of 0.12 and later open a match with its introduction (the two
 /// players face each other, a few seconds): the first shot clock waits for it.
 const MATCH_INTRO: Duration = Duration::from_secs(3);
@@ -346,6 +354,13 @@ struct Room {
     /// started: the live setting may change meanwhile).
     clock: Duration,
     disconnected: [Option<Instant>; 2],
+    /// How long the game stood still for each seat this match: their shot
+    /// clock had run out while they were away (see [`Room::held_since`]).
+    /// Past the reconnection grace, all together, the clock waits no more.
+    held: [Duration; 2],
+    /// The extra time each seat got to shoot after a dropped connection
+    /// this match (at most [`RECONNECT_EXTRAS`] times [`RECONNECT_CLOCK`]).
+    extra: [Duration; 2],
     finished: bool,
     rematch: [bool; 2],
     present: [bool; 2],
@@ -447,6 +462,8 @@ pub struct Lounge {
     queue: Vec<Queued>,
     /// Pairs the queue matched recently (not matched again right away).
     recent_pairs: VecDeque<(String, String, Instant)>,
+    /// Opponents found who were asked first (see [`QueueAsk`]).
+    queue_asks: Vec<QueueAsk>,
     effects: Option<UnboundedSender<Effect>>,
     /// Shots to simulate, on a queue of their own (see [`Lounge::simulate_on`]).
     shots: Option<UnboundedSender<Effect>>,
@@ -515,6 +532,38 @@ pub struct Lounge {
     /// The banned words, the pinned line, why players were muted.
     moderation: moderation::Moderation,
 }
+
+/// "Play now" found an opponent for a player who fills the wait with a game
+/// against the computer: they are asked first, with an invitation of the
+/// usual kind (see [`Lounge::ask_queued`]).
+struct QueueAsk {
+    /// The two of them; an invitation goes from the first to the second,
+    /// and back too when both are playing the computer.
+    pair: [String; 2],
+    at: Instant,
+    /// Not answered yet.
+    open: bool,
+    /// Someone said no (the two aren't put together again for a while).
+    declined: bool,
+}
+
+impl QueueAsk {
+    fn is(&self, a: &str, b: &str) -> bool {
+        let [x, y] = &self.pair;
+        (x == a && y == b) || (x == b && y == a)
+    }
+
+    fn has(&self, k: &str) -> bool {
+        self.pair.iter().any(|p| p == k)
+    }
+}
+
+/// How long the opponent found has to answer before the search goes on
+/// without them, and how long until the same two are asked again (after no
+/// answer, and after a no).
+const QUEUE_ASK_FOR: Duration = Duration::from_secs(40);
+const QUEUE_ASK_AGAIN: Duration = Duration::from_secs(120);
+const QUEUE_ASK_DECLINED: Duration = Duration::from_secs(5 * 60);
 
 struct Queued {
     key: String,
@@ -951,6 +1000,8 @@ impl Lounge {
         let seat = room.seat_of(k);
         // (Signed in again from another place without dropping: the
         // opponent never saw them go.)
+        let nowi = Instant::now();
+        let held = room.held_since(seat, nowi);
         let was_away = room.disconnected[seat].take().is_some();
         let missed = room.chat_missed[seat].take();
         let mut clock_left = None;
@@ -967,8 +1018,8 @@ impl Lounge {
         {
             // Back at their turn: the shot clock waited for them (see
             // `tick_inner`), and gives them a fair moment at least.
-            let least = Instant::now() + RECONNECT_CLOCK.min(self.settings.shot_clock);
-            room.deadline = room.deadline.max(least);
+            room.held[seat] += held;
+            room.fair_moment(seat, nowi, self.settings.shot_clock);
             clock_left =
                 Some(room.deadline.saturating_duration_since(Instant::now()).as_secs_f32());
         }
@@ -1432,6 +1483,22 @@ impl Lounge {
         self.keep_chat(&[id]);
     }
 
+    /// The account `user` is deleted: what it wrote in the lounge goes (the
+    /// store's copy with the account).
+    pub fn forget_chat_of(&mut self, user: i64) {
+        let ids: Vec<u64> =
+            self.chat_authors.iter().filter(|(_, a)| **a == user).map(|(id, _)| *id).collect();
+        for id in ids {
+            self.chat_deleted.remove(&id);
+            self.chat_removed.insert(id);
+            self.unpin_deleted(Some(id));
+            self.broadcast(&ServerMsg::ChatRemoved { id });
+            self.chat.retain(|l| l.id != id);
+            self.chat_authors.remove(&id);
+            self.chat_removed.remove(&id);
+        }
+    }
+
     /// The lounge chat as the staff see it: every line still kept, with its
     /// text also when deleted, and how it was deleted ("author", "staff",
     /// or "removed" when it was taken away without a trace), newest last.
@@ -1569,7 +1636,9 @@ impl Lounge {
         for from in waiting {
             self.invites.remove(&(from.clone(), k.to_string()));
             self.send(k, ServerMsg::InviteCancelled { from: self.display(&from) });
-            self.send(&from, ServerMsg::InviteFailed { reason: FOCUSED.into() });
+            if !self.asked_by_queue(&from, k) {
+                self.send(&from, ServerMsg::InviteFailed { reason: FOCUSED.into() });
+            }
         }
     }
 
@@ -1580,7 +1649,7 @@ impl Lounge {
             self.invites.remove(&(from.clone(), to.clone()));
             if from == k {
                 self.send(&to, ServerMsg::InviteCancelled { from: self.display(&from) });
-            } else {
+            } else if !self.asked_by_queue(&from, &to) {
                 self.send(&from, ServerMsg::InviteDeclined { by: self.display(&to) });
             }
         }
@@ -1804,6 +1873,7 @@ impl Lounge {
             | ClientMsg::CorrChoose { .. }
             | ClientMsg::CorrResign { .. }
             | ClientMsg::LadderClaim { .. }
+            | ClientMsg::ComputerGame { .. }
             | ClientMsg::GhostStyle { .. }
             | ClientMsg::Inbox
             | ClientMsg::InboxRead { .. }
@@ -2183,6 +2253,8 @@ impl Lounge {
             waited_secs: 0,
             range: 0,
         };
+        // Whoever was being asked to play them no longer is.
+        self.end_queue_asks(|a| a.has(k));
         match self.queue.iter().position(|q| q.key == k) {
             Some(at) => {
                 let q = self.queue.remove(at);
@@ -2195,6 +2267,100 @@ impl Lounge {
             }
             None => {}
         }
+    }
+
+    /// The invitation from `a` to `b` (or back) is the queue's, not one of
+    /// theirs: nobody is told that "theirs" was declined.
+    fn asked_by_queue(&self, a: &str, b: &str) -> bool {
+        self.queue_asks.iter().any(|q| q.open && q.is(a, b))
+    }
+
+    /// Withdraws the queue's invitations still open that `which` picks.
+    fn end_queue_asks(&mut self, which: impl Fn(&QueueAsk) -> bool) {
+        let mut ended = Vec::new();
+        for ask in self.queue_asks.iter_mut().filter(|a| a.open && which(a)) {
+            ask.open = false;
+            ended.push(ask.pair.clone());
+        }
+        for [a, b] in ended {
+            for (from, to) in [(&a, &b), (&b, &a)] {
+                if self.invites.remove(&(from.clone(), to.clone())).is_some() {
+                    self.send(to, ServerMsg::InviteCancelled { from: self.display(from) });
+                }
+            }
+        }
+    }
+
+    /// An opponent was found for someone who is passing the time against the
+    /// computer: their game isn't taken from under them, they are invited
+    /// (both, when both are playing the computer) and go on searching
+    /// meanwhile.
+    fn ask_queued(&mut self, a: String, b: String, offer: Offer) {
+        let busy = |k: &str| self.sessions.get(k).is_some_and(|s| s.vs_computer);
+        let both = busy(&a) && busy(&b);
+        // From the one who is free.
+        let (from, to) = if busy(&b) { (a, b) } else { (b, a) };
+        let mut ways = vec![(from.clone(), to.clone())];
+        if both {
+            ways.push((to.clone(), from.clone()));
+        }
+        let Offer { rated, rules } = offer;
+        for (f, t) in ways {
+            self.send(&t, ServerMsg::Invited { from: self.display(&f), rated, rules });
+            self.invites.insert((f, t), offer);
+        }
+        self.queue_asks.retain(|q| !q.is(&from, &to));
+        self.queue_asks.push(QueueAsk {
+            pair: [from, to],
+            at: Instant::now(),
+            open: true,
+            declined: false,
+        });
+    }
+
+    /// `me` answered the queue's invitation to play `from`.
+    fn answer_queued(&mut self, me: &str, from: &str, accept: bool, offer: Offer) {
+        // The other one was asked too, and hasn't answered.
+        let theirs = (me.to_string(), from.to_string());
+        if accept {
+            if self.invites.contains_key(&theirs) {
+                return;
+            }
+        } else {
+            for ask in self.queue_asks.iter_mut().filter(|a| a.is(me, from)) {
+                ask.open = false;
+                ask.declined = true;
+                ask.at = Instant::now();
+            }
+            if self.invites.remove(&theirs).is_some() {
+                self.send(from, ServerMsg::InviteCancelled { from: self.display(me) });
+            }
+            return;
+        }
+        let waiting = |k: &str| self.queue.iter().any(|q| q.key == k);
+        let fine = waiting(me)
+            && waiting(from)
+            && self.invitable(me)
+            && self.invitable(from)
+            && !self.tournament_busy(me)
+            && !self.tournament_busy(from)
+            && !self.blocks(me, from)
+            && !self.blocks(from, me);
+        self.queue_asks.retain(|a| !a.is(me, from));
+        if !fine {
+            return self.send(
+                me,
+                ServerMsg::InviteFailed { reason: "That player is no longer available.".into() },
+            );
+        }
+        let now = Instant::now();
+        for q in self.queue.iter().filter(|q| q.key == me || q.key == from) {
+            self.queue_waits.push_back(now.duration_since(q.since).as_secs() as u32);
+        }
+        self.recent_pairs.push_back((from.to_string(), me.to_string(), now));
+        self.leave_finished(from);
+        self.leave_finished(me);
+        self.start_room([from.to_string(), me.to_string()], offer, None, None, false);
     }
 
     /// Pairs whoever can be paired: the closest ratings first, within what
@@ -2216,6 +2382,12 @@ impl Lounge {
         for k in gone {
             self.queue_leave(&k, false);
         }
+        // Asked, and no answer: the search goes on without them.
+        self.end_queue_asks(|a| now.duration_since(a.at) >= QUEUE_ASK_FOR);
+        self.queue_asks.retain(|a| {
+            let again = if a.declined { QUEUE_ASK_DECLINED } else { QUEUE_ASK_AGAIN };
+            a.open || now.duration_since(a.at) < again
+        });
         loop {
             let mut best: Option<(usize, usize, i32)> = None;
             for i in 0..self.queue.len() {
@@ -2241,6 +2413,16 @@ impl Lounge {
                     if recent && waited(a).min(waited(b)) < 45.0 {
                         continue;
                     }
+                    // Someone playing the computer is asked first: one
+                    // question at a time, and not the same one over and over.
+                    let busy = |q: &Queued| self.sessions[&q.key].vs_computer;
+                    if (busy(a) || busy(b))
+                        && self.queue_asks.iter().any(|q| {
+                            q.is(&a.key, &b.key) || (q.open && (q.has(&a.key) || q.has(&b.key)))
+                        })
+                    {
+                        continue;
+                    }
                     let ra = self.sessions[&a.key].user.records.get(a.rules).rating;
                     let rb = self.sessions[&b.key].user.records.get(b.rules).rating;
                     let gap = (ra - rb).unsigned_abs();
@@ -2251,6 +2433,13 @@ impl Lounge {
                 }
             }
             let Some((i, j, _)) = best else { break };
+            if [i, j].iter().any(|n| self.sessions[&self.queue[*n].key].vs_computer) {
+                let (a, b) = (&self.queue[i], &self.queue[j]);
+                let offer = Offer { rated: a.rated, rules: a.rules };
+                let (a, b) = (a.key.clone(), b.key.clone());
+                self.ask_queued(a, b, offer);
+                continue;
+            }
             let b = self.queue.remove(j);
             let a = self.queue.remove(i);
             for q in [&a, &b] {
@@ -2620,6 +2809,9 @@ impl Lounge {
                 ServerMsg::InviteFailed { reason: "That invitation is no longer valid.".into() },
             );
         };
+        if self.asked_by_queue(from, me) {
+            return self.answer_queued(me, from, accept, offer);
+        }
         if !accept {
             self.send(from, ServerMsg::InviteDeclined { by: self.display(me) });
             return;
@@ -2855,6 +3047,8 @@ impl Lounge {
             deadline: Instant::now() + MATCH_INTRO + self.settings.shot_clock,
             clock: self.settings.shot_clock,
             disconnected: [None, None],
+            held: [Duration::ZERO; 2],
+            extra: [Duration::ZERO; 2],
             finished: false,
             rematch: [false, false],
             present: [true, true],
@@ -3646,17 +3840,32 @@ impl Lounge {
                 dropped.push(room.id);
                 continue;
             }
-            if let Some(seat) = (0..2).find(|s| gone(*s)) {
+            // (Both dropped at almost the same moment, and only one is past
+            // the grace so far: the other's runs out within a moment too.)
+            let together = match room.disconnected {
+                [Some(a), Some(b)] => a.max(b) - a.min(b) <= LEFT_TOGETHER,
+                _ => false,
+            };
+            if let Some(seat) = (0..2).find(|s| gone(*s) && !together) {
                 room.game.abandon(seat);
                 room.replay.strokes.push(Stroke::Abandon { seat });
                 finished.push((room.id, seat));
                 continue;
             }
             // (The shot clock of a player whose connection dropped waits for
-            // them: the time to come back is the reconnection grace.)
-            let shooter_away = room.disconnected[room.game.current_player() % 2].is_some();
-            if room.busy.is_none() && nowi > room.deadline && !shooter_away {
-                timeouts.push(room.id);
+            // them: the time to come back is the reconnection grace, all
+            // their absences of the match together. Past it the clock runs,
+            // or a losing player could hold the game by dropping again and
+            // again.)
+            let shooter = room.game.current_player() % 2;
+            if nowi > room.deadline {
+                let held = room.held_since(shooter, nowi);
+                let waits = room.disconnected[shooter].is_some()
+                    && (room.grace_until.is_some() || room.held[shooter] + held <= grace);
+                if !waits {
+                    room.held[shooter] += held;
+                    timeouts.push(room.id);
+                }
             }
         }
         for id in dropped {
@@ -4053,6 +4262,8 @@ impl Lounge {
             deadline: nowi + RESTORE_GRACE + self.settings.shot_clock,
             clock: self.settings.shot_clock,
             disconnected: [Some(nowi), Some(nowi)],
+            held: [Duration::ZERO; 2],
+            extra: [Duration::ZERO; 2],
             finished: false,
             rematch: [false, false],
             present: [true, true],
@@ -4266,6 +4477,36 @@ impl Rebuilt {
 }
 
 impl Room {
+    /// How long the game has stood still for `seat`, away at their turn:
+    /// since their shot clock ran out, or they dropped if that came later.
+    /// (Zero after a restart, while the players find their way back.)
+    fn held_since(&self, seat: usize, now: Instant) -> Duration {
+        match self.disconnected[seat] {
+            Some(gone)
+                if self.grace_until.is_none()
+                    && self.busy.is_none()
+                    && self.game.current_player() % 2 == seat =>
+            {
+                now.saturating_duration_since(self.deadline.max(gone))
+            }
+            _ => Duration::ZERO,
+        }
+    }
+
+    /// A dropped connection at `seat`'s turn: at least [`RECONNECT_CLOCK`]
+    /// to shoot, as long as what they got this match is within
+    /// [`RECONNECT_EXTRAS`] times that.
+    fn fair_moment(&mut self, seat: usize, now: Instant, clock: Duration) {
+        let from = self.deadline.max(now);
+        let moment = RECONNECT_CLOCK.min(clock);
+        let wanted = (now + moment).saturating_duration_since(from);
+        let given = wanted.min((moment * RECONNECT_EXTRAS).saturating_sub(self.extra[seat]));
+        self.extra[seat] += given;
+        if !given.is_zero() {
+            self.deadline = from + given;
+        }
+    }
+
     fn seat_of(&self, k: &str) -> usize {
         match &self.doubles {
             Some(d) if self.keys[0] == k || d.partners[0] == k => 0,

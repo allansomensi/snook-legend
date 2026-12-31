@@ -47,6 +47,16 @@ impl Default for State {
     }
 }
 
+impl State {
+    /// `user`'s account is deleted: what was written to them, the names
+    /// they had and what they said in the lounge go.
+    pub(super) fn forget(&mut self, user: i64) {
+        self.notifications.retain(|_, n| n.user_id != user);
+        self.changes.retain(|c| c.0 != user);
+        self.chat.retain(|_, l| l.author_id != Some(user));
+    }
+}
+
 impl Inner {
     /// A notification with its sender's name as it is now.
     fn named(&self, n: &NotificationRow) -> NotificationRow {

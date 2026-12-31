@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} e la bila 8: a anunțat {pocket}
+Reply	Răspunde
+AI	IA
+All of today's missions	Toate misiunile de azi
+all of today's missions	toate misiunile de azi
+Continue your game	Continuă partida
+Create a free account	Creează un cont gratuit
+Frames per second	Cadre pe secundă
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Nu îți schimbă ratingul. Aduce experiență și monede și primești o invitație imediat ce apare un adversar: partida aceasta rămâne salvată.
+Live now	În direct acum
+Looking for an opponent… {t} · you'll be invited to play	Căutăm un adversar… {t} · vei primi o invitație la joc
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Misiunile numără partidele cu rating și cele cu computerul, jucate până la capăt. Monedele sosesc imediat ce una e îndeplinită.
+No one free yet? Play while we look	Nimeni liber încă? Joacă în timp ce căutăm
+Play again	Joacă din nou
+Play people online, climb the leagues and keep what you win	Joacă online cu alții, urcă în ligi și păstrează ce câștigi
+Play the AI	Joacă cu IA
+Reminders	Mementouri
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Cu jocul închis, cel mult unul pe zi: seria ta e pe cale să se termine, cupa săptămânii e pe cale să înceapă.
+Your first game	Prima ta partidă
+{name} starts at {t}. Come and play!	{name} începe la {t}. Hai la joc!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} zile la rând! Deschide jocul până la {t} ca să-ți păstrezi seria.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 e mai fluid: masa devine mai puțin clară dacă telefonul nu face față. 30 economisește bateria.
+Play {n} games	Joacă partide: {n}
+Win {n} games	Câștigă partide: {n}
+Play the daily challenge	Joacă provocarea zilei
+Finish {n} drill sessions	Termină sesiuni de exerciții: {n}
 On the 8-ball: {pocket} pocket	La bila 8: {pocket}
 Show ping	Afișează pingul
 Your connection's delay, in online games.	Întârzierea conexiunii tale în partidele online.
@@ -653,6 +678,7 @@ Username	Nume de utilizator
 Usernames have 3–16 letters, digits or underscores.	Numele de utilizator au 3–16 litere, cifre sau caractere „_”.
 {keys} (jump & massé)	{keys} (salt și massé)
 You win!	Ai câștigat!
+You lost	Ai pierdut
 Your name	Numele tău
 Your opponent went back to the lounge.	Adversarul tău s-a întors în salon.
 Your turn	Rândul tău
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Invitații nu pot juca pe monede.
 Only items sold for coins can be given.	Se pot dărui doar obiectele care se vând pe monede.
 Password changed.	Parola a fost schimbată.
 Passwords need 8 or more characters, not only digits.	Parola trebuie să aibă 8 sau mai multe caractere, nu doar cifre.
+This password is too easy to guess. Choose another one.	Această parolă este prea ușor de ghicit. Alege alta.
 Recovery e-mail removed.	E-mailul de recuperare a fost eliminat.
 Recovery e-mail saved.	E-mailul de recuperare a fost salvat.
 Something went wrong. Please try again.	Ceva n-a mers bine. Încearcă din nou.
@@ -1198,15 +1225,12 @@ ends in {t}	se termină în {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	misiune îndeplinită
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Misiunile numără partidele cu rating jucate până la capăt. Monedele sosesc imediat ce una e îndeplinită.
 Nothing on the board right now.	Nimic pe avizier acum.
 Open tournaments	Turnee deschise
 {n}/{size} players	{n}/{size} jucători
 starts in {t}	începe în {t}
 entry {n} coins	înscriere {n} de monede
 See	Vezi
-Play {n} rated games	Joacă partide cu rating: {n}
-Win {n} rated games	Câștigă partide cu rating: {n}
 Pot {n} balls	Bagă bile: {n}
 Pot {n} balls with spin	Bagă bile cu efect: {n}
 Pot 3 balls in a row in one visit	Bagă 3 bile la rând într-o singură tură
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	Chatul a fost golit de {name}.
 Click again to clear	Dă clic din nou ca să golești
 Clear the chat	Golește chatul
 Players' chat (administrator)	Chatul jucătorilor (administrator)
-Play the computer while you wait	Joacă cu computerul cât aștepți
 Looking for an opponent… {t} · the game starts as soon as one is found	Se caută adversar… {t} · partida începe imediat ce se găsește unul
 Stop	Oprește
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Conectează-te ca să cumperi monede.
 Sign in to become VIP.	Conectează-te ca să devii VIP.
 how play goes on after the break is undecided	încă nu s-a decis cum continuă jocul după spargere
 Finish your game, and leave your table, the queue or your tournament first.	Termină-ți partida și părăsește mai întâi masa, coada sau turneul.
+You have the highest bid in an auction: wait for it to end first.	Ai cea mai mare ofertă la o licitație: așteaptă mai întâi să se termine.
 That choice can't be made now.	Alegerea nu poate fi făcută acum.
 That medal can't be.	Medalia nu există.
 {name}'s tournament	Turneul lui {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Poț
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Peșteră marină cu o corabie ancorată, comori, torțe și apusul în depărtare
 Wet paving, neon signs, paper lanterns and towers in the rain	Pavaj ud, firme de neon, felinare de hârtie și turnuri în ploaie
 White marble columns, gold and statues above a sea of clouds at sunrise	Coloane de marmură albă, aur și statui deasupra unei mări de nori la răsărit
+Show password	Arată parola
+Hide password	Ascunde parola

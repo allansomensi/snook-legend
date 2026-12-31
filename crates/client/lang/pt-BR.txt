@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} está na bola 8: caçapa cantada {pocket}
+Reply	Responder
+AI	IA
+All of today's missions	Todas as missões de hoje
+all of today's missions	todas as missões de hoje
+Continue your game	Continuar sua partida
+Create a free account	Criar uma conta grátis
+Frames per second	Quadros por segundo
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Não muda seu rating. Rende experiência e moedas, e você recebe um convite assim que aparecer um adversário: esta partida fica salva.
+Live now	Ao vivo agora
+Looking for an opponent… {t} · you'll be invited to play	Procurando adversário… {t} · você será convidado a jogar
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	As missões contam partidas valendo rating e contra o computador, jogadas até o fim. As moedas chegam assim que uma é cumprida.
+No one free yet? Play while we look	Ninguém livre ainda? Jogue enquanto procuramos
+Play again	Jogar de novo
+Play people online, climb the leagues and keep what you win	Jogue com pessoas online, suba nas ligas e guarde o que ganhar
+Play the AI	Jogar contra a IA
+Reminders	Lembretes
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Com o jogo fechado, no máximo um por dia: sua sequência prestes a acabar, a copa da semana prestes a começar.
+Your first game	Sua primeira partida
+{name} starts at {t}. Come and play!	{name} começa às {t}. Venha jogar!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dias seguidos! Abra o jogo até {t} para manter sua sequência.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 é mais suave: a mesa perde um pouco de nitidez se o celular não der conta. 30 economiza bateria.
+Play {n} games	Jogue {n} partidas
+Win {n} games	Vença {n} partidas
+Play the daily challenge	Jogue o desafio do dia
+Finish {n} drill sessions	Termine {n} sessões de treino
 On the 8-ball: {pocket} pocket	Na bola 8: caçapa {pocket}
 Show ping	Mostrar ping
 Your connection's delay, in online games.	O atraso da sua conexão nas partidas online.
@@ -653,6 +678,7 @@ Username	Usuário
 Usernames have 3–16 letters, digits or underscores.	O usuário deve ter de 3 a 16 letras, números ou _.
 {keys} (jump & massé)	{keys} (pulo e massé)
 You win!	Você venceu!
+You lost	Você perdeu
 Your name	Seu nome
 Your opponent went back to the lounge.	Seu adversário voltou ao salão.
 Your turn	Sua vez
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Convidados não podem jogar por moedas.
 Only items sold for coins can be given.	Só itens vendidos por moedas podem ser presenteados.
 Password changed.	Senha alterada.
 Passwords need 8 or more characters, not only digits.	A senha precisa de 8 ou mais caracteres, não só números.
+This password is too easy to guess. Choose another one.	Essa senha é fácil demais de adivinhar. Escolha outra.
 Recovery e-mail removed.	E-mail de recuperação removido.
 Recovery e-mail saved.	E-mail de recuperação salvo.
 Something went wrong. Please try again.	Algo deu errado. Tente de novo.
@@ -1198,15 +1225,12 @@ ends in {t}	termina em {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	missão cumprida
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	As missões contam partidas valendo rating jogadas até o fim. As moedas chegam assim que uma é cumprida.
 Nothing on the board right now.	Nada no mural por enquanto.
 Open tournaments	Torneios abertos
 {n}/{size} players	{n}/{size} jogadores
 starts in {t}	começa em {t}
 entry {n} coins	inscrição {n} moedas
 See	Ver
-Play {n} rated games	Jogue {n} partidas valendo rating
-Win {n} rated games	Vença {n} partidas valendo rating
 Pot {n} balls	Encaçape {n} bolas
 Pot {n} balls with spin	Encaçape {n} bolas com efeito
 Pot 3 balls in a row in one visit	Encaçape 3 bolas seguidas numa vez
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	O chat foi limpo por {name}.
 Click again to clear	Clique de novo para limpar
 Clear the chat	Limpar o chat
 Players' chat (administrator)	Chat dos jogadores (administrador)
-Play the computer while you wait	Jogar contra o computador enquanto espera
 Looking for an opponent… {t} · the game starts as soon as one is found	Procurando adversário… {t} · a partida começa assim que alguém aparecer
 Stop	Parar
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Entre para comprar moedas.
 Sign in to become VIP.	Entre para virar VIP.
 how play goes on after the break is undecided	ainda não foi decidido como o jogo segue depois da saída
 Finish your game, and leave your table, the queue or your tournament first.	Termine sua partida e saia da sua mesa, da fila ou do seu torneio antes.
+You have the highest bid in an auction: wait for it to end first.	Você tem o maior lance de um leilão: espere ele terminar antes.
 That choice can't be made now.	Essa escolha não pode ser feita agora.
 That medal can't be.	Essa medalha não existe.
 {name}'s tournament	Torneio de {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Poç
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Gruta marinha com um navio ancorado, tesouros, tochas e o pôr do sol ao fundo
 Wet paving, neon signs, paper lanterns and towers in the rain	Calçamento molhado, letreiros de neon, lanternas de papel e torres na chuva
 White marble columns, gold and statues above a sea of clouds at sunrise	Colunas de mármore branco, ouro e estátuas acima de um mar de nuvens ao nascer do sol
+Show password	Mostrar senha
+Hide password	Ocultar senha

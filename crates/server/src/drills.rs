@@ -136,6 +136,7 @@ async fn submit(
     if strokes.len() > d.tries as usize {
         return Err(Refused::BadStroke);
     }
+    let played = strokes.len();
     let checked = code.to_string();
     // A couple at a time: a session is up to fifteen shots to simulate.
     let _permit = server.computer.drills.acquire().await.map_err(|_| Refused::Other)?;
@@ -162,6 +163,11 @@ async fn submit(
         let gained =
             drills::stars(d, score).saturating_sub(before.map_or(0, |b| drills::stars(d, b)));
         crate::account::award_xp(server, me, gained * snook_legend_proto::xp::DRILL_STAR).await;
+    }
+    // Every try taken: a session finished.
+    if played == d.tries as usize {
+        crate::missions::after(server, me, snook_legend_proto::missions::Goal::Drills).await;
+        crate::shop::push_wallet(server, me).await;
     }
     Ok(score)
 }

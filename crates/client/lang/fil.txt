@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	Nasa 8 na si {name}: naka-call ang {pocket}
+Reply	Sumagot
+AI	AI
+All of today's missions	Lahat ng misyon ngayong araw
+all of today's missions	lahat ng misyon ngayong araw
+Continue your game	Ituloy ang laro mo
+Create a free account	Gumawa ng libreng account
+Frames per second	Frame bawat segundo
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Hindi nito binabago ang rating mo. May karanasan at barya, at iimbitahan kang maglaro kapag may nahanap na kalaban: naka-save ang larong ito.
+Live now	Live ngayon
+Looking for an opponent… {t} · you'll be invited to play	Naghahanap ng kalaban… {t} · iimbitahan kang maglaro
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Binibilang ng mga misyon ang mga rated na laro at laro laban sa computer na tinapos. Darating ang coins kapag natapos ang isa.
+No one free yet? Play while we look	Wala pang libre? Maglaro habang naghahanap kami
+Play again	Maglaro ulit
+Play people online, climb the leagues and keep what you win	Makipaglaro online, umakyat sa mga liga at itago ang mapapanalunan mo
+Play the AI	Kalabanin ang AI
+Reminders	Mga paalala
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Kapag sarado ang laro, hanggang isa bawat araw: malapit nang maputol ang sunod-sunod mong araw, o magsisimula na ang lingguhang cup.
+Your first game	Ang una mong laro
+{name} starts at {t}. Come and play!	Magsisimula ang {name} nang {t}. Halika, maglaro!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} araw nang sunod-sunod! Buksan ang laro bago mag-{t} para hindi ito maputol.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	Mas makinis ang 60: hindi gaanong malinaw ang mesa kung hindi kaya ng telepono. Tipid sa baterya ang 30.
+Play {n} games	Maglaro ng {n} laro
+Win {n} games	Manalo ng {n} laro
+Play the daily challenge	Laruin ang daily challenge
+Finish {n} drill sessions	Tapusin ang {n} drill session
 On the 8-ball: {pocket} pocket	Sa 8-ball: {pocket}
 Show ping	Ipakita ang ping
 Your connection's delay, in online games.	Ang delay ng koneksiyon mo sa mga online na laro.
@@ -653,6 +678,7 @@ Username	Username
 Usernames have 3–16 letters, digits or underscores.	3–16 na letra, numero o underscore ang mga username.
 {keys} (jump & massé)	{keys} (jump at massé)
 You win!	Panalo ka!
+You lost	Talo ka
 Your name	Pangalan mo
 Your opponent went back to the lounge.	Bumalik sa lounge ang kalaban mo.
 Your turn	Turn mo
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Hindi puwedeng maglaro para sa coins ang mga guest.
 Only items sold for coins can be given.	Ang mga item lang na ibinebenta sa coins ang puwedeng iregalo.
 Password changed.	Napalitan ang password.
 Passwords need 8 or more characters, not only digits.	Kailangan ng password na may 8 o higit pang character, hindi puro numero.
+This password is too easy to guess. Choose another one.	Masyadong madaling hulaan ang password na ito. Pumili ng iba.
 Recovery e-mail removed.	Inalis ang recovery e-mail.
 Recovery e-mail saved.	Na-save ang recovery e-mail.
 Something went wrong. Please try again.	Nagkaproblema. Subukan ulit.
@@ -1198,15 +1225,12 @@ ends in {t}	matatapos sa loob ng {t}
 {n} h	{n} oras
 {n} min	{n} min
 mission complete	natapos ang misyon
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Binibilang ng mga misyon ang mga rated na larong tinapos. Darating ang coins kapag natapos ang isa.
 Nothing on the board right now.	Walang laman ang board ngayon.
 Open tournaments	Mga bukas na torneo
 {n}/{size} players	{n}/{size} manlalaro
 starts in {t}	magsisimula sa loob ng {t}
 entry {n} coins	entry fee {n} coins
 See	Tingnan
-Play {n} rated games	Maglaro ng {n} rated na laro
-Win {n} rated games	Manalo ng {n} rated na laro
 Pot {n} balls	Magpasok ng {n} bola
 Pot {n} balls with spin	Magpasok ng {n} bola nang may spin
 Pot 3 balls in a row in one visit	Magpasok ng 3 sunod-sunod na bola sa iisang turn
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	Nilinis ni {name} ang chat.
 Click again to clear	I-click ulit para linisin
 Clear the chat	Linisin ang chat
 Players' chat (administrator)	Chat ng mga manlalaro (administrator)
-Play the computer while you wait	Kalabanin ang computer habang naghihintay
 Looking for an opponent… {t} · the game starts as soon as one is found	Naghahanap ng kalaban… {t} · magsisimula ang laro kapag may nahanap
 Stop	Ihinto
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Mag-sign in para makabili ng coins.
 Sign in to become VIP.	Mag-sign in para maging VIP.
 how play goes on after the break is undecided	hindi pa napagpapasyahan kung paano magpapatuloy ang laro pagkatapos ng break
 Finish your game, and leave your table, the queue or your tournament first.	Tapusin muna ang laro mo, at umalis sa mesa mo, sa pila o sa torneo mo.
+You have the highest bid in an auction: wait for it to end first.	Ikaw ang may pinakamataas na bid sa isang auction: hintayin muna itong matapos.
 That choice can't be made now.	Hindi puwedeng gawin ang pagpiling iyan ngayon.
 That medal can't be.	Walang ganoong medalya.
 {name}'s tournament	Torneo ni {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Mga 
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Kuweba sa dagat na may barkong nakaangkla, kayamanan, mga sulo at ang takipsilim sa kabila
 Wet paving, neon signs, paper lanterns and towers in the rain	Basang bangketa, mga karatulang neon, mga parol na papel at mga tore sa ulan
 White marble columns, gold and statues above a sea of clouds at sunrise	Mga haliging puting marmol, ginto at mga estatwa sa ibabaw ng dagat ng ulap sa bukang-liwayway
+Show password	Ipakita ang password
+Hide password	Itago ang password

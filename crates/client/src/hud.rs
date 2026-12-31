@@ -158,6 +158,8 @@ pub enum HudAction {
     DrillAgain(&'static str),
     /// Another attempt against the clock.
     TimeAttackAgain,
+    /// After a new player's first game: the form for an account.
+    CreateAccount,
 }
 
 impl Drop for Hud {
@@ -1052,6 +1054,8 @@ impl Hud {
                 // (The opponent left, or didn't come back in time.)
                 if m.won_by_abandonment() { t("Victory by abandonment") } else { t("You win!") }
                     .to_string()
+            } else if !o.spectator {
+                t("You lost").to_string()
             } else {
                 tw("{name} wins", &[("name", &m.names[over.winner])])
             };
@@ -1086,7 +1090,12 @@ impl Hud {
             let bw = bw.min((w - 60.0) / if friend.is_some() { 3.0 } else { 2.0 });
             let h = RESULT_H + grow;
             let r = Rect::new((sw - w) / 2.0, sh / 2.0 - h / 2.0 - STATS_H / 2.0, w, h);
-            ui.panel(r);
+            // One panel: the result, and the game in numbers under it.
+            let whole = Rect::new(r.x, r.y, w, h + STATS_H);
+            ui.panel(whole);
+            if won {
+                gold_glow(whole);
+            }
             // Put away, to see the table and use the chat.
             let hide = Rect::new(r.x + 10.0, r.y + 10.0, 30.0, 30.0);
             let tip = t("Hide the result to see the table and the chat");
@@ -1094,11 +1103,12 @@ impl Hud {
                 self.result_hidden = Some(result_key);
             }
             let view = &mut self.stats_view;
-            let stats_w = 440.0f32.min(w);
-            let stats = Rect::new((sw - stats_w) / 2.0, r.y + r.h + 8.0, stats_w, STATS_H - 8.0);
+            let stats_w = (w - 20.0).min(520.0);
+            let stats = Rect::new((sw - stats_w) / 2.0, r.y + r.h, stats_w, STATS_H - 4.0);
             draw_match_stats(ui, m, stats, view);
-            crate::ui::rrect_lines(r, 8.0, 2.0, if won { GOLD } else { BORDER });
-            ui.text_centered(&title, sw / 2.0, r.y + 16.0, 28.0, GOLD, true);
+            crate::ui::rrect_lines(whole, 8.0, 2.0, if won { GOLD } else { BORDER });
+            let color = if won || o.spectator { GOLD } else { CREAM };
+            ui.text_centered(&title, sw / 2.0, r.y + 14.0, 30.0, color, true);
             if let Some(name) = self.reportable(m) {
                 let label = t("Report");
                 let bw = ui.text_size(label, 12.0, true).x + 20.0;
@@ -1117,9 +1127,8 @@ impl Hud {
                     &m.names[1 - over.winner],
                 )
             });
-            ui.text_centered(&how, sw / 2.0, r.y + 56.0, 15.0, CREAM, false);
-            let score = format!("{}  {} – {}  {}", m.names[0], m.wins[0], m.wins[1], m.names[1]);
-            ui.text_centered(&score, sw / 2.0, r.y + 82.0, 15.0, CREAM, true);
+            ui.text_centered(&how, sw / 2.0, r.y + 53.0, 15.0, CREAM, false);
+            draw_score(ui, m, r, r.y + 76.0);
             match &o.result {
                 Some(res) if res.rated => {
                     // The rating counts from where it was to where it is,
@@ -1205,6 +1214,7 @@ impl Hud {
             } else if !o.spectator {
                 let can_rematch =
                     !o.opponent_left && !o.rematch_requested && o.tournament.is_none();
+                let no_rematch = o.opponent_left || o.tournament.is_some();
                 let label = if o.rematch_offered { t("Accept rematch") } else { t("Rematch") };
                 let n = if friend.is_some() { 3.0 } else { 2.0 };
                 let x0 = sw / 2.0 - (bw * n + 10.0 * (n - 1.0)) / 2.0;
@@ -1222,7 +1232,14 @@ impl Hud {
                 {
                     action = HudAction::AddFriend(m.names[1 - me].clone());
                 }
-                if ui.button(at(n - 1.0), t("Back to lounge"), true) {
+                // (No rematch to be had: going back is what is left.)
+                let back = at(n - 1.0);
+                let left = if no_rematch {
+                    ui.primary_button(back, t("Back to lounge"))
+                } else {
+                    ui.button(back, t("Back to lounge"), true)
+                };
+                if left {
                     action = HudAction::Lounge;
                 }
             }
@@ -1236,31 +1253,38 @@ impl Hud {
             && m.time_attack.is_none()
         {
             // Larger on a phone, as far as it fits the screen's height.
-            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + STATS_H + 24.0));
+            let first = m.short && m.offer_account;
+            let taller = if first { 42.0 } else { 0.0 };
+            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + taller + STATS_H + 24.0));
             let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let all_computers = m.controllers.iter().all(|c| matches!(c, Controller::Computer(_)));
-            let title = tw("{name} wins!", &[("name", &m.names[over.winner])]);
+            // The player against the computer: whose the game is, in so many
+            // words; two at one computer (or a stored game): the winner's name.
+            let human = |seat: usize| matches!(m.controllers[seat], Controller::Human);
+            let alone = human(0) != human(1) && !m.is_replay();
+            let lost = !human(over.winner) && human(1 - over.winner);
+            let title = match alone {
+                true if lost => t("You lost").to_string(),
+                true => t("You win!").to_string(),
+                false => tw("{name} wins!", &[("name", &m.names[over.winner])]),
+            };
             // Wide enough for the title with a margin (long computer names).
             let w =
-                crate::ui::clamp_soft(ui.text_size(&title, 28.0, true).x + 100.0, 420.0, sw - 20.0);
-            let r = Rect::new((sw - w) / 2.0, sh / 2.0 - 95.0 - STATS_H / 2.0, w, 190.0);
-            ui.panel(r);
+                crate::ui::clamp_soft(ui.text_size(&title, 28.0, true).x + 100.0, 460.0, sw - 20.0);
+            let h = 190.0 + taller;
+            let r = Rect::new((sw - w) / 2.0, sh / 2.0 - h / 2.0 - STATS_H / 2.0, w, h);
+            let whole = Rect::new(r.x, r.y, r.w, r.h + STATS_H);
+            ui.panel(whole);
             let view = &mut self.stats_view;
-            let stats_w = 420.0f32.min(w);
-            let stats = Rect::new((sw - stats_w) / 2.0, r.y + r.h + 8.0, stats_w, STATS_H - 8.0);
+            let stats_w = (w - 20.0).min(520.0);
+            let stats = Rect::new((sw - stats_w) / 2.0, r.y + r.h, stats_w, STATS_H - 4.0);
             draw_match_stats(ui, m, stats, view);
             // The player beat the computer: the title in gold with a trophy
             // and a glow of gold along the top; lost to it: plainer, no
             // trophy (two players at one computer: always the winner's gold).
-            let human = |seat: usize| matches!(m.controllers[seat], Controller::Human);
-            let lost = !human(over.winner) && human(1 - over.winner);
             if !lost {
-                crate::ui::rrect_gradient(
-                    Rect::new(r.x + 1.0, r.y + 1.0, r.w - 2.0, 56.0),
-                    crate::ui::PANEL_RADIUS - 1.0,
-                    Color::new(GOLD.r, GOLD.g, GOLD.b, 0.12),
-                    Color::new(GOLD.r, GOLD.g, GOLD.b, 0.0),
-                );
+                gold_glow(whole);
+                crate::ui::rrect_lines(whole, 8.0, 2.0, GOLD);
                 let tw_ = ui.text_size(&title, 28.0, true).x;
                 crate::icons::draw(
                     Icon::Trophy,
@@ -1290,8 +1314,13 @@ impl Hud {
                 CREAM,
                 false,
             );
-            let score = format!("{}  {} – {}  {}", m.names[0], m.wins[0], m.wins[1], m.names[1]);
-            ui.text_centered(&score, sw / 2.0, r.y + 88.0, 16.0, CREAM, true);
+            if first {
+                let why = t("Play people online, climb the leagues and keep what you win");
+                let (why, size) = ui.fitted(why, 15.0, w - 40.0, true);
+                ui.text_centered(&why, sw / 2.0, r.y + 92.0, size, GOLD, true);
+            } else {
+                draw_score(ui, m, r, r.y + 84.0);
+            }
             // (A stored game being watched ends there.)
             if all_computers && !m.is_replay() {
                 ui.text_centered(
@@ -1321,8 +1350,24 @@ impl Hud {
                 {
                     action = HudAction::MainMenu;
                 }
+            } else if m.short && m.offer_account {
+                // The first game of someone new: an account is what brings
+                // them the rest (said here, never asked before playing).
+                let b = Rect::new(sw / 2.0 - 180.0, r.y + 128.0, 360.0, 40.0);
+                if ui.primary_button(b, t("Create a free account")) {
+                    action = HudAction::CreateAccount;
+                }
+                let half = 175.0;
+                let by = b.y + b.h + 8.0;
+                if ui.button(Rect::new(b.x, by, half, 36.0), t("Play again"), true) {
+                    m.rematch();
+                }
+                let menu = Rect::new(b.x + b.w - half, by, half, 36.0);
+                if ui.button(menu, t("Main menu"), true) {
+                    action = HudAction::MainMenu;
+                }
             } else {
-                let bx = sw / 2.0 - 180.0;
+                let bx = sw / 2.0 - 200.0;
                 // On the tour: after a win, straight on to the next
                 // opponent; after a loss, the same one again.
                 let tour = m.ladder.as_ref().map(|run| run.rung);
@@ -1330,7 +1375,7 @@ impl Hud {
                 let next = tour.filter(|_| won).and_then(|k| {
                     snook_legend_proto::ladder::rung(k as usize + 1).map(|p| (k + 1, p))
                 });
-                let b = Rect::new(bx, r.y + 128.0, 170.0, 38.0);
+                let b = Rect::new(bx, r.y + 128.0, 230.0, 38.0);
                 if let Some((k, p)) = next {
                     let label = tw("Next: {name}", &[("name", &p.name)]);
                     let (label, _) = ui.fitted(&label, 17.0, b.w - 16.0, true);
@@ -1349,7 +1394,7 @@ impl Hud {
                         _ => m.rematch(),
                     }
                 }
-                if ui.button(Rect::new(bx + 190.0, r.y + 128.0, 170.0, 38.0), t("Main menu"), true)
+                if ui.button(Rect::new(bx + 240.0, r.y + 128.0, 160.0, 38.0), t("Main menu"), true)
                 {
                     action = HudAction::MainMenu;
                 }
@@ -2867,11 +2912,36 @@ const RESULT_H: f32 = 220.0;
 /// What a rated game's panel grows by for the league's strip.
 const LEAGUE_H: f32 = 70.0;
 
+/// A glow of gold along the top of a won game's panel.
+fn gold_glow(r: Rect) {
+    crate::ui::rrect_gradient(
+        Rect::new(r.x + 1.0, r.y + 1.0, r.w - 2.0, 56.0),
+        crate::ui::PANEL_RADIUS - 1.0,
+        Color::new(GOLD.r, GOLD.g, GOLD.b, 0.12),
+        Color::new(GOLD.r, GOLD.g, GOLD.b, 0.0),
+    );
+}
+
+/// The games won so far, large in the middle of `r`, a name on each side.
+fn draw_score(ui: &mut Ui, m: &Match, r: Rect, y: f32) {
+    let score = format!("{} – {}", m.wins[0], m.wins[1]);
+    let half = ui.text_size(&score, 22.0, true).x / 2.0 + 14.0;
+    let mid = r.x + r.w / 2.0;
+    ui.text_centered(&score, mid, y, 22.0, CREAM, true);
+    let room = r.w / 2.0 - half - 16.0;
+    let (name, size) = short_name(ui, &m.names[0], 16.0, room);
+    let w = ui.text_size(&name, size, true).x;
+    ui.text(&name, mid - half - w, y + 4.0, size, CREAM, true);
+    let (name, size) = short_name(ui, &m.names[1], 16.0, room);
+    ui.text(&name, mid + half, y + 4.0, size, CREAM, true);
+}
+
 /// The game in numbers, per player (potting success, balls made, best run,
 /// fouls, ball in hand), how the lead went back and forth, and where each
 /// shot was played from.
+/// The lower half of the result's panel: a line parts it from the result.
 fn draw_match_stats(ui: &mut Ui, m: &Match, r: Rect, view: &mut usize) {
-    ui.panel(r);
+    draw_line(r.x + 10.0, r.y, r.x + r.w - 10.0, r.y, 1.0, BORDER);
     let options = [t("Numbers"), t("Momentum"), t("Shot map")];
     let seg = Rect::new(r.x + 10.0, r.y + 8.0, r.w - 20.0, 26.0);
     if let Some(i) = ui.segmented(seg, &options, *view) {
@@ -2891,7 +2961,7 @@ const SEAT_COLORS: [Color; 2] =
 
 /// A player's name for a narrow column: "Computer (Medium)" loses the
 /// level rather than end in "…".
-fn short_name(ui: &Ui, name: &str, size: f32, room: f32) -> (String, f32) {
+pub(crate) fn short_name(ui: &Ui, name: &str, size: f32, room: f32) -> (String, f32) {
     let short = match name.split_once(" (") {
         Some((base, _)) if ui.text_size(name, size - 1.0, true).x > room => base,
         _ => name,

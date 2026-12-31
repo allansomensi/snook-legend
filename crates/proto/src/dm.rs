@@ -59,6 +59,34 @@ pub struct DirectMessage {
     /// friends. Filled in by the server; older servers send none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub links: Vec<String>,
+    /// The message of the conversation it answers, if it does (since 0.15;
+    /// older games show the answer alone).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reply: Option<Quote>,
+}
+
+/// The message another one answers, as the answer shows it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Quote {
+    /// The message's number (it may be gone: a conversation keeps its
+    /// newest ones, an answer keeps the words it quotes).
+    pub id: i64,
+    /// Who wrote it.
+    pub from: String,
+    /// Its first words (see [`quoted`]).
+    pub text: String,
+}
+
+/// The most characters of a message an answer to it quotes.
+pub const MAX_QUOTE_LEN: usize = 140;
+
+/// What an answer to a message saying `text` quotes of it.
+pub fn quoted(text: &str) -> String {
+    if text.chars().count() <= MAX_QUOTE_LEN {
+        return text.to_string();
+    }
+    let cut: String = text.chars().take(MAX_QUOTE_LEN - 1).collect();
+    format!("{}…", cut.trim_end())
 }
 
 /// A conversation, as the list of conversations shows it.
@@ -82,4 +110,26 @@ pub struct DmThread {
 /// Cleans a direct message (see [`crate::clean_text`]).
 pub fn clean_dm(text: &str) -> String {
     crate::clean_text(text, MAX_DM_LEN)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_long_message_is_quoted_by_its_first_words() {
+        assert_eq!(quoted("good game"), "good game");
+        let long = "é".repeat(MAX_QUOTE_LEN + 1);
+        let q = quoted(&long);
+        assert_eq!(q.chars().count(), MAX_QUOTE_LEN);
+        assert!(q.ends_with('…'));
+    }
+
+    #[test]
+    fn a_message_without_an_answer_reads_as_before() {
+        let old = r#"{"id":1,"from":"a","to":"b","text":"hi","at":5}"#;
+        let m: DirectMessage = serde_json::from_str(old).unwrap();
+        assert_eq!(m.reply, None);
+        assert!(!serde_json::to_string(&m).unwrap().contains("reply"));
+    }
 }

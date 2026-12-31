@@ -1,0 +1,13 @@
+# The actions the workflows use are pinned to a commit, so that nobody can
+# change what runs with this repository's secrets by moving a tag. Once a
+# month Dependabot proposes the newer ones, all in one pull request. (The
+# crates' advisories are checked in CI, by cargo audit.)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

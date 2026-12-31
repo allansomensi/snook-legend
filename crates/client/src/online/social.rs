@@ -111,36 +111,38 @@ pub fn note_text(n: &SeekNote) -> String {
 /// A row's second line: `base` in muted text, then the player's status
 /// message (if any) after a dot, cut to `width`.
 pub fn sub_line(ui: &Ui, base: &str, status: &str, x: f32, y: f32, width: f32) -> f32 {
-    let base = ui.ellipsize(base, width, 12.0);
-    ui.text(&base, x, y, 12.0, MUTED, false);
-    let used = ui.text_size(&base, 12.0, false).x;
+    let small = crate::ui::small_text();
+    let base = ui.ellipsize(base, width, small);
+    ui.text(&base, x, y, small, MUTED, false);
+    let used = ui.text_size(&base, small, false).x;
     if status.is_empty() {
         return used;
     }
     let sep = "  ·  ";
-    let sep_w = ui.text_size(sep, 12.0, false).x;
+    let sep_w = ui.text_size(sep, small, false).x;
     let room = width - used - sep_w;
     // Not worth a few letters: leave it for the profile.
     if room < 40.0 {
         return used;
     }
-    ui.text(sep, x + used, y, 12.0, MUTED, false);
-    let status = ui.ellipsize(status, room, 12.0);
-    ui.text(&status, x + used + sep_w, y, 12.0, STATUS_COLOR, false);
-    used + sep_w + ui.text_size(&status, 12.0, false).x
+    ui.text(sep, x + used, y, small, MUTED, false);
+    let status = ui.ellipsize(status, room, small);
+    ui.text(&status, x + used + sep_w, y, small, STATUS_COLOR, false);
+    used + sep_w + ui.text_size(&status, small, false).x
 }
 
 /// "· (globe) on the official rules" after a line `y` high from `x`: a
 /// player (or a note) of the rules other than this player's. Its width.
 pub fn other_rules(ui: &Ui, rules: Rules, x: f32, y: f32, draw: bool) -> f32 {
+    let small = crate::ui::small_text();
     let sep = "  ·  ";
-    let sep_w = ui.text_size(sep, 12.0, false).x;
+    let sep_w = ui.text_size(sep, small, false).x;
     let label = crate::i18n::rules_in(rules);
-    let w = sep_w + 14.0 + 4.0 + ui.text_size(label, 12.0, false).x;
+    let w = sep_w + 14.0 + 4.0 + ui.text_size(label, small, false).x;
     if draw {
-        ui.text(sep, x, y, 12.0, MUTED, false);
+        ui.text(sep, x, y, small, MUTED, false);
         crate::rulesui::mark(rules, vec2(x + sep_w + 7.0, y + 7.0), 14.0);
-        ui.text(label, x + sep_w + 18.0, y, 12.0, crate::rulesui::accent(rules), false);
+        ui.text(label, x + sep_w + 18.0, y, small, crate::rulesui::accent(rules), false);
     }
     w
 }
@@ -462,17 +464,18 @@ impl Online {
     /// A note's text, then the game it asks for (rated or casual, and the
     /// rules when they are not this player's: `mine`).
     pub(super) fn note_line(ui: &Ui, note: &SeekNote, mine: Rules, x: f32, y: f32, width: f32) {
+        let small = crate::ui::small_text();
         let mode = if note.rated { t("rated") } else { t("casual") };
         let mode = format!("  ·  {mode}");
         let other = (note.rules != mine).then(|| other_rules(ui, note.rules, 0.0, 0.0, false));
-        let mode_w = ui.text_size(&mode, 12.0, false).x + other.unwrap_or(0.0);
-        let text = ui.ellipsize(&note_text(note), (width - mode_w).max(20.0), 12.0);
-        ui.text(&text, x, y, 12.0, GOLD, false);
-        let used = ui.text_size(&text, 12.0, false).x;
+        let mode_w = ui.text_size(&mode, small, false).x + other.unwrap_or(0.0);
+        let text = ui.ellipsize(&note_text(note), (width - mode_w).max(20.0), small);
+        ui.text(&text, x, y, small, GOLD, false);
+        let used = ui.text_size(&text, small, false).x;
         if used + mode_w <= width {
-            ui.text(&mode, x + used, y, 12.0, MUTED, false);
+            ui.text(&mode, x + used, y, small, MUTED, false);
             if other.is_some() {
-                let at = x + used + ui.text_size(&mode, 12.0, false).x;
+                let at = x + used + ui.text_size(&mode, small, false).x;
                 other_rules(ui, note.rules, at, y, true);
             }
         }
@@ -480,13 +483,14 @@ impl Online {
 
     /// The rating after a name in a row whose second line is a note.
     pub(super) fn rating_after_name(ui: &Ui, p: &PlayerInfo, x: f32, y: f32, room: f32) {
+        let small = crate::ui::small_text();
         if p.guest {
             return;
         }
         let used = name_width(ui, p, 15.0);
         let text = t(p.tier().name()).to_string();
-        if used + 10.0 + ui.text_size(&text, 12.0, false).x <= room {
-            ui.text(&text, x + used + 10.0, y + 2.5, 12.0, MUTED, false);
+        if used + 10.0 + ui.text_size(&text, small, false).x <= room {
+            ui.text(&text, x + used + 10.0, y + 2.5, small, MUTED, false);
         }
     }
 }

@@ -96,8 +96,14 @@ impl Made {
             self.key = key;
             self.order.clear();
         }
-        let down: Vec<BallId> =
-            m.balls().iter().filter(|b| b.id.is_object() && !b.in_play()).map(|b| b.id).collect();
+        let down: Vec<BallId> = m
+            .balls()
+            .iter()
+            .filter(|b| b.id.is_object() && !b.in_play())
+            // (The balls a short game is played without aren't made.)
+            .filter(|b| !m.short || snook_legend_core::EightBallGame::in_short_game(b.id))
+            .map(|b| b.id)
+            .collect();
         if down.is_empty() {
             self.order.clear();
             return;
@@ -182,7 +188,7 @@ fn avatar(ui: &mut Ui, m: &Match, seat: usize, r: Rect, active: bool) {
         None => CREAM,
     };
     // Whole when it fits (a little smaller if it must), else cut short.
-    let (name, size) = ui.fitted(&m.names[seat], 11.0, r.w - 10.0, true);
+    let (name, size) = crate::hud::short_name(ui, &m.names[seat], 11.0, r.w - 10.0);
     let w = ui.text_size(&name, size, true).x;
     ui.text(&name, r.x + (r.w - w) / 2.0, r.y + r.h - size - 4.5, size, color, true);
     // Online: the country's flag in the top left corner.
@@ -305,7 +311,7 @@ fn rail(ui: &mut Ui, m: &Match, made: &Made, seat: usize, r: Rect, active: bool,
             }
         }
     }
-    for k in used..8 {
+    for k in used..if m.short { 4 } else { 8 } {
         place(k);
     }
     // A daily game: the time left to play, at the far end.

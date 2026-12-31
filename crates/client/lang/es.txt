@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} está en la bola 8: tronera cantada {pocket}
+Reply	Responder
+AI	IA
+All of today's missions	Todas las misiones de hoy
+all of today's missions	todas las misiones de hoy
+Continue your game	Continuar tu partida
+Create a free account	Crear una cuenta gratis
+Frames per second	Cuadros por segundo
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	No cambia tu rating. Da experiencia y monedas, y recibes una invitación en cuanto aparezca un rival: esta partida queda guardada.
+Live now	En vivo ahora
+Looking for an opponent… {t} · you'll be invited to play	Buscando rival… {t} · recibirás una invitación para jugar
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Las misiones cuentan partidas con rating y contra la computadora, jugadas hasta el final. Las monedas llegan en cuanto se cumple una.
+No one free yet? Play while we look	¿Nadie libre aún? Juega mientras buscamos
+Play again	Jugar de nuevo
+Play people online, climb the leagues and keep what you win	Juega con gente en línea, sube en las ligas y conserva lo que ganes
+Play the AI	Jugar contra la IA
+Reminders	Recordatorios
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Con el juego cerrado, como máximo uno al día: tu racha a punto de terminar, la copa semanal a punto de empezar.
+Your first game	Tu primera partida
+{name} starts at {t}. Come and play!	{name} empieza a las {t}. ¡Ven a jugar!
+{n} days in a row! Open the game by {t} to keep your streak.	¡{n} días seguidos! Abre el juego antes de las {t} para mantener tu racha.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 es más fluido: la mesa pierde algo de nitidez si el teléfono no da abasto. 30 ahorra batería.
+Play {n} games	Juega {n} partidas
+Win {n} games	Gana {n} partidas
+Play the daily challenge	Juega el desafío del día
+Finish {n} drill sessions	Termina {n} sesiones de ejercicios
 On the 8-ball: {pocket} pocket	En la bola 8: tronera {pocket}
 Show ping	Mostrar ping
 Your connection's delay, in online games.	El retraso de tu conexión en las partidas en línea.
@@ -653,6 +678,7 @@ Username	Nombre de usuario
 Usernames have 3–16 letters, digits or underscores.	Los nombres de usuario tienen 3–16 letras, números o guiones bajos.
 {keys} (jump & massé)	{keys} (salto y massé)
 You win!	¡Ganaste!
+You lost	Perdiste
 Your name	Tu nombre
 Your opponent went back to the lounge.	Tu rival volvió al salón.
 Your turn	Tu turno
@@ -1161,6 +1187,7 @@ Guests can't play for coins.	Los invitados no pueden jugar por monedas.
 Only items sold for coins can be given.	Solo se pueden regalar objetos que se venden por monedas.
 Password changed.	Contraseña cambiada.
 Passwords need 8 or more characters, not only digits.	La contraseña necesita 8 o más caracteres, no solo números.
+This password is too easy to guess. Choose another one.	Esta contraseña es demasiado fácil de adivinar. Elige otra.
 Recovery e-mail removed.	Correo de recuperación eliminado.
 Recovery e-mail saved.	Correo de recuperación guardado.
 Something went wrong. Please try again.	Algo salió mal. Inténtalo de nuevo.
@@ -1198,15 +1225,12 @@ ends in {t}	termina en {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	misión cumplida
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Las misiones cuentan partidas con rating jugadas hasta el final. Las monedas llegan en cuanto se cumple una.
 Nothing on the board right now.	Nada en el tablón por ahora.
 Open tournaments	Torneos abiertos
 {n}/{size} players	{n}/{size} jugadores
 starts in {t}	empieza en {t}
 entry {n} coins	inscripción {n} monedas
 See	Ver
-Play {n} rated games	Juega {n} partidas con rating
-Win {n} rated games	Gana {n} partidas con rating
 Pot {n} balls	Mete {n} bolas
 Pot {n} balls with spin	Mete {n} bolas con efecto
 Pot 3 balls in a row in one visit	Mete 3 bolas seguidas en un turno
@@ -1261,7 +1285,6 @@ The chat was cleared by {name}.	El chat fue limpiado por {name}.
 Click again to clear	Haz clic otra vez para limpiar
 Clear the chat	Limpiar el chat
 Players' chat (administrator)	Chat de los jugadores (administrador)
-Play the computer while you wait	Jugar contra la computadora mientras esperas
 Looking for an opponent… {t} · the game starts as soon as one is found	Buscando rival… {t} · la partida empieza en cuanto aparezca alguien
 Stop	Detener
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).
@@ -2041,6 +2064,7 @@ Sign in to buy coins.	Inicia sesión para comprar monedas.
 Sign in to become VIP.	Inicia sesión para hacerte VIP.
 how play goes on after the break is undecided	todavía no se decidió cómo sigue el juego después del saque
 Finish your game, and leave your table, the queue or your tournament first.	Termina tu partida y sal de tu mesa, de la cola o de tu torneo antes.
+You have the highest bid in an auction: wait for it to end first.	Tienes la puja más alta en una subasta: espera primero a que termine.
 That choice can't be made now.	Esa elección no se puede hacer ahora.
 That medal can't be.	Esa medalla no existe.
 {name}'s tournament	Torneo de {name}
@@ -2967,3 +2991,5 @@ Potions, a great book, a crystal ball, floating candles and a starry window	Poci
 A sea cave with a ship at anchor, treasure, torches and the sunset beyond	Cueva marina con un barco anclado, tesoros, antorchas y el atardecer al fondo
 Wet paving, neon signs, paper lanterns and towers in the rain	Adoquines mojados, letreros de neón, farolillos de papel y torres bajo la lluvia
 White marble columns, gold and statues above a sea of clouds at sunrise	Columnas de mármol blanco, oro y estatuas sobre un mar de nubes al amanecer
+Show password	Mostrar contraseña
+Hide password	Ocultar contraseña

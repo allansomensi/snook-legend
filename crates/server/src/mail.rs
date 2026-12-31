@@ -525,6 +525,60 @@ pub fn password_changed(lang: Lang, username: &str) -> Mail {
     layout(w)
 }
 
+/// The account's recovery e-mail was changed or removed: told to the
+/// address it was. (The new one is not said: whoever reads this may not be
+/// who changed it.)
+pub fn recovery_email_changed(lang: Lang, username: &str) -> Mail {
+    let w = match lang {
+        Lang::Pt => Words {
+            subject: "O e-mail de recuperação do Snook Legend foi alterado".into(),
+            before: vec![
+                format!("Olá, {username}!"),
+                format!(
+                    "Este endereço deixou de ser o e-mail de recuperação da conta {username} no Snook Legend: ele foi trocado ou removido no jogo, com a senha da conta."
+                ),
+            ],
+            button: None,
+            after: vec![
+                "Foi você? Então está tudo certo, não precisa fazer nada.".into(),
+                "Não foi você? Responda a este e-mail para falar com o suporte.".into(),
+            ],
+            footer: footer(lang, username),
+        },
+        Lang::Es => Words {
+            subject: "El correo de recuperación de Snook Legend cambió".into(),
+            before: vec![
+                format!("¡Hola, {username}!"),
+                format!(
+                    "Esta dirección dejó de ser el correo de recuperación de la cuenta {username} en Snook Legend: se cambió o se quitó en el juego, con la contraseña de la cuenta."
+                ),
+            ],
+            button: None,
+            after: vec![
+                "¿Fuiste tú? Entonces todo está bien, no tienes que hacer nada.".into(),
+                "¿No fuiste tú? Responde a este correo para hablar con el soporte.".into(),
+            ],
+            footer: footer(lang, username),
+        },
+        Lang::En => Words {
+            subject: "Your Snook Legend recovery e-mail was changed".into(),
+            before: vec![
+                format!("Hi {username},"),
+                format!(
+                    "This address is no longer the recovery e-mail of the account {username} on Snook Legend: it was changed or removed in the game, with the account's password."
+                ),
+            ],
+            button: None,
+            after: vec![
+                "Was it you? Then all is well, there is nothing to do.".into(),
+                "Wasn't you? Reply to this e-mail to reach support.".into(),
+            ],
+            footer: footer(lang, username),
+        },
+    };
+    layout(w)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -556,7 +610,8 @@ mod tests {
             let r = password_reset(lang, "ana", "https://s/r#token=t", 60);
             let c = confirm_email(lang, "ana", "ana@example.com", "https://s/c#token=t", 7);
             let p = password_changed(lang, "ana");
-            for m in [&r, &c, &p] {
+            let e = recovery_email_changed(lang, "ana");
+            for m in [&r, &c, &p, &e] {
                 assert!(!m.subject.is_empty());
                 assert!(m.text.contains("ana"));
                 assert!(m.html.starts_with("<!doctype html>"));

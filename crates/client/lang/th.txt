@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} เหลือ​ลูก 8: ขาน​หลุม{pocket}
+Reply	ตอบกลับ
+AI	AI
+All of today's missions	ภารกิจ​วันนี้​ทั้งหมด
+all of today's missions	ภารกิจ​วันนี้​ทั้งหมด
+Continue your game	เล่น​เกม​ของคุณ​ต่อ
+Create a free account	สร้าง​บัญชี​ฟรี
+Frames per second	เฟรม​ต่อ​วินาที
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	เรตติ้ง​ของคุณ​ไม่​เปลี่ยน คุณ​จะ​ได้​ค่า​ประสบการณ์​และ​เหรียญ และ​ได้รับ​คำเชิญ​ทันทีที่​พบ​คู่แข่ง: เกม​นี้​จะ​ถูก​บันทึก​ไว้
+Live now	ถ่ายทอดสด​ตอนนี้
+Looking for an opponent… {t} · you'll be invited to play	กำลัง​หา​คู่แข่ง… {t} · คุณ​จะ​ได้รับ​คำเชิญ​ให้​เล่น
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	ภารกิจ​นับ​เกม​จัดอันดับ​และ​เกม​กับ​คอมพิวเตอร์​ที่​เล่น​จน​จบ คุณ​จะ​ได้​เหรียญ​ทันทีที่​ทำ​ภารกิจ​สำเร็จ
+No one free yet? Play while we look	ยัง​ไม่มี​ใคร​ว่าง? เล่น​ระหว่าง​ที่​เรา​หา
+Play again	เล่น​อีกครั้ง
+Play people online, climb the leagues and keep what you win	เล่น​กับ​ผู้คน​ออนไลน์ ไต่​ลีก และ​เก็บ​สิ่ง​ที่​คุณ​ชนะ
+Play the AI	เล่น​กับ AI
+Reminders	การ​แจ้ง​เตือน
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	เมื่อ​ปิด​เกม​อยู่ ไม่​เกิน​วัน​ละ​ครั้ง: สถิติ​ต่อเนื่อง​ใกล้​ขาด หรือ​ถ้วย​ประจำ​สัปดาห์​ใกล้​เริ่ม
+Your first game	เกม​แรก​ของคุณ
+{name} starts at {t}. Come and play!	{name} เริ่ม​เวลา {t} มา​เล่น​กัน!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} วัน​ติดต่อกัน! เปิด​เกม​ก่อน {t} เพื่อ​รักษา​สถิติ
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 ลื่น​กว่า: โต๊ะ​จะ​คมชัด​น้อยลง​ถ้า​โทรศัพท์​ตาม​ไม่​ทัน 30 ประหยัด​แบตเตอรี่
+Play {n} games	เล่น {n} เกม
+Win {n} games	ชนะ {n} เกม
+Play the daily challenge	เล่น​ชาเลนจ์​ประจำวัน
+Finish {n} drill sessions	ฝึก​ให้​จบ {n} ครั้ง
 On the 8-ball: {pocket} pocket	เหลือ​ลูก 8: หลุม{pocket}
 Show ping	แสดงปิง
 Your connection's delay, in online games.	ความหน่วง​ของ​การ​เชื่อมต่อ​ใน​เกม​ออนไลน์
@@ -1199,15 +1224,12 @@ ends in {t}	สิ้นสุดใน {t}
 {n} h	{n} ชม.
 {n} min	{n} นาที
 mission complete	ภารกิจสำเร็จ
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	ภารกิจ​นับ​เฉพาะ​เกม​จัดอันดับ​ที่​เล่น​จน​จบ คุณ​จะ​ได้​เหรียญ​ทันทีที่​ทำ​ภารกิจ​สำเร็จ
 Nothing on the board right now.	ตอนนี้​ไม่​มี​อะไร​บน​บอร์ด
 Open tournaments	ทัวร์นาเมนต์​ที่​เปิด​อยู่
 {n}/{size} players	ผู้เล่น {n}/{size}
 starts in {t}	เริ่มใน {t}
 entry {n} coins	ค่าสมัคร {n} เหรียญ
 See	ดู
-Play {n} rated games	เล่น​เกม​จัดอันดับ {n} เกม
-Win {n} rated games	ชนะ​เกม​จัดอันดับ {n} เกม
 Pot {n} balls	แทงลง {n} ลูก
 Pot {n} balls with spin	แทงลง {n} ลูก​โดย​ใส่​สปิน
 Pot 3 balls in a row in one visit	แทงลง​ติดต่อกัน 3 ลูก​ใน​ตาเดียว
@@ -1262,7 +1284,6 @@ The chat was cleared by {name}.	{name} ล้าง​แชท​แล้ว
 Click again to clear	คลิก​อีกครั้ง​เพื่อ​ล้าง
 Clear the chat	ล้างแชท
 Players' chat (administrator)	แชท​ของ​ผู้เล่น (ผู้ดูแล​ระบบ)
-Play the computer while you wait	เล่น​กับ​คอมพิวเตอร์​ระหว่าง​รอ
 Looking for an opponent… {t} · the game starts as soon as one is found	กำลัง​หา​คู่แข่ง… {t} · เกม​จะ​เริ่ม​ทันทีที่​พบ​คู่แข่ง
 Stop	หยุด
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

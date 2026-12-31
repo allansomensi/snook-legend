@@ -1469,7 +1469,7 @@ async fn account_security(store: &Store) {
 /// 0030 and 0038).
 async fn match_social(store: &Store) {
     use snook_legend_proto::analysis::{ShotAnalysis, Tally};
-    use snook_legend_server::store::DM_KEPT;
+    use snook_legend_server::store::{DM_KEPT, DmQuote};
     let make = |name: &'static str| async move { store.create_user(&new_user(name)).await };
     let a = make("ms_a").await.unwrap().unwrap().id;
     let b = make("ms_b").await.unwrap().unwrap().id;
@@ -1481,9 +1481,9 @@ async fn match_social(store: &Store) {
     assert_eq!(store.account_settings(a).await.unwrap(), Some((r#"{"a":1}"#.into(), 2)));
     // Conversations.
     for k in 0..(DM_KEPT + 3) {
-        store.dm_send(a, b, &format!("m{k}"), 100 + k as i64).await.unwrap();
+        store.dm_send(a, b, &format!("m{k}"), 100 + k as i64, None).await.unwrap();
     }
-    let from_c = store.dm_send(c, a, "from c", 5000).await.unwrap();
+    let from_c = store.dm_send(c, a, "from c", 5000, None).await.unwrap();
     assert_eq!((from_c.from, from_c.to, from_c.read_at, from_c.delivered_at), (c, a, None, None));
     let ab = store.dm_history(b, a, None, 10).await.unwrap();
     assert_eq!(ab.len(), 10);
@@ -1515,17 +1515,17 @@ async fn match_social(store: &Store) {
     let d = make("ms_d").await.unwrap().unwrap().id;
     assert_eq!(store.dm_waiting(a, b).await.unwrap(), DM_KEPT as u32, "b never answered");
     assert_eq!(store.dm_waiting(b, a).await.unwrap(), 0);
-    let at_last = store.dm_send(b, a, "at last", 7000).await.unwrap();
+    let at_last = store.dm_send(b, a, "at last", 7000, None).await.unwrap();
     assert_eq!(store.dm_waiting(a, b).await.unwrap(), 0);
-    store.dm_send(a, b, "!", 7001).await.unwrap();
+    store.dm_send(a, b, "!", 7001, None).await.unwrap();
     assert_eq!(store.dm_waiting(a, b).await.unwrap(), 1);
     assert_eq!(store.dm_waiting(c, a).await.unwrap(), 1);
     // a started the one with b (long ago), c the one with a; a writes to d.
     assert_eq!(store.dm_started(a, 0).await.unwrap(), 1);
     assert_eq!(store.dm_started(a, 7000).await.unwrap(), 0);
     assert_eq!(store.dm_started(c, 0).await.unwrap(), 1);
-    store.dm_send(a, d, "hello", 8000).await.unwrap();
-    let hi = store.dm_send(d, a, "hi", 8001).await.unwrap();
+    store.dm_send(a, d, "hello", 8000, None).await.unwrap();
+    let hi = store.dm_send(d, a, "hi", 8001, None).await.unwrap();
     assert_eq!(store.dm_started(a, 7500).await.unwrap(), 1);
     assert_eq!(store.dm_started(d, 0).await.unwrap(), 0);
     // a signs in: what b and d wrote waits no more (each is told so).
@@ -1534,13 +1534,19 @@ async fn match_social(store: &Store) {
     assert_eq!(waited, [(b, at_last.id), (d, hi.id)]);
     // Read before it was delivered (a game reading at once): delivered too.
     let e = make("ms_e").await.unwrap().unwrap().id;
-    store.dm_send(e, c, "one", 8600).await.unwrap();
-    let two = store.dm_send(e, c, "two", 8601).await.unwrap();
+    store.dm_send(e, c, "one", 8600, None).await.unwrap();
+    let two = store.dm_send(e, c, "two", 8601, None).await.unwrap();
     assert_eq!(store.dm_read(c, e, 8700).await.unwrap(), Some(two.id));
     let rows = store.dm_history(c, e, None, 10).await.unwrap();
     assert_eq!(rows.len(), 2);
     assert!(rows.iter().all(|m| (m.read_at, m.delivered_at) == (Some(8700), Some(8700))));
     assert!(store.dm_delivered_to(c, 8800).await.unwrap().is_empty());
+    // An answer keeps what it quotes; a message of others isn't found.
+    let quote = DmQuote { id: two.id, from: e, text: "two".into() };
+    store.dm_send(c, e, "three", 8900, Some(&quote)).await.unwrap();
+    assert_eq!(store.dm_history(c, e, None, 1).await.unwrap()[0].reply, Some(quote));
+    assert_eq!(store.dm_between(c, e, two.id).await.unwrap().map(|m| m.id), Some(two.id));
+    assert_eq!(store.dm_between(a, e, two.id).await.unwrap(), None);
     // The quick phrases only.
     store.set_phrases_only(c, true).await.unwrap();
     assert!(store.user_by_id(c).await.unwrap().unwrap().chat_phrases_only);

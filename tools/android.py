@@ -17,7 +17,8 @@ Needs:
     $ANDROID_HOME/ndk)
   - a JDK, 17 or later (javac, jarsigner, keytool)
   - bundletool: downloaded into the Cargo target folder the first time and
-    checked against its SHA-256
+    checked against its SHA-256, as are Google Play's libraries for the
+    in-app review (LIBRARIES)
 
 Native debug symbols: the release library is built with its symbol table
 (the desktop's release profile strips it), and the copy packed into the app
@@ -83,6 +84,21 @@ BUNDLETOOL_URL = (
     f"{BUNDLETOOL_VERSION}/bundletool-all-{BUNDLETOOL_VERSION}.jar"
 )
 BUNDLETOOL_SHA256 = "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29"
+
+# Google Play's in-app review and what it needs, from Google's own Maven
+# repository: (path, file's SHA-256). Their classes go into the app; the one
+# activity they bring is in android/AndroidManifest.xml.
+GOOGLE_MAVEN = "https://dl.google.com/android/maven2/"
+LIBRARIES = [
+    ("com/google/android/play/review/2.0.2/review-2.0.2.aar",
+     "1602026678231dba0f7482d1244e45ff83d9ff22fc8b6d6be8961228ac7a32dd"),
+    ("com/google/android/play/core-common/2.0.4/core-common-2.0.4.aar",
+     "36400824014fc61d9379b13dd1ab13f6514847fb04347c0fdfe618bace78f3ed"),
+    ("com/google/android/gms/play-services-tasks/18.2.0/play-services-tasks-18.2.0.aar",
+     "7f2aaa8f502068eaf54356ca92aec04271d6e7c416c52c45c0d23440fcbd1654"),
+    ("com/google/android/gms/play-services-basement/18.4.0/play-services-basement-18.4.0.aar",
+     "ce5c936fd66814b3602f5c6a5e929911ff973d4b05f6de9996da596bef97cad2"),
+]
 
 DEBUG_PASSWORD = "android"
 
@@ -247,18 +263,51 @@ def strip_library(lib: Path, ndk: Path, work: Path, abi: str) -> tuple[Path, Pat
     return packed, symbols
 
 
-def build_dex(work: Path, platform: Path, build_tools: Path) -> Path:
-    """The activity (android/java) and miniquad's QuadNative, as classes.dex."""
+def library_jars(target: Path, work: Path) -> list[Path]:
+    """The classes of LIBRARIES (each one's classes.jar), downloaded into the
+    Cargo target folder the first time and always checked."""
+    jars, wrong = [], []
+    for path, sha256 in LIBRARIES:
+        name = path.rsplit("/", 1)[1]
+        aar = target / "android" / name
+        if aar.exists():
+            data = aar.read_bytes()
+        else:
+            print(f"downloading {GOOGLE_MAVEN}{path}", flush=True)
+            data = urllib.request.urlopen(GOOGLE_MAVEN + path, timeout=120).read()
+        found = hashlib.sha256(data).hexdigest()
+        if found != sha256:
+            aar.unlink(missing_ok=True)
+            wrong.append(f"{name}: SHA-256 {found}")
+            continue
+        aar.parent.mkdir(parents=True, exist_ok=True)
+        aar.write_bytes(data)
+        jar = work / f"{Path(name).stem}.jar"
+        with zipfile.ZipFile(aar) as z:
+            jar.write_bytes(z.read("classes.jar"))
+        jars.append(jar)
+    if wrong:
+        fail("not the libraries expected:\n  " + "\n  ".join(wrong))
+    return jars
+
+
+def build_dex(work: Path, platform: Path, build_tools: Path, jars: list[Path]) -> Path:
+    """The activity (android/java), miniquad's QuadNative and Google Play's
+    libraries (`jars`), as classes.dex."""
     sources = sorted((ANDROID / "java").rglob("*.java"))
     sources.append(ROOT / "vendor" / "miniquad" / "java" / "QuadNative.java")
     classes = work / "classes"
     classes.mkdir()
-    run(["javac", "--release", "11", "-Xlint:all,-options", "-classpath", platform,
+    # (classfile: the libraries mention annotations that aren't packed.)
+    run(["javac", "--release", "11", "-Xlint:all,-options,-classfile",
+         "-classpath", os.pathsep.join(str(p) for p in [platform, *jars]),
          "-d", classes, *sources])
     dex = work / "dex"
     dex.mkdir()
     run([build_tools / "d8", "--release", "--min-api", MIN_SDK, "--lib", platform,
-         "--output", dex, *sorted(classes.rglob("*.class"))])
+         "--output", dex, *sorted(classes.rglob("*.class")), *jars])
+    if (dex / "classes2.dex").exists():
+        fail("the classes no longer fit in one classes.dex")
     return dex / "classes.dex"
 
 
@@ -423,7 +472,7 @@ def main() -> None:
             for abi, lib in built.items():
                 libraries[abi], symbols[abi] = strip_library(lib, ndk, work, abi)
         key = signing_key(target, work, args.require_upload_key)
-        dex = build_dex(work, platform, build_tools)
+        dex = build_dex(work, platform, build_tools, library_jars(target, work))
         name = f"snook-legend-{version}" + ("" if key.upload else "-debug-key")
         if want_aab:
             linked = link_resources(work, platform, build_tools, version, False)

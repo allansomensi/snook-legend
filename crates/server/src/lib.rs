@@ -1981,6 +1981,10 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
             ClientMsg::LadderClaim { replay } => {
                 computer::spawn_claim(server.clone(), me.clone(), replay, tx.clone())
             }
+            ClientMsg::ComputerGame { opponent, replay } => {
+                let (server, me) = (server.clone(), me.clone());
+                tokio::spawn(async move { computer::game(&server, &me, &opponent, replay).await });
+            }
             ClientMsg::GhostStyle { username } => {
                 computer::spawn_ghost(server.clone(), me.clone(), username, tx.clone())
             }
@@ -2366,6 +2370,7 @@ fn is_query_msg(msg: &ClientMsg) -> bool {
             | ClientMsg::CorrChoose { .. }
             | ClientMsg::CorrResign { .. }
             | ClientMsg::LadderClaim { .. }
+            | ClientMsg::ComputerGame { .. }
             | ClientMsg::GhostStyle { .. }
             | ClientMsg::Inbox
             | ClientMsg::InboxRead { .. }
@@ -2414,6 +2419,7 @@ fn is_account_msg(msg: &ClientMsg) -> bool {
     matches!(
         msg,
         ClientMsg::LadderClaim { .. }
+            | ClientMsg::ComputerGame { .. }
             | ClientMsg::GhostStyle { .. }
             | ClientMsg::Inbox
             | ClientMsg::InboxRead { .. }

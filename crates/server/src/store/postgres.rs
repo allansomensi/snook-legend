@@ -571,6 +571,39 @@ impl PgStore {
         Ok(added > 0)
     }
 
+    pub async fn computer_game(
+        &self,
+        user_id: i64,
+        seed: u64,
+        day: i64,
+        cap: u32,
+        at: i64,
+    ) -> StoreResult<bool> {
+        // One at a time for each account (two arriving together would both
+        // see room for one).
+        let mut tx = self.pool.begin().await?;
+        query("SELECT id FROM users WHERE id = $1 FOR UPDATE")
+            .bind(user_id)
+            .fetch_optional(&mut *tx)
+            .await?;
+        let added = query(
+            "INSERT INTO computer_games (user_id, seed, day, played_at)
+             SELECT $1, $2, $3, $4
+             WHERE (SELECT COUNT(*) FROM computer_games WHERE user_id = $1 AND day = $3) < $5
+             ON CONFLICT (user_id, seed) DO NOTHING",
+        )
+        .bind(user_id)
+        .bind(seed as i64)
+        .bind(day)
+        .bind(at)
+        .bind(cap as i64)
+        .execute(&mut *tx)
+        .await?
+        .rows_affected();
+        tx.commit().await?;
+        Ok(added > 0)
+    }
+
     pub async fn issue_ladder_ticket(
         &self,
         user_id: i64,
@@ -1110,6 +1143,7 @@ impl PgStore {
             "DELETE FROM achievements WHERE user_id = $1",
             "DELETE FROM ladder_claims WHERE user_id = $1",
             "DELETE FROM ladder_tickets WHERE user_id = $1",
+            "DELETE FROM computer_games WHERE user_id = $1",
             "DELETE FROM cup_medals WHERE user_id = $1",
             "DELETE FROM staff_notes WHERE user_id = $1",
             "UPDATE gifts SET message = '' WHERE from_id = $1",

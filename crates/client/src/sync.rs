@@ -33,6 +33,7 @@ pub const PORTABLE: &[&str] = &[
     "shot_clock",
     "tv_view",
     "desktop_notifications",
+    "reminders",
     "interface_sounds",
     "reduce_motion",
     "focus_mode",
@@ -90,6 +91,12 @@ pub fn apply(config: &Config, data: &str) -> Option<Config> {
     out.last_version = config.last_version.clone();
     out.coached = config.coached;
     out.coach_step = config.coach_step;
+    out.first_game = config.first_game;
+    // This device's own.
+    out.streak_days = config.streak_days;
+    out.streak_day = config.streak_day;
+    out.wins = config.wins;
+    out.review_day = config.review_day;
     Some(out)
 }
 

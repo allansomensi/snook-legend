@@ -76,6 +76,8 @@ const APPLIED: &[(&str, &str)] = &[
         "0042_three_stars_perfect.sql",
         "8a0286c94b5a13f90ff57518e63c6be0dbb51ad1cfaefd0f52d6ae191ab246ce",
     ),
+    ("0043_dm_replies.sql", "ee507ea6e123d77b12a7fede7b440a91745ea5f825377cbd51e242deb83fa2da"),
+    ("0044_computer_games.sql", "fcbe4656eea773b229c642b7ab8a3a007cdac8253c421cdf756420ecdc4a1d3f"),
 ];
 
 #[test]

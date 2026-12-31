@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} est sur la 8 : poche annoncée {pocket}
+Reply	Répondre
+AI	IA
+All of today's missions	Toutes les missions du jour
+all of today's missions	toutes les missions du jour
+Continue your game	Reprendre votre partie
+Create a free account	Créer un compte gratuit
+Frames per second	Images par seconde
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Votre classement ne change pas. Elle rapporte de l'expérience et des pièces, et vous êtes invité à jouer dès qu'un adversaire est trouvé : cette partie reste enregistrée.
+Live now	En direct
+Looking for an opponent… {t} · you'll be invited to play	Recherche d'un adversaire… {t} · vous serez invité à jouer
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Les missions comptent les parties classées et contre l'ordinateur, jouées jusqu'au bout. Les pièces arrivent dès qu'une mission est accomplie.
+No one free yet? Play while we look	Personne de libre ? Jouez en attendant
+Play again	Rejouer
+Play people online, climb the leagues and keep what you win	Jouez en ligne, montez dans les ligues et gardez ce que vous gagnez
+Play the AI	Affronter l'IA
+Reminders	Rappels
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Jeu fermé, un par jour au maximum : votre série sur le point de s'arrêter, la coupe de la semaine sur le point de commencer.
+Your first game	Votre première partie
+{name} starts at {t}. Come and play!	{name} commence à {t}. Venez jouer !
+{n} days in a row! Open the game by {t} to keep your streak.	{n} jours d'affilée ! Ouvrez le jeu avant {t} pour garder votre série.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 est plus fluide : la table perd en netteté si le téléphone ne suit pas. 30 économise la batterie.
+Play {n} games	Jouez {n} parties
+Win {n} games	Gagnez {n} parties
+Play the daily challenge	Jouez le défi du jour
+Finish {n} drill sessions	Terminez {n} séances d'exercices
 On the 8-ball: {pocket} pocket	Sur la 8 : poche {pocket}
 Show ping	Afficher le ping
 Your connection's delay, in online games.	La latence de votre connexion, dans les parties en ligne.
@@ -1199,15 +1224,12 @@ ends in {t}	se termine dans {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	mission accomplie
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Les missions comptent les parties classées jouées jusqu'au bout. Les pièces arrivent dès qu'une mission est accomplie.
 Nothing on the board right now.	Rien au tableau pour le moment.
 Open tournaments	Tournois ouverts
 {n}/{size} players	{n}/{size} joueurs
 starts in {t}	commence dans {t}
 entry {n} coins	inscription {n} pièces
 See	Voir
-Play {n} rated games	Jouez {n} parties classées
-Win {n} rated games	Gagnez {n} parties classées
 Pot {n} balls	Empochez {n} billes
 Pot {n} balls with spin	Empochez {n} billes avec effet
 Pot 3 balls in a row in one visit	Empochez 3 billes d'affilée dans le même tour
@@ -1262,7 +1284,6 @@ The chat was cleared by {name}.	Le chat a été vidé par {name}.
 Click again to clear	Cliquez à nouveau pour vider
 Clear the chat	Vider le chat
 Players' chat (administrator)	Chat des joueurs (administrateur)
-Play the computer while you wait	Affronter l'ordinateur en attendant
 Looking for an opponent… {t} · the game starts as soon as one is found	Recherche d'un adversaire… {t} · la partie commence dès qu'il est trouvé
 Stop	Arrêter
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

@@ -10,6 +10,14 @@ pub const WIN: u32 = 60;
 pub const LOSS: u32 = 30;
 /// And for each object ball made in it.
 pub const PER_BALL: u32 = 2;
+/// A game against the computer played to the end, and each ball made in it
+/// (half of an online one's; [`COMPUTER_GAMES_A_DAY`] of them a day).
+pub const COMPUTER_WIN: u32 = 30;
+pub const COMPUTER_LOSS: u32 = 15;
+pub const COMPUTER_PER_BALL: u32 = 1;
+pub const COMPUTER_GAMES_A_DAY: u32 = 10;
+/// The day's missions all complete.
+pub const ALL_MISSIONS: u32 = 40;
 /// An attempt at the daily challenge, and each ball made in it.
 pub const DAILY_ATTEMPT: u32 = 10;
 pub const DAILY_PER_BALL: u32 = 5;

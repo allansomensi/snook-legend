@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} är på 8-bollen: anmält hål {pocket}
+Reply	Svara
+AI	AI
+All of today's missions	Alla dagens uppdrag
+all of today's missions	alla dagens uppdrag
+Continue your game	Fortsätt ditt parti
+Create a free account	Skapa ett gratis konto
+Frames per second	Bilder per sekund
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Din rating ändras inte. Du får erfarenhet och mynt, och blir inbjuden så fort en motståndare hittas: det här partiet sparas.
+Live now	Live just nu
+Looking for an opponent… {t} · you'll be invited to play	Söker motståndare… {t} · du blir inbjuden att spela
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Uppdrag räknar rankade partier och partier mot datorn som spelats till slut. Mynten kommer så fort ett är klart.
+No one free yet? Play while we look	Ingen ledig än? Spela medan vi letar
+Play again	Spela igen
+Play people online, climb the leagues and keep what you win	Spela mot andra online, klättra i ligorna och behåll det du vinner
+Play the AI	Spela mot AI:n
+Reminders	Påminnelser
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	När spelet är stängt, högst en om dagen: din svit är på väg att brytas, veckocupen börjar snart.
+Your first game	Ditt första parti
+{name} starts at {t}. Come and play!	{name} börjar {t}. Kom och spela!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dagar i rad! Öppna spelet före {t} för att behålla sviten.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 är mjukare: bordet blir mindre skarpt om telefonen inte hinner med. 30 sparar batteri.
+Play {n} games	Spela {n} partier
+Win {n} games	Vinn {n} partier
+Play the daily challenge	Spela dagens utmaning
+Finish {n} drill sessions	Slutför {n} övningspass
 On the 8-ball: {pocket} pocket	På 8-bollen: {pocket}
 Show ping	Visa ping
 Your connection's delay, in online games.	Din anslutnings fördröjning i onlinepartier.
@@ -1199,15 +1224,12 @@ ends in {t}	slutar om {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	uppdrag klart
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Uppdrag räknar rankade partier som spelats till slut. Mynten kommer så fort ett är klart.
 Nothing on the board right now.	Inget på tavlan just nu.
 Open tournaments	Öppna turneringar
 {n}/{size} players	{n}/{size} spelare
 starts in {t}	börjar om {t}
 entry {n} coins	insats {n} mynt
 See	Visa
-Play {n} rated games	Spela {n} rankade partier
-Win {n} rated games	Vinn {n} rankade partier
 Pot {n} balls	Sänk {n} bollar
 Pot {n} balls with spin	Sänk {n} bollar med skruv
 Pot 3 balls in a row in one visit	Sänk 3 bollar i rad under samma tur
@@ -1262,7 +1284,6 @@ The chat was cleared by {name}.	Chatten rensades av {name}.
 Click again to clear	Klicka igen för att rensa
 Clear the chat	Rensa chatten
 Players' chat (administrator)	Spelarnas chatt (administratör)
-Play the computer while you wait	Spela mot datorn medan du väntar
 Looking for an opponent… {t} · the game starts as soon as one is found	Söker motståndare… {t} · partiet börjar så fort någon hittas
 Stop	Stoppa
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

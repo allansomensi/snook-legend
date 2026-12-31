@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} на вісімці: замовлена {pocket} луза
+Reply	Відповісти
+AI	ШІ
+All of today's missions	Усі сьогоднішні місії
+all of today's missions	усі сьогоднішні місії
+Continue your game	Продовжити партію
+Create a free account	Створити безкоштовний обліковий запис
+Frames per second	Кадрів за секунду
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Рейтинг не змінюється. Ви отримуєте досвід і монети, а щойно знайдеться суперник, прийде запрошення: ця партія збережеться.
+Live now	Зараз наживо
+Looking for an opponent… {t} · you'll be invited to play	Пошук суперника… {t} · вас запросять до гри
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Місії зараховують рейтингові партії та партії з комп’ютером, зіграні до кінця. Монети надходять, щойно місію виконано.
+No one free yet? Play while we look	Поки нікого? Грайте, доки ми шукаємо
+Play again	Зіграти ще
+Play people online, climb the leagues and keep what you win	Грайте з людьми онлайн, піднімайтеся в лігах і зберігайте все, що виграли
+Play the AI	Зіграти з ШІ
+Reminders	Нагадування
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Коли гру закрито, не більше одного на день: ваша серія от-от перерветься, кубок тижня от-от почнеться.
+Your first game	Ваша перша партія
+{name} starts at {t}. Come and play!	{name}: початок о {t}. Приходьте грати!
+{n} days in a row! Open the game by {t} to keep your streak.	Днів поспіль: {n}! Відкрийте гру до {t}, щоб зберегти серію.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 — плавніше: стіл стане менш чітким, якщо телефон не встигає. 30 заощаджує заряд.
+Play {n} games	Зіграйте партії: {n}
+Win {n} games	Виграйте партії: {n}
+Play the daily challenge	Зіграйте у виклик дня
+Finish {n} drill sessions	Завершіть вправи: {n}
 On the 8-ball: {pocket} pocket	На вісімці: {pocket} луза
 Show ping	Показувати пінг
 Your connection's delay, in online games.	Затримка вашого з’єднання в онлайн-партіях.
@@ -1199,15 +1224,12 @@ ends in {t}	закінчиться через {t}
 {n} h	{n} год
 {n} min	{n} хв
 mission complete	місію виконано
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Місії зараховують рейтингові партії, зіграні до кінця. Монети надходять, щойно місію виконано.
 Nothing on the board right now.	На дошці поки нічого.
 Open tournaments	Відкриті турніри
 {n}/{size} players	гравці: {n}/{size}
 starts in {t}	почнеться через {t}
 entry {n} coins	внесок {n} монет
 See	Переглянути
-Play {n} rated games	Зіграйте рейтингові партії: {n}
-Win {n} rated games	Виграйте рейтингові партії: {n}
 Pot {n} balls	Забийте кулі: {n}
 Pot {n} balls with spin	Забийте кулі з гвинтом: {n}
 Pot 3 balls in a row in one visit	Забийте 3 кулі поспіль за один підхід
@@ -1262,7 +1284,6 @@ The chat was cleared by {name}.	{name}: чат очищено.
 Click again to clear	Клацніть ще раз, щоб очистити
 Clear the chat	Очистити чат
 Players' chat (administrator)	Чат гравців (адміністратор)
-Play the computer while you wait	Грати з комп’ютером під час очікування
 Looking for an opponent… {t} · the game starts as soon as one is found	Пошук суперника… {t} · партія почнеться, щойно його буде знайдено
 Stop	Зупинити
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

@@ -32,6 +32,13 @@ const GHOST_RATE: f64 = 1.0 / 8.0;
 /// A measured style is kept this long (unless the player plays again).
 const GHOST_CACHE: Duration = Duration::from_secs(30 * 60);
 const GHOST_CACHE_SIZE: usize = 500;
+/// Games against the computer one account may send: a few at once, then
+/// one a minute.
+const GAME_BURST: f64 = 5.0;
+const GAME_RATE: f64 = 1.0 / 60.0;
+/// How long one waits for its turn to be checked (nobody is waiting for
+/// the answer).
+const GAME_WAIT: Duration = Duration::from_secs(120);
 
 /// Shared state: the queues, the per-account limits and the measured styles.
 pub struct Computer {
@@ -39,6 +46,11 @@ pub struct Computer {
     styles: Semaphore,
     /// Drill sessions being scored (each simulates up to fifteen shots).
     pub(crate) drills: Semaphore,
+    /// Games against the computer being checked.
+    games: Semaphore,
+    /// How often one account may send one (several at once: the ones
+    /// played while offline).
+    game_limits: Mutex<crate::limits::Buckets<i64>>,
     last_claim: Mutex<HashMap<i64, Instant>>,
     ghost_limits: Mutex<crate::limits::Buckets<i64>>,
     /// user -> (when, their latest match then, the style).
@@ -57,6 +69,8 @@ impl Default for Computer {
             claims: Semaphore::new(1),
             styles: Semaphore::new(2),
             drills: Semaphore::new(2),
+            games: Semaphore::new(1),
+            game_limits: Mutex::new(crate::limits::Buckets::new(GAME_BURST, GAME_RATE)),
             last_claim: Mutex::new(HashMap::new()),
             ghost_limits: Mutex::new(crate::limits::Buckets::new(GHOST_BURST, GHOST_RATE)),
             cache: Mutex::new(HashMap::new()),
@@ -112,6 +126,57 @@ impl Computer {
         }
         cache.insert(user, (Instant::now(), latest, style));
     }
+}
+
+/// A game `me` played against the computer to the end: played again here,
+/// then it brings experience, a few coins and progress in the missions.
+/// Each rack once, and [`snook_legend_proto::xp::COMPUTER_GAMES_A_DAY`] a
+/// day; one that doesn't check out uses up its turn.
+pub async fn game(server: &Server, me: &User, opponent: &str, replay: Replay) {
+    use snook_legend_proto::xp;
+    if server.config.settings.lan
+        || replay.strokes.len() > ladder::MAX_STROKES
+        || replay.strokes.len() < crate::account::MIN_SHOTS_FOR_COINS as usize
+    {
+        return;
+    }
+    let Some(player) = ladder::player_of(opponent) else { return };
+    if !lock(&server.computer.game_limits).take(me.id) {
+        return;
+    }
+    let t = now();
+    let day = crate::store::day_of(t);
+    match server.store.computer_game(me.id, replay.seed, day, xp::COMPUTER_GAMES_A_DAY, t).await {
+        Ok(true) => {}
+        Ok(false) => return,
+        Err(e) => return tracing::error!("a game against the computer of {}: {e}", me.username),
+    }
+    let Ok(Ok(permit)) = tokio::time::timeout(GAME_WAIT, server.computer.games.acquire()).await
+    else {
+        return tracing::warn!(user = %me.username, "too many games against the computer to check");
+    };
+    let started = Instant::now();
+    let strokes = replay.strokes.len();
+    let salt: u64 = rand::random();
+    let checked = tokio::task::spawn_blocking(move || ladder::check_game(&replay, &player, salt))
+        .await
+        .unwrap_or(Err(ClaimFailure::ServerError));
+    drop(permit);
+    tracing::info!(
+        user = %me.username,
+        opponent,
+        strokes,
+        ms = started.elapsed().as_millis() as u64,
+        "a game against the computer: {:?}",
+        checked.as_ref().map(|c| c.won)
+    );
+    let Ok(game) = checked else { return };
+    let base = if game.won { xp::COMPUTER_WIN } else { xp::COMPUTER_LOSS };
+    let gained = base + xp::COMPUTER_PER_BALL * game.stats.balls;
+    crate::account::award_xp(server, me, gained).await;
+    crate::account::computer_coins(server, me, game.won).await;
+    crate::missions::after_game(server, me, game.won, &game.stats).await;
+    crate::shop::push_wallet(server, me).await;
 }
 
 /// The ladder's reward for `me`, if the game checks out.

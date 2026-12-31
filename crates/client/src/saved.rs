@@ -25,6 +25,12 @@ pub struct SavedGame {
     /// A ladder game: its rung and the strokes so far.
     #[serde(default)]
     pub ladder: Option<LadderRun>,
+    /// Its strokes, for the server (none in a game saved before 0.15).
+    #[serde(default)]
+    pub computer: Option<crate::game::ComputerRun>,
+    /// The short first game of a new player.
+    #[serde(default)]
+    pub short: bool,
     pub seed: u64,
     pub game: EightBallGame,
     pub stats: [ShotStats; 2],
@@ -93,6 +99,8 @@ impl SavedGame {
             level: opponent.level(),
             opponent: Some(opponent),
             ladder: m.ladder.clone(),
+            computer: m.computer.clone(),
+            short: m.short,
             seed: m.seed(),
             game,
             stats: m.stats,

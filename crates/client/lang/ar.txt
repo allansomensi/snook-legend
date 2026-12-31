@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} على الكرة 8: الجيب المعلن {pocket}
+Reply	رد
+AI	ذكاء اصطناعي
+All of today's missions	كل مهام اليوم
+all of today's missions	كل مهام اليوم
+Continue your game	تابع مباراتك
+Create a free account	أنشئ حسابًا مجانيًا
+Frames per second	الإطارات في الثانية
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	لا يتغير تصنيفك. تكسب خبرة وعملات، وتصلك دعوة للعب فور العثور على خصم: هذه المباراة تبقى محفوظة.
+Live now	مباشر الآن
+Looking for an opponent… {t} · you'll be invited to play	جارٍ البحث عن خصم… {t} · ستصلك دعوة للعب
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	تحتسب المهام المباريات المصنفة والمباريات ضد الكمبيوتر التي تلعب حتى النهاية. تصل العملات فور اكتمال أي مهمة.
+No one free yet? Play while we look	لا أحد متاح بعد؟ العب بينما نبحث
+Play again	العب مجددًا
+Play people online, climb the leagues and keep what you win	العب مع الآخرين عبر الإنترنت، وارتقِ في الدوريات، واحتفظ بما تكسبه
+Play the AI	العب ضد الذكاء الاصطناعي
+Reminders	التذكيرات
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	عندما تكون اللعبة مغلقة، مرة واحدة يوميًا كحد أقصى: سلسلتك على وشك الانتهاء، أو كأس الأسبوع على وشك البدء.
+Your first game	مباراتك الأولى
+{name} starts at {t}. Come and play!	تبدأ {name} الساعة {t}. تعال والعب!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} من الأيام على التوالي! افتح اللعبة قبل {t} للحفاظ على سلسلتك.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 أكثر سلاسة: تقل حدة الطاولة إن لم يواكب الهاتف. 30 يوفر البطارية.
+Play {n} games	العب {n} من المباريات
+Win {n} games	فز في {n} من المباريات
+Play the daily challenge	العب تحدي اليوم
+Finish {n} drill sessions	أكمل {n} من جلسات التمارين
 On the 8-ball: {pocket} pocket	على الكرة 8: الجيب {pocket}
 Show ping	إظهار البينغ
 Your connection's delay, in online games.	تأخر اتصالك في المباريات عبر الإنترنت.
@@ -1199,15 +1224,12 @@ ends in {t}	ينتهي بعد {t}
 {n} h	{n} س
 {n} min	{n} د
 mission complete	اكتملت المهمة
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	تحتسب المهام المباريات المصنفة التي تلعب حتى النهاية. تصل العملات فور اكتمال أي مهمة.
 Nothing on the board right now.	لا شيء على اللوحة حاليا.
 Open tournaments	بطولات مفتوحة
 {n}/{size} players	{n}/{size} لاعبين
 starts in {t}	تبدأ بعد {t}
 entry {n} coins	رسم الدخول {n} عملة
 See	عرض
-Play {n} rated games	العب {n} من المباريات المصنفة
-Win {n} rated games	فز في {n} من المباريات المصنفة
 Pot {n} balls	أدخل {n} من الكرات
 Pot {n} balls with spin	أدخل {n} من الكرات باستخدام التأثير
 Pot 3 balls in a row in one visit	أدخل 3 كرات متتالية في دور واحد
@@ -1262,7 +1284,6 @@ The chat was cleared by {name}.	مسح {name} الدردشة.
 Click again to clear	انقر مرة أخرى للمسح
 Clear the chat	مسح الدردشة
 Players' chat (administrator)	دردشة اللاعبين (المسؤول)
-Play the computer while you wait	العب ضد الكمبيوتر أثناء الانتظار
 Looking for an opponent… {t} · the game starts as soon as one is found	يجري البحث عن خصم… {t} · تبدأ المباراة فور العثور على أحد
 Stop	إيقاف
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

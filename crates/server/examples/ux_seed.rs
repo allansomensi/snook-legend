@@ -26,7 +26,7 @@ use futures_util::{SinkExt, StreamExt};
 use snook_legend_proto::{
     Channel, ClientInfo, ClientMsg, PROTOCOL_VERSION, Platform, Role, Rules, ServerMsg,
 };
-use snook_legend_server::store::{MatchRecord, NewUser, SessionKind};
+use snook_legend_server::store::{DmQuote, MatchRecord, NewUser, SessionKind};
 use snook_legend_server::{Config, Server, inbox, new_token, now, serve, token_hash};
 use tokio::net::TcpListener;
 use tokio_tungstenite::connect_async;
@@ -435,7 +435,28 @@ async fn main() {
             0 => (ana, ids[1]),
             n => (ids[*n], ana),
         };
-        let _ = store.dm_send(from, to, text, t0 - 3_000 + k as i64 * 60).await;
+        let _ = store.dm_send(from, to, text, t0 - 3_000 + k as i64 * 60, None).await;
+    }
+    // A long conversation (several pages), its last messages answering
+    // earlier ones.
+    let long = ids[2];
+    let mut quoted = None;
+    for k in 0..140i64 {
+        let (from, to) = if k % 3 == 0 { (ana, long) } else { (long, ana) };
+        let text = match k % 4 {
+            0 => format!("Message {k}: how did you get out of that snooker?"),
+            1 => format!("Message {k}: two cushions, a little left English 🎱"),
+            2 => format!("Message {k}: nice"),
+            _ => format!(
+                "Message {k}: the cloth on the new table is faster than I thought, so I hit it softer and let the cue ball run"
+            ),
+        };
+        let reply = quoted.take_if(|_| k >= 134);
+        let sent = store.dm_send(from, to, &text, t0 - 90_000 + k * 600, reply.as_ref()).await;
+        if let Ok(m) = sent {
+            let quote = DmQuote { id: m.id, from: m.from, text: m.text };
+            quoted = Some(quote);
+        }
     }
     // The inbox.
     use snook_legend_proto::inbox::Kind;

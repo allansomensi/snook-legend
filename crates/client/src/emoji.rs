@@ -10,18 +10,18 @@
 //! joiners, selectors and skin tones left over, and emoji the atlas doesn't
 //! have: they take no room rather than show a box.
 
-use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-use macroquad::miniquad::MipmapFilterMode;
 use macroquad::prelude::*;
+
+use crate::sheet::{Cells, Edge, Lazy};
 
 /// The atlas (see tools/gen_emoji.py): cells of `CELL` pixels, `COLUMNS`
 /// to a row, in the order of the table, each with a picture `ART` pixels
 /// across in its middle.
-const CELL: f32 = 40.0;
-const ART: f32 = 36.0;
+const CELL: usize = 40;
+const ART: usize = 36;
 const COLUMNS: usize = 51;
 const PNG: &[u8] = include_bytes!("../assets/emoji.png");
 const TABLE: &str = include_str!("../assets/emoji.txt");
@@ -237,117 +237,35 @@ pub fn advance(size: f32) -> f32 {
     size * ADVANCE
 }
 
-/// The atlas texture: decoded on another thread the first time an emoji
-/// is drawn (emoji drawn meanwhile, for a few frames, take their room but
-/// show nothing), then mipmapped, as they are drawn much smaller than
-/// their cells.
-enum Atlas {
-    Idle,
-    Decoding(std::thread::JoinHandle<Option<Image>>),
-    Ready(Texture2D),
-    Failed,
+/// How the pictures lie in the atlas. (Drawn much smaller than their
+/// cells: see [`crate::sheet`].)
+fn cells() -> Cells {
+    Cells {
+        w: CELL,
+        h: CELL,
+        margin: (CELL - ART) / 2,
+        columns: COLUMNS,
+        count: TABLE.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')).count(),
+        edge: Edge::Clear,
+    }
 }
 
 thread_local! {
-    static ATLAS: RefCell<Atlas> = const { RefCell::new(Atlas::Idle) };
-}
-
-/// The atlas as pixels, with the colour of each picture's edge spread into
-/// the clear pixels around it: filtering and mipmaps mix in the colour of
-/// clear pixels too, and black ones would darken the edges.
-fn decode() -> Option<Image> {
-    let mut img = Image::from_file_with_format(PNG, None).ok()?;
-    let (w, h) = (img.width as usize, img.height as usize);
-    let px = &mut img.bytes;
-    let mut known: Vec<bool> = px.chunks(4).map(|p| p[3] > 0).collect();
-    // Two pixels out: all the clear room round the pictures in their cells.
-    for _ in 0..2 {
-        let mut fill = Vec::new();
-        for y in 0..h {
-            for x in 0..w {
-                if known[y * w + x] {
-                    continue;
-                }
-                let (mut sum, mut n) = ([0u32; 3], 0);
-                for (nx, ny) in
-                    [(x.wrapping_sub(1), y), (x + 1, y), (x, y.wrapping_sub(1)), (x, y + 1)]
-                {
-                    if nx < w && ny < h && known[ny * w + nx] {
-                        let j = (ny * w + nx) * 4;
-                        for (s, v) in sum.iter_mut().zip(&px[j..j + 3]) {
-                            *s += *v as u32;
-                        }
-                        n += 1;
-                    }
-                }
-                if n > 0 {
-                    fill.push((y * w + x, sum.map(|s| (s / n) as u8)));
-                }
-            }
-        }
-        for (i, rgb) in fill {
-            px[i * 4..i * 4 + 3].copy_from_slice(&rgb);
-            known[i] = true;
-        }
-    }
-    Some(img)
-}
-
-fn atlas() -> Option<Texture2D> {
-    ATLAS.with(|a| {
-        let mut a = a.borrow_mut();
-        match &*a {
-            Atlas::Ready(tex) => return Some(tex.clone()),
-            Atlas::Failed => return None,
-            Atlas::Idle => {
-                *a = Atlas::Decoding(std::thread::spawn(decode));
-                return None;
-            }
-            Atlas::Decoding(job) if !job.is_finished() => return None,
-            Atlas::Decoding(_) => {}
-        }
-        let Atlas::Decoding(job) = std::mem::replace(&mut *a, Atlas::Failed) else {
-            return None;
-        };
-        let img = job.join().ok().flatten()?;
-        let tex = Texture2D::from_image(&img);
-        let id = tex.raw_miniquad_id();
-        let ctx = unsafe { get_internal_gl() }.quad_context;
-        // (Old GLES 2 drivers can't mipmap a texture whose sides aren't
-        // powers of two; this atlas's are.)
-        ctx.texture_generate_mipmaps(id);
-        ctx.texture_set_min_filter(id, FilterMode::Linear, MipmapFilterMode::Linear);
-        ctx.texture_set_mag_filter(id, FilterMode::Linear);
-        *a = Atlas::Ready(tex.clone());
-        Some(tex)
-    })
+    static SHEET: Lazy = const { Lazy::new(PNG, cells) };
 }
 
 /// Draws emoji `cell` in a line of text of `size` whose box starts at
 /// (`x`, `y`), as [`crate::ui::Ui::text`] places text, in the room
 /// [`advance`] gives it; `alpha` is the text colour's.
 pub fn draw(cell: u16, x: f32, y: f32, size: f32, alpha: f32) {
-    let Some(tex) = atlas() else { return };
     // Whole pixels, so it stays as sharp as it can be.
     let k = crate::ui::raster_scale();
     let px = |v: f32| (v * k).round() / k;
     let side = (size * SIDE * k).round().max(1.0) / k;
     let left = px(x + (advance(size) - side) / 2.0);
     let top = px(y + size * MIDDLE - side / 2.0);
-    let (col, row) = (cell as usize % COLUMNS, cell as usize / COLUMNS);
-    let pad = (CELL - ART) / 2.0;
-    let src = Rect::new(col as f32 * CELL + pad, row as f32 * CELL + pad, ART, ART);
-    draw_texture_ex(
-        &tex,
-        left,
-        top,
-        Color::new(1.0, 1.0, 1.0, alpha * crate::paint::alpha()),
-        DrawTextureParams {
-            dest_size: Some(vec2(side, side)),
-            source: Some(src),
-            ..Default::default()
-        },
-    );
+    let color = Color::new(1.0, 1.0, 1.0, alpha * crate::paint::alpha());
+    SHEET.with(|s| s.draw(cell as usize, Rect::new(left, top, side, side), color, 0.0));
 }
 
 #[cfg(test)]
@@ -508,33 +426,29 @@ mod tests {
         let img = Image::from_file_with_format(PNG, None).unwrap();
         let (w, h) = (img.width as usize, img.height as usize);
         assert!(w.is_power_of_two() && h.is_power_of_two());
-        assert!(COLUMNS * CELL as usize <= w);
+        assert!(COLUMNS * CELL <= w);
         let used = |cell: usize| {
-            let (x0, y0) = ((cell % COLUMNS) * CELL as usize, (cell / COLUMNS) * CELL as usize);
-            (y0..y0 + CELL as usize)
-                .any(|y| (x0..x0 + CELL as usize).any(|x| img.bytes[(y * w + x) * 4 + 3] > 0))
+            let (x0, y0) = ((cell % COLUMNS) * CELL, (cell / COLUMNS) * CELL);
+            (y0..y0 + CELL).any(|y| (x0..x0 + CELL).any(|x| img.bytes[(y * w + x) * 4 + 3] > 0))
         };
-        assert!((n.div_ceil(COLUMNS)) * CELL as usize <= h);
+        assert!((n.div_ceil(COLUMNS)) * CELL <= h);
         // Every cell of the table has a picture, and the next one is empty.
         assert!((0..n).all(used));
         assert!(!used(n));
         // The pictures keep clear of their cells' edges.
-        let pad = ((CELL - ART) / 2.0) as usize;
+        let pad = (CELL - ART) / 2;
         for cell in 0..n {
-            let (x0, y0) = ((cell % COLUMNS) * CELL as usize, (cell / COLUMNS) * CELL as usize);
-            for y in y0..y0 + CELL as usize {
-                for x in [x0, x0 + pad - 1, x0 + CELL as usize - pad, x0 + CELL as usize - 1] {
+            let (x0, y0) = ((cell % COLUMNS) * CELL, (cell / COLUMNS) * CELL);
+            for y in y0..y0 + CELL {
+                for x in [x0, x0 + pad - 1, x0 + CELL - pad, x0 + CELL - 1] {
                     assert_eq!(img.bytes[(y * w + x) * 4 + 3], 0, "cell {cell}");
                 }
             }
         }
-        // Decoded for drawing, the edges' colours spread into the clear
-        // pixels round them (nothing else changes).
-        let spread = decode().unwrap();
-        assert_eq!(spread.bytes.len(), img.bytes.len());
-        assert!(spread.bytes.chunks(4).zip(img.bytes.chunks(4)).all(|(a, b)| a[3] == b[3]));
-        let first = (pad - 1) * w + pad + 10;
-        assert_eq!(img.bytes[first * 4 + 3], 0);
-        assert_ne!(spread.bytes[first * 4..first * 4 + 3], [0, 0, 0]);
+    }
+
+    #[test]
+    fn no_emoji_shows_a_line_of_the_next() {
+        crate::sheet::tests::no_picture_shows_its_neighbour(PNG, cells());
     }
 }

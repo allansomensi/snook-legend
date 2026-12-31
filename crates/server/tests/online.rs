@@ -2428,7 +2428,7 @@ async fn knockouts_move_on_and_are_announced_when_they_change() {
 #[tokio::test]
 async fn a_tournament_game_both_players_left_is_settled() {
     let settings = Settings {
-        reconnect_grace: Duration::from_millis(500),
+        reconnect_grace: Duration::from_secs(3),
         tournament_no_show: Duration::from_millis(500),
         ..Settings::default()
     };
@@ -2446,6 +2446,9 @@ async fn a_tournament_game_both_players_left_is_settled() {
     ana.expect("final", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
     ben.expect("final", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
     drop(ana);
+    // (Several of the server's ticks apart: the first one's time runs out
+    // before the second one's, and that must not make a champion.)
+    tokio::time::sleep(Duration::from_millis(400)).await;
     drop(ben);
     let ServerMsg::TournamentUpdated { tournament } = cid
         .expect("finished", |m| {

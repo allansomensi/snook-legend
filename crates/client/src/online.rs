@@ -5763,8 +5763,9 @@ impl Online {
             px += crate::rulesui::tag(ui, table.rules, px, r.y + 33.5, 12.0) + 10.0;
             let tier = table.host.tier_in(table.rules);
             let name = t(tier.name());
-            if px + ui.text_size(name, 12.0, false).x < text_right - lock_w {
-                ui.text(name, px, r.y + 26.0, 12.0, MUTED, false);
+            let small = crate::ui::small_text();
+            if px + ui.text_size(name, small, false).x < text_right - lock_w {
+                ui.text(name, px, r.y + 26.0, small, MUTED, false);
             }
             if table.private && !joining {
                 let c = vec2(text_right - 8.0, r.y + r.h / 2.0);
@@ -6416,7 +6417,14 @@ impl Online {
                     let (shown, size) =
                         fit_text(ui, name, 15.0, button.x - 12.0 - (r.x + 28.0), true);
                     ui.text(&shown, r.x + 28.0, r.y + 5.0, size, MUTED, true);
-                    ui.text(t("request sent"), r.x + 28.0, r.y + 23.0, 12.0, MUTED, false);
+                    ui.text(
+                        t("request sent"),
+                        r.x + 28.0,
+                        r.y + 23.0,
+                        crate::ui::small_text(),
+                        MUTED,
+                        false,
+                    );
                     if ui.icon_button_ex(x_r, Icon::Close, t("Cancel request"), true, true) {
                         remove = Some(name.clone());
                     }

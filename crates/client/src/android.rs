@@ -8,7 +8,6 @@
 //! The activity's methods catch their own exceptions; a call never leaves
 //! one pending (it would end the process at the next JNI call).
 
-use std::ffi::CString;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use macroquad::miniquad::native::android::{ACTIVITY, attach_jni_env, ndk_sys};
@@ -108,9 +107,6 @@ pub(crate) fn ask_notification_permission() {
 
 /// Calls `void method(String…)` on the activity with up to two strings.
 fn call_with_strings(method: &str, args: &[&str]) {
-    let Ok(strings) = args.iter().map(|s| CString::new(*s)).collect::<Result<Vec<_>, _>>() else {
-        return;
-    };
     // SAFETY: `ACTIVITY` is the global reference miniquad made to the
     // activity before the game started, never released while it runs;
     // `attach_jni_env` gives this thread's JNI environment (attaching it
@@ -122,9 +118,8 @@ fn call_with_strings(method: &str, args: &[&str]) {
             return;
         }
         let env = attach_jni_env();
-        let new_string = (**env).NewStringUTF.unwrap();
         let jstrings: Vec<ndk_sys::jobject> =
-            strings.iter().map(|s| new_string(env, s.as_ptr())).collect();
+            args.iter().map(|s| macroquad::miniquad::new_string!(env, s)).collect();
         match jstrings.as_slice() {
             [] => macroquad::miniquad::call_void_method!(env, activity, method, "()V"),
             [a] => macroquad::miniquad::call_void_method!(

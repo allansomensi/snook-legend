@@ -678,6 +678,7 @@ Username	Имя пользователя
 Usernames have 3–16 letters, digits or underscores.	Имя пользователя: 3–16 букв, цифр или знаков подчёркивания.
 {keys} (jump & massé)	{keys} (прыжок и массе)
 You win!	Вы победили!
+You lost	Вы проиграли
 Your name	Ваше имя
 Your opponent went back to the lounge.	Ваш соперник вернулся в лобби.
 Your turn	Ваш ход
@@ -2848,3 +2849,5 @@ Copy link	Копировать ссылку
 Send feedback	Отправить отзыв
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Ошибка, идея, что-то, что вы бы изменили: пишите на {address}, это прямо к тому, кто делает игру.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Сыграй со мной в 3D-бильярд в Snook Legend: реальная физика, онлайн, на телефоне и компьютере. {url}
+Show password	Показать пароль
+Hide password	Скрыть пароль

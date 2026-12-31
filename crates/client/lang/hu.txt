@@ -678,6 +678,7 @@ Username	Felhasználónév
 Usernames have 3–16 letters, digits or underscores.	A felhasználónév 3–16 betűből, számjegyből vagy aláhúzásjelből áll.
 {keys} (jump & massé)	{keys} (ugratás és massé)
 You win!	Nyertél!
+You lost	Vesztettél
 Your name	A neved
 Your opponent went back to the lounge.	Az ellenfeled visszament a társalgóba.
 Your turn	Te jössz
@@ -2848,3 +2849,5 @@ Copy link	Link másolása
 Send feedback	Visszajelzés küldése
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Egy hiba, egy ötlet, valami, amin változtatnál: írj a(z) {address} címre, ami a játék készítőjéhez jut el.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Gyere, játssz velem 3D-s biliárdot a Snook Legendben: valódi fizika, online, telefonon és számítógépen. {url}
+Show password	Jelszó megjelenítése
+Hide password	Jelszó elrejtése

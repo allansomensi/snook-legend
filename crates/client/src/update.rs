@@ -3,7 +3,8 @@
 //! At start-up and every few hours (setting "Update automatically", on by
 //! default) a background thread asks GitHub for the latest release. When it
 //! is newer, the file made for this computer is downloaded, checked against
-//! the SHA-256 published with the release, and installed:
+//! the SHA-256 published with the release (and, once `release-key.txt` has
+//! a key, only if the list of checksums is signed with it), and installed:
 //!
 //! - **Windows, installed with the .msi** (under Program Files): the new
 //!   installer is kept; "Restart now" closes the game, runs it with a
@@ -58,6 +59,11 @@ const RELEASED_TARGETS: [&str; 5] = [
 
 /// The executable's name inside the archives.
 const EXE_NAME: &str = if cfg!(windows) { "snook-legend.exe" } else { "snook-legend" };
+
+/// The public keys a release may be signed with, one a line in hexadecimal
+/// (`#` starts a comment). Without any, the checksum alone is checked. See
+/// docs/RELEASING.md, "Signing".
+const RELEASE_KEYS: &str = include_str!("../release-key.txt");
 
 /// How often to look again while the game runs.
 const RECHECK: Duration = Duration::from_secs(6 * 3600);
@@ -315,7 +321,8 @@ fn spawn() {
     }
     let started = std::thread::Builder::new().name("updater".into()).spawn(|| {
         let downloads = crate::config::config_dir().map(|d| d.join("updates"));
-        let result = run(&api_url(), how(), exe(), downloads, &set_status);
+        let keys = release_keys(RELEASE_KEYS);
+        let result = run(&api_url(), &keys, how(), exe(), downloads, &set_status);
         let mut s = state();
         s.busy = false;
         s.status = match result {
@@ -559,9 +566,11 @@ fn get_text(agent: &ureq::Agent, url: &str, limit: u64) -> Result<String, Failur
 }
 
 /// Checks for a newer release and installs it in place of `exe`, through
-/// the folder `downloads`. `report` hears the progress.
+/// the folder `downloads`. With `keys`, only a release signed with one of
+/// them. `report` hears the progress.
 fn run(
     api: &str,
+    keys: &[Vec<u8>],
     how: How,
     exe: Option<PathBuf>,
     downloads: Option<PathBuf>,
@@ -587,7 +596,12 @@ fn run(
         return Ok(Outcome::Available(version));
     };
     // Never install what can't be checked.
-    let Some(expected) = published_checksum(&agent, &release, &wanted)? else {
+    let expected = if keys.is_empty() {
+        published_checksum(&agent, &release, &wanted)?
+    } else {
+        Some(signed_checksum(&agent, &release, &wanted, keys)?)
+    };
+    let Some(expected) = expected else {
         return Ok(Outcome::Available(version));
     };
     let Some(dir) = downloads else {
@@ -646,6 +660,61 @@ fn published_checksum(
         }
     }
     Ok(None)
+}
+
+/// The keys in `text`, one a line in hexadecimal, without its comments.
+fn release_keys(text: &str) -> Vec<Vec<u8>> {
+    text.lines()
+        .map(|l| l.split('#').next().unwrap_or("").trim())
+        .filter(|l| !l.is_empty())
+        // A line that isn't a key still counts: it verifies nothing, rather
+        // than leave the game without a signature to ask for.
+        .map(|l| unhex(l).unwrap_or_default())
+        .collect()
+}
+
+fn unhex(text: &str) -> Option<Vec<u8>> {
+    let digits: Vec<u8> =
+        text.chars().map(|c| c.to_digit(16).map(|d| d as u8)).collect::<Option<_>>()?;
+    digits.len().is_multiple_of(2).then(|| digits.chunks(2).map(|d| d[0] << 4 | d[1]).collect())
+}
+
+/// What a release's signature is made over: its tag, so that an old release
+/// can't be passed off as a new one, and its list of checksums
+/// (`release.yml` writes the same).
+fn signed_message(tag: &str, sums: &str) -> String {
+    format!("Snook Legend {tag}\n{sums}")
+}
+
+/// The SHA-256 of `name` in the release's `sha256.sum`, only if
+/// `sha256.sum.sig` is one of `keys`' signature of it. A release that isn't
+/// signed is refused like a damaged one.
+fn signed_checksum(
+    agent: &ureq::Agent,
+    release: &Release,
+    name: &str,
+    keys: &[Vec<u8>],
+) -> Result<String, Failure> {
+    let asset = |file: &str| {
+        let a = release.assets.iter().find(|a| a.name == file).ok_or(Failure::Damaged)?;
+        get_text(agent, &a.browser_download_url, 1 << 20)
+    };
+    let sums = asset("sha256.sum")?;
+    let signature = unhex(asset("sha256.sum.sig")?.trim()).ok_or(Failure::Damaged)?;
+    let message = signed_message(release.tag_name.trim(), &sums);
+    let genuine = keys.iter().any(|key| {
+        ring::signature::UnparsedPublicKey::new(&ring::signature::ED25519, key)
+            .verify(message.as_bytes(), &signature)
+            .is_ok()
+    });
+    if !genuine {
+        return Err(Failure::Damaged);
+    }
+    // Named in the list: a line with a hash alone counts for no file here.
+    sums.lines()
+        .filter(|l| l.split_whitespace().count() == 2)
+        .find_map(|l| parse_checksum(l, name))
+        .ok_or(Failure::Damaged)
 }
 
 /// Reads `sha256sum` output: `<hex>  <name>` (or `<hex> *<name>`) per line;
@@ -1062,6 +1131,27 @@ mod tests {
         assert_eq!(parse_checksum(&"z".repeat(64), "x"), None);
     }
 
+    /// The keys in the game are Ed25519 ones, and a signature OpenSSL makes
+    /// (as release.yml does) is one the game takes.
+    #[test]
+    fn release_signatures() {
+        for key in release_keys(RELEASE_KEYS) {
+            assert_eq!(key.len(), 32, "crates/client/release-key.txt");
+        }
+        assert_eq!(release_keys("# none\n\n"), Vec::<Vec<u8>>::new());
+        assert_eq!(release_keys("0aff # mine\nzz"), vec![vec![0x0a, 0xff], vec![]]);
+        assert_eq!(unhex("abc"), None);
+        let key =
+            unhex("e93b69c534ac7564ff36614580e56e02a96f993cdc7bfffadd27ecf5e9c5c088").unwrap();
+        let sig = unhex(concat!(
+            "6355b15f1467dfe25cc40ff5dd0254eed9782c602ab81233688f12af210404cd",
+            "360db24cff7e7849c9da098e15148b7e0bf9571039519fc3b1fa0cc521ca2006"
+        ));
+        ring::signature::UnparsedPublicKey::new(&ring::signature::ED25519, &key)
+            .verify(signed_message("v1.2.3", "abc  file.zip\n").as_bytes(), &sig.unwrap())
+            .unwrap();
+    }
+
     #[test]
     fn describes_every_status() {
         let all = [
@@ -1238,7 +1328,7 @@ mod tests {
         let downloads = dir.join("updates");
         let file = downloads.join(&archive_name);
         let go = |api: &str, report: &dyn Fn(Status)| {
-            run(api, How::Replace, Some(exe.clone()), Some(downloads.clone()), report)
+            run(api, &[], How::Replace, Some(exe.clone()), Some(downloads.clone()), report)
         };
         let quiet = |_: Status| {};
 
@@ -1299,6 +1389,46 @@ mod tests {
             Status::Downloading { done, total, .. } if *done == archive.len() as u64 && *total == *done)));
         assert!(answers_with(&exe, "9.0.0"));
         assert!(answers_with(&exe.with_file_name("snook-legend.old"), VERSION));
+        // With a key in the game, a release that isn't signed is refused,
+        // and so is a signature of other checksums, of another version or
+        // by another key; the right one is installed.
+        use ring::signature::{Ed25519KeyPair, KeyPair};
+        std::fs::write(&exe, fake_game(VERSION)).unwrap();
+        let pair = Ed25519KeyPair::from_seed_unchecked(&[7; 32]).unwrap();
+        let other = Ed25519KeyPair::from_seed_unchecked(&[8; 32]).unwrap();
+        let keys = [other.public_key().as_ref().to_vec(), pair.public_key().as_ref().to_vec()];
+        let signed = |keys: &[Vec<u8>]| {
+            run(&api, keys, How::Replace, Some(exe.clone()), Some(downloads.clone()), &quiet)
+        };
+        assert_eq!(signed(&keys), Err(Failure::Damaged));
+        set(
+            "/latest",
+            release("v9.0.0")
+                .replace(&format!("{archive_name}.sha256"), "sha256.sum")
+                .replace(
+                    "]}",
+                    &format!(
+                        r#",{{"name":"sha256.sum.sig","browser_download_url":"{base}/a.sig"}}]}}"#
+                    ),
+                )
+                .into_bytes(),
+        );
+        let sums = format!("{good} *{archive_name}\n");
+        set("/a.sha256", sums.clone().into_bytes());
+        let sign = |pair: &Ed25519KeyPair, tag: &str, sums: &str| {
+            let sig = pair.sign(signed_message(tag, sums).as_bytes());
+            set("/a.sig", format!("{}\n", hex(sig.as_ref())).into_bytes());
+        };
+        sign(&pair, "v9.0.0", "other");
+        assert_eq!(signed(&keys), Err(Failure::Damaged));
+        sign(&pair, "v8.0.0", &sums);
+        assert_eq!(signed(&keys), Err(Failure::Damaged));
+        sign(&pair, "v9.0.0", &sums);
+        assert_eq!(signed(&keys[..1]), Err(Failure::Damaged));
+        assert_eq!(signed(&[Vec::new()]), Err(Failure::Damaged));
+        assert!(answers_with(&exe, VERSION));
+        assert_eq!(signed(&keys), Ok(Outcome::Ready("9.0.0".into(), Pending::Replaced)));
+        assert!(answers_with(&exe, "9.0.0"));
         // The archive is not kept.
         assert_eq!(std::fs::read_dir(&downloads).unwrap().count(), 0);
         let _ = std::fs::remove_dir_all(&dir);

@@ -188,7 +188,7 @@ fn avatar(ui: &mut Ui, m: &Match, seat: usize, r: Rect, active: bool) {
         None => CREAM,
     };
     // Whole when it fits (a little smaller if it must), else cut short.
-    let (name, size) = ui.fitted(&m.names[seat], 11.0, r.w - 10.0, true);
+    let (name, size) = crate::hud::short_name(ui, &m.names[seat], 11.0, r.w - 10.0);
     let w = ui.text_size(&name, size, true).x;
     ui.text(&name, r.x + (r.w - w) / 2.0, r.y + r.h - size - 4.5, size, color, true);
     // Online: the country's flag in the top left corner.

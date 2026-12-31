@@ -678,6 +678,7 @@ Username	Username
 Usernames have 3–16 letters, digits or underscores.	3–16 na letra, numero o underscore ang mga username.
 {keys} (jump & massé)	{keys} (jump at massé)
 You win!	Panalo ka!
+You lost	Talo ka
 Your name	Pangalan mo
 Your opponent went back to the lounge.	Bumalik sa lounge ang kalaban mo.
 Your turn	Turn mo
@@ -2848,3 +2849,5 @@ Copy link	Kopyahin ang link
 Send feedback	Magpadala ng feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Isang bug, isang ideya, isang bagay na babaguhin mo: sumulat sa {address}, na direktang napupunta sa gumagawa ng laro.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Tara, laro tayo ng 3D pool sa Snook Legend: totoong physics, online, sa phone at computer. {url}
+Show password	Ipakita ang password
+Hide password	Itago ang password

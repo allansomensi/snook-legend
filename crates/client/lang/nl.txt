@@ -678,6 +678,7 @@ Username	Gebruikersnaam
 Usernames have 3–16 letters, digits or underscores.	Gebruikersnamen hebben 3–16 letters, cijfers of underscores.
 {keys} (jump & massé)	{keys} (springen en massé)
 You win!	Je hebt gewonnen!
+You lost	Je hebt verloren
 Your name	Je naam
 Your opponent went back to the lounge.	Je tegenstander is teruggegaan naar de lounge.
 Your turn	Jouw beurt
@@ -2848,3 +2849,5 @@ Copy link	Link kopiëren
 Send feedback	Feedback sturen
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	Een fout, een idee, iets wat je zou veranderen: schrijf naar {address}, dat komt bij wie het spel maakt.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Speel 3D-pool met me in Snook Legend: echte natuurkunde, online, op telefoon en computer. {url}
+Show password	Wachtwoord tonen
+Hide password	Wachtwoord verbergen

@@ -53,11 +53,16 @@ counted).
   switch in Settings turns them off. The phone's own alarms bring them.
 - **Google Play's review card** after a win, from the third on, at most
   every two months; Google decides whether it shows.
+- Pasting an emoji no longer closes the game, and one in a notification
+  or a shared text arrives whole.
 
 ### Security and fairness
 - **A game can't be held by dropping the connection again and again**: the
   shot clock waits 60 seconds in all for a player who drops at their turn,
   every absence of the match together (doubles too); then it runs.
+- **Two players who drop at almost the same moment** and don't come back
+  leave a game without a result (in a tournament, a match nobody came to):
+  sometimes the one dropped a blink later won it.
 - **Deleting an account** also takes away its inbox, the names and countries
   it had, its line in the credits and its messages in the lounge's chat, for
   accounts deleted before too. It waits for an auction the account leads.
@@ -69,6 +74,18 @@ counted).
   pack it had taken. The Stripe webhook needs the event
   `charge.dispute.closed` too (docs/DEPLOY.md).
 - A request whose body takes more than 30 seconds to arrive is closed.
+- **Updates can be signed**: with a key in `crates/client/release-key.txt`
+  the game installs only a version signed with it (docs/RELEASING.md,
+  "Signing"). The workflows' actions are pinned to a commit.
+
+### The game
+- **One result panel**: "You win!" or "You lost" large, the score, the
+  rematch, and the game in numbers under them, where two loose panels were.
+- **Passwords can be shown**: an eye at the end of every password's field.
+- **The keyboard reaches everything**: sliders take the focus and the arrows
+  move them; the arrows also go from one thing to the next, in lists too.
+- On a phone, larger second lines in the menu, the lounge and the settings,
+  and nicknames, the computer's name and a cue's record no longer cut short.
 
 ## 0.14.8 (protocol 27)
 

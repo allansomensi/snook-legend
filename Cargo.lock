@@ -2160,6 +2160,7 @@ dependencies = [
  "lzma-rust2",
  "macroquad",
  "png",
+ "ring",
  "rustls",
  "rustybuzz",
  "serde",

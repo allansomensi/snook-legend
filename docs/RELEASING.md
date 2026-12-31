@@ -3,8 +3,9 @@
 The game is packaged and published by [dist](https://axodotdev.github.io/cargo-dist)
 (cargo-dist). Its settings are in `dist-workspace.toml`; the workflow it
 generates is `.github/workflows/release.yml` (edited by hand only for its
-`workflow_dispatch` trigger, which publish.yml needs: `dist generate` would
-take it away; `allow-dirty` in dist-workspace.toml keeps dist from
+`workflow_dispatch` trigger, which publish.yml needs, for the actions
+pinned to a commit and for the signature: `dist generate` would take them
+away; `allow-dirty` in dist-workspace.toml keeps dist from
 complaining).
 
 ## What a release contains
@@ -114,6 +115,45 @@ by hand in its own repository (the tag, and `cargo-sources.json` when
 `Cargo.lock` changed; see [flatpak/README.md](../flatpak/README.md)). A version with a suffix (`v0.2.0-beta.1`)
 is published as a pre-release. Pull requests run `dist plan` only, which
 checks the configuration.
+
+## Signing
+
+The game updates itself only with a file whose SHA-256 is the one published
+with the release. That catches a damaged download, not a release somebody
+else put there: whoever can change the file can change its checksum. With a
+signing key, the game also asks for a signature only the key's owner can
+make, over the version and `sha256.sum`.
+
+It is off until there is a key. To turn it on, once, on your own computer:
+
+1. Make the key, and keep `release-key.pem` somewhere safe with a copy
+   offline (a password manager). Never commit it or send it to anyone.
+
+   ```bash
+   openssl genpkey -algorithm ed25519 -out release-key.pem
+   ```
+
+2. In the repository, Settings → Secrets and variables → Actions → New
+   repository secret: the name `RELEASE_SIGNING_KEY`, and the whole text of
+   `release-key.pem` as its value.
+3. Write the public half, which is no secret, as a line in
+   `crates/client/release-key.txt` and commit it:
+
+   ```bash
+   openssl pkey -in release-key.pem -pubout -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n'
+   ```
+
+From the next version on, `tools/sign_release.sh` adds `sha256.sum.sig` to
+the release (and stops it if the secret is missing or isn't that key's), and
+the games of that version on refuse an update without it. Without the
+private key no update reaches them again: they would have to be downloaded
+by hand, so keep the copy. To change keys, put the new public key on the
+second line for one version, then on the first (and the new private key in
+the secret) in the next, the old one below it.
+
+What it doesn't cover: the one-line installers and the files people download
+themselves, and somebody who can change `main` or read the secret. For
+those, protect `main` and use two-factor sign-in.
 
 ## Trying it locally
 

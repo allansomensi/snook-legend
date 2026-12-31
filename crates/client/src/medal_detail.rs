@@ -83,7 +83,7 @@ pub fn draw(ui: &mut Ui, detail: &mut Option<Detail>, p: &Profile, fresh: bool) 
     let arrows = sw >= w + 2.0 * 52.0;
     let prev_r = Rect::new(r.x - 48.0, r.y + h / 2.0 - 22.0, 40.0, 44.0);
     let next_r = Rect::new(r.x + w + 8.0, r.y + h / 2.0 - 22.0, 40.0, 44.0);
-    let typing = ui.wants_keyboard;
+    let typing = ui.wants_keyboard || ui.arrows_taken();
     if (arrows && ui.icon_button(prev_r, Icon::ChevronLeft, t("Previous"), true))
         || (!typing && is_key_pressed(KeyCode::Left))
     {

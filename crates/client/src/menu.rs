@@ -278,7 +278,7 @@ fn card_surface(card: Rect, radius: f32, primary: bool, a: f32, pressed: bool) {
 }
 
 /// Room kept for the player card at the top right.
-const CARD_W: f32 = 280.0;
+const CARD_W: f32 = 296.0;
 const EDGE: f32 = 20.0;
 
 impl Menu {
@@ -476,14 +476,9 @@ impl Menu {
             );
             let sub_color =
                 if k == 0 && waiting > 0 { GOLD } else { Color::new(0.85, 0.8, 0.72, 0.85) };
-            ui.text(
-                &ui.ellipsize(sub, text_room, 13.0),
-                card.x + 70.0,
-                card.y + lines + 26.0,
-                13.0,
-                sub_color,
-                false,
-            );
+            // (Whole if it can be, a little smaller, before it is cut.)
+            let (sub, sub_size) = ui.fitted(sub, crate::ui::small_text() + 1.0, text_room, false);
+            ui.text(&sub, card.x + 70.0, card.y + lines + 26.0, sub_size, sub_color, false);
             if let Some(n) = &count {
                 // Left of the chevron.
                 let right = card.x + card.w - 44.0;
@@ -579,7 +574,7 @@ impl Menu {
             [(quit_named, 22.0, 10.0), (quit_named, 12.0, 10.0), (quit_icon, 12.0, 9.0)]
         {
             let room = room_for(quit_w);
-            let mut size = 12.0f32;
+            let mut size = crate::ui::small_text();
             while size >= smallest {
                 let widths = natural(size, pad);
                 if widths.iter().sum::<f32>() <= room + 0.5 {
@@ -831,7 +826,7 @@ impl Menu {
         let text_x = r.x + 66.0;
         // The league's emblem stands at the right, over the chevron's place.
         let emblem = if league.is_some() { 54.0 } else { 0.0 };
-        let text_w = r.w - 66.0 - if league.is_some() { emblem + 8.0 } else { 34.0 };
+        let text_w = r.w - 66.0 - if league.is_some() { emblem + 18.0 } else { 34.0 };
         let busy = match online.stage {
             _ if online.me.is_some() || online.outdated => None,
             Stage::Connecting | Stage::Authenticating if online.has_session() => {

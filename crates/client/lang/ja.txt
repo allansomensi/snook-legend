@@ -678,6 +678,7 @@ Username	ユーザー名
 Usernames have 3–16 letters, digits or underscores.	ユーザー名は半角英数字とアンダースコアで3〜16文字です。
 {keys} (jump & massé)	{keys}（ジャンプとマッセ）
 You win!	あなたの勝ち！
+You lost	あなたの負け
 Your name	あなたの名前
 Your opponent went back to the lounge.	相手がロビーに戻りました。
 Your turn	あなたの番
@@ -2848,3 +2849,5 @@ Copy link	リンクをコピー
 Send feedback	フィードバックを送る
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	不具合、アイデア、変えてほしいこと：{address} に書いてください。ゲームを作っている本人に届きます。
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Snook Legendで一緒に3Dビリヤードをしよう：本物の物理、オンライン、スマホでもパソコンでも。{url}
+Show password	パスワードを表示
+Hide password	パスワードを隠す

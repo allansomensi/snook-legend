@@ -881,7 +881,7 @@ impl Showroom {
             return;
         }
         let dt = get_frame_time().min(0.1);
-        let turn = |k: KeyCode| is_key_down(k) as u8 as f32;
+        let turn = |k: KeyCode| (is_key_down(k) && !ui.arrows_taken()) as u8 as f32;
         let yaw = turn(KeyCode::Right) - turn(KeyCode::Left);
         let pitch = turn(KeyCode::Up) - turn(KeyCode::Down);
         if yaw != 0.0 || pitch != 0.0 {

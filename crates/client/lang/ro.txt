@@ -678,6 +678,7 @@ Username	Nume de utilizator
 Usernames have 3–16 letters, digits or underscores.	Numele de utilizator au 3–16 litere, cifre sau caractere „_”.
 {keys} (jump & massé)	{keys} (salt și massé)
 You win!	Ai câștigat!
+You lost	Ai pierdut
 Your name	Numele tău
 Your opponent went back to the lounge.	Adversarul tău s-a întors în salon.
 Your turn	Rândul tău
@@ -2848,3 +2849,5 @@ Copy link	Copiază linkul
 Send feedback	Trimite feedback
 A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.	O eroare, o idee, ceva ce ai schimba: scrie la {address}, ajunge la cel care face jocul.
 Come play 3D pool with me in Snook Legend: real physics, online, on phones and computers. {url}	Hai să jucăm biliard 3D în Snook Legend: fizică reală, online, pe telefon și calculator. {url}
+Show password	Arată parola
+Hide password	Ascunde parola

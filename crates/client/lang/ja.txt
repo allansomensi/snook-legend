@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name}は8番狙い：{pocket}をコール
+Reply	返信
+AI	AI
+All of today's missions	今日のミッションすべて
+all of today's missions	今日のミッションすべて
+Continue your game	対戦を続ける
+Create a free account	無料アカウントを作成
+Frames per second	フレームレート
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	レートは変わりません。経験値とコインがもらえ、対戦相手が見つかり次第招待が届きます。この対戦は保存されます。
+Live now	ライブ中
+Looking for an opponent… {t} · you'll be invited to play	対戦相手を探しています… {t} · 見つかると招待が届きます
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	ミッションは最後までプレイしたレート戦とコンピューター戦をカウントします。達成するとすぐにコインが届きます。
+No one free yet? Play while we look	まだ相手がいない？探している間にプレイ
+Play again	もう一度プレイ
+Play people online, climb the leagues and keep what you win	オンラインで対戦し、リーグを上がり、獲得したものを残そう
+Play the AI	AIと対戦
+Reminders	リマインダー
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	ゲームを閉じているとき、1日1回まで：連続記録が途切れそうなとき、週間カップがまもなく始まるとき。
+Your first game	はじめての対戦
+{name} starts at {t}. Come and play!	{name}は{t}に開始です。参加しよう！
+{n} days in a row! Open the game by {t} to keep your streak.	{n}日連続！{t}までにゲームを開いて記録を守ろう。
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60のほうがなめらかです。端末が追いつかないとテーブルの鮮明さが下がります。30はバッテリーを節約します。
+Play {n} games	{n}回プレイする
+Win {n} games	{n}勝する
+Play the daily challenge	デイリーチャレンジをプレイする
+Finish {n} drill sessions	ドリルを{n}回終える
 On the 8-ball: {pocket} pocket	8番狙い：{pocket}ポケット
 Show ping	Pingを表示
 Your connection's delay, in online games.	オンライン対戦での通信の遅延です。
@@ -1200,15 +1225,12 @@ ends in {t}	終了まで{t}
 {n} h	{n}時間
 {n} min	{n}分
 mission complete	ミッション達成
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	ミッションは最後までプレイしたレート戦をカウントします。達成するとすぐにコインが届きます。
 Nothing on the board right now.	現在、掲示板には何もありません。
 Open tournaments	参加受付中のトーナメント
 {n}/{size} players	{n}/{size}人
 starts in {t}	{t}後に開始
 entry {n} coins	参加費{n}コイン
 See	見る
-Play {n} rated games	レート戦を{n}回プレイする
-Win {n} rated games	レート戦で{n}勝する
 Pot {n} balls	{n}球を入れる
 Pot {n} balls with spin	スピンをかけて{n}球を入れる
 Pot 3 balls in a row in one visit	1回の番で3球連続で入れる
@@ -1263,7 +1285,6 @@ The chat was cleared by {name}.	{name}がチャットを消去しました。
 Click again to clear	もう一度クリックで消去
 Clear the chat	チャットを消去
 Players' chat (administrator)	プレイヤーのチャット（管理者）
-Play the computer while you wait	待っている間にコンピューターと対戦
 Looking for an opponent… {t} · the game starts as soon as one is found	相手を探しています… {t} · 見つかりしだいゲームが始まります
 Stop	中止
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

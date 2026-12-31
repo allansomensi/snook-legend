@@ -37,6 +37,61 @@ pub fn rate() {
     }
 }
 
+/// Wins on this device before the first ask, and days between two asks
+/// (Google Play limits it too, and decides whether its card shows).
+const REVIEW_FROM: u32 = 3;
+const REVIEW_EVERY: i64 = 60;
+/// Seconds of the result on the screen before the card.
+const REVIEW_AFTER: f32 = 2.5;
+
+/// Google Play's own card to rate the game, right after a win: the player
+/// is enjoying it. No question of the game's comes before it (Google
+/// forbids that), and the button in the settings opens the store instead.
+#[derive(Default)]
+pub struct Review {
+    over: bool,
+    wait: Option<f32>,
+}
+
+impl Review {
+    /// Called every frame. `result`: the player's game on the screen is
+    /// over, won or not (none: still playing, or nothing of theirs).
+    /// `calm`: nothing else follows it (a tournament's next game). True
+    /// once, when the card is to be asked for; `changed` when the settings
+    /// are to be saved.
+    pub fn tick(
+        &mut self,
+        dt: f32,
+        result: Option<bool>,
+        calm: bool,
+        config: &mut crate::config::Config,
+        today: i64,
+    ) -> (bool, bool) {
+        let Some(won) = result else {
+            *self = Self::default();
+            return (false, false);
+        };
+        let mut changed = false;
+        if !std::mem::replace(&mut self.over, true) && won {
+            config.wins = config.wins.saturating_add(1);
+            changed = true;
+            // (A clock set back doesn't silence it for good.)
+            let lately = (0..REVIEW_EVERY).contains(&(today - config.review_day));
+            if calm && config.wins >= REVIEW_FROM && !lately {
+                self.wait = Some(REVIEW_AFTER);
+            }
+        }
+        let Some(wait) = self.wait.as_mut() else { return (false, changed) };
+        *wait -= dt;
+        if *wait > 0.0 {
+            return (false, changed);
+        }
+        self.wait = None;
+        config.review_day = today;
+        (true, true)
+    }
+}
+
 /// Android shows its share sheet; a computer has none, so the message is
 /// copied (the button says "Copied.").
 pub fn shares_natively() -> bool {
@@ -109,6 +164,30 @@ mod tests {
         "Send feedback",
         "A bug, an idea, something you'd change: write to {address}, which reaches the person who makes the game.",
     ];
+
+    #[test]
+    fn the_review_is_asked_for_after_the_third_win_and_seldom() {
+        let mut config = crate::config::Config::default();
+        let mut review = Review::default();
+        // A game: played, over, its result looked at for `secs`.
+        let mut game = |config: &mut crate::config::Config, won, calm, secs: f32, day| {
+            review.tick(0.5, None, calm, config, day);
+            (0..(secs / 0.5) as u32)
+                .filter(|_| review.tick(0.5, Some(won), calm, config, day).0)
+                .count()
+        };
+        assert_eq!(game(&mut config, true, true, 9.0, 1000), 0);
+        assert_eq!(game(&mut config, false, true, 9.0, 1000), 0);
+        assert_eq!(game(&mut config, true, true, 9.0, 1000), 0);
+        assert_eq!(config.wins, 2);
+        // The third, left at once or in a tournament: another time.
+        assert_eq!(game(&mut config, true, true, 1.0, 1000), 0);
+        assert_eq!(game(&mut config, true, false, 9.0, 1000), 0);
+        assert_eq!(game(&mut config, true, true, 9.0, 1000), 1);
+        assert_eq!(game(&mut config, true, true, 9.0, 1059), 0);
+        assert_eq!(game(&mut config, true, true, 9.0, 1060), 1);
+        assert_eq!(config.wins, 7);
+    }
 
     #[test]
     fn the_message_links_to_the_site_in_the_players_language() {

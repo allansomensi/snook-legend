@@ -19,6 +19,11 @@ pub const COINS_PER_GAME: i64 = 2;
 pub const COINS_PER_WIN: i64 = 4;
 /// Most coins a day from games (the daily bonus is on top).
 pub const DAILY_EARN_CAP: i64 = 24;
+/// A game against the computer, lost and won, and the most of the day's
+/// coins that may come from them.
+pub const COINS_PER_COMPUTER_GAME: i64 = 1;
+pub const COINS_PER_COMPUTER_WIN: i64 = 2;
+pub const COMPUTER_EARN_CAP: i64 = 12;
 pub const DAILY_BONUS: i64 = 5;
 /// A game this short (in shots) earns nothing: it was arranged or abandoned.
 pub const MIN_SHOTS_FOR_COINS: u32 = 8;
@@ -471,6 +476,25 @@ pub async fn game_coins(server: &Server, user: &User, won: bool) {
         }),
         Ok(_) => {}
         Err(e) => tracing::error!("coins for a game: {e}"),
+    }
+}
+
+/// Coins for a game against the computer the server has checked: fewer than
+/// a rated one's, and only while the day's games haven't paid
+/// [`COMPUTER_EARN_CAP`] (the rest of the day's cap is for games between
+/// people).
+pub async fn computer_coins(server: &Server, user: &User, won: bool) {
+    let boost = server.boost(snook_legend_proto::events::EventKind::Coins) as i64;
+    let amount = if won { COINS_PER_COMPUTER_WIN } else { COINS_PER_COMPUTER_GAME } * boost;
+    let t = now();
+    let cap = COMPUTER_EARN_CAP * boost;
+    match server.store.earn(user.id, day_of(t), amount, cap, "computer game", t).await {
+        Ok(n) if n > 0 => server.with(|l| {
+            let reason = if won { "win" } else { "game" }.to_string();
+            l.notify(&user.username, ServerMsg::CoinsEarned { amount: n as u32, reason })
+        }),
+        Ok(_) => {}
+        Err(e) => tracing::error!("coins for a game against the computer: {e}"),
     }
 }
 

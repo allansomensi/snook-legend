@@ -201,7 +201,8 @@ async fn friends_send_each_other_messages() {
     let (mut ana, _) = Client::register(&url, "ana").await;
     let (mut bob, bob_token) = Client::register(&url, "bob").await;
     befriend(&mut ana, &mut bob, "ana", "bob").await;
-    ana.send(ClientMsg::DmSend { to: "Bob".into(), text: "  hi bob  ".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "Bob".into(), text: "  hi bob  ".into(), reply_to: None })
+        .await;
     let ServerMsg::Dm { message: sent } =
         ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
@@ -216,10 +217,28 @@ async fn friends_send_each_other_messages() {
         unreachable!()
     };
     assert_eq!(message, sent);
+    // An answer quotes the message; one to a message of another
+    // conversation (or to none) is a plain message.
+    bob.send(ClientMsg::DmSend { to: "ana".into(), text: "hey".into(), reply_to: Some(sent.id) })
+        .await;
+    let ServerMsg::Dm { message } = ana.expect("got", |m| matches!(m, ServerMsg::Dm { .. })).await
+    else {
+        unreachable!()
+    };
+    let quote = message.reply.expect("it answers");
+    assert_eq!((quote.id, quote.from.as_str(), quote.text.as_str()), (sent.id, "ana", "hi bob"));
+    bob.send(ClientMsg::DmSend { to: "ana".into(), text: "no one's".into(), reply_to: Some(9999) })
+        .await;
+    let ServerMsg::Dm { message } = ana.expect("got", |m| matches!(m, ServerMsg::Dm { .. })).await
+    else {
+        unreachable!()
+    };
+    assert_eq!(message.reply, None);
     // Offline, it waits: the list after signing in says it's unread.
     drop(bob);
     tokio::time::sleep(Duration::from_millis(200)).await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "are you there?".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "are you there?".into(), reply_to: None })
+        .await;
     ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
     let mut bob = Client::connect(&url).await;
     bob.send(ClientMsg::Resume { token: bob_token }).await;
@@ -240,7 +259,7 @@ async fn friends_send_each_other_messages() {
     assert_eq!(with, "ana");
     assert!(!more);
     let texts: Vec<&str> = messages.iter().map(|m| m.text.as_str()).collect();
-    assert_eq!(texts, ["hi bob", "are you there?"], "oldest first");
+    assert_eq!(texts, ["hi bob", "hey", "no one's", "are you there?"], "oldest first");
     bob.send(ClientMsg::DmRead { with: "ana".into() }).await;
     bob.send(ClientMsg::DmThreads).await;
     let ServerMsg::DmThreads { threads } =
@@ -252,7 +271,7 @@ async fn friends_send_each_other_messages() {
     // A block ends it (either way), without saying why.
     bob.send(ClientMsg::Block { username: "ana".into() }).await;
     bob.expect("friends", |m| matches!(m, ServerMsg::Friends { .. })).await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "?".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "?".into(), reply_to: None }).await;
     let m = ana.expect("refused", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), snook_legend_server::dm::CANT_WRITE);
 }
@@ -268,17 +287,18 @@ async fn players_who_arent_friends_write_to_each_other() {
     let (mut ana, _) = Client::register(&url, "ana").await;
     let (mut bob, _) = Client::register(&url, "bob").await;
     for k in 0..UNANSWERED {
-        ana.send(ClientMsg::DmSend { to: "bob".into(), text: format!("hi {k}") }).await;
+        ana.send(ClientMsg::DmSend { to: "bob".into(), text: format!("hi {k}"), reply_to: None })
+            .await;
         ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
     }
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hello?".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hello?".into(), reply_to: None }).await;
     let m = ana.expect("waits", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), WAIT_FOR_ANSWER);
     // Bob got them, and answers: the conversation goes on.
     bob.expect("got", |m| matches!(m, ServerMsg::Dm { message } if message.text == "hi 2")).await;
-    bob.send(ClientMsg::DmSend { to: "ana".into(), text: "hey".into() }).await;
+    bob.send(ClientMsg::DmSend { to: "ana".into(), text: "hey".into(), reply_to: None }).await;
     bob.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hello!".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hello!".into(), reply_to: None }).await;
     ana.expect("kept", |m| matches!(m, ServerMsg::Dm { message } if message.text == "hello!"))
         .await;
     // Cid takes messages from friends only (Settings → Game).
@@ -287,14 +307,14 @@ async fn players_who_arent_friends_write_to_each_other() {
     cid.send(ClientMsg::SaveSettings { data: data.into() }).await;
     cid.expect("saved", |m| matches!(m, ServerMsg::SettingsSaved { .. })).await;
     // (Bob writes: Ana has written as quickly as she may for a while.)
-    bob.send(ClientMsg::DmSend { to: "cid".into(), text: "hi".into() }).await;
+    bob.send(ClientMsg::DmSend { to: "cid".into(), text: "hi".into(), reply_to: None }).await;
     let m = bob.expect("friends only", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), THEIR_FRIENDS_ONLY);
     befriend(&mut bob, &mut cid, "bob", "cid").await;
-    bob.send(ClientMsg::DmSend { to: "cid".into(), text: "hi".into() }).await;
+    bob.send(ClientMsg::DmSend { to: "cid".into(), text: "hi".into(), reply_to: None }).await;
     bob.expect("a friend's", |m| matches!(m, ServerMsg::Dm { .. })).await;
     // Nobody by that name.
-    bob.send(ClientMsg::DmSend { to: "nobody".into(), text: "hi".into() }).await;
+    bob.send(ClientMsg::DmSend { to: "nobody".into(), text: "hi".into(), reply_to: None }).await;
     let m = bob.expect("no one", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), snook_legend_server::dm::NO_SUCH_PLAYER);
 }
@@ -309,14 +329,14 @@ async fn minors_write_to_friends_only() {
     // A parent turned the chat on (not kept to the quick phrases).
     kid.send(ClientMsg::AllowChat { allowed: true, phrases_only: Some(false) }).await;
     kid.expect("age", |m| matches!(m, ServerMsg::Age { .. })).await;
-    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "hi".into() }).await;
+    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "hi".into(), reply_to: None }).await;
     let m = kid.expect("refused", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), FRIENDS_ONLY);
-    ana.send(ClientMsg::DmSend { to: "kid".into(), text: "hi".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "kid".into(), text: "hi".into(), reply_to: None }).await;
     let m = ana.expect("refused", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), CANT_WRITE, "their age isn't given away");
     befriend(&mut ana, &mut kid, "ana", "kid").await;
-    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "hi".into() }).await;
+    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "hi".into(), reply_to: None }).await;
     kid.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
 }
 
@@ -332,12 +352,22 @@ async fn links_go_between_adult_friends() {
     let refused = |m: &ServerMsg| matches!(m, ServerMsg::TextRefused { .. });
     let link = |host: &str, shortened| TextRefusal::Link { host: host.into(), shortened };
     // Not friends yet: the game's own only.
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "youtube.com/watch?v=x".into() }).await;
+    ana.send(ClientMsg::DmSend {
+        to: "bob".into(),
+        text: "youtube.com/watch?v=x".into(),
+        reply_to: None,
+    })
+    .await;
     let ServerMsg::TextRefused { refusal, .. } = ana.expect("refused", refused).await else {
         unreachable!()
     };
     assert_eq!(refusal, link("youtube.com", false));
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "snooklegend.app/ranking".into() }).await;
+    ana.send(ClientMsg::DmSend {
+        to: "bob".into(),
+        text: "snooklegend.app/ranking".into(),
+        reply_to: None,
+    })
+    .await;
     let ServerMsg::Dm { message } = ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
         unreachable!()
@@ -346,14 +376,14 @@ async fn links_go_between_adult_friends() {
     // Friends: other sites' go, lit for both; a shortener doesn't.
     befriend(&mut ana, &mut bob, "ana", "bob").await;
     let text = "look https://youtube.com/watch?v=x and snooklegend.app";
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: text.into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: text.into(), reply_to: None }).await;
     let ServerMsg::Dm { message } =
         bob.expect("got", |m| matches!(m, ServerMsg::Dm { message } if message.text == text)).await
     else {
         unreachable!()
     };
     assert_eq!(message.links, ["https://youtube.com/watch?v=x", "snooklegend.app"]);
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "bit.ly/x".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "bit.ly/x".into(), reply_to: None }).await;
     let ServerMsg::TextRefused { refusal, .. } = ana.expect("refused", refused).await else {
         unreachable!()
     };
@@ -372,7 +402,8 @@ async fn links_go_between_adult_friends() {
     kid.expect("age", |m| matches!(m, ServerMsg::Age { .. })).await;
     befriend(&mut ana, &mut kid, "ana", "kid").await;
     for (from, to) in [(&mut ana, "kid"), (&mut kid, "ana")] {
-        from.send(ClientMsg::DmSend { to: to.into(), text: "site.com".into() }).await;
+        from.send(ClientMsg::DmSend { to: to.into(), text: "site.com".into(), reply_to: None })
+            .await;
         let ServerMsg::TextRefused { refusal, .. } = from.expect("refused", refused).await else {
             unreachable!()
         };
@@ -388,7 +419,7 @@ async fn old_games_are_not_sent_messages() {
     let (mut ana, _) = Client::register(&url, "ana").await;
     let (mut bob, bob_token) = Client::register(&url, "bob").await;
     befriend(&mut ana, &mut bob, "ana", "bob").await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into(), reply_to: None }).await;
     ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
     drop(bob);
     tokio::time::sleep(Duration::from_millis(200)).await;
@@ -398,7 +429,7 @@ async fn old_games_are_not_sent_messages() {
         .await;
     old.send(ClientMsg::Resume { token: bob_token }).await;
     old.expect("auth", |m| matches!(m, ServerMsg::AuthOk { .. })).await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "there?".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "there?".into(), reply_to: None }).await;
     let ServerMsg::Dm { message } = ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
         unreachable!()
@@ -428,7 +459,7 @@ async fn messages_say_when_they_are_delivered_and_read() {
     let (mut bob, bob_token) = Client::register(&url, "bob").await;
     befriend(&mut ana, &mut bob, "ana", "bob").await;
     // Bob is online: it reaches him at once.
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into(), reply_to: None }).await;
     let ServerMsg::Dm { message: hi } =
         ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
@@ -439,7 +470,8 @@ async fn messages_say_when_they_are_delivered_and_read() {
     // Offline, it waits until he signs in: then Ana is told.
     drop(bob);
     tokio::time::sleep(Duration::from_millis(200)).await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "are you there?".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "are you there?".into(), reply_to: None })
+        .await;
     let ServerMsg::Dm { message: there } =
         ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
@@ -524,7 +556,7 @@ async fn typing_shows_to_friends_and_conversations_only() {
     let heard = ana.so_far().await;
     assert!(!heard.iter().any(is_receipt), "{heard:?}");
     // Once they have a conversation, she does.
-    cid.send(ClientMsg::DmSend { to: "ana".into(), text: "hello".into() }).await;
+    cid.send(ClientMsg::DmSend { to: "ana".into(), text: "hello".into(), reply_to: None }).await;
     ana.expect("got", |m| matches!(m, ServerMsg::Dm { .. })).await;
     cid.send(ClientMsg::DmTyping { to: "ana".into() }).await;
     let m = ana.expect("typing", |m| matches!(m, ServerMsg::DmTyping { .. })).await;
@@ -538,7 +570,7 @@ async fn typing_shows_to_friends_and_conversations_only() {
     };
     assert_eq!((online, last_seen), (true, 0));
     // A block stops it both ways, and what is read isn't told either.
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into(), reply_to: None }).await;
     bob.expect("got", |m| matches!(m, ServerMsg::Dm { .. })).await;
     bob.send(ClientMsg::Block { username: "ana".into() }).await;
     bob.expect("friends", |m| matches!(m, ServerMsg::Friends { .. })).await;
@@ -579,7 +611,7 @@ async fn games_before_receipts_are_not_sent_them() {
     tokio::time::sleep(Duration::from_millis(200)).await;
     let mut old = Client::resume_as(&url, &bob_token, 25).await;
     // It has messages: hers reach it.
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "hi".into(), reply_to: None }).await;
     let ServerMsg::Dm { message: hi } =
         ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
@@ -589,7 +621,7 @@ async fn games_before_receipts_are_not_sent_them() {
     old.expect("got", |m| matches!(m, ServerMsg::Dm { .. })).await;
     // She types, and reads his answer: he isn't told.
     ana.send(ClientMsg::DmTyping { to: "bob".into() }).await;
-    old.send(ClientMsg::DmSend { to: "ana".into(), text: "hey".into() }).await;
+    old.send(ClientMsg::DmSend { to: "ana".into(), text: "hey".into(), reply_to: None }).await;
     old.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await;
     ana.expect("got", |m| matches!(m, ServerMsg::Dm { .. })).await;
     ana.send(ClientMsg::DmRead { with: "bob".into() }).await;
@@ -603,7 +635,7 @@ async fn games_before_receipts_are_not_sent_them() {
     // What waited for him reaches it as it signs in: she is told.
     drop(old);
     tokio::time::sleep(Duration::from_millis(200)).await;
-    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "later?".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "bob".into(), text: "later?".into(), reply_to: None }).await;
     let ServerMsg::Dm { message: later } =
         ana.expect("kept", |m| matches!(m, ServerMsg::Dm { .. })).await
     else {
@@ -626,7 +658,8 @@ async fn messages_to_strangers_count_against_the_limit() {
     // blocks) before it is refused: past the burst the server stops asking.
     let mut errors = Vec::new();
     for _ in 0..8 {
-        ana.send(ClientMsg::DmSend { to: "nobody".into(), text: "hi".into() }).await;
+        ana.send(ClientMsg::DmSend { to: "nobody".into(), text: "hi".into(), reply_to: None })
+            .await;
         let m = ana.expect("refused", |m| matches!(m, ServerMsg::Error { .. })).await;
         errors.push(error_text(&m).to_string());
     }
@@ -641,10 +674,10 @@ async fn messages_follow_the_chat_rules() {
     // Under 18, the chat off: they can be friends, not write.
     let (mut kid, _) = Client::register_as(&url, "kid", Some(true)).await;
     befriend(&mut ana, &mut kid, "ana", "kid").await;
-    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "hi".into() }).await;
+    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "hi".into(), reply_to: None }).await;
     let m = kid.expect("off", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), snook_legend_server::lounge::CHAT_OFF_FOR_MINORS);
-    ana.send(ClientMsg::DmSend { to: "kid".into(), text: "hi".into() }).await;
+    ana.send(ClientMsg::DmSend { to: "kid".into(), text: "hi".into(), reply_to: None }).await;
     let m = ana.expect("refused", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), snook_legend_server::dm::CANT_WRITE);
     // A parent turns the chat on, the quick phrases only.
@@ -655,10 +688,14 @@ async fn messages_follow_the_chat_rules() {
         unreachable!()
     };
     assert!(chat_allowed && phrases_only);
-    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "my address is…".into() }).await;
+    kid.send(ClientMsg::DmSend {
+        to: "ana".into(), text: "my address is…".into(), reply_to: None
+    })
+    .await;
     let m = kid.expect("phrases", |m| matches!(m, ServerMsg::Error { .. })).await;
     assert_eq!(error_text(&m), snook_legend_server::lounge::PHRASES_ONLY);
-    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "Good game!".into() }).await;
+    kid.send(ClientMsg::DmSend { to: "ana".into(), text: "Good game!".into(), reply_to: None })
+        .await;
     ana.expect(
         "a phrase",
         |m| matches!(m, ServerMsg::Dm { message } if message.text == "Good game!"),

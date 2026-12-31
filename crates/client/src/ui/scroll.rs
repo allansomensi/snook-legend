@@ -50,6 +50,9 @@ pub struct Scroll {
     /// Where the scroll bar was drawn (a press there is not a drag of the
     /// content).
     bar: Rect,
+    /// Content came above what is in view while the scroll bar was held:
+    /// the pointer holds the thumb where it is now (see [`Scroll::shift`]).
+    rehold: bool,
     /// The arrows, Page Up/Down, Home and End leave it alone (the list
     /// uses them itself: a picker that moves a selection).
     pub no_keys: bool,
@@ -72,6 +75,34 @@ impl Scroll {
         self.pos = y;
         self.target = y;
         self.rate = 0.0;
+    }
+
+    /// Where it is heading: where it is once it stops moving.
+    pub fn heading(&self) -> f32 {
+        self.target
+    }
+
+    /// A finger (or the mouse) is dragging the content.
+    pub fn held(&self) -> bool {
+        self.dragging
+    }
+
+    /// The press on the content isn't for scrolling (a swipe across a row).
+    pub fn let_go(&mut self) {
+        self.grab = None;
+        self.dragging = false;
+    }
+
+    /// Content `dy` tall came above what is in view (an older page of a
+    /// conversation): what is read stays where it is, whatever moves the
+    /// view (the wheel's easing, a flick, a finger or the scroll bar held).
+    pub fn shift(&mut self, dy: f32) {
+        self.pos += dy;
+        self.target += dy;
+        if let Some((_, from)) = &mut self.grab {
+            *from += dy;
+        }
+        self.rehold = true;
     }
 
     /// Scrolls to `y` (eased).
@@ -511,7 +542,14 @@ impl Ui {
             };
         }
         let drag = self.drag_area(bar_id, hold);
+        let rehold = std::mem::take(&mut s.rehold);
         if let Drag::Held(p) = drag {
+            if rehold {
+                // The thumb moved under the pointer (more content above):
+                // held there from now on. By its old place, a thumb held at
+                // the top asked for page after page.
+                self.scroll_grab = p.y - thumb_y;
+            }
             let f = ((p.y - self.scroll_grab - track.y) / travel).clamp(0.0, 1.0);
             s.target = f * view.max;
             s.rate = 30.0;
@@ -630,6 +668,18 @@ mod tests {
         let small = if cfg!(target_os = "macos") { 3.0 } else { notch / 4.0 };
         let units = wheel_units(-small);
         assert!(units > 0.0 && units < NOTCH, "{units}");
+    }
+
+    #[test]
+    fn content_above_leaves_what_is_read_in_place() {
+        let mut s = Scroll { max: 500.0, view_h: 200.0, ..Scroll::default() };
+        s.jump_to(40.0);
+        s.nudge(-30.0);
+        s.grab = Some((300.0, 40.0));
+        s.shift(1000.0);
+        s.max = 1500.0;
+        assert_eq!((s.offset(), s.heading()), (1040.0, 1010.0));
+        assert_eq!(s.grab, Some((300.0, 1040.0)), "the finger holds the same line");
     }
 
     #[test]

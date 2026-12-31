@@ -230,6 +230,7 @@ ICONS = {
     "ChevronDown": "caret-down",
     "ShieldWarning": "shield-warning",
     "Poll": "chart-bar-horizontal",
+    "Reply": "arrow-bend-up-left",
 }
 
 # Layers drawn under an icon, in another colour: (name, path).

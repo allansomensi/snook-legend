@@ -22,6 +22,16 @@ pub struct DmRow {
     /// When it reached the receiver's game: as it was sent, if they were
     /// online, else when they next signed in (reading it delivers it too).
     pub delivered_at: Option<i64>,
+    /// The message it answers.
+    pub reply: Option<DmQuote>,
+}
+
+/// The message another one answers, as kept with the answer.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DmQuote {
+    pub id: i64,
+    pub from: i64,
+    pub text: String,
 }
 
 /// A conversation in the list: the other player, the newest message and how
@@ -62,9 +72,21 @@ impl Store {
         dispatch!(self, s => s.save_account_settings(user_id, data, at))
     }
     /// Stores a direct message; returns it as kept (with its number). The
-    /// oldest messages of the conversation beyond [`DM_KEPT`] go.
-    pub async fn dm_send(&self, from: i64, to: i64, text: &str, at: i64) -> StoreResult<DmRow> {
-        dispatch!(self, s => s.dm_send(from, to, text, at))
+    /// oldest messages of the conversation beyond [`DM_KEPT`] go. `reply`:
+    /// the message it answers.
+    pub async fn dm_send(
+        &self,
+        from: i64,
+        to: i64,
+        text: &str,
+        at: i64,
+        reply: Option<&DmQuote>,
+    ) -> StoreResult<DmRow> {
+        dispatch!(self, s => s.dm_send(from, to, text, at, reply))
+    }
+    /// The message numbered `id`, if it is one between `a` and `b`.
+    pub async fn dm_between(&self, a: i64, b: i64, id: i64) -> StoreResult<Option<DmRow>> {
+        dispatch!(self, s => s.dm_between(a, b, id))
     }
     /// The newest `limit` messages between `a` and `b` (before the message
     /// numbered `before`, if given), newest first.

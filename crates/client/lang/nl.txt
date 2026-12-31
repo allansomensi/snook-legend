@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} speelt op de 8, aangegeven: {pocket}
+Reply	Beantwoorden
+AI	AI
+All of today's missions	Alle missies van vandaag
+all of today's missions	alle missies van vandaag
+Continue your game	Ga verder met je partij
+Create a free account	Maak een gratis account
+Frames per second	Beelden per seconde
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Je rating verandert niet. Je verdient ervaring en munten, en je wordt uitgenodigd zodra er een tegenstander is: deze partij blijft bewaard.
+Live now	Nu live
+Looking for an opponent… {t} · you'll be invited to play	Tegenstander zoeken… {t} · je wordt uitgenodigd om te spelen
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Missies tellen ratingpartijen en partijen tegen de computer die zijn uitgespeeld. De munten komen binnen zodra er een voltooid is.
+No one free yet? Play while we look	Nog niemand vrij? Speel terwijl wij zoeken
+Play again	Opnieuw spelen
+Play people online, climb the leagues and keep what you win	Speel online tegen anderen, klim in de klassen en houd wat je wint
+Play the AI	Speel tegen de AI
+Reminders	Herinneringen
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Met het spel gesloten, hoogstens één per dag: je reeks loopt bijna af, de weekbeker begint bijna.
+Your first game	Je eerste partij
+{name} starts at {t}. Come and play!	{name} begint om {t}. Kom spelen!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} dagen op rij! Open het spel vóór {t} om je reeks te houden.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 is vloeiender: de tafel wordt minder scherp als de telefoon het niet bijhoudt. 30 spaart de batterij.
+Play {n} games	Speel {n} partijen
+Win {n} games	Win {n} partijen
+Play the daily challenge	Speel de dagelijkse uitdaging
+Finish {n} drill sessions	Voltooi {n} oefensessies
 On the 8-ball: {pocket} pocket	Op de 8-bal: {pocket}
 Show ping	Ping tonen
 Your connection's delay, in online games.	De vertraging van je verbinding in online partijen.
@@ -1200,15 +1225,12 @@ ends in {t}	eindigt over {t}
 {n} h	{n} u
 {n} min	{n} min
 mission complete	missie voltooid
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Missies tellen ratingpartijen die zijn uitgespeeld. De munten komen binnen zodra er een voltooid is.
 Nothing on the board right now.	Nu niets op het prikbord.
 Open tournaments	Open toernooien
 {n}/{size} players	{n}/{size} spelers
 starts in {t}	begint over {t}
 entry {n} coins	inleg {n} munten
 See	Bekijken
-Play {n} rated games	Speel {n} ratingpartijen
-Win {n} rated games	Win {n} ratingpartijen
 Pot {n} balls	Pot {n} ballen
 Pot {n} balls with spin	Pot {n} ballen met effect
 Pot 3 balls in a row in one visit	Pot 3 ballen op rij in één beurt
@@ -1263,7 +1285,6 @@ The chat was cleared by {name}.	De chat is gewist door {name}.
 Click again to clear	Klik nogmaals om te wissen
 Clear the chat	Chat wissen
 Players' chat (administrator)	Spelerschat (beheerder)
-Play the computer while you wait	Speel tegen de computer terwijl je wacht
 Looking for an opponent… {t} · the game starts as soon as one is found	Tegenstander zoeken… {t} · de partij begint zodra er een is gevonden
 Stop	Stoppen
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

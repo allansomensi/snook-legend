@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} 8 बॉल पर · कॉल किया गया पॉकेट: {pocket}
+Reply	जवाब दें
+AI	AI
+All of today's missions	आज के सभी मिशन
+all of today's missions	आज के सभी मिशन
+Continue your game	अपना गेम जारी रखें
+Create a free account	मुफ़्त अकाउंट बनाएँ
+Frames per second	फ़्रेम प्रति सेकंड
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	इससे आपकी रेटिंग नहीं बदलती। इससे अनुभव और कॉइन मिलते हैं, और प्रतिद्वंद्वी मिलते ही आपको खेलने का न्योता आएगा: यह गेम सेव रहेगा।
+Live now	अभी लाइव
+Looking for an opponent… {t} · you'll be invited to play	प्रतिद्वंद्वी की तलाश… {t} · आपको खेलने का न्योता मिलेगा
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	मिशन में अंत तक खेले गए रेटेड गेम और कंप्यूटर के ख़िलाफ़ गेम गिने जाते हैं। मिशन पूरा होते ही कॉइन मिल जाते हैं।
+No one free yet? Play while we look	अभी कोई खाली नहीं? जब तक हम ढूँढें, खेलें
+Play again	फिर से खेलें
+Play people online, climb the leagues and keep what you win	लोगों से ऑनलाइन खेलें, लीग में ऊपर चढ़ें और जो जीतें उसे रखें
+Play the AI	AI से खेलें
+Reminders	रिमाइंडर
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	गेम बंद होने पर, दिन में ज़्यादा से ज़्यादा एक: आपकी लगातार दिनों की गिनती टूटने वाली हो या साप्ताहिक कप शुरू होने वाला हो।
+Your first game	आपका पहला गेम
+{name} starts at {t}. Come and play!	{name} {t} बजे शुरू होगा। आइए खेलें!
+{n} days in a row! Open the game by {t} to keep your streak.	लगातार {n} दिन! इसे बनाए रखने के लिए {t} तक गेम खोलें।
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 ज़्यादा स्मूद है: फ़ोन साथ न दे पाए तो टेबल थोड़ी कम साफ़ दिखेगी। 30 बैटरी बचाता है।
+Play {n} games	{n} गेम खेलें
+Win {n} games	{n} गेम जीतें
+Play the daily challenge	आज की चुनौती खेलें
+Finish {n} drill sessions	{n} ड्रिल सेशन पूरे करें
 On the 8-ball: {pocket} pocket	8 बॉल पर · पॉकेट: {pocket}
 Show ping	पिंग दिखाएँ
 Your connection's delay, in online games.	ऑनलाइन गेम में आपके कनेक्शन की देरी।
@@ -1200,15 +1225,12 @@ ends in {t}	{t} में ख़त्म
 {n} h	{n} घंटे
 {n} min	{n} मिनट
 mission complete	मिशन पूरा
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	मिशन में अंत तक खेले गए रेटेड गेम गिने जाते हैं। मिशन पूरा होते ही कॉइन मिल जाते हैं।
 Nothing on the board right now.	अभी बोर्ड पर कुछ नहीं।
 Open tournaments	खुले टूर्नामेंट
 {n}/{size} players	{n}/{size} खिलाड़ी
 starts in {t}	{t} में शुरू
 entry {n} coins	एंट्री {n} कॉइन
 See	देखें
-Play {n} rated games	{n} रेटेड गेम खेलें
-Win {n} rated games	{n} रेटेड गेम जीतें
 Pot {n} balls	{n} बॉल पॉट करें
 Pot {n} balls with spin	स्पिन के साथ {n} बॉल पॉट करें
 Pot 3 balls in a row in one visit	एक बारी में लगातार 3 बॉल पॉट करें
@@ -1263,7 +1285,6 @@ The chat was cleared by {name}.	{name} ने चैट साफ़ कर द�
 Click again to clear	साफ़ करने के लिए फिर क्लिक करें
 Clear the chat	चैट साफ़ करें
 Players' chat (administrator)	खिलाड़ियों की चैट (एडमिनिस्ट्रेटर)
-Play the computer while you wait	इंतज़ार करते हुए कंप्यूटर से खेलें
 Looking for an opponent… {t} · the game starts as soon as one is found	विरोधी खोजा जा रहा है… {t} · कोई मिलते ही गेम शुरू हो जाएगा
 Stop	रोकें
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

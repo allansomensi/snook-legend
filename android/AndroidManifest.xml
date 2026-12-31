@@ -9,7 +9,8 @@
     android:installLocation="auto">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Invitations and daily-game moves while the game is in the background. -->
+    <!-- Invitations and daily-game moves while the game is in the background,
+         and the reminders (the streak, the weekly cup). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-feature android:glEsVersion="0x00020000" android:required="true" />
@@ -39,5 +40,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The reminders' alarms, from the game itself only. -->
+        <receiver
+            android:name="app.snooklegend.ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Google Play's in-app review (its library's own activity, as its
+             manifest declares it: tools/android.py packs the library's
+             classes only). -->
+        <activity
+            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+            android:exported="false"
+            android:stateNotNeeded="true"
+            android:theme="@style/PlayDialog" />
     </application>
 </manifest>

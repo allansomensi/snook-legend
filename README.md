@@ -119,12 +119,16 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
   kick, a jump, three massés, two balls with one shot, runs of ten and
   fifteen…) with up to three stars each (three for a perfect session),
   kept in the account.
+- **Never an empty hall**: a new player starts in a short game at once, before
+  any account; games against the computer bring experience, coins and the
+  day's missions (the server plays each one again to check it).
 - **Daily games**: correspondence games with up to 72 hours per turn, live
   notices and desktop notifications, several at once, rated or casual.
 - **Online lounge**: accounts with a country flag, players online with names
   coloured by rating tier, lounge chat (its last 200 lines kept across the
   server's restarts, new VIP members announced), **Play now** (a queue that
-  pairs players by rating, widening with time), invitations to **rated** or
+  pairs players by rating, widening with time, and offers a game against the
+  AI while nobody comes), invitations to **rated** or
   **casual** games, **open tables** (public or **private with a password**),
   **tournaments** (4, 8 or 16 players, public or private, with a live
   bracket), **friends** (with "last seen"), blocking and reporting, chat with

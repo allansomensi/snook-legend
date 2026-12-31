@@ -96,8 +96,14 @@ impl Made {
             self.key = key;
             self.order.clear();
         }
-        let down: Vec<BallId> =
-            m.balls().iter().filter(|b| b.id.is_object() && !b.in_play()).map(|b| b.id).collect();
+        let down: Vec<BallId> = m
+            .balls()
+            .iter()
+            .filter(|b| b.id.is_object() && !b.in_play())
+            // (The balls a short game is played without aren't made.)
+            .filter(|b| !m.short || snook_legend_core::EightBallGame::in_short_game(b.id))
+            .map(|b| b.id)
+            .collect();
         if down.is_empty() {
             self.order.clear();
             return;
@@ -305,7 +311,7 @@ fn rail(ui: &mut Ui, m: &Match, made: &Made, seat: usize, r: Rect, active: bool,
             }
         }
     }
-    for k in used..8 {
+    for k in used..if m.short { 4 } else { 8 } {
         place(k);
     }
     // A daily game: the time left to play, at the far end.

@@ -87,6 +87,18 @@ pub(crate) fn notify(title: &str, text: &str) {
     call_with_strings("notify", &[title, text]);
 }
 
+/// The reminders to show with the game closed, in place of the ones waiting:
+/// a line each (Unix time, a tab, the text). `channel`: what the phone's
+/// settings call them.
+pub(crate) fn set_reminders(list: &str, channel: &str) {
+    call_with_strings("setReminders", &[list, channel]);
+}
+
+/// Google Play's card to rate the game (Google decides whether it shows).
+pub(crate) fn ask_review() {
+    call_with_strings("askReview", &[]);
+}
+
 /// Asks, once, for permission to show notifications (Android 13 and later
 /// ask the player; the activity does nothing when it was asked already).
 pub(crate) fn ask_notification_permission() {

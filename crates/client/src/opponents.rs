@@ -165,6 +165,26 @@ pub fn chosen(code: &str) -> &'static Personality {
         .unwrap_or(&PERSONALITIES[0])
 }
 
+/// The personality that plays at about the level of a player of `rating`
+/// (three of each strength: `pick` says which).
+pub fn for_rating(rating: i32, pick: usize) -> &'static Personality {
+    let strength = match rating {
+        r if r < 1250 => 1,
+        r if r < 1450 => 2,
+        r if r < 1700 => 3,
+        r if r < 2050 => 4,
+        _ => 5,
+    };
+    let of: Vec<_> = PERSONALITIES.iter().filter(|p| p.strength == strength).collect();
+    of.get(pick % of.len().max(1)).copied().unwrap_or(&PERSONALITIES[0])
+}
+
+/// "AI · Hard": what the computer is, said wherever it takes the place of
+/// a person.
+pub fn ai_label(o: &Opponent) -> String {
+    format!("{} · {}", t("AI"), crate::i18n::difficulty(o.level()))
+}
+
 /// Five pips, `strength` of them lit. Returns the width used.
 pub fn draw_strength(x: f32, cy: f32, strength: u8, size: f32) -> f32 {
     let r = size * 0.5;

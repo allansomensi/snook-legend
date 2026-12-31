@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} è sulla 8 e ha chiamato la buca {pocket}
+Reply	Rispondi
+AI	IA
+All of today's missions	Tutte le missioni di oggi
+all of today's missions	tutte le missioni di oggi
+Continue your game	Continua la tua partita
+Create a free account	Crea un account gratuito
+Frames per second	Fotogrammi al secondo
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Non cambia il tuo rating. Dà esperienza e monete, e ricevi un invito appena si trova un avversario: questa partita resta salvata.
+Live now	In diretta ora
+Looking for an opponent… {t} · you'll be invited to play	Cerco un avversario… {t} · riceverai un invito a giocare
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	Le missioni contano le partite classificate e contro il computer, giocate fino alla fine. Le monete arrivano appena una missione è completata.
+No one free yet? Play while we look	Ancora nessuno libero? Gioca mentre cerchiamo
+Play again	Gioca ancora
+Play people online, climb the leagues and keep what you win	Gioca online con altre persone, sali nelle leghe e conserva ciò che vinci
+Play the AI	Gioca contro l'IA
+Reminders	Promemoria
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	A gioco chiuso, al massimo uno al giorno: la tua serie sta per finire, la coppa settimanale sta per iniziare.
+Your first game	La tua prima partita
+{name} starts at {t}. Come and play!	{name} inizia alle {t}. Vieni a giocare!
+{n} days in a row! Open the game by {t} to keep your streak.	{n} giorni di fila! Apri il gioco entro le {t} per mantenere la serie.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 è più fluido: il tavolo perde nitidezza se il telefono non ce la fa. 30 risparmia batteria.
+Play {n} games	Gioca {n} partite
+Win {n} games	Vinci {n} partite
+Play the daily challenge	Gioca la sfida del giorno
+Finish {n} drill sessions	Completa {n} sessioni di esercizi
 On the 8-ball: {pocket} pocket	Sulla palla 8: buca {pocket}
 Show ping	Mostra ping
 Your connection's delay, in online games.	Il ritardo della tua connessione nelle partite online.
@@ -1200,15 +1225,12 @@ ends in {t}	termina tra {t}
 {n} h	{n} h
 {n} min	{n} min
 mission complete	missione completata
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	Le missioni contano le partite classificate giocate fino alla fine. Le monete arrivano appena una missione è completata.
 Nothing on the board right now.	Niente in bacheca al momento.
 Open tournaments	Tornei aperti
 {n}/{size} players	{n}/{size} giocatori
 starts in {t}	inizia tra {t}
 entry {n} coins	iscrizione {n} monete
 See	Vedi
-Play {n} rated games	Gioca {n} partite classificate
-Win {n} rated games	Vinci {n} partite classificate
 Pot {n} balls	Imbuca {n} palle
 Pot {n} balls with spin	Imbuca {n} palle con effetto
 Pot 3 balls in a row in one visit	Imbuca 3 palle di fila in un turno
@@ -1263,7 +1285,6 @@ The chat was cleared by {name}.	La chat è stata svuotata da {name}.
 Click again to clear	Clicca di nuovo per svuotare
 Clear the chat	Svuota la chat
 Players' chat (administrator)	Chat dei giocatori (amministratore)
-Play the computer while you wait	Gioca contro il computer mentre aspetti
 Looking for an opponent… {t} · the game starts as soon as one is found	Ricerca avversario… {t} · la partita inizia appena se ne trova uno
 Stop	Ferma
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

@@ -2,10 +2,7 @@ package app.snooklegend;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -28,6 +25,9 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.window.OnBackInvokedDispatcher;
+
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
 
 import quad_native.QuadNative;
 
@@ -53,8 +53,8 @@ public final class MainActivity extends Activity {
     static native void nativeForeground(boolean foreground);
 
     private static final String NOTIFICATION_CHANNEL = "game";
-    private static final int NOTIFICATION_ID = 1;
-    private static final String PREFS = "app";
+    static final int NOTIFICATION_ID = 1;
+    static final String PREFS = "app";
     private static final String ASKED_NOTIFICATIONS = "asked_notifications";
 
     private GameSurface surface;
@@ -131,6 +131,8 @@ public final class MainActivity extends Activity {
         super.onResume();
         QuadNative.activityOnResume();
         nativeForeground(true);
+        Notices.onScreen = true;
+        ReminderReceiver.clear(this);
         if (fullscreen) {
             hideSystemBars();
         }
@@ -141,6 +143,7 @@ public final class MainActivity extends Activity {
         super.onPause();
         QuadNative.activityOnPause();
         nativeForeground(false);
+        Notices.onScreen = false;
     }
 
     @Override
@@ -381,39 +384,45 @@ public final class MainActivity extends Activity {
 
     public void notify(String title, String text) {
         try {
-            if (Build.VERSION.SDK_INT >= 33
-                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                return;
-            }
-            NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            if (nm == null) {
-                return;
-            }
-            if (nm.getNotificationChannel(NOTIFICATION_CHANNEL) == null) {
-                // Named after the game in the system's settings.
-                CharSequence name = getApplicationInfo().loadLabel(getPackageManager());
-                nm.createNotificationChannel(new NotificationChannel(
-                    NOTIFICATION_CHANNEL, name, NotificationManager.IMPORTANCE_HIGH));
-            }
-            Intent open = new Intent(this, MainActivity.class)
-                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            PendingIntent tap = PendingIntent.getActivity(this, 0, open,
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-            int icon = getResources().getIdentifier("ic_notification", "drawable", getPackageName());
-            Notification n = new Notification.Builder(this, NOTIFICATION_CHANNEL)
-                .setSmallIcon(icon != 0 ? icon : getApplicationInfo().icon)
-                .setContentTitle(title)
-                .setContentText(text)
-                .setStyle(new Notification.BigTextStyle().bigText(text))
-                .setColor(0xFF1F7A47)
-                .setCategory(Notification.CATEGORY_MESSAGE)
-                .setContentIntent(tap)
-                .setAutoCancel(true)
-                .build();
-            nm.notify(NOTIFICATION_ID, n);
+            // Named after the game in the system's settings.
+            CharSequence name = getApplicationInfo().loadLabel(getPackageManager());
+            Notices.show(this, NOTIFICATION_CHANNEL, name, NotificationManager.IMPORTANCE_HIGH,
+                NOTIFICATION_ID, title, text);
         } catch (Exception e) {
             Log.w(TAG, "notify: " + e);
         }
+    }
+
+    /** The reminders to show with the game closed, in place of the ones
+     * waiting (see ReminderReceiver.schedule). */
+    public void setReminders(String list, String channelName) {
+        try {
+            ReminderReceiver.schedule(this, list, channelName);
+        } catch (Exception e) {
+            Log.w(TAG, "setReminders: " + e);
+        }
+    }
+
+    /** Google Play's own card to rate the game, over it. Google decides
+     * whether it shows (it limits how often), and never says whether it did:
+     * the game asks and goes on. Nothing happens in a copy that Google Play
+     * didn't install. */
+    public void askReview() {
+        runOnUiThread(() -> {
+            try {
+                ReviewManager reviews = ReviewManagerFactory.create(this);
+                reviews.requestReviewFlow().addOnCompleteListener(asked -> {
+                    try {
+                        if (asked.isSuccessful() && Notices.onScreen && !isFinishing()) {
+                            reviews.launchReviewFlow(this, asked.getResult());
+                        }
+                    } catch (Exception e) {
+                        Log.w(TAG, "askReview: " + e);
+                    }
+                });
+            } catch (Exception e) {
+                Log.w(TAG, "askReview: " + e);
+            }
+        });
     }
 }

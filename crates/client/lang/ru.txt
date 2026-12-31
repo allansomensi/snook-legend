@@ -2,6 +2,31 @@
 # One text per line: the English text (as written in the code), a tab, the translation.
 # Placeholders like {name} must stay as they are; \n is a new line.
 {name} is on the 8: called pocket {pocket}	{name} на восьмёрке: заказана {pocket}
+Reply	Ответить
+AI	ИИ
+All of today's missions	Все задания дня
+all of today's missions	все задания дня
+Continue your game	Продолжить партию
+Create a free account	Создать бесплатный аккаунт
+Frames per second	Кадров в секунду
+It doesn't change your rating. It earns experience and coins, and you're invited to play as soon as an opponent is found: this game stays saved.	Рейтинг не меняется. Вы получаете опыт и монеты, а как только найдётся соперник, придёт приглашение: эта партия сохранится.
+Live now	Сейчас в эфире
+Looking for an opponent… {t} · you'll be invited to play	Поиск соперника… {t} · вас пригласят в игру
+Missions count rated games and games against the computer, played to the end. The coins arrive as soon as one is complete.	В заданиях учитываются рейтинговые партии и партии с компьютером, сыгранные до конца. Монеты начисляются сразу после выполнения задания.
+No one free yet? Play while we look	Пока никого? Играйте, пока мы ищем
+Play again	Сыграть ещё
+Play people online, climb the leagues and keep what you win	Играйте с людьми онлайн, поднимайтесь в лигах и сохраняйте всё, что выиграли
+Play the AI	Сыграть с ИИ
+Reminders	Напоминания
+With the game closed, at most one a day: your streak about to end, the weekly cup about to start.	Когда игра закрыта, не чаще раза в день: ваша серия вот-вот прервётся, кубок недели вот-вот начнётся.
+Your first game	Ваша первая партия
+{name} starts at {t}. Come and play!	{name}: начало в {t}. Приходите играть!
+{n} days in a row! Open the game by {t} to keep your streak.	Дней подряд: {n}! Откройте игру до {t}, чтобы сохранить серию.
+60 is smoother: the table gets less sharp if the phone can't keep up. 30 saves battery.	60 — плавнее: стол станет менее чётким, если телефон не справляется. 30 бережёт заряд.
+Play {n} games	Сыграйте партии: {n}
+Win {n} games	Выиграйте партии: {n}
+Play the daily challenge	Сыграйте в испытание дня
+Finish {n} drill sessions	Завершите упражнения: {n}
 On the 8-ball: {pocket} pocket	На восьмёрке: {pocket}
 Show ping	Показывать пинг
 Your connection's delay, in online games.	Задержка вашего соединения в онлайн-партиях.
@@ -1200,15 +1225,12 @@ ends in {t}	закончится через {t}
 {n} h	{n} ч
 {n} min	{n} мин
 mission complete	задание выполнено
-Missions count rated games played to the end. The coins arrive as soon as one is complete.	В заданиях учитываются рейтинговые партии, сыгранные до конца. Монеты начисляются сразу после выполнения задания.
 Nothing on the board right now.	Объявлений пока нет.
 Open tournaments	Открытые турниры
 {n}/{size} players	Игроки: {n}/{size}
 starts in {t}	начало через {t}
 entry {n} coins	взнос {n} мон.
 See	Смотреть
-Play {n} rated games	Сыграйте рейтинговые партии: {n}
-Win {n} rated games	Выиграйте рейтинговые партии: {n}
 Pot {n} balls	Забейте шары: {n}
 Pot {n} balls with spin	Забейте шары с винтом: {n}
 Pot 3 balls in a row in one visit	Забейте 3 шара подряд за один подход
@@ -1263,7 +1285,6 @@ The chat was cleared by {name}.	{name} очищает чат.
 Click again to clear	Нажмите ещё раз, чтобы очистить
 Clear the chat	Очистить чат
 Players' chat (administrator)	Чат игроков (администратор)
-Play the computer while you wait	Сыграть с компьютером, пока ждёте
 Looking for an opponent… {t} · the game starts as soon as one is found	Поиск соперника… {t} · партия начнётся, как только он найдётся
 Stop	Стоп
 # Coin packs and months of VIP bought in the Microsoft Store (the Store build).

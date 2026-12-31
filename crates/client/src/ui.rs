@@ -1725,6 +1725,16 @@ impl Ui {
         self.mouse
     }
 
+    /// The pointer (a finger, the mouse's button) is down now.
+    pub fn is_down(&self) -> bool {
+        self.down
+    }
+
+    /// It went down this frame.
+    pub fn just_pressed(&self) -> bool {
+        self.pressed
+    }
+
     /// A press that began on `r` is still held on it.
     pub fn holding(&self, r: Rect) -> bool {
         self.down && self.hit(r, self.press_at) && self.hit(r, self.mouse)

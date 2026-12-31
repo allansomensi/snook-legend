@@ -2339,6 +2339,15 @@ pub enum ClientMsg {
     LadderClaim {
         replay: replay::Replay,
     },
+    /// A game against the computer played to the end, won or lost: the
+    /// server plays it again to check it ([`ladder::check_game`]), then it
+    /// brings experience and a few coins and counts for the missions.
+    /// `opponent`: its code (see [`ladder::player_of`]). There is no answer
+    /// beyond what it brought.
+    ComputerGame {
+        opponent: String,
+        replay: replay::Replay,
+    },
     /// Today's challenge: the table, attempts left and the leaders.
     Daily,
     /// Starts an attempt at today's challenge (one of [`daily::ATTEMPTS`]):
@@ -2428,6 +2437,10 @@ pub enum ClientMsg {
     DmSend {
         to: String,
         text: String,
+        /// The message of the conversation it answers (since 0.15; one
+        /// that isn't there any more is left out).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        reply_to: Option<i64>,
     },
     /// The conversation with a friend: its newest messages, or those before
     /// the message numbered `before`.

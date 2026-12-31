@@ -6,10 +6,11 @@ use snook_legend_proto::{Rules, Tier};
 use sqlx::postgres::PgRow;
 use sqlx::{Row, query};
 
-use super::super::{DM_KEPT, DM_THREADS, DmRow, DmThreadRow, StoreResult, WeekRow};
+use super::super::{DM_KEPT, DM_THREADS, DmQuote, DmRow, DmThreadRow, StoreResult, WeekRow};
 use super::PgStore;
 
-const DM_COLUMNS: &str = "id, from_id, to_id, text, at, read_at, delivered_at";
+const DM_COLUMNS: &str =
+    "id, from_id, to_id, text, at, read_at, delivered_at, reply_to, reply_from, reply_text";
 
 fn dm(r: &PgRow) -> DmRow {
     DmRow {
@@ -20,6 +21,11 @@ fn dm(r: &PgRow) -> DmRow {
         at: r.get("at"),
         read_at: r.get("read_at"),
         delivered_at: r.get("delivered_at"),
+        reply: r.get::<Option<i64>, _>("reply_to").map(|id| DmQuote {
+            id,
+            from: r.get::<Option<i64>, _>("reply_from").unwrap_or_default(),
+            text: r.get::<Option<String>, _>("reply_text").unwrap_or_default(),
+        }),
     }
 }
 
@@ -69,16 +75,41 @@ impl PgStore {
         Ok(())
     }
 
-    pub async fn dm_send(&self, from: i64, to: i64, text: &str, at: i64) -> StoreResult<DmRow> {
+    pub async fn dm_between(&self, a: i64, b: i64, id: i64) -> StoreResult<Option<DmRow>> {
+        let row = query(&format!(
+            "SELECT {DM_COLUMNS} FROM direct_messages
+             WHERE id = $3 AND ((from_id = $1 AND to_id = $2) OR (from_id = $2 AND to_id = $1))"
+        ))
+        .bind(a)
+        .bind(b)
+        .bind(id)
+        .fetch_optional(&self.pool)
+        .await?;
+        Ok(row.as_ref().map(dm))
+    }
+
+    pub async fn dm_send(
+        &self,
+        from: i64,
+        to: i64,
+        text: &str,
+        at: i64,
+        reply: Option<&DmQuote>,
+    ) -> StoreResult<DmRow> {
         let mut tx = self.pool.begin().await?;
         let row = query(&format!(
-            "INSERT INTO direct_messages (from_id, to_id, text, at) VALUES ($1, $2, $3, $4)
+            "INSERT INTO direct_messages
+                (from_id, to_id, text, at, reply_to, reply_from, reply_text)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)
              RETURNING {DM_COLUMNS}"
         ))
         .bind(from)
         .bind(to)
         .bind(text)
         .bind(at)
+        .bind(reply.map(|q| q.id))
+        .bind(reply.map(|q| q.from))
+        .bind(reply.map(|q| q.text.as_str()))
         .fetch_one(&mut *tx)
         .await?;
         // The conversation keeps its newest messages.

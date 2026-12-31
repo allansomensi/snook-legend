@@ -158,6 +158,8 @@ pub enum HudAction {
     DrillAgain(&'static str),
     /// Another attempt against the clock.
     TimeAttackAgain,
+    /// After a new player's first game: the form for an account.
+    CreateAccount,
 }
 
 impl Drop for Hud {
@@ -1251,7 +1253,9 @@ impl Hud {
             && m.time_attack.is_none()
         {
             // Larger on a phone, as far as it fits the screen's height.
-            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + STATS_H + 24.0));
+            let first = m.short && m.offer_account;
+            let taller = if first { 42.0 } else { 0.0 };
+            let zoom = ui.zoom_begin(panel_zoom(RESULT_H + taller + STATS_H + 24.0));
             let (sw, sh) = (crate::ui::vw(), crate::ui::vh());
             let all_computers = m.controllers.iter().all(|c| matches!(c, Controller::Computer(_)));
             // The player against the computer: whose the game is, in so many
@@ -1267,7 +1271,8 @@ impl Hud {
             // Wide enough for the title with a margin (long computer names).
             let w =
                 crate::ui::clamp_soft(ui.text_size(&title, 28.0, true).x + 100.0, 460.0, sw - 20.0);
-            let r = Rect::new((sw - w) / 2.0, sh / 2.0 - 95.0 - STATS_H / 2.0, w, 190.0);
+            let h = 190.0 + taller;
+            let r = Rect::new((sw - w) / 2.0, sh / 2.0 - h / 2.0 - STATS_H / 2.0, w, h);
             let whole = Rect::new(r.x, r.y, r.w, r.h + STATS_H);
             ui.panel(whole);
             let view = &mut self.stats_view;
@@ -1309,7 +1314,13 @@ impl Hud {
                 CREAM,
                 false,
             );
-            draw_score(ui, m, r, r.y + 84.0);
+            if first {
+                let why = t("Play people online, climb the leagues and keep what you win");
+                let (why, size) = ui.fitted(why, 15.0, w - 40.0, true);
+                ui.text_centered(&why, sw / 2.0, r.y + 92.0, size, GOLD, true);
+            } else {
+                draw_score(ui, m, r, r.y + 84.0);
+            }
             // (A stored game being watched ends there.)
             if all_computers && !m.is_replay() {
                 ui.text_centered(
@@ -1337,6 +1348,22 @@ impl Hud {
                 }
                 if ui.button(Rect::new(bx + 190.0, r.y + 128.0, 170.0, 38.0), t("Main menu"), true)
                 {
+                    action = HudAction::MainMenu;
+                }
+            } else if m.short && m.offer_account {
+                // The first game of someone new: an account is what brings
+                // them the rest (said here, never asked before playing).
+                let b = Rect::new(sw / 2.0 - 180.0, r.y + 128.0, 360.0, 40.0);
+                if ui.primary_button(b, t("Create a free account")) {
+                    action = HudAction::CreateAccount;
+                }
+                let half = 175.0;
+                let by = b.y + b.h + 8.0;
+                if ui.button(Rect::new(b.x, by, half, 36.0), t("Play again"), true) {
+                    m.rematch();
+                }
+                let menu = Rect::new(b.x + b.w - half, by, half, 36.0);
+                if ui.button(menu, t("Main menu"), true) {
                     action = HudAction::MainMenu;
                 }
             } else {

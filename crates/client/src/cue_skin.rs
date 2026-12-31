@@ -463,6 +463,13 @@ fn worked(l: &Look, y: f32, u: f32, v: f32, length_mm: f32) -> (Color, Finish) {
             }
         }
         CueStyle::Damascus => Finish::Metal,
+        CueStyle::Anodized => Finish::Satin,
+        CueStyle::Opal => Finish::Pearl,
+        CueStyle::Meander | CueStyle::Deco | CueStyle::Girih | CueStyle::Compass if c == p.ring => {
+            ring_finish(p)
+        }
+        CueStyle::Celtic | CueStyle::Tribal | CueStyle::Moons if c == p.ring => ring_finish(p),
+        CueStyle::Houndstooth | CueStyle::Twill | CueStyle::Suits if c == p.ring => ring_finish(p),
         CueStyle::Filigree if luma(c) > 0.22 => Finish::Metal,
         CueStyle::Gems if c == p.ring => Finish::Metal,
         CueStyle::Gems if c != p.butt => Finish::Pearl,
@@ -487,6 +494,9 @@ fn worked(l: &Look, y: f32, u: f32, v: f32, length_mm: f32) -> (Color, Finish) {
             | CueStyle::Vines
             | CueStyle::Blossom
             | CueStyle::Braid
+            | CueStyle::Marquetry
+            | CueStyle::Leaves
+            | CueStyle::Celtic
     );
     if wooden && c == p.butt {
         return (wood(c, u, y, 31, 1.0), finish);

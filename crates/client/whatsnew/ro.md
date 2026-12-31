@@ -2,6 +2,23 @@
 # "## <versiune>" începe o versiune (cea mai nouă prima), "### <titlu>" o noutate,
 # iar rândurile de după sunt textul ei.
 
+## 0.15.0
+
+### Mereu ai o partidă
+Prima partidă a unui jucător nou începe imediat, înainte de orice cont. Cât timp „Joacă acum” caută pe cineva, poți juca împotriva AI-ului, iar partidele cu computerul aduc acum experiență și monede.
+
+### 90 de tacuri, 10 mese, 30 de săli
+Totul nou în magazin: de la tacul fagure și masa cu poartă de templu la un acvariu, o stație spațială și Olimpul. Zece tacuri sunt secrete: le dau doar realizările.
+
+### Răspunsuri în mesaje
+Răspunde la un mesaj citându-l. Conversațiile lungi derulează cum trebuie, iar barele subțiri de la marginea unor emoji au dispărut.
+
+### Toată lovitura în cadru
+Camera de transmisie rămâne în spatele tacului până când bilele se ating. Pe telefon, grafica pe Scăzută țintește acum 60 de cadre pe secundă.
+
+### Mai clar și mai sigur
+Un singur panou de rezultat, un ochi care arată parola și glisoare care merg de la tastatură. Nimeni nu mai poate ține pe loc o partidă întrerupând mereu conexiunea, iar conturile sunt mai bine protejate.
+
 ## 0.14.8
 
 ### Evaluează și distribuie

@@ -3,6 +3,23 @@
 # dan baris sesudahnya adalah teksnya. Singkat dan tentang apa yang dilihat
 # pemain; setiap bahasa punya versi yang sama dan jumlah sorotan yang sama.
 
+## 0.15.0
+
+### Selalu ada permainan
+Permainan pertama pemain baru langsung dimulai, sebelum membuat akun. Selagi "Main sekarang" mencari lawan, kamu bisa bermain melawan AI, dan permainan melawan komputer kini memberi pengalaman dan koin.
+
+### 90 stik, 10 meja, 30 ruangan
+Semuanya baru di toko: dari stik sarang lebah dan meja gerbang kuil hingga akuarium, stasiun luar angkasa, dan Olimpus. Sepuluh stik bersifat rahasia: hanya didapat dari pencapaian.
+
+### Balasan di kotak masuk
+Balas pesan dengan mengutipnya. Percakapan panjang bergulir sebagaimana mestinya, dan garis tipis di tepi beberapa emoji sudah hilang.
+
+### Seluruh pukulan di kamera
+Kamera siaran tetap di belakang stik sampai bola bertemu. Di ponsel, grafis Rendah kini mengejar 60 frame per detik.
+
+### Lebih jelas dan lebih aman
+Satu panel hasil, ikon mata yang menampilkan kata sandi, dan penggeser yang bisa dipakai lewat keyboard. Tidak ada lagi yang bisa menahan permainan dengan terus memutus koneksi, dan akun lebih terlindungi.
+
 ## 0.14.8
 
 ### Beri nilai dan bagikan

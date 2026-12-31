@@ -3,6 +3,23 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.15.0
+
+### Always a game to play
+A new player's first game starts right away, before any account. While "Play now" looks for someone, you can play the AI, and games against the computer now earn experience and coins.
+
+### 90 cues, 10 tables, 30 halls
+All new in the shop, from a honeycomb cue to a temple gate table, an aquarium, a space station and Olympus. Ten of the cues are secret: only achievements give them.
+
+### Replies in the inbox
+Answer a message by quoting it. Long conversations scroll as they should, and the thin bars at the edge of some emoji are gone.
+
+### The whole stroke on camera
+The broadcast camera stays behind the cue until the balls meet. On phones, Low graphics now aim for 60 frames a second.
+
+### Clearer and safer
+One result panel, an eye that shows your password, sliders that work from the keyboard. Nobody can hold up a game by dropping the connection again and again, and accounts are better protected.
+
 ## 0.14.8
 
 ### Rate and share

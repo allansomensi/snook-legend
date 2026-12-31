@@ -1,15 +1,16 @@
 # Changelog
 
-## Not released yet (protocol 27)
+## 0.15.0 (protocol 27)
 
 A game that doesn't need somebody online: a first game the moment it is
 opened, the AI in the queue while nobody comes, missions that can always be
 done, the game being played now on the main menu. Answers to a message in
-the inbox and its scroll put right, a broadcast camera that shows the
-stroke whole, Low graphics at 60 frames, and on Android two reminders and
-Google Play's review card. The same protocol (27); migrations 0043 (what a
-private message answers) and 0044 (the games against the computer already
-counted).
+the inbox and its scroll put right, a broadcast camera that shows the stroke
+whole, Low graphics at 60 frames, and on Android two reminders and Google
+Play's review card. Ninety cues, ten tables and thirty halls for the shop,
+one result panel, and a review of the server's security. The same protocol
+(27); migrations 0043 (what a private message answers) and 0044 (the games
+against the computer already counted).
 
 ### Playing with nobody online
 - **The first game right away**: the first start opens a short game against

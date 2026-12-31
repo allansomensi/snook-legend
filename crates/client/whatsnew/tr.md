@@ -3,6 +3,23 @@
 # and the lines after it are its text. Keep it short and about what players
 # see; every language has the same versions and the same number of highlights.
 
+## 0.15.0
+
+### Her zaman oynanacak bir oyun
+Yeni bir oyuncunun ilk oyunu hesap açmadan hemen başlıyor. "Hemen oyna" birini ararken yapay zekâya karşı oynayabilirsin; bilgisayara karşı oyunlar artık deneyim ve jeton kazandırıyor.
+
+### 90 isteka, 10 masa, 30 salon
+Mağazada hepsi yeni: petek desenli istekadan tapınak kapılı masaya, akvaryumdan uzay istasyonuna ve Olimpos'a. On isteka gizli: onları yalnızca başarımlar veriyor.
+
+### Gelen kutusunda yanıtlar
+Bir mesajı alıntılayarak yanıtla. Uzun sohbetler artık olması gerektiği gibi kayıyor ve bazı emojilerin kenarındaki ince çizgiler yok oldu.
+
+### Vuruşun tamamı kamerada
+Yayın kamerası, toplar buluşana kadar istekanın arkasında kalıyor. Telefonda Düşük grafik artık saniyede 60 kareyi hedefliyor.
+
+### Daha net ve daha güvenli
+Tek bir sonuç paneli, şifreni gösteren bir göz ve klavyeyle çalışan kaydırıcılar. Artık kimse bağlantıyı tekrar tekrar keserek oyunu bekletemiyor ve hesaplar daha iyi korunuyor.
+
 ## 0.14.8
 
 ### Değerlendir ve paylaş

@@ -2,6 +2,23 @@
 # "## <phiên bản>" mở đầu một phiên bản (mới nhất trước), "### <tiêu đề>" là một điểm nổi bật,
 # và các dòng sau đó là nội dung. Mọi ngôn ngữ có cùng các phiên bản và cùng số điểm nổi bật.
 
+## 0.15.0
+
+### Lúc nào cũng có ván để chơi
+Ván đầu tiên của người chơi mới bắt đầu ngay, trước cả khi tạo tài khoản. Trong lúc "Chơi ngay" tìm đối thủ, bạn có thể đấu với AI, và các ván với máy giờ cho kinh nghiệm và xu.
+
+### 90 cơ, 10 bàn, 30 phòng chơi
+Tất cả đều mới trong cửa hàng: từ cây cơ tổ ong và chiếc bàn cổng đền đến thủy cung, trạm vũ trụ và đỉnh Olympus. Mười cây cơ là bí mật: chỉ có thành tích mới tặng chúng.
+
+### Trả lời trong hộp thư
+Trả lời tin nhắn bằng cách trích dẫn nó. Các cuộc trò chuyện dài cuộn đúng như mong đợi, và những vạch mỏng ở mép một số emoji đã biến mất.
+
+### Trọn cú đánh trên máy quay
+Máy quay truyền hình ở lại sau cây cơ cho đến khi các bi chạm nhau. Trên điện thoại, đồ họa Thấp giờ hướng tới 60 khung hình mỗi giây.
+
+### Rõ ràng hơn và an toàn hơn
+Một bảng kết quả duy nhất, biểu tượng con mắt để hiện mật khẩu và thanh trượt dùng được bằng bàn phím. Không ai còn có thể kéo dài ván đấu bằng cách ngắt kết nối liên tục, và tài khoản được bảo vệ tốt hơn.
+
 ## 0.14.8
 
 ### Đánh giá và chia sẻ

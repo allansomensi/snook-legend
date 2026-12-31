@@ -4,6 +4,23 @@
 # parlez de ce que voient les joueurs ; chaque langue a les mêmes versions et
 # le même nombre de points forts.
 
+## 0.15.0
+
+### Toujours une partie à jouer
+La première partie d'un nouveau joueur commence tout de suite, avant même un compte. Pendant que « Jouer maintenant » cherche quelqu'un, vous pouvez affronter l'IA, et les parties contre l'ordinateur rapportent désormais de l'expérience et des pièces.
+
+### 90 queues, 10 tables, 30 salles
+Tout est nouveau dans la boutique : de la queue en nid d'abeille à la table au portail de temple, en passant par un aquarium, une station spatiale et l'Olympe. Dix queues sont secrètes : seuls les succès les donnent.
+
+### Répondre dans la boîte de réception
+Répondez à un message en le citant. Les longues conversations défilent comme il faut, et les fines barres au bord de certains emojis ont disparu.
+
+### Le coup entier à l'image
+La caméra de diffusion reste derrière la queue jusqu'au contact des billes. Sur téléphone, les graphismes en Basse visent désormais 60 images par seconde.
+
+### Plus clair et plus sûr
+Un seul panneau de résultat, un œil qui montre le mot de passe et des curseurs utilisables au clavier. Plus personne ne peut bloquer une partie en coupant sans cesse la connexion, et les comptes sont mieux protégés.
+
 ## 0.14.8
 
 ### Notez et partagez

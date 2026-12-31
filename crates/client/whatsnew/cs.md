@@ -3,6 +3,23 @@
 # a řádky za ním jsou její text. Krátce a o tom, co hráči vidí; všechny
 # jazyky mají stejné verze a stejný počet novinek.
 
+## 0.15.0
+
+### Vždycky je co hrát
+První partie nového hráče začne hned, ještě před založením účtu. Zatímco „Hrát hned“ někoho hledá, můžeš hrát proti AI, a partie proti počítači teď dávají zkušenosti a mince.
+
+### 90 tág, 10 stolů, 30 sálů
+Všechno nové v obchodě: od tága s plástvemi a stolu s chrámovou bránou po akvárium, vesmírnou stanici a Olymp. Deset tág je tajných: dávají je jen úspěchy.
+
+### Odpovědi ve schránce
+Odpověz na zprávu s její citací. Dlouhé konverzace se posouvají, jak mají, a tenké proužky na okraji některých emoji jsou pryč.
+
+### Celý úder v záběru
+Přenosová kamera zůstává za tágem, dokud se koule nepotkají. Na telefonu teď Nízká grafika míří na 60 snímků za sekundu.
+
+### Přehlednější a bezpečnější
+Jediný panel s výsledkem, oko, které ukáže heslo, a posuvníky ovládané klávesnicí. Nikdo už nezdrží partii opakovaným odpojováním a účty jsou lépe chráněné.
+
 ## 0.14.8
 
 ### Hodnoťte a sdílejte

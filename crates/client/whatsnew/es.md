@@ -3,6 +3,23 @@
 # un destacado, y las líneas siguientes son su texto. Mismas versiones y
 # mismo número de destacados en todos los idiomas.
 
+## 0.15.0
+
+### Siempre hay partida
+La primera partida de quien llega empieza al momento, antes de crear una cuenta. Mientras "Jugar ahora" busca a alguien, puedes jugar contra la IA, y las partidas contra el ordenador ahora dan experiencia y monedas.
+
+### 90 tacos, 10 mesas, 30 salones
+Todo nuevo en la tienda: del taco de panal a la mesa con puerta de templo, pasando por un acuario, una estación espacial y el Olimpo. Diez tacos son secretos: solo los dan los logros.
+
+### Respuestas en el buzón
+Responde a un mensaje citándolo. Las conversaciones largas se desplazan como deben, y ya no hay barras finas en el borde de algunos emojis.
+
+### La tacada entera en cámara
+La cámara de retransmisión se queda detrás del taco hasta que las bolas se encuentran. En el móvil, los gráficos en Baja ahora buscan 60 fotogramas por segundo.
+
+### Más claro y más seguro
+Un solo panel de resultado, un ojo que muestra la contraseña y controles deslizantes con el teclado. Nadie puede retener una partida cortando la conexión una y otra vez, y las cuentas están mejor protegidas.
+
 ## 0.14.8
 
 ### Valora y comparte

@@ -1488,6 +1488,54 @@ fn hall_description(style: HallStyle) -> &'static str {
         HallStyle::Station => {
             t("Hull panels, strips of light and a great window on a planet and the stars")
         }
+        HallStyle::Library => {
+            t("Two storeys of books, rolling ladders, a globe and green reading lamps")
+        }
+        HallStyle::Jazz => t("A stage with a piano and a double bass, red curtains and spotlights"),
+        HallStyle::Diner => {
+            t("Chrome, a chequered floor, red booths, neon and the highway at night")
+        }
+        HallStyle::Treehouse => {
+            t("Planks round a great trunk, rope bridges, lanterns and the forest canopy")
+        }
+        HallStyle::Metro => {
+            t("Glazed tiles, a vaulted platform, a train at rest and the dark tunnel")
+        }
+        HallStyle::Garage => {
+            t("A classic racing car, tool chests, tyres and a workbench under strip lights")
+        }
+        HallStyle::Longhouse => {
+            t("Carved dragon posts, round shields, furs and firelight by the fjord")
+        }
+        HallStyle::Mine => {
+            t("Timber props, rails and an ore cart, veins of gold and glowing crystals")
+        }
+        HallStyle::Riad => {
+            t("Tiled walls, horseshoe arches, a fountain and pierced brass lanterns")
+        }
+        HallStyle::Lighthouse => {
+            t("The great lens, brass, a spiral stair and a stormy sea all round")
+        }
+        HallStyle::Casino => t("A roulette wheel, card tables, chandeliers, red carpet and gold"),
+        HallStyle::Museum => t("A great dinosaur skeleton, glass cases, marble and moonlight"),
+        HallStyle::Temple => t("Mossy stone, great carved faces, roots, vines and a waterfall"),
+        HallStyle::Observatory => {
+            t("A dome open on the Milky Way, a great brass telescope and an orrery")
+        }
+        HallStyle::Theatre => {
+            t("The stage of an opera house: velvet curtains, gilded boxes and footlights")
+        }
+        HallStyle::Forge => t("Black basalt, rivers of lava, a great anvil and glowing steel"),
+        HallStyle::Wizard => {
+            t("Potions, a great book, a crystal ball, floating candles and a starry window")
+        }
+        HallStyle::Cove => {
+            t("A sea cave with a ship at anchor, treasure, torches and the sunset beyond")
+        }
+        HallStyle::Alley => t("Wet paving, neon signs, paper lanterns and towers in the rain"),
+        HallStyle::Olympus => {
+            t("White marble columns, gold and statues above a sea of clouds at sunrise")
+        }
     }
 }
 

@@ -496,10 +496,70 @@ pub enum HallStyle {
     /// A space station: hull panels, a great window on a planet and the stars,
     /// strips of light.
     Station,
+    /// A grand old library: two storeys of bookshelves, rolling ladders, a
+    /// gallery, a globe, green reading lamps.
+    Library,
+    /// A jazz club after hours: a small stage with a piano, a double bass and
+    /// drums, red curtains, round tables, smoke in the spotlights.
+    Jazz,
+    /// A fifties diner at night: chrome, a chequered floor, red booths, a long
+    /// counter with stools, neon, the highway outside.
+    Diner,
+    /// A treehouse high in the canopy: plank walls round a great trunk, rope
+    /// bridges, lanterns, the forest at golden hour.
+    Treehouse,
+    /// An old metro station: glazed tiles, a vaulted platform, a train at rest,
+    /// the dark tunnel, enamel signs.
+    Metro,
+    /// A motor garage: a classic racing car on a lift, tool chests, tyres, a
+    /// workbench, a roller door on the evening.
+    Garage,
+    /// A Viking longhouse: carved posts and dragon heads, round shields, furs,
+    /// fire baskets, the fjord through the great door.
+    Longhouse,
+    /// A mine deep in the rock: timber props, rails and an ore cart, veins of
+    /// gold, glowing crystals, miners' lanterns.
+    Mine,
+    /// The courtyard of a riad at dusk: tiled walls, horseshoe arches, a
+    /// fountain, pierced brass lanterns, orange trees.
+    Riad,
+    /// The lantern room of a lighthouse: the great lens turning light, glass
+    /// all round on a stormy sea, brass and a spiral stair.
+    Lighthouse,
+    /// A grand casino: a roulette table, card tables, chandeliers, a deep red
+    /// carpet, gold and mirrors.
+    Casino,
+    /// A natural history museum at night: the skeleton of a great dinosaur,
+    /// glass cases, marble, a skylight on the moon.
+    Museum,
+    /// A ruined temple in the jungle: mossy stone, great carved faces, roots
+    /// and vines, a waterfall, shafts of sun.
+    Temple,
+    /// An observatory: a dome open on the Milky Way, a great brass telescope,
+    /// star charts, an orrery.
+    Observatory,
+    /// The stage of an opera house: red velvet curtains, gilded boxes, rows of
+    /// seats in the dark, footlights.
+    Theatre,
+    /// A forge inside a volcano: black basalt, rivers of lava, a great anvil,
+    /// chains, glowing steel.
+    Forge,
+    /// A wizard's tower: shelves of potions, a great book on a lectern, a
+    /// crystal ball, floating candles, a starry window.
+    Wizard,
+    /// A sea cave: a ship at anchor in the turquoise water, chests of treasure,
+    /// barrels, torches, the mouth of the cave on the sunset.
+    Cove,
+    /// A city alley on a rainy night: wet paving, neon signs, food stalls with
+    /// paper lanterns, steam, towers above.
+    Alley,
+    /// A temple above the clouds at sunrise: white marble columns, gold,
+    /// statues, a sea of clouds all round.
+    Olympus,
 }
 
 impl HallStyle {
-    pub const ALL: [HallStyle; 19] = [
+    pub const ALL: [HallStyle; 39] = [
         HallStyle::Pool,
         HallStyle::Beach,
         HallStyle::Club,
@@ -519,6 +579,26 @@ impl HallStyle {
         HallStyle::Aquarium,
         HallStyle::Ice,
         HallStyle::Station,
+        HallStyle::Library,
+        HallStyle::Jazz,
+        HallStyle::Diner,
+        HallStyle::Treehouse,
+        HallStyle::Metro,
+        HallStyle::Garage,
+        HallStyle::Longhouse,
+        HallStyle::Mine,
+        HallStyle::Riad,
+        HallStyle::Lighthouse,
+        HallStyle::Casino,
+        HallStyle::Museum,
+        HallStyle::Temple,
+        HallStyle::Observatory,
+        HallStyle::Theatre,
+        HallStyle::Forge,
+        HallStyle::Wizard,
+        HallStyle::Cove,
+        HallStyle::Alley,
+        HallStyle::Olympus,
     ];
 }
 
@@ -2315,6 +2395,26 @@ pub const ITEMS: &[Item] = &[
     hall("hall_aquarium", "Aquarium", Price::Coins(14000), HallStyle::Aquarium),
     hall("hall_ice", "Ice palace", Price::Coins(16000), HallStyle::Ice),
     hall("hall_station", "Space station", Price::Coins(20000), HallStyle::Station),
+    hall("hall_library", "Grand library", Price::Coins(8000), HallStyle::Library),
+    hall("hall_jazz", "Jazz club", Price::Coins(8500), HallStyle::Jazz),
+    hall("hall_diner", "Fifties diner", Price::Coins(9000), HallStyle::Diner),
+    hall("hall_treehouse", "Treehouse", Price::Coins(9500), HallStyle::Treehouse),
+    hall("hall_metro", "Metro station", Price::Coins(10000), HallStyle::Metro),
+    hall("hall_garage", "Motor garage", Price::Coins(10500), HallStyle::Garage),
+    hall("hall_longhouse", "Viking longhouse", Price::Coins(11000), HallStyle::Longhouse),
+    hall("hall_mine", "Crystal mine", Price::Coins(11500), HallStyle::Mine),
+    hall("hall_riad", "Moroccan riad", Price::Coins(12000), HallStyle::Riad),
+    hall("hall_lighthouse", "Lighthouse", Price::Coins(12500), HallStyle::Lighthouse),
+    hall("hall_casino", "Grand casino", Price::Coins(13000), HallStyle::Casino),
+    hall("hall_museum", "Natural history museum", Price::Coins(14000), HallStyle::Museum),
+    hall("hall_temple", "Jungle temple", Price::Coins(15000), HallStyle::Temple),
+    hall("hall_observatory", "Observatory", Price::Coins(16000), HallStyle::Observatory),
+    hall("hall_theatre", "Opera house", Price::Coins(17000), HallStyle::Theatre),
+    hall("hall_forge", "Volcano forge", Price::Coins(18000), HallStyle::Forge),
+    hall("hall_wizard", "Wizard's tower", Price::Coins(20000), HallStyle::Wizard),
+    hall("hall_cove", "Smugglers' cove", Price::Coins(22000), HallStyle::Cove),
+    hall("hall_alley", "Neon alley", Price::Coins(25000), HallStyle::Alley),
+    hall("hall_olympus", "Olympus", Price::Coins(30000), HallStyle::Olympus),
     hall("hall_penthouse", "Skyline penthouse", Price::Vip, HallStyle::Penthouse),
     hall("hall_arena", "Pro arena", Price::Earned, HallStyle::Arena),
     // Frames.

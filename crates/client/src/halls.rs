@@ -104,6 +104,86 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
             crate::hall_station::room(&mut kit, quality, table);
             crate::hall_station::lamp(&mut kit, quality, reach);
         }
+        HallStyle::Library => {
+            crate::hall_library::room(&mut kit, quality, table);
+            crate::hall_library::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Jazz => {
+            crate::hall_jazz::room(&mut kit, quality, table);
+            crate::hall_jazz::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Diner => {
+            crate::hall_diner::room(&mut kit, quality, table);
+            crate::hall_diner::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Treehouse => {
+            crate::hall_treehouse::room(&mut kit, quality, table);
+            crate::hall_treehouse::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Metro => {
+            crate::hall_metro::room(&mut kit, quality, table);
+            crate::hall_metro::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Garage => {
+            crate::hall_garage::room(&mut kit, quality, table);
+            crate::hall_garage::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Longhouse => {
+            crate::hall_longhouse::room(&mut kit, quality, table);
+            crate::hall_longhouse::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Mine => {
+            crate::hall_mine::room(&mut kit, quality, table);
+            crate::hall_mine::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Riad => {
+            crate::hall_riad::room(&mut kit, quality, table);
+            crate::hall_riad::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Lighthouse => {
+            crate::hall_lighthouse::room(&mut kit, quality, table);
+            crate::hall_lighthouse::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Casino => {
+            crate::hall_casino::room(&mut kit, quality, table);
+            crate::hall_casino::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Museum => {
+            crate::hall_museum::room(&mut kit, quality, table);
+            crate::hall_museum::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Temple => {
+            crate::hall_temple::room(&mut kit, quality, table);
+            crate::hall_temple::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Observatory => {
+            crate::hall_observatory::room(&mut kit, quality, table);
+            crate::hall_observatory::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Theatre => {
+            crate::hall_theatre::room(&mut kit, quality, table);
+            crate::hall_theatre::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Forge => {
+            crate::hall_forge::room(&mut kit, quality, table);
+            crate::hall_forge::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Wizard => {
+            crate::hall_wizard::room(&mut kit, quality, table);
+            crate::hall_wizard::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Cove => {
+            crate::hall_cove::room(&mut kit, quality, table);
+            crate::hall_cove::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Alley => {
+            crate::hall_alley::room(&mut kit, quality, table);
+            crate::hall_alley::lamp(&mut kit, quality, reach);
+        }
+        HallStyle::Olympus => {
+            crate::hall_olympus::room(&mut kit, quality, table);
+            crate::hall_olympus::lamp(&mut kit, quality, reach);
+        }
     }
     if quality >= Quality::High {
         let (shade, warm) = match style {
@@ -126,6 +206,26 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
             HallStyle::Aquarium => crate::hall_aquarium::haze(),
             HallStyle::Ice => crate::hall_ice::haze(),
             HallStyle::Station => crate::hall_station::haze(),
+            HallStyle::Library => crate::hall_library::haze(),
+            HallStyle::Jazz => crate::hall_jazz::haze(),
+            HallStyle::Diner => crate::hall_diner::haze(),
+            HallStyle::Treehouse => crate::hall_treehouse::haze(),
+            HallStyle::Metro => crate::hall_metro::haze(),
+            HallStyle::Garage => crate::hall_garage::haze(),
+            HallStyle::Longhouse => crate::hall_longhouse::haze(),
+            HallStyle::Mine => crate::hall_mine::haze(),
+            HallStyle::Riad => crate::hall_riad::haze(),
+            HallStyle::Lighthouse => crate::hall_lighthouse::haze(),
+            HallStyle::Casino => crate::hall_casino::haze(),
+            HallStyle::Museum => crate::hall_museum::haze(),
+            HallStyle::Temple => crate::hall_temple::haze(),
+            HallStyle::Observatory => crate::hall_observatory::haze(),
+            HallStyle::Theatre => crate::hall_theatre::haze(),
+            HallStyle::Forge => crate::hall_forge::haze(),
+            HallStyle::Wizard => crate::hall_wizard::haze(),
+            HallStyle::Cove => crate::hall_cove::haze(),
+            HallStyle::Alley => crate::hall_alley::haze(),
+            HallStyle::Olympus => crate::hall_olympus::haze(),
         };
         match style {
             // Long lamps (a canopy, a box, a bar) light a long block of haze.
@@ -237,6 +337,26 @@ pub fn tint(style: HallStyle) -> Vec3 {
         HallStyle::Aquarium => crate::hall_aquarium::tint(),
         HallStyle::Ice => crate::hall_ice::tint(),
         HallStyle::Station => crate::hall_station::tint(),
+        HallStyle::Library => crate::hall_library::tint(),
+        HallStyle::Jazz => crate::hall_jazz::tint(),
+        HallStyle::Diner => crate::hall_diner::tint(),
+        HallStyle::Treehouse => crate::hall_treehouse::tint(),
+        HallStyle::Metro => crate::hall_metro::tint(),
+        HallStyle::Garage => crate::hall_garage::tint(),
+        HallStyle::Longhouse => crate::hall_longhouse::tint(),
+        HallStyle::Mine => crate::hall_mine::tint(),
+        HallStyle::Riad => crate::hall_riad::tint(),
+        HallStyle::Lighthouse => crate::hall_lighthouse::tint(),
+        HallStyle::Casino => crate::hall_casino::tint(),
+        HallStyle::Museum => crate::hall_museum::tint(),
+        HallStyle::Temple => crate::hall_temple::tint(),
+        HallStyle::Observatory => crate::hall_observatory::tint(),
+        HallStyle::Theatre => crate::hall_theatre::tint(),
+        HallStyle::Forge => crate::hall_forge::tint(),
+        HallStyle::Wizard => crate::hall_wizard::tint(),
+        HallStyle::Cove => crate::hall_cove::tint(),
+        HallStyle::Alley => crate::hall_alley::tint(),
+        HallStyle::Olympus => crate::hall_olympus::tint(),
     }
 }
 
@@ -263,6 +383,26 @@ pub fn mirror_fade(style: HallStyle) -> f32 {
         HallStyle::Aquarium => crate::hall_aquarium::MIRROR_FADE,
         HallStyle::Ice => crate::hall_ice::MIRROR_FADE,
         HallStyle::Station => crate::hall_station::MIRROR_FADE,
+        HallStyle::Library => crate::hall_library::MIRROR_FADE,
+        HallStyle::Jazz => crate::hall_jazz::MIRROR_FADE,
+        HallStyle::Diner => crate::hall_diner::MIRROR_FADE,
+        HallStyle::Treehouse => crate::hall_treehouse::MIRROR_FADE,
+        HallStyle::Metro => crate::hall_metro::MIRROR_FADE,
+        HallStyle::Garage => crate::hall_garage::MIRROR_FADE,
+        HallStyle::Longhouse => crate::hall_longhouse::MIRROR_FADE,
+        HallStyle::Mine => crate::hall_mine::MIRROR_FADE,
+        HallStyle::Riad => crate::hall_riad::MIRROR_FADE,
+        HallStyle::Lighthouse => crate::hall_lighthouse::MIRROR_FADE,
+        HallStyle::Casino => crate::hall_casino::MIRROR_FADE,
+        HallStyle::Museum => crate::hall_museum::MIRROR_FADE,
+        HallStyle::Temple => crate::hall_temple::MIRROR_FADE,
+        HallStyle::Observatory => crate::hall_observatory::MIRROR_FADE,
+        HallStyle::Theatre => crate::hall_theatre::MIRROR_FADE,
+        HallStyle::Forge => crate::hall_forge::MIRROR_FADE,
+        HallStyle::Wizard => crate::hall_wizard::MIRROR_FADE,
+        HallStyle::Cove => crate::hall_cove::MIRROR_FADE,
+        HallStyle::Alley => crate::hall_alley::MIRROR_FADE,
+        HallStyle::Olympus => crate::hall_olympus::MIRROR_FADE,
     }
 }
 

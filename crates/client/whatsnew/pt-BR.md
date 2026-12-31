@@ -3,6 +3,23 @@
 # destaque, e as linhas seguintes são o texto dele. Mesmas versões e mesmo
 # número de destaques em todas as línguas.
 
+## 0.15.0
+
+### Sempre tem partida
+A primeira partida de quem chega começa na hora, antes de criar conta. Enquanto "Jogar agora" procura alguém, você pode jogar contra a IA, e as partidas contra o computador agora dão experiência e moedas.
+
+### 90 tacos, 10 mesas, 30 salões
+Tudo novo na loja: do taco de favo de mel à mesa com portal de templo, passando por um aquário, uma estação espacial e o Olimpo. Dez tacos são secretos: só as conquistas dão.
+
+### Respostas na caixa de entrada
+Responda a uma mensagem citando ela. As conversas longas rolam como deveriam, e sumiram as barras finas na borda de alguns emojis.
+
+### A tacada inteira na câmera
+A câmera de transmissão fica atrás do taco até as bolas se encontrarem. No celular, os gráficos no Baixo agora buscam 60 quadros por segundo.
+
+### Mais claro e mais seguro
+Um painel de resultado só, um olho que mostra a senha e controles deslizantes pelo teclado. Ninguém mais segura uma partida derrubando a conexão várias vezes, e as contas estão mais protegidas.
+
 ## 0.14.8
 
 ### Avalie e compartilhe

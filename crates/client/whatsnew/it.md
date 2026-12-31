@@ -3,6 +3,23 @@
 # novità, e le righe che seguono sono il suo testo. Ogni lingua ha le stesse
 # versioni e lo stesso numero di novità.
 
+## 0.15.0
+
+### C'è sempre una partita
+La prima partita di chi arriva comincia subito, prima ancora di un account. Mentre "Gioca ora" cerca qualcuno puoi giocare contro l'IA, e le partite contro il computer ora danno esperienza e monete.
+
+### 90 stecche, 10 tavoli, 30 ambienti
+Tutto nuovo nel negozio: dalla stecca a nido d'ape al tavolo con il portale del tempio, fino a un acquario, una stazione spaziale e l'Olimpo. Dieci stecche sono segrete: le danno solo gli obiettivi.
+
+### Risposte nella posta in arrivo
+Rispondi a un messaggio citandolo. Le conversazioni lunghe scorrono come devono, e sono sparite le barre sottili sul bordo di alcune emoji.
+
+### Il tiro intero in camera
+La telecamera della diretta resta dietro la stecca finché le bilie non si toccano. Sul telefono, la grafica su Bassa ora punta a 60 fotogrammi al secondo.
+
+### Più chiaro e più sicuro
+Un solo pannello del risultato, un occhio che mostra la password e cursori usabili da tastiera. Nessuno può più bloccare una partita facendo cadere di continuo la connessione, e gli account sono più protetti.
+
 ## 0.14.8
 
 ### Valuta e condividi

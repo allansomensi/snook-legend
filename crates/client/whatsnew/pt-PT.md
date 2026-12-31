@@ -3,6 +3,23 @@
 # destaque, e as linhas seguintes são o texto dele. Curto e sobre o que os
 # jogadores veem; todas as línguas têm as mesmas versões e o mesmo número de destaques.
 
+## 0.15.0
+
+### Há sempre um jogo
+O primeiro jogo de quem chega começa logo, antes de criar conta. Enquanto "Jogar agora" procura alguém, pode jogar contra a IA, e os jogos contra o computador passam a dar experiência e moedas.
+
+### 90 tacos, 10 mesas, 30 salões
+Tudo novo na loja: do taco de favo de mel à mesa com portal de templo, passando por um aquário, uma estação espacial e o Olimpo. Dez tacos são secretos: só as conquistas os dão.
+
+### Respostas na caixa de entrada
+Responda a uma mensagem citando-a. As conversas longas deslizam como devem, e desapareceram as barras finas na borda de alguns emojis.
+
+### A tacada inteira na câmara
+A câmara de transmissão fica atrás do taco até as bolas se encontrarem. No telemóvel, os gráficos em Baixa procuram agora 60 imagens por segundo.
+
+### Mais claro e mais seguro
+Um só painel de resultado, um olho que mostra a palavra-passe e controlos deslizantes pelo teclado. Já ninguém prende um jogo ao perder a ligação vezes sem conta, e as contas estão mais protegidas.
+
 ## 0.14.8
 
 ### Avalie e partilhe

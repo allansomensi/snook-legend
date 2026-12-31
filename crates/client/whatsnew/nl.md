@@ -3,6 +3,23 @@
 # en de regels erna zijn de tekst ervan. Elke taal heeft dezelfde versies en
 # hetzelfde aantal hoogtepunten.
 
+## 0.15.0
+
+### Altijd een partij
+De eerste partij van een nieuwe speler begint meteen, nog vóór een account. Terwijl "Nu spelen" iemand zoekt, kun je tegen de AI spelen, en partijen tegen de computer leveren nu ervaring en munten op.
+
+### 90 keus, 10 tafels, 30 zalen
+Allemaal nieuw in de winkel: van de honingraatkeu en de tafel met tempelpoort tot een aquarium, een ruimtestation en de Olympus. Tien keus zijn geheim: je krijgt ze alleen met prestaties.
+
+### Antwoorden in de inbox
+Beantwoord een bericht door het te citeren. Lange gesprekken scrollen zoals het hoort, en de dunne streepjes aan de rand van sommige emoji zijn weg.
+
+### De hele stoot in beeld
+De uitzendcamera blijft achter de keu tot de ballen elkaar raken. Op de telefoon mikt de stand Laag nu op 60 beelden per seconde.
+
+### Duidelijker en veiliger
+Eén resultaatpaneel, een oog dat je wachtwoord toont en schuifregelaars met het toetsenbord. Niemand kan een partij nog ophouden door steeds de verbinding te verbreken, en accounts zijn beter beschermd.
+
 ## 0.14.8
 
 ### Beoordeel en deel

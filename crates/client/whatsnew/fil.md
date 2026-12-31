@@ -2,6 +2,23 @@
 # "## <bersiyon>" ang simula ng isang bersiyon (pinakabago muna), "### <pamagat>"
 # ng isang highlight, at ang mga linya pagkatapos nito ang teksto nito.
 
+## 0.15.0
+
+### Laging may laro
+Agad nagsisimula ang unang laro ng bagong manlalaro, bago pa gumawa ng account. Habang naghahanap ang "Maglaro na" ng kalaban, puwede kang maglaro laban sa AI, at nagbibigay na ng experience at coins ang mga laro laban sa computer.
+
+### 90 cue, 10 mesa, 30 hall
+Bago lahat sa shop: mula sa cue na bahay-pukyutan at mesang may tarangkahan ng templo hanggang sa aquarium, space station at Olympus. Lihim ang sampung cue: mga achievement lang ang nagbibigay nito.
+
+### Mga sagot sa inbox
+Sumagot sa mensahe habang sinisipi ito. Maayos nang mag-scroll ang mahahabang usapan, at wala na ang maninipis na guhit sa gilid ng ilang emoji.
+
+### Buong tira sa camera
+Nananatili ang broadcast camera sa likod ng cue hanggang magtama ang mga bola. Sa telepono, 60 frame bawat segundo na ang target ng Mababa na graphics.
+
+### Mas malinaw at mas ligtas
+Iisang panel ng resulta, isang mata na nagpapakita ng password, at mga slider na gumagana sa keyboard. Wala nang makakapigil sa laro sa paulit-ulit na pagputol ng koneksyon, at mas protektado ang mga account.
+
 ## 0.14.8
 
 ### I-rate at ibahagi

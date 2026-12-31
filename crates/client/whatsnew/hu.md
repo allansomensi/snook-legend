@@ -2,6 +2,23 @@
 # A "## <verzió>" egy verziót kezd (a legújabb elöl), a "### <cím>" egy
 # kiemelést, az utána következő sorok pedig a szövegét.
 
+## 0.15.0
+
+### Mindig van kivel játszani
+Az új játékos első partija azonnal indul, még fiók előtt. Amíg a „Játék most” keres valakit, játszhatsz az MI ellen, és a gép elleni partik mostantól tapasztalatot és érméket adnak.
+
+### 90 dákó, 10 asztal, 30 terem
+Csupa újdonság a boltban: a méhsejtes dákótól és a templomkapus asztaltól az akváriumig, az űrállomásig és az Olümposzig. Tíz dákó titkos: csak teljesítményekért jár.
+
+### Válasz a postafiókban
+Válaszolj egy üzenetre úgy, hogy idézed. A hosszú beszélgetések rendesen görgethetők, és eltűntek a vékony csíkok egyes emojik széléről.
+
+### Az egész lökés a képen
+A közvetítés kamerája a dákó mögött marad, amíg a golyók össze nem érnek. Telefonon az Alacsony grafika most 60 képkockát céloz másodpercenként.
+
+### Átláthatóbb és biztonságosabb
+Egyetlen eredménypanel, egy szem, amely megmutatja a jelszót, és billentyűzettel is állítható csúszkák. Senki sem tarthat fel egy partit újra meg újra bontott kapcsolattal, és a fiókok védettebbek.
+
 ## 0.14.8
 
 ### Értékeld és oszd meg

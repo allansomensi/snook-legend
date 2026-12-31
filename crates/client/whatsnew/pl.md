@@ -2,6 +2,23 @@
 # "## <wersja>" zaczyna wersję (najnowsze najpierw), "### <tytuł>" nowość,
 # a kolejne wiersze to jej tekst. Każdy język ma te same wersje i tyle samo nowości.
 
+## 0.15.0
+
+### Zawsze jest z kim grać
+Pierwsza partia nowego gracza zaczyna się od razu, jeszcze przed założeniem konta. Gdy „Graj teraz” kogoś szuka, możesz zagrać z AI, a partie z komputerem dają teraz doświadczenie i monety.
+
+### 90 kijów, 10 stołów, 30 sal
+Same nowości w sklepie: od kija w plaster miodu i stołu z bramą świątyni po akwarium, stację kosmiczną i Olimp. Dziesięć kijów jest tajnych: dają je tylko osiągnięcia.
+
+### Odpowiedzi w skrzynce
+Odpowiedz na wiadomość, cytując ją. Długie rozmowy przewijają się jak należy, a cienkie paski na brzegu niektórych emoji zniknęły.
+
+### Całe uderzenie w kadrze
+Kamera transmisyjna zostaje za kijem, aż bile się spotkają. Na telefonie grafika Niska celuje teraz w 60 klatek na sekundę.
+
+### Czytelniej i bezpieczniej
+Jeden panel wyniku, oko pokazujące hasło i suwaki obsługiwane klawiaturą. Nikt już nie przeciągnie partii, ciągle zrywając połączenie, a konta są lepiej chronione.
+
 ## 0.14.8
 
 ### Oceń i udostępnij

@@ -3,6 +3,23 @@
 # och raderna efter den är dess text. Håll det kort och om det spelarna
 # ser; alla språk har samma versioner och samma antal nyheter.
 
+## 0.15.0
+
+### Alltid ett parti
+En ny spelares första parti börjar direkt, redan före ett konto. Medan "Spela nu" letar efter någon kan du möta AI:n, och partier mot datorn ger nu erfarenhet och mynt.
+
+### 90 köer, 10 bord, 30 hallar
+Allt är nytt i butiken: från bikakekön och bordet med tempelport till ett akvarium, en rymdstation och Olympen. Tio köer är hemliga: bara prestationer ger dem.
+
+### Svar i inkorgen
+Svara på ett meddelande genom att citera det. Långa konversationer rullar som de ska, och de tunna strecken i kanten på vissa emojier är borta.
+
+### Hela stöten i bild
+Sändningskameran stannar bakom kön tills bollarna möts. På mobilen siktar grafiken på Låg nu på 60 bilder per sekund.
+
+### Tydligare och säkrare
+En enda resultatpanel, ett öga som visar lösenordet och reglage som fungerar med tangentbordet. Ingen kan längre hålla kvar ett parti genom att tappa anslutningen gång på gång, och kontona är bättre skyddade.
+
 ## 0.14.8
 
 ### Betygsätt och dela

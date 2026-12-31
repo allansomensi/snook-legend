@@ -197,6 +197,28 @@
   </keywords>
 
   <releases>
+    <release version="0.15.0" date="2026-12-31" type="stable">
+      <description>
+        <ul>
+          <li><em>Always a game to play.</em> A new player's first game starts right away, before any account. While "Play now" looks for someone, you can play the AI, and games against the computer now earn experience and coins.</li>
+          <li xml:lang="pt_BR"><em>Sempre tem partida.</em> A primeira partida de quem chega começa na hora, antes de criar conta. Enquanto "Jogar agora" procura alguém, você pode jogar contra a IA, e as partidas contra o computador agora dão experiência e moedas.</li>
+          <li xml:lang="es"><em>Siempre hay partida.</em> La primera partida de quien llega empieza al momento, antes de crear una cuenta. Mientras "Jugar ahora" busca a alguien, puedes jugar contra la IA, y las partidas contra el ordenador ahora dan experiencia y monedas.</li>
+          <li><em>90 cues, 10 tables, 30 halls.</em> All new in the shop, from a honeycomb cue to a temple gate table, an aquarium, a space station and Olympus. Ten of the cues are secret: only achievements give them.</li>
+          <li xml:lang="pt_BR"><em>90 tacos, 10 mesas, 30 salões.</em> Tudo novo na loja: do taco de favo de mel à mesa com portal de templo, passando por um aquário, uma estação espacial e o Olimpo. Dez tacos são secretos: só as conquistas dão.</li>
+          <li xml:lang="es"><em>90 tacos, 10 mesas, 30 salones.</em> Todo nuevo en la tienda: del taco de panal a la mesa con puerta de templo, pasando por un acuario, una estación espacial y el Olimpo. Diez tacos son secretos: solo los dan los logros.</li>
+          <li><em>Replies in the inbox.</em> Answer a message by quoting it. Long conversations scroll as they should, and the thin bars at the edge of some emoji are gone.</li>
+          <li xml:lang="pt_BR"><em>Respostas na caixa de entrada.</em> Responda a uma mensagem citando ela. As conversas longas rolam como deveriam, e sumiram as barras finas na borda de alguns emojis.</li>
+          <li xml:lang="es"><em>Respuestas en el buzón.</em> Responde a un mensaje citándolo. Las conversaciones largas se desplazan como deben, y ya no hay barras finas en el borde de algunos emojis.</li>
+          <li><em>The whole stroke on camera.</em> The broadcast camera stays behind the cue until the balls meet. On phones, Low graphics now aim for 60 frames a second.</li>
+          <li xml:lang="pt_BR"><em>A tacada inteira na câmera.</em> A câmera de transmissão fica atrás do taco até as bolas se encontrarem. No celular, os gráficos no Baixo agora buscam 60 quadros por segundo.</li>
+          <li xml:lang="es"><em>La tacada entera en cámara.</em> La cámara de retransmisión se queda detrás del taco hasta que las bolas se encuentran. En el móvil, los gráficos en Baja ahora buscan 60 fotogramas por segundo.</li>
+          <li><em>Clearer and safer.</em> One result panel, an eye that shows your password, sliders that work from the keyboard. Nobody can hold up a game by dropping the connection again and again, and accounts are better protected.</li>
+          <li xml:lang="pt_BR"><em>Mais claro e mais seguro.</em> Um painel de resultado só, um olho que mostra a senha e controles deslizantes pelo teclado. Ninguém mais segura uma partida derrubando a conexão várias vezes, e as contas estão mais protegidas.</li>
+          <li xml:lang="es"><em>Más claro y más seguro.</em> Un solo panel de resultado, un ojo que muestra la contraseña y controles deslizantes con el teclado. Nadie puede retener una partida cortando la conexión una y otra vez, y las cuentas están mejor protegidas.</li>
+        </ul>
+      </description>
+      <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.15.0</url>
+    </release>
     <release version="0.14.8" date="2026-12-11" type="stable">
       <description>
         <ul>
@@ -315,16 +337,6 @@
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.14.0</url>
     </release>
     <release version="0.13.1" date="2026-11-28" type="stable">
-      <description>
-        <ul>
-          <li><em>The reactions you know.</em> Reactions are drawn as before again: 0.13.0's new faces are gone.</li>
-          <li xml:lang="pt_BR"><em>As reações de sempre.</em> As reações voltaram a ser desenhadas como antes: as carinhas novas da 0.13.0 saíram.</li>
-          <li xml:lang="es"><em>Las reacciones de siempre.</em> Las reacciones vuelven a dibujarse como antes: las caritas nuevas de la 0.13.0 ya no están.</li>
-          <li><em>A sharper Ultra.</em> Ultra's glow lights only the brightest glints now, no longer a haze over the balls: the picture is as sharp as on High, with Ultra's finish.</li>
-          <li xml:lang="pt_BR"><em>Um Ultra mais nítido.</em> O brilho do Ultra agora fica só nos reflexos mais fortes, sem embaçar as bolas: a imagem é tão nítida quanto na Alta, com o acabamento do Ultra.</li>
-          <li xml:lang="es"><em>Un Ultra más nítido.</em> El brillo de Ultra ahora queda solo en los reflejos más intensos, sin velar las bolas: la imagen es tan nítida como en Alta, con el acabado de Ultra.</li>
-        </ul>
-      </description>
       <url type="details">https://github.com/allansomensi/snook-legend/releases/tag/v0.13.1</url>
     </release>
     <release version="0.13.0" date="2026-11-28" type="stable">

@@ -209,3 +209,11 @@ em que 12 testadores completarem 14 dias seguidos inscritos.
   as legendas, a cartela dos vídeos e as respostas prontas de
   [MARKETING-POSTS.md](MARKETING-POSTS.md) apontam para a Play; o plano de
   03 a 16/12 ficou marcado como encerrado.
+
+### 2026-12-31
+
+- Versão 0.15.0: a primeira partida na hora, a IA enquanto a fila procura
+  alguém, 90 tacos, 10 mesas e 30 salões novos, respostas na caixa de
+  entrada, a câmera que mostra a tacada inteira e uma revisão de segurança.
+  A Microsoft Store recebe pelo workflow, com as novidades em 27 línguas; o
+  `.aab` sai nos artefatos do workflow Android, e o dono o envia à Play à mão.

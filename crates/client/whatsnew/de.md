@@ -3,6 +3,23 @@
 # Highlight, und die Zeilen danach sind sein Text. Jede Sprache hat dieselben
 # Versionen und dieselbe Anzahl an Highlights.
 
+## 0.15.0
+
+### Immer eine Partie
+Die erste Partie neuer Spieler beginnt sofort, noch vor einem Konto. Während „Jetzt spielen“ jemanden sucht, kannst du gegen die KI spielen, und Partien gegen den Computer bringen jetzt Erfahrung und Münzen.
+
+### 90 Queues, 10 Tische, 30 Hallen
+Alles neu im Shop: vom Waben-Queue über den Tisch mit Tempeltor bis zu Aquarium, Raumstation und Olymp. Zehn Queues sind geheim: Es gibt sie nur für Erfolge.
+
+### Antworten im Posteingang
+Antworte auf eine Nachricht, indem du sie zitierst. Lange Unterhaltungen scrollen, wie sie sollen, und die dünnen Striche am Rand mancher Emojis sind weg.
+
+### Der ganze Stoß im Bild
+Die Übertragungskamera bleibt hinter dem Queue, bis sich die Kugeln treffen. Auf dem Handy zielt die Grafik auf Niedrig jetzt auf 60 Bilder pro Sekunde.
+
+### Klarer und sicherer
+Ein einziges Ergebnisfeld, ein Auge, das dein Passwort zeigt, und Schieberegler per Tastatur. Niemand kann eine Partie mehr aufhalten, indem er immer wieder die Verbindung trennt, und Konten sind besser geschützt.
+
 ## 0.14.8
 
 ### Bewerten und teilen

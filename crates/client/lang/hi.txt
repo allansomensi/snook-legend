@@ -1186,6 +1186,7 @@ Guests can't play for coins.	गेस्ट कॉइन के लिए न�
 Only items sold for coins can be given.	सिर्फ़ कॉइन से बिकने वाले आइटम ही गिफ़्ट किए जा सकते हैं।
 Password changed.	पासवर्ड बदल गया।
 Passwords need 8 or more characters, not only digits.	पासवर्ड में 8 या ज़्यादा अक्षर होने चाहिए, सिर्फ़ अंक नहीं।
+This password is too easy to guess. Choose another one.	इस पासवर्ड का अंदाज़ा लगाना बहुत आसान है। कोई दूसरा चुनें।
 Recovery e-mail removed.	रिकवरी ई-मेल हटा दिया गया।
 Recovery e-mail saved.	रिकवरी ई-मेल सेव हो गया।
 Something went wrong. Please try again.	कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	कॉइन ख़रीदने के लिए सा
 Sign in to become VIP.	VIP बनने के लिए साइन इन करें।
 how play goes on after the break is undecided	ब्रेक के बाद खेल कैसे आगे बढ़े, यह अभी तय नहीं हुआ
 Finish your game, and leave your table, the queue or your tournament first.	पहले अपना गेम पूरा करें, और अपनी टेबल, क़तार या टूर्नामेंट छोड़ें।
+You have the highest bid in an auction: wait for it to end first.	एक नीलामी में आपकी बोली सबसे ऊँची है: पहले उसके ख़त्म होने का इंतज़ार करें।
 That choice can't be made now.	वह विकल्प अभी नहीं चुना जा सकता।
 That medal can't be.	वह मेडल मौजूद नहीं है।
 {name}'s tournament	{name} का टूर्नामेंट

@@ -78,9 +78,10 @@ use sha2::{Digest, Sha256};
 use snook_legend_core::rating::EloConfig;
 use snook_legend_core::{GameOverReason, PerRules, Rules};
 use snook_legend_proto::{
-    ACHIEVEMENTS, ClientMsg, FriendInfo, HistoryEntry, LeaderboardEntry, MAX_PASSWORD_BYTES,
-    OLDEST_PROTOCOL_VERSION, PROTOCOL_VERSION, PlayerStatus, Profile, Relation, Role, ServerMsg,
-    clean_text, parse_client, valid_avatar, valid_country, valid_password, valid_username,
+    ACHIEVEMENTS, COMMON_PASSWORD, ClientMsg, FriendInfo, HistoryEntry, LeaderboardEntry,
+    MAX_PASSWORD_BYTES, OLDEST_PROTOCOL_VERSION, PROTOCOL_VERSION, PlayerStatus, Profile, Relation,
+    Role, ServerMsg, clean_text, common_password, parse_client, valid_avatar, valid_country,
+    valid_password, valid_username,
 };
 use tokio::net::TcpListener;
 use tokio::sync::{Notify, Semaphore, mpsc};
@@ -700,6 +701,7 @@ pub fn router(server: Arc<Server>) -> Router {
         .merge(pages::router())
         .merge(admin::router(server.clone()))
         .layer(axum::middleware::from_fn_with_state(server.clone(), hosts))
+        .layer(axum::middleware::map_request(slow_bodies))
         .layer(axum::middleware::map_response(hsts))
         .with_state(server)
 }
@@ -780,6 +782,35 @@ async fn api_leaderboard(
         }
     };
     public_json(serde_json::to_value(entries).unwrap_or_default())
+}
+
+/// The longest a request's body may take to arrive (the headers have a
+/// timer of their own, see [`serve`]): the largest is a few hundred
+/// kilobytes, and one sent a byte now and then held a socket and a task.
+const BODY_TIME: Duration = Duration::from_secs(30);
+
+/// Ends a request whose body is still coming after [`BODY_TIME`].
+async fn slow_bodies(req: axum::extract::Request) -> axum::extract::Request {
+    if axum::body::HttpBody::is_end_stream(req.body()) {
+        return req;
+    }
+    req.map(|body| timed_body(body, BODY_TIME))
+}
+
+/// `body`, failing once `limit` has passed since now.
+fn timed_body(body: axum::body::Body, limit: Duration) -> axum::body::Body {
+    let deadline = tokio::time::Instant::now() + limit;
+    let parts =
+        futures_util::stream::unfold(Some(body.into_data_stream()), move |stream| async move {
+            let mut stream = stream?;
+            match tokio::time::timeout_at(deadline, stream.next()).await {
+                Ok(Some(Ok(part))) => Some((Ok(part), Some(stream))),
+                Ok(Some(Err(e))) => Some((Err(e.to_string()), None)),
+                Ok(None) => None,
+                Err(_) => Some((Err("the request took too long".to_string()), None)),
+            }
+        });
+    axum::body::Body::from_stream(parts)
 }
 
 /// Runs the server on an already-bound listener until the process stops.
@@ -1310,6 +1341,9 @@ async fn authenticate(server: &Arc<Server>, msg: ClientMsg, ip: &str) -> Auth {
             }
             if !valid_password(&password) {
                 return fail("Passwords need at least 8 characters (not only digits).");
+            }
+            if common_password(&password) {
+                return fail(COMMON_PASSWORD);
             }
             let country = country.trim().to_uppercase();
             let country = if valid_country(&country) { country } else { String::new() };
@@ -3080,6 +3114,21 @@ pub fn user_key(name: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    /// A body that stops coming ends in an error; one that arrives is whole.
+    #[tokio::test]
+    async fn bodies_have_a_time_limit() {
+        use super::timed_body;
+        use axum::body::{Body, Bytes, to_bytes};
+        use futures_util::stream::{self, StreamExt};
+        use std::time::Duration;
+        let part = |s: &'static str| Ok::<_, std::io::Error>(Bytes::from_static(s.as_bytes()));
+        let whole = Body::from_stream(stream::iter([part("ab"), part("cd")]));
+        let got = to_bytes(timed_body(whole, Duration::from_secs(5)), 100).await.unwrap();
+        assert_eq!(&got[..], b"abcd");
+        let stuck = Body::from_stream(stream::iter([part("ab")]).chain(stream::pending()));
+        assert!(to_bytes(timed_body(stuck, Duration::from_millis(50)), 100).await.is_err());
+    }
+
     #[test]
     fn address_headers_are_believed_from_proxies_only() {
         use super::{parse_networks, trusted_proxy};

@@ -950,6 +950,8 @@ impl MemoryStore {
         s.dms.retain(|m| m.from != user_id && m.to != user_id);
         s.shot_weeks.retain(|(u, _), _| *u != user_id);
         s.client_history.remove(&user_id);
+        s.moderation.forget(user_id);
+        s.ops.credits.remove(&user_id);
         s.sessions.retain(|_, v| v.0 != user_id);
         Self::forget_security(&mut s, user_id, true);
         s.friendships.retain(|(a, b), _| *a != user_id && *b != user_id);
@@ -2081,6 +2083,17 @@ impl MemoryStore {
         match s.payments.iter_mut().find(|p| p.id == id) {
             Some(p) if !p.refunded => {
                 p.refunded = true;
+                Ok(true)
+            }
+            _ => Ok(false),
+        }
+    }
+
+    pub fn unrefund_payment(&self, id: &str) -> StoreResult<bool> {
+        let mut s = self.lock();
+        match s.payments.iter_mut().find(|p| p.id == id) {
+            Some(p) if p.refunded => {
+                p.refunded = false;
                 Ok(true)
             }
             _ => Ok(false),

@@ -91,8 +91,9 @@ shooter                     server                         opponent
 ## Matches
 
 - The shot clock runs on the server (it waits while the shooter's
-  connection is down: the reconnection grace is their limit, and back at
-  their turn they have at least 15 s; the opponent gets
+  connection is down: the reconnection grace is their limit, for one
+  absence and for all those of the match together, and back at their turn
+  they have at least 15 s, twice a match at most; the opponent gets
   `opponent_connection { connected: true, clock_left }`; the first shot's
   clock also waits the 3 s of the match's introduction); when it runs out the server plays a full-power shot where the
   player was aiming (under the official rules it is a foul instead:

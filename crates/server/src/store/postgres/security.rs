@@ -92,6 +92,24 @@ impl PgStore {
         Ok(())
     }
 
+    pub async fn account_token_works(
+        &self,
+        hash: &str,
+        purpose: TokenPurpose,
+        now: i64,
+    ) -> StoreResult<bool> {
+        let row = query(
+            "SELECT 1 FROM account_tokens
+             WHERE token_hash = $1 AND purpose = $2 AND expires_at > $3",
+        )
+        .bind(hash)
+        .bind(purpose as i16)
+        .bind(now)
+        .fetch_optional(&self.pool)
+        .await?;
+        Ok(row.is_some())
+    }
+
     pub async fn take_account_token(
         &self,
         hash: &str,

@@ -10,6 +10,7 @@
 //! | `POST /api/account/confirm-email` `{token}` | confirms the recovery e-mail the link was sent to |
 //!
 //! Errors are `{error, code}`, `code` one of `bad_request`, `weak_password`,
+//! `common_password` (one of the first anyone would guess),
 //! `invalid_token` (expired, used, or for an e-mail no longer the
 //! account's), `rate_limited`, `unavailable` (no e-mail on this server, or
 //! the database). Links work once, and only an account's latest of each
@@ -32,7 +33,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Deserialize;
 use serde_json::json;
-use snook_legend_proto::{MAX_PASSWORD_BYTES, valid_password};
+use snook_legend_proto::{COMMON_PASSWORD, MAX_PASSWORD_BYTES, common_password, valid_password};
 
 use crate::mail::{self, Lang};
 use crate::store::{TokenPurpose, User};
@@ -250,6 +251,9 @@ async fn reset(
             "Passwords need at least 8 characters (not only digits).",
         );
     }
+    if common_password(&body.password) {
+        return fail(StatusCode::BAD_REQUEST, "common_password", COMMON_PASSWORD);
+    }
     let ip = server.client_ip(peer, &headers).to_string();
     if !server.auth().try_token(&ip) {
         return fail(
@@ -258,7 +262,20 @@ async fn reset(
             "Too many requests. Try again later.",
         );
     }
+    // The password is hashed before the link is used up: a server too busy to
+    // do it leaves the link as it was. (And only for a link that works, or
+    // anyone could keep the hashing busy.)
     let t = now();
+    match server.store.account_token_works(&token_hash(token), TokenPurpose::PasswordReset, t).await
+    {
+        Ok(true) => {}
+        Ok(false) => return invalid_token(),
+        Err(e) => {
+            tracing::error!("password reset: {e}");
+            return unavailable();
+        }
+    }
+    let Some(hash) = server.hash_password(&body.password).await else { return unavailable() };
     let taken =
         server.store.take_account_token(&token_hash(token), TokenPurpose::PasswordReset, t).await;
     let (user_id, email) = match taken {
@@ -284,7 +301,6 @@ async fn reset(
     {
         return invalid_token();
     }
-    let Some(hash) = server.hash_password(&body.password).await else { return unavailable() };
     if let Err(e) = server.store.set_password(user.id, &hash).await {
         tracing::error!("password reset: {e}");
         return unavailable();
@@ -341,6 +357,20 @@ pub fn notify_password_changed(server: &Arc<Server>, user: &User, lang: Lang) {
         }
         let Some(email) = user.recovery_email.as_deref() else { return };
         server.mail.send(email, mail::password_changed(lang, &user.username)).await;
+    });
+}
+
+/// Tells `old`, the address the account's recovery e-mail was (confirmed),
+/// that it no longer is (sent in the background): whoever changed it, the
+/// owner of the account hears of it where they still can.
+pub fn notify_email_changed(server: &Arc<Server>, user: &User, old: String) {
+    if !server.mail.enabled() {
+        return;
+    }
+    let server = server.clone();
+    let mail = mail::recovery_email_changed(Lang::of_country(&user.country), &user.username);
+    tokio::spawn(async move {
+        server.mail.send(&old, mail).await;
     });
 }
 

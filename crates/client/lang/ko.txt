@@ -1186,6 +1186,7 @@ Guests can't play for coins.	게스트는 코인을 걸고 플레이할 수 없�
 Only items sold for coins can be given.	코인으로 판매하는 아이템만 선물할 수 있어요.
 Password changed.	비밀번호를 변경했어요.
 Passwords need 8 or more characters, not only digits.	비밀번호는 8자 이상이어야 하고, 숫자만으로는 안 돼요.
+This password is too easy to guess. Choose another one.	이 비밀번호는 추측하기 너무 쉽습니다. 다른 비밀번호를 선택하세요.
 Recovery e-mail removed.	복구 이메일을 삭제했어요.
 Recovery e-mail saved.	복구 이메일을 저장했어요.
 Something went wrong. Please try again.	문제가 생겼어요. 다시 시도하세요.
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	코인을 구매하려면 로그인하세요.
 Sign in to become VIP.	VIP가 되려면 로그인하세요.
 how play goes on after the break is undecided	브레이크 후 진행 방법이 아직 정해지지 않았어요
 Finish your game, and leave your table, the queue or your tournament first.	먼저 게임을 끝내고 테이블, 대기열, 토너먼트에서 나가세요.
+You have the highest bid in an auction: wait for it to end first.	경매에서 최고 입찰자입니다. 먼저 경매가 끝날 때까지 기다리세요.
 That choice can't be made now.	지금은 그 선택을 할 수 없어요.
 That medal can't be.	존재할 수 없는 메달이에요.
 {name}'s tournament	{name} 님의 토너먼트

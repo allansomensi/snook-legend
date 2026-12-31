@@ -1186,6 +1186,7 @@ Guests can't play for coins.	Gasten kunnen niet om munten spelen.
 Only items sold for coins can be given.	Alleen items die voor munten worden verkocht, kun je cadeau geven.
 Password changed.	Wachtwoord gewijzigd.
 Passwords need 8 or more characters, not only digits.	Wachtwoorden hebben 8 of meer tekens nodig, niet alleen cijfers.
+This password is too easy to guess. Choose another one.	Dit wachtwoord is te makkelijk te raden. Kies een ander.
 Recovery e-mail removed.	Herstel-e-mailadres verwijderd.
 Recovery e-mail saved.	Herstel-e-mailadres opgeslagen.
 Something went wrong. Please try again.	Er ging iets mis. Probeer het opnieuw.
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	Log in om munten te kopen.
 Sign in to become VIP.	Log in om VIP te worden.
 how play goes on after the break is undecided	hoe het spel na de afstoot verdergaat, is nog niet gekozen
 Finish your game, and leave your table, the queue or your tournament first.	Maak eerst je partij af en verlaat je tafel, de wachtrij of je toernooi.
+You have the highest bid in an auction: wait for it to end first.	Je hebt het hoogste bod in een veiling: wacht eerst tot die is afgelopen.
 That choice can't be made now.	Die keuze kan nu niet worden gemaakt.
 That medal can't be.	Die medaille bestaat niet.
 {name}'s tournament	Toernooi van {name}

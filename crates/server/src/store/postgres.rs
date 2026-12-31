@@ -1162,6 +1162,12 @@ impl PgStore {
             "DELETE FROM shot_weeks WHERE user_id = $1",
             // The games they signed in with (what they played on).
             "DELETE FROM client_history WHERE user_id = $1",
+            // What was written to them, the names and countries they had,
+            // their place in the credits and what they said in the lounge.
+            "DELETE FROM notifications WHERE user_id = $1",
+            "DELETE FROM profile_changes WHERE user_id = $1",
+            "DELETE FROM credits WHERE user_id = $1",
+            "DELETE FROM lounge_chat WHERE author_id = $1",
         ] {
             query(sql).bind(user_id).execute(&mut *tx).await?;
         }
@@ -1221,6 +1227,22 @@ impl PgStore {
             .bind(now)
             .execute(&self.pool)
             .await?;
+        // What accounts deleted before 0.14.9 left behind (and anything
+        // written to an account while it was being deleted).
+        for sql in [
+            "DELETE FROM notifications t USING users u
+             WHERE u.id = t.user_id AND u.deleted_at IS NOT NULL",
+            "DELETE FROM profile_changes t USING users u
+             WHERE u.id = t.user_id AND u.deleted_at IS NOT NULL",
+            "DELETE FROM credits t USING users u
+             WHERE u.id = t.user_id AND u.deleted_at IS NOT NULL",
+            "DELETE FROM lounge_chat t USING users u
+             WHERE u.id = t.author_id AND u.deleted_at IS NOT NULL",
+            // (The giver's name was written there: the present says it.)
+            "UPDATE coin_ledger SET reason = 'vip gift' WHERE reason LIKE 'vip gift from %'",
+        ] {
+            query(sql).execute(&self.pool).await?;
+        }
         Ok(a.rows_affected() + b.rows_affected())
     }
 
@@ -3259,6 +3281,15 @@ impl PgStore {
             .execute(&self.pool)
             .await?;
         Ok(r.rows_affected() > 0)
+    }
+
+    pub async fn unrefund_payment(&self, id: &str) -> StoreResult<bool> {
+        let n = query("UPDATE payments SET refunded = FALSE WHERE id = $1 AND refunded")
+            .bind(id)
+            .execute(&self.pool)
+            .await?
+            .rows_affected();
+        Ok(n > 0)
     }
 
     pub async fn refund_payment(&self, id: &str) -> StoreResult<bool> {

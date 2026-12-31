@@ -1186,6 +1186,7 @@ Guests can't play for coins.	Khách không thể chơi ăn xu.
 Only items sold for coins can be given.	Chỉ vật phẩm bán bằng xu mới có thể tặng.
 Password changed.	Đã đổi mật khẩu.
 Passwords need 8 or more characters, not only digits.	Mật khẩu cần từ 8 ký tự trở lên, không chỉ gồm chữ số.
+This password is too easy to guess. Choose another one.	Mật khẩu này quá dễ đoán. Hãy chọn mật khẩu khác.
 Recovery e-mail removed.	Đã xóa email khôi phục.
 Recovery e-mail saved.	Đã lưu email khôi phục.
 Something went wrong. Please try again.	Đã có lỗi xảy ra. Vui lòng thử lại.
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	Đăng nhập để mua xu.
 Sign in to become VIP.	Đăng nhập để trở thành VIP.
 how play goes on after the break is undecided	chưa quyết định cách tiếp tục ván sau cú phá bi
 Finish your game, and leave your table, the queue or your tournament first.	Hãy chơi xong ván, và rời bàn, hàng chờ hoặc giải đấu trước.
+You have the highest bid in an auction: wait for it to end first.	Bạn đang có giá cao nhất trong một phiên đấu giá: hãy chờ phiên kết thúc trước.
 That choice can't be made now.	Hiện không thể chọn như vậy.
 That medal can't be.	Huy chương đó không tồn tại.
 {name}'s tournament	Giải đấu của {name}

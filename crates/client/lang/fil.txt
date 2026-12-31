@@ -1186,6 +1186,7 @@ Guests can't play for coins.	Hindi puwedeng maglaro para sa coins ang mga guest.
 Only items sold for coins can be given.	Ang mga item lang na ibinebenta sa coins ang puwedeng iregalo.
 Password changed.	Napalitan ang password.
 Passwords need 8 or more characters, not only digits.	Kailangan ng password na may 8 o higit pang character, hindi puro numero.
+This password is too easy to guess. Choose another one.	Masyadong madaling hulaan ang password na ito. Pumili ng iba.
 Recovery e-mail removed.	Inalis ang recovery e-mail.
 Recovery e-mail saved.	Na-save ang recovery e-mail.
 Something went wrong. Please try again.	Nagkaproblema. Subukan ulit.
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	Mag-sign in para makabili ng coins.
 Sign in to become VIP.	Mag-sign in para maging VIP.
 how play goes on after the break is undecided	hindi pa napagpapasyahan kung paano magpapatuloy ang laro pagkatapos ng break
 Finish your game, and leave your table, the queue or your tournament first.	Tapusin muna ang laro mo, at umalis sa mesa mo, sa pila o sa torneo mo.
+You have the highest bid in an auction: wait for it to end first.	Ikaw ang may pinakamataas na bid sa isang auction: hintayin muna itong matapos.
 That choice can't be made now.	Hindi puwedeng gawin ang pagpiling iyan ngayon.
 That medal can't be.	Walang ganoong medalya.
 {name}'s tournament	Torneo ni {name}

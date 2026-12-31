@@ -9,8 +9,8 @@ use snook_legend_proto::replay::{Replay, Stroke};
 use snook_legend_proto::{PerRules, Role, Rules};
 use snook_legend_server::store::{
     AuditSearch, BuyOutcome, ChatRow, FriendOutcome, FriendState, LiveMatch, MatchRecord, NewNote,
-    NewReport, NewUser, Payment, Rename, SessionKind, Store, TournamentRecord, User, UserFilter,
-    UserSearch, UserSort, day_of,
+    NewNotification, NewReport, NewUser, Payment, Rename, SessionKind, Store, TournamentRecord,
+    User, UserFilter, UserSearch, UserSort, day_of,
 };
 
 /// A search of the staff's list by name only.
@@ -682,6 +682,7 @@ async fn memory_store() {
     addresses_and_countries(&Store::memory()).await;
     most_active(&Store::memory()).await;
     lounge_chat(&Store::memory()).await;
+    forgotten(&Store::memory()).await;
 }
 
 #[tokio::test]
@@ -713,6 +714,52 @@ async fn postgres_store() {
     addresses_and_countries(&Store::postgres(&url, 3).await.unwrap()).await;
     most_active(&Store::postgres(&url, 3).await.unwrap()).await;
     lounge_chat(&Store::postgres(&url, 3).await.unwrap()).await;
+    forgotten(&Store::postgres(&url, 3).await.unwrap()).await;
+}
+
+/// A deleted account leaves nothing written to it or by it (0.14.9): its
+/// inbox, the names it had, its place in the credits, its lounge chat. The
+/// others' stay.
+async fn forgotten(store: &Store) {
+    let gone = store.create_user(&new_user("fgt_gone")).await.unwrap().unwrap().id;
+    let stays = store.create_user(&new_user("fgt_stays")).await.unwrap().unwrap().id;
+    let base = 9_500_000_000_i64;
+    for (k, id) in [gone, stays].into_iter().enumerate() {
+        let n = NewNotification {
+            user_id: id,
+            kind: r#"{"kind":"unmuted"}"#,
+            text: "hello",
+            from_id: None,
+            created_at: 5,
+            important: false,
+            pinned_until: 0,
+            action: r#"{"to":"none"}"#,
+        };
+        store.add_notification(&n, 100).await.unwrap();
+        store.add_profile_change(id, "username", "fgt_old", "fgt_new", 5, None).await.unwrap();
+        store.set_credits(id, true, 5).await.unwrap();
+        let line = ChatRow {
+            id: base + k as i64,
+            line: "{}".into(),
+            author_id: Some(id),
+            at: base,
+            ..Default::default()
+        };
+        store.keep_chat(&[line]).await.unwrap();
+    }
+    assert!(!store.profile_changes(gone, 10).await.unwrap().is_empty());
+    store.delete_account(gone, 10).await.unwrap();
+    for (id, left) in [(gone, 0), (stays, 1)] {
+        assert_eq!(store.notifications_sent(id, 10).await.unwrap().len(), left, "inbox");
+        assert_eq!(store.profile_changes(id, 10).await.unwrap().len(), left, "names");
+        assert_eq!(store.in_credits(id).await.unwrap(), left == 1, "credits");
+    }
+    let (lines, _) = store.kept_chat(50).await.unwrap();
+    let authors: Vec<_> = lines.iter().filter(|l| l.at == base).map(|l| l.author_id).collect();
+    assert_eq!(authors, [Some(stays)]);
+    // The daily clean-up leaves the living alone.
+    store.purge_old(0, 10).await.unwrap();
+    assert_eq!(store.notifications_sent(stays, 10).await.unwrap().len(), 1);
 }
 
 /// The lounge's chat kept (0.14.5): a line written again takes its new
@@ -2018,12 +2065,14 @@ async fn ops_and_modes(store: &Store) {
     assert_eq!(placed, BidOutcome::Placed { outbid: Some((a, 1000)), ends_at: t + 3670 });
     assert_eq!(store.wallet(a).await.unwrap().coins, 1000, "back at once");
     assert_eq!(store.wallet(b).await.unwrap().coins, 400);
+    assert!(store.leads_auction(b).await.unwrap() && !store.leads_auction(a).await.unwrap());
     let row = store.auction(id).await.unwrap().unwrap();
     assert_eq!((row.leader.as_str(), row.bid, row.bids, row.ends_at), ("op_b", 1100, 3, t + 3670));
     assert_eq!(store.auction_bids(id, 10).await.unwrap().len(), 3);
     assert_eq!(store.settle_auction(id, t + 3600).await.unwrap(), None, "not over yet");
     let (row, given) = store.settle_auction(id, t + 3670).await.unwrap().expect("settled");
     assert!(given, "the item given");
+    assert!(!store.leads_auction(b).await.unwrap(), "over");
     assert_eq!((row.leader.as_str(), row.bid, row.settled_at), ("op_b", 1100, Some(t + 3670)));
     assert!(store.wallet(b).await.unwrap().owned.iter().any(|o| o == "cloth_blue"));
     assert_eq!(store.wallet(b).await.unwrap().coins, 400, "the coins left the economy");

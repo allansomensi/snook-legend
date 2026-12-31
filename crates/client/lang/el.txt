@@ -1186,6 +1186,7 @@ Guests can't play for coins.	Οι επισκέπτες δεν μπορούν ν�
 Only items sold for coins can be given.	Μόνο αντικείμενα που πωλούνται με νομίσματα μπορούν να γίνουν δώρο.
 Password changed.	Ο κωδικός άλλαξε.
 Passwords need 8 or more characters, not only digits.	Ο κωδικός χρειάζεται 8 ή περισσότερους χαρακτήρες, όχι μόνο ψηφία.
+This password is too easy to guess. Choose another one.	Αυτός ο κωδικός μαντεύεται πολύ εύκολα. Διάλεξε άλλον.
 Recovery e-mail removed.	Το email ανάκτησης αφαιρέθηκε.
 Recovery e-mail saved.	Το email ανάκτησης αποθηκεύτηκε.
 Something went wrong. Please try again.	Κάτι πήγε στραβά. Δοκίμασε ξανά.
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	Συνδέσου για να αγοράσεις νομίσ
 Sign in to become VIP.	Συνδέσου για να γίνεις VIP.
 how play goes on after the break is undecided	δεν έχει αποφασιστεί ακόμα πώς συνεχίζει το παιχνίδι μετά το σπάσιμο
 Finish your game, and leave your table, the queue or your tournament first.	Τελείωσε πρώτα την παρτίδα σου και φύγε από το τραπέζι, την ουρά ή το τουρνουά σου.
+You have the highest bid in an auction: wait for it to end first.	Έχεις την υψηλότερη προσφορά σε δημοπρασία: περίμενε πρώτα να τελειώσει.
 That choice can't be made now.	Αυτή η επιλογή δεν μπορεί να γίνει τώρα.
 That medal can't be.	Αυτό το μετάλλιο δεν υπάρχει.
 {name}'s tournament	Τουρνουά του/της {name}

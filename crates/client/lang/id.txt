@@ -1186,6 +1186,7 @@ Guests can't play for coins.	Tamu tidak bisa bermain untuk koin.
 Only items sold for coins can be given.	Hanya item yang dijual dengan koin yang bisa diberikan.
 Password changed.	Kata sandi diubah.
 Passwords need 8 or more characters, not only digits.	Kata sandi minimal 8 karakter, tidak hanya angka.
+This password is too easy to guess. Choose another one.	Kata sandi ini terlalu mudah ditebak. Pilih yang lain.
 Recovery e-mail removed.	E-mail pemulihan dihapus.
 Recovery e-mail saved.	E-mail pemulihan disimpan.
 Something went wrong. Please try again.	Terjadi kesalahan. Silakan coba lagi.
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	Masuk untuk membeli koin.
 Sign in to become VIP.	Masuk untuk menjadi VIP.
 how play goes on after the break is undecided	kelanjutan permainan setelah break belum dipilih
 Finish your game, and leave your table, the queue or your tournament first.	Selesaikan dulu game kamu, lalu tinggalkan meja, antrean, atau turnamenmu.
+You have the highest bid in an auction: wait for it to end first.	Tawaranmu yang tertinggi di sebuah lelang: tunggu dulu sampai selesai.
 That choice can't be made now.	Pilihan itu tidak bisa dibuat sekarang.
 That medal can't be.	Medali itu tidak ada.
 {name}'s tournament	Turnamen {name}

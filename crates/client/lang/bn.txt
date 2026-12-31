@@ -1186,6 +1186,7 @@ Guests can't play for coins.	অতিথিরা কয়েনের জন�
 Only items sold for coins can be given.	শুধু কয়েন দিয়ে বিক্রি হওয়া আইটেমই উপহার দেওয়া যায়।
 Password changed.	পাসওয়ার্ড বদলানো হয়েছে।
 Passwords need 8 or more characters, not only digits.	পাসওয়ার্ডে 8 বা তার বেশি অক্ষর লাগবে, শুধু সংখ্যা নয়।
+This password is too easy to guess. Choose another one.	এই পাসওয়ার্ড সহজেই অনুমান করা যায়। অন্য একটি বেছে নিন।
 Recovery e-mail removed.	রিকভারি ই-মেইল সরানো হয়েছে।
 Recovery e-mail saved.	রিকভারি ই-মেইল সেভ হয়েছে।
 Something went wrong. Please try again.	কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
@@ -2062,6 +2063,7 @@ Sign in to buy coins.	কয়েন কিনতে সাইন ইন কর
 Sign in to become VIP.	VIP হতে সাইন ইন করুন।
 how play goes on after the break is undecided	ব্রেকের পরে খেলা কীভাবে চলবে, তা এখনও ঠিক হয়নি
 Finish your game, and leave your table, the queue or your tournament first.	আগে আপনার গেম শেষ করুন এবং আপনার টেবিল, সারি বা টুর্নামেন্ট ছেড়ে দিন।
+You have the highest bid in an auction: wait for it to end first.	একটি নিলামে আপনার দর সবচেয়ে বেশি: আগে সেটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন।
 That choice can't be made now.	এই মুহূর্তে ওই পছন্দ করা যাবে না।
 That medal can't be.	এমন কোনো পদক হতে পারে না।
 {name}'s tournament	{name}-এর টুর্নামেন্ট

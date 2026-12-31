@@ -4,7 +4,8 @@
 use std::sync::Arc;
 
 use snook_legend_proto::{
-    ClientMsg, MAX_NAME_CHANGES, MAX_PASSWORD_BYTES, ServerMsg, valid_password, valid_username,
+    COMMON_PASSWORD, ClientMsg, MAX_NAME_CHANGES, MAX_PASSWORD_BYTES, ServerMsg, common_password,
+    valid_password, valid_username,
 };
 
 use crate::store::{Rename, User, day_of};
@@ -129,6 +130,10 @@ pub async fn handle(
                 error("Passwords need 8 or more characters, not only digits.");
                 return false;
             }
+            if common_password(&new) {
+                error(COMMON_PASSWORD);
+                return false;
+            }
             if !password_ok(server, &fresh, &old, ip, &error).await {
                 return false;
             }
@@ -178,9 +183,18 @@ pub async fn handle(
                 error("That doesn't look like an e-mail address.");
                 return false;
             }
+            // The address there was, if it was confirmed, hears of it.
+            let confirmed = server.store.confirmed_email(me.id).await.ok().flatten();
+            let old = fresh.recovery_email.clone().filter(|old| {
+                crate::recovery::email_confirmed(&fresh, confirmed.as_deref())
+                    && !email.as_deref().is_some_and(|e| e.eq_ignore_ascii_case(old))
+            });
             if server.store.set_recovery_email(me.id, email.as_deref()).await.is_err() {
                 error("Something went wrong. Please try again.");
                 return false;
+            }
+            if let Some(old) = old {
+                crate::recovery::notify_email_changed(server, &fresh, old);
             }
             let mut fresh = fresh;
             fresh.recovery_email = email.clone();
@@ -257,6 +271,19 @@ pub async fn handle(
                 );
                 return false;
             }
+            // Nor while leading an auction: the item would go to an account
+            // that is gone, and whoever was outbid lose it for nothing.
+            match server.store.leads_auction(me.id).await {
+                Ok(false) => {}
+                Ok(true) => {
+                    error("You have the highest bid in an auction: wait for it to end first.");
+                    return false;
+                }
+                Err(_) => {
+                    error("Something went wrong. Please try again.");
+                    return false;
+                }
+            }
             // A VIP subscription would go on billing an account that is
             // gone (and that can no longer reach the page to cancel it): it
             // ends first, or the account stays.
@@ -277,6 +304,7 @@ pub async fn handle(
                 error("Something went wrong. Please try again.");
                 return false;
             }
+            server.with(|l| l.forget_chat_of(me.id));
             tracing::info!(user = me.id, "account deleted");
             server.invalidate_leaderboard();
             send(ServerMsg::AccountDeleted);

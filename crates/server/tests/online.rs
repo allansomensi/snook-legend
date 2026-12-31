@@ -763,6 +763,12 @@ async fn play_now_asks_who_is_playing_the_computer() {
     bob.send(join.clone()).await;
     bob.expect("searching", searching).await;
     bob.send(busy.clone()).await;
+    // (Another connection's messages may overtake it: heard first.)
+    alice
+        .expect("bob playing the computer", |m| {
+            matches!(m, ServerMsg::PlayerUpdated { player } if player.username == "bob" && player.vs_computer)
+        })
+        .await;
     // Alice comes: Bob is asked, and says no; both go on searching.
     alice.send(join.clone()).await;
     bob.expect("the invitation", from("alice")).await;

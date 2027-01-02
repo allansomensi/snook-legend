@@ -891,6 +891,8 @@ a casual game	game santai
 {name} wins	{name} menang
 Volume	Volume
 The cue, the balls, the cushions and the pockets.	Stik, bola, bantalan, dan lubang.
+Hall ambience	Suasana aula
+The fire, the water, the wind: each hall has its own sound.	Api, air, angin: setiap aula punya suaranya sendiri.
 Notifications	Notifikasi
 Could not find the server “{host}”.	Server “{host}” tidak ditemukan.
 Network error: {e}.	Kesalahan jaringan: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Polling butuh 2 sampai 6 pilihan yang ber
 You can start another poll in a few minutes.	Kamu bisa membuat polling lain beberapa menit lagi.
 First-person view	Tampilan orang pertama
 Low behind the cue, as if you were holding it.	Rendah di belakang stik, seolah kamu memegangnya.
+Remember the view	Ingat tampilan
+Each game opens with the view you left the last one with.	Setiap permainan dibuka dengan tampilan terakhir dari permainan sebelumnya.
 Broadcast camera in your games	Kamera siaran di permainanmu
 While the balls roll, the camera cuts between angles like on TV.	Saat bola bergulir, kamera berpindah sudut seperti di TV.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

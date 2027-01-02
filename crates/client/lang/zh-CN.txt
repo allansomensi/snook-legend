@@ -891,6 +891,8 @@ a casual game	一局休闲赛
 {name} wins	{name}获胜
 Volume	音量
 The cue, the balls, the cushions and the pockets.	球杆、球、库边和球袋的音效。
+Hall ambience	球厅环境音
+The fire, the water, the wind: each hall has its own sound.	火、水、风：每个球厅都有自己的声音。
 Notifications	通知
 Could not find the server “{host}”.	找不到服务器“{host}”。
 Network error: {e}.	网络错误：{e}。
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	投票需要2到6个不同的选项。
 You can start another poll in a few minutes.	几分钟后你可以再发起投票。
 First-person view	第一人称视角
 Low behind the cue, as if you were holding it.	低在球杆后方，就像你握着它一样。
+Remember the view	记住视角
+Each game opens with the view you left the last one with.	每局开始时沿用你上一局结束时的视角。
 Broadcast camera in your games	你的对局中使用转播镜头
 While the balls roll, the camera cuts between angles like on TV.	球滚动时，镜头会像电视转播一样切换角度。
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

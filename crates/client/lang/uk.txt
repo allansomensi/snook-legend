@@ -891,6 +891,8 @@ a casual game	товариську партію
 {name} wins	{name} перемагає
 Volume	Гучність
 The cue, the balls, the cushions and the pockets.	Кий, кулі, борти й лузи.
+Hall ambience	Звуки зали
+The fire, the water, the wind: each hall has its own sound.	Вогонь, вода, вітер: кожна зала має свій звук.
 Notifications	Сповіщення
 Could not find the server “{host}”.	Не вдалося знайти сервер «{host}».
 Network error: {e}.	Помилка мережі: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	В опитуванні має бути �
 You can start another poll in a few minutes.	Нове опитування можна буде створити за кілька хвилин.
 First-person view	Вид від першої особи
 Low behind the cue, as if you were holding it.	Низько за києм, ніби ти його тримаєш.
+Remember the view	Запам'ятовувати вид
+Each game opens with the view you left the last one with.	Кожна гра відкривається з тим видом, з яким ти закінчив попередню.
 Broadcast camera in your games	Камера трансляції у твоїх партіях
 While the balls roll, the camera cuts between angles like on TV.	Поки кулі котяться, камера перемикає ракурси, як на ТБ.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

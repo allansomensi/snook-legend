@@ -891,6 +891,8 @@ a casual game	puansız bir oyun
 {name} wins	{name} kazandı
 Volume	Ses düzeyi
 The cue, the balls, the cushions and the pockets.	İsteka, toplar, bantlar ve cepler.
+Hall ambience	Salon ortamı
+The fire, the water, the wind: each hall has its own sound.	Ateş, su, rüzgâr: her salonun kendi sesi var.
 Notifications	Bildirimler
 Could not find the server “{host}”.	“{host}” sunucusu bulunamadı.
 Network error: {e}.	Ağ hatası: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Bir anket 2 ile 6 arasında farklı seçe
 You can start another poll in a few minutes.	Birkaç dakika sonra yeni bir anket başlatabilirsin.
 First-person view	Birinci şahıs görünümü
 Low behind the cue, as if you were holding it.	Istakanın arkasında, alçakta, sanki sen tutuyormuşsun gibi.
+Remember the view	Görünümü hatırla
+Each game opens with the view you left the last one with.	Her oyun, bir öncekini bıraktığın görünümle açılır.
 Broadcast camera in your games	Oyunlarında yayın kamerası
 While the balls roll, the camera cuts between angles like on TV.	Toplar yuvarlanırken kamera televizyondaki gibi açılar arasında geçiş yapar.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

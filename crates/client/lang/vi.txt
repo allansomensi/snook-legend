@@ -891,6 +891,8 @@ a casual game	một ván giao hữu
 {name} wins	{name} thắng
 Volume	Âm lượng
 The cue, the balls, the cushions and the pockets.	Tiếng cơ, bi, băng và lỗ.
+Hall ambience	Âm thanh của phòng
+The fire, the water, the wind: each hall has its own sound.	Lửa, nước, gió: mỗi phòng có âm thanh riêng.
 Notifications	Thông báo
 Could not find the server “{host}”.	Không tìm thấy máy chủ “{host}”.
 Network error: {e}.	Lỗi mạng: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Một bình chọn cần từ 2 đến 6 
 You can start another poll in a few minutes.	Vài phút nữa bạn có thể tạo bình chọn khác.
 First-person view	Góc nhìn thứ nhất
 Low behind the cue, as if you were holding it.	Thấp sau cơ, như thể bạn đang cầm nó.
+Remember the view	Nhớ góc nhìn
+Each game opens with the view you left the last one with.	Mỗi ván mở ra với góc nhìn bạn để lại ở ván trước.
 Broadcast camera in your games	Camera truyền hình trong ván của bạn
 While the balls roll, the camera cuts between angles like on TV.	Khi bi lăn, camera chuyển góc như trên TV.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

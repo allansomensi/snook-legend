@@ -891,6 +891,8 @@ a casual game	een vriendschappelijke partij
 {name} wins	{name} wint
 Volume	Volume
 The cue, the balls, the cushions and the pockets.	De keu, de ballen, de banden en de pockets.
+Hall ambience	Zaalsfeer
+The fire, the water, the wind: each hall has its own sound.	Het vuur, het water, de wind: elke zaal heeft een eigen geluid.
 Notifications	Meldingen
 Could not find the server “{host}”.	Kan de server ‘{host}’ niet vinden.
 Network error: {e}.	Netwerkfout: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Een peiling heeft 2 tot 6 verschillende o
 You can start another poll in a few minutes.	Over een paar minuten kun je nog een peiling starten.
 First-person view	Eerstepersoonsbeeld
 Low behind the cue, as if you were holding it.	Laag achter de keu, alsof je hem vasthoudt.
+Remember the view	Beeld onthouden
+Each game opens with the view you left the last one with.	Elk spel begint met het beeld waarmee je het vorige verliet.
 Broadcast camera in your games	Uitzendcamera in je eigen potjes
 While the balls roll, the camera cuts between angles like on TV.	Terwijl de ballen rollen, wisselt de camera van hoek zoals op tv.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

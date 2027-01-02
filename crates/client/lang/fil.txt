@@ -891,6 +891,8 @@ a casual game	isang casual na laro
 {name} wins	Panalo si {name}
 Volume	Volume
 The cue, the balls, the cushions and the pockets.	Ang cue, ang mga bola, ang mga cushion at ang mga pocket.
+Hall ambience	Tunog ng bulwagan
+The fire, the water, the wind: each hall has its own sound.	Ang apoy, ang tubig, ang hangin: may sariling tunog ang bawat bulwagan.
 Notifications	Mga notification
 Could not find the server “{host}”.	Hindi mahanap ang server na “{host}”.
 Network error: {e}.	Error sa network: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Kailangan ng poll ng 2 hanggang 6 na magk
 You can start another poll in a few minutes.	Makakagawa ka ng ibang poll pagkalipas ng ilang minuto.
 First-person view	First-person na view
 Low behind the cue, as if you were holding it.	Mababa sa likod ng tako, na parang hawak mo ito.
+Remember the view	Tandaan ang view
+Each game opens with the view you left the last one with.	Nagbubukas ang bawat laro sa view na iniwan mo sa huling laro.
 Broadcast camera in your games	Broadcast camera sa mga laro mo
 While the balls roll, the camera cuts between angles like on TV.	Habang gumugulong ang mga bola, lumilipat ang camera ng anggulo gaya sa TV.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

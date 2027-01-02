@@ -251,6 +251,13 @@ pub struct Simulation {
     /// For each ball, the cushion sections (bits by index) it lay against
     /// when the shot was struck and hasn't left since.
     frozen: Vec<u32>,
+    /// The open cloth: a ball whose centre is less than this far from the
+    /// middle (each way) is out of reach of every cushion and pocket (see
+    /// [`open_cloth`]).
+    open: DVec2,
+    /// Whether the balls' orientation is followed (see
+    /// [`Self::ignore_orientation`]).
+    oriented: bool,
 }
 
 /// How close to a cushion a ball at rest counts as touching it.
@@ -278,6 +285,8 @@ const LANDING_SPEED: f64 = 0.15;
 impl Simulation {
     pub fn new(table: Table, params: PhysicsParams, balls: Vec<Ball>) -> Self {
         Simulation {
+            open: open_cloth(&table),
+            oriented: true,
             table,
             params,
             balls,
@@ -287,6 +296,13 @@ impl Simulation {
             crossing: None,
             frozen: Vec::new(),
         }
+    }
+
+    /// Leaves the balls' orientation as it is from now on: for a shot nobody
+    /// will see (the computer trying one out). Nothing else depends on it:
+    /// the shot plays the same, and sooner.
+    pub fn ignore_orientation(&mut self) {
+        self.oriented = false;
     }
 
     /// Notes the first time `ball` gets past the line `x = line` towards
@@ -444,8 +460,9 @@ impl Simulation {
             .balls
             .iter()
             .filter(|b| b.is_moving())
-            .map(|b| b.velocity.length())
-            .fold(0.0, f64::max);
+            .map(|b| b.velocity.length_squared())
+            .fold(0.0, f64::max)
+            .sqrt();
         let max_travel = self.radius() / 8.0;
         let n = ((fastest * dt / max_travel).ceil() as usize).clamp(1, MAX_SUBSTEPS);
         let sub = dt / n as f64;
@@ -493,8 +510,8 @@ impl Simulation {
     }
 
     fn apply_cloth_friction(&mut self, i: usize, dt: f64) {
-        let p = self.params;
-        let r = self.radius();
+        let p = &self.params;
+        let r = self.table.spec.ball_radius;
         let b = &mut self.balls[i];
         if b.motion == Motion::Airborne {
             b.velocity.z -= p.gravity * dt;
@@ -534,6 +551,9 @@ impl Simulation {
     fn integrate(&mut self, i: usize, dt: f64) {
         let b = &mut self.balls[i];
         b.position += b.velocity * dt;
+        if !self.oriented {
+            return;
+        }
         let rot = b.angular_velocity * dt;
         if rot.length_squared() > 0.0 {
             // Portable `DQuat::from_scaled_axis` (same bits on every OS).
@@ -591,8 +611,10 @@ impl Simulation {
         let r = self.radius();
         let m = self.table.spec.ball_mass;
         let inertia = self.inertia();
-        let p = self.params;
         let min_dist = 2.0 * r;
+        if !self.any_within_reach(min_dist, dt) {
+            return false; // As in most sub-steps.
+        }
         let mut any = false;
         let n_balls = self.balls.len();
         for i in 0..n_balls {
@@ -602,39 +624,23 @@ impl Simulation {
             // The cue ball meets the balls it touched during the sub-step in
             // the order it touched them (not by their numbers): which one it
             // hit first decides fouls. On the stack: this runs every sub-step.
-            let mut order = [(0.0f64, 0usize); 32];
+            let mut order = [0usize; 32];
             let count = n_balls.saturating_sub(i + 1).min(order.len());
             for (k, slot) in order[..count].iter_mut().enumerate() {
-                slot.1 = i + 1 + k;
+                *slot = i + 1 + k;
             }
             if self.balls[i].id == BallId::CUE && self.balls[i].is_moving() {
-                let cue = self.balls[i];
-                for slot in &mut order[..count] {
-                    let b = self.balls[slot.1];
-                    let delta = b.position - cue.position;
-                    let touch = touch_time(delta, b.velocity - cue.velocity, min_dist, dt);
-                    slot.0 = if !b.in_play() {
-                        f64::MIN
-                    } else if delta.length_squared() < min_dist * min_dist {
-                        // Touching now: since the moment found, or since the
-                        // sub-step began.
-                        touch.unwrap_or(dt)
-                    } else {
-                        touch.unwrap_or(f64::MIN)
-                    };
-                }
-                // Earliest touch first (the longest way back); ties by number
-                // (a stable sort, without allocating at this length).
-                order[..count].sort_by(|a, b| b.0.total_cmp(&a.0));
+                self.order_by_touch(i, &mut order[..count], min_dist, dt);
             }
-            for &(_, j) in &order[..count] {
-                if !self.balls[j].in_play() {
+            for &j in &order[..count] {
+                let (bi, bj) = (&self.balls[i], &self.balls[j]);
+                if !bj.in_play() || !bi.is_moving() && !bj.is_moving() {
                     continue;
                 }
-                let (bi, bj) = (self.balls[i], self.balls[j]);
-                if !bi.is_moving() && !bj.is_moving() {
+                if out_of_reach(bi, bj, min_dist, dt) {
                     continue;
                 }
+                let (bi, bj) = (*bi, *bj);
                 let mut delta = bj.position - bi.position;
                 let mut dist_sq = delta.length_squared();
                 // Apart now, but they may have touched during the last
@@ -686,6 +692,7 @@ impl Simulation {
                     continue;
                 }
                 any = true;
+                let p = &self.params;
                 let restitution = (p.ball_restitution - p.ball_restitution_slope * vn)
                     .max(p.ball_restitution_min);
                 let jn = (1.0 + restitution) * vn / (2.0 / m);
@@ -736,18 +743,79 @@ impl Simulation {
         any
     }
 
+    /// Whether a moving ball may have touched another during the sub-step
+    /// `dt`.
+    fn any_within_reach(&self, min_dist: f64, dt: f64) -> bool {
+        self.balls.iter().enumerate().filter(|(_, a)| a.is_moving()).any(|(i, a)| {
+            self.balls
+                .iter()
+                .enumerate()
+                .any(|(j, b)| i != j && !out_of_reach(a, b, min_dist, dt) && b.in_play())
+        })
+    }
+
+    /// Puts the balls `order` (all numbered after the cue ball `i`) in the
+    /// order the cue ball touched them during the sub-step `dt`.
+    fn order_by_touch(&self, i: usize, order: &mut [usize], min_dist: f64, dt: f64) {
+        let cue = &self.balls[i];
+        let near = |j: usize| {
+            let b = &self.balls[j];
+            b.in_play() && !out_of_reach(cue, b, min_dist, dt)
+        };
+        if !order.iter().any(|&j| near(j)) {
+            return; // None touched: as they are.
+        }
+        let mut times = [(0.0f64, 0usize); 32];
+        let times = &mut times[..order.len()];
+        for (slot, &j) in times.iter_mut().zip(order.iter()) {
+            let b = &self.balls[j];
+            let delta = b.position - cue.position;
+            let touch = touch_time(delta, b.velocity - cue.velocity, min_dist, dt);
+            let back = if !b.in_play() {
+                f64::MIN
+            } else if delta.length_squared() < min_dist * min_dist {
+                // Touching now: since the moment found, or since the
+                // sub-step began.
+                touch.unwrap_or(dt)
+            } else {
+                touch.unwrap_or(f64::MIN)
+            };
+            *slot = (back, j);
+        }
+        // Earliest touch first (the longest way back); ties by number
+        // (a stable sort, without allocating at this length).
+        times.sort_by(|a, b| b.0.total_cmp(&a.0));
+        for (slot, &(_, j)) in order.iter_mut().zip(times.iter()) {
+            *slot = j;
+        }
+    }
+
+    /// Whether ball `i` is on the open cloth, where no cushion or pocket
+    /// reaches it (false for a position that isn't a number).
+    fn on_open_cloth(&self, i: usize) -> bool {
+        let p = &self.balls[i].position;
+        p.x.abs() < self.open.x && p.y.abs() < self.open.y
+    }
+
     fn resolve_cushions(&mut self, i: usize) {
         let r = self.radius();
-        let m = self.table.spec.ball_mass;
-        let inertia = self.inertia();
-        let p = self.params;
         let h = self.table.spec.cushion_height;
-        let time = self.time;
-        let ball = self.balls[i];
-        let dh = h - ball.position.z;
+        let dh = h - self.balls[i].position.z;
         if dh.abs() >= r {
             return; // Flying over (or below) the cushion nose.
         }
+        if self.on_open_cloth(i) {
+            // Off every cushion: a touch from now on counts.
+            if let Some(f) = self.frozen.get_mut(i) {
+                *f = 0;
+            }
+            return;
+        }
+        let m = self.table.spec.ball_mass;
+        let inertia = self.inertia();
+        let p = self.params;
+        let time = self.time;
+        let ball = self.balls[i];
         let contact_radius = (r * r - dh * dh).sqrt();
         let mut b = ball;
         let mut hit_speed: Option<f64> = None;
@@ -814,6 +882,9 @@ impl Simulation {
     }
 
     fn resolve_pockets_and_bounds(&mut self, i: usize) {
+        if self.on_open_cloth(i) {
+            return;
+        }
         let r = self.radius();
         let spec = self.table.spec;
         let time = self.time;
@@ -882,6 +953,13 @@ impl Simulation {
     fn classify_motion(&mut self, i: usize) {
         let r = self.radius();
         let b = &mut self.balls[i];
+        if b.motion == Motion::Stationary
+            && b.position.z == r
+            && b.velocity == DVec3::ZERO
+            && b.angular_velocity == DVec3::ZERO
+        {
+            return; // At rest, as most balls are: nothing to tell.
+        }
         if b.position.z > r + AIRBORNE_EPS || b.velocity.z > 0.0 {
             b.motion = Motion::Airborne;
             return;
@@ -905,6 +983,45 @@ impl Simulation {
             Motion::Stationary
         };
     }
+}
+
+/// Whether two balls are too far apart to have touched in the last `dt`
+/// seconds, told without a square root: having touched, they would be at most
+/// `min_dist` plus the way they moved against each other apart, and the
+/// square of a sum is at most twice the sum of the squares.
+fn out_of_reach(a: &Ball, b: &Ball, min_dist: f64, dt: f64) -> bool {
+    let apart = (b.position - a.position).length_squared();
+    let moved = (b.velocity - a.velocity).length_squared() * (dt * dt);
+    apart > 2.0 * (min_dist * min_dist + moved)
+}
+
+/// Half the size of the open cloth of `table` (see [`Simulation::open`]):
+/// a rectangle that no cushion comes within a ball's radius of and no
+/// pocket's hole reaches into. Zero (none) on a table whose cushions aren't
+/// where [`Table::new`] puts them.
+fn open_cloth(table: &Table) -> DVec2 {
+    let spec = &table.spec;
+    let noses = DVec2::new(spec.length, spec.width) / 2.0;
+    let open = noses - DVec2::splat(spec.ball_radius + 1e-3);
+    if !(open.x > 0.0 && open.y > 0.0) {
+        return DVec2::ZERO;
+    }
+    // A section lies all on one side of the rectangle, a radius or more off
+    // it (with the slack a cushion counts as touched with).
+    let reach = open + DVec2::splat(spec.ball_radius + 2.0 * FROZEN_EPS);
+    let outside = |a: DVec2, b: DVec2| {
+        [(a.x, b.x, reach.x), (a.y, b.y, reach.y)]
+            .into_iter()
+            .any(|(a, b, reach)| a.min(b) > reach || a.max(b) < -reach)
+    };
+    let holes_clear = table.pockets.iter().all(|p| {
+        let nearest = p.hole_center.clamp(-open, open);
+        // (The liner only takes what is past the mouth, as deep as the hole.)
+        let deepest = open.dot(p.outward.abs()) - p.mouth_center.dot(p.outward);
+        let liner = (p.hole_center - p.mouth_center).dot(p.outward);
+        nearest.distance(p.hole_center) > p.hole_radius + 1e-6 && (!p.liner || deepest < liner)
+    });
+    if holes_clear && table.cushions.iter().all(|c| outside(c.a, c.b)) { open } else { DVec2::ZERO }
 }
 
 /// Two balls `delta` apart now (`rel` = their relative velocity) were within
@@ -991,6 +1108,69 @@ mod tests {
         let v1 = sim.balls[0].velocity.x;
         assert!((v1 / v0 - 5.0 / 7.0).abs() < 0.01, "ratio {}", v1 / v0);
         assert_eq!(sim.balls[0].motion, Motion::Rolling);
+    }
+
+    #[test]
+    fn the_open_cloth_is_out_of_reach_of_cushions_and_pockets() {
+        let table = Table::default();
+        let open = open_cloth(&table);
+        // Nearly all of the bed.
+        assert!(open.x > table.spec.length / 2.0 - 0.03 && open.y > table.spec.width / 2.0 - 0.03);
+        // Its edge, where it comes nearest to them.
+        let n = 400;
+        for k in 0..=n {
+            let t = 2.0 * k as f64 / n as f64 - 1.0;
+            for p in [
+                DVec2::new(open.x, open.y * t),
+                DVec2::new(-open.x, open.y * t),
+                DVec2::new(open.x * t, open.y),
+                DVec2::new(open.x * t, -open.y),
+            ] {
+                let r = table.spec.ball_radius;
+                assert!(
+                    table.cushions.iter().all(|c| c.closest_point(p).distance(p) > r + FROZEN_EPS)
+                );
+                assert!(!table.pockets.iter().any(|k| k.captures(p)), "{p}");
+                assert!(!table.is_off_table(p));
+            }
+        }
+        // A cushion across the middle: no shortcut.
+        let mut odd = table.clone();
+        odd.cushions[0] = crate::table::CushionSegment { a: DVec2::ZERO, b: DVec2::new(0.1, 0.1) };
+        assert_eq!(open_cloth(&odd), DVec2::ZERO);
+    }
+
+    #[test]
+    fn the_shortcuts_change_nothing() {
+        // Hard strokes into a few balls, some jumping: with and without the
+        // open cloth's shortcut, and without following the orientation.
+        let lie = [
+            (0, DVec2::new(-0.6, 0.05)),
+            (1, DVec2::new(0.3, 0.02)),
+            (2, DVec2::new(0.36, 0.05)),
+            (9, DVec2::new(0.36, -0.01)),
+            (8, DVec2::new(0.9, 0.5)),
+        ];
+        for k in 0..24 {
+            let shot = Shot::new(k as f64 * 0.26, 1.0 + (k % 5) as f64)
+                .with_tip(DVec2::new((k % 3) as f64 * 0.4 - 0.4, 0.3))
+                .with_elevation(if k % 4 == 0 { 0.8 } else { 0.0 });
+            let mut plain = sim_with(&lie);
+            plain.open = DVec2::ZERO;
+            let mut quick = sim_with(&lie);
+            let mut unseen = sim_with(&lie);
+            unseen.ignore_orientation();
+            for sim in [&mut plain, &mut quick, &mut unseen] {
+                sim.strike(BallId::CUE, &shot).unwrap();
+                sim.run_to_rest();
+            }
+            assert_eq!(plain.balls, quick.balls);
+            assert_eq!(plain.events(), quick.events());
+            assert_eq!(plain.events(), unseen.events());
+            for (a, b) in plain.balls.iter().zip(&unseen.balls) {
+                assert_eq!((a.position, a.status), (b.position, b.status));
+            }
+        }
     }
 
     #[test]

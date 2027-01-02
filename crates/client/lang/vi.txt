@@ -933,6 +933,8 @@ Drag the cue · click a spot	Kéo cơ · bấm vào một điểm
 Time's up: {name}'s shot was played at full power.	Hết giờ: cú đánh của {name} được thực hiện với lực tối đa.
 Dark room	Phòng tối
 A spotlight on the table, the room in shadow.	Đèn chiếu trên bàn, căn phòng chìm trong bóng tối.
+Animated scenery	Khung cảnh động
+Water, fire, rain, lights and leaves move. Off, they stand still.	Nước, lửa, mưa, ánh đèn và lá cây chuyển động. Khi tắt, mọi thứ đứng yên.
 Hide	Ẩn
 Interface size	Cỡ giao diện
 Text, buttons and panels.	Chữ, nút và bảng.

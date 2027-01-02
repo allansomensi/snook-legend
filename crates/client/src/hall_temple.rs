@@ -17,11 +17,14 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, Lighting, Wall, add_glow, band, cell, lamp_xs, light, rgb, table_lights, walls,
 };
+use crate::living::{self, Kind, Motes, View, Water};
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing};
 use crate::scene::LAMP_Y;
@@ -624,6 +627,9 @@ struct Parts {
     view: MeshBuilder,
     /// See-through: falling water, mist.
     veil: MeshBuilder,
+    /// The waterfall where the scenery lives.
+    falls: Vec<living::LivePart>,
+    alive: bool,
     /// What gold the robbers left.
     gold: MeshBuilder,
     halos: Vec<(Vec3, f32, Color)>,
@@ -775,6 +781,7 @@ fn pot(p: &mut Parts, at: Vec3, h: f32, color: Color) {
 fn flames(p: &mut Parts, at: Vec3, r: f32) {
     let colors = [rgb(255, 150, 40), rgb(255, 210, 100), rgb(255, 110, 30)];
     let n = if p.medium { 6 } else { 4 };
+    let from = p.fire.indices.len();
     for k in 0..n {
         let a = k as f32 / n as f32 * TAU + 0.3;
         let (c, h) =
@@ -785,6 +792,7 @@ fn flames(p: &mut Parts, at: Vec3, r: f32) {
             p.fire.quad([c - side, c + side, tip, tip], [Vec2::ZERO; 4], colors[k as usize % 3]);
         }
     }
+    p.fire.burns_round(from, at, r * 0.8, r * 2.4);
     p.fire.disc(at + Vec3::Y * 0.004, r * 0.9, 8, rgb(230, 80, 24));
     p.halos.push((at + Vec3::Y * r, r * 3.0, Color::new(1.0, 0.55, 0.2, 0.45)));
 }
@@ -883,6 +891,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     let walls = walls();
     let cell = cell(quality);
     let mut p = Parts {
+        alive: kit.alive,
         segs: if detailed {
             18
         } else if medium {
@@ -1253,11 +1262,29 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, p.carved, carved_tex);
     lit.add(kit, p.glyphs, glyphs_tex);
     lit.add(kit, p.plain, None);
-    lit.add(kit, p.leaves, None);
-    lit.shiny(kit, p.water, None, GLASS);
+    lit.add(kit, lively::stir(p.leaves, 0.025), None);
+    if kit.alive {
+        let basin = Water {
+            swell: 0.008,
+            ripple: 0.24,
+            scale: 0.3,
+            horizon: vec3(0.5, 0.62, 0.5),
+            zenith: vec3(0.42, 0.56, 0.46),
+            glitter: vec3(1.0, 0.96, 0.75),
+            light: vec3(3.0, 7.0, 2.0),
+            caustics: 0.9,
+            ..Water::POOL
+        };
+        kit.live(Kind::Water, p.water, None, basin.params(), Surface::UNLIT);
+        for fall in p.falls {
+            kit.float(fall);
+        }
+    } else {
+        lit.shiny(kit, p.water, None, GLASS);
+    }
     lit.shiny(kit, p.gold, None, BRASS);
     add_glow(kit, p.fire, None);
-    add_glow(kit, p.view, jungle_tex);
+    add_view(kit, p.view, jungle_tex, View { waver: 0.06, ..View::STILL });
     kit.add(p.veil, None, Surface::UNLIT, Layer::Blended);
 
     // Shafts of sun through the holes in the roof, and their pools of
@@ -1807,6 +1834,7 @@ fn waterfall(p: &mut Parts, f: Frame) {
     }
     let level = rim - 0.09;
     let (nx, nz) = if p.detailed { (5, 3) } else { (2, 1) };
+    // (Living water has its own, finer sheet.)
     p.water.grid(
         f.p(-hw + 0.2, level, deep - 0.2),
         f.dir(2.0 * hw - 0.4, 0.0, 0.0),
@@ -1875,9 +1903,44 @@ fn waterfall(p: &mut Parts, f: Frame) {
             mb.indices.extend_from_slice(&[i + 1, i + 2, i + 5, i + 1, i + 5, i + 4]);
         }
     };
-    fall(&mut p.veil, -0.24, 0.22, 0.44, 0.5);
-    fall(&mut p.veil, -0.15, 0.02, 0.455, 0.75);
-    if p.medium {
+    if p.alive {
+        let bright = vec3(0.9, 1.0, 0.97);
+        for (x, z, w0, w1, broken) in [
+            (0.0f32, 0.43f32, 0.5f32, 0.7f32, 0.45f32),
+            (-0.07, 0.46, 0.3, 0.42, 0.25),
+            (0.12, 0.485, 0.2, 0.3, 0.6),
+            (-0.3, 0.42, 0.1, 0.16, 0.8),
+        ] {
+            let top = HEIGHT + 0.26;
+            let path: Vec<(Vec3, f32)> = (0..=10)
+                .map(|k| {
+                    let t = k as f32 / 10.0;
+                    (f.p(x, top + (level - top) * t, z + 0.08 * t * t), w0 + (w1 - w0) * t)
+                })
+                .collect();
+            p.falls.push(living::stream(&path, f.dir(1.0, 0.0, 0.0), broken, bright));
+        }
+        let lands: Vec<Vec3> = (0..14)
+            .map(|k| f.p(-0.32 + 0.05 * k as f32, level, 0.5 + 0.02 * (k % 3) as f32))
+            .collect();
+        p.falls.push(living::spray(&lands, if p.detailed { 26 } else { 14 }, 1.5));
+        // Mist over the basin.
+        let mist = Motes {
+            motion: 1.0,
+            velocity: f.dir(0.0, 0.0, 0.07) + Vec3::Y * 0.1,
+            life: 5.0,
+            swirl: 0.3,
+            rate: 0.4,
+            growth: 1.6,
+            ..Motes::DRIFT
+        };
+        let pale = [Color::new(0.8, 1.0, 0.94, 0.045)];
+        p.falls.push(living::motes_from(mist, &lands, 3, (0.16, 0.3), &pale));
+    } else {
+        fall(&mut p.veil, -0.24, 0.22, 0.44, 0.5);
+        fall(&mut p.veil, -0.15, 0.02, 0.455, 0.75);
+    }
+    if p.medium && !p.alive {
         fall(&mut p.veil, 0.02, 0.17, 0.46, 0.7);
         fall(&mut p.veil, -0.07, 0.06, 0.47, 0.6);
         fall(&mut p.veil, -0.34, -0.22, 0.43, 0.5);

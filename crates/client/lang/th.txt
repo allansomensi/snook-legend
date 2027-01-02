@@ -933,6 +933,8 @@ Drag the cue · click a spot	ลาก​ไม้คิว · คลิก​�
 Time's up: {name}'s shot was played at full power.	หมดเวลา: ช็อต​ของ {name} ถูก​แทง​ด้วย​แรง​สูงสุด
 Dark room	ห้องมืด
 A spotlight on the table, the room in shadow.	สปอตไลต์​ส่อง​ที่​โต๊ะ ส่วน​ห้อง​อยู่​ใน​เงามืด
+Animated scenery	ฉากเคลื่อนไหว
+Water, fire, rain, lights and leaves move. Off, they stand still.	น้ำ ไฟ ฝน แสงไฟ และใบไม้เคลื่อนไหว เมื่อปิดจะหยุดนิ่ง
 Hide	ซ่อน
 Interface size	ขนาดอินเทอร์เฟซ
 Text, buttons and panels.	ข้อความ ปุ่ม และ​แผง​ต่างๆ

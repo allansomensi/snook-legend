@@ -6,12 +6,15 @@
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
+use crate::halls::add_view;
 use crate::halls::{
     Lighting, SATIN, VARNISH, Wall, add_glow, cell, cushion, lamp_xs, light, rgb, table_lights,
     walls,
 };
+use crate::living::View;
 use crate::more_halls::{both, wall_with_holes};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -1050,7 +1053,11 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
         add_glow(kit, ground, None);
     }
-    add_glow(kit, view, garden_tex);
+    let (w, h) = (VIEW_W, VIEW_H);
+    let pond = [9.3 / w, (VIEW_TOP - 0.78) / h, 4.4 / w, 0.44 / h];
+    let view_wide = w / h;
+    let moving = View { twinkle: 0.4, wide: view_wide, pond, ..View::STILL };
+    add_view(kit, view, garden_tex, moving);
 
     // The veranda: a deck of boards, the eaves on their rafters.
     let mut stone = MeshBuilder::default();
@@ -1638,7 +1645,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, sand, plaster_tex);
     lit.add(kit, art, pictures_tex);
     lit.add(kit, stone, None);
-    lit.add(kit, green, None);
+    lit.add(kit, lively::stir(green, 0.02), None);
     lit.add(kit, cloth, None);
     lit.add(kit, dark, None);
     lit.shiny(kit, lacquer, None, VARNISH);

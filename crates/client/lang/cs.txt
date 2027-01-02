@@ -933,6 +933,8 @@ Drag the cue · click a spot	Táhni tágo · klikni na místo
 Time's up: {name}'s shot was played at full power.	Čas vypršel: šťouch hráče {name} se zahrál plnou silou.
 Dark room	Tmavá místnost
 A spotlight on the table, the room in shadow.	Reflektor na stole, místnost ve stínu.
+Animated scenery	Animované prostředí
+Water, fire, rain, lights and leaves move. Off, they stand still.	Voda, oheň, déšť, světla a listí se hýbou. Po vypnutí stojí.
 Hide	Skrýt
 Interface size	Velikost rozhraní
 Text, buttons and panels.	Texty, tlačítka a panely.

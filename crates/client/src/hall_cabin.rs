@@ -6,12 +6,15 @@
 use macroquad::prelude::*;
 
 use crate::config::Quality;
-use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
+use crate::gfx::{Kit, Layer, MeshBuilder, Surface, Turn};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     Lighting, Wall, add_glow, bottles, cell, cushion, floor_and_ceiling, lamp_xs, light, rgb, rug,
     table_lights, walls,
 };
+use crate::living::Fire;
+use crate::living::View;
 use crate::more_halls::{both, wall_box, wall_with_holes};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -144,12 +147,14 @@ fn floor_pool(mb: &mut MeshBuilder, c: Vec3, hx: f32, hz: f32, color: Color) {
 fn candle(wax: &mut MeshBuilder, flames: &mut MeshBuilder, at: Vec3, h: f32, segs: u32) -> Vec3 {
     wax.lathe(at, &[(0.0, 0.014), (h, 0.013), (h + 0.004, 0.006)], segs, rgb(236, 224, 196));
     let top = at + Vec3::Y * (h + 0.004);
+    let from = flames.indices.len();
     flames.lathe(
         top,
         &[(0.0, 0.0), (0.012, 0.009), (0.03, 0.007), (0.055, 0.0)],
         segs.max(6),
         rgb(255, 206, 110),
     );
+    flames.burns(from, Fire::candle(top));
     top + Vec3::Y * 0.03
 }
 
@@ -591,6 +596,11 @@ fn paper_atlas() -> Pixels {
 }
 
 // --- Things of the cabin ---------------------------------------------------------
+
+/// A lantern hung at `hook` swinging as the ship rolls.
+fn roll(hook: Vec3, k: usize) -> Turn {
+    Turn::swing(hook, Vec3::X, 1.05 + (k % 3) as f32 * 0.04, 0.07)
+}
 
 /// A brass lantern hanging from `top`: a vented cap, horn panes between
 /// four rods, a base. Returns where its flame burns.
@@ -1089,12 +1099,19 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         } else {
             chain(&mut brass, vec3(top.x, HEIGHT - 0.2, top.z), *top, false, BRASS_C);
         }
+        let from = (brass.indices.len(), glow.indices.len());
         let at = lantern(&mut brass, &mut glow, *top, segs);
+        brass.turns(from.0, roll(*top, k));
+        glow.turns(from.1, roll(*top, k));
         halos.push((at, 0.3, Color::new(1.0, 0.7, 0.34, 0.5)));
     }
     for top in cluster {
-        chain(&mut brass, vec3(top.x, HEIGHT - 0.2, top.z), top, false, BRASS_C);
+        let hook = vec3(top.x, HEIGHT - 0.2, top.z);
+        let from = (brass.indices.len(), glow.indices.len());
+        chain(&mut brass, hook, top, false, BRASS_C);
         let at = lantern(&mut brass, &mut glow, top, segs);
+        brass.turns(from.0, roll(hook, 7));
+        glow.turns(from.1, roll(hook, 7));
         halos.push((at, 0.3, Color::new(1.0, 0.7, 0.34, 0.45)));
     }
 
@@ -2052,7 +2069,16 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     for v in &mut sea.vertices {
         v.color = [236, 240, 255, 255];
     }
-    add_glow(kit, sea, sea_tex);
+    let view = View {
+        horizon: 0.52,
+        sea: 1.0,
+        drift: 0.012,
+        clouds: (0.0, 0.42),
+        twinkle: 0.35,
+        wide: 2.0,
+        ..View::STILL
+    };
+    add_view(kit, sea, sea_tex, view);
     add_glow(kit, glow, None);
     kit.add(sheen, None, Surface::baked(1.0, 200.0, 0.5), Layer::Blended);
     if medium {

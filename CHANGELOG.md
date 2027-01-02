@@ -1,5 +1,29 @@
 # Changelog
 
+## Not released yet
+
+### Halls that live (High and Ultra)
+- **The scenery moves**: the sea, the lake and the pond with their waves and
+  the light on them, fountains and a waterfall, fire, torches, candles and
+  lava, clouds, stars, northern lights, rain, snow, falling leaves and dust
+  in the light, fish, jellyfish and kelp round the aquarium, neon and
+  screens, the lighthouse's turning beam, the planets of the orrery, a ship's
+  swinging lanterns, the casino's wheels.
+- **Animated scenery**, a switch in the settings (Graphics), on by default:
+  off, the halls look the same and stand still.
+- A graphics card that can't draw it keeps the halls as they were. Low and
+  Medium don't change.
+
+### Ultra
+- **Light that goes round the room**: what stands close together shades
+  itself, and walls and floors take on the colour of what is near them.
+- **Real reflections**: varnish, brass, glass and polished floors mirror the
+  hall they are in.
+- **Surfaces in relief** (stone, brick, planks), soft shafts of light from
+  the windows, and dark halls a little easier to see.
+- **Tables and cues**: the cloth's nap and weave, lacquer that reflects the
+  lamps, castings of real metal, the cord of a cue's wrap.
+
 ## 0.15.0 (protocol 27)
 
 A game that doesn't need somebody online: a first game the moment it is

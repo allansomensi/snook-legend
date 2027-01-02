@@ -76,7 +76,9 @@ fn busy_fps(quality: Quality, low_60: bool) -> Option<u32> {
 /// The most frames a second at `quality` and `pace`, with the camera
 /// moving the picture `camera_px` pixels a second (`None`: as many as the
 /// screen shows). Ultra is for the strongest phones and keeps more.
-pub fn fps(quality: Quality, low_60: bool, pace: Pace, camera_px: f32) -> Option<u32> {
+/// `alive`: the scenery moves by itself (water, fire, snow): slow things,
+/// that read as motion at half the rate of a game's.
+pub fn fps(quality: Quality, low_60: bool, pace: Pace, camera_px: f32, alive: bool) -> Option<u32> {
     let busy = busy_fps(quality, low_60);
     let base = match (pace, quality) {
         (Pace::Busy, _) => return busy,
@@ -84,6 +86,7 @@ pub fn fps(quality: Quality, low_60: bool, pace: Pace, camera_px: f32) -> Option
         (Pace::Calm, Quality::Low) => 20,
         (Pace::Calm, _) => 30,
         (Pace::Still, Quality::Ultra) => 30,
+        (Pace::Still, _) if alive => 24,
         (Pace::Still, _) => 15,
     };
     // A camera turning (the menu's slow orbit) is drawn in steps small
@@ -283,7 +286,7 @@ impl Pacer {
 
     /// The end of a frame, before it goes to the screen: waits as long as
     /// the pace leaves to spare. `busy`: something is moving (see
-    /// [`Pace::Busy`]); `cam`: the scene's camera this frame; `measuring`:
+    /// [`Pace::Busy`]); `alive`: the scenery moves (see [`fps`]); `cam`: the scene's camera this frame; `measuring`:
     /// the first start measures the graphics, at full speed; `low_60`: Low
     /// aims for sixty (see `Config::low_at_60`).
     pub fn end_frame(
@@ -291,6 +294,7 @@ impl Pacer {
         quality: Quality,
         low_60: bool,
         busy: bool,
+        alive: bool,
         cam: &SceneCamera,
         measuring: bool,
     ) {
@@ -304,7 +308,7 @@ impl Pacer {
         let camera = camera.map_or(0.0, |c| camera_px(&c, cam, dt, screen_height()));
         let pace = pace(self.last_input.elapsed().as_secs_f32(), busy);
         let low_60 = low_60 && !self.governor.gave_up();
-        let target = if measuring { None } else { fps(quality, low_60, pace, camera) };
+        let target = if measuring { None } else { fps(quality, low_60, pace, camera, alive) };
         // (The whole of a frame at full pace, from one end to the next: the
         // graphics card's share shows as the wait for the screen.)
         if target == Some(60) && pace == Pace::Busy && self.was_60 {
@@ -380,12 +384,12 @@ mod tests {
 
     #[test]
     fn each_quality_has_its_rates() {
-        let still = |q| fps(q, false, Pace::Still, 0.0);
-        let calm = |q| fps(q, false, Pace::Calm, 0.0);
-        let busy = |q| fps(q, false, Pace::Busy, 0.0);
+        let still = |q| fps(q, false, Pace::Still, 0.0, false);
+        let calm = |q| fps(q, false, Pace::Calm, 0.0, false);
+        let busy = |q| fps(q, false, Pace::Busy, 0.0, false);
         assert_eq!(busy(Quality::Low), Some(30));
-        assert_eq!(fps(Quality::Low, true, Pace::Busy, 0.0), Some(60));
-        assert_eq!(fps(Quality::Low, true, Pace::Calm, 0.0), Some(20));
+        assert_eq!(fps(Quality::Low, true, Pace::Busy, 0.0, false), Some(60));
+        assert_eq!(fps(Quality::Low, true, Pace::Calm, 0.0, false), Some(20));
         assert_eq!(busy(Quality::Medium), Some(60));
         assert_eq!(busy(Quality::High), Some(60));
         assert_eq!(busy(Quality::Ultra), None);
@@ -398,16 +402,23 @@ mod tests {
     }
 
     #[test]
+    fn living_scenery_keeps_moving_when_all_else_rests() {
+        assert_eq!(fps(Quality::High, false, Pace::Still, 0.0, true), Some(24));
+        assert_eq!(fps(Quality::High, false, Pace::Calm, 0.0, true), Some(30));
+        assert_eq!(fps(Quality::Ultra, false, Pace::Still, 0.0, true), Some(30));
+    }
+
+    #[test]
     fn a_turning_camera_gets_frames_but_never_more_than_busy() {
         // The menu's slow orbit (about 100 px a second on a phone): 30 a
         // second, 20 on Low.
-        assert_eq!(fps(Quality::Medium, false, Pace::Still, 100.0), Some(30));
-        assert_eq!(fps(Quality::Low, false, Pace::Still, 100.0), Some(20));
+        assert_eq!(fps(Quality::Medium, false, Pace::Still, 100.0, false), Some(30));
+        assert_eq!(fps(Quality::Low, false, Pace::Still, 100.0, false), Some(20));
         // A fast turn: all the quality allows.
-        assert_eq!(fps(Quality::Medium, false, Pace::Still, 1000.0), Some(60));
-        assert_eq!(fps(Quality::Low, false, Pace::Still, 1000.0), Some(30));
+        assert_eq!(fps(Quality::Medium, false, Pace::Still, 1000.0, false), Some(60));
+        assert_eq!(fps(Quality::Low, false, Pace::Still, 1000.0, false), Some(30));
         // A camera barely drifting changes nothing.
-        assert_eq!(fps(Quality::High, false, Pace::Still, 10.0), Some(15));
+        assert_eq!(fps(Quality::High, false, Pace::Still, 10.0, false), Some(15));
     }
 
     /// A phone that takes `ms(scale)` to draw a frame, for `secs` of motion.

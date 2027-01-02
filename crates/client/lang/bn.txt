@@ -933,6 +933,8 @@ Drag the cue · click a spot	কিউ টানুন · একটি জায
 Time's up: {name}'s shot was played at full power.	সময় শেষ: {name}-এর শট পূর্ণ জোরে খেলা হয়েছে।
 Dark room	অন্ধকার ঘর
 A spotlight on the table, the room in shadow.	টেবিলে স্পটলাইট, ঘরের বাকিটা ছায়ায়।
+Animated scenery	চলমান দৃশ্য
+Water, fire, rain, lights and leaves move. Off, they stand still.	পানি, আগুন, বৃষ্টি, আলো ও পাতা নড়ে। বন্ধ থাকলে স্থির থাকে।
 Hide	লুকান
 Interface size	ইন্টারফেসের আকার
 Text, buttons and panels.	লেখা, বোতাম ও প্যানেল।

@@ -20,6 +20,7 @@ use crate::halls::{
     BRASS, Lighting, SATIN, Wall, add_glow, band, cell, floor_and_ceiling, lamp_xs, light, pool,
     rgb, shaft, table_lights, walls,
 };
+use crate::living::Fire;
 use crate::more_halls::{both, fire, wall_box};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -103,12 +104,15 @@ fn ball(mb: &mut MeshBuilder, c: Vec3, r: f32, squash: f32, segs: u32, color: Co
 
 /// A small flame: two crossed tongues.
 fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32) {
+    let from = mb.indices.len();
     for (k, across) in [Vec3::X, Vec3::Z].into_iter().enumerate() {
         let w = across * h * 0.28;
         let tip = at + Vec3::Y * h;
         let c = [rgb(255, 170, 50), rgb(255, 214, 110)][k];
         mb.quad([at - w, at + w, tip + w * 0.1, tip - w * 0.1], [Vec2::ZERO; 4], c);
     }
+    let fire = if h > 0.12 { Fire::torch(at, h * 1.3, h * 0.45) } else { Fire::candle(at) };
+    mb.burns(from, fire);
 }
 
 // --- Props ---------------------------------------------------------------------

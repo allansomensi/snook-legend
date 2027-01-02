@@ -933,6 +933,8 @@ Drag the cue · click a spot	Тягніть кий · клацніть точк�
 Time's up: {name}'s shot was played at full power.	Час вийшов: {name} б’є на повну силу.
 Dark room	Темна зала
 A spotlight on the table, the room in shadow.	Світло лише на столі, решта зали в тіні.
+Animated scenery	Живе оточення
+Water, fire, rain, lights and leaves move. Off, they stand still.	Вода, вогонь, дощ, світло й листя рухаються. Якщо вимкнути, вони завмирають.
 Hide	Сховати
 Interface size	Розмір інтерфейсу
 Text, buttons and panels.	Текст, кнопки й панелі.

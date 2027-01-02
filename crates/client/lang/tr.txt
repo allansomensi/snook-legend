@@ -933,6 +933,8 @@ Drag the cue · click a spot	İstekayı sürükle · bir noktaya tıkla
 Time's up: {name}'s shot was played at full power.	Süre doldu: {name} için vuruş tam güçle yapıldı.
 Dark room	Karanlık oda
 A spotlight on the table, the room in shadow.	Masada bir spot ışığı, salonun geri kalanı gölgede.
+Animated scenery	Hareketli ortam
+Water, fire, rain, lights and leaves move. Off, they stand still.	Su, ateş, yağmur, ışıklar ve yapraklar hareket eder. Kapalıyken sabit durur.
 Hide	Gizle
 Interface size	Arayüz boyutu
 Text, buttons and panels.	Yazılar, düğmeler ve paneller.

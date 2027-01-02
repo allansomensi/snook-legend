@@ -166,6 +166,9 @@ pub struct Config {
     pub vignette: bool,
     /// Dark stage around the table (off: the whole bar room).
     pub focused_scene: bool,
+    /// The scenery of the halls moves (water, fire, snow…) on High and
+    /// Ultra; off, they look the same but stand still.
+    pub animated_scenery: bool,
     pub show_fps: bool,
     /// Show the round trip to the server (lounge and online matches).
     pub show_ping: bool,
@@ -361,6 +364,7 @@ impl Default for Config {
             // The pool hall around the table at first; the dark room is a
             // choice in Settings → Graphics.
             focused_scene: false,
+            animated_scenery: true,
             show_fps: false,
             show_ping: false,
             shadows: true,
@@ -662,6 +666,7 @@ impl Config {
                 "language" => c.language = crate::i18n::Lang::parse(v).unwrap_or(c.language),
                 "vignette" => c.vignette = v == "true",
                 "focused_scene" => c.focused_scene = v == "true",
+                "animated_scenery" => c.animated_scenery = v != "false",
                 "show_fps" => c.show_fps = v == "true",
                 "show_ping" => c.show_ping = v == "true",
                 "shadows" => c.shadows = v != "false",
@@ -764,7 +769,7 @@ impl Config {
 
     pub fn to_text(&self) -> String {
         let mut text = format!(
-            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nfirst_game = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nphone_tuned = {}\nlow_at_60 = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
+            "# Snook Legend settings\nplayer_name = {}\nsecond_player_name = {}\nguide = {}\nhead_string = {}\ncoached = {}\ncoach_step = {}\nfirst_game = {}\nshow_help = {}\nshot_camera = {}\ncamera_follow = {}\ngraphics_checked = {}\nphone_tuned = {}\nlow_at_60 = {}\nlanguage = {}\nvignette = {}\nfocused_scene = {}\nanimated_scenery = {}\nshow_fps = {}\nshow_ping = {}\nshadows = {}\nopponent_talk = {}\ntop_view_only = {}\navatar = {}\naim_sensitivity = {:.2}\nui_size = {:.2}\n\
              quality = {}\nmsaa = {}\nfullscreen = {}\nvolume = {:.2}\nserver = {}\nusername = {}\ntoken = {}\ntoken_server = {}\n\
              difficulty = {}\nopponent = {}\nshot_clock = {}\nlan_name = {}\ncloth = {}\ncue = {}\nchalk = {}\nballs = {}\neffect = {}\ntable = {}\nhall = {}\ncue_level = {}\nemail_offer_declined = {}\n\
              board_seen = {}\ntv_view = {}\ndesktop_notifications = {}\nfocus_mode = {}\nauto_update = {}\nlast_version = {}\nnext_breaker = {}\nrules = {}\ninterface_sounds = {}\nreduce_motion = {}\nchat_height = {:.0}\n\
@@ -785,6 +790,7 @@ impl Config {
             self.language.code(),
             self.vignette,
             self.focused_scene,
+            self.animated_scenery,
             self.show_fps,
             self.show_ping,
             self.shadows,

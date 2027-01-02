@@ -10,9 +10,11 @@
 use macroquad::prelude::*;
 
 use crate::config::Quality;
-use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
+use crate::gfx::{Kit, Layer, MeshBuilder, Surface, lively};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{BRASS, GLASS, Lighting, add_glow, cell, floor_and_ceiling, light, rgb, walls};
+use crate::living::View;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture, tube};
 use crate::scene::LAMP_Y;
 use crate::textures::{self, Pixels, hash, image, lerp3};
@@ -347,7 +349,9 @@ pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
         );
     }
     lit.shiny(kit, board_backs, None, (0.6, 50.0, 0.3));
-    add_glow(kit, boards, led_tex);
+    // (The adverts run round the boards.)
+    let running = View { scroll: vec2(0.06, 0.0), ..View::STILL };
+    add_view(kit, boards, led_tex, running);
 
     // The scoreboard over the far stand, in a black frame with a gold rim.
     let mut frame = MeshBuilder::default();
@@ -370,7 +374,7 @@ pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
             rgb(214, 170, 70),
         );
     }
-    add_glow(kit, screen, board_tex);
+    add_glow(kit, lively::lit_by(screen, lively::Light::Screen(3)), board_tex);
 
     // Banners hanging from the roof along the long sides.
     let mut banners = [MeshBuilder::default(), MeshBuilder::default()];
@@ -412,7 +416,7 @@ pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     for (k, b) in banners.into_iter().enumerate() {
-        lit.add(kit, b, banner_tex[k]);
+        lit.add(kit, lively::stir(b, 0.015), banner_tex[k]);
     }
 
     // The lighting rig: a square truss over the table with floodlights

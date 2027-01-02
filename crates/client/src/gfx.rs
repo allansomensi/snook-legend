@@ -9,6 +9,8 @@ use macroquad::miniquad::{
 };
 use macroquad::prelude::*;
 
+use crate::living::{Fire, Kind, LivePart, Living, Params, Shaft};
+
 pub const LAMP_COUNT: usize = 3;
 
 const VERTEX: &str = r#"#version 100
@@ -26,13 +28,60 @@ varying highp vec3 v_world;
 
 uniform mat4 Model;
 uniform mat4 Projection;
+uniform vec4 Live;           // x = the scenery's time (s)
+
+// How a light that isn't steady burns now (see `gfx::lively`): a fire's
+// share of what lights this point, a tired neon tube, a star, a screen.
+float flicker(vec3 p, float code) {
+    float t = Live.x;
+    if (code < 15.5) {
+        // (Fires apart from each other don't beat together.)
+        float a = p.x * 0.55 + p.z * 0.4;
+        float beat = sin(t * 7.3 + a * 3.0) * 0.30 + sin(t * 11.9 + a * 5.0 + 1.3) * 0.24
+            + sin(t * 3.1 + a) * 0.30 + sin(t * 19.7 + a * 2.0) * 0.16;
+        return 1.0 + beat * 0.24 * code / 15.0;
+    }
+    if (code < 31.5) {
+        // Neon: steady, with a stutter now and then.
+        float k = code - 16.0;
+        float s = fract(t * 0.071 + k * 0.137);
+        float stutter = step(s, 0.045) * step(0.0, sin(t * 47.0 + k));
+        return 1.0 + 0.03 * sin(t * 23.0 + k * 2.0) - 0.55 * stutter;
+    }
+    if (code < 47.5) {
+        float k = code - 32.0;
+        return 0.78 + 0.34 * sin(t * (1.1 + 0.17 * k) + k * 2.4);
+    }
+    float k = code - 48.0;
+    return 1.0 + 0.13 * sin(t * (2.3 + 0.31 * k) + k) * sin(t * (5.1 - 0.2 * k) + k * 2.0);
+}
 
 void main() {
     vec4 world = Model * vec4(position, 1.0);
-    v_world = world.xyz;
     v_normal = (Model * vec4(normal.xyz, 0.0)).xyz;
     uv = texcoord;
-    color = color0 / 255.0;
+    vec4 c = color0 / 255.0;
+    if (normal.w > 0.0) {
+        // The living scenery (High, Ultra): leaves, cloth and ropes stir in
+        // the air, lights that aren't steady flicker.
+        float code = floor(normal.w + 0.0005);
+        float sway = normal.w - code;
+        if (sway > 0.0005) {
+            float t = Live.x;
+            vec3 p = world.xyz;
+            float gust = 0.65 + 0.35 * sin(t * 0.37 + p.x * 0.3);
+            world.x += sway * gust * (sin(t * 1.15 + p.x * 1.1 + p.z * 0.8) * 0.62
+                + sin(t * 2.9 + p.y * 2.3 + p.x * 3.1) * 0.26);
+            world.z += sway * gust * (cos(t * 0.97 + p.z * 1.2 - p.x * 0.6) * 0.55
+                + sin(t * 3.3 + p.y * 1.9 - p.z * 2.7) * 0.24);
+            world.y += sway * 0.18 * sin(t * 1.9 + p.x * 2.1 + p.z * 1.7);
+        }
+        if (code > 0.5) {
+            c.rgb *= flicker(world.xyz, code);
+        }
+    }
+    color = c;
+    v_world = world.xyz;
     gl_Position = Projection * world;
 }
 "#;
@@ -258,10 +307,76 @@ float ball_glint(vec3 pos, vec3 r) {
     return 0.55 * core * core + 0.20 * glow * glow;
 }
 
+#ifdef ULTRA
+// The picture of the room all round (see `trace::probe`): sharp on top,
+// under it blurred for satin (rough 0.5) and for what is nearly matte (1).
+uniform sampler2D Probe;
+uniform HP vec4 Room;        // where it was seen from, w = 1 if there is one
+
+vec3 probe_level(HP vec2 at, float level) {
+    HP vec2 size = level < 0.5 ? vec2(256.0, 128.0) : level < 1.5 ? vec2(128.0, 64.0) : vec2(64.0, 32.0);
+    HP float top = level < 0.5 ? 0.0 : level < 1.5 ? 128.0 : 192.0;
+    HP vec2 texel = at * (size - 1.0) + 0.5;
+    return texture2D(Probe, vec2(texel.x, texel.y + top) / 256.0).rgb;
+}
+
+// The room as seen from `p` along `r`: the walls are where they are, not
+// infinitely far, so the reflection slides over a rail as the eye moves.
+vec3 mirrored_room(HP vec3 p, HP vec3 r, float rough) {
+    HP vec3 d = r + vec3(0.0001, 0.00013, 0.00017);
+    HP vec3 a = (vec3(5.5, 3.3, 4.0) - p) / d;
+    HP vec3 b = (vec3(-5.5, 0.0, -4.0) - p) / d;
+    HP vec3 m = max(a, b);
+    HP float t = max(min(m.x, min(m.y, m.z)), 0.3);
+    HP vec3 q = normalize(p + d * t - Room.xyz);
+    HP vec2 at = vec2(atan(q.z, q.x) * 0.1591549 + 0.5, acos(clamp(q.y, -1.0, 1.0)) * 0.3183099);
+    vec3 c = rough < 0.5
+        ? mix(probe_level(at, 0.0), probe_level(at, 1.0), rough * 2.0)
+        : mix(probe_level(at, 1.0), probe_level(at, 2.0), rough * 2.0 - 1.0);
+    // (What shines in the room shines in its reflection too.)
+    float l = dot(c, vec3(0.3, 0.59, 0.11));
+    return c * (0.8 + 1.1 * l * l);
+}
+
+HP float hash2(HP vec2 p) {
+    HP vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+// A smooth noise and its slope (xy = the slope, z = the value).
+HP vec3 relief(HP vec2 p) {
+    HP vec2 i = floor(p);
+    HP vec2 f = p - i;
+    HP vec2 u = f * f * (3.0 - 2.0 * f);
+    HP vec2 du = 6.0 * f * (1.0 - f);
+    HP float a = hash2(i);
+    HP float b = hash2(i + vec2(1.0, 0.0));
+    HP float c = hash2(i + vec2(0.0, 1.0));
+    HP float d = hash2(i + vec2(1.0, 1.0));
+    HP float k = a - b - c + d;
+    return vec3(du * vec2(b - a + k * u.y, c - a + k * u.x), a + (b - a) * u.x + (c - a) * u.y + k * u.x * u.y);
+}
+// How rough what is being lit is (set in main).
+float g_rough;
+#endif
+
 vec3 environment(vec3 r) {
     // The hall's own colour (warm wood, a sunset, a cold loft…).
     vec3 room = Stage.yzw;
+#ifdef ULTRA
+    bool seen = Room.w > 0.5;
+    if (seen) {
+        room = mirrored_room(v_world, r, g_rough);
+        if (Extra.w > 0.5 && Extra.w < 1.5) {
+            // The room's own brass and glass see its floor, not the cloth.
+            return room + lamp_reflection(Lamp1, r) + lamp_reflection(Lamp0, r) + lamp_reflection(Lamp2, r);
+        }
+    }
+#endif
     vec3 c = mix(room, Below.rgb, smoothstep(-0.05, -0.45, r.y));
+#ifdef ULTRA
+    if (!seen)
+#endif
     c += vec3(0.05, 0.035, 0.02) * smoothstep(0.2, 0.9, r.y);
     c += lamp_reflection(Lamp1, r);
     if (Ambient.w > 1.5) {
@@ -345,8 +460,32 @@ void main() {
         // surface shines by itself.
         vec3 c = base.rgb;
         float alpha = base.a;
+#ifdef ULTRA
+        vec3 lean = vec3(0.0);
+        if (Extra.y < -0.5) {
+            // What is built of stone, brick or planks: its texture read as a
+            // height too, so that edges facing the lamps catch their light
+            // and joints and far edges fall into shade. (Halls lay their
+            // textures level; the slope is only needed towards the light.)
+            HP vec3 m = normalize(v_normal);
+            bool flat_lying = abs(m.y) > 0.7;
+            HP vec3 across = flat_lying ? vec3(1.0, 0.0, 0.0) : normalize(vec3(m.z, 0.0, -m.x));
+            HP vec3 down = flat_lying ? vec3(0.0, 0.0, 1.0) : vec3(0.0, -1.0, 0.0);
+            HP vec3 to_light = normalize(vec3(v_world.x * 0.3, 2.3, v_world.z * 0.3) - v_world);
+            HP vec2 l = vec2(dot(to_light, across), dot(to_light, down));
+            const vec3 LUMA = vec3(0.3, 0.59, 0.11);
+            float here = dot(texture2D(Texture, uv).rgb, LUMA);
+            float there = dot(texture2D(Texture, uv + l * 0.0035).rgb, LUMA);
+            float slope = clamp((here - there) / (here + there + 0.12) * 1.7, -0.4, 0.5);
+            c *= 1.0 + slope;
+            lean = (across * l.x + down * l.y) * slope * 0.3;
+        }
+#endif
         if (Extra.z > 0.0 || Surface.x > 0.0 || Extra.x > 0.0) {
             vec3 n = normalize(v_normal);
+#ifdef ULTRA
+            n = normalize(n + lean);
+#endif
             vec3 v = normalize(CameraPos - v_world);
             // Haze (light cones, shafts): see-through where it is seen
             // edge on, so it has no hard outline.
@@ -365,7 +504,24 @@ void main() {
                 }
                 float ndv = max(dot(n, v), 0.0);
                 float fresnel = 0.04 + 0.96 * pow(1.0 - ndv, 5.0);
+#ifdef ULTRA
+                // (Sharp in glass and brass, soft in varnish and leather.)
+                g_rough = 1.0 - smoothstep(0.0, 130.0, Surface.y);
+                if (alpha < 0.999 && v_world.y < 0.05 && n.y > 0.9) {
+                    // A polished floor: it mirrors more the lower it is
+                    // looked at, and less in its joints and dark grain.
+                    float l = dot(base.rgb, vec3(0.3, 0.59, 0.11));
+                    alpha = 1.0 - (1.0 - alpha) * (0.5 + 2.2 * fresnel) * (0.75 + 0.35 * smoothstep(0.02, 0.3, l));
+                    c += Stage.yzw * Extra.x * 0.2 * fresnel;
+                } else {
+                    // Metal keeps its own colour in what it mirrors.
+                    vec3 own = mix(vec3(1.0), min(base.rgb * 1.6 + 0.15, 1.2), smoothstep(1.0, 1.5, Surface.x) * step(0.999, alpha));
+                    float metal = smoothstep(1.3, 1.6, Surface.x) * (1.0 - smoothstep(0.62, 0.75, Extra.x));
+                    c += environment(reflect(-v, n)) * own * Extra.x * (0.05 + 0.75 * fresnel + 0.55 * metal);
+                }
+#else
                 c += environment(reflect(-v, n)) * Extra.x * (0.03 + 0.6 * fresnel);
+#endif
             }
         }
         gl_FragColor = vec4(mirror_fade(c), alpha);
@@ -376,6 +532,39 @@ void main() {
     g_spec = Surface.x;
     g_shine = Surface.y;
     g_tint = vec3(1.0);
+#ifdef ULTRA
+    g_rough = 1.0 - smoothstep(10.0, 90.0, Surface.y);
+    HP float eye_far = length(CameraPos - v_world);
+    bool cloth = Extra.y > 0.5 && Extra.y < 2.5 && Extra.x <= 0.0;
+    float fuzz = 0.0;
+    if (cloth) {
+        // Worsted cloth: a nap a few millimetres across brushed along the
+        // table, and, from close by, the weave itself.
+        HP vec2 p = v_world.xz + vec2(0.0, v_world.y);
+        HP vec3 nap = relief(p * vec2(210.0, 330.0));
+        HP vec3 wide = relief(p * vec2(31.0, 47.0) + 7.0);
+        float near = 1.0 - smoothstep(1.2, 3.2, eye_far);
+        float weave = 1.0 - smoothstep(0.25, 0.75, eye_far);
+        HP vec2 w = vec2(sin(p.x * 5200.0 + p.y * 2600.0), sin(p.y * 5200.0 - p.x * 2600.0));
+        n = normalize(n + vec3(nap.x, 0.0, nap.y) * 0.05 * near + vec3(w.x, 0.0, w.y) * 0.07 * weave);
+        base.rgb *= 1.0 + (nap.z - 0.5) * 0.13 * near + (wide.z - 0.5) * 0.07 + w.x * w.y * 0.06 * weave;
+        // The fibres standing up catch the light seen from the side.
+        float side = 1.0 - max(dot(n, v), 0.0);
+        fuzz = side * side * side * 0.35;
+    } else if (Extra.x > 0.0 && Extra.w < 1.5) {
+        // Lacquer is never quite flat: what it mirrors swims a little. The
+        // dark pores of the wood under it shine less.
+        HP vec3 a = relief(v_world.xz * 26.0 + v_world.y * 19.0);
+        HP vec3 b = relief(v_world.xz * 140.0 + v_world.yy * vec2(90.0, 120.0));
+        n = normalize(n + vec3(a.x, 0.0, a.y) * 0.006 + vec3(b.x, 0.0, b.y) * 0.004);
+        g_spec *= 0.7 + 0.5 * smoothstep(0.02, 0.35, dot(base.rgb, vec3(0.3, 0.59, 0.11)));
+    }
+    // (The table's castings: the brightest highlights, with a rim.)
+    float casting = Extra.w < 0.5 ? smoothstep(1.2, 1.5, Surface.x) * smoothstep(0.07, 0.11, Surface.w) * 0.8 : 0.0;
+    vec3 own = min(base.rgb * 1.25 + 0.05, 1.1);
+    base.rgb *= 1.0 - 0.7 * casting;
+    g_tint = mix(g_tint, own, casting);
+#endif
     // A cue (Extra.w = 3): the texture's alpha says what each part is made
     // of: 0 polished metal, 0.33 matte (leather, linen, rubber), 0.55 satin
     // (an oiled shaft), 0.75 lacquer, 1 pearl (lacquer whose colours shift
@@ -392,6 +581,16 @@ void main() {
         g_shine = mix(9.0, Surface.y, gloss) * (1.0 + 0.6 * metal);
         g_tint = mix(vec3(1.0), base.rgb * 1.3 + 0.04, metal);
         base = vec4(base.rgb * (1.0 - 0.85 * metal), 1.0);
+#ifdef ULTRA
+        g_rough = mix(0.85, 0.12, gloss) * (1.0 - 0.6 * metal);
+        // The cord and the stitches of the wrap stand out in relief.
+        HP vec3 along = CueB.xyz - CueA.xyz;
+        if (CueA.w > 0.0 && dot(along, along) > 0.01) {
+            float here = dot(base.rgb, vec3(0.3, 0.59, 0.11));
+            float there = dot(texture2D(Texture, uv + vec2(0.0, 0.0005)).rgb, vec3(0.3, 0.59, 0.11));
+            n = normalize(n + normalize(along) * clamp((here - there) * 5.0, -0.5, 0.5) * (1.0 - gloss));
+        }
+#endif
     }
 #ifdef DEBUG_NORMALS
     // Development check: faces whose normal points away from the viewer
@@ -436,6 +635,11 @@ void main() {
         vec3 row = vec3(clamp(at.x, min(Lamp0.x, Lamp2.x), max(Lamp0.x, Lamp2.x)), Lamp1.yz);
         c += lamp_at(row, at, n, v, base.rgb, bt.y);
     }
+#ifdef ULTRA
+    if (cloth) {
+        c += fuzz * base.rgb * (Ambient.rgb + LampColor.rgb * 0.35 * bt.y);
+    }
+#endif
     c *= pool;
     // A little rim light keeps dark objects readable.
     float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * Surface.w;
@@ -450,6 +654,10 @@ void main() {
             // parts); metal mirrors the room in its own colour, brighter
             // towards the lamps above it.
             c += env * Extra.x * (0.05 + 0.75 * fresnel) * gloss * (1.0 - metal);
+#ifdef ULTRA
+            // The lamps' clean line of light down a lacquered butt.
+            c += LampColor.rgb * LampColor.w * 0.09 * smoothstep(0.9, 0.985, r.y) * gloss * (1.0 - metal);
+#endif
             // (A broad band of light where it faces up, as under a
             // studio's softbox or a table's lamps: polished metal reads by
             // its contrast.)
@@ -459,7 +667,16 @@ void main() {
             // Mother-of-pearl: colours shifting with the angle.
             c += pearl * 0.1 * (0.5 + 0.5 * cos(6.2832 * (ndv * 1.3 + vec3(0.0, 0.33, 0.67))));
         } else {
+#ifdef ULTRA
+            c += env * Extra.x * (0.06 + 0.9 * fresnel) * (1.0 - casting);
+            // A casting of brass or chrome: the room in the metal's own
+            // colour, and the broad light of the lamps over it.
+            float band = smoothstep(0.35, 0.95, r.y);
+            vec3 sky = env * 1.25 + LampColor.rgb * LampColor.w * (0.02 + 0.16 * band);
+            c += sky * casting * own * (0.75 + 0.5 * fresnel);
+#else
             c += env * Extra.x * (0.05 + 0.75 * fresnel);
+#endif
         }
     }
     if (ball) {
@@ -500,7 +717,8 @@ pub struct Surface {
     pub rim: f32,
     /// Glossy clear-coat reflection (balls, varnish, glass).
     pub coat: f32,
-    /// Pocket cut-out mode (see `cut_away` in the shader); 0 = none.
+    /// Pocket cut-out mode (see `cut_away` in the shader); 0 = none, below
+    /// zero = the texture is a relief too (baked, Ultra).
     pub cut: f32,
     /// Unlit haze (light cones, shafts): fades where seen edge on (the
     /// power of the fade; 0 = none).
@@ -653,6 +871,8 @@ struct Uniforms {
     spot: [f32; 4],
     below: [f32; 4],
     clear: [f32; 4],
+    live: [f32; 4],
+    room: [f32; 4],
 }
 
 impl Default for Uniforms {
@@ -678,6 +898,8 @@ impl Default for Uniforms {
             spot: [1.25, 0.72, 0.0, 0.0],
             below: [0.03, 0.17, 0.08, 0.0],
             clear: [0.0; 4],
+            live: [0.0; 4],
+            room: [0.0; 4],
         }
     }
 }
@@ -703,6 +925,8 @@ fn uniform_descs() -> Vec<UniformDesc> {
         UniformDesc::new("Spot", UniformType::Float4),
         UniformDesc::new("Below", UniformType::Float4),
         UniformDesc::new("Clear", UniformType::Float4),
+        UniformDesc::new("Live", UniformType::Float4),
+        UniformDesc::new("Room", UniformType::Float4),
     ]
 }
 
@@ -729,7 +953,7 @@ impl Raw {
         ];
         uniforms.extend(uniform_descs());
         let meta = mq::ShaderMeta {
-            images: vec!["Texture".to_string()],
+            images: vec!["Texture".to_string(), "Probe".to_string()],
             uniforms: mq::UniformBlockLayout { uniforms },
         };
         let shader = ctx
@@ -766,44 +990,66 @@ pub struct Materials {
     blending: std::cell::Cell<Blending>,
     /// What is drawn now is the room (see [`Materials::set_room`]).
     room: std::cell::Cell<bool>,
+    /// The room as what is polished mirrors it (see [`crate::trace`]), and
+    /// plain white while there is none.
+    probe: std::cell::RefCell<Texture2D>,
     /// The picture drawn into instead of the window (see
     /// [`Materials::set_target`]): its pass and the size drawn on.
     target: std::cell::Cell<Option<(mq::RenderPass, i32, i32)>>,
 }
 
 impl Materials {
-    pub fn new() -> Self {
+    /// `ultra`: the finer shader of Ultra, where the card can.
+    pub fn new(ultra: bool) -> Self {
         let uniforms = uniform_descs();
-        // Some old drivers reject the shadow loop; fall back to a shader
-        // without it rather than failing to start.
-        static SIMPLE: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-        let simple: &'static str = SIMPLE.get_or_init(|| {
-            FRAGMENT.replacen("#version 100\n", "#version 100\n#define NO_SHADOWS\n", 1)
+        // The fragment shader and its variants, with the lines they define.
+        static TEXTS: std::sync::OnceLock<[String; 4]> = std::sync::OnceLock::new();
+        let [plain, finest, simple, debug] = TEXTS.get_or_init(|| {
+            let plain = crate::dev::shader("gfx.rs", "FRAGMENT", FRAGMENT);
+            let with = |name: &str| {
+                plain.replacen("#version 100\n", &format!("#version 100\n#define {name}\n"), 1)
+            };
+            // Some old drivers reject the shadow loop; fall back to a shader
+            // without it rather than failing to start.
+            let (ultra, simple, debug) = (with("ULTRA"), with("NO_SHADOWS"), with("DEBUG_NORMALS"));
+            [plain, ultra, simple, debug]
         });
-        static DEBUG: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-        let debug: &'static str = DEBUG.get_or_init(|| {
-            FRAGMENT.replacen("#version 100\n", "#version 100\n#define DEBUG_NORMALS\n", 1)
-        });
+        let (plain, finest, simple, debug): (
+            &'static str,
+            &'static str,
+            &'static str,
+            &'static str,
+        ) = (plain, finest, simple, debug);
         // SNOOK_LEGEND_SAFE_GRAPHICS=1 forces the basic shader (for troubleshooting).
         let safe = crate::dev::flag("SNOOK_LEGEND_SAFE_GRAPHICS");
         let first = if safe {
             simple
         } else if crate::dev::flag("SNOOK_LEGEND_DEBUG_NORMALS") {
             debug
+        } else if ultra {
+            finest
         } else {
-            FRAGMENT
+            plain
         };
-        let mut used = first;
-        let mut load = |vertex: &'static str, pipeline_params: PipelineParams| -> Material {
-            let params =
-                || MaterialParams { pipeline_params, uniforms: uniforms.clone(), textures: vec![] };
-            match load_material(ShaderSource::Glsl { vertex, fragment: first }, params()) {
-                Ok(m) => m,
-                Err(e) => {
-                    eprintln!("shader fallback (no ball shadows): {e:?}");
-                    used = simple;
-                    load_material(ShaderSource::Glsl { vertex, fragment: simple }, params())
-                        .expect("basic shader compiles")
+        let used = std::cell::Cell::new(first);
+        let load = |vertex: &'static str, pipeline_params: PipelineParams| -> Material {
+            let params = || MaterialParams {
+                pipeline_params,
+                uniforms: uniforms.clone(),
+                textures: vec!["Probe".to_string()],
+            };
+            // The best one the card takes: Ultra's, the usual one, the one
+            // without shadows.
+            loop {
+                let fragment = used.get();
+                match load_material(ShaderSource::Glsl { vertex, fragment }, params()) {
+                    Ok(m) => return m,
+                    Err(e) => {
+                        assert!(!std::ptr::eq(fragment, simple), "basic shader compiles: {e:?}");
+                        let next = if std::ptr::eq(fragment, finest) { plain } else { simple };
+                        eprintln!("shader fallback: {e:?}");
+                        used.set(next);
+                    }
                 }
             }
         };
@@ -833,17 +1079,33 @@ impl Materials {
         let blended = load(VERTEX, blended_params);
         let glow = load(VERTEX, glow_params);
         // The safe mode keeps everything on macroquad's own path.
-        let raw = if safe { None } else { Raw::new(used, lit_params, blended_params, glow_params) };
+        let raw =
+            if safe { None } else { Raw::new(used.get(), lit_params, blended_params, glow_params) };
         Materials {
             lit,
             blended,
             glow,
             raw,
+            probe: std::cell::RefCell::new(white_texture()),
             state: Default::default(),
             blending: std::cell::Cell::new(Blending::Off),
             room: std::cell::Cell::new(false),
             target: std::cell::Cell::new(None),
         }
+    }
+
+    /// What polished things mirror from now on: the picture of the room
+    /// `probe` seen from `from` (none: only the hall's colour).
+    pub fn set_probe(&self, probe: Option<(Texture2D, Vec3)>) {
+        let (texture, at) = match probe {
+            Some((t, from)) => (t, from.extend(1.0)),
+            None => (white_texture(), Vec4::ZERO),
+        };
+        for m in [&self.lit, &self.blended, &self.glow] {
+            m.set_texture("Probe", texture.weak_clone());
+        }
+        *self.probe.borrow_mut() = texture;
+        self.set("Room", at, |u| u.room = at.to_array());
     }
 
     /// Draws the meshes on the GPU into `cam`'s picture from now on (none:
@@ -928,6 +1190,13 @@ impl Materials {
         }
     }
 
+    /// The time of the living scenery (see [`lively`]), held still when the
+    /// player wants it so.
+    pub fn set_time(&self, time: f32) {
+        let v = vec4(time, 0.0, 0.0, 0.0);
+        self.set("Live", v, |u| u.live = v.to_array());
+    }
+
     /// The reflection pass: `fade` > 0 is how fast what the floor reflects
     /// fades with its height above it; 0 is the normal pass.
     pub fn set_mirror(&self, fade: f32) {
@@ -965,6 +1234,11 @@ impl Materials {
             None => Vec4::ZERO,
         };
         self.set("Clear", v, |u| u.clear = v.to_array());
+    }
+
+    /// The box set by [`Materials::set_clear`] (all zeros: none).
+    pub fn clear(&self) -> Vec4 {
+        Vec4::from_array(self.state.borrow().clear)
     }
 
     /// The size of the table, with its rails (`half`): the pool of light on
@@ -1050,8 +1324,13 @@ impl Materials {
         });
         ctx.apply_viewport(0, 0, w as i32, h as i32);
         ctx.apply_scissor_rect(0, 0, w as i32, h as i32);
+        let probe = self.probe.borrow().raw_miniquad_id();
         for g in &model.gpu {
-            ctx.apply_bindings(&g.bindings);
+            ctx.apply_bindings_from_slice(
+                &g.bindings.vertex_buffers,
+                g.bindings.index_buffer,
+                &[g.bindings.images[0], probe],
+            );
             ctx.apply_uniforms(mq::UniformsSource::table(&*u));
             ctx.draw(0, g.count, 1);
         }
@@ -1131,6 +1410,85 @@ pub fn white_texture() -> Texture2D {
 pub struct MeshBuilder {
     pub vertices: Vec<Vertex>,
     pub indices: Vec<u16>,
+    /// The still flames in it (their indices): where the scenery lives they
+    /// give way to a fire that burns (see [`Kit::add`]).
+    pub fires: Vec<(std::ops::Range<usize>, Fire)>,
+    /// The same for shafts of light, drawn softer where the scenery lives.
+    pub shafts: Vec<(std::ops::Range<usize>, Shaft)>,
+    /// What turns or swings by itself where the scenery lives.
+    pub turns: Vec<(std::ops::Range<usize>, Turn)>,
+}
+
+/// How a part of the scenery lives, kept in its vertices (the normal's
+/// fourth number): a stir in the air and a light that isn't steady.
+pub mod lively {
+    use super::MeshBuilder;
+    use macroquad::prelude::*;
+
+    /// A light that isn't steady.
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    pub enum Light {
+        /// The share of a fire in what lights the point (0..1).
+        Fire(f32),
+        /// A neon tube that stutters now and then (`u32`: which one).
+        Neon(u32),
+        /// A star, a candle far off, a sequin.
+        Twinkle(u32),
+        /// A screen whose picture changes.
+        Screen(u32),
+    }
+
+    fn code(light: Light) -> f32 {
+        match light {
+            Light::Fire(k) => (k.clamp(0.0, 1.0) * 15.0).round(),
+            Light::Neon(k) => 16.0 + (k % 16) as f32,
+            Light::Twinkle(k) => 32.0 + (k % 16) as f32,
+            Light::Screen(k) => 48.0 + (k % 16) as f32,
+        }
+    }
+
+    /// The most a vertex is moved (m).
+    pub const MOST_SWAY: f32 = 0.45;
+
+    /// The vertices from `first` on stir in the air, each by `how` (metres).
+    pub fn sway(mb: &mut MeshBuilder, first: usize, how: impl Fn(Vec3) -> f32) {
+        for v in &mut mb.vertices[first..] {
+            v.normal.w = v.normal.w.floor() + how(v.position).clamp(0.0, MOST_SWAY);
+        }
+    }
+
+    /// The vertices from `first` on shine with `light`.
+    pub fn shine(mb: &mut MeshBuilder, first: usize, light: Light) {
+        for v in &mut mb.vertices[first..] {
+            shine_vertex(v, light);
+        }
+    }
+
+    pub fn shine_vertex(v: &mut Vertex, light: Light) {
+        v.normal.w = v.normal.w.fract() + code(light);
+    }
+
+    /// `mb` (leaves, cloth hanging free) stirring `most` metres at the
+    /// ceiling's height, less towards the floor, where things stand.
+    pub fn stir(mut mb: MeshBuilder, most: f32) -> MeshBuilder {
+        sway(&mut mb, 0, |p| most * (0.15 + 0.85 * (p.y / 2.6).clamp(0.0, 1.0)));
+        mb
+    }
+
+    /// `mb` all shining with `light`.
+    pub fn lit_by(mut mb: MeshBuilder, light: Light) -> MeshBuilder {
+        shine(&mut mb, 0, light);
+        mb
+    }
+
+    /// `mb`, whose every `n` vertices are one light of their own (a star, a
+    /// bulb, a window), twinkling apart.
+    pub fn twinkling(mut mb: MeshBuilder, n: usize) -> MeshBuilder {
+        for (k, v) in mb.vertices.iter_mut().enumerate() {
+            shine_vertex(v, Light::Twinkle((k / n.max(1)) as u32 * 7));
+        }
+        mb
+    }
 }
 
 fn vtx(p: Vec3, uv: Vec2, n: Vec3, color: Color) -> Vertex {
@@ -1148,6 +1506,90 @@ fn vtx(p: Vec3, uv: Vec2, n: Vec3, color: Color) -> Vertex {
 }
 
 impl MeshBuilder {
+    /// What was added since the index `from` is a still picture of `fire`.
+    pub fn burns(&mut self, from: usize, fire: Fire) {
+        self.fires.push((from..self.indices.len(), fire));
+    }
+
+    /// Like [`MeshBuilder::burns`], for a fire as wide as `across` standing
+    /// on logs or coals: tongues side by side, the tallest in the middle.
+    pub fn burns_wide(&mut self, from: usize, at: Vec3, across: Vec3, height: f32) {
+        let n = ((across.length() / 0.16).round() as i32).clamp(2, 12);
+        for k in 0..n {
+            let s = (k as f32 + 0.5) / n as f32 - 0.5;
+            let odd = crate::textures::hash(k, 5, 977);
+            let fire = Fire {
+                at: at + across * (s * 0.92),
+                height: height * (0.62 + 0.55 * odd) * (1.0 - s * s * 1.6),
+                half_width: (across.length() / n as f32 * 1.15).max(0.07),
+                wild: 1.0,
+            };
+            self.burns(if k == 0 { from } else { self.indices.len() }, fire);
+        }
+    }
+
+    /// The same for a fire in a bowl of radius `r`.
+    pub fn burns_round(&mut self, from: usize, at: Vec3, r: f32, height: f32) {
+        self.burns(from, Fire { at, height, half_width: r * 0.95, wild: 1.0 });
+        for k in 0..3 {
+            let a = k as f32 * 2.1 + 0.5;
+            let fire = Fire {
+                at: at + vec3(a.cos(), 0.0, a.sin()) * r * 0.5,
+                height: height * (0.6 + 0.12 * k as f32),
+                half_width: r * 0.6,
+                wild: 1.0,
+            };
+            self.burns(self.indices.len(), fire);
+        }
+    }
+
+    /// What was added since the index `from` turns (or swings) as `turn`.
+    pub fn turns(&mut self, from: usize, turn: Turn) {
+        if from < self.indices.len() {
+            self.turns.push((from..self.indices.len(), turn));
+        }
+    }
+
+    /// Takes what turns out of the mesh, each in a mesh of its own. (Before
+    /// [`MeshBuilder::take_still`], whose marks it keeps right.)
+    fn take_turning(&mut self) -> Vec<(MeshBuilder, Turn)> {
+        let turns = std::mem::take(&mut self.turns);
+        let mut out = Vec::new();
+        for (range, turn) in &turns {
+            let mut part = MeshBuilder::default();
+            let mut place = std::collections::HashMap::new();
+            for &i in &self.indices[range.clone()] {
+                let k = *place.entry(i).or_insert_with(|| {
+                    part.vertices.push(self.vertices[i as usize]);
+                    (part.vertices.len() - 1) as u16
+                });
+                part.indices.push(k);
+            }
+            // (Left in place as triangles of no size: the other marks count
+            // indices.)
+            self.indices[range.clone()].fill(0);
+            out.push((part, *turn));
+        }
+        out
+    }
+
+    /// Takes the still flames and the plain shafts of light out of the mesh:
+    /// what stands for them where the scenery lives.
+    fn take_still(&mut self) -> (Vec<Fire>, Vec<Shaft>) {
+        let fires = std::mem::take(&mut self.fires);
+        let shafts = std::mem::take(&mut self.shafts);
+        let gone: Vec<_> =
+            fires.iter().map(|f| f.0.clone()).chain(shafts.iter().map(|s| s.0.clone())).collect();
+        if !gone.is_empty() {
+            let mut k = 0;
+            self.indices.retain(|_| {
+                k += 1;
+                !gone.iter().any(|r| r.contains(&(k - 1)))
+            });
+        }
+        (fires.into_iter().map(|f| f.1).collect(), shafts.into_iter().map(|s| s.1).collect())
+    }
+
     pub fn push(&mut self, p: Vec3, uv: Vec2, n: Vec3, color: Color) -> u16 {
         assert!(self.vertices.len() < u16::MAX as usize, "mesh too large");
         self.vertices.push(vtx(p, uv, n, color));
@@ -1762,6 +2204,11 @@ fn scene_target() -> Option<(macroquad::texture::RenderPass, (u32, u32))> {
     SCENE_TARGET.with(|t| t.borrow().clone())
 }
 
+/// The same for what is drawn straight through miniquad.
+pub fn scene_target_id() -> Option<(mq::RenderPass, i32, i32)> {
+    scene_target().map(|(pass, (w, h))| (pass.raw_miniquad_id(), w as i32, h as i32))
+}
+
 /// How many pixels tall the 3D scene is drawn: the screen's, or its
 /// picture's (a phone's scene in fewer pixels, see `post::Scaled`), for
 /// what must be a pixel or two wide.
@@ -2003,6 +2450,50 @@ pub struct KitPart {
     pub tex: Option<usize>,
     pub surface: Surface,
     pub layer: Layer,
+    pub turn: Option<Turn>,
+    /// Lit by the hall's lamps (baked), not shining by itself.
+    pub baked: bool,
+}
+
+impl KitPart {
+    /// See-through glass (and water), which mirrors: not a pool of light.
+    pub fn surface_is_glass(&self) -> bool {
+        self.surface.coat > 0.0 || self.surface.specular > 0.0
+    }
+}
+
+/// How a whole part turns (the lens of a lighthouse, a fan, the planets of
+/// an orrery).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Turn {
+    pub pivot: Vec3,
+    pub axis: Vec3,
+    /// Radians a second all the way round; or, with a `swing`, how fast it
+    /// goes back and forth and how far (radians).
+    pub speed: f32,
+    pub swing: f32,
+}
+
+impl Turn {
+    pub fn round(pivot: Vec3, axis: Vec3, speed: f32) -> Turn {
+        Turn { pivot, axis, speed, swing: 0.0 }
+    }
+
+    pub fn swing(pivot: Vec3, axis: Vec3, speed: f32, swing: f32) -> Turn {
+        Turn { pivot, axis, speed, swing }
+    }
+
+    /// Where the part is at `time`.
+    pub fn at(&self, time: f32) -> Mat4 {
+        let angle = if self.swing > 0.0 {
+            (time * self.speed).sin() * self.swing
+        } else {
+            (time * self.speed) % std::f32::consts::TAU
+        };
+        Mat4::from_translation(self.pivot)
+            * Mat4::from_axis_angle(self.axis, angle)
+            * Mat4::from_translation(-self.pivot)
+    }
 }
 
 /// Geometry and textures made away from the main thread (themed tables and
@@ -2013,6 +2504,16 @@ pub struct Kit {
     pub parts: Vec<KitPart>,
     /// Lights that get a halo (see [`Glow`]).
     pub glows: Vec<Glow>,
+    /// The scenery lives (High, Ultra, on a card that can: see
+    /// [`crate::living`]): water, fire, moving views, what floats in the air.
+    pub alive: bool,
+    pub living: Vec<LivePart>,
+    pub fires: Vec<Fire>,
+    pub shafts: Vec<Shaft>,
+    /// Ultra: the picture of the room that what is polished mirrors.
+    pub probe: Option<crate::textures::Pixels>,
+    /// Those of the lamp over the table (hidden with it).
+    pub lamp_fires: Vec<Fire>,
 }
 
 /// A part ready to draw.
@@ -2020,6 +2521,7 @@ pub struct Built {
     pub mesh: Model,
     pub surface: Surface,
     pub layer: Layer,
+    pub turn: Option<Turn>,
     /// The height of its lowest point (what is high up hardly shows in a
     /// floor's reflection, so that pass skips it).
     pub low: f32,
@@ -2034,9 +2536,101 @@ impl Kit {
 
     /// Adds a part (nothing if the geometry is empty).
     pub fn add(&mut self, mesh: MeshBuilder, tex: Option<usize>, surface: Surface, layer: Layer) {
-        if !mesh.is_empty() {
-            self.parts.push(KitPart { mesh, tex, surface, layer });
+        self.add_part(mesh, tex, surface, layer, None);
+    }
+
+    fn add_part(
+        &mut self,
+        mut mesh: MeshBuilder,
+        tex: Option<usize>,
+        surface: Surface,
+        layer: Layer,
+        turn: Option<Turn>,
+    ) {
+        if self.alive {
+            for (part, turn) in mesh.take_turning() {
+                self.parts.push(KitPart {
+                    mesh: part,
+                    tex,
+                    surface,
+                    layer,
+                    turn: Some(turn),
+                    baked: false,
+                });
+            }
+            let (fires, shafts) = mesh.take_still();
+            self.shafts.extend(shafts);
+            if layer == Layer::Lamp {
+                self.lamp_fires.extend(fires);
+            } else {
+                self.fires.extend(fires);
+            }
         }
+        if !mesh.indices.is_empty() {
+            if !self.alive {
+                // (Nothing stirs or flickers on Low and Medium.)
+                mesh.vertices.iter_mut().for_each(|v| v.normal.w = 0.0);
+            }
+            self.parts.push(KitPart { mesh, tex, surface, layer, turn, baked: false });
+        }
+    }
+
+    /// A part whose light is baked into its vertices.
+    pub fn add_baked(
+        &mut self,
+        mesh: MeshBuilder,
+        tex: Option<usize>,
+        surface: Surface,
+        layer: Layer,
+    ) {
+        let before = self.parts.len();
+        self.add(mesh, tex, surface, layer);
+        for part in &mut self.parts[before..] {
+            part.baked = true;
+        }
+    }
+
+    /// A part that shines by itself and turns (where the scenery lives).
+    pub fn add_turning(
+        &mut self,
+        mesh: MeshBuilder,
+        tex: Option<usize>,
+        surface: Surface,
+        layer: Layer,
+        turn: Turn,
+    ) {
+        let turn = self.alive.then_some(turn);
+        self.add_part(mesh, tex, surface, layer, turn);
+    }
+
+    /// A living part, where the scenery lives; else `still` is drawn in its
+    /// place.
+    pub fn live(
+        &mut self,
+        kind: Kind,
+        mesh: MeshBuilder,
+        tex: Option<usize>,
+        params: Params,
+        still: Surface,
+    ) {
+        if self.alive && !mesh.is_empty() {
+            let mirrored = kind.solid();
+            self.living.push(LivePart { kind, mesh, tex, params, mirrored, lamp: false });
+        } else {
+            self.add(mesh, tex, still, Layer::Solid);
+        }
+    }
+
+    /// What floats in the air or falls (nothing where the scenery is still).
+    pub fn float(&mut self, part: LivePart) {
+        if self.alive {
+            self.living.push(part);
+        }
+    }
+
+    /// The fires lit so far (for their sparks).
+    pub fn fires(&self) -> &[Fire] {
+        &self.fires
     }
 
     /// A halo round a light (see [`Glow`]).
@@ -2046,22 +2640,95 @@ impl Kit {
 
     /// Uploads the textures and builds the meshes.
     pub fn finish(self, white: &Texture2D) -> Vec<Built> {
+        self.finish_all(white).0
+    }
+
+    /// Like [`Kit::finish`], with the living parts.
+    pub fn finish_all(mut self, white: &Texture2D) -> (Vec<Built>, Vec<Living>) {
+        if !self.fires.is_empty() {
+            self.living.push(crate::living::fires(&self.fires));
+        }
+        if !self.shafts.is_empty() {
+            self.living.push(crate::living::shafts(&self.shafts));
+        }
+        if !self.lamp_fires.is_empty() {
+            self.living.push(LivePart { lamp: true, ..crate::living::fires(&self.lamp_fires) });
+        }
         let textures: Vec<Texture2D> = self
             .textures
             .into_iter()
             .map(|(p, repeat)| texture(p.width, p.height, &p.rgba, repeat))
             .collect();
-        self.parts
+        let living = self
+            .living
+            .into_iter()
+            .filter_map(|p| {
+                let tex = p.tex.map_or(white, |k| &textures[k]);
+                Living::new(p, tex)
+            })
+            .collect();
+        let built = self
+            .parts
             .into_iter()
             .map(|p| {
+                let mut surface = p.surface;
+                if p.baked && p.tex.is_some() && surface.unlit {
+                    // (The Ultra shader gives these their relief.)
+                    surface.cut = -1.0;
+                }
                 let low = p.mesh.vertices.iter().map(|v| v.position.y).fold(f32::MAX, f32::min);
                 Built {
                     mesh: p.mesh.build(p.tex.map_or(white, |k| &textures[k])),
-                    surface: p.surface,
+                    surface,
                     layer: p.layer,
+                    turn: p.turn,
                     low,
                 }
             })
-            .collect()
+            .collect();
+        (built, living)
+    }
+}
+
+#[cfg(test)]
+mod kit_tests {
+    use super::*;
+
+    fn square(mb: &mut MeshBuilder, at: Vec3) {
+        let p = [at, at + Vec3::X, at + Vec3::ONE, at + Vec3::Y];
+        mb.quad(p, [Vec2::ZERO; 4], WHITE);
+    }
+
+    /// A wall, a wheel on it that turns, and a flame.
+    fn scenery() -> MeshBuilder {
+        let mut mb = MeshBuilder::default();
+        square(&mut mb, Vec3::ZERO);
+        let from = mb.indices.len();
+        square(&mut mb, Vec3::Z);
+        mb.turns(from, Turn::round(Vec3::Z, Vec3::Z, 1.0));
+        let from = mb.indices.len();
+        square(&mut mb, Vec3::Z * 2.0);
+        mb.burns(from, Fire::candle(Vec3::Z * 2.0));
+        mb
+    }
+
+    #[test]
+    fn what_turns_gets_a_part_of_its_own() {
+        let mut kit = Kit { alive: true, ..Kit::default() };
+        kit.add_baked(scenery(), None, Surface::UNLIT, Layer::Solid);
+        assert_eq!((kit.parts.len(), kit.fires.len()), (2, 1));
+        assert!(kit.parts.iter().all(|p| p.baked));
+        let wheel = kit.parts.iter().find(|p| p.turn.is_some()).expect("the wheel");
+        assert_eq!((wheel.mesh.vertices.len(), wheel.mesh.indices.len()), (4, 6));
+        assert!(wheel.mesh.vertices.iter().all(|v| v.position.z < 1.5 && v.position.z > -0.1));
+    }
+
+    #[test]
+    fn still_scenery_keeps_everything_where_it_was() {
+        let mut kit = Kit::default();
+        kit.add(scenery(), None, Surface::UNLIT, Layer::Solid);
+        assert!(kit.fires.is_empty() && kit.parts.len() == 1);
+        assert_eq!(kit.parts[0].mesh.indices.len(), 18);
+        assert!(kit.parts[0].turn.is_none());
     }
 }

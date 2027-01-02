@@ -933,6 +933,8 @@ Drag the cue · click a spot	Arrastra el taco · haz clic en un punto
 Time's up: {name}'s shot was played at full power.	Se acabó el tiempo: la tacada de {name} se jugó con fuerza máxima.
 Dark room	Sala oscura
 A spotlight on the table, the room in shadow.	Luz solo en la mesa, el resto de la sala en sombra.
+Animated scenery	Escenario animado
+Water, fire, rain, lights and leaves move. Off, they stand still.	El agua, el fuego, la lluvia, las luces y las hojas se mueven. Desactivado, quedan quietos.
 Hide	Ocultar
 Interface size	Tamaño de la interfaz
 Text, buttons and panels.	Textos, botones y paneles.

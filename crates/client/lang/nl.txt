@@ -933,6 +933,8 @@ Drag the cue · click a spot	Sleep de keu · klik op een punt
 Time's up: {name}'s shot was played at full power.	Tijd om: de stoot van {name} is op volle kracht gespeeld.
 Dark room	Donkere zaal
 A spotlight on the table, the room in shadow.	Een spot op de tafel, de zaal in het donker.
+Animated scenery	Bewegend decor
+Water, fire, rain, lights and leaves move. Off, they stand still.	Water, vuur, regen, lichten en bladeren bewegen. Uit: alles staat stil.
 Hide	Verbergen
 Interface size	Interfacegrootte
 Text, buttons and panels.	Tekst, knoppen en panelen.

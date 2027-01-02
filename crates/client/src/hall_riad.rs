@@ -15,12 +15,14 @@ use std::f32::consts::{FRAC_1_SQRT_2, FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures as tx;
 use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, VARNISH, Wall, add_glow, band, cell, cushion, lamp_xs, light,
     rgb, table_lights, walls,
 };
+use crate::living::{self, Kind, Motes, Water};
 use crate::more_halls::{both, wall_box};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -1201,13 +1203,20 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     disc_facing(&mut brass, spout + Vec3::X * 0.03, Vec3::X, 0.07, 12, tone(GILT, 0.8));
     tube(&mut brass, spout, spout + Vec3::X * 0.14, 0.022, 8, GILT);
     let water = Color::new(0.75, 0.9, 1.0, 0.5);
+    let mut pool = MeshBuilder::default();
     let fall: Vec<Vec3> = (0..=7)
         .map(|k| {
             let t = k as f32 / 7.0;
             spout + vec3(0.14 + t * 0.3, -t * t * (1.12 - BASIN_H + 0.08), 0.0)
         })
         .collect();
-    pipe(&mut clear, &fall, 0.014, 5, water);
+    let bright = vec3(0.9, 0.95, 1.0);
+    if kit.alive {
+        let fall: Vec<(Vec3, f32)> = fall.iter().map(|p| (*p, 0.034)).collect();
+        kit.float(living::stream(&fall, Vec3::ZERO, 0.4, bright));
+    } else {
+        pipe(&mut clear, &fall, 0.014, 5, water);
+    }
     // The basin.
     let star = |r: f32| -> Vec<Vec3> {
         (0..16)
@@ -1247,7 +1256,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         );
         let centre = BASIN + Vec3::Y * level;
         face(
-            &mut glass,
+            if kit.alive { &mut pool } else { &mut glass },
             [centre, c + Vec3::Y * level, d + Vec3::Y * level, centre],
             Vec3::Y,
             rgb(30, 110, 130),
@@ -1270,8 +1279,34 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         MARBLE,
     );
     let jet = BASIN + Vec3::Y * (level + 0.17);
-    tube(&mut clear, jet, jet + Vec3::Y * 0.3, 0.012, 5, water);
-    for k in 0..6 {
+    if kit.alive {
+        let blue = Water {
+            ripple: 0.16,
+            horizon: vec3(0.5, 0.42, 0.38),
+            zenith: vec3(0.2, 0.24, 0.4),
+            light: vec3(0.0, 2.6, 0.0),
+            caustics: 0.9,
+            ..Water::POOL
+        };
+        kit.live(Kind::Water, pool, None, blue.params(), Surface::UNLIT);
+        let up = [(jet, 0.03), (jet + Vec3::Y * 0.17, 0.026), (jet + Vec3::Y * 0.33, 0.05)];
+        kit.float(living::stream(&up, Vec3::ZERO, 0.3, bright));
+        let crown = Motes {
+            motion: 2.0,
+            glow: 0.6,
+            velocity: vec3(0.0, 0.35, 0.0),
+            life: 0.38,
+            swirl: 1.1,
+            ..Motes::DRIFT
+        };
+        let drops = [Color::new(0.85, 0.95, 1.0, 0.85)];
+        let top = jet + Vec3::Y * 0.32;
+        kit.float(living::motes_from(crown, &[top], 130, (0.003, 0.007), &drops));
+        kit.float(living::spray(&[fall[7]], 24, 0.9));
+    } else {
+        tube(&mut clear, jet, jet + Vec3::Y * 0.3, 0.012, 5, water);
+    }
+    for k in 0..if kit.alive { 0 } else { 6 } {
         let a = k as f32 / 6.0 * TAU;
         let d = vec3(a.cos(), 0.0, a.sin());
         let arc: Vec<Vec3> = (0..=5)
@@ -1282,7 +1317,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             .collect();
         pipe(&mut clear, &arc, 0.006, 3, water);
     }
-    if medium {
+    if medium && !kit.alive {
         // Rings on the water.
         for r in [0.3f32, 0.48] {
             ring(
@@ -1454,7 +1489,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, cloth, None);
     lit.add(kit, stripes, kilim_tex);
     lit.shiny(kit, glass, None, GLASS);
-    lit.add(kit, leaves, None);
+    lit.add(kit, lively::stir(leaves, 0.02), None);
     add_glow(kit, pierced, pierced_tex);
     add_glow(kit, screens, lattice_tex);
     kit.add(clear, None, Surface::baked(1.0, 160.0, 0.5), Layer::Blended);

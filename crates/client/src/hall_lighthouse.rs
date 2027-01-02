@@ -12,12 +12,15 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::Turn;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, VARNISH, add_glow, band, cell, lamp_xs, light, table_lights,
     walls,
 };
+use crate::living::View;
 use crate::more_halls::both;
 use crate::room::{HX, HZ, disc_facing};
 use crate::scene::LAMP_Y;
@@ -1452,7 +1455,16 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             WHITE,
         );
     }
-    add_glow(kit, view, sea_tex);
+    let storm = View {
+        horizon: (CROWN - HORIZON) / (CROWN - DEEP),
+        sea: 1.5,
+        drift: 0.03,
+        clouds: (0.0, 0.5),
+        wide: 2.4,
+        lightning: 1.0,
+        ..View::STILL
+    };
+    add_view(kit, view, sea_tex, storm);
     let mut beyond = MeshBuilder::default();
     for (y, k) in
         [(DEEP, Color::new(0.8, 0.86, 0.9, 1.0)), (CROWN, Color::new(0.09, 0.1, 0.13, 1.0))]
@@ -1461,7 +1473,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         let uv = q.map(|v| vec2(v.x, v.z) / 6.0);
         beyond.quad(q, uv, k);
     }
-    add_glow(kit, beyond, churn_tex);
+    add_view(kit, beyond, churn_tex, View { drift: 0.03, ..View::STILL });
 
     for (at, size, color) in p.glows.drain(..) {
         kit.glow(at, size, color, false);
@@ -1474,7 +1486,10 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, p.plain, None);
     lit.add(kit, p.papers, papers_tex);
     add_glow(kit, p.glowing, None);
-    kit.add(p.prisms, None, Surface::baked(GLASS.0, GLASS.1, GLASS.2), Layer::Solid);
+    // The lens turns on its pedestal, its beams sweeping the night.
+    let turn = Turn::round(LENS, Vec3::Y, 0.32);
+    let glass = Surface::baked(GLASS.0, GLASS.1, GLASS.2);
+    kit.add_turning(p.prisms, None, glass, Layer::Solid, turn);
     kit.add(p.glass, rain_tex, Surface::baked(1.0, 200.0, 0.6), Layer::Blended);
 
     // The two beams of the lens, out through the glass into the night, and
@@ -1529,8 +1544,11 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             }
         }
     }
-    kit.add(drops, None, Surface::UNLIT, Layer::Blended);
-    kit.add(beams, None, Surface::haze(1.4), Layer::Blended);
+    if !kit.alive {
+        // (Real rain falls where the scenery lives.)
+        kit.add(drops, None, Surface::UNLIT, Layer::Blended);
+    }
+    kit.add_turning(beams, None, Surface::haze(1.4), Layer::Blended, turn);
 }
 
 /// The lamp over the table: three brass ship's lanterns on a brass bar,

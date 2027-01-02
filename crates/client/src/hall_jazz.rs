@@ -18,6 +18,7 @@ use crate::halls::{
     BRASS, GLASS, LEATHER, Lighting, SATIN, VARNISH, Wall, add_glow, band, cell, lamp_xs, light,
     potted_plant, rgb, table_lights, walls,
 };
+use crate::living::Fire;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -830,12 +831,14 @@ fn candle(p: &mut Parts, d: Detail, at: Vec3) -> Vec3 {
         rgb(170, 30, 22),
     );
     p.glow.disc(at + Vec3::Y * 0.05, 0.034, d.segs(12), rgb(255, 150, 60));
+    let from = p.glow.indices.len();
     p.glow.lathe(
         at + Vec3::Y * 0.05,
         &[(0.0, 0.0), (0.0, 0.007), (0.015, 0.011), (0.05, 0.0)],
         6,
         rgb(255, 226, 150),
     );
+    p.glow.burns(from, Fire::candle(at + Vec3::Y * 0.055));
     let flame = at + Vec3::Y * 0.08;
     p.halos.push((flame, 0.15, Color::new(1.0, 0.5, 0.22, 0.55)));
     flame

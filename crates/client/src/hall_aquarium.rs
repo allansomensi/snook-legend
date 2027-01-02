@@ -11,11 +11,14 @@ use std::f32::consts::{PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, LEATHER, Lighting, Wall, add_glow, cell, lamp_xs, light, rgb, table_lights, walls,
 };
+use crate::living::{self, Kind, Motes, View};
 use crate::more_halls::{both, wall_box, wall_with_holes};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -602,6 +605,7 @@ fn staghorn(mb: &mut MeshBuilder, base: Vec3, h: f32, seed: i32, branches: i32, 
 
 /// A sea fan: a flat fan of lace on a short stalk, facing `n`.
 fn sea_fan(mb: &mut MeshBuilder, base: Vec3, n: Vec3, r: f32, seed: i32, color: Color) {
+    let first = mb.len();
     let side = Vec3::Y.cross(n).normalize_or_zero();
     let dark = Color::new(color.r * 0.7, color.g * 0.7, color.b * 0.75, 1.0);
     let c = base + Vec3::Y * r * 0.25;
@@ -618,10 +622,12 @@ fn sea_fan(mb: &mut MeshBuilder, base: Vec3, n: Vec3, r: f32, seed: i32, color: 
         tube(mb, c + n * 0.006, edge(k, 1.04) + n * 0.006, r * 0.012, 4, dark);
     }
     tube(mb, c + n * 0.006, edge(blades, 1.04) + n * 0.006, r * 0.012, 4, dark);
+    lively::sway(mb, first, |p| 0.04 * ((p.y - base.y) / r).clamp(0.0, 1.0));
 }
 
 /// A blade of weed swaying up from the sand.
 fn weed(mb: &mut MeshBuilder, base: Vec3, side: Vec3, h: f32, phase: f32, color: Color) {
+    let first = mb.len();
     let steps = 6;
     let p = |t: f32| base + Vec3::Y * h * t + side * (0.09 * h * (t * 5.0 + phase).sin() * t);
     for k in 0..steps {
@@ -630,6 +636,7 @@ fn weed(mb: &mut MeshBuilder, base: Vec3, side: Vec3, h: f32, phase: f32, color:
         let c = Color::new(color.r * (0.7 + 0.5 * t0), color.g * (0.7 + 0.5 * t0), color.b, 1.0);
         mb.quad([p(t0) - w(t0), p(t0) + w(t0), p(t1) + w(t1), p(t1) - w(t1)], [Vec2::ZERO; 4], c);
     }
+    lively::sway(mb, first, |p| 0.13 * ((p.y - base.y) / h).clamp(0.0, 1.0).powi(2) * h);
 }
 
 /// Puts what was added to `mb` since `from` under the water of the tank
@@ -652,19 +659,23 @@ fn submerge(mb: &mut MeshBuilder, from: usize, w: &Wall) {
     }
 }
 
+/// What lives in the tanks: what stands still (or sways), what swims, and
+/// where bubbles rise from, if the scenery lives.
+struct Sea {
+    alive: bool,
+    life: MeshBuilder,
+    swimming: MeshBuilder,
+    vents: Vec<Vec3>,
+}
+
 /// What lives in the tank behind the wall `w` between `a` and `b`: sand,
 /// rocks, corals, sea fans and weed, fish of many colours, a shoal, and
 /// (`shark`) a shark cruising at the back.
-fn reef(
-    mb: &mut MeshBuilder,
-    w: &Wall,
-    (a, b): (f32, f32),
-    seed: i32,
-    quality: Quality,
-    shark: bool,
-) {
+fn reef(sea: &mut Sea, w: &Wall, (a, b): (f32, f32), seed: i32, quality: Quality, shark: bool) {
     let medium = quality >= Quality::Medium;
     let detailed = quality >= Quality::High;
+    let Sea { alive, life: mb, swimming, vents } = sea;
+    let alive = *alive;
     let from = mb.len();
     let sand = |out: f32| SAND + 0.3 * (-out / DEPTH);
     // The sand, rising to the back of the tank.
@@ -782,7 +793,20 @@ fn reef(
         let at = on(w, along, 0.9 + 1.7 * h1(1), -(0.25 + 1.1 * h1(2)));
         let heading = if h1(3) > 0.5 { 1.0 } else { -1.0 };
         let dir = (w.along * heading + w.inward * (h1(4) - 0.5) * 0.7).normalize();
-        fish(mb, at, dir, 0.2 + 0.2 * h1(6), kinds[(h1(5) * 6.0) as usize % 6]);
+        let (long, kind) = (0.2 + 0.2 * h1(6), kinds[(h1(5) * 6.0) as usize % 6]);
+        if alive {
+            // (Its loop stays inside the tank, clear of the glass.)
+            let at = on(w, along, 0.9 + 1.7 * h1(1), -(0.45 + 0.9 * h1(2)));
+            let reach = (0.6 + 1.3 * h1(8)).min(along - a - 0.2).min(b - along - 0.2).max(0.4);
+            let speed = heading * (0.12 + 0.16 * h1(9));
+            let first = swimming.len();
+            fish(swimming, at, w.along * heading, long, kind);
+            submerge(swimming, first, w);
+            let axes = (at, w.along * heading, w.inward * heading);
+            living::swims(swimming, first, axes, (reach, speed.abs(), h1(10) * TAU), long);
+        } else {
+            fish(mb, at, dir, long, kind);
+        }
     }
     if medium {
         // A shoal turning together in the middle of the tank.
@@ -798,7 +822,17 @@ fn reef(
                 -(0.8 + 0.35 * (swirl * 0.7).cos() + 0.1 * (k as f32 * 3.1).sin()),
             );
             let dir = (w.along + Vec3::Y * 0.3 * swirl.cos()).normalize();
-            minnow(mb, at, dir, 0.13, rgb(215, 230, 240));
+            if alive {
+                // (All on one loop, a little apart: they turn together.)
+                let first = swimming.len();
+                minnow(swimming, at, w.along, 0.13, rgb(215, 230, 240));
+                submerge(swimming, first, w);
+                let phase = seed as f32 + 0.12 * hash(k, seed, 521);
+                let axes = (at, w.along, w.inward);
+                living::swims(swimming, first, axes, (1.1, 0.3, phase), 0.13);
+            } else {
+                minnow(mb, at, dir, 0.13, rgb(215, 230, 240));
+            }
         }
     }
     if detailed {
@@ -806,6 +840,10 @@ fn reef(
         for s in 0..2 {
             let along = a + (b - a) * (0.22 + 0.5 * s as f32 + 0.1 * hash(seed, s, 515));
             let out = -(0.5 + 0.5 * hash(seed, s, 517));
+            if alive {
+                vents.push(on(w, along, sand(out), out));
+                continue;
+            }
             for k in 0..9 {
                 let y = sand(out) + 0.2 + k as f32 * 0.3 + 0.1 * hash(seed + s, k, 519);
                 let drift = 0.05 * (k as f32 * 1.9).sin();
@@ -823,7 +861,20 @@ fn reef(
         let at = on(w, (a + b) / 2.0 + 1.8, 2.15, -1.55);
         let dir = (-w.along + w.inward * 0.25).normalize();
         let grey = (rgb(90, 105, 125), rgb(225, 232, 238), None, rgb(80, 95, 115), 0.2);
-        fish(mb, at, dir, 1.7, grey);
+        if alive {
+            let first = swimming.len();
+            fish(swimming, at, w.along, 1.7, grey);
+            submerge(swimming, first, w);
+            let reach = (b - a) / 2.0 - 1.9;
+            let at = on(w, (a + b) / 2.0, 2.15, -1.3);
+            let from = on(w, (a + b) / 2.0 + 1.8, 2.15, -1.55);
+            for v in &mut swimming.vertices[first..] {
+                v.position += at - from;
+            }
+            living::swims(swimming, first, (at, w.along, w.inward), (reach, 0.3, 1.0), 1.7);
+        } else {
+            fish(mb, at, dir, 1.7, grey);
+        }
     }
     submerge(mb, from, w);
 }
@@ -917,7 +968,12 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     let mut glow = MeshBuilder::default();
     let mut sea = MeshBuilder::default();
     let mut tops = MeshBuilder::default();
-    let mut life = MeshBuilder::default();
+    let mut reefs = Sea {
+        alive: kit.alive,
+        life: MeshBuilder::default(),
+        swimming: MeshBuilder::default(),
+        vents: Vec::new(),
+    };
     let mut panes = MeshBuilder::default();
     let mut signs = MeshBuilder::default();
     let mut lights_on = MeshBuilder::default();
@@ -1026,7 +1082,12 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             [vec2(0.0, 0.5), vec2(wide / 3.0, 0.5), vec2(wide / 3.0, 0.0), vec2(0.0, 0.0)],
             rgb(200, 215, 225),
         );
-        reef(&mut life, w, (a, b), i as i32 + 1, quality, i == 0);
+        reef(&mut reefs, w, (a, b), i as i32 + 1, quality, i == 0);
+        let swimming = std::mem::take(&mut reefs.swimming);
+        if kit.alive {
+            let loops = living::tank(w.along, w.inward, 0.24);
+            kit.live(Kind::Swim, swimming, None, loops, Surface::UNLIT);
+        }
         // The glass: a faint sheen over the water.
         panes.quad(
             [
@@ -1312,15 +1373,36 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, brass, None, BRASS);
     lit.shiny(kit, leather, None, LEATHER);
     lit.shiny(kit, signs, signs_tex, BRASS);
-    add_glow(kit, sea, water_tex);
-    add_glow(kit, ports, water_tex);
+    let deep = View { waver: 0.5, drift: 0.02, ..View::STILL };
+    add_view(kit, sea, water_tex, deep);
+    add_view(kit, ports, water_tex, deep);
     let mut both_tops = vault;
     let base = both_tops.len() as u16;
     both_tops.vertices.extend(tops.vertices);
     both_tops.indices.extend(tops.indices.iter().map(|i| i + base));
-    add_glow(kit, both_tops, surface_tex);
-    add_glow(kit, life, None);
-    add_glow(kit, jelly, jelly_tex);
+    let waves = View { waver: 1.0, scroll: vec2(0.012, 0.02), ..View::STILL };
+    add_view(kit, both_tops, surface_tex, waves);
+    add_glow(kit, reefs.life, None);
+    // (They rise, slowly, for ever.)
+    add_view(
+        kit,
+        jelly,
+        jelly_tex,
+        View { waver: 0.35, scroll: vec2(0.004, 0.012), ..View::STILL },
+    );
+    let bubbles = Motes {
+        motion: 1.0,
+        shape: 1.0,
+        glow: 0.7,
+        velocity: vec3(0.0, 0.42, 0.0),
+        life: 6.6,
+        swirl: 0.06,
+        rate: 2.4,
+        growth: 0.6,
+        ..Motes::DRIFT
+    };
+    let pale = Color::new(0.85, 0.96, 1.0, 0.9);
+    kit.float(living::motes_from(bubbles, &reefs.vents, 16, (0.008, 0.022), &[pale]));
     add_glow(kit, lights_on, signs_tex);
     add_glow(kit, glow, None);
     kit.add(light_net, ripple_tex, Surface::UNLIT, Layer::Blended);

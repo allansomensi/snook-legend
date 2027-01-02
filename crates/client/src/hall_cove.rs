@@ -17,11 +17,15 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, add_glow, cell, lamp_xs, light, rgb, smooth, table_lights,
 };
+use crate::living::Fire;
+use crate::living::{Kind, View, Water};
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -113,7 +117,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 }
 
@@ -351,6 +355,7 @@ fn rope(mb: &mut MeshBuilder, a: Vec3, b: Vec3, sag: f32, r: f32, steps: u32, co
 
 /// A flame: three crossed tongues, yellow at the root and red at the tip.
 fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32, w: f32) {
+    let from = mb.indices.len();
     for k in 0..3 {
         let a = k as f32 * 1.05;
         let across = vec3(a.cos(), 0.0, a.sin()) * w;
@@ -372,6 +377,8 @@ fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32, w: f32) {
         mb.indices.extend_from_slice(&[i[0], i[1], i[2], i[0], i[2], i[3]]);
         mb.indices.extend_from_slice(&[i[3], i[2], i[4], i[3], i[4], i[5], i[5], i[4], i[6]]);
     }
+    let fire = if h > 0.1 { Fire::torch(at, h * 1.3, w * 1.9) } else { Fire::candle(at) };
+    mb.burns(from, fire);
 }
 
 /// An iron torch on the rock at `at`, standing out along `n`: a bracket, a
@@ -389,6 +396,7 @@ fn torch(parts: &mut Parts, at: Vec3, n: Vec3) -> Vec3 {
     );
     parts.plain.lathe(head, &[(0.0, 0.065), (0.04, 0.05), (0.06, 0.0)], 8, rgb(60, 30, 14));
     flame(&mut parts.glow, head + Vec3::Y * 0.02, 0.36, 0.075);
+    let from = parts.glow.indices.len();
     ball(
         &mut parts.glow,
         head + Vec3::Y * 0.07,
@@ -397,6 +405,8 @@ fn torch(parts: &mut Parts, at: Vec3, n: Vec3) -> Vec3 {
         rgb(255, 236, 160),
         Vec2::ZERO,
     );
+    // (The heart of the still flame goes with it.)
+    parts.glow.burns(from, Fire::torch(head + Vec3::Y * 0.02, 0.26, 0.1));
     parts.halos.push((head + Vec3::Y * 0.16, 0.5, Color::new(1.0, 0.55, 0.2, 0.55)));
     head + Vec3::Y * 0.16
 }
@@ -1748,7 +1758,9 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     // The sunset beyond the mouth and the water, which shine by themselves.
     let mut sky = MeshBuilder::default();
     board(&mut sky, vec3(FAR, 5.0, 4.0), -Vec3::Z, Vec3::Y, 40.0, 17.8, WHITE);
-    add_glow(kit, sky, sky_tex);
+    // (The painted sea is under the real one's edge.)
+    let view = View { drift: 0.012, clouds: (0.0, 0.5), wide: 2.2, ..View::STILL };
+    add_view(kit, sky, sky_tex, view);
     let mut water = MeshBuilder::default();
     let mut sheet = |from: Vec2, to: Vec2, step: f32| {
         let (nu, nv) =
@@ -1774,7 +1786,19 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     sheet(vec2(-HX, EDGE - 0.05), vec2(X1, 10.4), fine);
     sheet(vec2(-9.5, -6.0), vec2(-HX, 12.0), fine * 1.4);
     sheet(vec2(FAR, -18.0), vec2(-9.5, 26.0), 2.6);
-    add_glow(kit, water, water_tex);
+    let sea = Water {
+        swell: 0.05,
+        ripple: 0.2,
+        scale: 1.0,
+        horizon: vec3(0.95, 0.6, 0.36),
+        zenith: vec3(0.16, 0.17, 0.22),
+        mirror: 0.85,
+        glitter: vec3(1.0, 0.68, 0.36),
+        light: vec3(FAR, 1.4, 4.0),
+        caustics: 0.6,
+        ..Water::SEA
+    };
+    kit.live(Kind::Water, water, water_tex, sea.params(), Surface::UNLIT);
 
     rowing_boat(&mut parts, d);
     store(&mut parts, d);
@@ -1800,7 +1824,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     let Parts { timber, rock, cloth, plain, iron, gold, gems, glow, halos } = parts;
     bake.put(kit, rock, rock_tex, None);
     bake.put(kit, timber, timber_tex, None);
-    bake.put(kit, cloth, atlas_tex, None);
+    bake.put(kit, lively::stir(cloth, 0.02), atlas_tex, None);
     bake.put(kit, plain, None, None);
     bake.put(kit, iron, None, Some(SATIN));
     bake.put(kit, gold, None, Some(BRASS));

@@ -933,6 +933,8 @@ Drag the cue · click a spot	Σύρε τη στέκα · κάνε κλικ σε 
 Time's up: {name}'s shot was played at full power.	Τέλος χρόνου: το χτύπημα του/της {name} παίχτηκε με πλήρη δύναμη.
 Dark room	Σκοτεινή αίθουσα
 A spotlight on the table, the room in shadow.	Ένας προβολέας στο τραπέζι, η αίθουσα στη σκιά.
+Animated scenery	Κινούμενο σκηνικό
+Water, fire, rain, lights and leaves move. Off, they stand still.	Το νερό, η φωτιά, η βροχή, τα φώτα και τα φύλλα κινούνται. Αλλιώς μένουν ακίνητα.
 Hide	Απόκρυψη
 Interface size	Μέγεθος διεπαφής
 Text, buttons and panels.	Κείμενα, κουμπιά και πάνελ.

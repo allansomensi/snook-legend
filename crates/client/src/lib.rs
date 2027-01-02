@@ -37,6 +37,7 @@ mod flags;
 mod fonts;
 mod game;
 // Not wired to the game yet.
+mod atmosphere;
 mod gamepad;
 mod gfx;
 mod hall_alley;
@@ -86,6 +87,7 @@ mod league_art;
 mod league_ui;
 mod legal;
 mod links;
+mod living;
 mod localtime;
 mod medal_art;
 mod medal_detail;
@@ -132,6 +134,8 @@ mod textures;
 mod theme_art;
 mod time_attack;
 mod touch;
+mod tour;
+mod trace;
 mod ui;
 mod update;
 mod util;
@@ -299,7 +303,8 @@ fn window_conf() -> macroquad::conf::Conf {
         platform: macroquad::miniquad::conf::Platform {
             // Vertical sync: no tearing, and no burning the GPU/battery for
             // frames the screen can't show.
-            swap_interval: Some(1),
+            // (Development: unlimited, to measure how long a frame takes.)
+            swap_interval: Some(!crate::dev::flag("SNOOK_LEGEND_NO_VSYNC") as i32),
             // The window's class on X11 (miniquad's own otherwise): the
             // desktop's dock and task switcher find the game's launcher
             // and icon by it (the Flatpak's desktop file has this name).
@@ -488,6 +493,7 @@ async fn game() {
     // Ultra's finishing touches over the scene (made once, when first
     // asked for; none if the graphics card can't).
     let mut post: Option<post::Post> = None;
+    let mut tour = tour::Tour::from_env();
     let mut post_tried = false;
     // A phone's scene in fewer pixels than its screen (see post::Scaled),
     // and how many frames a second it draws (see pace.rs).
@@ -1326,6 +1332,11 @@ async fn game() {
             None => scene::Looks::of(&config.cloth, &config.balls),
         }
         .themed(&config.table, &config.hall);
+        if let Some(t) = &tour {
+            let (mut hall, mut table) = (config.hall.clone(), config.table.clone());
+            t.dress(&mut hall, &mut table);
+            looks = looks.themed(&table, &hall);
+        }
         // An official tournament's game is played in the pro arena.
         if current.as_ref().and_then(|m| m.online.as_ref()).is_some_and(|o| o.tournament.is_some())
             && !match_from_lan
@@ -1380,6 +1391,9 @@ async fn game() {
             cam.eye = vec3(v[0], v[1], v[2]);
             cam.target = vec3(v[3], v[4], v[5]);
             cam.up = Vec3::Y;
+        }
+        if let Some(t) = &tour {
+            t.camera(&mut cam);
         }
         if let Some(m) = current.as_mut()
             && !hud.modal_open()
@@ -1437,7 +1451,7 @@ async fn game() {
             } else {
                 1.0
             };
-        let scaled_on = scene_scale < 0.97
+        let scaled_on = (scene_scale < 0.97 || (tour.is_some() && !post_on))
             && scaled.begin(
                 background,
                 config.msaa.clamp(1, 4).min(post::max_samples()),
@@ -1450,13 +1464,15 @@ async fn game() {
             cam.eye.y > scene::LAMP_Y - 0.05 && cam.eye.x.abs() < 3.5 && cam.eye.z.abs() < 3.0;
         // (Development aid, videos: SNOOK_LEGEND_NO_LAMP keeps it out of a
         // fixed camera's way too.)
-        scene.lamp_visible = !(current.is_some() && (rig.mode == CameraMode::Top || above_lamp))
+        scene.lamp_visible = tour.is_some()
+            || !(current.is_some() && (rig.mode == CameraMode::Top || above_lamp))
             || (crate::dev::var("SNOOK_LEGEND_CAM").is_some()
                 && !crate::dev::flag("SNOOK_LEGEND_NO_LAMP"));
         // Looking down on the table in a game: no cord, fan or beam of the
         // hall in the way.
         scene.clear_over_table = !scene.lamp_visible;
         scene.ball_shadows = config.shadows;
+        scene.animated = config.animated_scenery;
         // A profile picture chosen (in the profile or the settings): kept,
         // and the account's too.
         let picture = avatars::mine();
@@ -1516,8 +1532,15 @@ async fn game() {
             }
             None => {
                 let mut overlay = Overlay::default();
-                if let Some((cue, chalk)) =
-                    showroom.as_ref().filter(|_| in_showroom).and_then(|s| s.cue_on_table(&config))
+                let tour_cue = tour
+                    .as_ref()
+                    .and_then(|t| t.cue())
+                    .map(|c| (c.to_string(), config.chalk.clone()));
+                if let Some((cue, chalk)) = showroom
+                    .as_ref()
+                    .filter(|_| in_showroom)
+                    .and_then(|s| s.cue_on_table(&config))
+                    .or(tour_cue)
                 {
                     // The cue lined up behind the cue ball.
                     if let Some(ball) = menu_rack.iter().find(|b| b.id == BallId::CUE) {
@@ -1561,6 +1584,15 @@ async fn game() {
             p.finish();
         } else if scaled_on {
             scaled.finish();
+        }
+
+        if let Some(t) = tour.as_mut()
+            && !t.frame(scene.is_dressing(), || match &post {
+                Some(p) if post_on => p.picture(),
+                _ => scaled.picture(),
+            })
+        {
+            break;
         }
 
         // Development aid: with SNOOK_LEGEND_SCENE_ONLY, --screenshot saves the 3D
@@ -3006,7 +3038,7 @@ async fn game() {
             || fade > 0.0
             || screen_fade < 1.0
             || online.league_up_showing();
-        pacer.end_frame(config.quality, config.low_at_60, busy, &cam, measuring);
+        pacer.end_frame(config.quality, config.low_at_60, busy, scene.lives(), &cam, measuring);
         next_frame().await;
         retired.clear();
     }

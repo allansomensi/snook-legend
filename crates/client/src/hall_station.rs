@@ -16,11 +16,14 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
+use crate::halls::add_view;
 use crate::halls::{
     GLASS, Lighting, Wall, add_glow, cell, lamp_xs, light, rgb, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -572,7 +575,7 @@ fn space(kit: &mut Kit, quality: Quality, planet_tex: Option<usize>, sky_tex: Op
             );
         }
     }
-    kit.add(stars, None, Surface::UNLIT, Layer::Blended);
+    kit.add(lively::twinkling(stars, 4), None, Surface::UNLIT, Layer::Blended);
 
     // The planet: its ring lies in the plane of its equator, tipped so that
     // one side of it climbs across the windows.
@@ -595,7 +598,13 @@ fn space(kit: &mut Kit, quality: Quality, planet_tex: Option<usize>, sky_tex: Op
         let c = mix([day; 3], [day * 0.75 + 0.2, day * 0.9 + 0.25, day + 0.3], limb * 0.8);
         Color::new(c[0].min(1.0), c[1].min(1.0), c[2].min(1.0), 1.0)
     });
-    kit.add(ball, planet_tex, Surface::UNLIT, Layer::Blended);
+    if kit.alive {
+        // (Its bands go round; its day and its night stay.)
+        let turning = View { scroll: vec2(0.0012, 0.0), ..View::STILL };
+        add_view(kit, ball, planet_tex, turning);
+    } else {
+        kit.add(ball, planet_tex, Surface::UNLIT, Layer::Blended);
+    }
 
     // Three moons: a big grey one and a small icy one off the right-hand
     // port, a small one in the bay. Their craters are baked into their colours.
@@ -1396,7 +1405,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         wall_box(&mut frame, w, (ps, 1.35, 0.05), vec3(0.42, 0.62, 0.1), grey);
         let mut screen = MeshBuilder::default();
         panel(&mut screen, w, (ps, 1.48, 0.124), (0.34, 0.17, 0.0), Some(5));
-        add_glow(kit, screen, screens_tex);
+        add_glow(kit, lively::lit_by(screen, lively::Light::Screen(6)), screens_tex);
         for k in 0..9 {
             let color = if k == 4 { rgb(255, 190, 70) } else { rgb(120, 236, 255) };
             let (dx, dy) = ((k % 3) as f32 * 0.07 - 0.07, (k / 3) as f32 * 0.06);
@@ -1766,9 +1775,9 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, frame, None, (0.5, 50.0, 0.22));
     lit.shiny(kit, dark, None, (0.9, 90.0, 0.4));
     lit.add(kit, stripes, None);
-    lit.add(kit, leaves, None);
+    lit.add(kit, lively::stir(leaves, 0.006), None);
     add_glow(kit, glow, None);
-    add_glow(kit, screen, screens_tex);
+    add_glow(kit, lively::lit_by(screen, lively::Light::Screen(4)), screens_tex);
     clear.bake(|p, n| lit.at(p, n));
     kit.add(clear, None, Surface::baked(1.0, 160.0, 0.1), Layer::Blended);
 

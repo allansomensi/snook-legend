@@ -933,6 +933,8 @@ Drag the cue · click a spot	Przeciągnij kij · kliknij punkt
 Time's up: {name}'s shot was played at full power.	Koniec czasu: uderzenie gracza {name} wykonano z pełną siłą.
 Dark room	Ciemna sala
 A spotlight on the table, the room in shadow.	Światło tylko na stole, reszta sali w cieniu.
+Animated scenery	Animowana sceneria
+Water, fire, rain, lights and leaves move. Off, they stand still.	Woda, ogień, deszcz, światła i liście się poruszają. Po wyłączeniu stoją w miejscu.
 Hide	Ukryj
 Interface size	Rozmiar interfejsu
 Text, buttons and panels.	Teksty, przyciski i panele.

@@ -210,6 +210,11 @@ impl Scaled {
         true
     }
 
+    /// The scene as a picture (see [`Post::picture`]).
+    pub fn picture(&self) -> Option<Image> {
+        Some(self.scene.as_ref()?.texture.get_texture_data())
+    }
+
     /// The scene, stretched over the screen.
     pub fn finish(&self) {
         crate::gfx::set_scene_target(None);
@@ -310,13 +315,36 @@ impl Post {
             into(b, &self.blur_mat, &a.texture, hw, hh);
             src = b.texture.clone();
         }
+        self.compose(&scene.texture, &b.texture);
+    }
+
+    /// The finished scene as a picture (development: the window's own
+    /// pixels are old or black while it is covered or the screen sleeps).
+    pub fn picture(&self) -> Option<Image> {
+        let (scene, (_, glow)) = (self.scene.as_ref()?, self.blur.as_ref()?);
+        let (w, h) = self.size;
+        let rt = target(w, h, 1, false);
+        set_camera(&Camera2D {
+            render_target: Some(rt.clone()),
+            ..Camera2D::from_display_rect(Rect::new(0.0, 0.0, w as f32, h as f32))
+        });
+        self.compose_here(&scene.texture, &glow.texture);
+        set_default_camera();
+        Some(rt.texture.get_texture_data())
+    }
+
+    fn compose(&self, scene: &Texture2D, glow: &Texture2D) {
         // On the window.
         set_default_camera();
-        self.composite.set_texture("Glow", b.texture.clone());
+        self.compose_here(scene, glow);
+    }
+
+    fn compose_here(&self, scene: &Texture2D, glow: &Texture2D) {
+        self.composite.set_texture("Glow", glow.clone());
         self.composite.set_uniform("Params", vec4(0.3, 0.16, 0.012, (get_time() % 100.0) as f32));
         gl_use_material(&self.composite);
         draw_texture_ex(
-            &scene.texture,
+            scene,
             0.0,
             0.0,
             WHITE,

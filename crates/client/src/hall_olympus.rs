@@ -14,9 +14,12 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{Lighting, add_glow, cell, lamp_xs, light, rgb, smooth, table_lights};
+use crate::living::{self, Kind, View, Water};
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing};
 use crate::scene::LAMP_Y;
@@ -114,7 +117,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 
     /// The polished floor: laid a little see-through over its own
@@ -294,6 +297,7 @@ fn arc(mb: &mut MeshBuilder, arc: Arc, r: f32, steps: u32, color: Color) {
 
 /// A flame of several tongues at `at`, `h` high.
 fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32, segs: u32) {
+    let from = mb.indices.len();
     for (k, (dx, dz, s)) in
         [(0.0f32, 0.0f32, 1.0f32), (0.35, 0.1, 0.62), (-0.25, 0.3, 0.7), (-0.1, -0.36, 0.55)]
             .into_iter()
@@ -319,6 +323,7 @@ fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32, segs: u32) {
             v.color = [(c.x * 255.0) as u8, (c.y * 255.0) as u8, (c.z * 255.0) as u8, 255];
         }
     }
+    mb.burns_round(from, at, h * 0.42, h * 1.15);
 }
 
 /// The meshes the temple's things are made in.
@@ -1224,6 +1229,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     }
 
     // --- The far long side: the fountain between laurels and tripods.
+    let mut living_water = MeshBuilder::default();
     {
         let at = vec3(0.0, 0.0, -3.5);
         let m = &mut parts.marble;
@@ -1252,8 +1258,9 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         for v in &mut m.vertices[first..] {
             v.uv.x *= 4.0;
         }
-        parts.water.disc(at + Vec3::Y * 0.42, 0.74, segs * 2, rgb(96, 150, 196));
-        parts.water.disc(at + Vec3::Y * 1.09, 0.42, segs * 2, rgb(110, 164, 204));
+        let pool = if kit.alive { &mut living_water } else { &mut parts.water };
+        pool.disc(at + Vec3::Y * 0.42, 0.74, segs * 2, rgb(96, 150, 196));
+        pool.disc(at + Vec3::Y * 1.09, 0.42, segs * 2, rgb(110, 164, 204));
         let hoop =
             Arc { c: at + Vec3::Y * 0.47, u: Vec3::X * 0.79, v: Vec3::Z * 0.79, turns: (0.0, 1.0) };
         arc(&mut parts.gold, hoop, 0.014, segs * 2, GOLD);
@@ -1272,7 +1279,23 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
                     v: Vec3::Y * 0.67,
                     turns: (0.25, 0.0),
                 };
-                arc(&mut parts.water, fall, 0.012, 6, rgb(206, 228, 246));
+                if kit.alive {
+                    let path: Vec<(Vec3, f32)> = (0..=8)
+                        .map(|k| {
+                            let t = k as f32 / 8.0;
+                            (at + d * (0.43 + 0.16 * t) + Vec3::Y * (1.1 - 0.68 * t * t), 0.05)
+                        })
+                        .collect();
+                    kit.float(living::stream(
+                        &path,
+                        vec3(-d.z, 0.0, d.x),
+                        0.5,
+                        vec3(1.0, 0.96, 0.92),
+                    ));
+                    kit.float(living::spray(&[path[8].0], 12, 0.8));
+                } else {
+                    arc(&mut parts.water, fall, 0.012, 6, rgb(206, 228, 246));
+                }
             }
         }
         if medium {
@@ -1342,8 +1365,18 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     bake.put(kit, parts.fluted, flute_tex, Some(POLISH));
     bake.put(kit, parts.gold, None, Some(GILT));
     bake.put(kit, parts.ornament, ornament_tex, None);
-    bake.put(kit, parts.green, None, None);
+    bake.put(kit, lively::stir(parts.green, 0.03), None, None);
     bake.put(kit, parts.water, None, Some(WATER));
+    let sunrise = Water {
+        ripple: 0.14,
+        horizon: vec3(1.0, 0.72, 0.55),
+        zenith: vec3(0.5, 0.56, 0.78),
+        glitter: vec3(1.0, 0.85, 0.6),
+        light: vec3(-8.0, 5.0, -2.0),
+        caustics: 0.8,
+        ..Water::POOL
+    };
+    kit.live(Kind::Water, living_water, None, sunrise.params(), Surface::UNLIT);
     add_glow(kit, parts.glow, None);
 
     // --- All round: the sky, the sea of clouds, the peaks.
@@ -1372,7 +1405,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     let level = 1.0 - (8.0f32 / 98.0).powf(0.6);
     let mut above = MeshBuilder::default();
     dome(&mut above, &[0.004, 0.12, 0.25, 0.38, 0.5, 0.6, 0.68, 0.73, level], SKY);
-    add_glow(kit, above, sky_tex);
+    add_view(kit, above, sky_tex, View { drift: 0.006, clouds: (0.05, 0.9), ..View::STILL });
     let mut below = MeshBuilder::default();
     dome(&mut below, &[level - 0.014, 0.9, 0.996], SKY - 1.5);
     kit.add(below, sky_tex, Surface::UNLIT, Layer::Blended);
@@ -1405,7 +1438,12 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             sea.indices.extend_from_slice(&[a, a + 1, a + row + 1, a, a + row + 1, a + row]);
         }
     }
-    kit.add(sea, sea_tex, Surface::UNLIT, Layer::Blended);
+    if kit.alive {
+        let waver = View { scroll: vec2(0.004, 0.0015), waver: 0.25, ..View::STILL };
+        add_view(kit, sea, sea_tex, waver);
+    } else {
+        kit.add(sea, sea_tex, Surface::UNLIT, Layer::Blended);
+    }
 
     // The platform's sides, the peaks, the far temple, the nearer clouds.
     let mut far = MeshBuilder::default();

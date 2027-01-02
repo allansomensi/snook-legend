@@ -13,7 +13,10 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
+use crate::halls::add_view;
 use crate::halls::{Lighting, SATIN, cell, lamp_xs, light, rgb, table_lights};
+use crate::living::Fire;
+use crate::living::View;
 use crate::more_halls::{both, fire};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -798,7 +801,16 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             [vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, 0.0), vec2(0.0, 0.0)],
             WHITE,
         );
-        kit.add(view, fjord_tex, Surface::UNLIT, Layer::Solid);
+        let fjord = View {
+            horizon: 0.64,
+            sea: 0.7,
+            drift: 0.012,
+            clouds: (0.0, 0.3),
+            twinkle: 0.4,
+            wide: 2.0,
+            ..View::STILL
+        };
+        add_view(kit, view, fjord_tex, fjord);
         let mut ground = MeshBuilder::default();
         ground.quad(
             [vec3(far, -0.42, -6.0), vec3(far, -0.42, 6.0), vec3(x, 0.0, 6.0), vec3(x, 0.0, -6.0)],
@@ -1272,6 +1284,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
 
 /// A flame: a teardrop of fire with a bright heart.
 fn flame(mb: &mut MeshBuilder, at: Vec3, r: f32, h: f32) {
+    let from = mb.indices.len();
     mb.lathe(
         at,
         &[(0.0, r * 0.5), (h * 0.2, r), (h * 0.55, r * 0.6), (h, 0.0)],
@@ -1284,6 +1297,8 @@ fn flame(mb: &mut MeshBuilder, at: Vec3, r: f32, h: f32) {
         6,
         rgb(255, 226, 130),
     );
+    let fire = if h > 0.15 { Fire::torch(at, h * 1.3, r * 1.9) } else { Fire::candle(at) };
+    mb.burns(from, fire);
 }
 
 /// An axe's head on a haft that runs along `along` at `at`, its edge

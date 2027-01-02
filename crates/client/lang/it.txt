@@ -933,6 +933,8 @@ Drag the cue · click a spot	Trascina la stecca · clicca un punto
 Time's up: {name}'s shot was played at full power.	Tempo scaduto: il tiro di {name} è stato giocato alla massima potenza.
 Dark room	Buio in sala
 A spotlight on the table, the room in shadow.	Un faro sul tavolo, la sala in ombra.
+Animated scenery	Scenario animato
+Water, fire, rain, lights and leaves move. Off, they stand still.	Acqua, fuoco, pioggia, luci e foglie si muovono. Se disattivato, restano fermi.
 Hide	Nascondi
 Interface size	Dimensione interfaccia
 Text, buttons and panels.	Testi, pulsanti e pannelli.

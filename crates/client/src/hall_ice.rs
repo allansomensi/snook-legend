@@ -8,10 +8,13 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
+use crate::halls::add_view;
 use crate::halls::{
     GLASS, Lighting, Wall, add_glow, backdrop, bottles, cell, lamp_xs, light, pool, rgb,
     table_lights, walls,
 };
+use crate::living::Fire;
+use crate::living::View;
 use crate::more_halls::{both, wall_with_holes};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, hoop, tube};
 use crate::scene::LAMP_Y;
@@ -548,6 +551,7 @@ fn fur_throw(
 fn candle(wax: &mut MeshBuilder, flames: &mut MeshBuilder, foot: Vec3, tall: f32) {
     wax.lathe(foot, &[(0.0, 0.018), (tall, 0.018), (tall + 0.004, 0.008)], 7, rgb(236, 226, 200));
     let base = foot + Vec3::Y * (tall + 0.012);
+    let from = flames.indices.len();
     for (side, color) in [(Vec3::X, rgb(255, 176, 70)), (Vec3::Z, rgb(255, 214, 120))] {
         flames.quad(
             [
@@ -560,6 +564,7 @@ fn candle(wax: &mut MeshBuilder, flames: &mut MeshBuilder, foot: Vec3, tall: f32
             color,
         );
     }
+    flames.burns(from, Fire::candle(base));
 }
 
 /// An iron lantern with a candle in it: its foot is at `foot`.
@@ -1357,7 +1362,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, iron, None);
     lit.add(kit, wax, None);
     add_glow(kit, flames, None);
-    add_glow(kit, sky, sky_tex);
+    let lights = View { aurora: 1.0, twinkle: 0.3, wide: 2.4, ..View::STILL };
+    add_view(kit, sky, sky_tex, lights);
     kit.add(panes, None, Surface::baked(1.0, 200.0, 0.6), Layer::Blended);
     kit.add(pools, glow_tex, Surface::UNLIT, Layer::Blended);
     for (p, size, color) in halos {

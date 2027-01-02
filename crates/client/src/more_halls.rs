@@ -8,12 +8,15 @@
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, LEATHER, Lighting, SATIN, Wall, add_glow, backdrop, band, bottles, cell, cushion,
     floor_and_ceiling, lamp_xs, light, potted_plant, rgb, rug, sofa, table_lights, walls,
 };
+use crate::living::View;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, hoop, picture, tube};
 use crate::scene::LAMP_Y;
 use crate::textures;
@@ -123,6 +126,7 @@ pub(crate) fn fire(
     }
     let colors = [rgb(255, 150, 40), rgb(255, 205, 95), rgb(255, 110, 30)];
     let n = (width / 0.07) as i32;
+    let from = flames.indices.len();
     for k in 0..n {
         let s = (k as f32 + 0.5) / n as f32 - 0.5;
         let h = 0.2 + ((k * 37 % 5) as f32) * 0.06 - s.abs() * 0.2;
@@ -142,6 +146,7 @@ pub(crate) fn fire(
             );
         }
     }
+    flames.burns_wide(from, at + Vec3::Y * 0.07, side * width * 0.9, 0.55);
     let e = side * width * 0.45;
     let o = out * 0.12;
     flames.quad(
@@ -274,7 +279,7 @@ pub fn lodge(kit: &mut Kit, quality: Quality, table: Vec2) {
         );
     }
     lit.add(kit, logwall, logs_tex);
-    add_glow(kit, sky, sky_tex);
+    add_view(kit, sky, sky_tex, View { drift: 0.012, clouds: (0.0, 0.3), ..View::STILL });
 
     // Heavy beams across the ceiling and a ridge beam along it.
     let beam = rgb(140, 92, 54);
@@ -789,7 +794,8 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     for (k, m) in screen_meshes.into_iter().enumerate() {
-        add_glow(kit, m, screens[k]);
+        let light = lively::Light::Screen(k as u32);
+        add_glow(kit, lively::lit_by(m, light), screens[k]);
     }
 
     // The bar on the left: a black counter with a light under its lip, a
@@ -896,7 +902,7 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, cabinets, None, (0.8, 60.0, 0.4));
     lit.shiny(kit, chrome, None, BRASS);
     lit.shiny(kit, glass, None, GLASS);
-    add_glow(kit, tubes, None);
+    add_glow(kit, lively::lit_by(tubes, lively::Light::Neon(9)), None);
     add_glow(kit, lightbox, None);
     if medium {
         // The neon's light washing down the walls.
@@ -1237,7 +1243,7 @@ pub fn deco(kit: &mut Kit, quality: Quality, table: Vec2) {
                 rgb(200, 160, 70),
             );
         }
-        lit.add(kit, leaves, None);
+        lit.add(kit, lively::stir(leaves, 0.012), None);
         lit.shiny(kit, pots, None, BRASS);
     }
     lit.add(kit, silk, silk_tex);
@@ -1565,7 +1571,7 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
         for (x, z) in [(HX - 0.7f32, -HZ + 0.7f32), (HX - 0.7, HZ - 0.8), (-HX + 0.8, -HZ + 0.7)] {
             potted_plant(&mut leaves, &mut pots, vec3(x, 0.0, z), 1.7, false, rgb(150, 150, 150));
         }
-        lit.add(kit, leaves, None);
+        lit.add(kit, lively::stir(leaves, 0.012), None);
         lit.add(kit, pots, None);
     }
     lit.add(kit, plaster, None);
@@ -1579,8 +1585,9 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
     for v in sky.vertices.iter_mut().chain(sky2.vertices.iter_mut()) {
         v.color = [196, 196, 210, 255];
     }
-    add_glow(kit, sky, city_tex);
-    add_glow(kit, sky2, city2_tex);
+    let city = View { twinkle: 0.5, drift: 0.01, clouds: (0.0, 0.3), ..View::STILL };
+    add_view(kit, sky, city_tex, city);
+    add_view(kit, sky2, city2_tex, city);
     add_glow(kit, glow, None);
     kit.add(panes, None, Surface::baked(1.0, 200.0, 0.6), Layer::Blended);
     if medium {

@@ -621,7 +621,7 @@ void main() {
         vec3 around = probe_level(at, 2.0);
         // (Less reaches what is under the table's top.)
         float open = Extra.w > 2.5 ? 1.0 : 0.5 + 0.5 * smoothstep(0.0, 0.25, length(max(abs(v_world.xz) - Spot.xy * 0.8, 0.0)));
-        amb = amb * 0.7 + around * 1.15 * open;
+        amb = amb * 0.7 + around * 1.6 * open;
     }
 #endif
     // "Focused" stage: the room falls off into darkness around the table.

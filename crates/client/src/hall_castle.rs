@@ -12,6 +12,7 @@ use crate::halls::{
     Lighting, Wall, add_glow, cell, cushion, floor_and_ceiling, lamp_xs, light, pool, rgb, rug,
     shaft, table_lights, walls,
 };
+use crate::living::Fire;
 use crate::more_halls::{both, fire, hoop_facing, wall_box, wall_with_holes};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, hoop, tube};
 use crate::scene::LAMP_Y;
@@ -167,7 +168,7 @@ fn floor_pool(mb: &mut MeshBuilder, c: Vec3, hx: f32, hz: f32, color: Color) {
 
 /// A flame: a bright drop inside a deeper one, `h` tall.
 fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32, segs: u32) {
-    let first = mb.len();
+    let (first, from) = (mb.len(), mb.indices.len());
     mb.lathe(
         at,
         &[
@@ -187,18 +188,21 @@ fn flame(mb: &mut MeshBuilder, at: Vec3, h: f32, segs: u32) {
         let c = vec3(1.0, 0.93, 0.6).lerp(vec3(1.0, 0.42, 0.1), tx::smooth(0.05, 0.85, t));
         v.color = [(c.x * 255.0) as u8, (c.y * 255.0) as u8, (c.z * 255.0) as u8, 255];
     }
+    mb.burns(from, Fire::torch(at, h * 1.25, h * 0.4));
 }
 
 /// A candle with its flame; returns where the flame burns.
 fn candle(wax: &mut MeshBuilder, flames: &mut MeshBuilder, at: Vec3, h: f32, segs: u32) -> Vec3 {
     wax.lathe(at, &[(0.0, 0.014), (h, 0.013), (h + 0.004, 0.006)], segs, rgb(236, 224, 196));
     let top = at + Vec3::Y * (h + 0.004);
+    let from = flames.indices.len();
     flames.lathe(
         top,
         &[(0.0, 0.0), (0.012, 0.009), (0.03, 0.007), (0.055, 0.0)],
         segs.max(6),
         rgb(255, 206, 110),
     );
+    flames.burns(from, Fire::candle(top));
     top + Vec3::Y * 0.03
 }
 

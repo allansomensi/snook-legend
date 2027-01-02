@@ -933,6 +933,8 @@ Drag the cue · click a spot	Dra kön · klicka på en punkt
 Time's up: {name}'s shot was played at full power.	Tiden är ute: {name}s stöt spelades med full kraft.
 Dark room	Mörkt rum
 A spotlight on the table, the room in shadow.	En spotlight på bordet, rummet i skugga.
+Animated scenery	Rörlig miljö
+Water, fire, rain, lights and leaves move. Off, they stand still.	Vatten, eld, regn, ljus och löv rör sig. Av: allt står stilla.
 Hide	Dölj
 Interface size	Gränssnittets storlek
 Text, buttons and panels.	Text, knappar och paneler.

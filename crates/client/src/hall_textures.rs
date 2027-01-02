@@ -378,6 +378,216 @@ pub fn city(seed: u32) -> Pixels {
     })
 }
 
+/// A big pop-art canvas of a rack of balls seen from above, flat colours
+/// and printer's dots (15:8).
+pub fn rack_canvas() -> Pixels {
+    image_wh_smooth(960, 512, |u, v| {
+        let (x, y) = (u * 15.0 / 8.0, v);
+        // The ground: two flat fields and a sunburst behind the balls.
+        let a = (y - 0.56).atan2(x - 0.94);
+        let ray = ((a / std::f32::consts::TAU * 22.0).rem_euclid(1.0) - 0.5).abs() > 0.25;
+        let mut c = if ray { [0.93, 0.74, 0.20] } else { [0.90, 0.60, 0.14] };
+        let dots = |x: f32, y: f32, r: f32| {
+            let (p, q) = ((x + y) * 48.0, (x - y) * 48.0);
+            let (dx, dy) = (p.rem_euclid(1.0) - 0.5, q.rem_euclid(1.0) - 0.5);
+            dx * dx + dy * dy < r * r
+        };
+        if dots(x, y, 0.42 * smooth(0.45, 1.1, ((x - 0.94).powi(2) + (y - 0.5).powi(2)).sqrt())) {
+            c = [0.82, 0.30, 0.14];
+        }
+        let colors = [
+            [0.95, 0.78, 0.16],
+            [0.12, 0.28, 0.66],
+            [0.82, 0.14, 0.14],
+            [0.36, 0.16, 0.50],
+            [0.94, 0.48, 0.12],
+            [0.10, 0.46, 0.30],
+            [0.46, 0.10, 0.14],
+            [0.07, 0.07, 0.09],
+        ];
+        let r = 0.094f32;
+        let mut k = 0;
+        for row in 0..4 {
+            for i in 0..=row {
+                let bx = 0.94 + (i as f32 - row as f32 / 2.0) * r * 2.06;
+                let by = 0.20 + row as f32 * r * 1.80;
+                let (dx, dy) = (x - bx, y - by);
+                let d = (dx * dx + dy * dy).sqrt();
+                // (A thick dark outline, its shadow to one side.)
+                if d < r + 0.012 {
+                    c = [0.05, 0.05, 0.08];
+                }
+                if d < r {
+                    let own = colors[(k * 5 + 7) % 8];
+                    let striped = k % 2 == 1 && dy.abs() > r * 0.56;
+                    c = if striped { [0.95, 0.93, 0.87] } else { own };
+                    if dx * 0.7 + dy > r * 0.45 && dots(x, y, 0.33) {
+                        c = c.map(|t| t * 0.45);
+                    }
+                    if d < r * 0.36 {
+                        c = [0.95, 0.93, 0.87];
+                    }
+                    if (d - r * 0.16).abs() < r * 0.05 {
+                        c = [0.05, 0.05, 0.08];
+                    }
+                    if (dx + r * 0.45).hypot(dy + r * 0.5) < r * 0.13 {
+                        c = [1.0, 1.0, 1.0];
+                    }
+                }
+                k += 1;
+            }
+        }
+        // The weave of the canvas and a hand's unevenness.
+        let wear = 0.94 + 0.10 * fbm(u * 12.0, v * 6.0, 12, 77, 3);
+        to8(c.map(|t| t * wear))
+    })
+}
+
+/// A tower of a [`metropolis`].
+#[derive(Clone, Copy, Default)]
+struct Tower {
+    /// Its two edges (in the width of the picture) and its roof (v).
+    left: f32,
+    right: f32,
+    top: f32,
+    /// What it looks like: 0 flats, 1 offices, 2 a glass tower.
+    look: u32,
+    id: i32,
+}
+
+/// A great city at night from high up, for the finer qualities (4:1, drawn
+/// once across the whole view): six depths of towers fading into the glow
+/// of the streets, each with its own windows, setbacks, floodlit crowns and
+/// red beacons; avenues of lights running to the horizon.
+pub fn metropolis(seed: u32) -> Pixels {
+    const W: u16 = 2048;
+    const H: u16 = 512;
+    const LAYERS: usize = 6;
+    const HORIZON: f32 = 0.47;
+    // For each depth, which tower is at each column.
+    let mut towers: Vec<Vec<Option<Tower>>> = Vec::new();
+    for layer in 0..LAYERS {
+        let depth = layer as f32 / (LAYERS - 1) as f32;
+        let mut row = vec![None; W as usize];
+        let (mut x, mut k) = (-0.02f32, 0);
+        while x < 1.0 {
+            let id = layer as i32 * 1000 + k;
+            let r = |n: i32| hash(id, n, seed);
+            let wide = (0.062 * (1.0 - depth) + 0.012) * (0.6 + 0.8 * r(0));
+            // (The nearest stand apart, so that the city shows between.)
+            let gap = [0.10, 0.045, 0.02, 0.006, 0.002, 0.0][layer] * r(1) * 2.0;
+            // The heights gather in two districts.
+            let mid = x + wide / 2.0;
+            let town = (-((mid - 0.3) * 6.0).powi(2)).exp() + (-((mid - 0.78) * 8.0).powi(2)).exp();
+            let tall = [0.10, 0.17, 0.19, 0.16, 0.11, 0.06][layer];
+            let high = tall * (0.35 + 0.8 * r(2).powi(2) + 0.9 * town * r(3)) - 0.04;
+            let top = HORIZON - high + [0.10, 0.05, 0.03, 0.02, 0.01, 0.0][layer];
+            let t = Tower { left: x, right: x + wide, top, look: (r(4) * 3.0) as u32, id };
+            let (a, b) = ((x * W as f32) as i32, ((x + wide) * W as f32) as i32);
+            for c in a.max(0)..b.min(W as i32) {
+                row[c as usize] = Some(t);
+            }
+            x += wide + gap;
+            k += 1;
+        }
+        towers.push(row);
+    }
+    image_wh_smooth(W, H, move |u, v| {
+        let column = ((u * W as f32) as usize).min(W as usize - 1);
+        // The glow over the streets, orange and hazy, and the night above.
+        let glow = [0.50, 0.30, 0.20];
+        let mut sky = mix([0.012, 0.018, 0.05], [0.06, 0.07, 0.15], smooth(0.0, 0.40, v));
+        sky = mix(sky, [0.30, 0.20, 0.22], smooth(0.22, 0.50, v).powi(2) * 0.8);
+        let cloud = fbm(u * 10.0, v * 9.0, 10, seed + 9, 4);
+        sky = mix(sky, [0.20, 0.14, 0.17], smooth(0.5, 0.8, cloud) * 0.5 * smooth(0.05, 0.4, v));
+        if v < 0.3 && hash((u * 1024.0) as i32, (v * 256.0) as i32, seed + 5) > 0.9975 {
+            sky = sky.map(|x| x + 0.35);
+        }
+        let mut c = sky;
+        if v > HORIZON {
+            // The ground far below: blocks in the dark, lamps along streets.
+            let d = 0.06 / (v - HORIZON + 0.004);
+            let (gx, gz) = ((u - 0.5) * 4.0 * d * 3.0, d * 3.0);
+            let street = (gx.fract() - 0.5).abs() < 0.10 || (gz.fract() - 0.5).abs() < 0.14;
+            let lamp = hash((gx * 9.0).floor() as i32, (gz * 9.0).floor() as i32, seed + 3);
+            let near = smooth(0.0, 0.5, v - HORIZON);
+            c = if street {
+                mix([0.34, 0.20, 0.10], [1.0, 0.72, 0.40], lamp * lamp)
+            } else if lamp > 0.8 {
+                [0.55, 0.45, 0.32]
+            } else {
+                [0.03, 0.03, 0.045]
+            };
+            c = mix(mix(glow, sky, 0.3), c, 0.25 + 0.75 * smooth(0.0, 0.10, v - HORIZON));
+            c = c.map(|x| x * (1.0 - 0.35 * near));
+        }
+        for (layer, row) in towers.iter().enumerate() {
+            let Some(t) = row[column] else { continue };
+            let x = (u - t.left) / (t.right - t.left);
+            let r = |n: i32| hash(t.id, n, seed);
+            let depth = layer as f32 / (LAYERS - 1) as f32;
+            // A narrower upper part, a mast on some.
+            let side = (x - 0.5).abs() * 2.0;
+            let setback = if r(5) > 0.45 { 0.035 * (1.0 - depth * 0.7) } else { 0.0 };
+            let roof = if side > 0.66 { t.top + setback } else { t.top };
+            let mast = r(6) > 0.7 && side < 0.04 && v > t.top - 0.05 * (1.0 - depth * 0.6);
+            if v < roof && !mast {
+                continue;
+            }
+            let down = v - roof;
+            let mut b = [[0.045, 0.045, 0.06], [0.04, 0.05, 0.07], [0.03, 0.05, 0.085]]
+                [t.look.min(2) as usize];
+            // One face catches the sky, the other the street.
+            b = b.map(|k| k * if x < 0.3 + 0.4 * r(7) { 1.5 } else { 0.85 });
+            if mast && v < roof {
+                let lamp = v < t.top - 0.05 * (1.0 - depth * 0.6) + 0.006;
+                c = if lamp { [1.0, 0.16, 0.10] } else { [0.10, 0.10, 0.13] };
+                break;
+            }
+            // Its windows: how big they are follows how far it stands.
+            let size = 1.0 - depth * 0.62;
+            let columns = ((t.right - t.left) * W as f32 / (5.5 * size + 1.2)).max(3.0).floor();
+            let (wx, wy) = (x * columns, down * H as f32 / (6.5 * size + 1.0));
+            let (i, j) = (wx.floor() as i32, wy.floor() as i32);
+            let (fx, fy) = (wx.fract(), wy.fract());
+            let pane = match t.look {
+                0 => fx > 0.28 && fx < 0.8 && fy > 0.3 && fy < 0.78,
+                1 => fx > 0.12 && fy > 0.42 && fy < 0.85,
+                _ => fx > 0.1 && fy > 0.16,
+            };
+            let own = hash(i + t.id * 31, j, seed + 1);
+            let floor = hash(t.id, j + 50, seed + 2);
+            // (Flats: here and there, warm. Offices: whole floors, cool.)
+            let (on, tint) = match t.look {
+                0 => (own > 0.60, mix([1.0, 0.70, 0.36], [1.0, 0.86, 0.62], own * 2.0 - 1.0)),
+                1 => (floor > 0.55 && own > 0.2 || own > 0.9, [0.92, 0.95, 0.90]),
+                _ => (floor > 0.72 && own > 0.3 || own > 0.86, [0.66, 0.82, 1.0]),
+            };
+            let bright = (0.35 + 0.65 * hash(i, j + t.id * 17, seed + 4)) * (0.95 - 0.35 * depth);
+            if pane && wx > 0.5 && wx < columns - 0.5 {
+                b = if on && down > 0.012 {
+                    tint.map(|k| k * bright)
+                } else {
+                    mix(b, [0.10, 0.12, 0.18], 0.45)
+                };
+            }
+            // A floodlit crown on some, a red light on the tallest.
+            if r(8) > 0.66 && down < 0.045 * size {
+                let crown = [[1.0, 0.72, 0.36], [0.45, 0.75, 1.0], [0.95, 0.42, 0.66]]
+                    [(r(9) * 3.0) as usize % 3];
+                let k = (1.0 - down / (0.045 * size)).powi(2) * 0.6;
+                b = [0, 1, 2].map(|n| b[n] + crown[n] * k);
+            }
+            // The air between: the farther, the more of the city's glow.
+            let low = smooth(-0.02, 0.5, v - t.top);
+            let air = (depth * 0.5 + 0.10 * low).min(0.75);
+            c = mix(b, mix([0.16, 0.14, 0.22], glow, low * 0.6), air);
+            break;
+        }
+        to8(c)
+    })
+}
+
 /// Woven rattan (a lamp shade, chair backs): tileable.
 pub fn rattan() -> Pixels {
     image(128, |u, v| {

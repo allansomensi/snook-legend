@@ -828,16 +828,45 @@ pub fn build(table: &Table, quality: Quality, theme: TableStyle) -> Kit {
             // one, so the light runs across it (a dead flat top read as a
             // cut-out of plain colour).
             let lean = |k: f32| (Vec3::Y + normal_out * k).normalize_or_zero();
+            // (The finer plates have their outer edge rounded over, which
+            // catches the light in a thin line.)
+            let round = if quality >= Quality::High && st.pockets != Pockets::Nets {
+                (ctop - top).min(0.005)
+            } else {
+                0.0
+            };
+            let (e0, e1) = (out2(o0, -round), out2(o1, -round));
             let idx = [
                 cast.push(v3(i0, ctop), Vec2::ZERO, lean(-0.16), c),
                 cast.push(v3(i1, ctop), Vec2::ZERO, lean(-0.16), c),
-                cast.push(v3(o1, ctop), Vec2::ZERO, lean(0.26), c),
-                cast.push(v3(o0, ctop), Vec2::ZERO, lean(0.26), c),
+                cast.push(v3(e1, ctop), Vec2::ZERO, lean(0.26), c),
+                cast.push(v3(e0, ctop), Vec2::ZERO, lean(0.26), c),
             ];
             cast.indices.extend_from_slice(&[idx[0], idx[1], idx[2], idx[0], idx[2], idx[3]]);
+            if round > 0.0 {
+                const STEPS: u32 = 3;
+                let at = |e: Vec2, a: f32, n: Vec3| {
+                    let q = out2(e, round * a.sin());
+                    (vec3(q.x, ctop - round * (1.0 - a.cos()), q.y), n)
+                };
+                let first = cast.len() as u16;
+                for k in 0..=STEPS {
+                    let a = k as f32 / STEPS as f32 * std::f32::consts::FRAC_PI_2;
+                    let n = (Vec3::Y * a.cos() + normal_out * (a.sin() + 0.26 * a.cos()))
+                        .normalize_or_zero();
+                    for e in [e0, e1] {
+                        let (p, n) = at(e, a, n);
+                        cast.push(p, Vec2::ZERO, n, c);
+                    }
+                }
+                for k in 0..STEPS as u16 {
+                    let i = first + 2 * k;
+                    cast.indices.extend_from_slice(&[i, i + 1, i + 3, i, i + 3, i + 2]);
+                }
+            }
             quad(
                 &mut cast,
-                [v3(o0, top), v3(o1, top), v3(o1, ctop), v3(o0, ctop)],
+                [v3(o0, top), v3(o1, top), v3(o1, ctop - round), v3(o0, ctop - round)],
                 z,
                 normal_out,
                 c,
@@ -1400,7 +1429,13 @@ fn pockets(kit: &mut Kit, st: &Style, table: &Table) {
                 };
                 let (d0, d1) = (d(k), d(k + 1));
                 let quad = [c + d0 * r, c + d1 * r, c + d1 * (r + width), c + d0 * (r + width)];
-                lips.quad(quad, [Vec2::ZERO; 4], st.lip);
+                // (Rounded: the light runs along its crown.)
+                let first = lips.len() as u16;
+                for (p, n) in quad.into_iter().zip([d0 * -0.55, d1 * -0.55, d1 * 0.55, d0 * 0.55]) {
+                    lips.push(p, Vec2::ZERO, (Vec3::Y + n).normalize_or_zero(), st.lip);
+                }
+                let corners = [first, first + 1, first + 2, first, first + 2, first + 3];
+                lips.indices.extend_from_slice(&corners);
             }
         };
         if nets {

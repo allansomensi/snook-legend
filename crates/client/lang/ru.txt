@@ -933,6 +933,8 @@ Drag the cue · click a spot	Тяните кий · нажмите на точк
 Time's up: {name}'s shot was played at full power.	Время вышло: удар игрока {name} выполнен в полную силу.
 Dark room	Тёмный зал
 A spotlight on the table, the room in shadow.	Свет только над столом, зал в тени.
+Animated scenery	Живое окружение
+Water, fire, rain, lights and leaves move. Off, they stand still.	Вода, огонь, дождь, огни и листья движутся. Если выключить, они замирают.
 Hide	Скрыть
 Interface size	Размер интерфейса
 Text, buttons and panels.	Текст, кнопки и панели.

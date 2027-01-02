@@ -16,12 +16,15 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::Turn;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, image_wh_smooth, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, LEATHER, Lighting, SATIN, VARNISH, add_glow, cell, lamp_xs, light, rgb, smooth, sofa,
     table_lights,
 };
+use crate::living::View;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -104,7 +107,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 }
 
@@ -547,7 +550,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             sky.indices.extend_from_slice(&[p, p + 1, q + 1, p, q + 1, q]);
         }
     }
-    add_glow(kit, sky, sky_tex);
+    add_view(kit, sky, sky_tex, View { twinkle: 0.8, wide: 1.0, ..View::STILL });
 
     let mut wood = MeshBuilder::default();
     let mut iron = MeshBuilder::default();
@@ -570,7 +573,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
 
     telescope(&mut brass, &mut enamel, &mut iron, &mut plain, round, detailed);
     observing_steps(&mut wood, &mut iron, &mut brass, vec3(4.72, 0.0, 1.45), detailed);
-    orrery(&mut brass, &mut wood, &mut plain, &mut glow, round, medium, detailed);
+    let still = (&mut brass, &mut wood, &mut plain, &mut glow);
+    let planets = orrery(still, round, medium, detailed, kit.alive);
     halos.push((lamps.sun, 0.42, Color::new(1.0, 0.7, 0.3, 0.5)));
 
     // The wall under the slit: the great planisphere over the orrery, a
@@ -681,6 +685,16 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     bake.put(kit, leather, None, Some(LEATHER));
     bake.put(kit, plain, None, None);
     bake.put(kit, sheets, atlas_tex, None);
+    for (k, (mut metal, mut enamel)) in planets.into_iter().enumerate() {
+        // (The inner ones run faster, as they do.)
+        let turn = Turn::round(ORRERY, Vec3::Y, 0.42 / (1.0 + k as f32 * 0.75));
+        metal.bake(|p, n| bake.at(p, n));
+        enamel.bake(|p, n| bake.at(p, n));
+        let (specular, shininess, coat) = BRASS;
+        let brassy = Surface::baked(specular, shininess, coat);
+        kit.add_turning(metal, None, brassy, Layer::Solid, turn);
+        kit.add_turning(enamel, None, Surface::UNLIT, Layer::Solid, turn);
+    }
     add_glow(kit, glow, None);
 
     // The starlight on the floor under the slit, and the lamps' red pools.
@@ -909,17 +923,22 @@ fn observing_steps(
     }
 }
 
+/// The hall's brass, wood, enamel and what shines.
+type Meshes<'a> =
+    (&'a mut MeshBuilder, &'a mut MeshBuilder, &'a mut MeshBuilder, &'a mut MeshBuilder);
+
 /// The orrery: a round table, a drum of clockwork, the sun on its shaft
 /// and the planets on brass arms, inside a ring of the zodiac.
+///
+/// Returns the planets that turn (brass and enamel, nearest first), where
+/// the scenery lives.
 fn orrery(
-    brass: &mut MeshBuilder,
-    wood: &mut MeshBuilder,
-    plain: &mut MeshBuilder,
-    glow: &mut MeshBuilder,
+    (brass, wood, plain, glow): Meshes,
     round: u32,
     medium: bool,
     detailed: bool,
-) {
+    alive: bool,
+) -> Vec<(MeshBuilder, MeshBuilder)> {
     let at = ORRERY;
     wood.lathe(
         at,
@@ -964,7 +983,11 @@ fn orrery(
         (0.94, 3.4, 0.085, rgb(212, 170, 124)),
         (1.12, 5.4, 0.07, rgb(224, 200, 140)),
     ];
+    let mut turning = Vec::new();
     for (k, &(d, a, r, color)) in planets.iter().enumerate() {
+        let mut own = (MeshBuilder::default(), MeshBuilder::default());
+        let (brass, plain) =
+            if alive { (&mut own.0, &mut own.1) } else { (&mut *brass, &mut *plain) };
         let hub = at + Vec3::Y * (1.02 + k as f32 * 0.055);
         let out = vec3(a.cos(), 0.0, a.sin());
         let elbow = hub + out * d;
@@ -984,6 +1007,9 @@ fn orrery(
             // The ringed planet.
             let tilt = vec3(0.3, 1.0, 0.15).normalize();
             spindle(brass, c - tilt * 0.002, tilt, &[(0.0, 0.13), (0.004, 0.13)], 20, BRASS_C);
+        }
+        if alive {
+            turning.push(own);
         }
     }
     // The zodiac: a broad brass ring on four arms.
@@ -1006,6 +1032,7 @@ fn orrery(
             tube(brass, knee, at + Vec3::Y * y + out * 1.22, 0.012, 5, BRASS_DARK);
         }
     }
+    turning
 }
 
 /// The desk: two pedestals of drawers, a leather top, open notebooks, an

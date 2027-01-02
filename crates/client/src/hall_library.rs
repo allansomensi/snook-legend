@@ -17,10 +17,12 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, image_wh_smooth, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, LEATHER, Lighting, SATIN, VARNISH, Wall, add_glow, band, cell, cushion, lamp_xs, light,
     rgb, shaft, smooth, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::{both, wall_box};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, hoop, tube};
 use crate::scene::LAMP_Y;
@@ -111,7 +113,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 }
 
@@ -1119,7 +1121,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             5.0,
             WHITE,
         );
-        add_glow(kit, view, view_tex);
+        let dusk = View { drift: 0.02, clouds: (0.0, 0.5), twinkle: 0.3, wide: 1.0, ..View::STILL };
+        add_view(kit, view, view_tex, dusk);
 
         // Velvet curtains at either side, gathered by a brass tie, on a
         // brass pole with rings.

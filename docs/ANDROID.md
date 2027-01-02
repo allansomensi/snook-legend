@@ -187,7 +187,8 @@ traduções são os mesmos do desktop (`crates/client`). O que é só do Android
     se mexendo (dedo na tela, bolas rolando, o computador ou o adversário
     na mesa, a interface animando) são 60 por segundo (na Baixa, 60 ou 30,
     à escolha do jogador; sem limite na Ultra); parado, 30 (20 na Baixa, 60 na Ultra) e, depois de
-    12 segundos sem toque, 15 (30 na Ultra). Uma câmera girando ganha
+    12 segundos sem toque, 15 (30 na Ultra; 24 na Alta com o cenário
+    animado, que se mexe sozinho). Uma câmera girando ganha
     quadros para não andar aos saltos. Um toque traz o ritmo cheio na hora.
     No desktop é o vsync de sempre; `SNOOK_LEGEND_PACE=1` imita o celular e
     `SNOOK_LEGEND_SCENE_SCALE=0.6` a cena reduzida, para testar.

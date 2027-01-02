@@ -11,12 +11,14 @@ use snook_legend_proto::shop::HallStyle;
 
 use crate::config::Quality;
 use crate::coords::TABLE_HEIGHT;
-use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
+use crate::gfx::{Kit, Layer, MeshBuilder, Surface, lively};
 use crate::hall_textures as tx;
+use crate::living::{Kind, Shaft, View};
 use crate::more_halls as more;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, hoop, picture, tube};
 use crate::scene::LAMP_Y;
 use crate::textures;
+use crate::trace::{self, Tracer};
 
 pub(crate) fn rgb(r: u8, g: u8, b: u8) -> Color {
     Color::from_rgba(r, g, b, 255)
@@ -24,7 +26,9 @@ pub(crate) fn rgb(r: u8, g: u8, b: u8) -> Color {
 
 /// The hall `style` around a table of half size `table` (with its rails).
 pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
-    let mut kit = Kit::default();
+    // The scenery lives on High and Ultra (see [`crate::living`]).
+    let alive = quality >= Quality::High && crate::living::ready();
+    let mut kit = Kit { alive, ..Kit::default() };
     let reach = lamp_reach(table);
     let grow = reach - 0.45;
     match style {
@@ -236,6 +240,16 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
             _ => lamp_haze(&mut kit, quality, reach, shade, warm),
         }
     }
+    if quality == Quality::Ultra {
+        let tracer = Tracer::new(&kit, Some(table));
+        trace::relight(&mut kit, &tracer);
+        // (Without the table: seen from over it, it would hide the floor, and
+        // its own sides would mirror its cloth.)
+        let mut probe = trace::probe(&kit, &Tracer::new(&kit, None));
+        trace::adapt(&mut kit, &mut probe);
+        kit.probe = Some(probe);
+    }
+    crate::atmosphere::fill(&mut kit, quality, style);
     kit
 }
 
@@ -529,6 +543,21 @@ impl Lighting {
         lit
     }
 
+    /// High and Ultra, whose shadows and dark corners take light away, get
+    /// it back from the room's own lights (all but the lamps over the
+    /// table, `lights` times as strong) and from what the walls shed on one
+    /// another (`ambient` times as much).
+    pub(crate) fn fuller(mut self, lights: f32, ambient: f32) -> Lighting {
+        if self.gloss {
+            let over_table = |l: &Light| l.pos.z == 0.0 && l.pos.y == TABLE_HEIGHT + 0.93;
+            for l in self.lights.iter_mut().filter(|l| !over_table(l)) {
+                l.power *= lights;
+            }
+            self.ambient *= ambient;
+        }
+        self
+    }
+
     /// Adds a box that casts shadows (before anything is baked).
     pub(crate) fn occlude(&mut self, min: Vec3, max: Vec3) {
         self.occluders.push(Occluder { min: min.min(max), max: min.max(max) });
@@ -690,7 +719,7 @@ impl Lighting {
         layer: Layer,
     ) {
         b.bake(|p, n| self.at(p, n));
-        kit.add(b, tex, surface, layer);
+        kit.add_baked(b, tex, surface, layer);
     }
 }
 
@@ -713,6 +742,11 @@ pub(crate) const BRASS: (f32, f32, f32) = (1.6, 90.0, 0.6);
 pub(crate) const GLASS: (f32, f32, f32) = (2.0, 160.0, 0.8);
 pub(crate) const LEATHER: (f32, f32, f32) = (0.3, 24.0, 0.12);
 pub(crate) const SATIN: (f32, f32, f32) = (0.18, 20.0, 0.1);
+
+/// A painted view that moves (see [`View`]) where the scenery lives.
+pub(crate) fn add_view(kit: &mut Kit, b: MeshBuilder, tex: Option<usize>, view: View) {
+    kit.live(Kind::View, b, tex, view.params(), Surface::UNLIT);
+}
 
 /// Things that shine by themselves (bulbs, flames, the sky outside).
 pub(crate) fn add_glow(kit: &mut Kit, b: MeshBuilder, tex: Option<usize>) {
@@ -1000,6 +1034,7 @@ pub(crate) fn potted_plant(
 pub(crate) fn shaft(mb: &mut MeshBuilder, corners: [Vec3; 4], floor: [Vec3; 4], color: Color) {
     // Bright at the window, fading to nothing on the floor.
     let fade = Color::new(color.r, color.g, color.b, 0.0);
+    let from = mb.indices.len();
     for k in 0..4 {
         let (a, b) = (corners[k], corners[(k + 1) % 4]);
         let (c, d) = (floor[(k + 1) % 4], floor[k]);
@@ -1011,6 +1046,7 @@ pub(crate) fn shaft(mb: &mut MeshBuilder, corners: [Vec3; 4], floor: [Vec3; 4], 
         ];
         mb.indices.extend_from_slice(&[i[0], i[1], i[2], i[0], i[2], i[3]]);
     }
+    mb.shafts.push((from..mb.indices.len(), Shaft { top: corners, foot: floor, color }));
 }
 
 /// A pool of light on a wall (the glow texture).
@@ -1103,7 +1139,8 @@ fn beach(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     lights.push(light(vec3(0.0, 2.2, -3.3), vec3(1.0, 0.75, 0.45), 0.6, true));
-    let mut lit = Lighting::new(quality, lights, vec3(0.34, 0.24, 0.24), table, 2.4);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.34, 0.24, 0.24), table, 2.4).fuller(1.7, 1.35);
     // The bar casts a shadow.
     lit.occlude_box(vec3(0.0, 0.53, -3.35), vec3(4.1, 1.06, 0.74));
     let cell = cell(quality);
@@ -1182,8 +1219,10 @@ fn beach(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     lit.add(kit, planks, wall_tex);
-    add_glow(kit, sky_sun, sun_tex);
-    add_glow(kit, sky, palms_tex);
+    let sea = View { horizon: 0.62, sea: 1.0, drift: 0.02, clouds: (0.0, 0.5), ..View::STILL };
+    add_view(kit, sky_sun, sun_tex, View { wide: 3.0, ..sea });
+    // (Palms stand before this one's sky: its clouds stay.)
+    add_view(kit, sky, palms_tex, View { drift: 0.0, wide: 1.3, ..sea });
 
     // Roof beams: round poles across the room.
     let mut poles = MeshBuilder::default();
@@ -1334,7 +1373,7 @@ fn beach(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, glass, None, GLASS);
     lit.add(kit, fruit, None);
     lit.add(kit, stools, None);
-    lit.add(kit, leaves, None);
+    lit.add(kit, lively::stir(leaves, 0.03), None);
     lit.add(kit, pots, None);
     lit.add(kit, board, None);
 
@@ -1479,7 +1518,8 @@ fn club(kit: &mut Kit, quality: Quality, table: Vec2) {
         lights.push(light(vec3(x, 1.0, HZ - 0.9), vec3(0.9, 0.85, 0.55), 0.35, false));
     }
     lights.push(light(vec3(0.0, 2.6, -HZ + 0.8), vec3(1.0, 0.78, 0.5), 0.5, true));
-    let mut lit = Lighting::new(quality, lights, vec3(0.24, 0.18, 0.13), table, 3.1);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.24, 0.18, 0.13), table, 3.1).fuller(1.8, 1.5);
     // The fireplace's surround, the bookshelves and the sofa cast shadows.
     lit.occlude_box(vec3(-HX + 0.2, 0.62, 0.0), vec3(0.42, 1.24, 2.0));
     lit.occlude_box(vec3(0.0, 1.45, -HZ + 0.19), vec3(7.0, 2.9, 0.34));
@@ -1724,6 +1764,7 @@ fn club(kit: &mut Kit, quality: Quality, table: Vec2) {
         );
     }
     let flame_colors = [rgb(255, 150, 40), rgb(255, 200, 90), rgb(255, 112, 32)];
+    let from = flames.indices.len();
     for k in 0..9 {
         let z = -0.32 + k as f32 * 0.08;
         let h = 0.16 + ((k * 37 % 5) as f32) * 0.05;
@@ -1739,6 +1780,7 @@ fn club(kit: &mut Kit, quality: Quality, table: Vec2) {
             flame_colors[k % 3],
         );
     }
+    flames.burns_wide(from, vec3(fx + 0.17, 0.09, 0.0), Vec3::Z * 0.66, 0.5);
     // Embers glowing under the logs.
     flames.quad(
         [
@@ -1950,7 +1992,8 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
     let (brick_px, concrete_px, city_px) = std::thread::scope(|s| {
         let brick = s.spawn(tx::brick);
         let concrete = s.spawn(tx::concrete);
-        let city = s.spawn(|| tx::city(5));
+        let city =
+            s.spawn(|| if quality >= Quality::High { tx::metropolis(5) } else { tx::city(5) });
         (
             brick.join().expect("brick"),
             concrete.join().expect("concrete"),
@@ -1973,7 +2016,7 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
     }
     lights.push(light(vec3(-HX + 0.2, 2.0, 0.6), vec3(0.3, 0.9, 1.0), 0.35, false));
     lights.push(light(vec3(-2.6, 1.2, HZ - 1.2), vec3(1.0, 0.72, 0.45), 0.4, false));
-    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.2, 0.24), table, 2.6);
+    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.2, 0.24), table, 2.6).fuller(1.9, 1.5);
     // The bar along the right wall and the sofa cast shadows.
     lit.occlude_box(vec3(HX - 0.7, 0.53, 0.0), vec3(0.7, 1.06, 3.6));
     lit.occlude_box(vec3(-HX + 0.65, 0.4, -1.6), vec3(0.9, 0.8, 2.2));
@@ -2034,7 +2077,12 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     lit.add(kit, bricks, brick_tex);
-    add_glow(kit, sky, city_tex);
+    add_view(
+        kit,
+        sky,
+        city_tex,
+        View { twinkle: 0.5, drift: 0.01, clouds: (0.0, 0.4), ..View::STILL },
+    );
 
     // Black steel beams and silver ducts under the ceiling.
     let mut ducts = MeshBuilder::default();
@@ -2179,6 +2227,13 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
             tube(&mut neon, nc + a, nc + b, 0.01, 6, cyan);
         }
         pool(&mut pools, nc, Vec3::X, 2.0, 2.0, Color::new(0.3, 0.85, 1.0, 0.16));
+        // A great canvas on the brick, in a thin black frame.
+        let at = vec3(-0.75, 1.85, HZ - 0.05);
+        steel.cuboid(at, vec3(2.68, 1.48, 0.06), 0.0, black, 1.0);
+        let mut canvas = MeshBuilder::default();
+        picture(&mut canvas, at - Vec3::Z * 0.045, -Vec3::X, Vec3::Y, 2.58, 1.376, WHITE);
+        let canvas_tex = Some(kit.texture(tx::rack_canvas(), false));
+        lit.add(kit, canvas, canvas_tex);
         // A big factory clock on the front wall.
         let cc = vec3(2.2, 2.05, HZ - 0.04);
         disc_facing(&mut steel, cc, -Vec3::Z, 0.45, 40, black);
@@ -2218,10 +2273,10 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, glass, None, GLASS);
     lit.add(kit, stools, None);
     lit.shiny(kit, leather, None, LEATHER);
-    lit.add(kit, plants, None);
+    lit.add(kit, lively::stir(plants, 0.012), None);
     lit.add(kit, pots, None);
     add_glow(kit, glow, None);
-    add_glow(kit, neon, None);
+    add_glow(kit, lively::lit_by(neon, lively::Light::Neon(3)), None);
     kit.add(pools, glow_tex, Surface::UNLIT, Layer::Blended);
     kit.add(shafts, None, Surface::UNLIT, Layer::Blended);
 }

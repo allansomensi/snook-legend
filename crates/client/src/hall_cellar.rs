@@ -18,6 +18,7 @@ use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, Wall, add_glow, cell, lamp_xs, light, pool, rgb, shaft,
     table_lights, walls,
 };
+use crate::living::Fire;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -579,10 +580,12 @@ fn candle(wax: &mut MeshBuilder, flames: &mut MeshBuilder, at: Vec3, h: f32, r: 
     turned(wax, at, Vec3::Y, &[(0.0, r), (h, r), (h + 0.004, 0.0)], 6, pale);
     let flame = [(0.0, 0.0), (0.012, 0.011), (0.03, 0.009), (0.062, 0.0)];
     let tip = at + Vec3::Y * (h + 0.012);
+    let from = flames.indices.len();
     turned(flames, tip, Vec3::Y, &flame, 6, (rgb(255, 196, 104), 1.0, 1.0));
     // Its white heart swells out of the foot of the flame.
     let heart = [(0.0, 0.0), (0.011, 0.0125), (0.024, 0.0)];
     turned(flames, tip, Vec3::Y, &heart, 4, (rgb(255, 244, 214), 1.0, 1.0));
+    flames.burns(from, Fire::candle(tip));
     tip + Vec3::Y * 0.03
 }
 

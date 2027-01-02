@@ -519,6 +519,16 @@ impl SettingsScreen {
                     t("A spotlight on the table, the room in shadow."),
                     &mut config.focused_scene,
                 );
+                // (Low and Medium have nothing that moves.)
+                if config.quality >= Quality::High {
+                    switch_row(
+                        rows,
+                        ui,
+                        t("Animated scenery"),
+                        t("Water, fire, rain, lights and leaves move. Off, they stand still."),
+                        &mut config.animated_scenery,
+                    );
+                }
                 switch_row(
                     rows,
                     ui,

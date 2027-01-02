@@ -13,9 +13,11 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     Lighting, SATIN, Wall, add_glow, cell, lamp_xs, light, rgb, smooth, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::{both, wall_box, wall_with_holes, window_frame};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -1745,7 +1747,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, body, atlas_tex, (1.0, 90.0, 0.5));
     lit.shiny(kit, sheets, sheet_tex, SATIN);
     add_glow(kit, glow, None);
-    add_glow(kit, view, view_tex);
+    let dusk = View { drift: 0.01, clouds: (0.0, 0.4), twinkle: 0.4, ..View::STILL };
+    add_view(kit, view, view_tex, dusk);
     kit.add(glass, None, Surface::baked(1.2, 160.0, 0.6), Layer::Blended);
 }
 

@@ -12,6 +12,7 @@ use std::f32::consts::{PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, smooth, to8};
 use crate::halls::{
@@ -1417,8 +1418,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, p.bark, bark_tex);
     lit.add(kit, p.thatch, thatch_tex);
     lit.add(kit, p.plain, None);
-    lit.add(kit, p.leaves, None);
-    lit.add(kit, p.cloth, patch_tex);
+    lit.add(kit, lively::stir(p.leaves, 0.045), None);
+    lit.add(kit, lively::stir(p.cloth, 0.012), patch_tex);
     lit.shiny(kit, p.brass, None, BRASS);
     add_glow(kit, p.glowing, None);
     kit.add(p.glass, None, Surface::baked(1.2, 120.0, 0.5), Layer::Blended);
@@ -1442,7 +1443,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             }
             let uv = on_floor.map(|q| vec2(q.x, q.z) / 1.9);
             face(&mut sunlight, on_floor, uv, Vec3::Y, gold);
-            if detailed && k % 2 == 0 {
+            if detailed && k.is_multiple_of(2) {
                 shaft(&mut shafts, open, on_floor, Color::new(1.0, 0.84, 0.5, 0.06));
             }
         };

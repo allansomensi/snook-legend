@@ -18,6 +18,7 @@ use crate::hall_textures::{mix, smooth, to8};
 use crate::halls::{
     BRASS, Lighting, SATIN, Wall, add_glow, cell, lamp_xs, light, rgb, table_lights, walls,
 };
+use crate::living::{self, Kind, Motes, Water};
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -665,6 +666,9 @@ struct Parts {
     glow: MeshBuilder,
     /// Pools of light on the floor.
     pools: MeshBuilder,
+    /// The still pool, where the scenery lives.
+    pool: MeshBuilder,
+    alive: bool,
     /// Light lying on the water.
     shine: MeshBuilder,
     halos: Vec<(Vec3, f32, Color)>,
@@ -934,7 +938,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.occlude(vec3(4.05, 0.0, -2.35), vec3(4.95, 0.9, -1.45));
     lit.occlude(vec3(-5.1, 0.0, 2.7), vec3(-4.2, 0.9, 3.5));
 
-    let mut p = Parts::default();
+    let mut p = Parts { alive: kit.alive, ..Parts::default() };
     let walls = walls();
 
     // The floor of trodden earth.
@@ -1028,6 +1032,33 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     if d.medium {
         kit.add(p.pools, glow_tex, Surface::UNLIT, Layer::Blended);
         kit.add(p.shine, None, Surface::UNLIT, Layer::Blended);
+    }
+    if kit.alive {
+        // Drops from the roof keep it from ever lying quite still.
+        let black = Water {
+            ripple: 0.07,
+            scale: 0.4,
+            speed: 0.5,
+            horizon: vec3(0.1, 0.5, 0.62),
+            zenith: vec3(0.08, 0.09, 0.16),
+            mirror: 1.3,
+            glitter: vec3(0.4, 0.95, 1.0),
+            light: vec3(5.2, 1.0, 3.7),
+            caustics: 0.0,
+            ..Water::POOL
+        };
+        kit.live(Kind::Water, p.pool, None, black.params(), Surface::UNLIT);
+        let drip = Motes {
+            motion: 2.0,
+            streak: 0.02,
+            velocity: vec3(0.0, 0.0, 0.0),
+            life: 0.75,
+            swirl: 0.0,
+            ..Motes::DRIFT
+        };
+        let from = [vec3(4.2, 2.75, 2.9), vec3(4.7, 2.75, 2.4)];
+        let water = [Color::new(0.7, 0.95, 1.0, 0.9)];
+        kit.float(living::motes_from(drip, &from, 1, (0.004, 0.005), &water));
     }
     for (at, size, color) in p.halos {
         kit.glow(at, size, color, false);
@@ -1770,17 +1801,18 @@ fn pond(p: &mut Parts, d: Detail) {
         (a, vec3(c.x + a.cos() * r * 1.05, c.y, c.z + a.sin() * r * 0.9))
     };
     // The water: black, with the glow of the crystals lying on it.
-    let ci = p.crystal.push(c, Vec2::ZERO, Vec3::Y, rgb(6, 20, 32));
-    let first = p.crystal.len() as u16;
+    let black = if p.alive { &mut p.pool } else { &mut p.crystal };
+    let ci = black.push(c, Vec2::ZERO, Vec3::Y, rgb(6, 20, 32));
+    let first = black.len() as u16;
     for k in 0..n {
         let (a, at) = edge(k);
         // Brighter towards the corner, where the crystals stand.
         let toward = (0.5 + 0.5 * (a - 0.75).cos()).powi(2);
         let tone = mix([0.015, 0.03, 0.05], [0.08, 0.36, 0.5], toward * 0.85);
-        p.crystal.push(at, Vec2::ZERO, Vec3::Y, Color::new(tone[0], tone[1], tone[2], 1.0));
+        black.push(at, Vec2::ZERO, Vec3::Y, Color::new(tone[0], tone[1], tone[2], 1.0));
     }
     for k in 0..n as u16 {
-        p.crystal.indices.extend_from_slice(&[ci, first + (k + 1) % n as u16, first + k]);
+        black.indices.extend_from_slice(&[ci, first + (k + 1) % n as u16, first + k]);
     }
     // Their reflections: streaks of light on the water.
     for (k, (dx, dz, len, col)) in [

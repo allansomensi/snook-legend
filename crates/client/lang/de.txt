@@ -933,6 +933,8 @@ Drag the cue · click a spot	Queue ziehen · Punkt anklicken
 Time's up: {name}'s shot was played at full power.	Zeit abgelaufen: Der Stoß von {name} wurde mit voller Kraft gespielt.
 Dark room	Dunkler Raum
 A spotlight on the table, the room in shadow.	Ein Spot auf den Tisch, der Raum im Schatten.
+Animated scenery	Animierte Umgebung
+Water, fire, rain, lights and leaves move. Off, they stand still.	Wasser, Feuer, Regen, Lichter und Blätter bewegen sich. Aus: alles steht still.
 Hide	Ausblenden
 Interface size	Größe der Oberfläche
 Text, buttons and panels.	Texte, Schaltflächen und Felder.

@@ -933,6 +933,8 @@ Drag the cue · click a spot	I-drag ang cue · i-click ang isang puwesto
 Time's up: {name}'s shot was played at full power.	Ubos na ang oras: nilaro nang buong lakas ang tira ni {name}.
 Dark room	Madilim na kuwarto
 A spotlight on the table, the room in shadow.	Spotlight sa mesa, nasa dilim ang kuwarto.
+Animated scenery	Gumagalaw na tanawin
+Water, fire, rain, lights and leaves move. Off, they stand still.	Gumagalaw ang tubig, apoy, ulan, ilaw at mga dahon. Kapag naka-off, hindi sila gumagalaw.
 Hide	Itago
 Interface size	Laki ng interface
 Text, buttons and panels.	Text, mga button at panel.

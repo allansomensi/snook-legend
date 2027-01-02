@@ -212,6 +212,8 @@ How it is built and published: [docs/ANDROID.md](docs/ANDROID.md). How releases 
   from the furniture and halos round the lights; Ultra adds reflections in
   polished floors and sharper textures. Plus anti-aliasing (off, 2×,
   4×, 8×) and full screen, so it runs on old laptops and looks sharp on gaming PCs.
+  On High and Ultra the halls are alive (water, fire, weather, lights); "Animated scenery" in
+  the settings stops them.
 - **Small and fast**: a single executable of about 20 MB that runs on OpenGL 2.1 / GLES 2, so it works
   on practically any PC, including old integrated GPUs. Textures and sounds
   (modal synthesis) are generated at start-up; the only bundled files are the

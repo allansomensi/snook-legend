@@ -933,6 +933,8 @@ Drag the cue · click a spot	Húzd a dákót · kattints egy pontra
 Time's up: {name}'s shot was played at full power.	Lejárt az idő: {name} lökése teljes erővel ment el.
 Dark room	Sötét terem
 A spotlight on the table, the room in shadow.	Reflektor az asztalon, a terem árnyékban.
+Animated scenery	Animált környezet
+Water, fire, rain, lights and leaves move. Off, they stand still.	A víz, a tűz, az eső, a fények és a levelek mozognak. Kikapcsolva mozdulatlanok.
 Hide	Elrejtés
 Interface size	Felület mérete
 Text, buttons and panels.	Szövegek, gombok és panelek.

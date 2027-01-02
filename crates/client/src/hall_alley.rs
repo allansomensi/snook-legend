@@ -18,9 +18,11 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, image_wh_smooth, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     Light, Lighting, Wall, add_glow, band, cell, lamp_xs, light, rgb, smooth, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing};
 use crate::scene::LAMP_Y;
@@ -95,7 +97,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 }
 
@@ -454,7 +456,7 @@ fn lantern(p: &mut Parts, at: Vec3, r: f32, c: [f32; 3], d: Detail) {
     // Brighter round the bulb in its middle, ribbed like paper on bamboo.
     for (k, v) in p.glow.vertices[first..].iter_mut().enumerate() {
         let h = ((v.position.y - mid.y) / (r * 1.15)).abs();
-        let rib = if (k / (d.segs as usize + 1)) % 2 == 0 { 1.0 } else { 0.86 };
+        let rib = if (k / (d.segs as usize + 1)).is_multiple_of(2) { 1.0 } else { 0.86 };
         let k = (1.0 - 0.45 * h * h) * rib;
         for (ch, base) in v.color.iter_mut().zip(c) {
             *ch = ((base * 0.75 + 0.25) * k * 255.0).min(255.0) as u8;
@@ -570,8 +572,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
 
     bake.put(kit, p.plaster, plaster_tex, None);
     bake.put(kit, p.ground, ground_tex, Some((1.0, 70.0, 0.5)));
-    add_glow(kit, p.upper, windows_tex);
-    add_glow(kit, sky, sky_tex);
+    add_view(kit, p.upper, windows_tex, View { twinkle: 0.35, ..View::STILL });
+    add_view(kit, sky, sky_tex, View { drift: 0.02, twinkle: 0.3, ..View::STILL });
     add_glow(kit, street, street_tex);
     bake.put(kit, p.plain, None, Some((0.25, 24.0, 0.1)));
     bake.put(kit, p.metal, None, Some((0.9, 60.0, 0.4)));
@@ -579,11 +581,13 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     add_glow(kit, p.screens, atlas_tex);
     add_glow(kit, p.glow, None);
     kit.add(p.streaks, glow_tex, Surface::UNLIT, Layer::Blended);
-    if d.high {
+    if d.high && !kit.alive {
         let mut sheets = MeshBuilder::default();
         rain(&mut sheets);
         let rain_tex = Some(kit.texture(rain_streaks(), true));
         kit.add(sheets, rain_tex, Surface::UNLIT, Layer::Blended);
+    }
+    if d.high {
         for (at, size, color) in p.halos {
             kit.glow(at, size, color, false);
         }
@@ -1659,7 +1663,7 @@ pub fn lamp(kit: &mut Kit, quality: Quality, reach: f32) {
         // shows through.
         for (k, v) in glow.vertices[first..].iter_mut().enumerate() {
             let h = (v.position.y - mid.y) / tall;
-            let rib = if (k / (segs as usize + 1)) % 2 == 0 { 1.0 } else { 0.9 };
+            let rib = if (k / (segs as usize + 1)).is_multiple_of(2) { 1.0 } else { 0.9 };
             let k = (0.86 - 0.16 * h) * rib;
             v.color = [(255.0 * k) as u8, (240.0 * k) as u8, (205.0 * k) as u8, 255];
         }

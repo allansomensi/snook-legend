@@ -13,10 +13,12 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, Wall, add_glow, backdrop, bottles, cell, floor_and_ceiling,
     lamp_xs, light, pool, rgb, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::{both, wall_box, wall_with_holes, window_frame};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -960,7 +962,8 @@ fn shell(
         }
     }
     lit.add(kit, wall, boards_tex);
-    add_glow(kit, sky, desert_tex);
+    let dusk = View { drift: 0.012, clouds: (0.0, 0.4), heat: 1.0, horizon: 1.01, ..View::STILL };
+    add_view(kit, sky, desert_tex, dusk);
 
     // Hewn beams across the ceiling, on a plate along each long wall.
     let beam = rgb(118, 82, 54);

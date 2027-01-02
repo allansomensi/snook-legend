@@ -15,11 +15,14 @@ use std::f32::consts::{PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     Lighting, SATIN, Wall, add_glow, cell, lamp_xs, light, rgb, smooth, table_lights, walls,
 };
+use crate::living::{self, Kind, View};
 use crate::more_halls::{both, wall_box};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -246,6 +249,7 @@ fn hook(mb: &mut MeshBuilder, at: Vec3) {
 fn flames(mb: &mut MeshBuilder, at: Vec3, side: Vec3, width: f32, height: f32, seed: i32) {
     let out = Vec3::Y.cross(side).normalize_or_zero();
     let n = ((width / 0.07) as i32).max(2);
+    let from = mb.indices.len();
     for k in 0..n {
         let s = (k as f32 + 0.5) / n as f32 - 0.5;
         let h = height * (0.55 + 0.6 * hash(k, seed, 521) - s.abs() * 0.7);
@@ -262,6 +266,7 @@ fn flames(mb: &mut MeshBuilder, at: Vec3, side: Vec3, width: f32, height: f32, s
             mb.indices.extend_from_slice(&[i[0], i[1], i[2], i[0], i[2], i[4], i[4], i[2], i[3]]);
         }
     }
+    mb.burns_wide(from, at, side * width, height * 1.25);
 }
 
 /// A sword standing point down at `at`: a steel blade, a guard, a bound
@@ -586,7 +591,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             CRATER.y * 1.8,
             WHITE,
         );
-        add_glow(kit, sky, sky_tex);
+        let smoke = View { drift: 0.05, ..View::STILL };
+        add_view(kit, sky, sky_tex, smoke);
         // Sparks drifting up the shaft.
         if detailed {
             for k in 0..14 {
@@ -653,7 +659,16 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         );
         let mut view = MeshBuilder::default();
         board(&mut view, vec3(0.0, 1.3, -HZ - 1.7), Vec3::X, Vec3::Y, 10.0, 5.0, WHITE);
-        add_glow(kit, view, lake_tex);
+        let lake = View {
+            horizon: 0.56,
+            sea: 0.55,
+            drift: 0.02,
+            clouds: (0.0, 0.3),
+            heat: 2.0,
+            wide: 2.0,
+            ..View::STILL
+        };
+        add_view(kit, view, lake_tex, lake);
         halos.push((vec3(0.0, 1.2, -HZ - 0.4), 1.3, Color::new(1.0, 0.36, 0.12, 0.2)));
     }
 
@@ -732,7 +747,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
                 mb_quad(&mut fall, [p, p + 1, p + 5, p + 4]);
             }
         }
-        add_glow(kit, fall, fall_tex);
+        let run = living::lava(0.05, vec2(0.0, -1.0), 0.6, 1.0, 0.15);
+        kit.live(Kind::Lava, fall, fall_tex, run, Surface::UNLIT);
         // The spout: a ledge of short columns the lava runs over.
         for k in -2i32..=2 {
             let z = k as f32 * 0.3;
@@ -881,7 +897,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
                 crack(&mut cracks, &ws[wi], wi, (ba, by), len * 0.5, heading + 0.9, k as i32 + 40);
             }
         }
-        add_glow(kit, cracks, None);
+        add_glow(kit, lively::lit_by(cracks, lively::Light::Fire(0.9)), None);
     }
 
     // --- The hearth on the right wall --------------------------------------------
@@ -1420,7 +1436,8 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, iron, None, (0.5, 30.0, 0.12));
     lit.shiny(kit, steel, None, (1.4, 80.0, 0.5));
     lit.shiny(kit, wood, None, SATIN);
-    add_glow(kit, lava, lava_tex);
+    let run = living::lava(0.02, vec2(0.7, 0.7), 1.0, 1.0, 0.45);
+    kit.live(Kind::Lava, lava, lava_tex, run, Surface::UNLIT);
     add_glow(kit, glow, None);
     kit.add(pools, glow_tex, Surface::UNLIT, Layer::Blended);
     for (at, size, color) in halos {

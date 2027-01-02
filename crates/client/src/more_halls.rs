@@ -8,12 +8,15 @@
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, LEATHER, Lighting, SATIN, Wall, add_glow, backdrop, band, bottles, cell, cushion,
     floor_and_ceiling, lamp_xs, light, potted_plant, rgb, rug, sofa, table_lights, walls,
 };
+use crate::living::View;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, hoop, picture, tube};
 use crate::scene::LAMP_Y;
 use crate::textures;
@@ -123,6 +126,7 @@ pub(crate) fn fire(
     }
     let colors = [rgb(255, 150, 40), rgb(255, 205, 95), rgb(255, 110, 30)];
     let n = (width / 0.07) as i32;
+    let from = flames.indices.len();
     for k in 0..n {
         let s = (k as f32 + 0.5) / n as f32 - 0.5;
         let h = 0.2 + ((k * 37 % 5) as f32) * 0.06 - s.abs() * 0.2;
@@ -142,6 +146,7 @@ pub(crate) fn fire(
             );
         }
     }
+    flames.burns_wide(from, at + Vec3::Y * 0.07, side * width * 0.9, 0.55);
     let e = side * width * 0.45;
     let o = out * 0.12;
     flames.quad(
@@ -224,7 +229,8 @@ pub fn lodge(kit: &mut Kit, quality: Quality, table: Vec2) {
     for x in [-3.0f32, 0.0, 3.0] {
         lights.push(light(vec3(x, 1.7, -HZ - 1.0), vec3(0.55, 0.62, 0.9), 0.55, false));
     }
-    let mut lit = Lighting::new(quality, lights, vec3(0.26, 0.21, 0.18), table, 3.3);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.26, 0.21, 0.18), table, 3.3).fuller(1.7, 1.4);
     let cell = cell(quality);
     // The chimney breast, the sofa and the armchairs cast shadows.
     lit.occlude_box(vec3(-HX + 0.3, 1.6, 0.0), vec3(0.6, 3.2, 2.4));
@@ -274,7 +280,7 @@ pub fn lodge(kit: &mut Kit, quality: Quality, table: Vec2) {
         );
     }
     lit.add(kit, logwall, logs_tex);
-    add_glow(kit, sky, sky_tex);
+    add_view(kit, sky, sky_tex, View { drift: 0.012, clouds: (0.0, 0.3), ..View::STILL });
 
     // Heavy beams across the ceiling and a ridge beam along it.
     let beam = rgb(140, 92, 54);
@@ -464,7 +470,22 @@ pub fn lodge(kit: &mut Kit, quality: Quality, table: Vec2) {
                 8,
                 [rgb(60, 30, 18), rgb(30, 30, 34)][k % 2],
             );
+
+            // (Pale maple above the joint, white at the tip.)
+            leather.lathe(
+                at + Vec3::Y * 0.72,
+                &[(0.0, 0.0128), (0.005, 0.0128), (0.7, 0.0072), (0.71, 0.0072)],
+                8,
+                rgb(232, 200, 150),
+            );
+            leather.lathe(
+                at + Vec3::Y * 1.43,
+                &[(0.0, 0.0078), (0.025, 0.0074), (0.03, 0.0)],
+                8,
+                rgb(240, 238, 230),
+            );
         }
+        lodge_wall(&mut wood, &mut iron, &mut wool, w);
     }
     lit.add(kit, timber, pine_tex);
     lit.add(kit, stone, stone_tex);
@@ -493,6 +514,98 @@ pub fn lodge(kit: &mut Kit, quality: Quality, table: Vec2) {
     }
     for (at, size, color) in halos {
         kit.glow(at, size, color, false);
+    }
+}
+
+/// What hangs on the lodge's front wall and stands at its foot: old
+/// snowshoes crossed, a great pair of antlers, a shelf of enamel mugs, a
+/// stack of firewood.
+fn lodge_wall(wood: &mut MeshBuilder, iron: &mut MeshBuilder, wool: &mut MeshBuilder, w: &Wall) {
+    let at = |along: f32, y: f32, out: f32| {
+        w.start + w.along * (HX + along) + Vec3::Y * y + w.inward * (0.07 + out)
+    };
+    let bone = rgb(226, 214, 190);
+    let ash = rgb(178, 124, 72);
+    // The antlers on their shield, over the cues.
+    disc_facing(wood, at(0.0, 2.12, 0.0), w.inward, 0.2, 20, rgb(120, 74, 42));
+    disc_facing(wood, at(0.0, 2.12, 0.012), w.inward, 0.165, 20, rgb(150, 96, 56));
+    for s in [-1.0f32, 1.0] {
+        let beam = [
+            (0.03, 2.14, 0.03),
+            (0.14, 2.22, 0.12),
+            (0.29, 2.30, 0.17),
+            (0.44, 2.42, 0.17),
+            (0.53, 2.58, 0.13),
+            (0.54, 2.74, 0.08),
+        ];
+        for (k, p) in beam.windows(2).enumerate() {
+            let (a, b) = (at(s * p[0].0, p[0].1, p[0].2), at(s * p[1].0, p[1].1, p[1].2));
+            let r = 0.024 - 0.0035 * k as f32;
+            tube(wood, a, b, r, 8, bone);
+            // A point off each bend, curving up.
+            let mid = b + Vec3::Y * 0.1 + w.inward * 0.05;
+            tube(wood, b, mid, r * 0.62, 6, bone);
+            tube(wood, mid, mid + Vec3::Y * 0.08 - w.inward * 0.01, r * 0.38, 6, bone);
+        }
+    }
+    // Snowshoes, crossed: a bent ash frame, rawhide laced across it.
+    for s in [-1.0f32, 1.0] {
+        let (sin, cos) = (s * 0.42f32).sin_cos();
+        let out = 0.02 + 0.025 * (s + 1.0);
+        let p = |x: f32, y: f32| at(-2.35 + x * cos - y * sin, 1.72 + x * sin + y * cos, out);
+        // Half its width at `t` of the way from the tail to the tip.
+        let half = |t: f32| 0.16 * (t * std::f32::consts::PI).sin().powf(0.6) * (0.35 + 0.65 * t);
+        let y = |t: f32| -0.5 + t;
+        for k in 0..20 {
+            let (a, b) = (k as f32 / 20.0, (k + 1) as f32 / 20.0);
+            for side in [-1.0f32, 1.0] {
+                tube(wood, p(side * half(a), y(a)), p(side * half(b), y(b)), 0.011, 6, ash);
+            }
+            if (3..19).contains(&k) {
+                tube(wood, p(-half(a), y(a)), p(half(b), y(b)), 0.0022, 3, bone);
+                tube(wood, p(half(a), y(a)), p(-half(b), y(b)), 0.0022, 3, bone);
+            }
+        }
+        for t in [0.42f32, 0.7] {
+            tube(wood, p(-half(t), y(t)), p(half(t), y(t)), 0.009, 6, ash);
+        }
+    }
+    // A shelf with enamel mugs on hooks under it, and a folded blanket.
+    wall_box(wood, w, HX + 2.5, 1.62, 0.1, vec3(1.3, 0.045, 0.24), rgb(160, 106, 62));
+    for s in [-0.5f32, 0.5] {
+        wall_box(wood, w, HX + 2.5 + s, 1.53, 0.07, vec3(0.05, 0.16, 0.16), rgb(140, 90, 52));
+    }
+    let enamel = [rgb(196, 44, 40), rgb(232, 226, 212), rgb(44, 78, 120), rgb(56, 96, 66)];
+    for (k, paint) in enamel.into_iter().enumerate() {
+        let c = at(2.06 + k as f32 * 0.28, 1.42, 0.07);
+        let mug = [(0.0, 0.0), (0.0, 0.038), (0.005, 0.042), (0.085, 0.042), (0.088, 0.044)];
+        iron.lathe(c, &mug, 14, paint);
+        tube(iron, c + Vec3::Y * 0.088, c + Vec3::Y * 0.14, 0.004, 4, rgb(60, 58, 56));
+        let grip = [(0.042, 0.068), (0.068, 0.06), (0.068, 0.03), (0.042, 0.02)];
+        for g in grip.windows(2) {
+            let q = |(x, y): (f32, f32)| c + w.along * x + Vec3::Y * y;
+            tube(iron, q(g[0]), q(g[1]), 0.005, 5, paint);
+        }
+    }
+    for (k, c) in [rgb(150, 40, 36), rgb(210, 190, 160), rgb(60, 84, 70)].into_iter().enumerate() {
+        cushion(wool, at(2.3, 1.68 + 0.05 * k as f32, 0.06), vec3(0.42, 0.045, 0.22), 0.0, c);
+    }
+    // Firewood stacked between two posts.
+    for x in [1.72f32, 3.28] {
+        wall_box(wood, w, HX + x, 0.5, 0.2, vec3(0.06, 1.0, 0.34), rgb(110, 70, 42));
+    }
+    for row in 0..6 {
+        let shift = (row % 2) as f32 * 0.075;
+        for k in 0..10 - row % 2 {
+            let seed = row * 31 + k;
+            let r = 0.066 + 0.012 * textures::hash(seed, 1, 7);
+            let c = at(1.83 + shift + k as f32 * 0.15, 0.08 + row as f32 * 0.137, 0.0);
+            let front = c + w.inward * (0.34 + 0.05 * textures::hash(seed, 2, 7));
+            let bark = [rgb(92, 62, 42), rgb(116, 84, 58), rgb(150, 136, 118)][(seed % 3) as usize];
+            tube(wood, c, front, r, 9, bark);
+            disc_facing(wood, front, w.inward, r, 9, rgb(216, 170, 112));
+            disc_facing(wood, front + w.inward * 0.001, w.inward, r * 0.45, 9, rgb(188, 134, 80));
+        }
     }
 }
 
@@ -625,7 +738,8 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
             false,
         ));
     }
-    let mut lit = Lighting::new(quality, lights, vec3(0.08, 0.07, 0.1), table, 2.6);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.08, 0.07, 0.1), table, 2.6).fuller(2.6, 2.2);
     let cell = cell(quality);
     lit.occlude_box(vec3(0.0 - 0.9, 0.9, -HZ + 0.45), vec3(6.4, 1.8, 0.8));
     lit.occlude_box(vec3(-HX + 0.5, 0.55, 0.0), vec3(0.7, 1.1, 3.6));
@@ -635,7 +749,7 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
     let mut ceiling = MeshBuilder::default();
     floor_and_ceiling(&mut floor, &mut ceiling, cell, 0.35, 1.0, rgb(30, 30, 34));
     for v in &mut floor.vertices {
-        v.color = [70, 70, 78, 255];
+        v.color = if detailed { [112, 110, 124, 255] } else { [70, 70, 78, 255] };
     }
     lit.floor(kit, floor, floor_tex, 0.45, (1.2, 120.0, 0.6));
     lit.add(kit, ceiling, None);
@@ -655,9 +769,11 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
     }
 
     // Walls of black-painted brick, a black ceiling grid.
+    // (Where the neon really washes over them, they can take more of it.)
+    let paint = if detailed { rgb(150, 142, 160) } else { rgb(70, 66, 74) };
     let mut bricks = MeshBuilder::default();
     for w in walls() {
-        band(&mut bricks, &w, 0.0, w.length, 0.0, HEIGHT, cell, rgb(70, 66, 74), 1.0 / 2.0);
+        band(&mut bricks, &w, 0.0, w.length, 0.0, HEIGHT, cell, paint, 1.0 / 2.0);
     }
     lit.add(kit, bricks, brick_tex);
     let mut black = MeshBuilder::default();
@@ -789,7 +905,8 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     for (k, m) in screen_meshes.into_iter().enumerate() {
-        add_glow(kit, m, screens[k]);
+        let light = lively::Light::Screen(k as u32);
+        add_glow(kit, lively::lit_by(m, light), screens[k]);
     }
 
     // The bar on the left: a black counter with a light under its lip, a
@@ -896,7 +1013,7 @@ pub fn arcade(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, cabinets, None, (0.8, 60.0, 0.4));
     lit.shiny(kit, chrome, None, BRASS);
     lit.shiny(kit, glass, None, GLASS);
-    add_glow(kit, tubes, None);
+    add_glow(kit, lively::lit_by(tubes, lively::Light::Neon(9)), None);
     add_glow(kit, lightbox, None);
     if medium {
         // The neon's light washing down the walls.
@@ -1029,7 +1146,8 @@ pub fn deco(kit: &mut Kit, quality: Quality, table: Vec2) {
     for x in [-1.4f32, 0.0, 1.4] {
         lights.push(light(vec3(x, 2.4, -HZ + 0.9), vec3(1.0, 0.8, 0.55), 0.5, true));
     }
-    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.17, 0.14), table, 2.9);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.2, 0.17, 0.14), table, 2.9).fuller(1.9, 1.5);
     let cell = cell(quality);
     lit.occlude_box(vec3(0.0, 0.55, -HZ + 0.75), vec3(4.4, 1.1, 0.6));
 
@@ -1237,7 +1355,7 @@ pub fn deco(kit: &mut Kit, quality: Quality, table: Vec2) {
                 rgb(200, 160, 70),
             );
         }
-        lit.add(kit, leaves, None);
+        lit.add(kit, lively::stir(leaves, 0.012), None);
         lit.shiny(kit, pots, None, BRASS);
     }
     lit.add(kit, silk, silk_tex);
@@ -1322,7 +1440,13 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
                 || tx::slats([0.62, 0.45, 0.30], [0.12, 0.08, 0.05], 185),
             )
         },
-        || both(|| tx::city(41), || tx::city(43)),
+        || {
+            if detailed {
+                both(|| tx::metropolis(41), || tx::metropolis(43))
+            } else {
+                both(|| tx::city(41), || tx::city(43))
+            }
+        },
     );
     let marble_tex = Some(kit.texture(marble_px, true));
     let slats_tex = Some(kit.texture(slats_px, true));
@@ -1347,7 +1471,7 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
     ] {
         lights.push(light(p, c, 0.9, false));
     }
-    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.2, 0.22), table, 2.6);
+    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.2, 0.22), table, 2.6).fuller(1.9, 1.4);
     let cell = cell(quality);
     lit.occlude_box(vec3(-HX + 1.3, 0.35, 1.0), vec3(1.0, 0.7, 3.0));
     lit.occlude_box(vec3(2.6, 0.5, 2.9), vec3(2.4, 1.0, 0.7));
@@ -1402,7 +1526,9 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
                 );
                 // The city far below and the night sky.
                 let target = if i == 0 { &mut sky } else { &mut sky2 };
-                backdrop(target, w, 3.0, -1.6, 3.8, false, (w.length / 3.2).round().max(1.0));
+                // (The finer picture goes across once.)
+                let times = if detailed { 1.0 } else { (w.length / 3.2).round().max(1.0) };
+                backdrop(target, w, 3.0, -1.6, 3.8, false, times);
                 // The glass: a faint sheen over the view.
                 let first = panes.len();
                 band(
@@ -1565,7 +1691,7 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
         for (x, z) in [(HX - 0.7f32, -HZ + 0.7f32), (HX - 0.7, HZ - 0.8), (-HX + 0.8, -HZ + 0.7)] {
             potted_plant(&mut leaves, &mut pots, vec3(x, 0.0, z), 1.7, false, rgb(150, 150, 150));
         }
-        lit.add(kit, leaves, None);
+        lit.add(kit, lively::stir(leaves, 0.012), None);
         lit.add(kit, pots, None);
     }
     lit.add(kit, plaster, None);
@@ -1579,8 +1705,9 @@ pub fn penthouse(kit: &mut Kit, quality: Quality, table: Vec2) {
     for v in sky.vertices.iter_mut().chain(sky2.vertices.iter_mut()) {
         v.color = [196, 196, 210, 255];
     }
-    add_glow(kit, sky, city_tex);
-    add_glow(kit, sky2, city2_tex);
+    let city = View { twinkle: 0.5, drift: 0.01, clouds: (0.0, 0.3), ..View::STILL };
+    add_view(kit, sky, city_tex, city);
+    add_view(kit, sky2, city2_tex, city);
     add_glow(kit, glow, None);
     kit.add(panes, None, Surface::baked(1.0, 200.0, 0.6), Layer::Blended);
     if medium {

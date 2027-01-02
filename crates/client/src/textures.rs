@@ -553,11 +553,12 @@ pub fn felt_sized(base: [u8; 3], size: u16) -> Pixels {
 /// Fine, realistic wood: long thin grain lines running along `u`, gentle
 /// figure, small dark pores, low contrast. Tileable.
 pub fn fine_wood(light: [f32; 3], dark: [f32; 3], seed: u32) -> Pixels {
-    const N: u16 = 512;
-    let mut rgba = Vec::with_capacity(N as usize * N as usize * 4);
-    for y in 0..N {
-        for x in 0..N {
-            let (u, v) = (x as f32 / N as f32, y as f32 / N as f32);
+    // (Twice as fine on Ultra, where rails and cues are seen from close by.)
+    let size = detailed(512);
+    let mut rgba = Vec::with_capacity(size as usize * size as usize * 4);
+    for y in 0..size {
+        for x in 0..size {
+            let (u, v) = (x as f32 / size as f32, y as f32 / size as f32);
             // Slow, wide figure that bends the grain.
             let warp = fbm(u * 4.0, v * 4.0, 4, seed, 3);
             // Growth rings seen from the side: thin lines, many of them.
@@ -577,7 +578,7 @@ pub fn fine_wood(light: [f32; 3], dark: [f32; 3], seed: u32) -> Pixels {
             rgba.extend_from_slice(&[c[0], c[1], c[2], 255]);
         }
     }
-    Pixels { width: N, height: N, rgba }
+    Pixels { width: size, height: size, rgba }
 }
 
 /// Plank floor: staggered boards of slightly different tones, fine grain,

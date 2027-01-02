@@ -1,5 +1,37 @@
 # Changelog
 
+## Not released yet
+
+### Halls that live (High and Ultra)
+- **The scenery moves**: the sea, the lake and the pond with their waves and
+  the light on them, fountains and a waterfall, fire, torches, candles and
+  lava, clouds, stars, northern lights, rain, snow, falling leaves and dust
+  in the light, fish, jellyfish and kelp round the aquarium, neon and
+  screens, the lighthouse's turning beam, the planets of the orrery, a ship's
+  swinging lanterns, the casino's wheels.
+- **Animated scenery**, a switch in the settings (Graphics), on by default:
+  off, the halls look the same and stand still.
+- **The older halls lit again**, by their own lamps: the arcade, the arena,
+  the pool hall, the club, the loft, the lodge, the deco lounge and the
+  penthouse. People in the arena's stands, a new city behind the penthouse
+  and the loft, a great canvas in the loft, and antlers, snowshoes and
+  firewood in the lodge.
+- **Pocket castings with a rounded edge** and rounded leather round the
+  pockets, on every table.
+- A graphics card that can't draw it keeps the halls as they were. Low and
+  Medium don't change.
+
+### Ultra
+- **Light that goes round the room**: what stands close together shades
+  itself, and walls and floors take on the colour of what is near them.
+- **Real reflections**: varnish, brass, glass and polished floors mirror the
+  hall they are in.
+- **Surfaces in relief** (stone, brick, planks), soft shafts of light from
+  the windows, and dark halls a little easier to see.
+- **Tables and cues**: the cloth's nap and weave, lacquer that reflects the
+  lamps, castings of real metal, the cord of a cue's wrap; what they stand
+  in is the light of the hall, a fire's or a sunset's.
+
 ## 0.15.0 (protocol 27)
 
 A game that doesn't need somebody online: a first game the moment it is

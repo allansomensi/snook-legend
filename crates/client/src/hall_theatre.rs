@@ -23,6 +23,7 @@ use crate::halls::{
     BRASS, Lighting, SATIN, VARNISH, cell, cushion, lamp_xs, light, rgb, smooth, table_lights,
     walls,
 };
+use crate::living::Fire;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -125,7 +126,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 }
 
@@ -493,7 +494,9 @@ fn mask(mb: &mut MeshBuilder, dark: &mut MeshBuilder, at: Vec3, facing: Vec3, gl
 fn candle(wax: &mut MeshBuilder, glow: &mut MeshBuilder, at: Vec3, h: f32) -> Vec3 {
     wax.lathe(at, &[(0.0, 0.011), (h, 0.011), (h + 0.004, 0.0)], 6, rgb(236, 226, 196));
     let f = at + Vec3::Y * (h + 0.028);
+    let from = glow.indices.len();
     ball(glow, f, vec3(0.009, 0.024, 0.009), 6, rgb(255, 206, 110));
+    glow.burns(from, Fire::candle(at + Vec3::Y * (h + 0.004)));
     f
 }
 

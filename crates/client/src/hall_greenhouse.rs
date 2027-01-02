@@ -13,12 +13,15 @@ use std::f32::consts::{PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, add_glow, backdrop, band, cell, lamp_xs, light, rgb, shaft,
     table_lights, walls,
 };
+use crate::living::{self, Kind, View, Water};
 use crate::more_halls::{both, wall_box};
 use crate::room::{HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -1437,12 +1440,25 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, brickwork, brick_tex);
     lit.shiny(kit, iron, None, SATIN);
     lit.add(kit, plain, None);
-    lit.add(kit, leaves, None);
-    lit.add(kit, broad, leaf_tex);
+    lit.add(kit, lively::stir(leaves, 0.02), None);
+    lit.add(kit, lively::stir(broad, 0.022), leaf_tex);
     lit.shiny(kit, metal, None, BRASS);
-    lit.shiny(kit, water, None, GLASS);
+    if kit.alive {
+        let pond = Water {
+            ripple: 0.12,
+            horizon: vec3(0.75, 0.85, 0.9),
+            zenith: vec3(0.6, 0.72, 0.85),
+            glitter: vec3(0.8, 0.8, 0.7),
+            light: vec3(1.0, 8.0, 5.0),
+            caustics: 0.0,
+            ..Water::POOL
+        };
+        kit.live(Kind::Water, water, None, pond.params(), Surface::UNLIT);
+    } else {
+        lit.shiny(kit, water, None, GLASS);
+    }
     add_glow(kit, view, garden_tex);
-    add_glow(kit, above, sky_tex);
+    add_view(kit, above, sky_tex, View { drift: 0.03, ..View::STILL });
     kit.add(panes, None, Surface::baked(1.0, 200.0, 0.6), Layer::Blended);
 
     // Sunlight: bright panes on the floor under the front wall, the bars'
@@ -1501,7 +1517,34 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         kit.add(sunlight, None, Surface::UNLIT, Layer::Blended);
         kit.add(shafts, None, Surface::UNLIT, Layer::Blended);
     }
-    kit.add(streams, None, Surface::UNLIT, Layer::Blended);
+    if kit.alive {
+        // From the spout to the bowl, and over its lip into the pond.
+        let light = vec3(0.85, 0.95, 1.0);
+        let x = -HX;
+        let jet = vec3(x + 0.28, 1.7, 0.0);
+        let arc: Vec<(Vec3, f32)> = (0..=8)
+            .map(|k| {
+                let t = k as f32 / 8.0;
+                (jet + vec3(0.07 * t, -0.71 * t * t, 0.0), 0.024 + 0.012 * t)
+            })
+            .collect();
+        kit.float(living::stream(&arc, Vec3::ZERO, 0.35, light));
+        let mut lands = vec![jet + vec3(0.07, -0.7, 0.0)];
+        for dz in [-0.16f32, 0.0, 0.16] {
+            let lip = vec3(x + 0.2 + (0.36f32 * 0.36 - dz * dz).sqrt(), 1.025, dz);
+            let fall: Vec<(Vec3, f32)> = (0..=8)
+                .map(|k| {
+                    let t = k as f32 / 8.0;
+                    (lip + vec3(0.05 * t, -0.72 * t * t, 0.0), 0.05 - 0.016 * t)
+                })
+                .collect();
+            lands.push(fall[8].0);
+            kit.float(living::stream(&fall, Vec3::Z, 0.55, light));
+        }
+        kit.float(living::spray(&lands, 14, 0.9));
+    } else {
+        kit.add(streams, None, Surface::UNLIT, Layer::Blended);
+    }
 }
 
 /// The lamp over the table: three six-sided lanterns of iron and opal

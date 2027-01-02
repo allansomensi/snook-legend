@@ -933,6 +933,8 @@ Drag the cue · click a spot	Seret stik · klik sebuah titik
 Time's up: {name}'s shot was played at full power.	Waktu habis: pukulan {name} dimainkan dengan tenaga penuh.
 Dark room	Ruangan gelap
 A spotlight on the table, the room in shadow.	Sorot lampu di meja, ruangan dalam bayang-bayang.
+Animated scenery	Latar bergerak
+Water, fire, rain, lights and leaves move. Off, they stand still.	Air, api, hujan, lampu, dan daun bergerak. Jika mati, semuanya diam.
 Hide	Sembunyikan
 Interface size	Ukuran antarmuka
 Text, buttons and panels.	Teks, tombol, dan panel.

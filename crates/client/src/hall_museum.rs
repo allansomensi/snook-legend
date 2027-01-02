@@ -18,10 +18,12 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, image_wh_smooth, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, LEATHER, Lighting, VARNISH, Wall, add_glow, band, cell, lamp_xs, light, rgb,
     smooth, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::both;
 use crate::room::{HEIGHT, HX, HZ};
 use crate::scene::LAMP_Y;
@@ -107,7 +109,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 
     /// Bakes the light into see-through glass and adds it.
@@ -549,7 +551,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
 
     bake.put(kit, p.stone, stone_tex, None);
     bake.put(kit, ceiling, coffer_tex, None);
-    add_glow(kit, sky, sky_tex);
+    add_view(kit, sky, sky_tex, View { drift: 0.012, twinkle: 0.5, ..View::STILL });
     bake.put(kit, p.plain, None, Some((0.5, 60.0, 0.3)));
     bake.put(kit, p.wood, wood_tex, Some(VARNISH));
     bake.put(kit, p.brass, None, Some(BRASS));
@@ -1333,7 +1335,7 @@ fn mineral_case(p: &mut Parts, x: f32, which: usize, d: Detail) {
                     turn(&mut p.gems, first, at, Quat::from_rotation_y(0.5 * (rnd(i, 4) - 0.5)));
                 }
                 _ => {
-                    if (i / 4) % 2 == 0 {
+                    if (i / 4).is_multiple_of(2) {
                         // A polished sphere on a little brass ring.
                         let r = size * 0.36;
                         ball(&mut p.gems, at + Vec3::Y * (r + 0.02), Vec3::splat(r), d.segs, color);

@@ -17,12 +17,13 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
-use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
+use crate::gfx::{Kit, Layer, MeshBuilder, Surface, Turn, lively};
 use crate::hall_textures::{image_wh, image_wh_smooth, mix, smooth, to8};
 use crate::halls::{
     BRASS, GLASS, LEATHER, Lighting, VARNISH, Wall, add_glow, band, bottles, cell, lamp_xs, light,
     rgb, table_lights, walls,
 };
+use crate::living::Fire;
 use crate::more_halls::{both, wall_box};
 use crate::room::{HEIGHT, HX, HZ, disc_facing};
 use crate::scene::LAMP_Y;
@@ -961,7 +962,9 @@ fn candle(p: &mut Parts, at: Vec3, r: f32) {
     let segs = if p.medium { 6 } else { 4 };
     p.gilt.lathe(at, &[(0.0, 0.012), (0.012, r), (0.02, r * 1.08), (0.022, 0.015)], segs, GOLD);
     p.plain.lathe(at + Vec3::Y * 0.02, &[(0.0, 0.011), (0.09, 0.011)], segs - 1, IVORY);
+    let from = p.lights.indices.len();
     ball(&mut p.lights, at + Vec3::Y * 0.135, vec3(0.014, 0.03, 0.014), segs - 1, FLAME);
+    p.lights.burns(from, Fire::candle(at + Vec3::Y * 0.11));
 }
 
 /// A crystal bead hanging at `at`.
@@ -1516,7 +1519,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, p.leather, None, LEATHER);
     lit.add(kit, p.cloth, None);
     lit.add(kit, p.art, atlas_tex);
-    lit.add(kit, p.leaves, None);
+    lit.add(kit, lively::stir(p.leaves, 0.01), None);
     lit.shiny(kit, p.glass, None, GLASS);
     add_glow(kit, p.signs, atlas_tex);
     add_glow(kit, p.mirrors, mirror_tex);
@@ -1718,8 +1721,11 @@ fn roulette(p: &mut Parts, f: Frame) {
     );
     ring(&mut p.gilt, hub + Vec3::Y * 0.082, Vec3::Y, 0.467, 0.008, segs.max(16), GOLD);
     let first = p.art.len();
+    let (face, turret) = (p.art.indices.len(), p.gilt.indices.len());
+    let spin = Turn::round(hub, Vec3::Y, 0.55);
     disc_facing(&mut p.art, hub + Vec3::Y * 0.03, Vec3::Y, 0.37, segs.max(16), WHITE);
     into_patch(&mut p.art, first, WHEEL);
+    p.art.turns(face, spin);
     p.gilt.lathe(
         hub + Vec3::Y * 0.03,
         &[
@@ -1742,7 +1748,11 @@ fn roulette(p: &mut Parts, f: Frame) {
         tube(&mut p.gilt, c - d * 0.0, c + d * 0.15, 0.007, 5, GOLD);
         ball(&mut p.gilt, c + d * 0.15, Vec3::splat(0.014), 6, GOLD);
     }
+    p.gilt.turns(turret, spin);
+    // (The ball runs against the wheel.)
+    let ivory = p.plain.indices.len();
     ball(&mut p.plain, hub + vec3(0.2, 0.042, 0.17), Vec3::splat(0.011), 8, rgb(250, 248, 240));
+    p.plain.turns(ivory, Turn::round(hub, Vec3::Y, -1.9));
     if !p.medium {
         return;
     }
@@ -1990,6 +2000,8 @@ fn fortune_wheel(p: &mut Parts, w: &Wall) {
     let back = if p.detailed { 32 } else { 16 };
     disc_facing(&mut p.wood, c + n * 0.085, n, radius + 0.05, back, MAHOGANY_DARK);
     let colors = [rgb(170, 22, 28), rgb(18, 18, 22), rgb(170, 22, 28), rgb(18, 18, 22)];
+    let (wedge, gilt) = (p.cloth.indices.len(), p.gilt.indices.len());
+    let spin = Turn::round(c, n, 0.35);
     for k in 0..wedges {
         let (a0, a1) = (k as f32 / wedges as f32 * TAU, (k + 1) as f32 / wedges as f32 * TAU);
         let color = match k % 12 {
@@ -2021,11 +2033,15 @@ fn fortune_wheel(p: &mut Parts, w: &Wall) {
         path(&mut p.gilt, &[at(a, 0.0, 0.11), at(a, 0.13, 0.11)], 0.012, 4, GOLD);
     }
     ball(&mut p.gilt, c + n * 0.12, Vec3::splat(0.05), 10, GOLD);
+    p.cloth.turns(wedge, spin);
+    p.gilt.turns(gilt, spin);
     // Bulbs round the rim.
     let bulbs = if p.detailed { 24 } else { 12 };
     for k in 0..bulbs {
         let a = (k as f32 + 0.5) / bulbs as f32 * TAU;
+        let first = p.lights.len();
         ball(&mut p.lights, at(a, radius + 0.015, 0.135), Vec3::splat(0.017), 5, FLAME);
+        lively::shine(&mut p.lights, first, lively::Light::Twinkle(k as u32 * 5));
     }
     // The pointer, on a gilt shell above the wheel.
     let tip = at(FRAC_PI_2, radius - 0.09, 0.13);

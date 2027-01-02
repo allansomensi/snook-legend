@@ -933,6 +933,8 @@ Drag the cue · click a spot	キューをドラッグ · 地点をクリック
 Time's up: {name}'s shot was played at full power.	時間切れ：{name}のショットが最大パワーで打たれました。
 Dark room	ダークルーム
 A spotlight on the table, the room in shadow.	テーブルだけをスポットライトで照らし、部屋は暗くします。
+Animated scenery	動く背景
+Water, fire, rain, lights and leaves move. Off, they stand still.	水、炎、雨、光、木の葉が動きます。オフにすると止まります。
 Hide	隠す
 Interface size	インターフェースのサイズ
 Text, buttons and panels.	テキスト、ボタン、パネル。

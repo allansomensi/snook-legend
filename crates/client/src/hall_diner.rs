@@ -14,12 +14,15 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
-use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
+use crate::gfx::lively;
+use crate::gfx::{Kit, Layer, MeshBuilder, Surface, Turn};
 use crate::hall_textures as tx;
+use crate::halls::add_view;
 use crate::halls::{
     GLASS, LEATHER, Lighting, VARNISH, Wall, add_glow, bottles, cell, floor_and_ceiling, lamp_xs,
     light, rgb, table_lights, walls,
 };
+use crate::living::View;
 use crate::more_halls::{both, wall_box, wall_with_holes, window_frame};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, picture as board, tube};
 use crate::scene::LAMP_Y;
@@ -787,6 +790,12 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         let tip = clock + vec3(a.cos(), a.sin(), 0.0) * len + Vec3::Z * 0.008;
         tube(&mut plain, clock + Vec3::Z * 0.008, tip, r, 4, BLACK);
     }
+    if quality >= Quality::High {
+        // The second hand.
+        let (from, face) = (plain.indices.len(), clock + Vec3::Z * 0.01);
+        tube(&mut plain, face, face + Vec3::Y * 0.16, 0.003, 4, rgb(210, 40, 40));
+        plain.turns(from, Turn::round(clock, -Vec3::Z, TAU / 60.0));
+    }
     halos.push((clock, 0.34, Color::new(1.0, 0.36, 0.7, 0.22)));
 
     // The boards over the shelves: rows of coloured bars for the dishes
@@ -1423,8 +1432,9 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.shiny(kit, vinyl, vinyl_tex, LEATHER);
     lit.shiny(kit, china, None, VARNISH);
     lit.shiny(kit, glass, None, GLASS);
-    add_glow(kit, view, view_tex);
-    add_glow(kit, neon, None);
+    let dusk = View { drift: 0.01, clouds: (0.0, 0.35), twinkle: 0.4, ..View::STILL };
+    add_view(kit, view, view_tex, dusk);
+    add_glow(kit, lively::lit_by(neon, lively::Light::Neon(5)), None);
     kit.add(clear, None, Surface::baked(1.0, 200.0, 0.6), Layer::Blended);
 
     // The neon's light on the walls and the floor.

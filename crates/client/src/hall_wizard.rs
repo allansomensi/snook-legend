@@ -16,12 +16,16 @@ use std::f32::consts::{PI, TAU};
 use macroquad::prelude::*;
 
 use crate::config::Quality;
+use crate::gfx::lively;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface};
 use crate::hall_textures::{image_wh, mix, to8};
+use crate::halls::add_view;
 use crate::halls::{
     BRASS, GLASS, Lighting, SATIN, VARNISH, Wall, band, cell, cushion, lamp_xs, light, rgb, shaft,
     smooth, table_lights,
 };
+use crate::living::Fire;
+use crate::living::{self, Motes, View};
 use crate::more_halls::{both, fire, wall_with_holes};
 use crate::room::{HEIGHT, HX, HZ, disc_facing, tube};
 use crate::scene::LAMP_Y;
@@ -107,7 +111,7 @@ impl Bake<'_> {
             }
             _ => Surface::UNLIT,
         };
-        kit.add(mb, tex, surface, Layer::Solid);
+        kit.add_baked(mb, tex, surface, Layer::Solid);
     }
 }
 
@@ -162,7 +166,7 @@ fn plank(mb: &mut MeshBuilder, a: Vec3, b: Vec3, depth: Vec3, t: f32, color: Col
 }
 
 /// A ball of radii `r` (an ellipsoid).
-fn ball(mb: &mut MeshBuilder, c: Vec3, r: Vec3, segs: u32, color: Color) {
+pub(crate) fn ball(mb: &mut MeshBuilder, c: Vec3, r: Vec3, segs: u32, color: Color) {
     let rings = (segs / 2).max(3);
     let first = mb.len() as u16;
     for j in 0..=rings {
@@ -357,8 +361,10 @@ fn candle(wax: &mut MeshBuilder, glow: &mut MeshBuilder, at: Vec3, h: f32, r: f3
     );
     tube(wax, at + vec3(r, h * 0.55, 0.0), at + vec3(r, h, 0.0), r * 0.3, 3, WAX);
     let f = at + Vec3::Y * (h + r * 1.6);
+    let from = glow.indices.len();
     ball(glow, f, vec3(r * 0.5, r * 1.5, r * 0.5), 6, rgb(255, 196, 96));
     ball(glow, f - Vec3::Y * r * 0.3, vec3(r * 0.28, r * 0.7, r * 0.28), 6, rgb(255, 244, 200));
+    glow.burns(from, Fire::candle(at + Vec3::Y * (h + r * 0.1)));
     f
 }
 
@@ -601,7 +607,12 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         [vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, 0.0), vec2(0.0, 0.0)],
         Color::new(0.72, 0.5, 1.0, 0.32),
     );
-    kit.add(signs, circle_tex, Surface::UNLIT, Layer::Blended);
+    kit.add(
+        lively::lit_by(signs, lively::Light::Twinkle(2)),
+        circle_tex,
+        Surface::UNLIT,
+        Layer::Blended,
+    );
 
     // The walls: rough stone, with the window in the first and the
     // hearth's opening in the fifth.
@@ -711,7 +722,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
         [vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, 0.0), vec2(0.0, 0.0)],
         WHITE,
     );
-    kit.add(view, night_tex, Surface::UNLIT, Layer::Solid);
+    add_view(kit, view, night_tex, View { twinkle: 0.7, drift: 0.01, ..View::STILL });
 
     // The roof: eight slopes of boards up to the point, a rafter up every
     // hip and between, a ring of purlins half way, a carved boss.
@@ -1146,6 +1157,20 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
     );
     ring(&mut iron, cauldron + Vec3::Y * 0.24, (Vec3::X, Vec3::Y), 0.3, 0.012, 12, IRON);
     let brew = cauldron + Vec3::Y * 0.2;
+    let fumes = Motes {
+        motion: 1.0,
+        velocity: vec3(0.0, 0.26, -0.03),
+        life: 4.5,
+        swirl: 0.22,
+        rate: 1.2,
+        growth: 2.2,
+        ..Motes::DRIFT
+    };
+    let green = [Color::new(0.25, 1.0, 0.45, 0.06)];
+    kit.float(living::motes_from(fumes, &[brew], 34, (0.07, 0.14), &green));
+    let boil = Motes { shape: 1.0, velocity: vec3(0.0, 0.3, 0.0), life: 0.9, growth: 1.2, ..fumes };
+    let pale = [Color::new(0.5, 1.0, 0.6, 0.8)];
+    kit.float(living::motes_from(boil, &[brew], 12, (0.008, 0.02), &pale));
     glow.disc(brew, 0.3, segs.max(12), rgb(70, 240, 120));
     for k in 0..7 {
         let a = k as f32 * 2.4;

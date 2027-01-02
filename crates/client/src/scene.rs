@@ -10,7 +10,12 @@ use snook_legend_proto::shop::{BallFinish, HallStyle, TableStyle};
 use crate::config::Quality;
 use crate::coords::{TABLE_HEIGHT, ball_rotation, dir_to_world, surface, to_world};
 use crate::gfx::{self, LAMP_COUNT, Materials, MeshBuilder, SceneCamera, Surface};
+use crate::living::{self, Living, Stage};
 use crate::textures;
+
+/// The time the scenery starts at: a picture with its snow, its bubbles and
+/// its sparks already in the air.
+const START_TIME: f32 = 40.0;
 
 /// Height of the cushion top above the cloth.
 pub(crate) const CUSHION_TOP: f32 = 0.043;
@@ -40,6 +45,13 @@ pub struct Scene {
     /// which hall it is (none until it is first shown).
     room: Vec<gfx::Built>,
     room_style: Option<HallStyle>,
+    /// The living parts of the hall (see [`crate::living`]), what draws
+    /// them (none: a lower quality, or a card that can't), and their time.
+    living: Vec<Living>,
+    living_stage: Option<Stage>,
+    time: f32,
+    /// The scenery moves (a setting); still, its time stands.
+    pub animated: bool,
     /// The dark stage was chosen (no hall around the table)...
     stage: bool,
     /// ...but the shop shows a hall all the same.
@@ -70,6 +82,10 @@ pub struct Scene {
     making: Option<std::sync::mpsc::Receiver<Made>>,
     /// Made textures waiting to go to the GPU, a few per frame.
     uploading: Option<(Made, Vec<Texture2D>)>,
+    /// A hall on its way to the card, and what is left of the one before.
+    moving_in: Option<MovingIn>,
+    moved_out: Vec<gfx::Built>,
+    lived: Vec<crate::living::Living>,
     lamp_count: u32,
     /// The table built now.
     table_style: TableStyle,
@@ -128,12 +144,21 @@ impl Scene {
         };
 
         // --- The hall and the table's theme ----------------------------------
-        let (room, glows) = if focused {
-            (Vec::new(), Vec::new())
+        // (Before the hall: it is built to live only if the card can.)
+        // (Development: each of the two parts can be left out, to find which
+        // one a graphics card has trouble with.)
+        let lives = quality >= Quality::High && !crate::dev::flag("SNOOK_LEGEND_NO_LIVING");
+        let living_stage = if lives { Stage::new() } else { None };
+        let materials =
+            Materials::new(quality == Quality::Ultra && !crate::dev::flag("SNOOK_LEGEND_NO_ULTRA"));
+        let (room, living, glows) = if focused {
+            (Vec::new(), Vec::new(), Vec::new())
         } else {
             let mut kit = hall_kit(&table, quality, looks.hall);
             let glows = std::mem::take(&mut kit.glows);
-            (kit.finish(&white), glows)
+            materials.set_probe(probe_texture(&mut kit));
+            let (room, living) = kit.finish_all(&white);
+            (room, living, glows)
         };
         let table_parts = crate::tables::build(&table, quality, looks.table).finish(&white);
 
@@ -293,7 +318,7 @@ impl Scene {
             .map(|x| vec3(x, LAMP_Y - 0.02, 0.0));
         Scene {
             table,
-            materials: Materials::new(),
+            materials,
             parts,
             table_parts,
             holes,
@@ -301,6 +326,10 @@ impl Scene {
             floor_shadow,
             room_style: (!focused).then_some(looks.hall),
             room,
+            living,
+            living_stage,
+            time: START_TIME,
+            animated: true,
             stage: focused,
             hall_preview: false,
             quality,
@@ -320,6 +349,9 @@ impl Scene {
             felt_size,
             making: None,
             uploading: None,
+            moving_in: None,
+            moved_out: Vec::new(),
+            lived: Vec::new(),
             lamp_count: if quality == Quality::Low { 1 } else { 3 },
             table_style: looks.table,
             soft_shadows: matches!(quality, Quality::High | Quality::Ultra),
@@ -391,10 +423,16 @@ impl Scene {
         // A newer request replaces one still being made.
         self.making = Some(rx);
         self.uploading = None;
+        self.moving_in = None;
     }
 
     /// Takes finished textures and puts them on the table.
     fn update_looks(&mut self) {
+        // What is left of the hall before goes a little at a time too.
+        let left = self.moved_out.len().saturating_sub(8);
+        self.moved_out.truncate(left);
+        let left = self.lived.len().saturating_sub(2);
+        self.lived.truncate(left);
         if let Some(rx) = &self.making {
             match rx.try_recv() {
                 Ok(made) => {
@@ -434,12 +472,30 @@ impl Scene {
             self.table_style = style;
         }
         if let Some((style, mut kit)) = made.hall.take() {
-            self.glows = std::mem::take(&mut kit.glows);
-            self.room = kit.finish(&self.white);
-            self.room_style = Some(style);
+            let glows = std::mem::take(&mut kit.glows);
+            let probe = probe_texture(&mut kit);
+            self.moving_in = Some(MovingIn { style, glows, probe, parts: kit.unpack() });
+        }
+        // The hall before stays until the whole of the new one is there.
+        if let Some(new) = self.moving_in.as_mut() {
+            if !new.parts.step(&self.white, HALL_BUDGET) {
+                return;
+            }
+            let Some(new) = self.moving_in.take() else { return };
+            self.materials.set_probe(new.probe);
+            self.glows = new.glows;
+            self.room_style = Some(new.style);
+            self.moved_out.extend(std::mem::replace(&mut self.room, new.parts.built));
+            self.lived.extend(std::mem::replace(&mut self.living, new.parts.living));
         }
         self.looks = made.looks.clone();
         self.uploading = None;
+    }
+
+    /// Something of the hall shown moves by itself: it is worth drawing
+    /// again even with nothing else going on.
+    pub fn lives(&self) -> bool {
+        self.animated && self.living_stage.is_some() && self.hall_shown()
     }
 
     pub fn ball_radius(&self) -> f32 {
@@ -463,6 +519,11 @@ impl Scene {
         let lens = (cam.eye.y - TABLE_HEIGHT).max(0.1) / (light_eye.y - TABLE_HEIGHT).max(0.1);
         self.materials.set_frame(light_eye, self.lamps, 1.55, self.lamp_count, focus, tint);
         self.materials.set_below(self.cloth_below());
+        if self.animated {
+            // (Never so long that its parts lose their precision.)
+            self.time = (self.time + dt) % 7200.0;
+        }
+        self.materials.set_time(self.time);
         let soft_shadows = self.soft_shadows && self.ball_shadows;
         let mut casters = [Vec4::ZERO; 16];
         if soft_shadows {
@@ -507,10 +568,11 @@ impl Scene {
             for part in self.room.iter().filter(|p| p.layer == gfx::Layer::Solid && p.low < cutoff)
             {
                 self.materials.use_lit(part.surface);
-                self.materials.draw(&part.mesh, None);
+                self.materials.draw(&part.mesh, part.turn.map(|t| t.at(self.time)));
             }
+            self.draw_living(&flipped, light_eye * vec3(1.0, -1.0, 1.0), mirror, |l| l.mirrored);
             if self.lamp_visible {
-                draw_layer(&self.room, gfx::Layer::Lamp, &self.materials);
+                draw_layer(&self.room, gfx::Layer::Lamp, &self.materials, self.time);
             }
             self.materials.set_room(false);
             self.draw_placed_balls();
@@ -534,23 +596,25 @@ impl Scene {
         self.draw_table(&self.table_parts, false, hall);
         if hall {
             self.materials.set_room(true);
-            draw_layer(&self.room, gfx::Layer::Solid, &self.materials);
+            draw_layer(&self.room, gfx::Layer::Solid, &self.materials, self.time);
+            self.draw_living(cam, cam.eye, 0.0, |l| l.kind.solid());
             self.materials.set_room(false);
+            self.hand_over();
             self.materials.use_blended(Surface::UNLIT);
             self.materials.draw(&self.floor_shadow.mesh, None);
             self.materials.set_room(true);
-            draw_layer(&self.room, gfx::Layer::Blended, &self.materials);
+            draw_layer(&self.room, gfx::Layer::Blended, &self.materials, self.time);
             self.materials.set_room(false);
         }
-        draw_layer(&self.table_parts, gfx::Layer::Inside, &self.materials);
-        draw_layer(&self.table_parts, gfx::Layer::Detail, &self.materials);
+        draw_layer(&self.table_parts, gfx::Layer::Inside, &self.materials, 0.0);
+        draw_layer(&self.table_parts, gfx::Layer::Detail, &self.materials, 0.0);
         // (Over the cloth's marks: a spot under a ball is in its shadow.)
         if !self.soft_shadows && self.ball_shadows {
             self.draw_ball_shadows(balls);
         }
         if self.lamp_visible && hall {
             self.materials.set_room(true);
-            draw_layer(&self.room, gfx::Layer::Lamp, &self.materials);
+            draw_layer(&self.room, gfx::Layer::Lamp, &self.materials, self.time);
             self.materials.set_room(false);
         }
         self.draw_placed_balls();
@@ -563,19 +627,59 @@ impl Scene {
         if let Some(p) = overlay.ghost {
             self.draw_ghost_ball(p, cam);
         }
+        // Fire, falling water and what floats in the air, over what is solid.
+        if hall {
+            self.draw_living(cam, cam.eye, 0.0, |l| !l.kind.solid());
+        }
         // Last, over everything: the haze under the lamps and the halos
         // round the bulbs (see-through: they write no depth, so the haze
         // never cuts a halo).
         if hall && self.halos {
             if self.lamp_visible {
                 self.materials.set_room(true);
-                draw_layer(&self.room, gfx::Layer::Haze, &self.materials);
+                draw_layer(&self.room, gfx::Layer::Haze, &self.materials, self.time);
                 self.materials.set_room(false);
             }
             self.draw_halos(cam);
         }
         gl_use_default_material();
         set_default_camera();
+    }
+
+    /// Sends the card what has been drawn so far, on the finer qualities: a
+    /// slow one gets a heavy frame in pieces (its driver gives up on a single
+    /// piece of work that takes too long, and the screen goes black). Not on
+    /// a phone, whose card draws a frame tile by tile and wants it whole.
+    fn hand_over(&self) {
+        if self.quality >= Quality::High && !cfg!(any(target_os = "android", target_os = "ios")) {
+            // SAFETY: macroquad's batch goes first; a call on the context
+            // the game draws with, on its thread.
+            unsafe {
+                macroquad::window::get_internal_gl().flush();
+                miniquad::gl::glFlush();
+            }
+        }
+    }
+
+    /// Draws the living parts of the hall that `wanted` picks, seen by
+    /// `cam` from `eye` (`fade`: see [`living::Frame`]).
+    fn draw_living(
+        &self,
+        cam: &dyn Camera,
+        eye: Vec3,
+        fade: f32,
+        wanted: impl Fn(&Living) -> bool,
+    ) {
+        let Some(stage) = &self.living_stage else { return };
+        let frame = living::Frame {
+            projection: cam.matrix(),
+            eye,
+            time: self.time,
+            clear: self.materials.clear(),
+            fade,
+            target: gfx::scene_target_id(),
+        };
+        stage.draw(&self.living, &frame, |l| (self.lamp_visible || !l.lamp) && wanted(l));
     }
 
     /// A cue of a design (shop codes; an empty one: the classic cue),
@@ -693,8 +797,8 @@ impl Scene {
             self.draw_table(&self.table_parts, false, false);
             self.materials.use_blended(Surface::UNLIT);
             self.materials.draw(&self.floor_shadow.mesh, None);
-            draw_layer(&self.table_parts, gfx::Layer::Inside, &self.materials);
-            draw_layer(&self.table_parts, gfx::Layer::Detail, &self.materials);
+            draw_layer(&self.table_parts, gfx::Layer::Inside, &self.materials, 0.0);
+            draw_layer(&self.table_parts, gfx::Layer::Detail, &self.materials, 0.0);
         }
         // Without the soft shadows (Low, Medium), a blob under each ball
         // and under the chalk.
@@ -795,10 +899,10 @@ impl Scene {
             self.materials.use_lit(part.surface);
             self.materials.draw(&part.mesh, None);
         }
-        draw_layer(table_parts, gfx::Layer::Solid, &self.materials);
+        draw_layer(table_parts, gfx::Layer::Solid, &self.materials, 0.0);
         if mirrored && hall {
-            draw_layer(table_parts, gfx::Layer::Inside, &self.materials);
-            draw_layer(table_parts, gfx::Layer::Detail, &self.materials);
+            draw_layer(table_parts, gfx::Layer::Inside, &self.materials, 0.0);
+            draw_layer(table_parts, gfx::Layer::Detail, &self.materials, 0.0);
         }
     }
 
@@ -855,8 +959,8 @@ impl Scene {
         self.draw_table(parts, false, false);
         self.materials.use_blended(Surface::UNLIT);
         self.materials.draw(&self.floor_shadow.mesh, None);
-        draw_layer(parts, gfx::Layer::Inside, &self.materials);
-        draw_layer(parts, gfx::Layer::Detail, &self.materials);
+        draw_layer(parts, gfx::Layer::Inside, &self.materials, 0.0);
+        draw_layer(parts, gfx::Layer::Detail, &self.materials, 0.0);
         self.materials.use_lit(ball_surface(shot.finish));
         for (model, at) in shot.balls {
             self.materials.draw(model, Some(*at));
@@ -1109,7 +1213,8 @@ impl Scene {
 }
 
 /// Draws the parts of `parts` in `layer`.
-fn draw_layer(parts: &[gfx::Built], layer: gfx::Layer, materials: &Materials) {
+/// (`time`: the living scenery's, for what turns).
+fn draw_layer(parts: &[gfx::Built], layer: gfx::Layer, materials: &Materials, time: f32) {
     for part in parts.iter().filter(|p| p.layer == layer) {
         if layer == gfx::Layer::Haze {
             materials.use_glow(part.surface);
@@ -1118,7 +1223,7 @@ fn draw_layer(parts: &[gfx::Built], layer: gfx::Layer, materials: &Materials) {
         } else {
             materials.use_lit(part.surface);
         }
-        materials.draw(&part.mesh, None);
+        materials.draw(&part.mesh, part.turn.map(|t| t.at(time)));
     }
 }
 
@@ -1141,6 +1246,17 @@ impl Camera for MirrorCamera<'_> {
     }
 }
 
+/// What goes to the card of a new hall in one frame, about (bytes).
+const HALL_BUDGET: usize = 3 << 20;
+
+/// A hall on its way to the card (see [`gfx::Unpacking`]).
+struct MovingIn {
+    style: HallStyle,
+    glows: Vec<gfx::Glow>,
+    probe: Option<(Texture2D, Vec3)>,
+    parts: gfx::Unpacking,
+}
+
 /// Textures made away from the main thread (see [`Scene::set_looks`]).
 struct Made {
     looks: Looks,
@@ -1151,6 +1267,15 @@ struct Made {
 }
 
 /// The hall around `table`, with its lamp.
+/// The picture of the room what is polished mirrors, if `kit` has one.
+fn probe_texture(kit: &mut gfx::Kit) -> Option<(Texture2D, Vec3)> {
+    let p = kit.probe.take()?;
+    // (Plain: its blurred copies are its own, side by side with it.)
+    let t = Texture2D::from_rgba8(p.width, p.height, &p.rgba);
+    t.set_filter(FilterMode::Linear);
+    Some((t, crate::trace::EYE))
+}
+
 fn hall_kit(table: &Table, quality: Quality, hall: HallStyle) -> gfx::Kit {
     crate::halls::build(quality, half_table(table), hall)
 }

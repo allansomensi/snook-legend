@@ -11,6 +11,13 @@
   swinging lanterns, the casino's wheels.
 - **Animated scenery**, a switch in the settings (Graphics), on by default:
   off, the halls look the same and stand still.
+- **The older halls lit again**, by their own lamps: the arcade, the arena,
+  the pool hall, the club, the loft, the lodge, the deco lounge and the
+  penthouse. People in the arena's stands, a new city behind the penthouse
+  and the loft, a great canvas in the loft, and antlers, snowshoes and
+  firewood in the lodge.
+- **Pocket castings with a rounded edge** and rounded leather round the
+  pockets, on every table.
 - A graphics card that can't draw it keeps the halls as they were. Low and
   Medium don't change.
 
@@ -22,7 +29,8 @@
 - **Surfaces in relief** (stone, brick, planks), soft shafts of light from
   the windows, and dark halls a little easier to see.
 - **Tables and cues**: the cloth's nap and weave, lacquer that reflects the
-  lamps, castings of real metal, the cord of a cue's wrap.
+  lamps, castings of real metal, the cord of a cue's wrap; what they stand
+  in is the light of the hall, a fire's or a sunset's.
 
 ## 0.15.0 (protocol 27)
 

@@ -443,6 +443,11 @@ void main() {
     if (Extra.y > 0.5 && cut_away(v_world, Extra.y, v_normal.y > 0.5)) {
         discard;
     }
+    // What lies below the floor (a track, a street far down) has nothing to
+    // do in the floor's reflection: turned over, it stood in the room.
+    if (Shadows.w > 0.0 && v_world.y < -0.02) {
+        discard;
+    }
     // Nothing of the room (a lamp's cord, a fan, a beam) between a camera
     // looking down and the table.
     if (Extra.w > 0.5 && Extra.w < 1.5 && Clear.w > Clear.z && abs(v_world.x) < Clear.x

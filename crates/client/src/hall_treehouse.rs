@@ -1443,7 +1443,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             }
             let uv = on_floor.map(|q| vec2(q.x, q.z) / 1.9);
             face(&mut sunlight, on_floor, uv, Vec3::Y, gold);
-            if detailed && k % 2 == 0 {
+            if detailed && k.is_multiple_of(2) {
                 shaft(&mut shafts, open, on_floor, Color::new(1.0, 0.84, 0.5, 0.06));
             }
         };

@@ -456,7 +456,7 @@ fn lantern(p: &mut Parts, at: Vec3, r: f32, c: [f32; 3], d: Detail) {
     // Brighter round the bulb in its middle, ribbed like paper on bamboo.
     for (k, v) in p.glow.vertices[first..].iter_mut().enumerate() {
         let h = ((v.position.y - mid.y) / (r * 1.15)).abs();
-        let rib = if (k / (d.segs as usize + 1)) % 2 == 0 { 1.0 } else { 0.86 };
+        let rib = if (k / (d.segs as usize + 1)).is_multiple_of(2) { 1.0 } else { 0.86 };
         let k = (1.0 - 0.45 * h * h) * rib;
         for (ch, base) in v.color.iter_mut().zip(c) {
             *ch = ((base * 0.75 + 0.25) * k * 255.0).min(255.0) as u8;
@@ -1663,7 +1663,7 @@ pub fn lamp(kit: &mut Kit, quality: Quality, reach: f32) {
         // shows through.
         for (k, v) in glow.vertices[first..].iter_mut().enumerate() {
             let h = (v.position.y - mid.y) / tall;
-            let rib = if (k / (segs as usize + 1)) % 2 == 0 { 1.0 } else { 0.9 };
+            let rib = if (k / (segs as usize + 1)).is_multiple_of(2) { 1.0 } else { 0.9 };
             let k = (0.86 - 0.16 * h) * rib;
             v.color = [(255.0 * k) as u8, (240.0 * k) as u8, (205.0 * k) as u8, 255];
         }

@@ -1595,7 +1595,8 @@ pub fn lamp(kit: &mut Kit, quality: Quality, reach: f32) {
             let flat = d.cross(Vec3::Y).normalize_or_zero();
             let side = (flat * 0.75 + Vec3::Y * 0.66 * s) * 0.042;
             let (near, mid, tip) = (p + d * 0.035, p + d * 0.09, p + d * 0.17);
-            let c = if (k + (s > 0.0) as usize) % 2 == 0 { GOLD } else { tone(GOLD, 0.88) };
+            let c =
+                if (k + (s > 0.0) as usize).is_multiple_of(2) { GOLD } else { tone(GOLD, 0.88) };
             let up = out * s * 0.5 - Vec3::Y * 0.4 + Vec3::Y * 0.9 * (s * 0.5 + 0.5);
             face(&mut gold, [p, near - side * 0.8, mid - side, tip], up, c);
             face(&mut gold, [p, tip, mid + side, near + side * 0.8], up, tone(c, 0.93));

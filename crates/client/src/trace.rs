@@ -10,7 +10,7 @@
 use macroquad::prelude::*;
 
 use crate::coords::TABLE_HEIGHT;
-use crate::gfx::{Kit, KitPart, Layer};
+use crate::gfx::{Kit, KitPart, Layer, MeshBuilder};
 use crate::textures::Pixels;
 
 /// How far a surface can darken or colour another (m).
@@ -71,7 +71,7 @@ impl Tracer {
         let parts = kit.parts.iter().filter(solid).map(|p| (&p.mesh, p.tex));
         let living = kit.living.iter().filter(|p| p.kind.solid()).map(|p| (&p.mesh, p.tex));
         for (mesh, tex) in parts.chain(living) {
-            for i in mesh.indices.chunks_exact(3) {
+            for i in mesh.indices.as_chunks::<3>().0 {
                 let v = [0, 1, 2].map(|k| &mesh.vertices[i[k] as usize]);
                 let (a, b, c) = (v[0].position, v[1].position, v[2].position);
                 if (b - a).cross(c - a).length_squared() < 1e-12 {
@@ -160,8 +160,9 @@ impl Tracer {
                 }
                 continue;
             }
-            for i in node.at as usize..(node.at + node.count) as usize {
-                let t = &self.tris[i];
+            let first = node.at as usize;
+            let here = &self.tris[first..first + node.count as usize];
+            for (i, t) in (first..).zip(here) {
                 let h = d.cross(t.e2);
                 let det = t.e1.dot(h);
                 if det.abs() < 1e-9 {
@@ -283,16 +284,17 @@ pub fn relight(kit: &mut Kit, tracer: &Tracer) {
     let before = light(kit);
     for part in kit.parts.iter_mut().filter(|p| lit(p)) {
         let size = part.mesh.vertices.len().div_ceil(threads).max(256);
+        let inward = inward(&part.mesh);
         std::thread::scope(|s| {
-            for some in part.mesh.vertices.chunks_mut(size) {
+            for (some, inward) in part.mesh.vertices.chunks_mut(size).zip(inward.chunks(size)) {
                 let rays = &rays;
                 s.spawn(move || {
-                    for v in some {
+                    for (v, inward) in some.iter_mut().zip(inward) {
                         let n = v.normal.truncate();
                         if n.length_squared() < 0.25 {
                             continue;
                         }
-                        let k = tracer.indirect(v.position, n.normalize(), rays);
+                        let k = tracer.indirect(v.position + *inward, n.normalize(), rays);
                         for (c, k) in v.color.iter_mut().zip(k.to_array()) {
                             *c = (*c as f32 * k).min(255.0) as u8;
                         }
@@ -304,6 +306,31 @@ pub fn relight(kit: &mut Kit, tracer: &Tracer) {
     // The light is moved about, not taken away: the room as a whole stays as
     // bright as it was lit.
     brighten(kit, (before / light(kit).max(0.01)).clamp(1.0, 1.3));
+}
+
+/// How far from each corner of `mesh` its light is looked at: a little way
+/// in, over the faces that meet there, along the surface. (A picture's four
+/// corners are tucked under its frame, a wall's in the corner of the room:
+/// judged right there, the whole of a big face went dark.)
+fn inward(mesh: &MeshBuilder) -> Vec<Vec3> {
+    let mut sums = vec![(Vec3::ZERO, 0.0f32); mesh.vertices.len()];
+    for i in mesh.indices.as_chunks::<3>().0 {
+        let p = [0, 1, 2].map(|k| mesh.vertices[i[k] as usize].position);
+        let area = (p[1] - p[0]).cross(p[2] - p[0]).length();
+        let middle = (p[0] + p[1] + p[2]) / 3.0;
+        for (k, p) in i.iter().zip(p) {
+            let sum = &mut sums[*k as usize];
+            *sum = (sum.0 + (middle - p) * area, sum.1 + area);
+        }
+    }
+    sums.into_iter()
+        .zip(&mesh.vertices)
+        .map(|((sum, area), v)| {
+            let n = v.normal.truncate().normalize_or_zero();
+            let d = sum / area.max(1e-9) * 0.35;
+            (d - n * d.dot(n)).clamp_length_max(0.25)
+        })
+        .collect()
 }
 
 /// Whether `part` is lit by the hall's lights.
@@ -340,7 +367,7 @@ pub fn adapt(kit: &mut Kit, probe: &mut Pixels) {
     let seen = mean(probe).dot(vec3(0.3, 0.59, 0.11));
     let k = (0.17 / seen.max(0.01)).powf(0.5).clamp(1.0, 2.1);
     brighten(kit, k);
-    for c in probe.rgba.chunks_exact_mut(4) {
+    for c in probe.rgba.as_chunks_mut::<4>().0 {
         for x in &mut c[..3] {
             *x = (*x as f32 * k).min(255.0) as u8;
         }
@@ -426,7 +453,7 @@ fn sample(p: &Pixels, uv: Vec2) -> Vec3 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::gfx::{MeshBuilder, Surface};
+    use crate::gfx::Surface;
 
     /// A white floor with a red wall at x = 2.
     fn corner() -> Kit {
@@ -443,6 +470,17 @@ mod tests {
         );
         kit.add(wall, None, Surface::UNLIT, Layer::Solid);
         kit
+    }
+
+    #[test]
+    fn a_big_face_is_judged_inside_its_edges() {
+        let mut mb = MeshBuilder::default();
+        let p = |x: f32, y: f32| vec3(x, y, 0.0);
+        mb.quad([p(0.0, 0.0), p(1.0, 0.0), p(1.0, 1.0), p(0.0, 1.0)], [Vec2::ZERO; 4], WHITE);
+        for (v, d) in mb.vertices.iter().zip(inward(&mb)) {
+            let q = v.position + d;
+            assert!(q.z == 0.0 && q.x > 0.05 && q.x < 0.95 && q.y > 0.05 && q.y < 0.95, "{q}");
+        }
     }
 
     #[test]

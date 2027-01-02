@@ -1335,7 +1335,7 @@ fn mineral_case(p: &mut Parts, x: f32, which: usize, d: Detail) {
                     turn(&mut p.gems, first, at, Quat::from_rotation_y(0.5 * (rnd(i, 4) - 0.5)));
                 }
                 _ => {
-                    if (i / 4) % 2 == 0 {
+                    if (i / 4).is_multiple_of(2) {
                         // A polished sphere on a little brass ring.
                         let r = size * 0.36;
                         ball(&mut p.gems, at + Vec3::Y * (r + 0.02), Vec3::splat(r), d.segs, color);

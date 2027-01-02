@@ -84,6 +84,10 @@ uniform HP vec4 Fade;    // x = in a floor's reflection: how fast it fades with 
 // (Light over what is behind it fades whole; what covers only darkens.)
 vec4 reflected(vec4 c) {
     if (Fade.x > 0.0) {
+        // (Nothing below the floor is mirrored in it.)
+        if (world.y < -0.02) {
+            discard;
+        }
         HP float k = exp(-max(world.y, 0.0) * Fade.x);
         return Fade.y > 0.5 ? c * k : vec4(c.rgb * k, c.a);
     }

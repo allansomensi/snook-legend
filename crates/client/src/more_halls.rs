@@ -576,15 +576,15 @@ fn lodge_wall(wood: &mut MeshBuilder, iron: &mut MeshBuilder, wool: &mut MeshBui
         wall_box(wood, w, HX + 2.5 + s, 1.53, 0.07, vec3(0.05, 0.16, 0.16), rgb(140, 90, 52));
     }
     let enamel = [rgb(196, 44, 40), rgb(232, 226, 212), rgb(44, 78, 120), rgb(56, 96, 66)];
-    for k in 0..4 {
+    for (k, paint) in enamel.into_iter().enumerate() {
         let c = at(2.06 + k as f32 * 0.28, 1.42, 0.07);
         let mug = [(0.0, 0.0), (0.0, 0.038), (0.005, 0.042), (0.085, 0.042), (0.088, 0.044)];
-        iron.lathe(c, &mug, 14, enamel[k]);
+        iron.lathe(c, &mug, 14, paint);
         tube(iron, c + Vec3::Y * 0.088, c + Vec3::Y * 0.14, 0.004, 4, rgb(60, 58, 56));
         let grip = [(0.042, 0.068), (0.068, 0.06), (0.068, 0.03), (0.042, 0.02)];
         for g in grip.windows(2) {
             let q = |(x, y): (f32, f32)| c + w.along * x + Vec3::Y * y;
-            tube(iron, q(g[0]), q(g[1]), 0.005, 5, enamel[k]);
+            tube(iron, q(g[0]), q(g[1]), 0.005, 5, paint);
         }
     }
     for (k, c) in [rgb(150, 40, 36), rgb(210, 190, 160), rgb(60, 84, 70)].into_iter().enumerate() {

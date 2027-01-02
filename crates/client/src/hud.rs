@@ -274,6 +274,14 @@ impl Hud {
         let o = m.online.as_ref()?;
         (self.can_report && !o.spectator).then(|| m.names[1 - o.seat].clone())
     }
+
+    /// The report's dialog for this game: the opponent, or in doubles any
+    /// of the other three (a team's name is nobody's).
+    fn report_dialog(m: &Match) -> Option<crate::report::ReportDialog> {
+        let mut names = m.rivals();
+        names.extend(m.partner());
+        (!names.is_empty()).then(|| crate::report::ReportDialog::at_table(names))
+    }
 }
 
 const CHAT_FIELD: u64 = 40;
@@ -1114,7 +1122,7 @@ impl Hud {
                 let bw = ui.text_size(label, 12.0, true).x + 20.0;
                 let br = Rect::new(r.x + r.w - bw - 10.0, r.y + 10.0, bw, 24.0);
                 if ui.button(br, label, true) {
-                    self.report = Some(crate::report::ReportDialog::at_table(&name));
+                    self.report = Hud::report_dialog(m);
                 }
                 if ui.hovering(br) {
                     ui.tooltip(&tw("Report {name}", &[("name", &name)]), br);
@@ -1502,6 +1510,10 @@ impl Hud {
             let online = m.is_online();
             // A correspondence game waits: leaving loses nothing.
             let corr = crate::correspondence::is_corr(m);
+            // (The game ended with the question up: leaving is no loss now.)
+            if m.game.game_over().is_some() {
+                self.confirm_leave = false;
+            }
             let _modal = ui.modal_scope(crate::ui::motion::id("match-pause"), 0.5);
             const PAD: f32 = 28.0;
             const GAP: f32 = 10.0;
@@ -1603,7 +1615,7 @@ impl Hud {
                 let label = tw("Report {name}", &[("name", &name)]);
                 let (label, _) = ui.fitted(&label, 15.0, bw - 24.0, true);
                 if ui.button(Rect::new(bx, y, bw, BH), &label, true) {
-                    self.report = Some(crate::report::ReportDialog::at_table(&name));
+                    self.report = Hud::report_dialog(m);
                     self.paused = false;
                 }
                 y += BH + GAP;

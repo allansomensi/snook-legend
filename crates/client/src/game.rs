@@ -3376,6 +3376,29 @@ impl Match {
         self.online.as_ref().is_some_and(|o| o.spectator)
     }
 
+    /// Who this player is up against in their own online game: the
+    /// opponent's username, or the two of the other team in doubles (their
+    /// seat's name is the team's, which is nobody's). Empty when watching,
+    /// and offline.
+    pub fn rivals(&self) -> Vec<String> {
+        let Some(o) = self.online.as_ref().filter(|o| !o.spectator) else {
+            return Vec::new();
+        };
+        let seat = 1 - o.seat.min(1);
+        match &o.doubles {
+            Some(l) => l.teams[seat].iter().map(|p| p.username.clone()).collect(),
+            None => vec![self.names[seat].clone()],
+        }
+    }
+
+    /// Doubles: this player's partner.
+    pub fn partner(&self) -> Option<String> {
+        let o = self.online.as_ref().filter(|o| !o.spectator)?;
+        let team = &o.doubles.as_ref()?.teams[o.seat.min(1)];
+        let me = o.me.as_deref()?;
+        team.iter().find(|p| !p.username.eq_ignore_ascii_case(me)).map(|p| p.username.clone())
+    }
+
     /// Watching: a line in the spectators' chat (the server sends it back
     /// with the others' lines).
     pub fn send_spectator_chat(&mut self, text: &str) {

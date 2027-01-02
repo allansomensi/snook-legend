@@ -432,3 +432,46 @@ pub fn draw_lineup(ui: &mut Ui, m: &Match, top: f32) {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::config::Config;
+    use snook_legend_core::EightBallGame;
+    use snook_legend_proto::PlayerInfo;
+    use snook_legend_proto::doubles::Player;
+
+    /// A team's name is nobody's: muting, reporting and the like go by the
+    /// names of those who play in it.
+    #[test]
+    fn the_other_teams_players_are_the_rivals() {
+        let info = |name: &str| PlayerInfo { username: name.into(), ..Default::default() };
+        let game = EightBallGame::new(1, 0, Rules::Official);
+        let guide = crate::config::AimGuide::Full;
+        let two = [info("Ana"), info("Caio")];
+        let mut m = Match::online(7, 0, &two, false, game, 30, 30.0, None, guide, false);
+        assert_eq!((m.rivals(), m.partner()), (vec!["Caio".to_string()], None));
+        let p = |name: &str| Player {
+            username: name.into(),
+            country: String::new(),
+            avatar: String::new(),
+            rating: 1200,
+            connected: true,
+            admin: false,
+        };
+        let teams = [[p("Ana"), p("Bia")], [p("Caio"), p("Davi")]];
+        let lineup = Lineup { match_id: 7, teams, shooter: [0, 0], deltas: None };
+        apply_lineup(&mut m, &lineup, "bia");
+        assert_eq!(m.rivals(), ["Caio", "Davi"]);
+        assert_eq!(m.partner().as_deref(), Some("Ana"));
+        let mut config = Config { hide_reactions: false, ..Config::default() };
+        config.set_muted("Davi", true, true);
+        config.set_muted("Davi", false, true);
+        assert!(crate::dm::muted_line(&m, "davi", &config));
+        assert!(!crate::dm::muted_line(&m, "Caio", &config));
+        config.set_muted("Ana", true, true);
+        assert!(!crate::dm::muted_line(&m, "Ana", &config), "the partner is heard");
+        assert!(crate::dm::muted_reaction(&m, 1, &config));
+        assert!(!crate::dm::muted_reaction(&m, 0, &config));
+    }
+}

@@ -1265,16 +1265,19 @@ async fn game() {
         hud.opponent_relation = current
             .as_ref()
             .filter(|m| m.is_online() && !match_from_lan && !m.is_spectating())
-            .and_then(|m| {
-                let seat = m.online.as_ref()?.seat;
-                online.relation_to(&m.names[1 - seat])
+            .and_then(|m| match m.rivals().as_slice() {
+                [name] => online.relation_to(name),
+                // (Doubles: a team is nobody to ask.)
+                _ => None,
             });
         // The opponent muted in the settings or by name (remembered).
         hud.opponent_muted = current
             .as_ref()
             .filter(|m| m.is_online() && !m.is_spectating())
-            .and_then(|m| m.online.as_ref().map(|o| m.names[1 - o.seat.min(1)].clone()))
-            .map_or([false, false], |name| [config.muted(&name, true), config.muted(&name, false)]);
+            .map(|m| m.rivals())
+            .map_or([false, false], |names| {
+                [true, false].map(|chat| names.iter().any(|name| config.muted(name, chat)))
+            });
         hud.aim_sensitivity = config.aim_sensitivity;
         hud.zoom = rig.zoom_level();
         // The chat's height as the player left it (not while it is dragged).
@@ -1728,13 +1731,16 @@ async fn game() {
                     }
                     // The opponent muted (or not) from the game: their next
                     // games start the same.
-                    if let Some([chat, reactions]) = hud.mute_request.take()
-                        && let Some(o) = m.online.as_ref()
-                    {
-                        let name = m.names[1 - o.seat.min(1)].clone();
-                        // (Only them: the settings' "every opponent" stays.)
-                        config.set_muted(&name, true, chat);
-                        config.set_muted(&name, false, reactions);
+                    if let Some([chat, reactions]) = hud.mute_request.take() {
+                        // (Only them: the settings' "every opponent" stays.
+                        // And only what was changed: that setting, seen in the
+                        // menu as on, isn't written down for them.)
+                        let names = m.rivals();
+                        for (chats, on) in [(true, chat), (false, reactions)] {
+                            if names.iter().any(|name| config.muted(name, chats)) != on {
+                                names.iter().for_each(|name| config.set_muted(name, chats, on));
+                            }
+                        }
                         config.save();
                     }
                     // Passing the time while "Play now" looks for an opponent.

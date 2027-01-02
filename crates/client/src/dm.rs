@@ -1572,21 +1572,16 @@ pub fn pastime(m: &Match) -> Pastime {
     }
 }
 
-/// The opponent of this player's own online game (not one watched).
-fn opponent(m: &Match) -> Option<(usize, &str)> {
-    let o = m.online.as_ref().filter(|o| !o.spectator && o.corr.is_none())?;
-    let seat = 1 - o.seat.min(1);
-    Some((seat, m.names[seat].as_str()))
-}
-
 /// A line of the game's chat that isn't shown: the opponent's, muted.
 pub fn muted_line(m: &Match, from: &str, config: &Config) -> bool {
-    opponent(m).is_some_and(|(_, name)| name.eq_ignore_ascii_case(from) && config.muted(name, true))
+    m.rivals().iter().any(|name| name.eq_ignore_ascii_case(from)) && config.muted(from, true)
 }
 
 /// A reaction that isn't shown: the opponent's, hidden.
 pub fn muted_reaction(m: &Match, seat: usize, config: &Config) -> bool {
-    opponent(m).is_some_and(|(s, name)| s == seat && config.muted(name, false))
+    let theirs = m.online.as_ref().is_some_and(|o| seat == 1 - o.seat.min(1));
+    // (A team's reactions don't say whose they are.)
+    theirs && m.rivals().iter().any(|name| config.muted(name, false))
 }
 
 /// What a friend is doing, in words ("Playing against Ana").

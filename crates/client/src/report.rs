@@ -18,6 +18,8 @@ const DETAILS_FIELD: u64 = 61;
 
 pub struct ReportDialog {
     pub name: String,
+    /// Who can be reported from here: more than one at a doubles table.
+    names: Vec<String>,
     reason: usize,
     details: String,
     /// Which game goes with the report (or that none does).
@@ -33,13 +35,12 @@ pub enum ReportOutcome {
 }
 
 impl ReportDialog {
-    /// Reporting the opponent at the table: this game goes with it.
-    pub fn at_table(name: &str) -> ReportDialog {
-        ReportDialog::new(
-            name,
-            t("This game goes with the report, so the moderators can watch it.").to_string(),
-            true,
-        )
+    /// Reporting someone at the table (`names`: the opponent, or whoever
+    /// else plays a doubles game): this game goes with it.
+    pub fn at_table(names: Vec<String>) -> ReportDialog {
+        let first = names.first().cloned().unwrap_or_default();
+        let note = t("This game goes with the report, so the moderators can watch it.");
+        ReportDialog { names, ..ReportDialog::new(&first, note.to_string(), true) }
     }
 
     /// Reporting from a profile: the latest game between the two, if recent.
@@ -71,7 +72,14 @@ impl ReportDialog {
     }
 
     fn new(name: &str, note: String, attached: bool) -> ReportDialog {
-        ReportDialog { name: name.to_string(), reason: 0, details: String::new(), note, attached }
+        ReportDialog {
+            name: name.to_string(),
+            names: Vec::new(),
+            reason: 0,
+            details: String::new(),
+            note,
+            attached,
+        }
     }
 
     pub fn draw(&mut self, ui: &mut Ui) -> ReportOutcome {
@@ -83,7 +91,20 @@ impl ReportDialog {
         let lines = ui.wrap(&self.note, inner - 34.0, 13.0);
         let note_h = (lines.len() as f32 * 17.0 + 16.0).max(40.0);
         let n = ReportReason::ALL.len() as f32;
-        let h = 24.0 + 26.0 + 20.0 + n * 28.0 + 8.0 + 34.0 + 12.0 + note_h + 20.0 + 40.0 + 24.0;
+        // (A doubles game: who of them.)
+        let pick_h = if self.names.len() > 1 { 42.0 } else { 0.0 };
+        let h = 24.0
+            + 26.0
+            + 20.0
+            + pick_h
+            + n * 28.0
+            + 8.0
+            + 34.0
+            + 12.0
+            + note_h
+            + 20.0
+            + 40.0
+            + 24.0;
         let r = Rect::new((sw - w) / 2.0, ((sh - h) / 2.0).max(8.0), w, h);
         ui.panel(r);
         ui.block(Rect::new(0.0, 0.0, sw, sh));
@@ -92,6 +113,14 @@ impl ReportDialog {
         let (title, size) = ui.fitted(&title, 22.0, inner, true);
         ui.text(&title, x, text_y(r.y + 24.0 + 13.0, size), size, GOLD, true);
         let mut y = r.y + 24.0 + 26.0 + 20.0;
+        if self.names.len() > 1 {
+            let names: Vec<&str> = self.names.iter().map(String::as_str).collect();
+            let at = self.names.iter().position(|n| *n == self.name).unwrap_or(0);
+            if let Some(k) = ui.segmented(Rect::new(x, y - 6.0, inner, 30.0), &names, at) {
+                self.name = self.names[k].clone();
+            }
+            y += pick_h;
+        }
         for (k, rr) in ReportReason::ALL.iter().enumerate() {
             if ui.radio(x, y, t(rr.name()), self.reason == k) {
                 self.reason = k;

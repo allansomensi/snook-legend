@@ -1,5 +1,7 @@
 //! A small immediate-mode UI toolkit drawn with macroquad shapes and a TTF font.
 
+use std::collections::HashMap;
+
 use macroquad::prelude::*;
 
 use crate::emoji::{self, Piece};
@@ -470,6 +472,63 @@ pub fn short_page() -> bool {
 #[must_use = "give it back to Ui::zoom_end"]
 pub struct Zoom(Option<(motion::Fx, f32)>);
 
+/// What the advances of a font's characters depend on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+struct AdvancesOf {
+    face: Option<Face>,
+    bold: bool,
+    /// The display face (see [`Ui::main_font`]).
+    display: bool,
+    px: u16,
+    dpi: u32,
+}
+
+/// How wide the characters of a font are at a size: kept, as measuring a
+/// text takes several locks and look-ups a character in macroquad, and the
+/// interface measures thousands of characters a frame (to wrap, centre and
+/// shorten its texts).
+struct Advances {
+    /// NaN: not measured yet.
+    ascii: [f32; 128],
+    others: HashMap<char, f32>,
+}
+
+#[derive(Default)]
+struct AllAdvances(HashMap<AdvancesOf, Advances>);
+
+/// The fonts and sizes kept: more than any screen shows (a window being
+/// resized goes through many).
+const ADVANCES_KEPT: usize = 256;
+
+impl AllAdvances {
+    /// The width of `text`, each character `scale` times its advance.
+    fn width(&mut self, key: AdvancesOf, text: &str, scale: f32, font: impl Fn() -> Font) -> f32 {
+        if self.0.len() >= ADVANCES_KEPT && !self.0.contains_key(&key) {
+            self.0.clear();
+        }
+        let kept = self
+            .0
+            .entry(key)
+            .or_insert_with(|| Advances { ascii: [f32::NAN; 128], others: HashMap::new() });
+        let measure =
+            |c: char| measure_text(c.encode_utf8(&mut [0; 4]), Some(&font()), key.px, 1.0).width;
+        let mut width = 0.0;
+        for c in text.chars() {
+            let advance = match kept.ascii.get_mut(c as usize) {
+                Some(a) => {
+                    if a.is_nan() {
+                        *a = measure(c);
+                    }
+                    *a
+                }
+                None => *kept.others.entry(c).or_insert_with(|| measure(c)),
+            };
+            width += advance * scale;
+        }
+        width
+    }
+}
+
 thread_local! {
     /// How much larger the page being drawn is (see [`Ui::page`]).
     static ZOOM: std::cell::Cell<f32> = const { std::cell::Cell::new(1.0) };
@@ -579,6 +638,8 @@ pub struct Ui {
     bold: Font,
     /// Big bold titles (see [`DISPLAY_SIZE`]).
     display: Font,
+    /// How wide their characters are (see [`AllAdvances`]).
+    advances: std::cell::RefCell<AllAdvances>,
     mouse: Vec2,
     pressed: bool,
     released: bool,
@@ -695,6 +756,7 @@ impl Ui {
             regular: font(crate::fonts::INTER_REGULAR),
             bold: font(crate::fonts::INTER_BOLD),
             display: font(crate::fonts::INTER_DISPLAY),
+            advances: Default::default(),
             mouse: Vec2::ZERO,
             pressed: false,
             released: false,
@@ -1001,12 +1063,17 @@ impl Ui {
 
     /// The width of characters drawn one by one in `face`.
     fn chars_width(&self, text: &str, face: Option<Face>, size: f32, bold: bool) -> f32 {
-        let other = self.chars_font(face, bold);
-        let font = other.as_ref().unwrap_or(self.main_font(size, bold));
         // Fonts are rasterised at the real pixel size, so text stays sharp at
         // any interface scale.
         let k = raster_scale();
-        measure_text(text, Some(font), (size * k).round().max(1.0) as u16, 1.0 / k).width
+        let px = (size * k).round().max(1.0) as u16;
+        let font = || match self.chars_font(face, bold) {
+            Some(other) => other,
+            None => self.main_font(size, bold).clone(),
+        };
+        let display = bold && size >= DISPLAY_SIZE;
+        let key = AdvancesOf { face, bold, display, px, dpi: screen_dpi_scale().to_bits() };
+        self.advances.borrow_mut().width(key, text, 1.0 / k, font)
     }
 
     /// The smallest panel drawn this frame that contains `p`.

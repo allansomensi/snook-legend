@@ -121,6 +121,7 @@ seen {n} min ago	vu il y a {n} min
 seen {n} h ago	vu il y a {n} h
 seen yesterday	vu hier
 seen {n} days ago	vu il y a {n} jours
+seen a month ago	vu il y a un mois
 seen {n} months ago	vu il y a {n} mois
 just now	à l'instant
 {n} min ago	il y a {n} min
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nouvelle table dans {h} h {m} min
 Sign in to take part: the server keeps the day's table.	Connectez-vous pour participer : le serveur tient le classement du jour.
 Balls on today's table	Billes sur la table du jour
 Attempts left	Tentatives restantes
+1 ball · #{rank}	1 bille · #{rank}
 {n} balls · #{rank}	{n} billes · #{rank}
+1 ball	1 bille
 {n} balls	{n} billes
 not yet	pas encore
 Your best today	Votre meilleur score du jour
@@ -1351,6 +1354,7 @@ Table cleared!	Table vidée !
 {n} of {total} balls	{n} billes sur {total}
 Sending your attempt to the server…	Envoi de votre tentative au serveur…
 Counted: {n} balls · +{coins} coins	Comptée : {n} billes · +{coins} pièces
+Counted: 1 ball	Comptée : 1 bille
 Counted: {n} balls	Comptée : {n} billes
 See today's table	Voir le classement du jour
 Table cleared! +{n} coins	Table vidée ! +{n} pièces
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Votre offre (au moins {n}) :
 Place bid	Valider l'offre
 Thank you to the VIP members who keep the game going, now and before.	Merci aux membres VIP qui font vivre le jeu, aujourd'hui et hier.
 Nobody in the credits yet.	Personne dans les crédits pour l'instant.
+since {d} · 1 month	depuis {d} · 1 mois
 since {d} · {n} months	depuis {d} · {n} mois
 Show my name in the supporters' credits	Afficher mon nom dans les crédits des soutiens
 {title}: ends in {t}	{title} : fin dans {t}
@@ -2508,7 +2513,9 @@ at the table	à la table
 next	suivant
 Foul: +{n} s	Faute : +{n} s
 Table cleared in {time}!	Table nettoyée en {time} !
+1 ball left · {f} fouls (+{s} s)	1 bille restante · {f} fautes (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	{n} billes restantes · {f} fautes (+{s} s)
+1 ball left	1 bille restante
 {n} balls left	{n} billes restantes
 {shots} shots · {fouls} fouls	{shots} coups · {fouls} fautes
 Your best on this computer: {time}	Votre record sur cet ordinateur : {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Classement en double
 Each player's doubles rating	Le classement en double de chaque joueur
 No rated doubles yet. Be the first pair!	Aucun double classé pour l'instant. Soyez le premier duo !
 Clear the table in the least time	Videz la table le plus vite possible
+Against the clock: 1 ball left	Contre la montre : 1 bille restante
 Against the clock: {n} balls left	Contre la montre : {n} billes restantes
 That player's game is too old for doubles.	Le jeu de ce joueur est trop ancien pour le double.
 You can only ask your friends to be your partner.	Vous ne pouvez proposer qu'à vos amis d'être votre partenaire.

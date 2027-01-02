@@ -1030,6 +1030,8 @@ impl Versus {
             let left = format!("{} / {}", info.attempts_left, daily::ATTEMPTS);
             stat(ui, t("Attempts left"), &left, &mut y);
             let best = match (info.best, info.rank) {
+                (Some(1), Some(r)) => tw("1 ball · #{rank}", &[("rank", &r)]),
+                (Some(1), None) => t("1 ball").to_string(),
                 (Some(b), Some(r)) => tw("{n} balls · #{rank}", &[("n", &b), ("rank", &r)]),
                 (Some(b), None) => tw("{n} balls", &[("n", &b)]),
                 _ => t("not yet").to_string(),
@@ -1533,7 +1535,10 @@ impl Versus {
             let place = format!("{}.", k + 1);
             let color = if k == 0 { GOLD } else { CREAM };
             ui.text(&place, x, y + 4.0, 14.0, color, true);
-            let balls = tw("{n} balls", &[("n", &e.balls)]);
+            let balls = match e.balls {
+                1 => t("1 ball").to_string(),
+                n => tw("{n} balls", &[("n", &n)]),
+            };
             let bw = ui.text_size(&balls, 14.0, true).x;
             ui.text(&balls, x + w - bw, y + 4.0, 14.0, color, true);
             // How long the attempt took: on a tie of balls, the quicker leads.

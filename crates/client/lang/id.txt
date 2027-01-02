@@ -121,6 +121,7 @@ seen {n} min ago	terlihat {n} mnt lalu
 seen {n} h ago	terlihat {n} jam lalu
 seen yesterday	terlihat kemarin
 seen {n} days ago	terlihat {n} hari lalu
+seen a month ago	terlihat sebulan lalu
 seen {n} months ago	terlihat {n} bulan lalu
 just now	baru saja
 {n} min ago	{n} mnt lalu
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Meja baru dalam {h} jam {m} mnt
 Sign in to take part: the server keeps the day's table.	Masuk untuk ikut serta: server menyimpan klasemen hari ini.
 Balls on today's table	Bola di meja hari ini
 Attempts left	Sisa percobaan
+1 ball · #{rank}	1 bola · #{rank}
 {n} balls · #{rank}	{n} bola · #{rank}
+1 ball	1 bola
 {n} balls	{n} bola
 not yet	belum
 Your best today	Terbaikmu hari ini
@@ -1351,6 +1354,7 @@ Table cleared!	Meja bersih!
 {n} of {total} balls	{n} dari {total} bola
 Sending your attempt to the server…	Mengirim percobaanmu ke server…
 Counted: {n} balls · +{coins} coins	Tercatat: {n} bola · +{coins} koin
+Counted: 1 ball	Tercatat: 1 bola
 Counted: {n} balls	Tercatat: {n} bola
 See today's table	Lihat klasemen
 Table cleared! +{n} coins	Meja bersih! +{n} koin
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Tawaranmu (minimal {n}):
 Place bid	Kirim tawaran
 Thank you to the VIP members who keep the game going, now and before.	Terima kasih kepada anggota VIP yang menjaga game ini, kini dan dulu.
 Nobody in the credits yet.	Belum ada siapa pun di kredit.
+since {d} · 1 month	sejak {d} · 1 bulan
 since {d} · {n} months	sejak {d} · {n} bulan
 Show my name in the supporters' credits	Tampilkan namaku di kredit pendukung
 {title}: ends in {t}	{title}: berakhir dalam {t}
@@ -2508,7 +2513,9 @@ at the table	di meja
 next	berikutnya
 Foul: +{n} s	Pelanggaran: +{n} d
 Table cleared in {time}!	Meja bersih dalam {time}!
+1 ball left · {f} fouls (+{s} s)	Sisa 1 bola · {f} pelanggaran (+{s} d)
 {n} balls left · {f} fouls (+{s} s)	Sisa {n} bola · {f} pelanggaran (+{s} d)
+1 ball left	Sisa 1 bola
 {n} balls left	Sisa {n} bola
 {shots} shots · {fouls} fouls	{shots} pukulan · {fouls} pelanggaran
 Your best on this computer: {time}	Rekormu di komputer ini: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Peringkat ganda
 Each player's doubles rating	Rating ganda setiap pemain
 No rated doubles yet. Be the first pair!	Belum ada ganda berperingkat. Jadilah pasangan pertama!
 Clear the table in the least time	Bersihkan meja dalam waktu tersingkat
+Against the clock: 1 ball left	Melawan waktu: sisa 1 bola
 Against the clock: {n} balls left	Melawan waktu: sisa {n} bola
 That player's game is too old for doubles.	Game pemain itu terlalu lama untuk ganda.
 You can only ask your friends to be your partner.	Kamu hanya bisa mengajak teman menjadi pasanganmu.

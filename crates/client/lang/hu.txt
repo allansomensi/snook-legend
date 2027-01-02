@@ -121,6 +121,7 @@ seen {n} min ago	{n} perce láttuk
 seen {n} h ago	{n} órája láttuk
 seen yesterday	tegnap láttuk
 seen {n} days ago	{n} napja láttuk
+seen a month ago	egy hónapja láttuk
 seen {n} months ago	{n} hónapja láttuk
 just now	épp most
 {n} min ago	{n} perce
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Új asztal {h} ó {m} perc múlva
 Sign in to take part: the server keeps the day's table.	Jelentkezz be a részvételhez: a szerver tárolja a napi ranglistát.
 Balls on today's table	Golyók a mai asztalon
 Attempts left	Hátralévő próbálkozások
+1 ball · #{rank}	1 golyó · #{rank}
 {n} balls · #{rank}	{n} golyó · #{rank}
+1 ball	1 golyó
 {n} balls	{n} golyó
 not yet	még nincs
 Your best today	Mai legjobb eredményed
@@ -1351,6 +1354,7 @@ Table cleared!	Kipucolt asztal!
 {n} of {total} balls	{n}/{total} golyó
 Sending your attempt to the server…	A próbálkozás elküldése a szervernek…
 Counted: {n} balls · +{coins} coins	Beszámítva: {n} golyó · +{coins} érme
+Counted: 1 ball	Beszámítva: 1 golyó
 Counted: {n} balls	Beszámítva: {n} golyó
 See today's table	A ranglista megtekintése
 Table cleared! +{n} coins	Kipucolt asztal! +{n} érme
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Ajánlatod (legalább {n}):
 Place bid	Ajánlat leadása
 Thank you to the VIP members who keep the game going, now and before.	Köszönjük a VIP-tagoknak, akik életben tartják a játékot, most és korábban.
 Nobody in the credits yet.	Még senki sincs a stáblistán.
+since {d} · 1 month	{d} óta · 1 hónap
 since {d} · {n} months	{d} óta · {n} hónap
 Show my name in the supporters' credits	Nevem mutatása a támogatók stáblistáján
 {title}: ends in {t}	{title}: vége {t} múlva
@@ -2508,7 +2513,9 @@ at the table	az asztalnál
 next	következő
 Foul: +{n} s	Hiba: +{n} mp
 Table cleared in {time}!	Asztal letisztítva: {time}!
+1 ball left · {f} fouls (+{s} s)	1 golyó maradt · {f} hiba (+{s} mp)
 {n} balls left · {f} fouls (+{s} s)	{n} golyó maradt · {f} hiba (+{s} mp)
+1 ball left	1 golyó maradt
 {n} balls left	{n} golyó maradt
 {shots} shots · {fouls} fouls	{shots} lökés · {fouls} hiba
 Your best on this computer: {time}	Legjobb időd ezen a gépen: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Páros ranglista
 Each player's doubles rating	Minden játékos páros pontszáma
 No rated doubles yet. Be the first pair!	Még nincs pontszámos páros. Legyetek az első pár!
 Clear the table in the least time	Tisztítsd le az asztalt a legrövidebb idő alatt
+Against the clock: 1 ball left	Időre: 1 golyó maradt
 Against the clock: {n} balls left	Időre: {n} golyó maradt
 That player's game is too old for doubles.	Annak a játékosnak a játéka túl régi a pároshoz.
 You can only ask your friends to be your partner.	Csak a barátaidat hívhatod meg párodnak.

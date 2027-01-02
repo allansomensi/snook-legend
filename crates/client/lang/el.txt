@@ -121,6 +121,7 @@ seen {n} min ago	εμφανίστηκε πριν από {n} λ.
 seen {n} h ago	εμφανίστηκε πριν από {n} ώ.
 seen yesterday	εμφανίστηκε χθες
 seen {n} days ago	εμφανίστηκε πριν από {n} ημ.
+seen a month ago	εμφανίστηκε πριν από έναν μήνα
 seen {n} months ago	εμφανίστηκε πριν από {n} μήν.
 just now	μόλις τώρα
 {n} min ago	πριν από {n} λ.
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Νέο τραπέζι σε {h} ώ. {m} λ.
 Sign in to take part: the server keeps the day's table.	Συνδέσου για να συμμετάσχεις: ο διακομιστής κρατά την κατάταξη της ημέρας.
 Balls on today's table	Μπάλες στο σημερινό τραπέζι
 Attempts left	Προσπάθειες που απομένουν
+1 ball · #{rank}	1 μπάλα · #{rank}
 {n} balls · #{rank}	{n} μπάλες · #{rank}
+1 ball	1 μπάλα
 {n} balls	Μπάλες: {n}
 not yet	όχι ακόμα
 Your best today	Το καλύτερό σου σήμερα
@@ -1351,6 +1354,7 @@ Table cleared!	Το τραπέζι καθάρισε!
 {n} of {total} balls	{n} από {total} μπάλες
 Sending your attempt to the server…	Αποστολή της προσπάθειάς σου στον διακομιστή…
 Counted: {n} balls · +{coins} coins	Μετρήθηκε: {n} μπάλες · +{coins} νομίσματα
+Counted: 1 ball	Μετρήθηκε: 1 μπάλα
 Counted: {n} balls	Μετρήθηκε: {n} μπάλες
 See today's table	Δες την κατάταξη
 Table cleared! +{n} coins	Το τραπέζι καθάρισε! +{n} νομίσματα
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Η προσφορά σου (τουλάχιστον {n})
 Place bid	Κάνε προσφορά
 Thank you to the VIP members who keep the game going, now and before.	Ευχαριστούμε τα μέλη VIP που κρατούν το παιχνίδι ζωντανό, τώρα και πριν.
 Nobody in the credits yet.	Κανείς στους τίτλους ακόμα.
+since {d} · 1 month	από {d} · 1 μήνας
 since {d} · {n} months	από {d} · {n} μήνες
 Show my name in the supporters' credits	Εμφάνιση του ονόματός μου στους τίτλους υποστηρικτών
 {title}: ends in {t}	{title}: λήγει σε {t}
@@ -2508,7 +2513,9 @@ at the table	στο τραπέζι
 next	επόμενος
 Foul: +{n} s	Φάουλ: +{n} δ
 Table cleared in {time}!	Το τραπέζι καθάρισε σε {time}!
+1 ball left · {f} fouls (+{s} s)	Απομένει 1 μπάλα · {f} φάουλ (+{s} δ)
 {n} balls left · {f} fouls (+{s} s)	Απομένουν {n} μπάλες · {f} φάουλ (+{s} δ)
+1 ball left	Απομένει 1 μπάλα
 {n} balls left	Απομένουν {n} μπάλες
 {shots} shots · {fouls} fouls	{shots} χτυπήματα · {fouls} φάουλ
 Your best on this computer: {time}	Το καλύτερό σου σε αυτόν τον υπολογιστή: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Κατάταξη διπλού
 Each player's doubles rating	Η βαθμολογία διπλού κάθε παίκτη
 No rated doubles yet. Be the first pair!	Δεν υπάρχουν ακόμα βαθμολογούμενα διπλά. Γίνετε το πρώτο ζευγάρι!
 Clear the table in the least time	Καθάρισε το τραπέζι στον λιγότερο χρόνο
+Against the clock: 1 ball left	Κόντρα στο ρολόι: απομένει 1 μπάλα
 Against the clock: {n} balls left	Κόντρα στο ρολόι: απομένουν {n} μπάλες
 That player's game is too old for doubles.	Το παιχνίδι αυτού του παίκτη είναι πολύ παλιό για διπλό.
 You can only ask your friends to be your partner.	Μπορείς να καλέσεις για ζευγάρι μόνο φίλους σου.

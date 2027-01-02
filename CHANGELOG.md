@@ -25,6 +25,9 @@
   sent.
 - The pause menu no longer warns that leaving counts as a loss once the game
   is over.
+- One ball left, one month or one player reads as one in every language
+  ("1 ball left"), and prices in the auctions no longer use the comma of
+  English, a decimal mark in half of the languages.
 
 ### For developers
 - `crates/server/src/lounge/fuzz.rs` plays the lounge at random (connections

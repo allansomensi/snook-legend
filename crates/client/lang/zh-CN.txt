@@ -121,6 +121,7 @@ seen {n} min ago	{n}分钟前在线
 seen {n} h ago	{n}小时前在线
 seen yesterday	昨天在线
 seen {n} days ago	{n}天前在线
+seen a month ago	1个月前在线
 seen {n} months ago	{n}个月前在线
 just now	刚刚
 {n} min ago	{n}分钟前
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	{h}小时{m}分钟后更换新球台
 Sign in to take part: the server keeps the day's table.	登录后即可参加：服务器会记录当日排行。
 Balls on today's table	今日球台上的球数
 Attempts left	剩余次数
+1 ball · #{rank}	1球 · 第{rank}名
 {n} balls · #{rank}	{n}球 · 第{rank}名
+1 ball	1球
 {n} balls	{n}球
 not yet	尚未挑战
 Your best today	今日最佳
@@ -1351,6 +1354,7 @@ Table cleared!	清台成功！
 {n} of {total} balls	{n}/{total}球
 Sending your attempt to the server…	正在向服务器提交成绩…
 Counted: {n} balls · +{coins} coins	成绩已计入：{n}球 · +{coins}金币
+Counted: 1 ball	成绩已计入：1球
 Counted: {n} balls	成绩已计入：{n}球
 See today's table	查看今日排行
 Table cleared! +{n} coins	清台成功！+{n}金币
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	你的出价（至少 {n}）：
 Place bid	确认出价
 Thank you to the VIP members who keep the game going, now and before.	感谢一直支持游戏的 VIP 会员，现在和过去。
 Nobody in the credits yet.	鸣谢名单中还没有人。
+since {d} · 1 month	自 {d} · 1 个月
 since {d} · {n} months	自 {d} · {n} 个月
 Show my name in the supporters' credits	在支持者鸣谢中显示我的名字
 {title}: ends in {t}	{title}：{t}后结束
@@ -2508,7 +2513,9 @@ at the table	正在击球
 next	下一位
 Foul: +{n} s	犯规：+{n} 秒
 Table cleared in {time}!	用时 {time} 清台！
+1 ball left · {f} fouls (+{s} s)	剩余 1 球 · 犯规 {f} 次（+{s} 秒）
 {n} balls left · {f} fouls (+{s} s)	剩余 {n} 球 · 犯规 {f} 次（+{s} 秒）
+1 ball left	剩余 1 球
 {n} balls left	剩余 {n} 球
 {shots} shots · {fouls} fouls	{shots} 杆 · 犯规 {fouls} 次
 Your best on this computer: {time}	本机最佳：{time}
@@ -2534,6 +2541,7 @@ Doubles ranking	双打排行榜
 Each player's doubles rating	每位玩家的双打积分
 No rated doubles yet. Be the first pair!	还没有计分双打。来当第一对搭档吧！
 Clear the table in the least time	用最短的时间清台
+Against the clock: 1 ball left	计时挑战：剩余 1 球
 Against the clock: {n} balls left	计时挑战：剩余 {n} 球
 That player's game is too old for doubles.	该玩家的游戏版本太旧，无法进行双打。
 You can only ask your friends to be your partner.	你只能邀请好友做你的搭档。

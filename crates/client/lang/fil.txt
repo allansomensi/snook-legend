@@ -121,6 +121,7 @@ seen {n} min ago	nakita {n} min na ang nakalipas
 seen {n} h ago	nakita {n} oras na ang nakalipas
 seen yesterday	nakita kahapon
 seen {n} days ago	nakita {n} araw na ang nakalipas
+seen a month ago	nakita isang buwan na ang nakalipas
 seen {n} months ago	nakita {n} buwan na ang nakalipas
 just now	kanina lang
 {n} min ago	{n} min ang nakalipas
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Bagong mesa sa loob ng {h} oras {m} min
 Sign in to take part: the server keeps the day's table.	Mag-sign in para makasali: itinatabi ng server ang ranking ng araw.
 Balls on today's table	Mga bola sa mesa ngayon
 Attempts left	Natitirang pagtatangka
+1 ball · #{rank}	1 bola · #{rank}
 {n} balls · #{rank}	{n} bola · #{rank}
+1 ball	1 bola
 {n} balls	{n} bola
 not yet	hindi pa
 Your best today	Pinakamagaling mo ngayon
@@ -1351,6 +1354,7 @@ Table cleared!	Ubos ang mesa!
 {n} of {total} balls	{n} sa {total} bola
 Sending your attempt to the server…	Ipinapadala ang pagtatangka mo sa server…
 Counted: {n} balls · +{coins} coins	Nabilang: {n} bola · +{coins} coins
+Counted: 1 ball	Nabilang: 1 bola
 Counted: {n} balls	Nabilang: {n} bola
 See today's table	Tingnan ang ranking ngayong araw
 Table cleared! +{n} coins	Ubos ang mesa! +{n} coins
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Iyong bid (hindi bababa sa {n}):
 Place bid	Ilagay ang bid
 Thank you to the VIP members who keep the game going, now and before.	Salamat sa mga VIP na nagpapatuloy sa laro, ngayon at noon.
 Nobody in the credits yet.	Wala pang nasa credits.
+since {d} · 1 month	mula {d} · 1 buwan
 since {d} · {n} months	mula {d} · {n} buwan
 Show my name in the supporters' credits	Ipakita ang pangalan ko sa credits ng mga tagasuporta
 {title}: ends in {t}	{title}: matatapos sa {t}
@@ -2508,7 +2513,9 @@ at the table	nasa mesa
 next	susunod
 Foul: +{n} s	Foul: +{n} s
 Table cleared in {time}!	Nalinis ang mesa sa {time}!
+1 ball left · {f} fouls (+{s} s)	1 bola ang natitira · {f} foul (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	{n} bola ang natitira · {f} foul (+{s} s)
+1 ball left	1 bola ang natitira
 {n} balls left	{n} bola ang natitira
 {shots} shots · {fouls} fouls	{shots} tira · {fouls} foul
 Your best on this computer: {time}	Pinakamaganda mo sa computer na ito: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Ranking sa doubles
 Each player's doubles rating	Ang rating sa doubles ng bawat manlalaro
 No rated doubles yet. Be the first pair!	Wala pang rated na doubles. Kayo na ang unang pares!
 Clear the table in the least time	Linisin ang mesa sa pinakamaikling oras
+Against the clock: 1 ball left	Laban sa oras: 1 bola ang natitira
 Against the clock: {n} balls left	Laban sa oras: {n} bola ang natitira
 That player's game is too old for doubles.	Masyadong luma ang laro ng manlalarong iyon para sa doubles.
 You can only ask your friends to be your partner.	Mga kaibigan mo lang ang maiimbitahan mong maging kapareha.

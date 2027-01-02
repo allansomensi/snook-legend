@@ -121,6 +121,7 @@ seen {n} min ago	{n}分前にオンライン
 seen {n} h ago	{n}時間前にオンライン
 seen yesterday	昨日オンライン
 seen {n} days ago	{n}日前にオンライン
+seen a month ago	1か月前にオンライン
 seen {n} months ago	{n}か月前にオンライン
 just now	たった今
 {n} min ago	{n}分前
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	新しい配置まで{h}時間{m}分
 Sign in to take part: the server keeps the day's table.	参加するにはログインしてください：その日の順位はサーバーに記録されます。
 Balls on today's table	今日の配置の球数
 Attempts left	残り挑戦回数
+1 ball · #{rank}	1球 · {rank}位
 {n} balls · #{rank}	{n}球 · {rank}位
+1 ball	1球
 {n} balls	{n}球
 not yet	未挑戦
 Your best today	今日の自己ベスト
@@ -1351,6 +1354,7 @@ Table cleared!	取り切り！
 {n} of {total} balls	{total}球中{n}球
 Sending your attempt to the server…	挑戦結果をサーバーに送信中…
 Counted: {n} balls · +{coins} coins	記録：{n}球 · +{coins}コイン
+Counted: 1 ball	記録：1球
 Counted: {n} balls	記録：{n}球
 See today's table	今日の順位を見る
 Table cleared! +{n} coins	取り切り！+{n}コイン
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	入札額（{n}以上）：
 Place bid	入札する
 Thank you to the VIP members who keep the game going, now and before.	ゲームを支えてくれるVIPメンバーの皆さん、今も昔もありがとう。
 Nobody in the credits yet.	クレジットにはまだ誰もいません。
+since {d} · 1 month	{d}から · 1か月
 since {d} · {n} months	{d}から · {n}か月
 Show my name in the supporters' credits	サポーターのクレジットに名前を表示する
 {title}: ends in {t}	{title}：残り{t}
@@ -2508,7 +2513,9 @@ at the table	台に立っています
 next	次
 Foul: +{n} s	ファウル：+{n}秒
 Table cleared in {time}!	{time}で台をクリア！
+1 ball left · {f} fouls (+{s} s)	残り1球 · ファウル{f}回（+{s}秒）
 {n} balls left · {f} fouls (+{s} s)	残り{n}球 · ファウル{f}回（+{s}秒）
+1 ball left	残り1球
 {n} balls left	残り{n}球
 {shots} shots · {fouls} fouls	{shots}ショット · ファウル{fouls}回
 Your best on this computer: {time}	このコンピューターでのベスト：{time}
@@ -2534,6 +2541,7 @@ Doubles ranking	ダブルスランキング
 Each player's doubles rating	各プレイヤーのダブルスレーティング
 No rated doubles yet. Be the first pair!	レート戦のダブルスはまだありません。最初のペアになりましょう！
 Clear the table in the least time	最短時間で台をクリア
+Against the clock: 1 ball left	タイムアタック：残り1球
 Against the clock: {n} balls left	タイムアタック：残り{n}球
 That player's game is too old for doubles.	そのプレイヤーのゲームはダブルスには古すぎます。
 You can only ask your friends to be your partner.	パートナーに誘えるのは友だちだけです。

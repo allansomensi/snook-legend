@@ -121,6 +121,7 @@ seen {n} min ago	{n} min geleden gezien
 seen {n} h ago	{n} u geleden gezien
 seen yesterday	gisteren gezien
 seen {n} days ago	{n} dagen geleden gezien
+seen a month ago	een maand geleden gezien
 seen {n} months ago	{n} maanden geleden gezien
 just now	zojuist
 {n} min ago	{n} min geleden
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nieuwe tafel over {h} u {m} min
 Sign in to take part: the server keeps the day's table.	Log in om mee te doen: de server houdt de dagranglijst bij.
 Balls on today's table	Ballen op de tafel van vandaag
 Attempts left	Pogingen over
+1 ball · #{rank}	1 bal · #{rank}
 {n} balls · #{rank}	{n} ballen · #{rank}
+1 ball	1 bal
 {n} balls	{n} ballen
 not yet	nog niet
 Your best today	Je beste van vandaag
@@ -1351,6 +1354,7 @@ Table cleared!	Tafel leeg!
 {n} of {total} balls	{n} van {total} ballen
 Sending your attempt to the server…	Je poging naar de server sturen…
 Counted: {n} balls · +{coins} coins	Geteld: {n} ballen · +{coins} munten
+Counted: 1 ball	Geteld: 1 bal
 Counted: {n} balls	Geteld: {n} ballen
 See today's table	Bekijk de ranglijst
 Table cleared! +{n} coins	Tafel leeg! +{n} munten
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Jouw bod (minstens {n}):
 Place bid	Bod plaatsen
 Thank you to the VIP members who keep the game going, now and before.	Dank aan de VIP-leden die het spel draaiende houden, nu en vroeger.
 Nobody in the credits yet.	Nog niemand in de aftiteling.
+since {d} · 1 month	sinds {d} · 1 maand
 since {d} · {n} months	sinds {d} · {n} maanden
 Show my name in the supporters' credits	Mijn naam tonen bij de supporters
 {title}: ends in {t}	{title}: eindigt over {t}
@@ -2508,7 +2513,9 @@ at the table	aan tafel
 next	volgende
 Foul: +{n} s	Fout: +{n} s
 Table cleared in {time}!	Tafel leeggespeeld in {time}!
+1 ball left · {f} fouls (+{s} s)	Nog 1 bal · {f} fouten (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	Nog {n} ballen · {f} fouten (+{s} s)
+1 ball left	Nog 1 bal
 {n} balls left	Nog {n} ballen
 {shots} shots · {fouls} fouls	{shots} stoten · {fouls} fouten
 Your best on this computer: {time}	Je beste tijd op deze computer: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Dubbelranglijst
 Each player's doubles rating	De dubbelrating van elke speler
 No rated doubles yet. Be the first pair!	Nog geen dubbels met rating. Wees het eerste duo!
 Clear the table in the least time	Speel de tafel in de kortste tijd leeg
+Against the clock: 1 ball left	Tegen de klok: nog 1 bal
 Against the clock: {n} balls left	Tegen de klok: nog {n} ballen
 That player's game is too old for doubles.	Het spel van die speler is te oud voor dubbel.
 You can only ask your friends to be your partner.	Je kunt alleen vrienden vragen om je partner te zijn.

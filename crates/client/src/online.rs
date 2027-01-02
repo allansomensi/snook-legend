@@ -6534,6 +6534,7 @@ pub fn last_seen(at: i64) -> String {
         3600..86_400 => tw("seen {n} h ago", &[("n", &n(s / 3600))]),
         86_400..172_800 => t("seen yesterday").to_string(),
         172_800..2_592_000 => tw("seen {n} days ago", &[("n", &n(s / 86_400))]),
+        2_592_000..5_184_000 => t("seen a month ago").to_string(),
         _ => tw("seen {n} months ago", &[("n", &n(s / 2_592_000))]),
     }
 }

@@ -121,6 +121,7 @@ seen {n} min ago	{n}분 전 접속
 seen {n} h ago	{n}시간 전 접속
 seen yesterday	어제 접속
 seen {n} days ago	{n}일 전 접속
+seen a month ago	1개월 전 접속
 seen {n} months ago	{n}개월 전 접속
 just now	방금
 {n} min ago	{n}분 전
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	{h}시간 {m}분 후 새 테이블
 Sign in to take part: the server keeps the day's table.	참가하려면 로그인하세요. 서버에 그날의 순위가 기록돼요.
 Balls on today's table	오늘 테이블의 공
 Attempts left	남은 도전 횟수
+1 ball · #{rank}	공 1개 · {rank}위
 {n} balls · #{rank}	공 {n}개 · {rank}위
+1 ball	공 1개
 {n} balls	공 {n}개
 not yet	아직 없음
 Your best today	오늘 내 최고 기록
@@ -1351,6 +1354,7 @@ Table cleared!	테이블 클리어!
 {n} of {total} balls	공 {total}개 중 {n}개
 Sending your attempt to the server…	서버로 도전 기록을 보내는 중…
 Counted: {n} balls · +{coins} coins	집계 완료: 공 {n}개 · +{coins} 코인
+Counted: 1 ball	집계 완료: 공 1개
 Counted: {n} balls	집계 완료: 공 {n}개
 See today's table	오늘의 순위 보기
 Table cleared! +{n} coins	테이블 클리어! +{n} 코인
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	입찰가 (최소 {n}):
 Place bid	입찰하기
 Thank you to the VIP members who keep the game going, now and before.	지금도 예전에도 게임을 지켜 준 VIP 회원들께 감사드립니다.
 Nobody in the credits yet.	아직 크레딧에 아무도 없습니다.
+since {d} · 1 month	{d}부터 · 1개월
 since {d} · {n} months	{d}부터 · {n}개월
 Show my name in the supporters' credits	후원자 크레딧에 내 이름 표시
 {title}: ends in {t}	{title}: {t} 후 종료
@@ -2508,7 +2513,9 @@ at the table	테이블에서 치는 중
 next	다음
 Foul: +{n} s	파울: +{n}초
 Table cleared in {time}!	{time} 만에 테이블 클리어!
+1 ball left · {f} fouls (+{s} s)	남은 공 1개 · 파울 {f}회 (+{s}초)
 {n} balls left · {f} fouls (+{s} s)	남은 공 {n}개 · 파울 {f}회 (+{s}초)
+1 ball left	남은 공 1개
 {n} balls left	남은 공 {n}개
 {shots} shots · {fouls} fouls	샷 {shots}회 · 파울 {fouls}회
 Your best on this computer: {time}	이 컴퓨터 최고 기록: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	복식 랭킹
 Each player's doubles rating	각 플레이어의 복식 레이팅
 No rated doubles yet. Be the first pair!	아직 레이팅 복식이 없습니다. 첫 번째 페어가 되세요!
 Clear the table in the least time	가장 짧은 시간에 테이블 비우기
+Against the clock: 1 ball left	타임 어택: 남은 공 1개
 Against the clock: {n} balls left	타임 어택: 남은 공 {n}개
 That player's game is too old for doubles.	그 플레이어의 게임은 복식을 하기엔 너무 오래되었습니다.
 You can only ask your friends to be your partner.	친구에게만 파트너를 요청할 수 있습니다.

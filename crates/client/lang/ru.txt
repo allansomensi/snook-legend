@@ -121,6 +121,7 @@ seen {n} min ago	в сети {n} мин назад
 seen {n} h ago	в сети {n} ч назад
 seen yesterday	в сети вчера
 seen {n} days ago	в сети {n} дн. назад
+seen a month ago	в сети месяц назад
 seen {n} months ago	в сети {n} мес. назад
 just now	только что
 {n} min ago	{n} мин назад
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Новый стол через {h} ч {m} мин
 Sign in to take part: the server keeps the day's table.	Войдите, чтобы участвовать: сервер ведёт таблицу дня.
 Balls on today's table	Шары на сегодняшнем столе
 Attempts left	Осталось попыток
+1 ball · #{rank}	шаров: 1 · №{rank}
 {n} balls · #{rank}	шаров: {n} · №{rank}
+1 ball	шаров: 1
 {n} balls	шаров: {n}
 not yet	пока нет
 Your best today	Ваш лучший результат сегодня
@@ -1351,6 +1354,7 @@ Table cleared!	Стол очищен!
 {n} of {total} balls	Шары: {n} из {total}
 Sending your attempt to the server…	Отправка попытки на сервер…
 Counted: {n} balls · +{coins} coins	Засчитано: шаров {n} · +{coins} мон.
+Counted: 1 ball	Засчитано: шаров 1
 Counted: {n} balls	Засчитано: шаров {n}
 See today's table	Смотреть таблицу дня
 Table cleared! +{n} coins	Стол очищен! +{n} мон.
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Ваша ставка (не меньше {n}):
 Place bid	Сделать ставку
 Thank you to the VIP members who keep the game going, now and before.	Спасибо VIP-участникам, которые поддерживают игру, сейчас и раньше.
 Nobody in the credits yet.	В титрах пока никого.
+since {d} · 1 month	с {d} · 1 мес.
 since {d} · {n} months	с {d} · {n} мес.
 Show my name in the supporters' credits	Показывать моё имя в титрах спонсоров
 {title}: ends in {t}	{title}: конец через {t}
@@ -2508,7 +2513,9 @@ at the table	у стола
 next	следующий
 Foul: +{n} s	Фол: +{n} с
 Table cleared in {time}!	Стол очищен за {time}!
+1 ball left · {f} fouls (+{s} s)	Осталось шаров: 1 · фолов: {f} (+{s} с)
 {n} balls left · {f} fouls (+{s} s)	Осталось шаров: {n} · фолов: {f} (+{s} с)
+1 ball left	Осталось шаров: 1
 {n} balls left	Осталось шаров: {n}
 {shots} shots · {fouls} fouls	Ударов: {shots} · фолов: {fouls}
 Your best on this computer: {time}	Ваш рекорд на этом компьютере: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Рейтинг пар
 Each player's doubles rating	Парный рейтинг каждого игрока
 No rated doubles yet. Be the first pair!	Рейтинговых парных игр ещё нет. Станьте первой парой!
 Clear the table in the least time	Очистите стол за наименьшее время
+Against the clock: 1 ball left	На время: осталось шаров: 1
 Against the clock: {n} balls left	На время: осталось шаров: {n}
 That player's game is too old for doubles.	Игра этого игрока слишком старая для парной игры.
 You can only ask your friends to be your partner.	Напарником можно пригласить только друга.

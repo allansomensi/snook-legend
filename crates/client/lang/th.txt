@@ -121,6 +121,7 @@ seen {n} min ago	ออนไลน์​ล่าสุด {n} นาที​�
 seen {n} h ago	ออนไลน์​ล่าสุด {n} ชม. ที่แล้ว
 seen yesterday	ออนไลน์​ล่าสุด​เมื่อวาน
 seen {n} days ago	ออนไลน์​ล่าสุด {n} วัน​ที่แล้ว
+seen a month ago	ออนไลน์​ล่าสุด 1 เดือน​ที่แล้ว
 seen {n} months ago	ออนไลน์​ล่าสุด {n} เดือน​ที่แล้ว
 just now	เมื่อสักครู่
 {n} min ago	{n} นาทีที่แล้ว
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	โต๊ะ​ใหม่​ใน​อีก {h
 Sign in to take part: the server keeps the day's table.	เข้าสู่ระบบ​เพื่อ​ร่วม​เล่น: เซิร์ฟเวอร์​จะ​เก็บ​อันดับ​ของ​วัน​ไว้
 Balls on today's table	ลูก​บน​โต๊ะ​วันนี้
 Attempts left	รอบ​ที่​เหลือ
+1 ball · #{rank}	1 ลูก · อันดับ {rank}
 {n} balls · #{rank}	{n} ลูก · อันดับ {rank}
+1 ball	1 ลูก
 {n} balls	{n} ลูก
 not yet	ยัง​ไม่​มี
 Your best today	ผลดี​ที่สุด​ของ​คุณ​วันนี้
@@ -1351,6 +1354,7 @@ Table cleared!	เคลียร์​โต๊ะ​แล้ว!
 {n} of {total} balls	{n} จาก {total} ลูก
 Sending your attempt to the server…	กำลัง​ส่งผล​รอบ​นี้​ไป​ยัง​เซิร์ฟเวอร์…
 Counted: {n} balls · +{coins} coins	นับ​แล้ว: {n} ลูก · +{coins} เหรียญ
+Counted: 1 ball	นับ​แล้ว: 1 ลูก
 Counted: {n} balls	นับ​แล้ว: {n} ลูก
 See today's table	ดู​อันดับ​วันนี้
 Table cleared! +{n} coins	เคลียร์​โต๊ะ​แล้ว! +{n} เหรียญ
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	ราคาของคุณ (อย่างน้�
 Place bid	ยืนยันราคา
 Thank you to the VIP members who keep the game going, now and before.	ขอบคุณสมาชิก VIP ที่ทำให้เกมนี้อยู่ต่อ ทั้งตอนนี้และก่อนหน้า
 Nobody in the credits yet.	ยังไม่มีใครในรายชื่อ
+since {d} · 1 month	ตั้งแต่ {d} · 1 เดือน
 since {d} · {n} months	ตั้งแต่ {d} · {n} เดือน
 Show my name in the supporters' credits	แสดงชื่อฉันในรายชื่อผู้สนับสนุน
 {title}: ends in {t}	{title}: จบในอีก {t}
@@ -2508,7 +2513,9 @@ at the table	ที่โต๊ะ
 next	ถัดไป
 Foul: +{n} s	ฟาวล์: +{n} วิ
 Table cleared in {time}!	เคลียร์โต๊ะได้ใน {time}!
+1 ball left · {f} fouls (+{s} s)	เหลือ 1 ลูก · ฟาวล์ {f} ครั้ง (+{s} วิ)
 {n} balls left · {f} fouls (+{s} s)	เหลือ {n} ลูก · ฟาวล์ {f} ครั้ง (+{s} วิ)
+1 ball left	เหลือ 1 ลูก
 {n} balls left	เหลือ {n} ลูก
 {shots} shots · {fouls} fouls	{shots} ไม้ · ฟาวล์ {fouls} ครั้ง
 Your best on this computer: {time}	สถิติดีที่สุดในคอมพิวเตอร์นี้: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	อันดับประเภทคู่
 Each player's doubles rating	เรตติ้งประเภทคู่ของผู้เล่นแต่ละคน
 No rated doubles yet. Be the first pair!	ยังไม่มีเกมคู่ที่นับเรตติ้ง มาเป็นคู่แรกเลย!
 Clear the table in the least time	เคลียร์โต๊ะในเวลาที่สั้นที่สุด
+Against the clock: 1 ball left	แข่งกับเวลา: เหลือ 1 ลูก
 Against the clock: {n} balls left	แข่งกับเวลา: เหลือ {n} ลูก
 That player's game is too old for doubles.	เกมของผู้เล่นคนนั้นเก่าเกินไปสำหรับประเภทคู่
 You can only ask your friends to be your partner.	คุณชวนได้เฉพาะเพื่อนมาเป็นคู่

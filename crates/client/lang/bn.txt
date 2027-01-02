@@ -121,6 +121,7 @@ seen {n} min ago	শেষ দেখা {n} মিনিট আগে
 seen {n} h ago	শেষ দেখা {n} ঘণ্টা আগে
 seen yesterday	শেষ দেখা গতকাল
 seen {n} days ago	শেষ দেখা {n} দিন আগে
+seen a month ago	শেষ দেখা 1 মাস আগে
 seen {n} months ago	শেষ দেখা {n} মাস আগে
 just now	এইমাত্র
 {n} min ago	{n} মিনিট আগে
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	{h} ঘণ্টা {m} মিনিট পরে �
 Sign in to take part: the server keeps the day's table.	অংশ নিতে সাইন ইন করুন: সার্ভার দিনের তালিকা রাখে।
 Balls on today's table	আজকের টেবিলে বল
 Attempts left	বাকি চেষ্টা
+1 ball · #{rank}	1টি বল · #{rank}
 {n} balls · #{rank}	{n}টি বল · #{rank}
+1 ball	1টি বল
 {n} balls	{n}টি বল
 not yet	এখনও নয়
 Your best today	আজ আপনার সেরা
@@ -1351,6 +1354,7 @@ Table cleared!	টেবিল সাফ!
 {n} of {total} balls	{total}টির মধ্যে {n}টি বল
 Sending your attempt to the server…	আপনার চেষ্টা সার্ভারে পাঠানো হচ্ছে…
 Counted: {n} balls · +{coins} coins	গণনা হয়েছে: {n}টি বল · +{coins} কয়েন
+Counted: 1 ball	গণনা হয়েছে: 1টি বল
 Counted: {n} balls	গণনা হয়েছে: {n}টি বল
 See today's table	আজকের তালিকা দেখুন
 Table cleared! +{n} coins	টেবিল সাফ! +{n} কয়েন
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	তোমার দর (কমপক্ষে {n}):
 Place bid	দর জমা দাও
 Thank you to the VIP members who keep the game going, now and before.	যেসব VIP সদস্য খেলাটি চালু রাখে, এখন ও আগে, তাদের ধন্যবাদ।
 Nobody in the credits yet.	ক্রেডিটে এখনো কেউ নেই।
+since {d} · 1 month	{d} থেকে · 1 মাস
 since {d} · {n} months	{d} থেকে · {n} মাস
 Show my name in the supporters' credits	সমর্থকদের ক্রেডিটে আমার নাম দেখাও
 {title}: ends in {t}	{title}: {t} পরে শেষ
@@ -2508,7 +2513,9 @@ at the table	টেবিলে
 next	পরবর্তী
 Foul: +{n} s	ফাউল: +{n} সে
 Table cleared in {time}!	{time}-এ টেবিল পরিষ্কার!
+1 ball left · {f} fouls (+{s} s)	1টি বল বাকি · {f}টি ফাউল (+{s} সে)
 {n} balls left · {f} fouls (+{s} s)	{n}টি বল বাকি · {f}টি ফাউল (+{s} সে)
+1 ball left	1টি বল বাকি
 {n} balls left	{n}টি বল বাকি
 {shots} shots · {fouls} fouls	{shots}টি শট · {fouls}টি ফাউল
 Your best on this computer: {time}	এই কম্পিউটারে আপনার সেরা: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	ডাবলস র‍্যাঙ্কিং
 Each player's doubles rating	প্রত্যেক খেলোয়াড়ের ডাবলস রেটিং
 No rated doubles yet. Be the first pair!	এখনো কোনো রেটেড ডাবলস হয়নি। প্রথম জুটি হোন!
 Clear the table in the least time	সবচেয়ে কম সময়ে টেবিল পরিষ্কার করুন
+Against the clock: 1 ball left	ঘড়ির বিপক্ষে: 1টি বল বাকি
 Against the clock: {n} balls left	ঘড়ির বিপক্ষে: {n}টি বল বাকি
 That player's game is too old for doubles.	ওই খেলোয়াড়ের গেমটি ডাবলসের জন্য খুব পুরনো।
 You can only ask your friends to be your partner.	শুধু বন্ধুদেরই সঙ্গী হতে আমন্ত্রণ জানাতে পারবেন।

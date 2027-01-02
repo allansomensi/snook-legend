@@ -470,10 +470,10 @@ fn status_line(m: &Match) -> Option<String> {
             }
             // Against the clock: what is left.
             if m.time_attack.is_some() {
-                return Some(tw(
-                    "Against the clock: {n} balls left",
-                    &[("n", &m.game.balls_left())],
-                ));
+                return Some(match m.game.balls_left() {
+                    1 => t("Against the clock: 1 ball left").to_string(),
+                    n => tw("Against the clock: {n} balls left", &[("n", &n)]),
+                });
             }
             // The daily challenge: how far the visit is.
             if let Some(run) = &m.daily {
@@ -1000,6 +1000,7 @@ impl Hud {
                     tw("Counted: {n} balls · +{coins} coins", &[("n", &o.balls), ("coins", coins)]),
                     GOLD,
                 ),
+                Some((Ok(o), _)) if o.balls == 1 => (t("Counted: 1 ball").to_string(), CREAM),
                 Some((Ok(o), _)) => (tw("Counted: {n} balls", &[("n", &o.balls)]), CREAM),
                 Some((Err(_), _)) => (t("The attempt could not be counted.").to_string(), ALERT),
             };

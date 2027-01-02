@@ -121,6 +121,7 @@ seen {n} min ago	viděn před {n} min
 seen {n} h ago	viděn před {n} h
 seen yesterday	viděn včera
 seen {n} days ago	viděn před {n} dny
+seen a month ago	viděn před měsícem
 seen {n} months ago	viděn před {n} měs.
 just now	právě teď
 {n} min ago	před {n} min
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nový stůl za {h} h {m} min
 Sign in to take part: the server keeps the day's table.	Přihlas se a zapoj se: server vede denní pořadí.
 Balls on today's table	Koule na dnešním stole
 Attempts left	Zbývající pokusy
+1 ball · #{rank}	Koule: 1 · {rank}.
 {n} balls · #{rank}	Koule: {n} · {rank}.
+1 ball	Koule: 1
 {n} balls	Koule: {n}
 not yet	zatím ne
 Your best today	Tvůj dnešní nejlepší
@@ -1351,6 +1354,7 @@ Table cleared!	Stůl vyčištěn!
 {n} of {total} balls	Koule: {n} z {total}
 Sending your attempt to the server…	Posílám tvůj pokus na server…
 Counted: {n} balls · +{coins} coins	Započteno: koule {n} · mince +{coins}
+Counted: 1 ball	Započteno: koule 1
 Counted: {n} balls	Započteno: koule {n}
 See today's table	Zobrazit dnešní pořadí
 Table cleared! +{n} coins	Stůl vyčištěn! Mince +{n}
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Tvá nabídka (aspoň {n}):
 Place bid	Podat nabídku
 Thank you to the VIP members who keep the game going, now and before.	Díky členům VIP, kteří hru drží při životě, dnes i dříve.
 Nobody in the credits yet.	V titulcích zatím nikdo není.
+since {d} · 1 month	od {d} · 1 měsíc
 since {d} · {n} months	od {d} · {n} měs.
 Show my name in the supporters' credits	Zobrazit mé jméno v titulcích podporovatelů
 {title}: ends in {t}	{title}: konec za {t}
@@ -2508,7 +2513,9 @@ at the table	u stolu
 next	další
 Foul: +{n} s	Faul: +{n} s
 Table cleared in {time}!	Stůl vyčištěn za {time}!
+1 ball left · {f} fouls (+{s} s)	Zbývá koulí: 1 · fauly: {f} (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	Zbývá koulí: {n} · fauly: {f} (+{s} s)
+1 ball left	Zbývá koulí: 1
 {n} balls left	Zbývá koulí: {n}
 {shots} shots · {fouls} fouls	Šťouchy: {shots} · fauly: {fouls}
 Your best on this computer: {time}	Tvůj nejlepší čas na tomto počítači: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Žebříček čtyřhry
 Each player's doubles rating	Hodnocení čtyřhry každého hráče
 No rated doubles yet. Be the first pair!	Zatím žádná hodnocená čtyřhra. Buďte první dvojicí!
 Clear the table in the least time	Vyčisti stůl v nejkratším čase
+Against the clock: 1 ball left	Na čas: zbývá koulí: 1
 Against the clock: {n} balls left	Na čas: zbývá koulí: {n}
 That player's game is too old for doubles.	Hra tohoto hráče je na čtyřhru příliš stará.
 You can only ask your friends to be your partner.	Za partnera můžeš pozvat jen přátele.

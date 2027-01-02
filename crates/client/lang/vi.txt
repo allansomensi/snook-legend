@@ -121,6 +121,7 @@ seen {n} min ago	truy cập {n} phút trước
 seen {n} h ago	truy cập {n} giờ trước
 seen yesterday	truy cập hôm qua
 seen {n} days ago	truy cập {n} ngày trước
+seen a month ago	truy cập 1 tháng trước
 seen {n} months ago	truy cập {n} tháng trước
 just now	vừa xong
 {n} min ago	{n} phút trước
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Bàn mới sau {h} giờ {m} phút
 Sign in to take part: the server keeps the day's table.	Đăng nhập để tham gia: máy chủ lưu bảng xếp hạng trong ngày.
 Balls on today's table	Số bi trên bàn hôm nay
 Attempts left	Lượt thử còn lại
+1 ball · #{rank}	1 bi · #{rank}
 {n} balls · #{rank}	{n} bi · #{rank}
+1 ball	1 bi
 {n} balls	{n} bi
 not yet	chưa có
 Your best today	Thành tích tốt nhất hôm nay
@@ -1351,6 +1354,7 @@ Table cleared!	Đã dọn sạch bàn!
 {n} of {total} balls	{n}/{total} bi
 Sending your attempt to the server…	Đang gửi lượt thử của bạn đến máy chủ…
 Counted: {n} balls · +{coins} coins	Đã tính: {n} bi · +{coins} xu
+Counted: 1 ball	Đã tính: 1 bi
 Counted: {n} balls	Đã tính: {n} bi
 See today's table	Xem bảng xếp hạng hôm nay
 Table cleared! +{n} coins	Đã dọn sạch bàn! +{n} xu
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Giá của bạn (ít nhất {n}):
 Place bid	Gửi giá
 Thank you to the VIP members who keep the game going, now and before.	Cảm ơn các thành viên VIP đã giữ cho trò chơi tồn tại, nay và trước đây.
 Nobody in the credits yet.	Chưa có ai trong danh sách.
+since {d} · 1 month	từ {d} · 1 tháng
 since {d} · {n} months	từ {d} · {n} tháng
 Show my name in the supporters' credits	Hiện tên tôi trong danh sách người ủng hộ
 {title}: ends in {t}	{title}: kết thúc sau {t}
@@ -2508,7 +2513,9 @@ at the table	tại bàn
 next	tiếp theo
 Foul: +{n} s	Phạm lỗi: +{n} giây
 Table cleared in {time}!	Dọn sạch bàn trong {time}!
+1 ball left · {f} fouls (+{s} s)	Còn 1 bi · {f} lỗi (+{s} giây)
 {n} balls left · {f} fouls (+{s} s)	Còn {n} bi · {f} lỗi (+{s} giây)
+1 ball left	Còn 1 bi
 {n} balls left	Còn {n} bi
 {shots} shots · {fouls} fouls	{shots} cú đánh · {fouls} lỗi
 Your best on this computer: {time}	Thành tích tốt nhất trên máy này: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Bảng xếp hạng đánh đôi
 Each player's doubles rating	Điểm đánh đôi của mỗi người chơi
 No rated doubles yet. Be the first pair!	Chưa có ván đôi tính điểm nào. Hãy là cặp đầu tiên!
 Clear the table in the least time	Dọn sạch bàn trong thời gian ngắn nhất
+Against the clock: 1 ball left	Đua với thời gian: còn 1 bi
 Against the clock: {n} balls left	Đua với thời gian: còn {n} bi
 That player's game is too old for doubles.	Phiên bản trò chơi của người đó quá cũ để đánh đôi.
 You can only ask your friends to be your partner.	Bạn chỉ có thể mời bạn bè làm đồng đội.

@@ -142,8 +142,8 @@ impl World {
         let rules = if self.rng.gen_bool(0.5) { Rules::Official } else { Rules::Brazilian };
         let rated = self.rng.gen_bool(0.5);
         self.note(format!("two pairs: {free:?}"));
-        for pair in free.chunks_exact(2).take(2) {
-            let [a, b] = [pair[0].clone(), pair[1].clone()];
+        for pair in free.as_chunks::<2>().0.iter().take(2) {
+            let [a, b] = pair.clone();
             for k in pair {
                 self.l.sessions.get_mut(k).unwrap().invite_bucket = Bucket::new(6.0, 0.2);
                 self.l.handle(k, ClientMsg::DoublesLeave);
@@ -252,10 +252,8 @@ impl World {
                         }
                     }
                     ServerMsg::MatchEnded { .. } => p.over = true,
-                    ServerMsg::SpectateEnded { .. } => {
-                        if p.table.as_ref().is_some_and(|t| t.1) {
-                            p.table = None;
-                        }
+                    ServerMsg::SpectateEnded { .. } if p.table.as_ref().is_some_and(|t| t.1) => {
+                        p.table = None;
                     }
                     _ => {}
                 }

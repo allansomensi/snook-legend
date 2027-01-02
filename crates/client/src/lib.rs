@@ -1830,13 +1830,10 @@ async fn game() {
                             if let Some(c) = cup.as_mut()
                                 && m.is_against_computer()
                                 && c.playing == Some(m.seed())
+                                && let Some(over) = m.game.game_over()
                             {
-                                if let Some(over) = m.game.game_over() {
-                                    c.report(
-                                        over.winner == snook_legend_proto::ladder::PLAYER_SEAT,
-                                    );
-                                    c.save();
-                                }
+                                c.report(over.winner == snook_legend_proto::ladder::PLAYER_SEAT);
+                                c.save();
                             }
                             // Back from a replay: to the profile it was opened
                             // from; from a game while waiting: to the lounge.

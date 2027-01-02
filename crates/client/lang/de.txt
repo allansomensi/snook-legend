@@ -891,6 +891,8 @@ a casual game	einer ungewerteten Partie
 {name} wins	{name} gewinnt
 Volume	Lautstärke
 The cue, the balls, the cushions and the pockets.	Das Queue, die Kugeln, die Banden und die Taschen.
+Hall ambience	Saalatmosphäre
+The fire, the water, the wind: each hall has its own sound.	Das Feuer, das Wasser, der Wind: Jeder Saal hat seinen eigenen Klang.
 Notifications	Benachrichtigungen
 Could not find the server “{host}”.	Server „{host}“ nicht gefunden.
 Network error: {e}.	Netzwerkfehler: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Eine Umfrage braucht 2 bis 6 verschiedene
 You can start another poll in a few minutes.	Du kannst in ein paar Minuten eine weitere Umfrage starten.
 First-person view	Ego-Perspektive
 Low behind the cue, as if you were holding it.	Tief hinter dem Queue, als hieltest du es.
+Remember the view	Ansicht merken
+Each game opens with the view you left the last one with.	Jedes Spiel beginnt mit der Ansicht, mit der du das letzte verlassen hast.
 Broadcast camera in your games	Übertragungskamera in deinen Spielen
 While the balls roll, the camera cuts between angles like on TV.	Während die Kugeln rollen, schneidet die Kamera zwischen Winkeln wie im Fernsehen.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

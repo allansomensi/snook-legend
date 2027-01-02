@@ -891,6 +891,8 @@ a casual game	একটি ক্যাজুয়াল গেম
 {name} wins	{name} জিতেছেন
 Volume	ভলিউম
 The cue, the balls, the cushions and the pockets.	কিউ, বল, কুশন আর পকেট।
+Hall ambience	হলের আবহ
+The fire, the water, the wind: each hall has its own sound.	আগুন, জল, বাতাস: প্রতিটি হলের নিজস্ব শব্দ আছে।
 Notifications	নোটিফিকেশন
 Could not find the server “{host}”.	“{host}” সার্ভারটি খুঁজে পাওয়া যায়নি।
 Network error: {e}.	নেটওয়ার্ক ত্রুটি: {e}।
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	একটি পোলে ২ থেক�
 You can start another poll in a few minutes.	কয়েক মিনিট পরে আপনি আরেকটি পোল শুরু করতে পারবেন।
 First-person view	ফার্স্ট-পারসন ভিউ
 Low behind the cue, as if you were holding it.	কিউয়ের পেছনে নিচু, যেন আপনি এটি ধরে আছেন।
+Remember the view	ভিউ মনে রাখুন
+Each game opens with the view you left the last one with.	আগের খেলাটি যে ভিউতে ছেড়েছিলেন, প্রতিটি খেলা সেই ভিউতেই শুরু হয়।
 Broadcast camera in your games	আপনার খেলায় সম্প্রচার ক্যামেরা
 While the balls roll, the camera cuts between angles like on TV.	বল গড়ানোর সময় ক্যামেরা টিভির মতো কোণ বদলায়।
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

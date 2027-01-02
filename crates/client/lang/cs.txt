@@ -891,6 +891,8 @@ a casual game	přátelskou hru
 {name} wins	{name} vyhrává
 Volume	Hlasitost
 The cue, the balls, the cushions and the pockets.	Tágo, koule, mantinely a díry.
+Hall ambience	Zvuky sálu
+The fire, the water, the wind: each hall has its own sound.	Oheň, voda, vítr: každý sál má svůj vlastní zvuk.
 Notifications	Oznámení
 Could not find the server “{host}”.	Server „{host}“ nebyl nalezen.
 Network error: {e}.	Chyba sítě: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Anketa potřebuje 2 až 6 různých možn
 You can start another poll in a few minutes.	Další anketu můžeš založit za pár minut.
 First-person view	Pohled z první osoby
 Low behind the cue, as if you were holding it.	Nízko za tágem, jako bys ho držel.
+Remember the view	Zapamatovat pohled
+Each game opens with the view you left the last one with.	Každá hra začne s pohledem, se kterým skončila ta předchozí.
 Broadcast camera in your games	Přenosová kamera ve tvých hrách
 While the balls roll, the camera cuts between angles like on TV.	Když se koule kutálejí, kamera střídá záběry jako v televizi.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

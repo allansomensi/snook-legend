@@ -891,6 +891,8 @@ a casual game	o partidă amicală
 {name} wins	{name} câștigă
 Volume	Volum
 The cue, the balls, the cushions and the pockets.	Tacul, bilele, mantele și buzunarele.
+Hall ambience	Atmosfera sălii
+The fire, the water, the wind: each hall has its own sound.	Focul, apa, vântul: fiecare sală are sunetul ei.
 Notifications	Notificări
 Could not find the server “{host}”.	Serverul „{host}” nu a fost găsit.
 Network error: {e}.	Eroare de rețea: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Un sondaj are nevoie de 2–6 opțiuni di
 You can start another poll in a few minutes.	Vei putea crea alt sondaj peste câteva minute.
 First-person view	Vedere la persoana întâi
 Low behind the cue, as if you were holding it.	Jos, în spatele tacului, ca și cum l-ai ține.
+Remember the view	Ține minte vederea
+Each game opens with the view you left the last one with.	Fiecare joc se deschide cu vederea cu care l-ai lăsat pe cel dinainte.
 Broadcast camera in your games	Cameră de transmisie în partidele tale
 While the balls roll, the camera cuts between angles like on TV.	Cât timp bilele se rostogolesc, camera schimbă unghiurile ca la TV.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

@@ -891,6 +891,8 @@ a casual game	barátságos játszma
 {name} wins	{name} nyert
 Volume	Hangerő
 The cue, the balls, the cushions and the pockets.	A dákó, a golyók, a falszélek és a lyukak.
+Hall ambience	A terem hangulata
+The fire, the water, the wind: each hall has its own sound.	A tűz, a víz, a szél: minden teremnek saját hangja van.
 Notifications	Értesítések
 Could not find the server “{host}”.	Nem található a szerver: „{host}”.
 Network error: {e}.	Hálózati hiba: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Egy szavazáshoz 2–6 különböző lehe
 You can start another poll in a few minutes.	Néhány perc múlva indíthatsz újabb szavazást.
 First-person view	Belső nézet
 Low behind the cue, as if you were holding it.	Alacsonyan a dákó mögött, mintha te fognád.
+Remember the view	Nézet megjegyzése
+Each game opens with the view you left the last one with.	Minden játék azzal a nézettel indul, amellyel az előzőt befejezted.
 Broadcast camera in your games	Közvetítéskamera a saját játszmáidban
 While the balls roll, the camera cuts between angles like on TV.	Amíg a golyók gurulnak, a kamera úgy vált a nézőpontok között, mint a tévében.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

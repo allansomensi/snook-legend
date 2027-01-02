@@ -891,6 +891,8 @@ a casual game	مباراة ودية
 {name} wins	{name} يفوز
 Volume	مستوى الصوت
 The cue, the balls, the cushions and the pockets.	العصا والكرات والحواف والجيوب.
+Hall ambience	أجواء القاعة
+The fire, the water, the wind: each hall has its own sound.	النار والماء والريح: لكل قاعة صوتها الخاص.
 Notifications	الإشعارات
 Could not find the server “{host}”.	تعذر العثور على الخادم «{host}».
 Network error: {e}.	خطأ في الشبكة: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	يحتاج الاستطلاع إلى ما
 You can start another poll in a few minutes.	يمكنك إنشاء استطلاع آخر بعد بضع دقائق.
 First-person view	منظور الشخص الأول
 Low behind the cue, as if you were holding it.	منخفض خلف العصا، كأنك تمسكها.
+Remember the view	تذكّر زاوية العرض
+Each game opens with the view you left the last one with.	تبدأ كل مباراة بزاوية العرض التي تركت بها المباراة السابقة.
 Broadcast camera in your games	كاميرا البث في مبارياتك
 While the balls roll, the camera cuts between angles like on TV.	بينما تتدحرج الكرات، تنتقل الكاميرا بين الزوايا كما في التلفاز.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

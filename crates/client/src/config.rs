@@ -226,6 +226,13 @@ pub struct Config {
     pub tv_own_games: bool,
     /// The first-person view: low behind the cue, as if holding it.
     pub camera_pov: bool,
+    /// A game opens on the view the last one was left with (off: from
+    /// above), and that view (see `crate::camera::View`).
+    pub remember_view: bool,
+    pub table_view: String,
+    /// How loud the hall around the table is (its fire, its water, the
+    /// wind…), beside the sounds of the game: 0 to 1.
+    pub ambience: f32,
     /// Windows notifications when a friend comes online or a tournament
     /// is about to start (while the game is in the background).
     pub desktop_notifications: bool,
@@ -396,6 +403,9 @@ impl Default for Config {
             tv_camera: false,
             tv_own_games: false,
             camera_pov: false,
+            remember_view: true,
+            table_view: String::new(),
+            ambience: 0.6,
             desktop_notifications: true,
             reminders: true,
             streak_days: 0,
@@ -724,6 +734,11 @@ impl Config {
                 "tv_view" => c.tv_camera = v == "true",
                 "tv_own_games" => c.tv_own_games = v == "true",
                 "camera_pov" => c.camera_pov = v == "true",
+                "remember_view" => c.remember_view = v != "false",
+                "table_view" => c.table_view = crate::camera::View::parse(v).to_text(),
+                "ambience" => {
+                    c.ambience = finite(v).map_or(c.ambience, |v| v.clamp(0.0, 1.0));
+                }
                 "reminders" => c.reminders = v != "false",
                 "streak_days" => c.streak_days = v.parse().unwrap_or(0),
                 "streak_day" => c.streak_day = v.parse().unwrap_or(0),
@@ -839,6 +854,10 @@ impl Config {
         text.push_str(&format!(
             "show_reactions = {}\naim_color = {}\ntv_own_games = {}\ncamera_pov = {}\n",
             self.show_reactions, self.aim_color, self.tv_own_games, self.camera_pov
+        ));
+        text.push_str(&format!(
+            "remember_view = {}\ntable_view = {}\nambience = {:.2}\n",
+            self.remember_view, self.table_view, self.ambience
         ));
         text.push_str(&format!(
             "reminders = {}\nstreak_days = {}\nstreak_day = {}\nwins = {}\nreview_day = {}\n",

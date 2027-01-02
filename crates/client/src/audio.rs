@@ -4,6 +4,7 @@ use std::f32::consts::TAU;
 
 use macroquad::audio::{PlaySoundParams, Sound, load_sound_from_bytes, play_sound};
 
+use crate::ambience::Knock;
 use crate::game::{ImpactKind, ImpactSound};
 
 pub const RATE: u32 = 44_100;
@@ -31,8 +32,34 @@ pub struct Sounds {
 /// A sound ready to play, with its samples while a video is recorded (the
 /// recording mixes them itself, see record.rs; empty otherwise).
 struct Voice {
-    sound: Sound,
+    /// Heard on the left and on the right (the same sound twice, for the
+    /// interface's: those come from no place on the table).
+    sides: [Option<Sound>; 2],
     pcm: Vec<f32>,
+}
+
+/// Where the sounds of the table are heard from: the camera.
+pub struct Ear<'a> {
+    pub camera: &'a crate::gfx::SceneCamera,
+    pub hall: &'a crate::ambience::Ambience,
+}
+
+impl Ear<'_> {
+    /// How loud a sound at `at` is on the left and on the right: where it is
+    /// on the screen, and a little louder from close by.
+    fn hears(&self, at: macroquad::math::Vec3) -> [f32; 2] {
+        /// The far side hears at least this much of it: both ears hear a
+        /// table a few steps away.
+        const PAN: f32 = 0.55;
+        let across = self.camera.across(at);
+        // (A long lens from far away shows the table as large as a short
+        // one from near: it sounds as near.)
+        let lens = (self.camera.fovy * 0.5).tan() / 24f32.to_radians().tan();
+        let distance = self.camera.eye.distance(at) * lens;
+        let near = (2.4 / distance.max(0.1)).powf(0.4).clamp(0.75, 1.15);
+        let pan = across.clamp(-1.0, 1.0) * PAN;
+        [(1.0 - pan).min(1.0) * near, (1.0 + pan).min(1.0) * near]
+    }
 }
 
 /// How loud the voices started within [`RECENT`] may add up to: a break
@@ -52,10 +79,15 @@ pub fn gain(setting: f32) -> f32 {
 }
 
 /// A small, deterministic noise source.
-struct Noise(u32);
+pub(crate) struct Noise(u32);
 
 impl Noise {
-    fn next(&mut self) -> f32 {
+    /// (A seed of nothing would never leave it.)
+    pub(crate) fn new(seed: u32) -> Noise {
+        Noise(seed.wrapping_mul(747_796_405).wrapping_add(2_891_336_453) | 1)
+    }
+
+    pub(crate) fn next(&mut self) -> f32 {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 17;
         self.0 ^= self.0 << 5;
@@ -64,7 +96,7 @@ impl Noise {
 }
 
 /// A two-pole filter (the "cookbook" biquad).
-struct Biquad {
+pub(crate) struct Biquad {
     b: [f32; 3],
     a: [f32; 2],
     z: [f32; 2],
@@ -85,12 +117,12 @@ impl Biquad {
     }
 
     /// A resonance: what rings at `f` when struck, the higher `q` the longer.
-    fn bandpass(f: f32, q: f32) -> Biquad {
+    pub(crate) fn bandpass(f: f32, q: f32) -> Biquad {
         let (c, alpha) = Self::parts(f, q);
         Biquad::new([alpha, 0.0, -alpha], [1.0 + alpha, -2.0 * c, 1.0 - alpha])
     }
 
-    fn lowpass(f: f32) -> Biquad {
+    pub(crate) fn lowpass(f: f32) -> Biquad {
         let (c, alpha) = Self::parts(f, 0.707);
         Biquad::new(
             [(1.0 - c) / 2.0, 1.0 - c, (1.0 - c) / 2.0],
@@ -98,7 +130,7 @@ impl Biquad {
         )
     }
 
-    fn highpass(f: f32) -> Biquad {
+    pub(crate) fn highpass(f: f32) -> Biquad {
         let (c, alpha) = Self::parts(f, 0.707);
         Biquad::new(
             [(1.0 + c) / 2.0, -(1.0 + c), (1.0 + c) / 2.0],
@@ -106,7 +138,7 @@ impl Biquad {
         )
     }
 
-    fn run(&mut self, x: f32) -> f32 {
+    pub(crate) fn run(&mut self, x: f32) -> f32 {
         let y = self.b[0] * x + self.z[0];
         self.z[0] = self.b[1] * x - self.a[0] * y + self.z[1];
         self.z[1] = self.b[2] * x - self.a[1] * y;
@@ -118,7 +150,7 @@ impl Biquad {
 type Body = (f32, f32, f32);
 
 /// How a kind of impact sounds.
-struct Recipe {
+pub(crate) struct Recipe {
     duration: f32,
     /// How long the two things touch on a firm hit (s): the shorter, the
     /// brighter the click. A soft hit touches longer.
@@ -144,10 +176,10 @@ struct Recipe {
 /// (resonances that are struck, so they never ring as pure tones), then
 /// through a room. `hardness` (0 soft to 1 hard) is the hit's own: a hard
 /// hit is not a soft one played louder, it is brighter.
-fn impact(seed: u32, r: &Recipe, hardness: f32, variant: u32) -> Vec<f32> {
+pub(crate) fn impact(seed: u32, r: &Recipe, hardness: f32, variant: u32) -> Vec<f32> {
     let hardness = hardness.clamp(0.0, 1.0);
     let n = (r.duration * RATE as f32) as usize;
-    let mut noise = Noise(seed.wrapping_mul(747_796_405).wrapping_add(2_891_336_453) | 1);
+    let mut noise = Noise::new(seed);
     let mut vary = Noise(0x9e37_79b9 ^ (variant * 7919 + 1));
     // No two hits alike: every resonance a little off.
     let mut bodies: Vec<(Biquad, f32)> = r
@@ -250,7 +282,7 @@ fn room(x: &mut [f32], seed: u32) {
 
 /// Two phenolic balls: a short, dry clack. Hard and nearly without a note:
 /// the balls are solid and what they ring at dies in a millisecond.
-const BALL: Recipe = Recipe {
+pub(crate) const BALL: Recipe = Recipe {
     duration: 0.22,
     contact: 0.00022,
     knock: 0.9,
@@ -264,7 +296,7 @@ const BALL: Recipe = Recipe {
 
 /// The leather tip on the cue ball: a softer "tock", with the wood of the
 /// cue under it.
-const CUE: Recipe = Recipe {
+pub(crate) const CUE: Recipe = Recipe {
     duration: 0.22,
     contact: 0.0009,
     knock: 0.7,
@@ -277,7 +309,7 @@ const CUE: Recipe = Recipe {
 };
 
 /// A ball into a rubber cushion backed by wood: a dull thump.
-const CUSHION: Recipe = Recipe {
+pub(crate) const CUSHION: Recipe = Recipe {
     duration: 0.3,
     contact: 0.0035,
     knock: 0.8,
@@ -290,7 +322,7 @@ const CUSHION: Recipe = Recipe {
 };
 
 /// A ball against the liner of a pocket: leather over wood.
-const LINER: Recipe = Recipe {
+pub(crate) const LINER: Recipe = Recipe {
     duration: 0.2,
     contact: 0.0022,
     knock: 0.7,
@@ -468,7 +500,7 @@ thread_local! {
 /// Asks for one of the interface's sounds (a fanfare, a prize, a blip
 /// `along` 0..=1 of a bar filling): played with the frame's others.
 pub fn cue(kind: ImpactKind, along: f32) {
-    CUED.with(|c| c.borrow_mut().push(ImpactSound { kind, speed: along }));
+    CUED.with(|c| c.borrow_mut().push(ImpactSound::new(kind, along)));
 }
 
 /// The sounds asked for with [`cue`] since the last call.
@@ -483,9 +515,22 @@ impl Sounds {
     /// Builds every sound. Missing audio hardware just means silence.
     pub async fn load() -> Self {
         async fn make(samples: Vec<f32>) -> Option<Voice> {
-            let sound = load_sound_from_bytes(&wav(&samples)).await.ok()?;
+            let sound = load_sound_from_bytes(&wav(&samples, 1)).await.ok()?;
             let pcm = if crate::record::hears() { samples } else { Vec::new() };
-            Some(Voice { sound, pcm })
+            Some(Voice { sides: [Some(sound), None], pcm })
+        }
+        // A sound of the table: a left and a right one, each as loud as it
+        // is heard from there.
+        async fn sides(samples: Vec<f32>) -> Option<Voice> {
+            let file = |side: usize| {
+                let both = samples.iter().flat_map(|v| [(0, *v), (1, *v)]);
+                let one: Vec<f32> = both.map(|(s, v)| if s == side { v } else { 0.0 }).collect();
+                wav(&one, 2)
+            };
+            let left = load_sound_from_bytes(&file(0)).await.ok()?;
+            let right = load_sound_from_bytes(&file(1)).await.ok()?;
+            let pcm = if crate::record::hears() { samples } else { Vec::new() };
+            Some(Voice { sides: [Some(left), Some(right)], pcm })
         }
         let mut sounds = Sounds {
             cue: Vec::new(),
@@ -506,19 +551,19 @@ impl Sounds {
         for (level, hardness) in HARDNESS.into_iter().enumerate() {
             for k in 0..VARIANTS {
                 let seed = level as u32 * 101 + k;
-                if let Some(s) = make(impact(11 + seed, &CUE, hardness, seed)).await {
+                if let Some(s) = sides(impact(11 + seed, &CUE, hardness, seed)).await {
                     sounds.cue.push(s);
                 }
-                if let Some(s) = make(impact(23 + seed, &BALL, hardness, seed)).await {
+                if let Some(s) = sides(impact(23 + seed, &BALL, hardness, seed)).await {
                     sounds.ball.push(s);
                 }
-                if let Some(s) = make(impact(37 + seed, &CUSHION, hardness, seed)).await {
+                if let Some(s) = sides(impact(37 + seed, &CUSHION, hardness, seed)).await {
                     sounds.cushion.push(s);
                 }
             }
         }
         for k in 0..VARIANTS {
-            if let Some(s) = make(pocket(41 + k)).await {
+            if let Some(s) = sides(pocket(41 + k)).await {
                 sounds.pocket.push(s);
             }
         }
@@ -568,8 +613,8 @@ impl Sounds {
     }
 
     /// Plays (and clears) the queued impacts at `master` volume (the
-    /// setting, 0..=1).
-    pub fn play(&self, impacts: &mut Vec<ImpactSound>, master: f32) {
+    /// setting, 0..=1), as `ear` hears them round the table.
+    pub fn play(&self, impacts: &mut Vec<ImpactSound>, master: f32, ear: Option<&Ear>) {
         if impacts.is_empty() {
             return;
         }
@@ -591,6 +636,8 @@ impl Sounds {
             }
             _ => true,
         });
+        // (One echo of each kind a frame: the loudest.)
+        let mut echoed: Vec<ImpactKind> = Vec::new();
         let now = macroquad::time::get_time();
         let mut recent = self.recent.borrow_mut();
         while recent.front().is_some_and(|(at, _)| now - at > RECENT) {
@@ -637,8 +684,30 @@ impl Sounds {
                 let playing: f32 = recent.iter().map(|(_, v)| v).sum();
                 let volume = volume.min((HEADROOM - playing).max(volume * 0.35));
                 recent.push_back((now, volume));
-                play_sound(&voice.sound, PlaySoundParams { looped: false, volume });
-                crate::record::hear(&voice.pcm, volume);
+                let heard = match (ear, impact.at) {
+                    (Some(ear), Some(at)) => ear.hears(at),
+                    _ => [1.0; 2],
+                };
+                let sides = heard.map(|side| (side * volume).min(1.0));
+                for (sound, volume) in voice.sides.iter().zip(sides) {
+                    if let Some(sound) = sound {
+                        play_sound(sound, PlaySoundParams { looped: false, volume });
+                    }
+                }
+                crate::record::hear(&voice.pcm, 1, sides);
+                let knock = match impact.kind {
+                    ImpactKind::Cue => Some(Knock::Cue),
+                    ImpactKind::Ball => Some(Knock::Ball),
+                    ImpactKind::Cushion => Some(Knock::Cushion),
+                    ImpactKind::Pocket => Some(Knock::Pocket),
+                    _ => None,
+                };
+                if let (Some(ear), Some(knock)) = (ear, knock)
+                    && !echoed.contains(&impact.kind)
+                {
+                    echoed.push(impact.kind);
+                    ear.hall.echo(knock, volume);
+                }
             }
         }
     }
@@ -647,8 +716,8 @@ impl Sounds {
 /// How loud a sample of 1 is in the WAV files (some room for peaks).
 const WAV_GAIN: f32 = 0.9;
 
-/// Encodes mono samples as a 16-bit PCM WAV file.
-pub fn wav(samples: &[f32]) -> Vec<u8> {
+/// Encodes samples (of `channels` in turn) as a 16-bit PCM WAV file.
+pub fn wav(samples: &[f32], channels: u16) -> Vec<u8> {
     let data_len = (samples.len() * 2) as u32;
     let mut out = Vec::with_capacity(44 + data_len as usize);
     out.extend_from_slice(b"RIFF");
@@ -656,10 +725,10 @@ pub fn wav(samples: &[f32]) -> Vec<u8> {
     out.extend_from_slice(b"WAVEfmt ");
     out.extend_from_slice(&16u32.to_le_bytes());
     out.extend_from_slice(&1u16.to_le_bytes());
-    out.extend_from_slice(&1u16.to_le_bytes());
+    out.extend_from_slice(&channels.to_le_bytes());
     out.extend_from_slice(&RATE.to_le_bytes());
-    out.extend_from_slice(&(RATE * 2).to_le_bytes());
-    out.extend_from_slice(&2u16.to_le_bytes());
+    out.extend_from_slice(&(RATE * 2 * channels as u32).to_le_bytes());
+    out.extend_from_slice(&(2 * channels).to_le_bytes());
     out.extend_from_slice(&16u16.to_le_bytes());
     out.extend_from_slice(b"data");
     out.extend_from_slice(&data_len.to_le_bytes());
@@ -739,7 +808,7 @@ mod tests {
 
     #[test]
     fn wav_header_is_valid() {
-        let bytes = wav(&[0.0, 0.5, -0.5]);
+        let bytes = wav(&[0.0, 0.5, -0.5], 1);
         assert_eq!(&bytes[0..4], b"RIFF");
         assert_eq!(&bytes[8..12], b"WAVE");
         assert_eq!(bytes.len(), 44 + 6);

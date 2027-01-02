@@ -891,6 +891,8 @@ a casual game	μια φιλική παρτίδα
 {name} wins	Νίκη για {name}
 Volume	Ένταση
 The cue, the balls, the cushions and the pockets.	Η στέκα, οι μπάλες, οι μπάντες και οι τρύπες.
+Hall ambience	Ατμόσφαιρα αίθουσας
+The fire, the water, the wind: each hall has its own sound.	Η φωτιά, το νερό, ο άνεμος: κάθε αίθουσα έχει τον δικό της ήχο.
 Notifications	Ειδοποιήσεις
 Could not find the server “{host}”.	Δεν βρέθηκε ο διακομιστής «{host}».
 Network error: {e}.	Σφάλμα δικτύου: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Μια δημοσκόπηση χρειά�
 You can start another poll in a few minutes.	Μπορείς να ξεκινήσεις άλλη δημοσκόπηση σε λίγα λεπτά.
 First-person view	Προβολή πρώτου προσώπου
 Low behind the cue, as if you were holding it.	Χαμηλά πίσω από τη στέκα, σαν να την κρατάς.
+Remember the view	Απομνημόνευση προβολής
+Each game opens with the view you left the last one with.	Κάθε παιχνίδι ανοίγει με την προβολή που άφησες στο προηγούμενο.
 Broadcast camera in your games	Κάμερα μετάδοσης στα παιχνίδια σου
 While the balls roll, the camera cuts between angles like on TV.	Όσο κυλούν οι μπάλες, η κάμερα αλλάζει γωνίες όπως στην τηλεόραση.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

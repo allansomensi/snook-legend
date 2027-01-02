@@ -891,6 +891,8 @@ a casual game	una partida amistosa
 {name} wins	{name} gana
 Volume	Volumen
 The cue, the balls, the cushions and the pockets.	El taco, las bolas, las bandas y las troneras.
+Hall ambience	Ambiente del salón
+The fire, the water, the wind: each hall has its own sound.	El fuego, el agua, el viento: cada salón tiene su propio sonido.
 Notifications	Notificaciones
 Could not find the server “{host}”.	No se encontró el servidor «{host}».
 Network error: {e}.	Error de red: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Una encuesta necesita de 2 a 6 opciones d
 You can start another poll in a few minutes.	Podrás crear otra encuesta dentro de unos minutos.
 First-person view	Vista en primera persona
 Low behind the cue, as if you were holding it.	Baja, detrás del taco, como si lo sostuvieras.
+Remember the view	Recordar la vista
+Each game opens with the view you left the last one with.	Cada partida empieza con la vista con la que dejaste la anterior.
 Broadcast camera in your games	Cámara de retransmisión en tus partidas
 While the balls roll, the camera cuts between angles like on TV.	Mientras ruedan las bolas, la cámara cambia de ángulo como en la tele.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

@@ -891,6 +891,8 @@ a casual game	เกมกระชับมิตร
 {name} wins	{name} ชนะ
 Volume	ระดับเสียง
 The cue, the balls, the cushions and the pockets.	ไม้คิว ลูกบอล ขอบโต๊ะ และ​หลุม
+Hall ambience	บรรยากาศห้อง
+The fire, the water, the wind: each hall has its own sound.	ไฟ น้ำ ลม: แต่ละห้องมีเสียงของตัวเอง
 Notifications	การ​แจ้ง​เตือน
 Could not find the server “{host}”.	ไม่​พบ​เซิร์ฟเวอร์ “{host}”
 Network error: {e}.	ข้อผิดพลาดเครือข่าย: {e}
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	โพลต้องมีตัวเ�
 You can start another poll in a few minutes.	อีกไม่กี่นาทีคุณจะสร้างโพลใหม่ได้
 First-person view	มุมมองบุคคลที่หนึ่ง
 Low behind the cue, as if you were holding it.	ต่ำอยู่หลังคิว เหมือนคุณกำลังถือมันอยู่
+Remember the view	จำมุมมอง
+Each game opens with the view you left the last one with.	ทุกเกมจะเปิดด้วยมุมมองที่คุณใช้ตอนจบเกมก่อน
 Broadcast camera in your games	กล้องถ่ายทอดในเกมของคุณ
 While the balls roll, the camera cuts between angles like on TV.	ขณะลูกกลิ้ง กล้องจะตัดสลับมุมเหมือนในทีวี
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

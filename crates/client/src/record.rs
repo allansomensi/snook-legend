@@ -30,7 +30,8 @@ use macroquad::miniquad::date;
 const FPS: f64 = 60.0;
 
 /// What the recording hears: the clock when its first frame was drawn and
-/// the sounds mixed since (mono, at the rate of the game's sounds).
+/// the sounds mixed since (left and right in turn, at the rate of the
+/// game's sounds).
 static HEARD: Mutex<Option<(f64, Vec<f32>)>> = Mutex::new(None);
 
 /// Whether the sounds are recorded (a recording was asked for).
@@ -38,9 +39,10 @@ pub fn hears() -> bool {
     crate::dev::var("SNOOK_LEGEND_RECORD").is_some_and(|p| !p.is_empty())
 }
 
-/// A sound the game plays now, at `volume`: mixed into the recording's
-/// sound when one is going on.
-pub fn hear(samples: &[f32], volume: f32) {
+/// A sound the game plays now (of one channel, or left and right in turn),
+/// this loud on the left and on the right: mixed into the recording's sound
+/// when one is going on.
+pub fn hear(samples: &[f32], channels: usize, volume: [f32; 2]) {
     // (No samples are kept unless a recording was asked for.)
     if samples.is_empty() {
         return;
@@ -53,12 +55,15 @@ pub fn hear(samples: &[f32], volume: f32) {
     if at < 0.0 {
         return;
     }
-    let at = at as usize;
-    if mix.len() < at + samples.len() {
-        mix.resize(at + samples.len(), 0.0);
+    let at = 2 * at as usize;
+    let frames = samples.len() / channels;
+    if mix.len() < at + 2 * frames {
+        mix.resize(at + 2 * frames, 0.0);
     }
-    for (out, s) in mix[at..].iter_mut().zip(samples) {
-        *out += s * volume;
+    for (out, s) in mix[at..].as_chunks_mut::<2>().0.iter_mut().zip(samples.chunks_exact(channels))
+    {
+        out[0] += s[0] * volume[0];
+        out[1] += s[channels - 1] * volume[1];
     }
 }
 
@@ -161,13 +166,13 @@ impl Recorder {
         if let Some((_, mut mix)) = HEARD.lock().unwrap_or_else(|e| e.into_inner()).take() {
             // As long as the video, and never clipped.
             let frames = self.drawn.saturating_sub(self.from) as f64;
-            mix.resize((frames / FPS * crate::audio::RATE as f64) as usize, 0.0);
+            mix.resize(2 * (frames / FPS * crate::audio::RATE as f64) as usize, 0.0);
             let peak = mix.iter().fold(0.0f32, |m, s| m.max(s.abs()));
             if peak > 1.0 {
                 mix.iter_mut().for_each(|s| *s /= peak);
             }
             let path = std::path::Path::new(&self.path).with_extension("wav");
-            if let Err(e) = std::fs::write(&path, crate::audio::wav(&mix)) {
+            if let Err(e) = std::fs::write(&path, crate::audio::wav(&mix, 2)) {
                 eprintln!("recording: the sound was not written ({e})");
             }
         }

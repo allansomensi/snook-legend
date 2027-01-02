@@ -8,6 +8,7 @@
 //! phones and tablets.
 
 mod aa;
+mod ambience;
 mod analysis;
 /// The Android app around the game: what the game and the activity tell each other.
 #[cfg(target_os = "android")]
@@ -443,13 +444,15 @@ async fn game() {
     );
     let mut retired: Vec<Scene> = Vec::new();
     let sounds = audio::Sounds::load().await;
+    let mut ambience = ambience::Ambience::default();
     // Sounds of the interface, not of a game (an invitation's chime).
     let mut ui_sounds: Vec<game::ImpactSound> = Vec::new();
     let mut menu = Menu::default();
     let mut hud = Hud::new(config.show_help);
     let mut rig = CameraRig::default();
     rig.follow_cue = config.camera_follow;
-    rig.reset();
+    rig.keep(camera::View::parse(&config.table_view));
+    rig.begin();
     let mut controls = Controls::default();
     let mut current: Option<Match> = None;
     // The saved game against the computer (object balls left), and what the
@@ -884,14 +887,14 @@ async fn game() {
             }
             current = Some(Match::daily(day, seed, &name, config.guide));
             hud = Hud::new(config.show_help);
-            rig.reset();
+            rig.begin();
             screen = Screen::Versus(versus::Versus::new(versus::Tab::Daily, &config));
         }
         // Against the clock: an attempt the server started begins here, and
         // a cleared one goes back to it.
         if time_attack::tick(&mut current, &mut online, &config) {
             hud = Hud::new(config.show_help);
-            rig.reset();
+            rig.begin();
             screen = Screen::Versus(versus::Versus::new(versus::Tab::TimeAttack, &config));
         }
         // A daily attempt or a ranked drill session that is over goes to
@@ -992,7 +995,7 @@ async fn game() {
                     }
                     current = Some(m);
                     hud = Hud::new(config.show_help);
-                    rig.reset();
+                    rig.begin();
                     if final_game {
                         save_key = None;
                         screen = Screen::Menu;
@@ -1010,7 +1013,7 @@ async fn game() {
         {
             current = Some(Match::replay_of(&replay, config.guide));
             hud = Hud::new(config.show_help);
-            rig.reset();
+            rig.begin();
         }
         // Who the game kept against the computer is against ("Play while we
         // look" picks it up): read once, as the search begins or the table
@@ -1024,7 +1027,7 @@ async fn game() {
         let in_online_match = current.as_ref().is_some_and(|m| m.is_online());
         if in_online_match != was_online_match {
             hud = Hud::new(config.show_help);
-            rig.reset();
+            rig.begin();
             if in_online_match && settings_open {
                 // (Closed by the game: what was changed is kept, as with Done.)
                 settings_open = false;
@@ -1244,14 +1247,22 @@ async fn game() {
                 m.update(dt);
                 correspondence::drive(m, dt);
             }
-            sounds.play(&mut m.sounds, config.volume);
         }
 
         rig.follow_shots = config.shot_camera;
+        rig.steady = config.reduce_motion;
+        rig.remember = config.remember_view;
+        // The views from behind the cue stay above it, as it is drawn.
+        if let Some(m) = current.as_ref().filter(|m| m.replay.is_none() && !m.shot_in_progress()) {
+            rig.cue_elevation = play::cue_raised(m, &scene) as f32;
+        }
         // Watching someone else's game (live or a replay): the broadcast camera.
         rig.tv = config.tv_camera
             && current.as_ref().is_some_and(|m| {
-                m.is_spectating() || m.is_replay() || crate::dev::flag("SNOOK_LEGEND_TV")
+                m.is_spectating()
+                    || m.is_replay()
+                    || m.replay.is_some()
+                    || crate::dev::flag("SNOOK_LEGEND_TV")
             });
         // Watching: the camera the spectator chose (the pro observer mode).
         let watching = current.as_ref().is_some_and(|m| m.is_spectating());
@@ -1282,6 +1293,10 @@ async fn game() {
         } else if rig.follow_cue != follow {
             rig.follow_cue = follow;
             rig.reset();
+            // (Turned on in the middle of a game: seen at once.)
+            if follow && !watching {
+                rig.enter_3d();
+            }
         }
         hud.top_view = rig.mode == CameraMode::Top;
         hud.top_only = rig.top_only;
@@ -1368,9 +1383,44 @@ async fn game() {
             win_effects.extend(effects::WinEffect::of(&m.effects[seat], at));
         }
         let mut cam = rig.update(dt, current.as_ref(), get_time() as f32);
+        // The view the player leaves a game with is the next one's.
+        if let Some(view) = current.as_ref().and_then(|m| rig.settled(dt, m))
+            && config.remember_view
+        {
+            config.table_view = view.to_text();
+            config.save();
+        }
         // The showroom's own camera.
         if let Some(s) = showroom.as_mut().filter(|_| in_showroom) {
             cam = s.camera(dt);
+        }
+        // What is heard: the table from where the camera is, and the hall
+        // round it (the one tried on in the shop, too; the dark stage is no
+        // hall). A paused game keeps its hall's sound.
+        if let Some(m) = current.as_mut() {
+            let ear = audio::Ear { camera: &cam, hall: &ambience };
+            sounds.play(&mut m.sounds, config.volume, Some(&ear));
+        }
+        if hidden {
+            ambience.hush();
+        } else {
+            let tried_on = in_showroom && showroom.as_ref().is_some_and(|s| s.shows_hall());
+            let hall = (tried_on || !config.focused_scene).then_some(looks.hall);
+            let heard = tried_on || current.is_some();
+            let rolling: f32 = current.as_ref().filter(|_| !hud.paused).map_or(0.0, |m| {
+                let speed = |b: &snook_legend_core::Ball| {
+                    let v = b.velocity.length() as f32;
+                    if b.in_play() && v.is_finite() { v } else { 0.0 }
+                };
+                if m.replay.is_some() || m.shot_in_progress() {
+                    m.balls().iter().map(speed).sum()
+                } else {
+                    0.0
+                }
+            });
+            let volume = audio::gain(config.volume);
+            let bed = volume * audio::gain(config.ambience);
+            ambience.update(dt, hall, heard, bed, rolling, volume).await;
         }
         // Development aid: SNOOK_LEGEND_CAM="eye x,y,z,target x,y,z" fixes the camera.
         if let Some(v) = crate::dev::var("SNOOK_LEGEND_CAM")
@@ -1787,7 +1837,7 @@ async fn game() {
                                 send_run(m, &mut online, &mut unsent_runs);
                                 current = Some(next);
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                             }
                         }
                         HudAction::TimeAttackAgain => {
@@ -1803,13 +1853,13 @@ async fn game() {
                                     config.guide,
                                 ));
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                             }
                         }
                         HudAction::CreateAccount => {
                             current = None;
                             hud = Hud::new(config.show_help);
-                            rig.reset();
+                            rig.begin();
                             online.connect();
                             online.open_register();
                             screen = Screen::Online;
@@ -1830,7 +1880,7 @@ async fn game() {
                                     current = Some(m);
                                     save_key = None;
                                     hud = Hud::new(config.show_help);
-                                    rig.reset();
+                                    rig.begin();
                                 }
                             }
                         }
@@ -1884,7 +1934,7 @@ async fn game() {
                             });
                             current = None;
                             hud = Hud::new(config.show_help);
-                            rig.reset();
+                            rig.begin();
                             screen = if time_attack {
                                 online.send(snook_legend_proto::ClientMsg::TimeAttack);
                                 Screen::Versus(versus::Versus::new(
@@ -1919,7 +1969,7 @@ async fn game() {
                             }
                             current = None;
                             hud = Hud::new(config.show_help);
-                            rig.reset();
+                            rig.begin();
                         }
                         HudAction::Settings => settings_open = true,
                         HudAction::AddFriend(name) => online.befriend(&name),
@@ -2014,7 +2064,7 @@ async fn game() {
                                         current = Some(resume_saved(&s, &config, cup.as_ref()));
                                         save_key = None;
                                         hud = Hud::new(config.show_help);
-                                        rig.reset();
+                                        rig.begin();
                                     }
                                     None => saved_balls = None,
                                 },
@@ -2159,7 +2209,7 @@ async fn game() {
                                 current = Some(m);
                                 save_key = None;
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                                 next = Some(Screen::Menu);
                             }
                             // A game saved that isn't this tournament's: which
@@ -2189,7 +2239,7 @@ async fn game() {
                                 current = Some(m);
                                 save_key = None;
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                                 next = Some(Screen::Menu);
                             }
                             versus::VersusAction::ResumeCup => {
@@ -2199,7 +2249,7 @@ async fn game() {
                                     current = Some(m);
                                     save_key = None;
                                     hud = Hud::new(config.show_help);
-                                    rig.reset();
+                                    rig.begin();
                                     next = Some(Screen::Menu);
                                 }
                             }
@@ -2215,7 +2265,7 @@ async fn game() {
                                     online.drill_result = None;
                                     current = Some(m);
                                     hud = Hud::new(config.show_help);
-                                    rig.reset();
+                                    rig.begin();
                                 }
                             }
                             versus::VersusAction::TimeAttackPractice => {
@@ -2230,7 +2280,7 @@ async fn game() {
                                     config.guide,
                                 ));
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                             }
                             versus::VersusAction::SignIn => {
                                 online.connect();
@@ -2251,7 +2301,7 @@ async fn game() {
                                     alternate_break(&mut m, &mut config);
                                     current = Some(m);
                                     hud = Hud::new(config.show_help);
-                                    rig.reset();
+                                    rig.begin();
                                     next = Some(Screen::Menu);
                                 }
                                 SetupAction::None => {}
@@ -2299,7 +2349,7 @@ async fn game() {
                                 current = Some(m);
                                 save_key = None;
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                             }
                             OnlineAction::FreeTableWhileWaiting => {
                                 // A table to oneself: a fresh rack, shoot as
@@ -2319,7 +2369,7 @@ async fn game() {
                                 m.free_play = true;
                                 current = Some(m);
                                 hud = Hud::new(config.show_help);
-                                rig.reset();
+                                rig.begin();
                             }
                             OnlineAction::ShopVip => {
                                 shop.open(&mut online);
@@ -2724,7 +2774,7 @@ async fn game() {
                     current = Some(m);
                     save_key = None;
                     hud = Hud::new(config.show_help);
-                    rig.reset();
+                    rig.begin();
                     screen = Screen::Menu;
                 }
                 Some(Some(true)) if wants_deal(&settings, &online) => {
@@ -2739,7 +2789,7 @@ async fn game() {
                     current = Some(m);
                     save_key = None;
                     hud = Hud::new(config.show_help);
-                    rig.reset();
+                    rig.begin();
                     screen = Screen::Menu;
                 }
                 Some(Some(false)) => {
@@ -2748,7 +2798,7 @@ async fn game() {
                         current = Some(resume_saved(&s, &config, cup.as_ref()));
                         save_key = None;
                         hud = Hud::new(config.show_help);
-                        rig.reset();
+                        rig.begin();
                         screen = Screen::Menu;
                     } else {
                         saved_balls = None;
@@ -2840,10 +2890,10 @@ async fn game() {
             l.net.invite_sound = false;
         }
         if chime && !focus {
-            ui_sounds.push(game::ImpactSound { kind: game::ImpactKind::Chime, speed: 1.0 });
+            ui_sounds.push(game::ImpactSound::new(game::ImpactKind::Chime, 1.0));
         }
         if ui.take_click() && config.interface_sounds {
-            ui_sounds.push(game::ImpactSound { kind: game::ImpactKind::Click, speed: 1.0 });
+            ui_sounds.push(game::ImpactSound::new(game::ImpactKind::Click, 1.0));
         }
         // What the interface asked for (a fanfare, a prize; the blips of a
         // bar filling are among the interface's own sounds).
@@ -2852,7 +2902,7 @@ async fn game() {
                 ui_sounds.push(sound);
             }
         }
-        sounds.play(&mut ui_sounds, config.volume);
+        sounds.play(&mut ui_sounds, config.volume, None);
         if let Some(intro) = dev_intro.as_mut() {
             intro.draw(&mut ui, 0.03);
         }

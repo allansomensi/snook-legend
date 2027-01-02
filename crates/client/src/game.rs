@@ -627,6 +627,19 @@ pub struct ImpactSound {
     pub kind: ImpactKind,
     /// Impact speed in m/s.
     pub speed: f32,
+    /// Where on the table (none: everywhere, as the interface's sounds).
+    pub at: Option<macroquad::math::Vec3>,
+}
+
+impl ImpactSound {
+    pub fn new(kind: ImpactKind, speed: f32) -> ImpactSound {
+        ImpactSound { kind, speed, at: None }
+    }
+
+    /// A sound made where a ball is.
+    fn on(kind: ImpactKind, speed: f32, ball: &snook_legend_core::Ball) -> ImpactSound {
+        ImpactSound { kind, speed, at: Some(crate::coords::to_world(ball.position)) }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1537,7 +1550,8 @@ impl Match {
         }
         let Some(last) = &self.last_shot else { return };
         if let Ok(pending) = last.start.prepare_shot(&last.shot, last.called) {
-            self.sounds.push(ImpactSound { kind: ImpactKind::Cue, speed: last.shot.speed as f32 });
+            let cue = last.start.ball(BallId::CUE);
+            self.sounds.push(ImpactSound::on(ImpactKind::Cue, last.shot.speed as f32, cue));
             self.replay =
                 Some(Replay { simulation: pending.simulation, done: 0.0, events_seen: 0 });
         }
@@ -1815,7 +1829,8 @@ impl Match {
             timeline: self.timeline.len(),
         });
         self.replay = None;
-        self.sounds.push(ImpactSound { kind: ImpactKind::Cue, speed: shot.speed as f32 });
+        let cue = self.game.ball(BallId::CUE);
+        self.sounds.push(ImpactSound::on(ImpactKind::Cue, shot.speed as f32, cue));
         self.events_seen = 0;
         self.aim.charging = false;
         self.phase = Phase::Simulating(Box::new(pending));
@@ -2374,7 +2389,7 @@ impl Match {
             && self.current_controller() == Controller::Human;
         let watching = self.is_spectating();
         if mine && !self.my_turn_seen && self.online.is_some() && !watching && !self.is_replay() {
-            self.sounds.push(ImpactSound { kind: ImpactKind::Chime, speed: 1.0 });
+            self.sounds.push(ImpactSound::new(ImpactKind::Chime, 1.0));
         }
         self.my_turn_seen = mine;
         let left = self.shot_clock().map(|(left, _)| left).filter(|l| *l > 0.0 && *l <= 5.0);
@@ -2383,24 +2398,27 @@ impl Match {
                 let second = left.ceil() as i32;
                 if self.last_tick != Some(second) {
                     self.last_tick = Some(second);
-                    self.sounds.push(ImpactSound { kind: ImpactKind::Tick, speed: 1.0 });
+                    self.sounds.push(ImpactSound::new(ImpactKind::Tick, 1.0));
                 }
             }
             _ => self.last_tick = None,
         }
     }
 
-    fn collect_sounds(events: &[Event], from: usize, out: &mut Vec<ImpactSound>) {
+    fn collect_sounds(simulation: &Simulation, from: usize, out: &mut Vec<ImpactSound>) {
+        let events = simulation.events();
         for e in &events[from.min(events.len())..] {
             let sound = match *e {
-                Event::BallBall { speed, .. } => Some((ImpactKind::Ball, speed)),
-                Event::Cushion { speed, .. } => Some((ImpactKind::Cushion, speed)),
-                Event::Slate { speed, .. } => Some((ImpactKind::Cushion, speed * 0.5)),
-                Event::Pocketed { .. } => Some((ImpactKind::Pocket, 1.0)),
+                Event::BallBall { speed, a, .. } => Some((ImpactKind::Ball, speed, a)),
+                Event::Cushion { speed, ball, .. } => Some((ImpactKind::Cushion, speed, ball)),
+                Event::Slate { speed, ball, .. } => Some((ImpactKind::Cushion, speed * 0.5, ball)),
+                Event::Pocketed { ball, .. } => Some((ImpactKind::Pocket, 1.0, ball)),
                 Event::OffTable { .. } => None,
             };
-            if let Some((kind, speed)) = sound {
-                out.push(ImpactSound { kind, speed: speed as f32 });
+            if let Some((kind, speed, ball)) = sound
+                && let Some(ball) = simulation.ball(ball)
+            {
+                out.push(ImpactSound::on(kind, speed as f32, ball));
             }
         }
     }
@@ -2413,7 +2431,7 @@ impl Match {
             return;
         };
         let moving = pending.simulation.advance(dt);
-        Self::collect_sounds(pending.simulation.events(), events_seen, &mut self.sounds);
+        Self::collect_sounds(&pending.simulation, events_seen, &mut self.sounds);
         self.events_seen = pending.simulation.events().len();
         if !moving {
             self.end_animation();
@@ -2607,7 +2625,7 @@ impl Match {
         let Some(r) = self.replay.as_mut() else { return };
         let seen = r.events_seen;
         let moving = r.simulation.advance((dt as f64).min(0.1));
-        Self::collect_sounds(r.simulation.events(), seen, &mut self.sounds);
+        Self::collect_sounds(&r.simulation, seen, &mut self.sounds);
         r.events_seen = r.simulation.events().len();
         if !moving {
             r.done += dt;

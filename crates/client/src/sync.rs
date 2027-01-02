@@ -32,6 +32,7 @@ pub const PORTABLE: &[&str] = &[
     "opponent",
     "shot_clock",
     "tv_view",
+    "remember_view",
     "desktop_notifications",
     "reminders",
     "interface_sounds",

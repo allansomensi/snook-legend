@@ -891,6 +891,8 @@ a casual game	कैज़ुअल गेम
 {name} wins	{name} की जीत
 Volume	वॉल्यूम
 The cue, the balls, the cushions and the pockets.	क्यू, बॉल, कुशन और पॉकेट।
+Hall ambience	हॉल का माहौल
+The fire, the water, the wind: each hall has its own sound.	आग, पानी, हवा: हर हॉल की अपनी आवाज़ है।
 Notifications	नोटिफ़िकेशन
 Could not find the server “{host}”.	सर्वर “{host}” नहीं मिला।
 Network error: {e}.	नेटवर्क एरर: {e}।
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	पोल में 2 से 6 अलग-
 You can start another poll in a few minutes.	कुछ मिनट बाद आप दूसरा पोल बना सकेंगे।
 First-person view	फ़र्स्ट-पर्सन व्यू
 Low behind the cue, as if you were holding it.	क्यू के पीछे नीचे, जैसे आप उसे पकड़े हों।
+Remember the view	व्यू याद रखें
+Each game opens with the view you left the last one with.	हर खेल उसी व्यू में खुलता है जिसमें आपने पिछला खेल छोड़ा था।
 Broadcast camera in your games	अपने गेम में ब्रॉडकास्ट कैमरा
 While the balls roll, the camera cuts between angles like on TV.	गेंदें लुढ़कते समय कैमरा टीवी की तरह कोण बदलता है।
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

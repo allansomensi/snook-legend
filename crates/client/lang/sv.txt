@@ -891,6 +891,8 @@ a casual game	ett vänskapligt parti
 {name} wins	{name} vinner
 Volume	Volym
 The cue, the balls, the cushions and the pockets.	Kön, bollarna, vallarna och hålen.
+Hall ambience	Salens ljud
+The fire, the water, the wind: each hall has its own sound.	Elden, vattnet, vinden: varje sal har sitt eget ljud.
 Notifications	Aviseringar
 Could not find the server “{host}”.	Kunde inte hitta servern ”{host}”.
 Network error: {e}.	Nätverksfel: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	En omröstning behöver 2 till 6 olika al
 You can start another poll in a few minutes.	Du kan starta en ny omröstning om några minuter.
 First-person view	Förstapersonsvy
 Low behind the cue, as if you were holding it.	Lågt bakom kön, som om du höll den.
+Remember the view	Kom ihåg vyn
+Each game opens with the view you left the last one with.	Varje spel öppnas med vyn du lämnade det förra med.
 Broadcast camera in your games	Sändningskamera i dina matcher
 While the balls roll, the camera cuts between angles like on TV.	Medan bollarna rullar klipper kameran mellan vinklar som på tv.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

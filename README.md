@@ -261,7 +261,7 @@ A translation is one file, `crates/client/lang/<code>.txt` (plus the rules and
 | Ball in hand | drag the cue ball (any time while it is in hand; aiming and power work too) | B toggles, Enter confirms |
 | Call a pocket | click a pocket for the 8-ball (they glow when a call is needed, and the shot waits for it). The Brazilian rule: binding once made; the official rules: on each shot at the 8 (in a game recorded until 0.11.1, every shot is called: the pocket the aimed ball is heading for, a click calls another, **Safety** in the top bar calls nothing) | |
 | A choice after an official break | the buttons on the table | 1, 2, 3 |
-| Camera | drag with the right button to turn the table (goes 3D; the left button never moves the camera); wheel or the zoom bar to zoom; the camera icon goes back to the top view with no zoom | Tab 3D/top, C reset |
+| Camera | drag with the right button to turn the table (goes 3D; the left button never moves the camera); wheel or the zoom bar to zoom; the camera icon goes back to the top view with no zoom; in the first-person view the right button walks round the cue ball. The next game opens with the view you left (Settings → Game) | Tab 3D/top, C reset |
 | Replay of the last shot | the replay icon (top left) | R |
 | Menu / list of controls | **Menu** button (the controls are listed there, never on the table) | Esc / H |
 | Full screen | | F11 |

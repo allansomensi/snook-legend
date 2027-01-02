@@ -891,6 +891,8 @@ a casual game	カジュアル戦
 {name} wins	{name}の勝ち
 Volume	音量
 The cue, the balls, the cushions and the pockets.	キュー、ボール、クッション、ポケットの音。
+Hall ambience	会場の環境音
+The fire, the water, the wind: each hall has its own sound.	火、水、風。会場ごとに音が違います。
 Notifications	通知
 Could not find the server “{host}”.	サーバー「{host}」が見つかりませんでした。
 Network error: {e}.	ネットワークエラー：{e}。
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	投票には2〜6個の異なる選択肢
 You can start another poll in a few minutes.	数分後に次の投票を作れます。
 First-person view	一人称視点
 Low behind the cue, as if you were holding it.	キューの後ろ、低い位置から。自分で構えているように。
+Remember the view	視点を記憶
+Each game opens with the view you left the last one with.	前の試合を終えたときの視点で次の試合が始まります。
 Broadcast camera in your games	自分の試合で中継カメラ
 While the balls roll, the camera cuts between angles like on TV.	球が転がる間、テレビ中継のようにカメラが切り替わります。
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

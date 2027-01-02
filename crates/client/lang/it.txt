@@ -891,6 +891,8 @@ a casual game	una partita amichevole
 {name} wins	{name} vince
 Volume	Volume
 The cue, the balls, the cushions and the pockets.	La stecca, le palle, le sponde e le buche.
+Hall ambience	Atmosfera della sala
+The fire, the water, the wind: each hall has its own sound.	Il fuoco, l'acqua, il vento: ogni sala ha il suo suono.
 Notifications	Notifiche
 Could not find the server “{host}”.	Impossibile trovare il server «{host}».
 Network error: {e}.	Errore di rete: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	Un sondaggio richiede da 2 a 6 opzioni di
 You can start another poll in a few minutes.	Potrai creare un altro sondaggio tra qualche minuto.
 First-person view	Visuale in prima persona
 Low behind the cue, as if you were holding it.	Bassa, dietro la stecca, come se la tenessi tu.
+Remember the view	Ricorda la visuale
+Each game opens with the view you left the last one with.	Ogni partita si apre con la visuale con cui hai lasciato la precedente.
 Broadcast camera in your games	Telecamera da diretta nelle tue partite
 While the balls roll, the camera cuts between angles like on TV.	Mentre le bilie rotolano, la telecamera cambia inquadratura come in TV.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

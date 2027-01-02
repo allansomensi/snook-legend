@@ -738,6 +738,22 @@ impl SettingsScreen {
                 // The 3D camera's own settings, idle while it is locked above.
                 let free = !config.top_view_only;
                 let hint = if free {
+                    t("Each game opens with the view you left the last one with.")
+                } else {
+                    t("Not with the top view only.")
+                };
+                if let Some((row, c)) = rows.row_ex(
+                    ui,
+                    t("Remember the view"),
+                    hint,
+                    MUTED,
+                    Control::Switch,
+                    free,
+                    true,
+                ) {
+                    toggle_on_click(ui, row, c, &mut config.remember_view, free);
+                }
+                let hint = if free {
                     t("Off: it stays where you put it.")
                 } else {
                     t("Not with the top view only.")
@@ -753,8 +769,9 @@ impl SettingsScreen {
                 ) {
                     toggle_on_click(ui, row, c, &mut config.camera_follow, free);
                 }
-                // Only the camera that follows the cue pulls back.
-                let follows = config.camera_follow && free;
+                // Only the cameras that follow the cue pull back (the
+                // first-person view does too).
+                let follows = (config.camera_follow || config.camera_pov) && free;
                 let hint = if follows {
                     t("Camera pulls back to watch each shot")
                 } else {
@@ -946,6 +963,16 @@ impl SettingsScreen {
                     let value = format!("{:.0}%", config.volume * 100.0);
                     let (v, _) = slider(ui, 70, c, config.volume, 0.0, 1.0, &value);
                     config.volume = v;
+                }
+                if let Some((_, c)) = rows.row(
+                    ui,
+                    t("Hall ambience"),
+                    t("The fire, the water, the wind: each hall has its own sound."),
+                    Control::Wide(24.0),
+                ) {
+                    let value = format!("{:.0}%", config.ambience * 100.0);
+                    let (v, _) = slider(ui, 74, c, config.ambience, 0.0, 1.0, &value);
+                    config.ambience = v;
                 }
                 switch_row(
                     rows,

@@ -891,6 +891,8 @@ a casual game	친선 게임
 {name} wins	{name} 님 승리
 Volume	음량
 The cue, the balls, the cushions and the pockets.	큐, 공, 쿠션, 포켓 소리.
+Hall ambience	경기장 분위기 소리
+The fire, the water, the wind: each hall has its own sound.	불, 물, 바람: 경기장마다 고유한 소리가 있습니다.
 Notifications	알림
 Could not find the server “{host}”.	서버를 찾을 수 없어요: “{host}”.
 Network error: {e}.	네트워크 오류: {e}.
@@ -2660,6 +2662,8 @@ A poll needs 2 to 6 different options.	투표에는 서로 다른 선택지가 2
 You can start another poll in a few minutes.	몇 분 뒤에 다른 투표를 만들 수 있어요.
 First-person view	1인칭 시점
 Low behind the cue, as if you were holding it.	큐 뒤 낮은 곳에서, 직접 잡은 것처럼.
+Remember the view	시점 기억
+Each game opens with the view you left the last one with.	지난 게임을 마칠 때의 시점으로 다음 게임이 시작됩니다.
 Broadcast camera in your games	내 게임에서 중계 카메라
 While the balls roll, the camera cuts between angles like on TV.	공이 구르는 동안 TV처럼 카메라가 각도를 바꿔요.
 # The Android app: what a touch screen says instead (a tap, two fingers, Back), and Google Play.

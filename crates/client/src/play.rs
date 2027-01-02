@@ -126,11 +126,22 @@ fn aim_gap(m: &Match) -> f64 {
     0.006 + if m.aim.charging { 0.03 + m.aim.power as f64 * 0.25 } else { 0.03 }
 }
 
+/// How high the butt of the cue is raised while aiming (radians): the shot's
+/// own elevation, or what it takes to clear the rail and the other balls.
+fn cue_elevation(m: &Match, scene: &Scene, gap: f64) -> f64 {
+    m.aim.elevation.max(cue_clearance(m, scene, m.aim.yaw, gap))
+}
+
+/// The same for the camera, steady while the stroke is drawn back.
+pub fn cue_raised(m: &Match, scene: &Scene) -> f64 {
+    cue_elevation(m, scene, 0.036)
+}
+
 /// The cue as it is drawn while aiming, `gap` off the cue ball: raised just
 /// enough to clear the rail and other balls, like a player would, so it
 /// never passes through anything.
 fn aiming_cue(m: &Match, scene: &Scene, gap: f64) -> crate::scene::CuePose {
-    let elevation = m.aim.elevation.max(cue_clearance(m, scene, m.aim.yaw, gap));
+    let elevation = cue_elevation(m, scene, gap);
     scene.cue_pose(
         m.game.params(),
         m.game.ball(BallId::CUE).position,
@@ -402,14 +413,7 @@ impl Controls {
     }
 
     fn orbit(&self, rig: &mut CameraRig, delta: Vec2) {
-        if rig.top_only {
-            return;
-        }
-        if rig.mode == CameraMode::Top {
-            rig.enter_3d();
-        }
-        rig.orbit += delta.x * 0.005;
-        rig.pitch = (rig.pitch + delta.y * 0.004).clamp(0.12, 1.4);
+        rig.turn(delta.x * 0.005, delta.y * 0.004);
     }
 
     /// Shot controls for a human player.

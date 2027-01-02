@@ -1841,6 +1841,13 @@ impl SceneCamera {
         Some(vec2((ndc.x + 1.0) * 0.5 * screen_width(), (1.0 - ndc.y) * 0.5 * screen_height()))
     }
 
+    /// How far to the right of the picture's middle a point is: -1 at its
+    /// left edge, 1 at the right one (behind the camera, the side it is on).
+    pub fn across(&self, p: Vec3) -> f32 {
+        let clip = self.matrix() * p.extend(1.0);
+        if clip.w <= 1e-5 { clip.x.signum() } else { clip.x / clip.w }
+    }
+
     /// Ray through a screen point, for picking on the table plane.
     pub fn ray(&self, screen: Vec2) -> (Vec3, Vec3) {
         let ndc =

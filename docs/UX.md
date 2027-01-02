@@ -465,3 +465,37 @@ who take an invitation and resign: `--shots` finds the moments).
   focus only along rows of tabs, not up and down a list.
 - A dialog going out on macOS with the Metal renderer (not the one the game
   uses) would close at once.
+
+# The camera and the sound of the halls (after 0.15.0)
+
+## Cameras
+
+| Before | Now |
+|---|---|
+| Behind the cue (first person, the broadcast's shoulder view), a cue raised over a cushion or a ball stood in front of the camera and hid the shot. | The eye always stays above the cue, as it is drawn. |
+| First person stayed low at the far end of the table after the stroke, with the balls a few pixels high. | The stroke is seen whole from behind the cue; once the cue ball reaches something the player stands up and sees the table (Settings → "Pull back for shots"). |
+| The right button did nothing in first person. | It walks round the cue ball, and up; back behind the cue after the shot. |
+| The broadcast cut to a pocket a ball was *heading* for; it could miss. | The shot is played ahead on another thread: it cuts only for a ball that drops, and for the 8 before any other. |
+| Online, between the last ball stopping and the server's answer, the views that follow the cue jumped back to where the shot began. | They stay with the balls. |
+| The last shot watched again (`R`) was seen from behind the cue ball as it lies *now*. | From where the shot was played. |
+| Every game opened from above, whatever was chosen. | It opens on the view the last one was left with (Settings → "Remember the view"). |
+
+The broadcast's camera has some weight (a critically damped spring, no
+sudden starts or stops), comes closer when the play is in one place, and
+with "Reduce motion" loses its small hand-held drift.
+
+## Sound
+
+`crates/client/src/ambience.rs`. Each hall has a sound of its own, from code
+like every other: a 14-second stereo loop (fire, water, wind, rain, a
+machine's hum), a few single sounds at odd moments (a drop, a bird, timber),
+and the echo of a knock in that room. No bells, no clocks, no wooden knocks:
+those mean something in the game. The closed rooms are nearly silent.
+
+The sounds of the table come from where they happen on the screen, and the
+balls rolling are heard, softly. Settings → Sound → "Hall ambience" turns the
+halls down without touching the balls. To listen to them all:
+
+```sh
+HALLS_OUT=/tmp/halls cargo test -p snook-legend -- --ignored halls_to_listen_to
+```

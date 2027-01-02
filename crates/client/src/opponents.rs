@@ -3,7 +3,10 @@
 //! they look: a small portrait drawn from shapes (no image files) and the
 //! strength pips.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
+use std::rc::Rc;
 
 use macroquad::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -12,8 +15,9 @@ use snook_legend_core::ai::AiPlayer;
 use snook_legend_core::personalities::{self, PERSONALITIES, Personality};
 use snook_legend_proto::ghost::GhostStyle;
 
-use crate::paint::{draw_circle, draw_circle_lines, draw_ellipse, draw_triangle};
+use crate::paint::{draw_circle, draw_circle_lines, draw_ellipse};
 
+use crate::aa::Picture;
 use crate::i18n::{t, tw};
 use crate::ui::{GOLD, MUTED};
 
@@ -307,9 +311,7 @@ fn fill(poly: &[Vec2], color: Color) {
         return;
     }
     let c = poly.iter().copied().sum::<Vec2>() / poly.len() as f32;
-    for i in 0..poly.len() {
-        draw_triangle(c, poly[i], poly[(i + 1) % poly.len()], color);
-    }
+    crate::aa::fan(c, poly, crate::paint::fade(color));
 }
 
 /// The part of a polygon above (`above`) or below the line `y`.
@@ -329,6 +331,54 @@ pub fn draw_portrait(o: &Opponent, c: Vec2, r: f32) {
         Opponent::Personality { code } => draw_person(code, c, r),
         Opponent::Level { .. } => draw_person("", c, r),
     }
+}
+
+/// Portraits drawn lately, by who they show: a drawing of some forty shapes
+/// cut to one another is worked out once for each size, not every frame.
+type Portraits = HashMap<String, Vec<(Size, Rc<Picture>)>>;
+
+/// The radius (its bits) and the size of a pixel (in 256ths), which the
+/// fringes of the shapes depend on.
+type Size = (u32, i32);
+
+/// The sizes kept of a portrait, and the portraits (players' ghosts too).
+const SIZES_KEPT: usize = 4;
+const PORTRAITS_KEPT: usize = 128;
+
+thread_local! {
+    static PEOPLE: RefCell<Portraits> = RefCell::default();
+    static GHOSTS: RefCell<Portraits> = RefCell::default();
+}
+
+/// Draws the portrait of `who` at `c`, from `kept` or, the first time at
+/// this size, as `paint` paints it around the origin.
+fn draw_kept(
+    kept: &'static std::thread::LocalKey<RefCell<Portraits>>,
+    who: &str,
+    c: Vec2,
+    r: f32,
+    paint: impl FnOnce(Vec2),
+) {
+    let size = (r.to_bits(), (crate::aa::pixel() * 256.0).round() as i32);
+    let found = kept.with_borrow(|all| {
+        all.get(who)?.iter().find(|(s, _)| *s == size).map(|(_, picture)| picture.clone())
+    });
+    let picture = found.unwrap_or_else(|| {
+        let made = Rc::new(crate::aa::record(|| crate::paint::opaque(|| paint(Vec2::ZERO))));
+        kept.with_borrow_mut(|all| {
+            if all.len() >= PORTRAITS_KEPT && !all.contains_key(who) {
+                all.clear();
+            }
+            let sizes = all.entry(who.to_string()).or_default();
+            if sizes.len() >= SIZES_KEPT {
+                sizes.remove(0);
+            }
+            sizes.push((size, made.clone()));
+        });
+        made
+    });
+    // (Faded twice, by the pen and by what it paints with.)
+    picture.draw(c, crate::paint::alpha().powi(2));
 }
 
 /// How much larger than the disc's units a character is drawn.
@@ -490,8 +540,8 @@ impl Pen {
         for i in 0..n - 1 {
             let quad = [left[i], left[i + 1], right[i + 1], right[i]];
             if quad.iter().all(|&q| inside(q)) {
-                draw_triangle(left[i], right[i], left[i + 1], c);
-                draw_triangle(right[i], right[i + 1], left[i + 1], c);
+                let edge = [right[i], right[i + 1], left[i + 1]];
+                crate::aa::fan(left[i], &edge, crate::paint::fade(c));
             } else {
                 // Cut to the disc (either way round: a strip can bend).
                 let mut q = clip_convex(quad.to_vec(), &self.disc);
@@ -940,6 +990,10 @@ fn shine(p: &Pen, pts: &[Vec2], w: f32, c: Color) {
 
 /// The portrait of personality `code` (a friendly robot for any other).
 pub fn draw_person(code: &str, c: Vec2, r: f32) {
+    draw_kept(&PEOPLE, code, c, r, |c| paint_person(code, c, r));
+}
+
+fn paint_person(code: &str, c: Vec2, r: f32) {
     let p = Pen::new(c, r);
     let bg = rgb(match code {
         "leo" => [70, 140, 90],
@@ -1932,6 +1986,10 @@ fn robot(p: &Pen) {
 
 /// A ghost: a pale floating sheet, its tint from the player's name.
 pub fn draw_ghost(name: &str, c: Vec2, r: f32) {
+    draw_kept(&GHOSTS, name, c, r, |c| paint_ghost(name, c, r));
+}
+
+fn paint_ghost(name: &str, c: Vec2, r: f32) {
     let alpha = crate::paint::alpha();
     let a = |col: Color| with_alpha(col, alpha);
     let hash = name.bytes().fold(2166136261u32, |h, b| (h ^ b as u32).wrapping_mul(16777619));

@@ -18,6 +18,76 @@ thread_local! {
         const { RefCell::new((Vec::new(), Vec::new(), Vec::new(), Vec::new())) };
 }
 
+/// A drawing kept as triangles, to be drawn again and again without working
+/// out its shapes each time (see [`record`]).
+#[derive(Default)]
+pub struct Picture {
+    /// In pieces small enough to share macroquad's batches.
+    pieces: Vec<(Vec<Vertex>, Vec<u16>)>,
+}
+
+/// The most indices in a piece of a [`Picture`] (a batch has 5,000).
+const PIECE: usize = 1_500;
+
+impl Picture {
+    fn add(&mut self, vertices: &[Vertex], indices: &[u16]) {
+        let full = |(_, kept): &(Vec<Vertex>, Vec<u16>)| kept.len() + indices.len() > PIECE;
+        if self.pieces.last().is_none_or(full) {
+            self.pieces.push(Default::default());
+        }
+        if let Some((v, i)) = self.pieces.last_mut() {
+            let first = v.len() as u16;
+            v.extend_from_slice(vertices);
+            i.extend(indices.iter().map(|k| k + first));
+        }
+    }
+
+    /// Draws it with its origin at `at`, `alpha` as opaque as it was made.
+    pub fn draw(&self, at: Vec2, alpha: f32) {
+        BUFFERS.with(|b| {
+            let moved = &mut b.borrow_mut().0;
+            for (vertices, indices) in &self.pieces {
+                moved.clear();
+                moved.extend(vertices.iter().map(|v| {
+                    let mut v = *v;
+                    v.position.x += at.x;
+                    v.position.y += at.y;
+                    v.color[3] = (f32::from(v.color[3]) * alpha).round() as u8;
+                    v
+                }));
+                submit(moved, indices);
+            }
+        });
+    }
+}
+
+thread_local! {
+    static RECORDING: RefCell<Option<Picture>> = const { RefCell::new(None) };
+}
+
+/// What `draw` draws with this module's shapes, kept instead of drawn.
+pub fn record(draw: impl FnOnce()) -> Picture {
+    let outer = RECORDING.replace(Some(Picture::default()));
+    draw();
+    RECORDING.replace(outer).unwrap_or_default()
+}
+
+/// A polygon filled from the middle out, its edge as it is (no fringe).
+pub fn fan(middle: Vec2, edge: &[Vec2], color: Color) {
+    BUFFERS.with(|b| {
+        let (vertices, indices, _, _) = &mut *b.borrow_mut();
+        vertices.clear();
+        indices.clear();
+        vertices.push(vertex(middle, color));
+        vertices.extend(edge.iter().map(|&p| vertex(p, color)));
+        let n = edge.len() as u16;
+        for i in 0..n {
+            indices.extend([0, 1 + i, 1 + (i + 1) % n]);
+        }
+        submit(vertices, indices);
+    });
+}
+
 /// One screen pixel, in the units being drawn in (the current camera's).
 pub fn pixel() -> f32 {
     let proj = unsafe { get_internal_gl() }.quad_gl.get_projection_matrix();
@@ -78,6 +148,13 @@ fn normals(pts: &[Vec2], closed: bool, out: &mut Vec<Vec2>) {
 }
 
 fn submit(vertices: &[Vertex], indices: &[u16]) {
+    let kept = RECORDING.with(|r| {
+        let mut r = r.borrow_mut();
+        r.as_mut().map(|picture| picture.add(vertices, indices)).is_some()
+    });
+    if kept {
+        return;
+    }
     let gl = unsafe { get_internal_gl() }.quad_gl;
     gl.texture(None);
     gl.draw_mode(DrawMode::Triangles);

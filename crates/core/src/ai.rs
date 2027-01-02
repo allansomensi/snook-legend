@@ -15,6 +15,8 @@
 //! games won against the computer, so this module, like the physics, uses
 //! only [`crate::math`] for anything beyond the basic operations.
 
+use std::sync::atomic::{AtomicUsize, Ordering};
+
 use glam::DVec2;
 use serde::{Deserialize, Serialize};
 
@@ -22,7 +24,7 @@ use crate::ball::BallId;
 use crate::math;
 use crate::physics::Shot;
 use crate::rng::Rng;
-use crate::rules::{BallInHand, BreakChoice, BreakOption, EightBallGame, Rules};
+use crate::rules::{BallInHand, BreakChoice, BreakOption, EightBallGame, Rules, ShotReport};
 use crate::table::PocketId;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -238,6 +240,8 @@ struct Profile {
     /// Extra score per m/s above (below, when negative) a medium pace.
     power_bias: f64,
     elevation: f64,
+    /// Threads the shots are tried out on.
+    threads: usize,
 }
 
 /// The fastest the computer strikes an ordinary shot (m/s).
@@ -387,6 +391,7 @@ fn profile(player: &AiPlayer) -> Profile {
         safety_value: style.safety_value,
         power_bias: 45.0 * style.power,
         elevation: style.elevation,
+        threads: 1,
     }
 }
 
@@ -421,7 +426,14 @@ pub fn decide(game: &EightBallGame, difficulty: Difficulty, seed: u64) -> AiDeci
 /// Chooses the next action of `player`. The same game, player and seed
 /// always give the same decision, on every platform.
 pub fn decide_with(game: &EightBallGame, player: &AiPlayer, seed: u64) -> AiDecision {
-    let prof = profile_for(game, player);
+    decide_on(game, player, seed, 1)
+}
+
+/// The same decision as [`decide_with`], sooner: the shots are tried out on
+/// `threads` threads.
+pub fn decide_on(game: &EightBallGame, player: &AiPlayer, seed: u64, threads: usize) -> AiDecision {
+    let mut prof = profile_for(game, player);
+    prof.threads = threads;
     let mut rng = Rng::new(seed);
     let mut g = game.clone();
     let me = g.current_player();
@@ -503,15 +515,14 @@ fn pot_options(g: &EightBallGame, me: usize, prof: &Profile) -> Vec<Scored> {
     if prof.banks {
         candidates.extend(bank_candidates(g));
     }
-    let mut coarse: Vec<(f64, Candidate)> = Vec::new();
-    for c in &candidates {
+    let mut coarse: Vec<(f64, Candidate)> = each(prof.threads, &candidates, |c| {
         let mut best = f64::MIN;
         for &speed in &prof.coarse_speeds {
             let shot = Shot::new(c.yaw, speed).with_elevation(prof.elevation);
             best = best.max(evaluate(g, &shot, c.called, c.bank, false, me, prof));
         }
-        coarse.push((best, *c));
-    }
+        (best, *c)
+    });
     coarse.sort_by(|a, b| b.0.total_cmp(&a.0));
     coarse.truncate(prof.keep);
 
@@ -523,9 +534,8 @@ fn pot_options(g: &EightBallGame, me: usize, prof: &Profile) -> Vec<Scored> {
                 let shot = Shot::new(c.yaw, speed)
                     .with_tip(DVec2::new(tx, ty))
                     .with_elevation(prof.elevation);
-                let score = evaluate(g, &shot, c.called, c.bank, false, me, prof);
                 options.push(Scored {
-                    score,
+                    score: 0.0,
                     shot,
                     called: c.called,
                     bank: c.bank,
@@ -535,8 +545,52 @@ fn pot_options(g: &EightBallGame, me: usize, prof: &Profile) -> Vec<Scored> {
             }
         }
     }
+    score_all(g, &mut options, me, prof);
     options.sort_by(|a, b| b.score.total_cmp(&a.score));
     options
+}
+
+/// Scores every one of `options` by trying it out.
+fn score_all(g: &EightBallGame, options: &mut [Scored], me: usize, prof: &Profile) {
+    let scores =
+        each(prof.threads, options, |o| evaluate(g, &o.shot, o.called, o.bank, o.safety, me, prof));
+    for (o, score) in options.iter_mut().zip(scores) {
+        o.score = score;
+    }
+}
+
+/// `f` of every one of `items`, in their order, worked out on `threads`
+/// threads (this one among them). `f` depends on its item alone, so how the
+/// work is shared changes nothing.
+fn each<T: Sync, R: Send>(threads: usize, items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
+    let threads = threads.min(items.len());
+    if threads < 2 {
+        return items.iter().map(f).collect();
+    }
+    // Each thread takes the next item nobody has (some take ten times as
+    // long as others).
+    let next = AtomicUsize::new(0);
+    let work = || {
+        let mut done = Vec::new();
+        loop {
+            let k = next.fetch_add(1, Ordering::Relaxed);
+            let Some(item) = items.get(k) else { return done };
+            done.push((k, f(item)));
+        }
+    };
+    let mut all: Vec<(usize, R)> = std::thread::scope(|scope| {
+        // (One that can't be started leaves its share to the others.)
+        let helpers: Vec<_> = (1..threads)
+            .filter_map(|_| std::thread::Builder::new().spawn_scoped(scope, work).ok())
+            .collect();
+        let mut all = work();
+        for h in helpers {
+            all.extend(h.join().unwrap_or_else(|e| std::panic::resume_unwind(e)));
+        }
+        all
+    });
+    all.sort_unstable_by_key(|(k, _)| *k);
+    all.into_iter().map(|(_, r)| r).collect()
 }
 
 /// Steps 3 and 4 of [`decide_with`]: the leading pots (`options`, best
@@ -598,19 +652,24 @@ fn robust_rescore(
 ) {
     let n = options.len().min(CHECKED);
     let aim = (prof.aim_noise_deg * 2.0).max(0.15).to_radians();
-    for o in options.iter_mut().take(n) {
+    // The strokes first, all drawn in turn, then what becomes of them.
+    let mut strokes = Vec::with_capacity(n * samples);
+    for o in options.iter().take(n) {
         // The side the aim slips to first, drawn for each option, then the
         // other, in turn (with one sample, as for Medium and most of the
         // opponents, a stroke is tried slipping either way).
         let first = if rng.below(2) == 1 { -1.0 } else { 1.0 };
-        let mut total = o.score;
         for k in 0..samples {
-            let mut s = o.shot;
+            let mut s = *o;
             let sign = if k % 2 == 0 { first } else { -first };
-            s.yaw += sign * aim * (0.6 + 0.4 * rng.next_f64());
-            s.speed *= 1.0 + rng.gaussian() * prof.speed_noise * 1.5;
-            total += evaluate(g, &s, o.called, o.bank, o.safety, me, prof);
+            s.shot.yaw += sign * aim * (0.6 + 0.4 * rng.next_f64());
+            s.shot.speed *= 1.0 + rng.gaussian() * prof.speed_noise * 1.5;
+            strokes.push(s);
         }
+    }
+    score_all(g, &mut strokes, me, prof);
+    for (o, tried) in options.iter_mut().zip(strokes.chunks_exact(samples)) {
+        let total = tried.iter().fold(o.score, |total, s| total + s.score);
         o.score = total / (samples + 1) as f64;
         o.checked = true;
     }
@@ -623,6 +682,14 @@ fn perturb(mut shot: Shot, prof: &Profile, rng: &mut Rng) -> Shot {
     shot
 }
 
+/// Plays `shot` on `trial`, a copy of the game nobody will see (the balls'
+/// orientation isn't followed). `None` if it isn't allowed.
+fn try_out(trial: &mut EightBallGame, shot: &Shot, called: Option<PocketId>) -> Option<ShotReport> {
+    let mut pending = trial.prepare_shot(shot, called).ok()?;
+    pending.simulation.ignore_orientation();
+    Some(trial.finish_shot(pending))
+}
+
 fn evaluate(
     g: &EightBallGame,
     shot: &Shot,
@@ -633,7 +700,7 @@ fn evaluate(
     prof: &Profile,
 ) -> f64 {
     let mut trial = g.clone();
-    let Ok(report) = trial.play_shot(shot, called) else {
+    let Some(report) = try_out(&mut trial, shot, called) else {
         return f64::MIN / 2.0;
     };
     if let Some(over) = report.game_over {
@@ -891,12 +958,24 @@ fn safety_options(g: &EightBallGame, me: usize, prof: &Profile) -> Vec<Scored> {
             for &speed in speeds {
                 let shot =
                     Shot::new(math::atan2(aim.y, aim.x), speed).with_elevation(prof.elevation);
-                let called = if choose_call { call_for_safety(g, &shot, called) } else { called };
-                let score = evaluate(g, &shot, called, false, true, me, prof);
-                out.push(Scored { score, shot, called, bank: false, safety: true, checked: false });
+                out.push(Scored {
+                    score: 0.0,
+                    shot,
+                    called,
+                    bank: false,
+                    safety: true,
+                    checked: false,
+                });
             }
         }
     }
+    if choose_call {
+        let calls = each(prof.threads, &out, |o| call_for_safety(g, &o.shot, o.called));
+        for (o, called) in out.iter_mut().zip(calls) {
+            o.called = called;
+        }
+    }
+    score_all(g, &mut out, me, prof);
     out.sort_by(|a, b| b.score.total_cmp(&a.score));
     out
 }
@@ -907,7 +986,7 @@ fn safety_options(g: &EightBallGame, me: usize, prof: &Profile) -> Vec<Scored> {
 /// nearest the 8 now) if the 8 doesn't stay on the table.
 fn call_for_safety(g: &EightBallGame, shot: &Shot, nearest: Option<PocketId>) -> Option<PocketId> {
     let mut trial = g.clone();
-    if trial.play_shot(shot, nearest).is_err() || !trial.ball(BallId::EIGHT).in_play() {
+    if try_out(&mut trial, shot, nearest).is_none() || !trial.ball(BallId::EIGHT).in_play() {
         return nearest;
     }
     let easiest = PocketId::ALL
@@ -1081,6 +1160,12 @@ mod tests {
         g2.play_shot(&first.shot, first.called_pocket).unwrap();
         if g2.game_over().is_none() {
             assert_eq!(decide_with(&g2, &p, 7), decide_with(&g2, &p, 7));
+        }
+        // However many threads share the work.
+        for player in [p, Difficulty::Hard.player()] {
+            let alone = decide_with(&g2, &player, 7);
+            assert_eq!(alone, decide_on(&g2, &player, 7, 3));
+            assert_eq!(alone, decide_on(&g2, &player, 7, 64));
         }
         // The level and its player are the same thing.
         assert_eq!(decide(&g2, Difficulty::Easy, 3), decide_with(&g2, &Difficulty::Easy.into(), 3));

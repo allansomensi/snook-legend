@@ -1,5 +1,17 @@
 # Changelog
 
+## Not released yet
+
+### Performance
+- **The computer finds its shot sooner**: choosing one takes between a third
+  and a quarter of the work, and it is shared among the processor's cores.
+  The shots chosen and the way the balls roll are the same to the last bit.
+- **Lighter screens**: texts are measured once and portraits drawn once
+  rather than on every frame. Settings, avatars, game set-up and the cup ask
+  a quarter to a sixth of the processor's time, a game about half.
+- **The game opens sooner**: sounds are made while the hall is, and the
+  textures (the same, pixel by pixel) are shared among the cores.
+
 ## 0.15.0 (protocol 27)
 
 A game that doesn't need somebody online: a first game the moment it is

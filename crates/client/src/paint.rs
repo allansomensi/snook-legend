@@ -34,6 +34,18 @@ pub fn set_screen_fade(a: f32) {
     SCREEN.store(a.clamp(0.0, 1.0).to_bits(), Ordering::Relaxed);
 }
 
+/// Runs `f` with everything drawn as opaque as it is (no layer's opacity, no
+/// screen's fade), for a drawing that is kept (see [`crate::aa::record`]).
+pub fn opaque<R>(f: impl FnOnce() -> R) -> R {
+    let one = 1.0f32.to_bits();
+    let layer = OPACITY.swap(one, Ordering::Relaxed);
+    let screen = SCREEN.swap(one, Ordering::Relaxed);
+    let out = f();
+    OPACITY.store(layer, Ordering::Relaxed);
+    SCREEN.store(screen, Ordering::Relaxed);
+    out
+}
+
 pub fn fade(c: Color) -> Color {
     Color::new(c.r, c.g, c.b, c.a * alpha())
 }

@@ -435,6 +435,8 @@ async fn game() {
         config.last_version = update::VERSION.to_string();
         config.save();
     }
+    // (Made while the scene is.)
+    let synthesis = audio::start_synthesis();
     let mut scene = Scene::new(
         Table::default(),
         config.quality,
@@ -442,7 +444,7 @@ async fn game() {
         &scene::Looks::of(&config.cloth, &config.balls).themed(&config.table, &config.hall),
     );
     let mut retired: Vec<Scene> = Vec::new();
-    let sounds = audio::Sounds::load().await;
+    let sounds = audio::Sounds::load(synthesis).await;
     // Sounds of the interface, not of a game (an invitation's chime).
     let mut ui_sounds: Vec<game::ImpactSound> = Vec::new();
     let mut menu = Menu::default();

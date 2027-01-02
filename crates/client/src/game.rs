@@ -1679,11 +1679,14 @@ impl Match {
                 let game = self.game.clone();
                 // The seed the server uses to check a ladder game.
                 let seed = snook_legend_proto::ladder::ai_seed(self.seed, self.game.shots_taken());
+                // Half the processor at most: the other half draws the game.
+                let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
+                let threads = (cores / 2).clamp(1, 4);
                 std::thread::spawn(move || {
                     // Never leave the computer "thinking" forever: if the search
                     // fails, play a plain shot at a legal ball.
                     let decision =
-                        std::panic::catch_unwind(|| ai::decide_with(&game, &player, seed))
+                        std::panic::catch_unwind(|| ai::decide_on(&game, &player, seed, threads))
                             .unwrap_or_else(|_| fallback_decision(&game));
                     *slot.lock().unwrap_or_else(|e| e.into_inner()) = Some(decision);
                 });

@@ -64,8 +64,8 @@ fn rgb(c: [u8; 4]) -> Vec3 {
 
 impl Tracer {
     /// `table`: the table's half size with its rails (it isn't in the kit:
-    /// boxes stand in for it).
-    pub fn new(kit: &Kit, table: Vec2) -> Tracer {
+    /// boxes stand in for it); none to leave it out.
+    pub fn new(kit: &Kit, table: Option<Vec2>) -> Tracer {
         let mut tris = Vec::new();
         let solid = |p: &&KitPart| matches!(p.layer, Layer::Solid | Layer::Floor);
         let parts = kit.parts.iter().filter(solid).map(|p| (&p.mesh, p.tex));
@@ -87,11 +87,13 @@ impl Tracer {
                 });
             }
         }
-        let top = TABLE_HEIGHT + 0.03;
-        boxed(&mut tris, vec3(-table.x, top - 0.25, -table.y), vec3(table.x, top, table.y));
-        for (sx, sz) in [(1.0f32, 1.0f32), (1.0, -1.0), (-1.0, 1.0), (-1.0, -1.0)] {
-            let c = vec3(sx * (table.x - 0.25), 0.0, sz * (table.y - 0.22));
-            boxed(&mut tris, c - vec3(0.07, 0.0, 0.07), c + vec3(0.07, top - 0.25, 0.07));
+        if let Some(table) = table {
+            let top = TABLE_HEIGHT + 0.03;
+            boxed(&mut tris, vec3(-table.x, top - 0.25, -table.y), vec3(table.x, top, table.y));
+            for (sx, sz) in [(1.0f32, 1.0f32), (1.0, -1.0), (-1.0, 1.0), (-1.0, -1.0)] {
+                let c = vec3(sx * (table.x - 0.25), 0.0, sz * (table.y - 0.22));
+                boxed(&mut tris, c - vec3(0.07, 0.0, 0.07), c + vec3(0.07, top - 0.25, 0.07));
+            }
         }
         let means = kit.textures.iter().map(|(p, _)| mean(p)).collect();
         let mut tracer = Tracer { nodes: Vec::with_capacity(tris.len()), tris, means };
@@ -276,7 +278,8 @@ fn directions() -> Vec<Vec3> {
 /// out and sends back.
 pub fn relight(kit: &mut Kit, tracer: &Tracer) {
     let rays = directions();
-    let threads = std::thread::available_parallelism().map_or(2, |n| n.get()).clamp(1, 8);
+    // (One is left for the game, which goes on being drawn meanwhile.)
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get() - 1).clamp(1, 8);
     let before = light(kit);
     for part in kit.parts.iter_mut().filter(|p| lit(p)) {
         let size = part.mesh.vertices.len().div_ceil(threads).max(256);
@@ -368,7 +371,7 @@ pub fn probe(kit: &Kit, tracer: &Tracer) -> Pixels {
     let sharp: Vec<Vec3> = (0..PROBE * PROBE / 2)
         .map(|k| {
             let d = towards(k % PROBE, k / PROBE, PROBE, PROBE / 2);
-            // (The table itself is left out: it starts over it.)
+            // (Past everything there is: the dark.)
             let Some(h) = tracer.cast(EYE, d, 60.0) else { return Vec3::ZERO };
             let t = &tracer.tris[h.tri];
             let c = t.colors[0] * (1.0 - h.u - h.v) + t.colors[1] * h.u + t.colors[2] * h.v;
@@ -444,7 +447,7 @@ mod tests {
 
     #[test]
     fn a_ray_meets_the_nearest_thing() {
-        let t = Tracer::new(&corner(), vec2(0.5, 0.5));
+        let t = Tracer::new(&corner(), Some(vec2(0.5, 0.5)));
         let hit = t.cast(vec3(0.0, 2.0, 3.0), Vec3::X, 9.0).expect("the wall");
         assert!((hit.t - 2.0).abs() < 1e-3);
         assert!(t.cast(vec3(0.0, 2.0, 3.0), Vec3::Y, 9.0).is_none());
@@ -454,7 +457,7 @@ mod tests {
 
     #[test]
     fn a_corner_darkens_and_takes_the_colour_of_the_wall() {
-        let t = Tracer::new(&corner(), vec2(0.5, 0.5));
+        let t = Tracer::new(&corner(), Some(vec2(0.5, 0.5)));
         let rays = directions();
         let open = t.indirect(vec3(-3.5, 0.0, 3.5), Vec3::Y, &rays);
         let near = t.indirect(vec3(1.95, 0.0, 3.0), Vec3::Y, &rays);
@@ -468,7 +471,7 @@ mod tests {
         let (a, b) = (towards(0, 20, 256, 128), towards(255, 20, 256, 128));
         assert!(a.distance(b) < 1e-4);
         let kit = corner();
-        let p = probe(&kit, &Tracer::new(&kit, vec2(0.5, 0.5)));
+        let p = probe(&kit, &Tracer::new(&kit, None));
         assert_eq!(p.rgba.len(), PROBE * PROBE * 4);
         // Straight towards the wall (x): red.
         let i = (64 * PROBE + PROBE / 2) * 4;

@@ -241,9 +241,11 @@ pub fn build(quality: Quality, table: Vec2, style: HallStyle) -> Kit {
         }
     }
     if quality == Quality::Ultra {
-        let tracer = Tracer::new(&kit, table);
+        let tracer = Tracer::new(&kit, Some(table));
         trace::relight(&mut kit, &tracer);
-        let mut probe = trace::probe(&kit, &Tracer::new(&kit, table));
+        // (Without the table: seen from over it, it would hide the floor, and
+        // its own sides would mirror its cloth.)
+        let mut probe = trace::probe(&kit, &Tracer::new(&kit, None));
         trace::adapt(&mut kit, &mut probe);
         kit.probe = Some(probe);
     }

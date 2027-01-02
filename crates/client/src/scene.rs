@@ -141,8 +141,12 @@ impl Scene {
 
         // --- The hall and the table's theme ----------------------------------
         // (Before the hall: it is built to live only if the card can.)
-        let living_stage = if quality >= Quality::High { Stage::new() } else { None };
-        let materials = Materials::new(quality == Quality::Ultra);
+        // (Development: each of the two parts can be left out, to find which
+        // one a graphics card has trouble with.)
+        let lives = quality >= Quality::High && !crate::dev::flag("SNOOK_LEGEND_NO_LIVING");
+        let living_stage = if lives { Stage::new() } else { None };
+        let materials =
+            Materials::new(quality == Quality::Ultra && !crate::dev::flag("SNOOK_LEGEND_NO_ULTRA"));
         let (room, living, glows) = if focused {
             (Vec::new(), Vec::new(), Vec::new())
         } else {

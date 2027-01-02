@@ -1438,12 +1438,7 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             sea.indices.extend_from_slice(&[a, a + 1, a + row + 1, a, a + row + 1, a + row]);
         }
     }
-    if kit.alive {
-        let waver = View { scroll: vec2(0.004, 0.0015), waver: 0.25, ..View::STILL };
-        add_view(kit, sea, sea_tex, waver);
-    } else {
-        kit.add(sea, sea_tex, Surface::UNLIT, Layer::Blended);
-    }
+    kit.add(sea, sea_tex, Surface::UNLIT, Layer::Blended);
 
     // The platform's sides, the peaks, the far temple, the nearer clouds.
     let mut far = MeshBuilder::default();

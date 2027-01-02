@@ -373,7 +373,15 @@ vec3 environment(vec3 r) {
         }
     }
 #endif
-    vec3 c = mix(room, Below.rgb, smoothstep(-0.05, -0.45, r.y));
+    float down = smoothstep(-0.05, -0.45, r.y);
+#ifdef ULTRA
+    // What is lower than the cloth (the table's sides, its legs) has the
+    // room's floor under it, not the cloth.
+    if (seen) {
+        down *= step(Shadows.z - 0.01, v_world.y);
+    }
+#endif
+    vec3 c = mix(room, Below.rgb, down);
 #ifdef ULTRA
     if (!seen)
 #endif
@@ -547,7 +555,7 @@ void main() {
         float weave = 1.0 - smoothstep(0.25, 0.75, eye_far);
         HP vec2 w = vec2(sin(p.x * 5200.0 + p.y * 2600.0), sin(p.y * 5200.0 - p.x * 2600.0));
         n = normalize(n + vec3(nap.x, 0.0, nap.y) * 0.05 * near + vec3(w.x, 0.0, w.y) * 0.07 * weave);
-        base.rgb *= 1.0 + (nap.z - 0.5) * 0.13 * near + (wide.z - 0.5) * 0.07 + w.x * w.y * 0.06 * weave;
+        base.rgb *= 1.0 + (nap.z - 0.5) * 0.2 * near + (wide.z - 0.5) * 0.1 + w.x * w.y * 0.06 * weave;
         // The fibres standing up catch the light seen from the side.
         float side = 1.0 - max(dot(n, v), 0.0);
         fuzz = side * side * side * 0.35;
@@ -562,7 +570,7 @@ void main() {
     // (The table's castings: the brightest highlights, with a rim.)
     float casting = Extra.w < 0.5 ? smoothstep(1.2, 1.5, Surface.x) * smoothstep(0.07, 0.11, Surface.w) * 0.8 : 0.0;
     vec3 own = min(base.rgb * 1.25 + 0.05, 1.1);
-    base.rgb *= 1.0 - 0.7 * casting;
+    base.rgb *= 1.0 - 0.3 * casting;
     g_tint = mix(g_tint, own, casting);
 #endif
     // A cue (Extra.w = 3): the texture's alpha says what each part is made
@@ -653,10 +661,13 @@ void main() {
             // The clear coat over what is polished (none on the matte
             // parts); metal mirrors the room in its own colour, brighter
             // towards the lamps above it.
-            c += env * Extra.x * (0.05 + 0.75 * fresnel) * gloss * (1.0 - metal);
 #ifdef ULTRA
+            c += env * Extra.x * (0.16 + 1.1 * fresnel) * gloss * (1.0 - metal);
             // The lamps' clean line of light down a lacquered butt.
-            c += LampColor.rgb * LampColor.w * 0.09 * smoothstep(0.9, 0.985, r.y) * gloss * (1.0 - metal);
+            c += LampColor.rgb * LampColor.w * 0.42 * smoothstep(0.86, 0.985, r.y) * gloss * (1.0 - metal);
+            c += LampColor.rgb * LampColor.w * 0.07 * smoothstep(0.55, 0.98, r.y) * (1.0 - gloss) * (1.0 - metal) * base.rgb;
+#else
+            c += env * Extra.x * (0.05 + 0.75 * fresnel) * gloss * (1.0 - metal);
 #endif
             // (A broad band of light where it faces up, as under a
             // studio's softbox or a table's lamps: polished metal reads by
@@ -668,11 +679,11 @@ void main() {
             c += pearl * 0.1 * (0.5 + 0.5 * cos(6.2832 * (ndv * 1.3 + vec3(0.0, 0.33, 0.67))));
         } else {
 #ifdef ULTRA
-            c += env * Extra.x * (0.06 + 0.9 * fresnel) * (1.0 - casting);
+            c += env * Extra.x * (0.15 + 1.1 * fresnel) * (1.0 - casting);
             // A casting of brass or chrome: the room in the metal's own
             // colour, and the broad light of the lamps over it.
             float band = smoothstep(0.35, 0.95, r.y);
-            vec3 sky = env * 1.25 + LampColor.rgb * LampColor.w * (0.02 + 0.16 * band);
+            vec3 sky = env * 1.25 + LampColor.rgb * LampColor.w * (0.03 + 0.3 * band);
             c += sky * casting * own * (0.75 + 0.5 * fresnel);
 #else
             c += env * Extra.x * (0.05 + 0.75 * fresnel);
@@ -2695,7 +2706,7 @@ mod kit_tests {
     use super::*;
 
     fn square(mb: &mut MeshBuilder, at: Vec3) {
-        let p = [at, at + Vec3::X, at + Vec3::ONE, at + Vec3::Y];
+        let p = [at, at + Vec3::X, at + Vec3::X + Vec3::Y, at + Vec3::Y];
         mb.quad(p, [Vec2::ZERO; 4], WHITE);
     }
 

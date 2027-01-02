@@ -134,6 +134,11 @@ impl Tour {
             self.measured = true;
         }
         if self.taken == 0 || self.last_shot.elapsed().as_secs_f32() >= s.gap {
+            // SAFETY: a query of the context the game draws with, on its thread.
+            let error = unsafe { miniquad::gl::glGetError() };
+            if error != 0 {
+                eprintln!("error: graphics card says {error:#x} at {}", s.name);
+            }
             let Some(mut image) = picture() else {
                 eprintln!("error: no picture of {}", s.name);
                 return false;

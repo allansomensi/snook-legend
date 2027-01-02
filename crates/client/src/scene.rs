@@ -599,6 +599,7 @@ impl Scene {
             draw_layer(&self.room, gfx::Layer::Solid, &self.materials, self.time);
             self.draw_living(cam, cam.eye, 0.0, |l| l.kind.solid());
             self.materials.set_room(false);
+            self.hand_over();
             self.materials.use_blended(Surface::UNLIT);
             self.materials.draw(&self.floor_shadow.mesh, None);
             self.materials.set_room(true);
@@ -643,6 +644,21 @@ impl Scene {
         }
         gl_use_default_material();
         set_default_camera();
+    }
+
+    /// Sends the card what has been drawn so far, on the finer qualities: a
+    /// slow one gets a heavy frame in pieces (its driver gives up on a single
+    /// piece of work that takes too long, and the screen goes black). Not on
+    /// a phone, whose card draws a frame tile by tile and wants it whole.
+    fn hand_over(&self) {
+        if self.quality >= Quality::High && !cfg!(any(target_os = "android", target_os = "ios")) {
+            // SAFETY: macroquad's batch goes first; a call on the context
+            // the game draws with, on its thread.
+            unsafe {
+                macroquad::window::get_internal_gl().flush();
+                miniquad::gl::glFlush();
+            }
+        }
     }
 
     /// Draws the living parts of the hall that `wanted` picks, seen by

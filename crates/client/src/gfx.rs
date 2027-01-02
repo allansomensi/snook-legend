@@ -470,11 +470,12 @@ void main() {
         float alpha = base.a;
 #ifdef ULTRA
         vec3 lean = vec3(0.0);
-        if (Extra.y < -0.5) {
+        if (Extra.y < -0.5 && Shadows.w <= 0.0) {
             // What is built of stone, brick or planks: its texture read as a
             // height too, so that edges facing the lamps catch their light
             // and joints and far edges fall into shade. (Halls lay their
-            // textures level; the slope is only needed towards the light.)
+            // textures level; the slope is only needed towards the light.
+            // None in a floor's reflection: it is too faint to see there.)
             HP vec3 m = normalize(v_normal);
             bool flat_lying = abs(m.y) > 0.7;
             HP vec3 across = flat_lying ? vec3(1.0, 0.0, 0.0) : normalize(vec3(m.z, 0.0, -m.x));
@@ -545,7 +546,9 @@ void main() {
     HP float eye_far = length(CameraPos - v_world);
     bool cloth = Extra.y > 0.5 && Extra.y < 2.5 && Extra.x <= 0.0;
     float fuzz = 0.0;
-    if (cloth) {
+    if (Shadows.w > 0.0) {
+        // (In a floor's reflection none of this can be told.)
+    } else if (cloth) {
         // Worsted cloth: a nap a few millimetres across brushed along the
         // table, and, from close by, the weave itself.
         HP vec2 p = v_world.xz + vec2(0.0, v_world.y);

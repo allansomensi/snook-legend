@@ -763,6 +763,7 @@ impl Lounge {
             Entry::Back if paid.is_none() => {
                 let t = self.tournaments.get_mut(&id).expect("checked");
                 t.withdrawn.remove(k);
+                t.arena.entry(k.to_string()).or_default();
                 // Back in a running arena: away from their table, the
                 // queue, invitations and the board, as on a first entry.
                 self.queue_leave(k, false);
@@ -1135,18 +1136,27 @@ impl Lounge {
             // Points only for games played, and only for the first games
             // of the same two players: nobody piles up points against a
             // friend who resigns at once.
-            if scores && *met <= ARENA_PAIR_GAMES {
-                let ws = t.arena.entry(w.clone()).or_default();
-                // From the third win in a row a win counts double.
-                ws.points += if ws.streak >= 2 { 4 } else { 2 };
-                ws.streak += 1;
-                ws.games += 1;
-                let ls = t.arena.entry(l.clone()).or_default();
-                ls.streak = 0;
-                ls.games += 1;
+            let counts = scores && *met <= ARENA_PAIR_GAMES;
+            for (k, other, won) in [(w, l, true), (l, w, false)] {
+                // Disqualified while their last shot rolled: out of the
+                // standings, and the end of the game doesn't bring them back.
+                if t.withdrawn.contains(k) && !t.arena.contains_key(k) {
+                    continue;
+                }
+                let s = t.arena.entry(k.clone()).or_default();
+                s.last = Some(other.clone());
+                if !counts {
+                    continue;
+                }
+                s.games += 1;
+                if won {
+                    // From the third win in a row a win counts double.
+                    s.points += if s.streak >= 2 { 4 } else { 2 };
+                    s.streak += 1;
+                } else {
+                    s.streak = 0;
+                }
             }
-            t.arena.entry(w.clone()).or_default().last = Some(l.clone());
-            t.arena.entry(l.clone()).or_default().last = Some(w.clone());
             self.broadcast_tournament(tid);
         } else if let Some(b) = t.bracket.as_mut() {
             let slot = b.rounds[round][index].players.clone();
@@ -1790,12 +1800,10 @@ mod tests {
         assert_eq!(l.tournaments.len(), 1, "next week's opens");
     }
 
-    /// The house's prize goes to a real field's players who won at the
-    /// table: not to four names of whom only two played, nor to a walkover.
-    #[test]
-    fn the_house_prize_is_earned_at_the_table() {
+    /// A knockout of the house's, running, with players p0, p1…
+    fn knockout(n: usize) -> super::Tournament {
         use super::*;
-        let knockout = |n: usize| Tournament {
+        Tournament {
             id: 1,
             name: "Event".into(),
             host: String::new(),
@@ -1827,7 +1835,54 @@ mod tests {
             champion_share: 0,
             item_prize: String::new(),
             event_id: None,
-        };
+        }
+    }
+
+    /// A player disqualified while their last shot rolled stays out of the
+    /// arena's standings when the game ends; one who only withdrew stays in.
+    #[tokio::test]
+    async fn the_disqualified_stay_out_of_the_standings() {
+        use super::*;
+        let store = crate::store::Store::memory();
+        let mut users = Vec::new();
+        for username in ["p0", "p1", "p2"] {
+            let new = crate::store::NewUser {
+                username,
+                password_hash: "x",
+                country: "BR",
+                rating: 1200,
+                role: snook_legend_proto::Role::Player,
+                ip: "127.0.0.1",
+                minor: Some(false),
+            };
+            users.push(store.create_user(&new).await.unwrap().unwrap());
+        }
+        for disqualified in [true, false] {
+            let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();
+            let mut l = Lounge::new(Settings::default(), tx);
+            let mut t = knockout(3);
+            t.format = TournamentFormat::Arena;
+            t.withdrawn.insert("p1".into());
+            for u in &users {
+                t.profiles.insert(u.username.clone(), (u.clone(), false));
+                t.arena.insert(u.username.clone(), ArenaScore::default());
+            }
+            if disqualified {
+                t.arena.remove("p1");
+            }
+            l.tournaments.insert(1, t);
+            l.tournament_game_over(1, ARENA_ROUND, 0, &["p0".into(), "p1".into()], 0, true);
+            let arena = &l.tournaments[&1].arena;
+            assert_eq!(arena.contains_key("p1"), !disqualified);
+            assert_eq!((arena["p0"].points, arena["p0"].games), (2, 1));
+        }
+    }
+
+    /// The house's prize goes to a real field's players who won at the
+    /// table: not to four names of whom only two played, nor to a walkover.
+    #[test]
+    fn the_house_prize_is_earned_at_the_table() {
+        use super::*;
         assert_eq!(knockout(4).house_prizes(), [700, 300]);
         let mut t = knockout(4);
         assert!(!t.earns_house_prize("p0"), "won nothing at the table");

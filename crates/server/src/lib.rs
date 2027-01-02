@@ -1870,7 +1870,7 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
                         // under a name that is free again).
                         server.with(|l| {
                             l.leave(&me.username, conn_id);
-                            l.kick(&me.username, "This account was deleted.");
+                            l.kick(&me.username, "Your account was deleted.");
                         });
                         let _ = server.store.delete_user_sessions(me.id).await;
                     }
@@ -2644,7 +2644,11 @@ async fn update_blocked(server: &Server, user: &User) {
 async fn friend_request(server: &Server, me: &User, name: &str, send: &impl Fn(ServerMsg)) {
     let other = match server.store.user_by_name(name.trim()).await {
         Ok(Some(o)) if o.id != me.id => o,
-        _ => return send(ServerMsg::Error { message: "No such player.".into() }),
+        _ => {
+            send(ServerMsg::Error { message: "No such player.".into() });
+            // (The game already shows the request as sent: its list again.)
+            return refresh_friends(server, me).await;
+        }
     };
     let blocked_by_them =
         server.store.blocked(other.id).await.unwrap_or_default().iter().any(|u| u.id == me.id);
@@ -2654,7 +2658,8 @@ async fn friend_request(server: &Server, me: &User, name: &str, send: &impl Fn(S
     }
     let current = server.store.friends(me.id).await.unwrap_or_default();
     if current.len() >= MAX_FRIENDS as usize {
-        return send(ServerMsg::Error { message: "Your friend list is full.".into() });
+        send(ServerMsg::Error { message: "Your friend list is full.".into() });
+        return refresh_friends(server, me).await;
     }
     match server.store.friend_request(me.id, other.id, now()).await {
         Ok(FriendOutcome::Sent) => {

@@ -246,13 +246,15 @@ pub fn draw_clock(ui: &mut Ui, m: &Match) {
     let color = if run.finished.is_some() { GOLD } else { CREAM };
     ui.text_centered(&text, sw / 2.0, r.y + 7.0, size, color, true);
     let left = m.game.balls_left();
-    let sub = if run.fouls > 0 {
-        tw(
-            "{n} balls left · {f} fouls (+{s} s)",
-            &[("n", &left), ("f", &run.fouls), ("s", &(run.fouls * FOUL_PENALTY_MS / 1000))],
-        )
-    } else {
-        tw("{n} balls left", &[("n", &left)])
+    // (The 8 alone is how every table ends: one ball has words of its own.)
+    let penalty = run.fouls * FOUL_PENALTY_MS / 1000;
+    let sub = match (left, run.fouls) {
+        (1, 0) => t("1 ball left").to_string(),
+        (_, 0) => tw("{n} balls left", &[("n", &left)]),
+        (1, f) => tw("1 ball left · {f} fouls (+{s} s)", &[("f", &f), ("s", &penalty)]),
+        (_, f) => {
+            tw("{n} balls left · {f} fouls (+{s} s)", &[("n", &left), ("f", &f), ("s", &penalty)])
+        }
     };
     ui.text_centered(&sub, sw / 2.0, r.y + r.h + 4.0, 13.0, MUTED, false);
 }
@@ -425,7 +427,10 @@ fn draw_board(ui: &mut Ui, info: Option<&Info>, online: &Online, r: Rect) {
     let w = r.w - 28.0;
     ui.text(t("This week"), x, r.y + 12.0, 16.0, GOLD, true);
     let Some(info) = info else { return };
-    let players = tw("{n} players", &[("n", &info.players)]);
+    let players = match info.players {
+        1 => t("1 player").to_string(),
+        n => tw("{n} players", &[("n", &n)]),
+    };
     let pw = ui.text_size(&players, 12.0, false).x;
     ui.text(&players, x + w - pw, r.y + 15.0, 12.0, MUTED, false);
     let winners_h =

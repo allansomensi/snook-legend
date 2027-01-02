@@ -121,6 +121,7 @@ seen {n} min ago	online {n} min fa
 seen {n} h ago	online {n} h fa
 seen yesterday	online ieri
 seen {n} days ago	online {n} giorni fa
+seen a month ago	online un mese fa
 seen {n} months ago	online {n} mesi fa
 just now	poco fa
 {n} min ago	{n} min fa
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nuovo tavolo tra {h} h {m} min
 Sign in to take part: the server keeps the day's table.	Accedi per partecipare: il server tiene la classifica del giorno.
 Balls on today's table	Palle sul tavolo di oggi
 Attempts left	Tentativi rimasti
+1 ball · #{rank}	1 palla · {rank}°
 {n} balls · #{rank}	{n} palle · {rank}°
+1 ball	1 palla
 {n} balls	{n} palle
 not yet	non ancora
 Your best today	Il tuo record di oggi
@@ -1351,6 +1354,7 @@ Table cleared!	Tavolo ripulito!
 {n} of {total} balls	{n} di {total} palle
 Sending your attempt to the server…	Invio del tentativo al server…
 Counted: {n} balls · +{coins} coins	Conteggiato: {n} palle · +{coins} monete
+Counted: 1 ball	Conteggiato: 1 palla
 Counted: {n} balls	Conteggiato: {n} palle
 See today's table	Vedi la classifica
 Table cleared! +{n} coins	Tavolo ripulito! +{n} monete
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	La tua offerta (almeno {n}):
 Place bid	Conferma offerta
 Thank you to the VIP members who keep the game going, now and before.	Grazie ai membri VIP che tengono vivo il gioco, ora e prima.
 Nobody in the credits yet.	Ancora nessuno nei crediti.
+since {d} · 1 month	dal {d} · 1 mese
 since {d} · {n} months	dal {d} · {n} mesi
 Show my name in the supporters' credits	Mostra il mio nome nei crediti dei sostenitori
 {title}: ends in {t}	{title}: finisce tra {t}
@@ -2508,7 +2513,9 @@ at the table	al tavolo
 next	prossimo
 Foul: +{n} s	Fallo: +{n} s
 Table cleared in {time}!	Tavolo ripulito in {time}!
+1 ball left · {f} fouls (+{s} s)	1 bilia rimasta · {f} falli (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	{n} bilie rimaste · {f} falli (+{s} s)
+1 ball left	1 bilia rimasta
 {n} balls left	{n} bilie rimaste
 {shots} shots · {fouls} fouls	{shots} colpi · {fouls} falli
 Your best on this computer: {time}	Il tuo record su questo computer: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Classifica del doppio
 Each player's doubles rating	Il punteggio di doppio di ogni giocatore
 No rated doubles yet. Be the first pair!	Ancora nessun doppio classificato. Siate la prima coppia!
 Clear the table in the least time	Ripulisci il tavolo nel minor tempo
+Against the clock: 1 ball left	Contro il tempo: 1 bilia rimasta
 Against the clock: {n} balls left	Contro il tempo: {n} bilie rimaste
 That player's game is too old for doubles.	Il gioco di quel giocatore è troppo vecchio per il doppio.
 You can only ask your friends to be your partner.	Puoi invitare come compagno solo i tuoi amici.

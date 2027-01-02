@@ -121,6 +121,7 @@ seen {n} min ago	sågs för {n} min sedan
 seen {n} h ago	sågs för {n} h sedan
 seen yesterday	sågs i går
 seen {n} days ago	sågs för {n} dagar sedan
+seen a month ago	sågs för en månad sedan
 seen {n} months ago	sågs för {n} månader sedan
 just now	nyss
 {n} min ago	för {n} min sedan
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nytt bord om {h} h {m} min
 Sign in to take part: the server keeps the day's table.	Logga in för att delta: servern håller dagens topplista.
 Balls on today's table	Bollar på dagens bord
 Attempts left	Försök kvar
+1 ball · #{rank}	1 boll · #{rank}
 {n} balls · #{rank}	{n} bollar · #{rank}
+1 ball	1 boll
 {n} balls	{n} bollar
 not yet	inte än
 Your best today	Ditt bästa i dag
@@ -1351,6 +1354,7 @@ Table cleared!	Bordet rensat!
 {n} of {total} balls	{n} av {total} bollar
 Sending your attempt to the server…	Skickar ditt försök till servern…
 Counted: {n} balls · +{coins} coins	Räknat: {n} bollar · +{coins} mynt
+Counted: 1 ball	Räknat: 1 boll
 Counted: {n} balls	Räknat: {n} bollar
 See today's table	Visa dagens topplista
 Table cleared! +{n} coins	Bordet rensat! +{n} mynt
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Ditt bud (minst {n}):
 Place bid	Lägg bud
 Thank you to the VIP members who keep the game going, now and before.	Tack till VIP-medlemmarna som håller spelet igång, nu och tidigare.
 Nobody in the credits yet.	Ingen i eftertexterna än.
+since {d} · 1 month	sedan {d} · 1 månad
 since {d} · {n} months	sedan {d} · {n} månader
 Show my name in the supporters' credits	Visa mitt namn i supportrarnas eftertexter
 {title}: ends in {t}	{title}: slutar om {t}
@@ -2508,7 +2513,9 @@ at the table	vid bordet
 next	nästa
 Foul: +{n} s	Foul: +{n} s
 Table cleared in {time}!	Bordet rensat på {time}!
+1 ball left · {f} fouls (+{s} s)	1 boll kvar · {f} fouls (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	{n} bollar kvar · {f} fouls (+{s} s)
+1 ball left	1 boll kvar
 {n} balls left	{n} bollar kvar
 {shots} shots · {fouls} fouls	{shots} stötar · {fouls} fouls
 Your best on this computer: {time}	Ditt bästa på den här datorn: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Dubbelranking
 Each player's doubles rating	Varje spelares dubbelrating
 No rated doubles yet. Be the first pair!	Inga rankade dubblar än. Bli det första paret!
 Clear the table in the least time	Rensa bordet på kortast tid
+Against the clock: 1 ball left	Mot klockan: 1 boll kvar
 Against the clock: {n} balls left	Mot klockan: {n} bollar kvar
 That player's game is too old for doubles.	Den spelarens spel är för gammalt för dubbel.
 You can only ask your friends to be your partner.	Du kan bara be dina vänner att bli din partner.

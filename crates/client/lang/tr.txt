@@ -121,6 +121,7 @@ seen {n} min ago	{n} dk önce görüldü
 seen {n} h ago	{n} sa önce görüldü
 seen yesterday	dün görüldü
 seen {n} days ago	{n} gün önce görüldü
+seen a month ago	bir ay önce görüldü
 seen {n} months ago	{n} ay önce görüldü
 just now	az önce
 {n} min ago	{n} dk önce
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	{h} sa {m} dk sonra yeni masa
 Sign in to take part: the server keeps the day's table.	Katılmak için giriş yap: günün sıralamasını sunucu tutar.
 Balls on today's table	Bugünkü masadaki toplar
 Attempts left	Kalan deneme
+1 ball · #{rank}	1 top · #{rank}
 {n} balls · #{rank}	{n} top · #{rank}
+1 ball	1 top
 {n} balls	{n} top
 not yet	henüz yok
 Your best today	Bugünkü en iyin
@@ -1351,6 +1354,7 @@ Table cleared!	Masa bitti!
 {n} of {total} balls	{n}/{total} top
 Sending your attempt to the server…	Denemen sunucuya gönderiliyor…
 Counted: {n} balls · +{coins} coins	Sayıldı: {n} top · +{coins} jeton
+Counted: 1 ball	Sayıldı: 1 top
 Counted: {n} balls	Sayıldı: {n} top
 See today's table	Sıralamayı gör
 Table cleared! +{n} coins	Masa bitti! +{n} jeton
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Teklifin (en az {n}):
 Place bid	Teklifi gönder
 Thank you to the VIP members who keep the game going, now and before.	Oyunu ayakta tutan VIP üyelerine, şimdi ve önceden, teşekkürler.
 Nobody in the credits yet.	Henüz jenerikte kimse yok.
+since {d} · 1 month	{d} tarihinden beri · 1 ay
 since {d} · {n} months	{d} tarihinden beri · {n} ay
 Show my name in the supporters' credits	Adımı destekçiler jeneriğinde göster
 {title}: ends in {t}	{title}: {t} sonra bitiyor
@@ -2508,7 +2513,9 @@ at the table	masada
 next	sıradaki
 Foul: +{n} s	Faul: +{n} sn
 Table cleared in {time}!	Masa {time} sürede temizlendi!
+1 ball left · {f} fouls (+{s} s)	1 top kaldı · {f} faul (+{s} sn)
 {n} balls left · {f} fouls (+{s} s)	{n} top kaldı · {f} faul (+{s} sn)
+1 ball left	1 top kaldı
 {n} balls left	{n} top kaldı
 {shots} shots · {fouls} fouls	{shots} vuruş · {fouls} faul
 Your best on this computer: {time}	Bu bilgisayardaki en iyi süren: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Çiftler sıralaması
 Each player's doubles rating	Her oyuncunun çiftler puanı
 No rated doubles yet. Be the first pair!	Henüz puanlı çiftler maçı yok. İlk çift siz olun!
 Clear the table in the least time	Masayı en kısa sürede temizle
+Against the clock: 1 ball left	Zamana karşı: 1 top kaldı
 Against the clock: {n} balls left	Zamana karşı: {n} top kaldı
 That player's game is too old for doubles.	O oyuncunun oyunu çiftler için çok eski.
 You can only ask your friends to be your partner.	Yalnızca arkadaşlarını eşin olmaya davet edebilirsin.

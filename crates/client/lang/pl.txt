@@ -121,6 +121,7 @@ seen {n} min ago	online {n} min temu
 seen {n} h ago	online {n} godz. temu
 seen yesterday	online wczoraj
 seen {n} days ago	online {n} dni temu
+seen a month ago	online miesiąc temu
 seen {n} months ago	online {n} mies. temu
 just now	przed chwilą
 {n} min ago	{n} min temu
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nowy stół za {h} godz. {m} min
 Sign in to take part: the server keeps the day's table.	Zaloguj się, aby wziąć udział: serwer prowadzi tabelę dnia.
 Balls on today's table	Bile na dzisiejszym stole
 Attempts left	Pozostałe próby
+1 ball · #{rank}	bile: 1 · #{rank}
 {n} balls · #{rank}	bile: {n} · #{rank}
+1 ball	bile: 1
 {n} balls	bile: {n}
 not yet	jeszcze nie
 Your best today	Twój najlepszy wynik dzisiaj
@@ -1351,6 +1354,7 @@ Table cleared!	Stół wyczyszczony!
 {n} of {total} balls	{n} z {total} bil
 Sending your attempt to the server…	Wysyłanie próby na serwer…
 Counted: {n} balls · +{coins} coins	Zaliczono bile: {n} · monety: +{coins}
+Counted: 1 ball	Zaliczono bile: 1
 Counted: {n} balls	Zaliczono bile: {n}
 See today's table	Zobacz tabelę dnia
 Table cleared! +{n} coins	Stół wyczyszczony! Monety: +{n}
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Twoja oferta (co najmniej {n}):
 Place bid	Złóż ofertę
 Thank you to the VIP members who keep the game going, now and before.	Dziękujemy członkom VIP, którzy utrzymują grę, dziś i dawniej.
 Nobody in the credits yet.	Na razie nikogo w podziękowaniach.
+since {d} · 1 month	od {d} · 1 miesiąc
 since {d} · {n} months	od {d} · {n} mies.
 Show my name in the supporters' credits	Pokaż moje imię w podziękowaniach dla wspierających
 {title}: ends in {t}	{title}: koniec za {t}
@@ -2508,7 +2513,9 @@ at the table	przy stole
 next	następny
 Foul: +{n} s	Faul: +{n} s
 Table cleared in {time}!	Stół wyczyszczony w {time}!
+1 ball left · {f} fouls (+{s} s)	Zostało bil: 1 · faule: {f} (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	Zostało bil: {n} · faule: {f} (+{s} s)
+1 ball left	Zostało bil: 1
 {n} balls left	Zostało bil: {n}
 {shots} shots · {fouls} fouls	Uderzenia: {shots} · faule: {fouls}
 Your best on this computer: {time}	Twój najlepszy czas na tym komputerze: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Ranking debla
 Each player's doubles rating	Ranking deblowy każdego gracza
 No rated doubles yet. Be the first pair!	Jeszcze nie było rankingowego debla. Bądźcie pierwszą parą!
 Clear the table in the least time	Wyczyść stół w najkrótszym czasie
+Against the clock: 1 ball left	Na czas: zostało bil: 1
 Against the clock: {n} balls left	Na czas: zostało bil: {n}
 That player's game is too old for doubles.	Gra tego gracza jest zbyt stara na debla.
 You can only ask your friends to be your partner.	Na partnera możesz zaprosić tylko znajomych.

@@ -121,6 +121,7 @@ seen {n} min ago	{n} मिनट पहले देखा गया
 seen {n} h ago	{n} घंटे पहले देखा गया
 seen yesterday	कल देखा गया
 seen {n} days ago	{n} दिन पहले देखा गया
+seen a month ago	1 महीने पहले देखा गया
 seen {n} months ago	{n} महीने पहले देखा गया
 just now	अभी-अभी
 {n} min ago	{n} मिनट पहले
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	{h} घंटे {m} मिनट में नई 
 Sign in to take part: the server keeps the day's table.	हिस्सा लेने के लिए साइन इन करें: सर्वर दिन का लीडरबोर्ड रखता है।
 Balls on today's table	आज की टेबल पर बॉल
 Attempts left	बाकी कोशिशें
+1 ball · #{rank}	1 बॉल · #{rank}
 {n} balls · #{rank}	{n} बॉल · #{rank}
+1 ball	1 बॉल
 {n} balls	{n} बॉल
 not yet	अभी नहीं
 Your best today	आज का आपका बेस्ट
@@ -1351,6 +1354,7 @@ Table cleared!	टेबल साफ़!
 {n} of {total} balls	{total} में से {n} बॉल
 Sending your attempt to the server…	आपकी कोशिश सर्वर पर भेजी जा रही है…
 Counted: {n} balls · +{coins} coins	गिना गया: {n} बॉल · +{coins} कॉइन
+Counted: 1 ball	गिना गया: 1 बॉल
 Counted: {n} balls	गिना गया: {n} बॉल
 See today's table	आज का लीडरबोर्ड देखें
 Table cleared! +{n} coins	टेबल साफ़! +{n} कॉइन
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	आपकी बोली (कम से कम {n}):
 Place bid	बोली लगाएँ
 Thank you to the VIP members who keep the game going, now and before.	उन VIP सदस्यों का धन्यवाद जो खेल को चलाते हैं, अभी और पहले।
 Nobody in the credits yet.	क्रेडिट में अभी कोई नहीं।
+since {d} · 1 month	{d} से · 1 महीना
 since {d} · {n} months	{d} से · {n} महीने
 Show my name in the supporters' credits	समर्थकों के क्रेडिट में मेरा नाम दिखाएँ
 {title}: ends in {t}	{title}: {t} में खत्म
@@ -2508,7 +2513,9 @@ at the table	टेबल पर
 next	अगला
 Foul: +{n} s	फ़ाउल: +{n} से
 Table cleared in {time}!	टेबल {time} में साफ़!
+1 ball left · {f} fouls (+{s} s)	1 गेंद बाकी · {f} फ़ाउल (+{s} से)
 {n} balls left · {f} fouls (+{s} s)	{n} गेंदें बाकी · {f} फ़ाउल (+{s} से)
+1 ball left	1 गेंद बाकी
 {n} balls left	{n} गेंदें बाकी
 {shots} shots · {fouls} fouls	{shots} शॉट · {fouls} फ़ाउल
 Your best on this computer: {time}	इस कंप्यूटर पर आपका सबसे अच्छा: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	डबल्स रैंकिंग
 Each player's doubles rating	हर खिलाड़ी की डबल्स रेटिंग
 No rated doubles yet. Be the first pair!	अभी तक कोई रेटेड डबल्स नहीं। पहली जोड़ी बनें!
 Clear the table in the least time	सबसे कम समय में टेबल साफ़ करें
+Against the clock: 1 ball left	घड़ी के ख़िलाफ़: 1 गेंद बाकी
 Against the clock: {n} balls left	घड़ी के ख़िलाफ़: {n} गेंदें बाकी
 That player's game is too old for doubles.	उस खिलाड़ी का गेम डबल्स के लिए बहुत पुराना है।
 You can only ask your friends to be your partner.	आप केवल अपने दोस्तों को साथी बनने का न्योता दे सकते हैं।

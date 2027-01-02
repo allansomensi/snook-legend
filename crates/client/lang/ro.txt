@@ -121,6 +121,7 @@ seen {n} min ago	online acum {n} min
 seen {n} h ago	online acum {n} h
 seen yesterday	online ieri
 seen {n} days ago	online acum {n} zile
+seen a month ago	online acum o lună
 seen {n} months ago	online acum {n} luni
 just now	adineauri
 {n} min ago	acum {n} min
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Masă nouă în {h} h {m} min
 Sign in to take part: the server keeps the day's table.	Conectează-te ca să participi: serverul ține clasamentul zilei.
 Balls on today's table	Bile pe masa de azi
 Attempts left	Încercări rămase
+1 ball · #{rank}	o bilă · #{rank}
 {n} balls · #{rank}	bile: {n} · #{rank}
+1 ball	o bilă
 {n} balls	bile: {n}
 not yet	încă nu
 Your best today	Cel mai bun rezultat azi
@@ -1351,6 +1354,7 @@ Table cleared!	Masă curățată!
 {n} of {total} balls	{n} din {total} bile
 Sending your attempt to the server…	Se trimite încercarea la server…
 Counted: {n} balls · +{coins} coins	Înregistrat · bile: {n} · +{coins} de monede
+Counted: 1 ball	Înregistrat · o bilă
 Counted: {n} balls	Înregistrat · bile: {n}
 See today's table	Vezi clasamentul
 Table cleared! +{n} coins	Masă curățată! +{n} de monede
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Oferta ta (cel puțin {n}):
 Place bid	Trimite oferta
 Thank you to the VIP members who keep the game going, now and before.	Mulțumim membrilor VIP care țin jocul în viață, acum și înainte.
 Nobody in the credits yet.	Încă nimeni în credite.
+since {d} · 1 month	din {d} · 1 lună
 since {d} · {n} months	din {d} · {n} luni
 Show my name in the supporters' credits	Arată-mi numele în creditele susținătorilor
 {title}: ends in {t}	{title}: se termină în {t}
@@ -2508,7 +2513,9 @@ at the table	la masă
 next	următorul
 Foul: +{n} s	Fault: +{n} s
 Table cleared in {time}!	Masă curățată în {time}!
+1 ball left · {f} fouls (+{s} s)	1 bilă rămasă · {f} faulturi (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	{n} bile rămase · {f} faulturi (+{s} s)
+1 ball left	1 bilă rămasă
 {n} balls left	{n} bile rămase
 {shots} shots · {fouls} fouls	{shots} lovituri · {fouls} faulturi
 Your best on this computer: {time}	Cel mai bun timp pe acest computer: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Clasament la dublu
 Each player's doubles rating	Ratingul de dublu al fiecărui jucător
 No rated doubles yet. Be the first pair!	Încă niciun dublu cu rating. Fiți prima pereche!
 Clear the table in the least time	Curăță masa în cel mai scurt timp
+Against the clock: 1 ball left	Contra cronometru: 1 bilă rămasă
 Against the clock: {n} balls left	Contra cronometru: {n} bile rămase
 That player's game is too old for doubles.	Jocul acelui jucător este prea vechi pentru dublu.
 You can only ask your friends to be your partner.	Poți invita ca partener doar prieteni.

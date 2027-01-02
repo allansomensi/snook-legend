@@ -121,6 +121,7 @@ seen {n} min ago	visto há {n} min
 seen {n} h ago	visto há {n} h
 seen yesterday	visto ontem
 seen {n} days ago	visto há {n} dias
+seen a month ago	visto há um mês
 seen {n} months ago	visto há {n} meses
 just now	agora mesmo
 {n} min ago	há {n} min
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Nova mesa dentro de {h} h {m} min
 Sign in to take part: the server keeps the day's table.	Inicia sessão para participar: o servidor guarda a classificação do dia.
 Balls on today's table	Bolas na mesa de hoje
 Attempts left	Tentativas restantes
+1 ball · #{rank}	1 bola · {rank}.º
 {n} balls · #{rank}	{n} bolas · {rank}.º
+1 ball	1 bola
 {n} balls	{n} bolas
 not yet	ainda não
 Your best today	O teu melhor hoje
@@ -1351,6 +1354,7 @@ Table cleared!	Mesa limpa!
 {n} of {total} balls	{n} de {total} bolas
 Sending your attempt to the server…	A enviar a tua tentativa para o servidor…
 Counted: {n} balls · +{coins} coins	Contabilizado: {n} bolas · +{coins} moedas
+Counted: 1 ball	Contabilizado: 1 bola
 Counted: {n} balls	Contabilizado: {n} bolas
 See today's table	Ver a classificação de hoje
 Table cleared! +{n} coins	Mesa limpa! +{n} moedas
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	A tua licitação (pelo menos {n}):
 Place bid	Confirmar licitação
 Thank you to the VIP members who keep the game going, now and before.	Obrigado aos membros VIP que mantêm o jogo vivo, agora e antes.
 Nobody in the credits yet.	Ainda ninguém nos créditos.
+since {d} · 1 month	desde {d} · 1 mês
 since {d} · {n} months	desde {d} · {n} meses
 Show my name in the supporters' credits	Mostrar o meu nome nos créditos dos apoiantes
 {title}: ends in {t}	{title}: termina dentro de {t}
@@ -2508,7 +2513,9 @@ at the table	na mesa
 next	a seguir
 Foul: +{n} s	Falta: +{n} s
 Table cleared in {time}!	Mesa limpa em {time}!
+1 ball left · {f} fouls (+{s} s)	1 bola restante · {f} faltas (+{s} s)
 {n} balls left · {f} fouls (+{s} s)	{n} bolas restantes · {f} faltas (+{s} s)
+1 ball left	1 bola restante
 {n} balls left	{n} bolas restantes
 {shots} shots · {fouls} fouls	{shots} tacadas · {fouls} faltas
 Your best on this computer: {time}	O teu melhor neste computador: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Classificação de duplas
 Each player's doubles rating	A classificação de duplas de cada jogador
 No rated doubles yet. Be the first pair!	Ainda não há duplas a contar. Sê o primeiro par!
 Clear the table in the least time	Limpa a mesa no menor tempo
+Against the clock: 1 ball left	Contra o relógio: 1 bola restante
 Against the clock: {n} balls left	Contra o relógio: {n} bolas restantes
 That player's game is too old for doubles.	O jogo desse jogador é demasiado antigo para duplas.
 You can only ask your friends to be your partner.	Só podes convidar amigos para serem o teu par.

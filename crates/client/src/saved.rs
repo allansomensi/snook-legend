@@ -79,13 +79,18 @@ impl SavedGame {
         if m.controllers[0] != Controller::Human || m.practice || m.is_online() || m.is_replay() {
             return Kept::Not;
         }
+        let (mut stats, mut timeline) = (m.stats, m.timeline.clone());
         let game = match &m.phase {
             crate::game::Phase::Turn { .. } | crate::game::Phase::Pause(_) => m.game.clone(),
             crate::game::Phase::Simulating(p) => {
                 let mut game = m.game.clone();
                 let mut pending = (**p).clone();
                 pending.simulation.run_to_rest();
-                game.finish_shot(pending);
+                let report = game.finish_shot(pending);
+                // Its numbers count too.
+                let (counted, mark) = m.numbers_after(&report);
+                stats = counted;
+                timeline.extend(mark);
                 game
             }
             _ => return Kept::Not,
@@ -103,8 +108,8 @@ impl SavedGame {
             short: m.short,
             seed: m.seed(),
             game,
-            stats: m.stats,
-            timeline: m.timeline.clone(),
+            stats,
+            timeline,
             wins: m.wins,
             games_played: m.games_played,
             breaker: Some(m.breaker),
@@ -200,7 +205,10 @@ mod tests {
         assert!(m.shoot(), "a stroke is played");
         assert!(matches!(m.phase, crate::game::Phase::Simulating(_)));
         match SavedGame::kept(&m) {
-            Kept::Game(s) => assert_eq!(s.game.shots_taken(), before + 1),
+            Kept::Game(s) => {
+                assert_eq!(s.game.shots_taken(), before + 1);
+                assert_eq!((s.stats[0].shots + s.stats[1].shots, s.timeline.len()), (1, 1));
+            }
             Kept::Over => {}
             Kept::Not => panic!("a shot being played is kept"),
         }

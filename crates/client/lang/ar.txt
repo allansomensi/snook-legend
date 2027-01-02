@@ -121,6 +121,7 @@ seen {n} min ago	شوهد منذ {n} د
 seen {n} h ago	شوهد منذ {n} س
 seen yesterday	شوهد أمس
 seen {n} days ago	شوهد منذ {n} يوم
+seen a month ago	شوهد منذ شهر
 seen {n} months ago	شوهد منذ {n} شهر
 just now	للتو
 {n} min ago	منذ {n} د
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	طاولة جديدة بعد {h} س {m} د
 Sign in to take part: the server keeps the day's table.	سجل الدخول للمشاركة: يحفظ الخادم ترتيب اليوم.
 Balls on today's table	الكرات على طاولة اليوم
 Attempts left	المحاولات المتبقية
+1 ball · #{rank}	كرة واحدة · المركز {rank}
 {n} balls · #{rank}	{n} كرة · المركز {rank}
+1 ball	كرة واحدة
 {n} balls	{n} كرة
 not yet	ليس بعد
 Your best today	أفضل نتيجة لك اليوم
@@ -1351,6 +1354,7 @@ Table cleared!	تم تنظيف الطاولة!
 {n} of {total} balls	{n} من {total} كرة
 Sending your attempt to the server…	يجري إرسال محاولتك إلى الخادم…
 Counted: {n} balls · +{coins} coins	تم الاحتساب: {n} كرة · +{coins} عملة
+Counted: 1 ball	تم الاحتساب: كرة واحدة
 Counted: {n} balls	تم الاحتساب: {n} كرة
 See today's table	عرض ترتيب اليوم
 Table cleared! +{n} coins	تم تنظيف الطاولة! +{n} عملة
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	مزايدتك (على الأقل {n}):
 Place bid	قدّم المزايدة
 Thank you to the VIP members who keep the game going, now and before.	شكرًا لأعضاء VIP الذين يبقون اللعبة حية، الآن ومن قبل.
 Nobody in the credits yet.	لا أحد في قائمة الشكر بعد.
+since {d} · 1 month	منذ {d} · شهر واحد
 since {d} · {n} months	منذ {d} · {n} أشهر
 Show my name in the supporters' credits	أظهر اسمي في قائمة شكر الداعمين
 {title}: ends in {t}	{title}: ينتهي بعد {t}
@@ -2508,7 +2513,9 @@ at the table	على الطاولة
 next	التالي
 Foul: +{n} s	خطأ: +{n} ث
 Table cleared in {time}!	نُظِّفت الطاولة في {time}!
+1 ball left · {f} fouls (+{s} s)	بقيت كرة واحدة · {f} أخطاء (+{s} ث)
 {n} balls left · {f} fouls (+{s} s)	بقي {n} كرات · {f} أخطاء (+{s} ث)
+1 ball left	بقيت كرة واحدة
 {n} balls left	بقي {n} كرات
 {shots} shots · {fouls} fouls	{shots} ضربات · {fouls} أخطاء
 Your best on this computer: {time}	أفضل وقت لك على هذا الكمبيوتر: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	تصنيف الزوجي
 Each player's doubles rating	تصنيف الزوجي لكل لاعب
 No rated doubles yet. Be the first pair!	لا توجد مباريات زوجي مصنّفة بعد. كونوا أول ثنائي!
 Clear the table in the least time	نظّف الطاولة في أقل وقت
+Against the clock: 1 ball left	ضد الساعة: بقيت كرة واحدة
 Against the clock: {n} balls left	ضد الساعة: بقي {n} كرات
 That player's game is too old for doubles.	لعبة هذا اللاعب قديمة جدًا على الزوجي.
 You can only ask your friends to be your partner.	يمكنك دعوة أصدقائك فقط ليكونوا شركاءك.

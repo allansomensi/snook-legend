@@ -1273,7 +1273,23 @@ impl Match {
     /// Starts the next online game with the same opponent (a rematch, or the
     /// same game after reconnecting), keeping the score and the chat.
     pub fn continue_online(&mut self, next: Match, same_game: bool) {
+        if same_game {
+            self.settle_online(&next.game);
+        }
         let wins = self.wins;
+        // The game's numbers go on from where they were (the end panel tells
+        // the whole game, not what came after a lost connection).
+        let numbers = same_game.then(|| {
+            (self.stats, std::mem::take(&mut self.timeline), self.visit_run, self.last_shot.take())
+        });
+        // The lines not confirmed yet, those not looked at, and what the
+        // spectators said and cheer for.
+        let (echoes, unread, preview) = self
+            .online
+            .as_mut()
+            .map(|o| (std::mem::take(&mut o.echoes), o.unread, o.preview.take()))
+            .unwrap_or_default();
+        let cheering = self.online.as_ref().and_then(|o| o.cheering).filter(|_| same_game);
         let games = self.games_played;
         let feed = self.online.as_ref().map(|o| o.feed.clone()).unwrap_or_default();
         let heard = self.online.as_ref().map(|o| o.heard.clone()).unwrap_or_default();
@@ -1312,14 +1328,51 @@ impl Match {
         if same_game {
             self.log = log;
         }
+        if let Some((stats, timeline, visit_run, last_shot)) = numbers {
+            self.stats = stats;
+            self.timeline = timeline;
+            if !moved {
+                self.visit_run = visit_run;
+                self.last_shot = last_shot;
+            }
+        }
         self.guide = guide;
         if let Some(o) = self.online.as_mut() {
             o.feed = feed;
             o.heard = heard;
+            o.echoes = echoes;
+            o.unread = unread;
+            o.preview = preview;
             if same_game {
                 o.outbox.splice(0..0, outbox);
             }
         }
+        // (The server forgot it with the old session: said again.)
+        if let Some(seat) = cheering {
+            self.cheer(seat);
+        }
+    }
+
+    /// The connection came back with the table as `now`: the shot on screen
+    /// (if that table is the one it led to) is played to its end, so that it
+    /// counts in the game's numbers and is told like any other.
+    fn settle_online(&mut self, now: &EightBallGame) {
+        let (Phase::Simulating(pending) | Phase::Settling(pending)) = &self.phase else { return };
+        let Some(o) = self.online.as_mut() else { return };
+        if o.pending_end.is_none() {
+            if now.shots_taken() != self.game.shots_taken() + 1 {
+                return;
+            }
+            let mut pending = (**pending).clone();
+            pending.simulation.run_to_rest();
+            let mut end = self.game.clone();
+            let report = end.finish_shot(pending);
+            if !same_table(&end, now) {
+                return;
+            }
+            o.pending_end = Some((end, report));
+        }
+        self.end_animation();
     }
 
     /// The aiming guide drawn: never the full guide in a game against a
@@ -1830,22 +1883,28 @@ impl Match {
         }
     }
 
-    fn report_shot(&mut self, report: &ShotReport) {
-        self.count_visit(report);
-        self.stats[report.shooter % 2].add(report, self.shot_in_hand);
-        if let Some(last) = &self.last_shot {
-            self.stats[report.shooter % 2].add_spin(&last.shot, report);
+    /// The game's numbers with the shot being played (as `report` says it
+    /// ended), and its mark on the timeline.
+    pub fn numbers_after(&self, report: &ShotReport) -> ([ShotStats; 2], Option<ShotMark>) {
+        let shooter = report.shooter % 2;
+        let mut stats = self.stats;
+        stats[shooter].add(report, self.shot_in_hand);
+        let mark = self.last_shot.as_ref().map(|last| {
+            stats[shooter].add_spin(&last.shot, report);
             let cue = last.start.ball(BallId::CUE).position;
             // The balls made for the player (not the opponent's, nor an 8 that
             // loses), as the numbers count them.
             let made = report.balls_made().len() as u32;
-            self.timeline.push(ShotMark {
-                shooter: report.shooter % 2,
-                cue: (cue.x, cue.y),
-                made,
-                foul: report.is_foul(),
-            });
-        }
+            ShotMark { shooter, cue: (cue.x, cue.y), made, foul: report.is_foul() }
+        });
+        (stats, mark)
+    }
+
+    fn report_shot(&mut self, report: &ShotReport) {
+        self.count_visit(report);
+        let (stats, mark) = self.numbers_after(report);
+        self.stats = stats;
+        self.timeline.extend(mark);
         self.shot_in_hand = false;
         let shooter = self.names[report.shooter % 2].clone();
         let next = self.names[self.game.current_player()].clone();
@@ -2825,14 +2884,12 @@ impl OnlineMatch {
     fn confirm_echo(&mut self, line: &ChatLine) -> bool {
         let Some(i) = self.echoes.iter().position(|e| *e == line.text) else { return false };
         self.echoes.remove(i);
-        // (A quick phrase shows in this player's language: then the oldest
-        // pending line is the one.)
-        let at = self
-            .feed
-            .iter()
-            .position(|l| l.pending && l.text == line.text)
-            .or_else(|| self.feed.iter().position(|l| l.pending));
-        if let Some(at) = at {
+        // (A quick phrase shows in this player's language, so it isn't
+        // found by its text. The pending lines stand in the order of
+        // `echoes`, from the newest back: the oldest may have scrolled off.)
+        let back = self.echoes.len() - i;
+        let at = self.feed.iter().enumerate().rev().filter(|(_, l)| l.pending).nth(back);
+        if let Some(at) = at.map(|(at, _)| at) {
             self.feed[at] = FeedLine::chat(line);
         }
         true
@@ -3319,6 +3376,29 @@ impl Match {
         self.online.as_ref().is_some_and(|o| o.spectator)
     }
 
+    /// Who this player is up against in their own online game: the
+    /// opponent's username, or the two of the other team in doubles (their
+    /// seat's name is the team's, which is nobody's). Empty when watching,
+    /// and offline.
+    pub fn rivals(&self) -> Vec<String> {
+        let Some(o) = self.online.as_ref().filter(|o| !o.spectator) else {
+            return Vec::new();
+        };
+        let seat = 1 - o.seat.min(1);
+        match &o.doubles {
+            Some(l) => l.teams[seat].iter().map(|p| p.username.clone()).collect(),
+            None => vec![self.names[seat].clone()],
+        }
+    }
+
+    /// Doubles: this player's partner.
+    pub fn partner(&self) -> Option<String> {
+        let o = self.online.as_ref().filter(|o| !o.spectator)?;
+        let team = &o.doubles.as_ref()?.teams[o.seat.min(1)];
+        let me = o.me.as_deref()?;
+        team.iter().find(|p| !p.username.eq_ignore_ascii_case(me)).map(|p| p.username.clone())
+    }
+
     /// Watching: a line in the spectators' chat (the server sends it back
     /// with the others' lines).
     pub fn send_spectator_chat(&mut self, text: &str) {
@@ -3644,6 +3724,52 @@ mod tests {
         });
         assert!(matches!(m.phase, Phase::Turn { .. }));
         assert_eq!(m.game, before);
+    }
+
+    /// The connection came back to the same game: its numbers go on, the
+    /// shot that was on screen among them, and a line still on its way is
+    /// confirmed in its place.
+    #[test]
+    fn a_game_reconnected_keeps_its_numbers_and_its_chat() {
+        let mut m = online_match(0);
+        m.aim.power = 0.8;
+        assert!(m.shoot());
+        let Some(ClientMsg::Shoot { shot, .. }) = m.online.as_ref().unwrap().outbox.last().cloned()
+        else {
+            panic!("shot not sent")
+        };
+        let mut server = EightBallGame::new(4, 0, snook_legend_core::Rules::Brazilian);
+        server.play_shot(&shot, None).unwrap();
+        let o = m.online.as_mut().unwrap();
+        for text in ["one", "two"] {
+            o.echo_chat("Ana", false, Default::default(), text);
+        }
+        // The same game, as the server has it: that shot made.
+        let back = |game: &EightBallGame| {
+            let (game, guide) = (game.clone(), AimGuide::Full);
+            Match::online(1, 0, &players(), false, game, 30, 30.0, None, guide, false)
+        };
+        m.continue_online(back(&server), true);
+        assert_eq!(m.game, server);
+        assert!(matches!(m.phase, Phase::Turn { .. }), "the new table, at rest");
+        assert_eq!((m.stats[0].shots, m.timeline.len()), (1, 1));
+        // Again, with nothing on screen: nothing counts twice.
+        m.continue_online(back(&server), true);
+        assert_eq!((m.stats[0].shots, m.timeline.len()), (1, 1));
+        // "one" was lost with the old connection; "two" comes again.
+        let from = m.names[0].clone();
+        let line = ChatLine { from, text: "two".into(), at: 5, ..Default::default() };
+        m.handle_server(ServerMsg::MatchChat { line });
+        let feed = &m.online.as_ref().unwrap().feed;
+        let pending: Vec<_> = feed
+            .iter()
+            .filter(|l| ["one", "two"].contains(&l.text.as_str()))
+            .map(|l| (l.text.as_str(), l.pending))
+            .collect();
+        assert_eq!(pending, [("one", true), ("two", false)]);
+        // A rematch starts its numbers afresh.
+        m.continue_online(back(&server), false);
+        assert_eq!((m.stats[0].shots, m.timeline.len()), (0, 0));
     }
 
     /// The server could not play the opponent's shot: the animation stops

@@ -124,18 +124,23 @@ pub fn wording(n: &Notification) -> (String, String) {
             t("A tournament is about to start").to_string(),
             if *starts_at > now {
                 format!(
-                    "{name} · {}",
+                    "{} · {}",
+                    crate::i18n::tournament_name(name),
                     tw("starts in {t}", &[("t", &super::time_left(starts_at - now))])
                 )
             } else {
-                name.clone()
+                crate::i18n::tournament_name(name)
             },
         ),
         Kind::TournamentResult { name, place, prize, .. } => (
             t("Tournament result").to_string(),
             tw(
                 "{name}: place {place}, {prize} coins.",
-                &[("name", name), ("place", place), ("prize", prize)],
+                &[
+                    ("name", &crate::i18n::tournament_name(name)),
+                    ("place", place),
+                    ("prize", prize),
+                ],
             ),
         ),
         Kind::AuctionOutbid { code, bid, .. } => (

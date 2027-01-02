@@ -1644,6 +1644,12 @@ impl Online {
                     let username = m.names[o.seat % 2].clone();
                     self.send(ClientMsg::Spectate { username });
                 }
+                // The conversation being read: what was written in it while
+                // the connection was away (and it is read, as it is open).
+                if let Some(with) = self.dms.open.clone().filter(|_| !self.lan && !guest) {
+                    self.send(ClientMsg::DmHistory { with: with.clone(), before: None });
+                    self.send(ClientMsg::DmRead { with });
+                }
                 // What was sent while reconnecting goes now, in order.
                 let held = std::mem::take(&mut *self.held.borrow_mut());
                 for msg in held {
@@ -2151,6 +2157,7 @@ impl Online {
                     "prize" => t("tournament prize"),
                     "refund" => t("entry fee back"),
                     "level" => t("new level"),
+                    "time_attack" => t("Against the clock"),
                     "league" => t("new league"),
                     "missions" => t("all of today's missions"),
                     "mission" => {
@@ -6527,6 +6534,7 @@ pub fn last_seen(at: i64) -> String {
         3600..86_400 => tw("seen {n} h ago", &[("n", &n(s / 3600))]),
         86_400..172_800 => t("seen yesterday").to_string(),
         172_800..2_592_000 => tw("seen {n} days ago", &[("n", &n(s / 86_400))]),
+        2_592_000..5_184_000 => t("seen a month ago").to_string(),
         _ => tw("seen {n} months ago", &[("n", &n(s / 2_592_000))]),
     }
 }

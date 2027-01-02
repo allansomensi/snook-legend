@@ -1,5 +1,40 @@
 # Changelog
 
+## Not released yet (protocol 27)
+
+### Fixed
+- **Doubles**: muting, hiding the reactions of, reporting and befriending the
+  other side went by the team's name ("Ana & Bruno"), which is nobody's: they
+  did nothing. Muting now covers both players of the other team, and a
+  report asks which of the players at the table it is about.
+- **A game reconnected** keeps its numbers (shots, balls, fouls) and its
+  chat, this player's own lines included; the inbox catches up with what
+  came while the connection was away, and a message that had arrived is no
+  longer shown as not sent.
+- **Games against the computer left with the last shot rolling** count: on
+  the tour, in the experience and coins, and in the saved game. A table
+  cleared against the clock with the connection away is sent when it comes
+  back, also if the player left it.
+- **Signed out for no reason**: a session is renewed once a day, and a
+  connection lost in that moment left the game with the old one, no longer
+  good. The old one now works for ten minutes more.
+- **Arenas**: a player disqualified while their last shot rolled came back
+  into the standings; one who comes back to a running arena no longer stays
+  in the doubles queue.
+- A friend request refused (no such player, a full list) no longer shows as
+  sent.
+- The pause menu no longer warns that leaving counts as a loss once the game
+  is over.
+- One ball left, one month or one player reads as one in every language
+  ("1 ball left"), and prices in the auctions no longer use the comma of
+  English, a decimal mark in half of the languages.
+
+### For developers
+- `crates/server/src/lounge/fuzz.rs` plays the lounge at random (connections
+  lost, queues, tables, tournaments with a fee, doubles, restarts) and checks
+  after every step that it still holds together. `FUZZ_FIRST`, `FUZZ_SEEDS`
+  and `FUZZ_STEPS` make it longer.
+
 ## 0.15.0 (protocol 27)
 
 A game that doesn't need somebody online: a first game the moment it is

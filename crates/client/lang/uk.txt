@@ -121,6 +121,7 @@ seen {n} min ago	в мережі {n} хв тому
 seen {n} h ago	в мережі {n} год тому
 seen yesterday	в мережі вчора
 seen {n} days ago	в мережі {n} дн. тому
+seen a month ago	в мережі місяць тому
 seen {n} months ago	в мережі {n} міс. тому
 just now	щойно
 {n} min ago	{n} хв тому
@@ -1333,7 +1334,9 @@ A new table in {h} h {m} min	Новий стіл через {h} год {m} хв
 Sign in to take part: the server keeps the day's table.	Увійдіть, щоб узяти участь: сервер веде таблицю дня.
 Balls on today's table	Кулі на сьогоднішньому столі
 Attempts left	Залишилося спроб
+1 ball · #{rank}	куль: 1 · #{rank}
 {n} balls · #{rank}	куль: {n} · #{rank}
+1 ball	куль: 1
 {n} balls	куль: {n}
 not yet	ще ні
 Your best today	Ваш найкращий результат сьогодні
@@ -1351,6 +1354,7 @@ Table cleared!	Стіл очищено!
 {n} of {total} balls	{n} з {total} куль
 Sending your attempt to the server…	Надсилання спроби на сервер…
 Counted: {n} balls · +{coins} coins	Зараховано: куль {n} · монети +{coins}
+Counted: 1 ball	Зараховано: куль 1
 Counted: {n} balls	Зараховано: куль {n}
 See today's table	Переглянути таблицю дня
 Table cleared! +{n} coins	Стіл очищено! Монети +{n}
@@ -2380,6 +2384,7 @@ Your bid (at least {n}):	Ваша ставка (щонайменше {n}):
 Place bid	Зробити ставку
 Thank you to the VIP members who keep the game going, now and before.	Дякуємо VIP-учасникам, які підтримують гру, зараз і раніше.
 Nobody in the credits yet.	У титрах поки нікого.
+since {d} · 1 month	з {d} · 1 міс.
 since {d} · {n} months	з {d} · {n} міс.
 Show my name in the supporters' credits	Показувати моє ім'я в титрах прихильників
 {title}: ends in {t}	{title}: кінець через {t}
@@ -2508,7 +2513,9 @@ at the table	біля столу
 next	наступний
 Foul: +{n} s	Фол: +{n} с
 Table cleared in {time}!	Стіл очищено за {time}!
+1 ball left · {f} fouls (+{s} s)	Залишилося куль: 1 · фолів: {f} (+{s} с)
 {n} balls left · {f} fouls (+{s} s)	Залишилося куль: {n} · фолів: {f} (+{s} с)
+1 ball left	Залишилося куль: 1
 {n} balls left	Залишилося куль: {n}
 {shots} shots · {fouls} fouls	Ударів: {shots} · фолів: {fouls}
 Your best on this computer: {time}	Ваш рекорд на цьому комп'ютері: {time}
@@ -2534,6 +2541,7 @@ Doubles ranking	Рейтинг пар
 Each player's doubles rating	Парний рейтинг кожного гравця
 No rated doubles yet. Be the first pair!	Рейтингових парних ігор ще немає. Станьте першою парою!
 Clear the table in the least time	Очистьте стіл за найкоротший час
+Against the clock: 1 ball left	На час: залишилося куль: 1
 Against the clock: {n} balls left	На час: залишилося куль: {n}
 That player's game is too old for doubles.	Гра цього гравця застара для парної гри.
 You can only ask your friends to be your partner.	Напарником можна запросити лише друга.

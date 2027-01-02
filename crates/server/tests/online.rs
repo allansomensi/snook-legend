@@ -3280,6 +3280,14 @@ async fn signing_in_again_brings_back_what_the_old_connection_missed() {
     alice.send(ClientMsg::MatchChat { text: "good luck".into() }).await;
     alice.expect("said", |m| matches!(m, ServerMsg::MatchChat { .. })).await;
     // (Bob's old connection got it; his game didn't.)
+    // (Nor did it hear that his own line got there.)
+    bob.send(ClientMsg::MatchChat { text: "you too".into() }).await;
+    alice
+        .expect(
+            "his line",
+            |m| matches!(m, ServerMsg::MatchChat { line } if line.text == "you too"),
+        )
+        .await;
     let mut bob2 = Client::connect(&url).await;
     bob2.send(ClientMsg::Resume { token: bob_token.clone() }).await;
     bob2.expect("back", |m| matches!(m, ServerMsg::MatchStarted { .. })).await;
@@ -3289,6 +3297,11 @@ async fn signing_in_again_brings_back_what_the_old_connection_missed() {
         unreachable!()
     };
     assert_eq!(line.text, "good luck");
+    bob2.expect(
+        "his own",
+        |m| matches!(m, ServerMsg::MatchChat { line } if line.text == "you too"),
+    )
+    .await;
     // The game ends; a rematch asked for meanwhile reaches the next one.
     drop(bob);
     alice.send(ClientMsg::Resign).await;

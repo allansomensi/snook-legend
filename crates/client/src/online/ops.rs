@@ -67,17 +67,10 @@ impl OpsView {
     }
 }
 
-/// A number with its thousands apart ("3,400").
+/// A number with its thousands apart ("3 400": the same in every language,
+/// where a comma is a decimal mark in half of them).
 pub fn thousands(n: i64) -> String {
-    let digits = n.unsigned_abs().to_string();
-    let mut out = String::new();
-    for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push(',');
-        }
-        out.push(c);
-    }
-    if n < 0 { format!("-{out}") } else { out }
+    crate::collection::coins_text(n)
 }
 
 /// How long until something, in the largest units that say it ("1 d 4 h",
@@ -367,10 +360,12 @@ impl Online {
                         nx += crate::flags::width(13.0) + 8.0;
                     }
                     ui.text(&s.username, nx, text_y(mid, 15.0), 15.0, CREAM, true);
-                    let since = tw(
-                        "since {d} · {n} months",
-                        &[("d", &crate::profile::date(s.since)), ("n", &s.months)],
-                    );
+                    let d = crate::profile::date(s.since);
+                    let since = if s.months == 1 {
+                        tw("since {d} · 1 month", &[("d", &d)])
+                    } else {
+                        tw("since {d} · {n} months", &[("d", &d), ("n", &s.months)])
+                    };
                     let w_ = ui.text_size(&since, 12.0, false).x;
                     ui.text(&since, x + inner - 12.0 - w_, text_y(mid, 12.0), 12.0, MUTED, false);
                 }
@@ -421,9 +416,9 @@ mod tests {
 
     #[test]
     fn numbers_and_times_read_well() {
-        assert_eq!(thousands(3400), "3,400");
+        assert_eq!(thousands(3400), "3\u{2009}400");
         assert_eq!(thousands(999), "999");
-        assert_eq!(thousands(1_234_567), "1,234,567");
-        assert_eq!(thousands(-1200), "-1,200");
+        assert_eq!(thousands(1_234_567), "1\u{2009}234\u{2009}567");
+        assert_eq!(thousands(-1200), "-1\u{2009}200");
     }
 }

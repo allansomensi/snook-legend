@@ -449,6 +449,12 @@ impl Lounge {
         self.leave_pair(k, false);
     }
 
+    /// Who asked `k` to be partners, if anyone did (see `fuzz.rs`).
+    #[cfg(test)]
+    pub(super) fn partner_asking(&self, k: &str) -> Option<String> {
+        self.doubles.invites.iter().filter(|(_, to)| to == k).map(|(from, _)| from.clone()).min()
+    }
+
     /// Whether `k`'s pair looks for a doubles game or waits at a table (a
     /// game may start any moment, under their name).
     pub(super) fn doubles_waiting(&self, k: &str) -> bool {
@@ -866,7 +872,8 @@ impl Lounge {
         let blocked = self.sessions.get(k).map(|s| s.blocked.clone()).unwrap_or_default();
         for line in lines {
             let from = key(&line.from);
-            if from != k && !ids.get(&from).is_some_and(|i| blocked.contains(i)) {
+            // (Their own too, as in singles.)
+            if from == k || !ids.get(&from).is_some_and(|i| blocked.contains(i)) {
                 self.send(k, ServerMsg::MatchChat { line });
             }
         }

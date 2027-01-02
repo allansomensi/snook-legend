@@ -355,6 +355,9 @@ const SEND_TIMEOUT: Duration = Duration::from_secs(15);
 /// Game sessions last this long; they are renewed when used after a day.
 pub(crate) const SESSION_LIFETIME: i64 = 60 * 60 * 24 * 30;
 const SESSION_RENEW_AFTER: i64 = 60 * 60 * 24;
+/// How long a renewed session's old token still works (the new one may
+/// never have reached the game).
+const OLD_SESSION_KEPT: Duration = Duration::from_secs(600);
 /// Names nobody may take, in the game's three languages; also with digits
 /// or underscores around them ("Admin_1", "_mod").
 const RESERVED_NAMES: &[&str] = &[
@@ -1468,7 +1471,14 @@ async fn authenticate(server: &Arc<Server>, msg: ClientMsg, ip: &str) -> Auth {
                     if now() - created > SESSION_RENEW_AFTER
                         && let Some(fresh) = new_session(server, &user).await
                     {
-                        let _ = server.store.delete_session(&hash).await;
+                        // The old one goes in a while, not now: a connection
+                        // lost before the new one reached the game left it
+                        // with a session that no longer was, signed out.
+                        let server = server.clone();
+                        tokio::spawn(async move {
+                            tokio::time::sleep(OLD_SESSION_KEPT).await;
+                            let _ = server.store.delete_session(&hash).await;
+                        });
                         return Auth::Ok { user: Box::new(user), token: fresh, guest: false };
                     }
                     Auth::Ok { user: Box::new(user), token, guest: false }
@@ -1870,7 +1880,7 @@ async fn handle_socket(server: Arc<Server>, socket: WebSocket, ip: IpAddr) {
                         // under a name that is free again).
                         server.with(|l| {
                             l.leave(&me.username, conn_id);
-                            l.kick(&me.username, "This account was deleted.");
+                            l.kick(&me.username, "Your account was deleted.");
                         });
                         let _ = server.store.delete_user_sessions(me.id).await;
                     }
@@ -2644,7 +2654,11 @@ async fn update_blocked(server: &Server, user: &User) {
 async fn friend_request(server: &Server, me: &User, name: &str, send: &impl Fn(ServerMsg)) {
     let other = match server.store.user_by_name(name.trim()).await {
         Ok(Some(o)) if o.id != me.id => o,
-        _ => return send(ServerMsg::Error { message: "No such player.".into() }),
+        _ => {
+            send(ServerMsg::Error { message: "No such player.".into() });
+            // (The game already shows the request as sent: its list again.)
+            return refresh_friends(server, me).await;
+        }
     };
     let blocked_by_them =
         server.store.blocked(other.id).await.unwrap_or_default().iter().any(|u| u.id == me.id);
@@ -2654,7 +2668,8 @@ async fn friend_request(server: &Server, me: &User, name: &str, send: &impl Fn(S
     }
     let current = server.store.friends(me.id).await.unwrap_or_default();
     if current.len() >= MAX_FRIENDS as usize {
-        return send(ServerMsg::Error { message: "Your friend list is full.".into() });
+        send(ServerMsg::Error { message: "Your friend list is full.".into() });
+        return refresh_friends(server, me).await;
     }
     match server.store.friend_request(me.id, other.id, now()).await {
         Ok(FriendOutcome::Sent) => {

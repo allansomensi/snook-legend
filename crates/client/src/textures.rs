@@ -80,6 +80,19 @@ fn light(c: [u8; 3]) -> bool {
     0.3 * c[0] as f32 + 0.59 * c[1] as f32 + 0.11 * c[2] as f32 > 128.0
 }
 
+/// The bold font the textures are lettered in, read once (that takes longer
+/// than drawing a ball).
+fn bold_font() -> &'static fontdue::Font {
+    static FONT: std::sync::OnceLock<fontdue::Font> = std::sync::OnceLock::new();
+    FONT.get_or_init(|| {
+        fontdue::Font::from_bytes(
+            &include_bytes!("../assets/DejaVuSans-Bold.ttf")[..],
+            fontdue::FontSettings::default(),
+        )
+        .expect("bundled font")
+    })
+}
+
 /// A ball's number, rasterised from the game's bold font with real
 /// anti-aliasing (a 5x7 bitmap font looked blocky up close): coverage 0..1
 /// on a canvas centred on the number circle.
@@ -94,11 +107,7 @@ struct Label {
 impl Label {
     fn new(number: u8) -> Label {
         const PX: f32 = 192.0;
-        let font = fontdue::Font::from_bytes(
-            &include_bytes!("../assets/DejaVuSans-Bold.ttf")[..],
-            fontdue::FontSettings::default(),
-        )
-        .expect("bundled font");
+        let font = bold_font();
         let text = number.to_string();
         // Lay the digits out on a baseline, a little tighter than the font.
         let mut glyphs = Vec::new();
@@ -186,7 +195,7 @@ fn ball_surface_f(id: BallId, p: Vec3, pal: &Palette, label: Option<&Label>, px:
     if id == BallId::CUE {
         // Six small red dots (they show the spin).
         let dots = [Vec3::X, -Vec3::X, Vec3::Y, -Vec3::Y, Vec3::Z, -Vec3::Z];
-        let near = dots.iter().map(|d| p.dot(*d).clamp(-1.0, 1.0).acos()).fold(9.0, f32::min);
+        let near = dots.iter().map(|d| p.dot(*d)).fold(-1.0, f32::max).min(1.0).acos();
         return mix(f(color), [190, 30, 30], coverage(0.0895 - near, px));
     }
     // The body: the colour (in the set's design), or the ground outside a
@@ -205,6 +214,9 @@ fn ball_surface_f(id: BallId, p: Vec3, pal: &Palette, label: Option<&Label>, px:
     let bold = pal.design == BallDesign::Bold;
     let digits = if light(ground) { INK } else { IVORY };
     for (s, e1) in [(Vec3::Z, Vec3::X), (-Vec3::Z, -Vec3::X)] {
+        if p.dot(s) <= 0.0 {
+            continue; // On the other side of the ball.
+        }
         let angle = p.dot(s).clamp(-1.0, 1.0).acos();
         if angle < spot_angle + px {
             let inside = coverage(spot_angle - angle, px);
@@ -439,15 +451,30 @@ pub fn ball(id: BallId, width: u16, palette: &Palette) -> Pixels {
     // digits further and the poles, where texels are narrow.
     const SS: u32 = 2;
     let px = std::f32::consts::TAU / w_px as f32;
+    // The directions of [`uv_to_dir`], the angles' sines worked out once for
+    // each column of samples and each row.
+    let round: Vec<(f32, f32)> = (0..w_px as u32 * SS)
+        .map(|k| {
+            let (x, sx) = (k / SS, k % SS);
+            let u = (x as f32 + (sx as f32 + 0.5) / SS as f32) / w_px as f32;
+            let phi = u * std::f32::consts::TAU;
+            (phi.cos(), phi.sin())
+        })
+        .collect();
     let mut rgba = Vec::with_capacity(w_px as usize * h_px as usize * 4);
     for y in 0..h_px as u32 {
+        let down = [0, 1].map(|sy| {
+            let v = (y as f32 + (sy as f32 + 0.5) / SS as f32) / h_px as f32;
+            let theta = v * std::f32::consts::PI;
+            (theta.cos(), theta.sin())
+        });
         for x in 0..w_px as u32 {
             let mut acc = [0f32; 3];
-            for sy in 0..SS {
+            for (down_cos, down_sin) in down {
                 for sx in 0..SS {
-                    let u = (x as f32 + (sx as f32 + 0.5) / SS as f32) / w_px as f32;
-                    let v = (y as f32 + (sy as f32 + 0.5) / SS as f32) / h_px as f32;
-                    let c = ball_surface_f(id, uv_to_dir(u, v), palette, label.as_ref(), px);
+                    let (cos, sin) = round[(x * SS + sx) as usize];
+                    let dir = Vec3::new(down_sin * cos, down_cos, down_sin * sin);
+                    let c = ball_surface_f(id, dir, palette, label.as_ref(), px);
                     for k in 0..3 {
                         acc[k] += c[k];
                     }
@@ -471,13 +498,25 @@ pub(crate) fn hash(x: i32, y: i32, seed: u32) -> f32 {
 
 /// Smooth value noise, tileable with period `period` cells.
 pub(crate) fn noise(x: f32, y: f32, period: i32, seed: u32) -> f32 {
-    let (x0, y0) = (x.floor() as i32, y.floor() as i32);
+    // (`floor` is a call on processors a few years old, and this runs
+    // millions of times while the game opens.)
+    let floor = |v: f32| {
+        let whole = v as i32;
+        if whole as f32 > v { whole - 1 } else { whole }
+    };
+    let (x0, y0) = (floor(x), floor(y));
     let (fx, fy) = (x - x0 as f32, y - y0 as f32);
     let s = |t: f32| t * t * (3.0 - 2.0 * t);
-    let w = |v: i32| v.rem_euclid(period);
-    let h = |xx: i32, yy: i32| hash(w(xx), w(yy), seed);
-    let top = h(x0, y0) + (h(x0 + 1, y0) - h(x0, y0)) * s(fx);
-    let bottom = h(x0, y0 + 1) + (h(x0 + 1, y0 + 1) - h(x0, y0 + 1)) * s(fx);
+    // The cell and the next one, going round at the period.
+    let w = |v: i32| {
+        let a = v.rem_euclid(period);
+        (a, if a + 1 == period { 0 } else { a + 1 })
+    };
+    let ((xa, xb), (ya, yb)) = (w(x0), w(y0));
+    let (a, b) = (hash(xa, ya, seed), hash(xb, ya, seed));
+    let (c, d) = (hash(xa, yb, seed), hash(xb, yb, seed));
+    let top = a + (b - a) * s(fx);
+    let bottom = c + (d - c) * s(fx);
     top + (bottom - top) * s(fy)
 }
 
@@ -515,16 +554,46 @@ pub(crate) fn detailed(size: u16) -> u16 {
     size * DETAIL.load(std::sync::atomic::Ordering::Relaxed)
 }
 
-pub(crate) fn image(size: u16, f: impl Fn(f32, f32) -> [u8; 3]) -> Pixels {
+pub(crate) fn image(size: u16, f: impl Fn(f32, f32) -> [u8; 3] + Sync) -> Pixels {
     let size = detailed(size);
-    let mut rgba = Vec::with_capacity(size as usize * size as usize * 4);
-    for y in 0..size {
-        for x in 0..size {
-            let c = f(x as f32 / size as f32, y as f32 / size as f32);
-            rgba.extend_from_slice(&[c[0], c[1], c[2], 255]);
+    by_pixel(size, size, |x, y| f(x as f32 / size as f32, y as f32 / size as f32))
+}
+
+/// An opaque picture of `width` × `height` pixels, `f(x, y)` the colour of
+/// each: its rows are shared among the processor's cores, but for one (the
+/// game may be drawing).
+pub(crate) fn by_pixel(width: u16, height: u16, f: impl Fn(u16, u16) -> [u8; 3] + Sync) -> Pixels {
+    /// Rows a core takes at a time.
+    const ROWS: usize = 16;
+    let bytes = width as usize * 4;
+    let mut rgba = vec![255u8; bytes * height as usize];
+    let paint = |first: usize, rows: &mut [u8]| {
+        for (k, row) in rows.chunks_exact_mut(bytes).enumerate() {
+            for (x, px) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                px[..3].copy_from_slice(&f(x as u16, (first + k) as u16));
+            }
         }
+    };
+    let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
+    let helpers = cores.saturating_sub(2).min(height as usize / (2 * ROWS)).min(7);
+    if bytes > 0 {
+        let work = std::sync::Mutex::new(rgba.chunks_mut(bytes * ROWS).enumerate());
+        let share = || {
+            loop {
+                let next = work.lock().unwrap_or_else(|e| e.into_inner()).next();
+                let Some((k, rows)) = next else { return };
+                paint(k * ROWS, rows);
+            }
+        };
+        std::thread::scope(|scope| {
+            for _ in 0..helpers {
+                // (One that can't start leaves its share to the others.)
+                let _ = std::thread::Builder::new().spawn_scoped(scope, share);
+            }
+            share();
+        });
     }
-    Pixels { width: size, height: size, rgba }
+    Pixels { width, height, rgba }
 }
 
 /// Cloth at a given size; the larger one (Ultra) has a finer, woven nap.
@@ -857,11 +926,7 @@ struct Lettering {
 
 impl Lettering {
     fn new(text: &str, px: f32, spacing: f32) -> Lettering {
-        let font = fontdue::Font::from_bytes(
-            &include_bytes!("../assets/DejaVuSans-Bold.ttf")[..],
-            fontdue::FontSettings::default(),
-        )
-        .expect("bundled font");
+        let font = bold_font();
         let mut glyphs = Vec::new();
         let mut pen = 0.0f32;
         for c in text.chars() {

@@ -581,7 +581,7 @@ fn each<T: Sync, R: Send>(threads: usize, items: &[T], f: impl Fn(&T) -> R + Syn
     let mut all: Vec<(usize, R)> = std::thread::scope(|scope| {
         // (One that can't be started leaves its share to the others.)
         let helpers: Vec<_> = (1..threads)
-            .filter_map(|_| std::thread::Builder::new().spawn_scoped(scope, &work).ok())
+            .filter_map(|_| std::thread::Builder::new().spawn_scoped(scope, work).ok())
             .collect();
         let mut all = work();
         for h in helpers {

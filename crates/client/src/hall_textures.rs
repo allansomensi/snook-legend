@@ -1,41 +1,29 @@
 //! Textures of the themed halls (see [`crate::halls`]), made from code like
 //! every other texture of the game.
 
-use crate::textures::{Pixels, fbm, hash, image, lerp3, noise};
+use crate::textures::{Pixels, by_pixel, fbm, hash, image, lerp3, noise};
 
 /// An image of `w` × `h` pixels (`f(u, v)` in 0..1).
-pub(crate) fn image_wh(w: u16, h: u16, f: impl Fn(f32, f32) -> [u8; 3]) -> Pixels {
+pub(crate) fn image_wh(w: u16, h: u16, f: impl Fn(f32, f32) -> [u8; 3] + Sync) -> Pixels {
     let (w, h) = (crate::textures::detailed(w), crate::textures::detailed(h));
-    let mut rgba = Vec::with_capacity(w as usize * h as usize * 4);
-    for y in 0..h {
-        for x in 0..w {
-            let c = f(x as f32 / w as f32, y as f32 / h as f32);
-            rgba.extend_from_slice(&[c[0], c[1], c[2], 255]);
-        }
-    }
-    Pixels { width: w, height: h, rgba }
+    by_pixel(w, h, |x, y| f(x as f32 / w as f32, y as f32 / h as f32))
 }
 
 /// [`image_wh`] with every pixel the mean of four samples: patterns with
 /// hard edges (a rug's motifs and lines) get smooth outlines instead of
 /// steps, which show on anything as large as a rug seen from the table.
-pub(crate) fn image_wh_smooth(w: u16, h: u16, f: impl Fn(f32, f32) -> [u8; 3]) -> Pixels {
+pub(crate) fn image_wh_smooth(w: u16, h: u16, f: impl Fn(f32, f32) -> [u8; 3] + Sync) -> Pixels {
     let (w, h) = (crate::textures::detailed(w), crate::textures::detailed(h));
-    let mut rgba = Vec::with_capacity(w as usize * h as usize * 4);
-    for y in 0..h {
-        for x in 0..w {
-            let mut sum = [0u32; 3];
-            for (dx, dy) in [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)] {
-                let c = f((x as f32 + dx) / w as f32, (y as f32 + dy) / h as f32);
-                for k in 0..3 {
-                    sum[k] += c[k] as u32;
-                }
+    by_pixel(w, h, |x, y| {
+        let mut sum = [0u32; 3];
+        for (dx, dy) in [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)] {
+            let c = f((x as f32 + dx) / w as f32, (y as f32 + dy) / h as f32);
+            for k in 0..3 {
+                sum[k] += c[k] as u32;
             }
-            let c = sum.map(|s| ((s + 2) / 4) as u8);
-            rgba.extend_from_slice(&[c[0], c[1], c[2], 255]);
         }
-    }
-    Pixels { width: w, height: h, rgba }
+        sum.map(|s| ((s + 2) / 4) as u8)
+    })
 }
 
 pub(crate) fn mix(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {

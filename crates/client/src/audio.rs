@@ -11,6 +11,73 @@ pub const RATE: u32 = 44_100;
 /// Variants of each sound, so repeated hits never sound identical.
 const VARIANTS: u32 = 4;
 
+/// A sound made and ready to load.
+struct Made {
+    wav: Vec<u8>,
+    /// The samples themselves, for a video being recorded (else empty).
+    pcm: Vec<f32>,
+}
+
+/// Every sound of the game, made.
+struct AllMade {
+    cue: Vec<Made>,
+    ball: Vec<Made>,
+    cushion: Vec<Made>,
+    pocket: Vec<Made>,
+    tick: Made,
+    chime: Made,
+    click: Made,
+    fanfare: Made,
+    reward: Made,
+    blips: Vec<Made>,
+}
+
+/// The sounds being made on a thread of their own while the game opens
+/// (see [`Sounds::load`]).
+pub struct Synthesis(Option<std::thread::JoinHandle<AllMade>>);
+
+/// Starts making the sounds.
+pub fn start_synthesis() -> Synthesis {
+    Synthesis(std::thread::Builder::new().name("sounds".into()).spawn(synthesize).ok())
+}
+
+fn synthesize() -> AllMade {
+    let hears = crate::record::hears();
+    let make = |samples: Vec<f32>| Made {
+        wav: wav(&samples),
+        pcm: if hears { samples } else { Vec::new() },
+    };
+    let (mut cue, mut ball, mut cushion) = (Vec::new(), Vec::new(), Vec::new());
+    // Every kind at three strengths, each in a few versions (in that
+    // order: `pick` relies on it).
+    for (level, hardness) in HARDNESS.into_iter().enumerate() {
+        for k in 0..VARIANTS {
+            let seed = level as u32 * 101 + k;
+            cue.push(make(impact(11 + seed, &CUE, hardness, seed)));
+            ball.push(make(impact(23 + seed, &BALL, hardness, seed)));
+            cushion.push(make(impact(37 + seed, &CUSHION, hardness, seed)));
+        }
+    }
+    AllMade {
+        cue,
+        ball,
+        cushion,
+        pocket: (0..VARIANTS).map(|k| make(pocket(41 + k))).collect(),
+        tick: make(tick()),
+        chime: make(chime()),
+        click: make(click()),
+        fanfare: make(fanfare()),
+        reward: make(reward()),
+        // A major scale over an octave and a half.
+        blips: (0..BLIPS)
+            .map(|k| {
+                let steps = [0, 2, 4, 5, 7, 9, 11][k % 7] + 12 * (k / 7);
+                make(blip(587.33 * 2f32.powf(steps as f32 / 12.0)))
+            })
+            .collect(),
+    }
+}
+
 pub struct Sounds {
     cue: Vec<Voice>,
     ball: Vec<Voice>,
@@ -481,70 +548,32 @@ const HARDNESS: [f32; 3] = [0.15, 0.55, 1.0];
 
 impl Sounds {
     /// Builds every sound. Missing audio hardware just means silence.
-    pub async fn load() -> Self {
-        async fn make(samples: Vec<f32>) -> Option<Voice> {
-            let sound = load_sound_from_bytes(&wav(&samples)).await.ok()?;
-            let pcm = if crate::record::hears() { samples } else { Vec::new() };
-            Some(Voice { sound, pcm })
+    pub async fn load(made: Synthesis) -> Self {
+        // (A thread that couldn't start, or died: made here and now.)
+        let made = made.0.and_then(|t| t.join().ok()).unwrap_or_else(synthesize);
+        async fn voices(all: Vec<Made>) -> Vec<Voice> {
+            let mut out = Vec::with_capacity(all.len());
+            for Made { wav, pcm } in all {
+                if let Ok(sound) = load_sound_from_bytes(&wav).await {
+                    out.push(Voice { sound, pcm });
+                }
+            }
+            out
         }
-        let mut sounds = Sounds {
-            cue: Vec::new(),
-            ball: Vec::new(),
-            cushion: Vec::new(),
-            pocket: Vec::new(),
-            tick: Vec::new(),
-            chime: Vec::new(),
-            click: Vec::new(),
-            fanfare: Vec::new(),
-            reward: Vec::new(),
-            blips: Vec::new(),
+        Sounds {
+            cue: voices(made.cue).await,
+            ball: voices(made.ball).await,
+            cushion: voices(made.cushion).await,
+            pocket: voices(made.pocket).await,
+            tick: voices(vec![made.tick]).await,
+            chime: voices(vec![made.chime]).await,
+            click: voices(vec![made.click]).await,
+            fanfare: voices(vec![made.fanfare]).await,
+            reward: voices(vec![made.reward]).await,
+            blips: voices(made.blips).await,
             next: std::cell::Cell::new(0),
             recent: Default::default(),
-        };
-        // Every kind at three strengths, each in a few versions (in that
-        // order: `pick` relies on it).
-        for (level, hardness) in HARDNESS.into_iter().enumerate() {
-            for k in 0..VARIANTS {
-                let seed = level as u32 * 101 + k;
-                if let Some(s) = make(impact(11 + seed, &CUE, hardness, seed)).await {
-                    sounds.cue.push(s);
-                }
-                if let Some(s) = make(impact(23 + seed, &BALL, hardness, seed)).await {
-                    sounds.ball.push(s);
-                }
-                if let Some(s) = make(impact(37 + seed, &CUSHION, hardness, seed)).await {
-                    sounds.cushion.push(s);
-                }
-            }
         }
-        for k in 0..VARIANTS {
-            if let Some(s) = make(pocket(41 + k)).await {
-                sounds.pocket.push(s);
-            }
-        }
-        if let Some(s) = make(tick()).await {
-            sounds.tick.push(s);
-        }
-        if let Some(s) = make(chime()).await {
-            sounds.chime.push(s);
-        }
-        if let Some(s) = make(click()).await {
-            sounds.click.push(s);
-        }
-        if let Some(s) = make(fanfare()).await {
-            sounds.fanfare.push(s);
-        }
-        if let Some(s) = make(reward()).await {
-            sounds.reward.push(s);
-        }
-        // A major scale over an octave and a half.
-        for k in 0..BLIPS {
-            let steps = [0, 2, 4, 5, 7, 9, 11][k % 7] + 12 * (k / 7);
-            if let Some(s) = make(blip(587.33 * 2f32.powf(steps as f32 / 12.0))).await {
-                sounds.blips.push(s);
-            }
-        }
-        sounds
     }
 
     /// One of the versions of a sound for a hit this strong (0 to 1).

@@ -355,6 +355,9 @@ const SEND_TIMEOUT: Duration = Duration::from_secs(15);
 /// Game sessions last this long; they are renewed when used after a day.
 pub(crate) const SESSION_LIFETIME: i64 = 60 * 60 * 24 * 30;
 const SESSION_RENEW_AFTER: i64 = 60 * 60 * 24;
+/// How long a renewed session's old token still works (the new one may
+/// never have reached the game).
+const OLD_SESSION_KEPT: Duration = Duration::from_secs(600);
 /// Names nobody may take, in the game's three languages; also with digits
 /// or underscores around them ("Admin_1", "_mod").
 const RESERVED_NAMES: &[&str] = &[
@@ -1468,7 +1471,14 @@ async fn authenticate(server: &Arc<Server>, msg: ClientMsg, ip: &str) -> Auth {
                     if now() - created > SESSION_RENEW_AFTER
                         && let Some(fresh) = new_session(server, &user).await
                     {
-                        let _ = server.store.delete_session(&hash).await;
+                        // The old one goes in a while, not now: a connection
+                        // lost before the new one reached the game left it
+                        // with a session that no longer was, signed out.
+                        let server = server.clone();
+                        tokio::spawn(async move {
+                            tokio::time::sleep(OLD_SESSION_KEPT).await;
+                            let _ = server.store.delete_session(&hash).await;
+                        });
                         return Auth::Ok { user: Box::new(user), token: fresh, guest: false };
                     }
                     Auth::Ok { user: Box::new(user), token, guest: false }

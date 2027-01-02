@@ -1032,36 +1032,9 @@ async fn game() {
             }
         }
 
-        // A ladder game just ended: count it (a win on the last rung is
-        // sent to the server for the reward).
-        if let Some(m) = current.as_mut()
-            && let Some(run) = m.ladder.as_mut()
-            && !run.reported
-            && let Some(over) = m.game.game_over()
-        {
-            run.reported = true;
-            let won = over.winner == snook_legend_proto::ladder::PLAYER_SEAT;
-            let rung = run.rung as usize;
-            let before = ladder_progress.beaten;
-            let recorded = ladder_progress.record(run, won);
-            if recorded.changed {
-                ladder_progress.save();
-            }
-            // A new game to claim with: an old refusal no longer stands.
-            if recorded.to_claim {
-                claimer.new_game();
-            }
-            // A new rung: say what comes next.
-            if ladder_progress.beaten > before {
-                let text = match snook_legend_proto::ladder::rung(rung + 1) {
-                    Some(next) => i18n::tw(
-                        "Stage {n} won! Next on the tour: {name}.",
-                        &[("n", &(rung + 1)), ("name", &next.name)],
-                    ),
-                    None => i18n::t("You won the whole tour!").to_string(),
-                };
-                m.notify(text, true);
-            }
+        // A ladder game just ended: count it.
+        if let Some(m) = current.as_mut() {
+            count_ladder_game(m, &mut ladder_progress, &mut claimer);
         }
         // Google Play's card to rate the game, after a win now and then
         // (`share::Review`; elsewhere only the wins are counted).
@@ -1835,14 +1808,23 @@ async fn game() {
                             }
                         }
                         HudAction::MainMenu => {
-                            // A tournament's game left while its last shot
-                            // was rolling: the shot counts (a game left over
-                            // is a game lost, and this one is won or lost).
+                            // A game against the computer left while its last
+                            // shot was rolling: the shot counts. One it won or
+                            // lost is counted like any other (the tour, the
+                            // experience), as it is not kept to go on with.
+                            if m.is_against_computer() && m.shot_in_progress() {
+                                m.settle_shot();
+                                count_ladder_game(m, &mut ladder_progress, &mut claimer);
+                                if m.game.game_over().is_some() {
+                                    send_computer_game(m, &mut online, &mut unsent_runs);
+                                }
+                            }
+                            // (A tournament's game left over is a game lost,
+                            // and this one is won or lost.)
                             if let Some(c) = cup.as_mut()
                                 && m.is_against_computer()
                                 && c.playing == Some(m.seed())
                             {
-                                m.settle_shot();
                                 if let Some(over) = m.game.game_over() {
                                     c.report(
                                         over.winner == snook_legend_proto::ladder::PLAYER_SEAT,
@@ -3168,6 +3150,16 @@ fn run_to_send(m: &mut Match) -> Option<snook_legend_proto::ClientMsg> {
             strokes: run.strokes.clone(),
         });
     }
+    // Against the clock: a table cleared while the connection was away.
+    if let Some(run) =
+        m.time_attack.as_mut().filter(|r| !r.sent && r.attempt != 0 && r.finished.is_some())
+    {
+        run.sent = true;
+        return Some(snook_legend_proto::ClientMsg::TimeAttackSubmit {
+            attempt: run.attempt,
+            strokes: run.strokes.clone(),
+        });
+    }
     let run = m.daily.as_mut().filter(|r| !r.sent)?;
     run.sent = true;
     Some(snook_legend_proto::ClientMsg::DailySubmit { day: run.day, strokes: run.strokes.clone() })
@@ -3203,6 +3195,40 @@ fn resume_saved(s: &saved::SavedGame, config: &Config, cup: Option<&cup::Cup>) -
         m.make_cup_game();
     }
     m
+}
+
+/// A ladder game just over is counted, once (a win on the last rung is sent
+/// to the server for the reward).
+fn count_ladder_game(
+    m: &mut Match,
+    progress: &mut ladder::Progress,
+    claimer: &mut ladder::Claimer,
+) {
+    let Some(over) = m.game.game_over() else { return };
+    let Some(run) = m.ladder.as_mut().filter(|r| !r.reported) else { return };
+    run.reported = true;
+    let won = over.winner == snook_legend_proto::ladder::PLAYER_SEAT;
+    let rung = run.rung as usize;
+    let before = progress.beaten;
+    let recorded = progress.record(run, won);
+    if recorded.changed {
+        progress.save();
+    }
+    // A new game to claim with: an old refusal no longer stands.
+    if recorded.to_claim {
+        claimer.new_game();
+    }
+    // A new rung: say what comes next.
+    if progress.beaten > before {
+        let text = match snook_legend_proto::ladder::rung(rung + 1) {
+            Some(next) => i18n::tw(
+                "Stage {n} won! Next on the tour: {name}.",
+                &[("n", &(rung + 1)), ("name", &next.name)],
+            ),
+            None => i18n::t("You won the whole tour!").to_string(),
+        };
+        m.notify(text, true);
+    }
 }
 
 /// A game against the computer is over: sent to the server to be checked,

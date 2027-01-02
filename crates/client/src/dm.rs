@@ -391,8 +391,23 @@ impl Dms {
     ) {
         self.asked_older = false;
         let c = self.conversations.entry(key(with)).or_default();
+        // The newest page doesn't reach what was read before (many came
+        // while the connection was away): those go, to be asked for again
+        // further up, rather than leaving a hole between them.
+        let known = c.messages.last().map(|m| m.id);
+        if more && messages.iter().map(|m| m.id).min() > known {
+            c.messages.clear();
+        }
         for m in messages {
             if !c.messages.iter().any(|x| x.id == m.id) {
+                // One of this player's that was on its way: it arrived, and
+                // only the word of it was lost with the connection.
+                if m.to.eq_ignore_ascii_case(with)
+                    && let Some(i) =
+                        c.pending.iter().position(|p| p.text == m.text && m.at + 60 >= p.at)
+                {
+                    c.pending.remove(i);
+                }
                 c.messages.push(m);
             }
         }
@@ -1657,6 +1672,36 @@ mod tests {
         let c = &d.conversations["ana"];
         assert_eq!(c.messages.iter().map(|m| m.id).collect::<Vec<_>>(), [1, 2, 4]);
         assert!(c.more && c.loaded && c.online);
+    }
+
+    /// After a lost connection the newest page comes again: no hole is left
+    /// under what was read before, and a message that arrived isn't said to
+    /// have failed.
+    #[test]
+    fn a_conversation_catches_up_after_a_lost_connection() {
+        let ids =
+            |d: &Dms| d.conversations["ana"].messages.iter().map(|m| m.id).collect::<Vec<_>>();
+        let mut d = Dms::default();
+        d.open_with("ana");
+        d.history("ana", vec![dm(1, "ana", "me"), dm(2, "ana", "me")], false, true, 0);
+        d.conversations.get_mut("ana").unwrap().pending.push(Pending {
+            local: -1,
+            text: "m3".into(),
+            at: 3,
+            sent: clock(),
+            failed: true,
+            reply: None,
+        });
+        // The page reaches what was there.
+        d.history("ana", vec![dm(2, "ana", "me"), dm(3, "me", "ana")], true, true, 0);
+        assert_eq!(ids(&d), [1, 2, 3]);
+        assert!(d.conversations["ana"].pending.is_empty(), "it arrived");
+        // One that doesn't starts over from it.
+        d.history("ana", vec![dm(8, "ana", "me"), dm(9, "ana", "me")], true, true, 0);
+        assert_eq!(ids(&d), [8, 9]);
+        // Then the older ones come as they are scrolled to.
+        d.history("ana", vec![dm(6, "ana", "me"), dm(7, "ana", "me")], true, true, 0);
+        assert_eq!(ids(&d), [6, 7, 8, 9]);
     }
 
     #[test]

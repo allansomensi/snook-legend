@@ -234,6 +234,21 @@ pub(super) struct Tournament {
     event_id: Option<i64>,
 }
 
+#[cfg(test)]
+impl Tournament {
+    /// `by` goes by for this tournament (see `fuzz.rs`).
+    pub(super) fn age(&mut self, by: Duration) {
+        let back = |t: &mut Instant| *t = t.checked_sub(by).unwrap();
+        back(&mut self.opened_at);
+        self.finished_at.iter_mut().for_each(back);
+        self.missing_since.values_mut().for_each(back);
+        self.arena.values_mut().filter_map(|a| a.idle_since.as_mut()).for_each(back);
+        let secs = by.as_secs() as i64;
+        self.starts_at.iter_mut().for_each(|t| *t -= secs);
+        self.ends_at.iter_mut().for_each(|t| *t -= secs);
+    }
+}
+
 impl Tournament {
     /// `k`'s rating under the rules of the tournament (when they joined).
     fn rating_of(&self, k: &str) -> i32 {
@@ -754,6 +769,7 @@ impl Lounge {
                 self.close_table_of(k);
                 self.drop_invites_of(k);
                 self.drop_seek(k);
+                self.withdraw_doubles(k);
                 self.announce(k);
                 self.broadcast_tournament(id);
                 return Joined::In;

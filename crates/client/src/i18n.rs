@@ -589,7 +589,9 @@ pub fn clock_hint(rules: snook_legend_core::Rules) -> &'static str {
 }
 
 pub fn tournament_name(name: &str) -> String {
-    const CUPS: [&str; 7] = [
+    const CUPS: [&str; 8] = [
+        // (The week's table, whose prizes come as a tournament's do.)
+        "Against the clock",
         "Sunday Cup",
         "Monday Cup",
         "Tuesday Cup",

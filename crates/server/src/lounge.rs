@@ -33,6 +33,8 @@ use crate::store::{LiveMatch, MatchRecord, Record, TournamentRecord, User};
 
 mod chat_keep;
 mod doubles;
+#[cfg(test)]
+mod fuzz;
 pub use chat_keep::{CHAT_KEPT_SECS, first_chat_id};
 pub use doubles::LiveDoubles;
 mod match_social;
@@ -1065,10 +1067,15 @@ impl Lounge {
             );
         }
         let blocked = self.sessions.get(k).map(|s| s.blocked.clone()).unwrap_or_default();
-        let author = |l: &ChatLine| l.from.eq_ignore_ascii_case(&self.display(&opponent));
+        // (Their own lines too: one whose confirmation was lost would stay
+        // greyed out, as if never sent.)
+        let (own, theirs) = (self.display(k), self.display(&opponent));
         let opponent_id = self.rooms.get(&id).map(|r| r.users[1 - seat].id);
-        if !opponent_id.is_some_and(|o| blocked.contains(&o)) {
-            for line in lines.into_iter().filter(author) {
+        let heard = !opponent_id.is_some_and(|o| blocked.contains(&o));
+        for line in lines {
+            if line.from.eq_ignore_ascii_case(&own)
+                || (heard && line.from.eq_ignore_ascii_case(&theirs))
+            {
                 self.send(k, ServerMsg::MatchChat { line });
             }
         }

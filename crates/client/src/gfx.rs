@@ -612,6 +612,18 @@ void main() {
     float hemi = 0.5 + 0.5 * n.y;
     vec3 amb = Ambient.rgb * (0.55 + 0.6 * hemi) + vec3(-0.02, 0.05, 0.01) * max(-n.y, 0.0);
     vec4 bt = ball_terms(v_world, n);
+#ifdef ULTRA
+    if (Room.w > 0.5 && !cloth && Extra.w != 2.0) {
+        // What the room itself sheds on the table's body, its legs and the
+        // cue, from the side each face looks at: a table in a bright hall
+        // stands in its light, one by a fire is warmed on that side.
+        HP vec2 at = vec2(atan(n.z, n.x + 0.00013) * 0.1591549 + 0.5, acos(clamp(n.y, -1.0, 1.0)) * 0.3183099);
+        vec3 around = probe_level(at, 2.0);
+        // (Less reaches what is under the table's top.)
+        float open = Extra.w > 2.5 ? 1.0 : 0.5 + 0.5 * smoothstep(0.0, 0.25, length(max(abs(v_world.xz) - Spot.xy * 0.8, 0.0)));
+        amb = amb * 0.7 + around * 1.15 * open;
+    }
+#endif
     // "Focused" stage: the room falls off into darkness around the table.
     float away = smoothstep(1.3, 3.2, length(v_world.xz));
     amb *= mix(1.0, 0.12, away * Stage.x);

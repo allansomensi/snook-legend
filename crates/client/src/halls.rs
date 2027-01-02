@@ -543,6 +543,21 @@ impl Lighting {
         lit
     }
 
+    /// High and Ultra, whose shadows and dark corners take light away, get
+    /// it back from the room's own lights (all but the lamps over the
+    /// table, `lights` times as strong) and from what the walls shed on one
+    /// another (`ambient` times as much).
+    pub(crate) fn fuller(mut self, lights: f32, ambient: f32) -> Lighting {
+        if self.gloss {
+            let over_table = |l: &Light| l.pos.z == 0.0 && l.pos.y == TABLE_HEIGHT + 0.93;
+            for l in self.lights.iter_mut().filter(|l| !over_table(l)) {
+                l.power *= lights;
+            }
+            self.ambient *= ambient;
+        }
+        self
+    }
+
     /// Adds a box that casts shadows (before anything is baked).
     pub(crate) fn occlude(&mut self, min: Vec3, max: Vec3) {
         self.occluders.push(Occluder { min: min.min(max), max: min.max(max) });
@@ -1124,7 +1139,8 @@ fn beach(kit: &mut Kit, quality: Quality, table: Vec2) {
         }
     }
     lights.push(light(vec3(0.0, 2.2, -3.3), vec3(1.0, 0.75, 0.45), 0.6, true));
-    let mut lit = Lighting::new(quality, lights, vec3(0.34, 0.24, 0.24), table, 2.4);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.34, 0.24, 0.24), table, 2.4).fuller(1.7, 1.35);
     // The bar casts a shadow.
     lit.occlude_box(vec3(0.0, 0.53, -3.35), vec3(4.1, 1.06, 0.74));
     let cell = cell(quality);
@@ -1502,7 +1518,8 @@ fn club(kit: &mut Kit, quality: Quality, table: Vec2) {
         lights.push(light(vec3(x, 1.0, HZ - 0.9), vec3(0.9, 0.85, 0.55), 0.35, false));
     }
     lights.push(light(vec3(0.0, 2.6, -HZ + 0.8), vec3(1.0, 0.78, 0.5), 0.5, true));
-    let mut lit = Lighting::new(quality, lights, vec3(0.24, 0.18, 0.13), table, 3.1);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.24, 0.18, 0.13), table, 3.1).fuller(1.8, 1.5);
     // The fireplace's surround, the bookshelves and the sofa cast shadows.
     lit.occlude_box(vec3(-HX + 0.2, 0.62, 0.0), vec3(0.42, 1.24, 2.0));
     lit.occlude_box(vec3(0.0, 1.45, -HZ + 0.19), vec3(7.0, 2.9, 0.34));
@@ -1975,7 +1992,8 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
     let (brick_px, concrete_px, city_px) = std::thread::scope(|s| {
         let brick = s.spawn(tx::brick);
         let concrete = s.spawn(tx::concrete);
-        let city = s.spawn(|| tx::city(5));
+        let city =
+            s.spawn(|| if quality >= Quality::High { tx::metropolis(5) } else { tx::city(5) });
         (
             brick.join().expect("brick"),
             concrete.join().expect("concrete"),
@@ -1998,7 +2016,7 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
     }
     lights.push(light(vec3(-HX + 0.2, 2.0, 0.6), vec3(0.3, 0.9, 1.0), 0.35, false));
     lights.push(light(vec3(-2.6, 1.2, HZ - 1.2), vec3(1.0, 0.72, 0.45), 0.4, false));
-    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.2, 0.24), table, 2.6);
+    let mut lit = Lighting::new(quality, lights, vec3(0.2, 0.2, 0.24), table, 2.6).fuller(1.9, 1.5);
     // The bar along the right wall and the sofa cast shadows.
     lit.occlude_box(vec3(HX - 0.7, 0.53, 0.0), vec3(0.7, 1.06, 3.6));
     lit.occlude_box(vec3(-HX + 0.65, 0.4, -1.6), vec3(0.9, 0.8, 2.2));
@@ -2209,6 +2227,13 @@ fn loft(kit: &mut Kit, quality: Quality, table: Vec2) {
             tube(&mut neon, nc + a, nc + b, 0.01, 6, cyan);
         }
         pool(&mut pools, nc, Vec3::X, 2.0, 2.0, Color::new(0.3, 0.85, 1.0, 0.16));
+        // A great canvas on the brick, in a thin black frame.
+        let at = vec3(-0.75, 1.85, HZ - 0.05);
+        steel.cuboid(at, vec3(2.68, 1.48, 0.06), 0.0, black, 1.0);
+        let mut canvas = MeshBuilder::default();
+        picture(&mut canvas, at - Vec3::Z * 0.045, -Vec3::X, Vec3::Y, 2.58, 1.376, WHITE);
+        let canvas_tex = Some(kit.texture(tx::rack_canvas(), false));
+        lit.add(kit, canvas, canvas_tex);
         // A big factory clock on the front wall.
         let cc = vec3(2.2, 2.05, HZ - 0.04);
         disc_facing(&mut steel, cc, -Vec3::Z, 0.45, 40, black);

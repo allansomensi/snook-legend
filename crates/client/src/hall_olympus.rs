@@ -1438,7 +1438,13 @@ pub fn room(kit: &mut Kit, quality: Quality, table: Vec2) {
             sea.indices.extend_from_slice(&[a, a + 1, a + row + 1, a, a + row + 1, a + row]);
         }
     }
-    kit.add(sea, sea_tex, Surface::UNLIT, Layer::Blended);
+    if quality >= Quality::High {
+        // (It drifts by, slowly, and its billows churn.)
+        let adrift = View { scroll: vec2(0.0035, 0.0016), waver: 0.4, ..View::STILL };
+        add_view(kit, sea, sea_tex, adrift);
+    } else {
+        kit.add(sea, sea_tex, Surface::UNLIT, Layer::Blended);
+    }
 
     // The platform's sides, the peaks, the far temple, the nearer clouds.
     let mut far = MeshBuilder::default();

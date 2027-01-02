@@ -338,7 +338,7 @@ fn brighten(kit: &mut Kit, k: f32) {
 /// brighter (`probe`: what is seen all round), a bright one as it is.
 pub fn adapt(kit: &mut Kit, probe: &mut Pixels) {
     let seen = mean(probe).dot(vec3(0.3, 0.59, 0.11));
-    let k = (0.17 / seen.max(0.01)).powf(0.45).clamp(1.0, 1.45);
+    let k = (0.17 / seen.max(0.01)).powf(0.5).clamp(1.0, 2.1);
     brighten(kit, k);
     for c in probe.rgba.chunks_exact_mut(4) {
         for x in &mut c[..3] {

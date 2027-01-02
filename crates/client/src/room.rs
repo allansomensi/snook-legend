@@ -188,7 +188,8 @@ pub fn build(kit: &mut Kit, quality: Quality, table: Vec2) {
     let glow_tex = Some(kit.texture(textures::glow(), false));
     let white = None;
 
-    let mut lit = Lighting::new(quality, lights(table), vec3(0.30, 0.25, 0.21), table, 2.6);
+    let mut lit =
+        Lighting::new(quality, lights(table), vec3(0.30, 0.25, 0.21), table, 2.6).fuller(1.9, 1.4);
     // The bar, the back bar and the jukebox cast shadows too.
     lit.occlude_box(vec3(0.0, 0.53, -3.5), vec3(4.3, 1.06, 0.7));
     lit.occlude_box(vec3(0.0, 0.5, -HZ + 0.25), vec3(4.0, 1.0, 0.45));

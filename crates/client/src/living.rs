@@ -285,11 +285,20 @@ void main() {
     HP float n1 = noise(vec2(across * 46.0, run * 4.0));
     HP float n2 = noise(vec2(across * 110.0 + 5.0, run * 9.0 + 3.0));
     HP float n = n1 * 0.6 + n2 * 0.4;
-    HP float edge = 1.0 - smoothstep(0.55 + 0.35 * n, 1.0, abs(uv.x));
+    // A wide sheet is made of ropes of water with thin films between them;
+    // the wall behind shows through the films.
+    HP float wide = smoothstep(0.15, 0.4, A.y);
+    HP float rope = noise(vec2(across * 17.0 + 3.0 + sin(run * 0.9) * 0.25, run * 1.1));
+    HP float edge = 1.0 - smoothstep(0.55 + 0.35 * n - 0.3 * wide, 1.0, abs(uv.x));
     HP float gaps = smoothstep(A.z * 0.55, A.z * 0.55 + 0.3, n + 0.25 * (1.0 - A.z));
     HP float a = edge * mix(0.45, 1.0, n) * mix(1.0, gaps, min(uv.y / max(A.w, 0.01), 1.0));
     HP float glint = smoothstep(0.62, 0.85, n);
     vec3 c = B.rgb * color.rgb * (0.55 + 0.6 * n + glint * 0.8);
+    // (Curtains of droplets let go of the ropes and fall in arcs.)
+    HP float veil = noise(vec2(across * 9.0 + 7.0, run * 2.6 + across * 3.0));
+    HP float body = smoothstep(0.25, 0.75, rope * 0.5 + veil * 0.3 + n * 0.2);
+    a = mix(a, edge * (0.12 + 0.62 * body * body + 0.2 * n * veil), wide);
+    c = mix(c, B.rgb * color.rgb * (0.2 + 0.62 * body + 0.22 * n), wide);
     a *= color.a;
     gl_FragColor = reflected(vec4(c * a, a * 0.55));
 }

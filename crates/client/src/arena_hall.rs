@@ -12,6 +12,7 @@ use macroquad::prelude::*;
 use crate::config::Quality;
 use crate::gfx::{Kit, Layer, MeshBuilder, Surface, lively};
 use crate::hall_textures as tx;
+use crate::hall_wizard::ball;
 use crate::halls::add_view;
 use crate::halls::{BRASS, GLASS, Lighting, add_glow, cell, floor_and_ceiling, light, rgb, walls};
 use crate::living::View;
@@ -120,6 +121,73 @@ fn led_board() -> Pixels {
     })
 }
 
+/// Somebody in the stands, sitting at `p` (the tier's floor) and facing
+/// `facing`: `seed` says how they sit, their build and their hair.
+fn spectator(mb: &mut MeshBuilder, p: Vec3, facing: Vec3, seed: i32, clothes: Color, skin: Color) {
+    let of = |k: i32| hash(seed, k, 29);
+    let side = vec3(facing.z, 0.0, -facing.x);
+    let build = 0.9 + 0.2 * of(1);
+    // Leaning forward, or back in the seat.
+    let lean = facing * (0.16 * of(2) - 0.03);
+    let at = |x: f32, y: f32, z: f32| {
+        p + side * x + Vec3::Y * y + facing * z + lean * ((y - 0.24) / 0.5).max(0.0)
+    };
+    let darker = Color::new(clothes.r * 0.55, clothes.g * 0.55, clothes.b * 0.6, 1.0);
+    // Legs: along the seat, then down to the floor.
+    for s in [-1.0f32, 1.0] {
+        let knee = at(s * 0.09, 0.27, 0.3);
+        tube(mb, at(s * 0.08, 0.27, 0.0), knee, 0.062, 6, darker);
+        tube(mb, knee + Vec3::Y * 0.02, at(s * 0.09, 0.02, 0.32), 0.05, 6, darker);
+    }
+    // The body, hips to shoulders, flatter front to back than it is wide.
+    let first = mb.len();
+    let (w, h) = (0.15 * build, 0.5);
+    let outline = [(0.0, 0.8), (0.14, 0.82), (0.32, 1.0), (0.43, 1.05), (0.485, 0.72), (0.53, 0.3)];
+    let around = 10;
+    for (y, r) in outline {
+        for k in 0..=around {
+            let a = k as f32 / around as f32 * std::f32::consts::TAU;
+            let n = side * a.cos() + facing * a.sin();
+            let q = at(a.cos() * w * r, 0.22 + y * h / 0.53, a.sin() * w * r * 0.62);
+            mb.push(q, Vec2::ZERO, n, clothes);
+        }
+    }
+    let row = around as u16 + 1;
+    for j in 0..outline.len() as u16 - 1 {
+        for k in 0..around as u16 {
+            let i = first as u16 + j * row + k;
+            mb.indices.extend_from_slice(&[i, i + 1, i + row + 1, i, i + row + 1, i + row]);
+        }
+    }
+    // Arms: hands on the lap, folded, or one at the chin.
+    let pose = (of(3) * 3.0) as i32;
+    for s in [-1.0f32, 1.0] {
+        let shoulder = at(s * w * 1.06, 0.64, 0.0);
+        let (elbow, hand) = match pose {
+            0 => (at(s * 0.2, 0.42, 0.06), at(s * 0.06, 0.36, 0.26)),
+            1 => (at(s * 0.2, 0.46, 0.1), at(-s * 0.06, 0.5, 0.16)),
+            _ if s > 0.0 => (at(0.17, 0.44, 0.2), at(0.04, 0.7, 0.15)),
+            _ => (at(-0.19, 0.42, 0.08), at(0.08, 0.42, 0.2)),
+        };
+        tube(mb, shoulder, elbow, 0.042, 6, clothes);
+        tube(mb, elbow, hand, 0.034, 6, clothes);
+        ball(mb, hand, Vec3::splat(0.036), 6, skin);
+    }
+    // The neck, the head, the hair (short, long or none).
+    let head = at(0.0, 0.86, 0.02);
+    tube(mb, at(0.0, 0.68, 0.0), head, 0.045, 6, skin);
+    ball(mb, head, vec3(0.078, 0.108, 0.078), 10, skin);
+    let hair = [(20, 16, 14), (52, 32, 20), (112, 84, 48), (110, 108, 106), (70, 30, 18)]
+        [(of(4) * 5.0) as usize % 5];
+    let hair = rgb(hair.0, hair.1, hair.2);
+    if of(5) > 0.12 {
+        ball(mb, head + Vec3::Y * 0.034 - facing * 0.034, vec3(0.085, 0.094, 0.082), 10, hair);
+        if of(5) > 0.6 {
+            ball(mb, head - Vec3::Y * 0.07 - facing * 0.045, vec3(0.085, 0.12, 0.05), 8, hair);
+        }
+    }
+}
+
 /// The arena around a table of half size `table` (with its rails).
 pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
     let medium = quality >= Quality::Medium;
@@ -142,7 +210,8 @@ pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
         lights.push(light(vec3(x, 2.6, z), vec3(0.18, 0.24, 0.45), 0.5, false));
     }
     lights.push(light(vec3(0.0, 2.6, -HZ + 0.4), vec3(0.4, 0.45, 0.7), 0.4, false));
-    let mut lit = Lighting::new(quality, lights, vec3(0.03, 0.035, 0.06), table, 1.9);
+    let mut lit =
+        Lighting::new(quality, lights, vec3(0.03, 0.035, 0.06), table, 1.9).fuller(2.6, 2.4);
     let cell = cell(quality);
 
     // The floor: black, with the blue stage carpet round the table.
@@ -185,7 +254,8 @@ pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
     lit.add(kit, walls_mb, None);
     let mut steps = MeshBuilder::default();
     let mut seats = MeshBuilder::default();
-    let mut crowd = MeshBuilder::default();
+    // (In several meshes: a stand full of people is a lot of corners.)
+    let mut crowd = vec![MeshBuilder::default()];
     let tiers = ((HZ - STANDS.y) / TIER.1).floor() as i32;
     // The crowd in the dark: muted clothes, faces in the half light.
     let clothes = [
@@ -276,27 +346,24 @@ pub fn arena(kit: &mut Kit, quality: Quality, table: Vec2) {
                 let body =
                     clothes[(hash(seed, 5, 19) * clothes.len() as f32) as usize % clothes.len()];
                 let face = skin[(hash(seed, 7, 23) * skin.len() as f32) as usize % skin.len()];
-                crowd.cuboid(
-                    p + vec3(0.0, 0.46, 0.0) - facing * 0.1,
-                    vec3(0.32, 0.44, 0.2),
-                    yaw,
-                    body,
-                    1.0,
-                );
-                let head = p + vec3(0.0, 0.8, 0.0) - facing * 0.08;
-                crowd.lathe(
-                    head - Vec3::Y * 0.08,
-                    &[(0.0, 0.0), (0.03, 0.06), (0.09, 0.075), (0.15, 0.055), (0.18, 0.0)],
-                    8,
-                    face,
-                );
+                if crowd.last().is_some_and(|c| c.len() > 50_000) {
+                    crowd.push(MeshBuilder::default());
+                }
+                let crowd = crowd.last_mut().expect("one mesh at least");
+                spectator(crowd, p - facing * 0.1, facing, seed, body, face);
             }
         }
     }
     lit.add(kit, steps, None);
     if medium {
         lit.add(kit, seats, seat_tex);
-        lit.add(kit, crowd, None);
+        // (People never sit quite still.)
+        for mut crowd in crowd {
+            lively::sway(&mut crowd, 0, |p| {
+                0.012 * hash((p.x * 1.8) as i32, (p.z * 1.8) as i32, 41) * (p.y * 2.0).min(1.0)
+            });
+            lit.add(kit, crowd, None);
+        }
     }
 
     // The LED boards round the stage (an opening at each corner).

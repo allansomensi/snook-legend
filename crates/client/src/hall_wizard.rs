@@ -166,7 +166,7 @@ fn plank(mb: &mut MeshBuilder, a: Vec3, b: Vec3, depth: Vec3, t: f32, color: Col
 }
 
 /// A ball of radii `r` (an ellipsoid).
-fn ball(mb: &mut MeshBuilder, c: Vec3, r: Vec3, segs: u32, color: Color) {
+pub(crate) fn ball(mb: &mut MeshBuilder, c: Vec3, r: Vec3, segs: u32, color: Color) {
     let rings = (segs / 2).max(3);
     let first = mb.len() as u16;
     for j in 0..=rings {

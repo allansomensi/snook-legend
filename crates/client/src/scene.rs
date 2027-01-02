@@ -82,6 +82,10 @@ pub struct Scene {
     making: Option<std::sync::mpsc::Receiver<Made>>,
     /// Made textures waiting to go to the GPU, a few per frame.
     uploading: Option<(Made, Vec<Texture2D>)>,
+    /// A hall on its way to the card, and what is left of the one before.
+    moving_in: Option<MovingIn>,
+    moved_out: Vec<gfx::Built>,
+    lived: Vec<crate::living::Living>,
     lamp_count: u32,
     /// The table built now.
     table_style: TableStyle,
@@ -345,6 +349,9 @@ impl Scene {
             felt_size,
             making: None,
             uploading: None,
+            moving_in: None,
+            moved_out: Vec::new(),
+            lived: Vec::new(),
             lamp_count: if quality == Quality::Low { 1 } else { 3 },
             table_style: looks.table,
             soft_shadows: matches!(quality, Quality::High | Quality::Ultra),
@@ -416,10 +423,16 @@ impl Scene {
         // A newer request replaces one still being made.
         self.making = Some(rx);
         self.uploading = None;
+        self.moving_in = None;
     }
 
     /// Takes finished textures and puts them on the table.
     fn update_looks(&mut self) {
+        // What is left of the hall before goes a little at a time too.
+        let left = self.moved_out.len().saturating_sub(8);
+        self.moved_out.truncate(left);
+        let left = self.lived.len().saturating_sub(2);
+        self.lived.truncate(left);
         if let Some(rx) = &self.making {
             match rx.try_recv() {
                 Ok(made) => {
@@ -459,10 +472,21 @@ impl Scene {
             self.table_style = style;
         }
         if let Some((style, mut kit)) = made.hall.take() {
-            self.glows = std::mem::take(&mut kit.glows);
-            self.materials.set_probe(probe_texture(&mut kit));
-            (self.room, self.living) = kit.finish_all(&self.white);
-            self.room_style = Some(style);
+            let glows = std::mem::take(&mut kit.glows);
+            let probe = probe_texture(&mut kit);
+            self.moving_in = Some(MovingIn { style, glows, probe, parts: kit.unpack() });
+        }
+        // The hall before stays until the whole of the new one is there.
+        if let Some(new) = self.moving_in.as_mut() {
+            if !new.parts.step(&self.white, HALL_BUDGET) {
+                return;
+            }
+            let Some(new) = self.moving_in.take() else { return };
+            self.materials.set_probe(new.probe);
+            self.glows = new.glows;
+            self.room_style = Some(new.style);
+            self.moved_out.extend(std::mem::replace(&mut self.room, new.parts.built));
+            self.lived.extend(std::mem::replace(&mut self.living, new.parts.living));
         }
         self.looks = made.looks.clone();
         self.uploading = None;
@@ -1204,6 +1228,17 @@ impl Camera for MirrorCamera<'_> {
     fn viewport(&self) -> Option<(i32, i32, i32, i32)> {
         self.0.viewport()
     }
+}
+
+/// What goes to the card of a new hall in one frame, about (bytes).
+const HALL_BUDGET: usize = 3 << 20;
+
+/// A hall on its way to the card (see [`gfx::Unpacking`]).
+struct MovingIn {
+    style: HallStyle,
+    glows: Vec<gfx::Glow>,
+    probe: Option<(Texture2D, Vec3)>,
+    parts: gfx::Unpacking,
 }
 
 /// Textures made away from the main thread (see [`Scene::set_looks`]).

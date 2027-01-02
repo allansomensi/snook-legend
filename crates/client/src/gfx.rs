@@ -1517,6 +1517,11 @@ fn vtx(p: Vec3, uv: Vec2, n: Vec3, color: Color) -> Vertex {
 }
 
 impl MeshBuilder {
+    /// About what it takes on the card.
+    fn bytes(&self) -> usize {
+        std::mem::size_of_val(&self.vertices[..]) + std::mem::size_of_val(&self.indices[..])
+    }
+
     /// What was added since the index `from` is a still picture of `fire`.
     pub fn burns(&mut self, from: usize, fire: Fire) {
         self.fires.push((from..self.indices.len(), fire));
@@ -2655,7 +2660,14 @@ impl Kit {
     }
 
     /// Like [`Kit::finish`], with the living parts.
-    pub fn finish_all(mut self, white: &Texture2D) -> (Vec<Built>, Vec<Living>) {
+    pub fn finish_all(self, white: &Texture2D) -> (Vec<Built>, Vec<Living>) {
+        let mut made = self.unpack();
+        while !made.step(white, usize::MAX) {}
+        (made.built, made.living)
+    }
+
+    /// Ready to go to the card a little at a time.
+    pub fn unpack(mut self) -> Unpacking {
         if !self.fires.is_empty() {
             self.living.push(crate::living::fires(&self.fires));
         }
@@ -2665,39 +2677,61 @@ impl Kit {
         if !self.lamp_fires.is_empty() {
             self.living.push(LivePart { lamp: true, ..crate::living::fires(&self.lamp_fires) });
         }
-        let textures: Vec<Texture2D> = self
-            .textures
-            .into_iter()
-            .map(|(p, repeat)| texture(p.width, p.height, &p.rgba, repeat))
-            .collect();
-        let living = self
-            .living
-            .into_iter()
-            .filter_map(|p| {
-                let tex = p.tex.map_or(white, |k| &textures[k]);
-                Living::new(p, tex)
-            })
-            .collect();
-        let built = self
-            .parts
-            .into_iter()
-            .map(|p| {
+        Unpacking {
+            pixels: self.textures.into_iter(),
+            living_parts: self.living.into_iter(),
+            parts: self.parts.into_iter(),
+            textures: Vec::new(),
+            built: Vec::new(),
+            living: Vec::new(),
+        }
+    }
+}
+
+/// A [`Kit`] on its way to the card: everything of a hall at once is tens of
+/// megabytes in a single frame, which an older driver may choke on.
+pub struct Unpacking {
+    pixels: std::vec::IntoIter<(crate::textures::Pixels, bool)>,
+    living_parts: std::vec::IntoIter<LivePart>,
+    parts: std::vec::IntoIter<KitPart>,
+    textures: Vec<Texture2D>,
+    pub built: Vec<Built>,
+    pub living: Vec<Living>,
+}
+
+impl Unpacking {
+    /// Sends up to about `budget` bytes (one thing at least). True once all
+    /// of it is there.
+    pub fn step(&mut self, white: &Texture2D, budget: usize) -> bool {
+        let mut sent = 0;
+        while sent < budget {
+            if let Some((p, repeat)) = self.pixels.next() {
+                sent += p.rgba.len();
+                self.textures.push(texture(p.width, p.height, &p.rgba, repeat));
+            } else if let Some(p) = self.living_parts.next() {
+                sent += p.mesh.bytes();
+                let tex = p.tex.map_or(white, |k| &self.textures[k]);
+                self.living.extend(Living::new(p, tex));
+            } else if let Some(p) = self.parts.next() {
+                sent += p.mesh.bytes();
                 let mut surface = p.surface;
                 if p.baked && p.tex.is_some() && surface.unlit {
                     // (The Ultra shader gives these their relief.)
                     surface.cut = -1.0;
                 }
                 let low = p.mesh.vertices.iter().map(|v| v.position.y).fold(f32::MAX, f32::min);
-                Built {
-                    mesh: p.mesh.build(p.tex.map_or(white, |k| &textures[k])),
+                self.built.push(Built {
+                    mesh: p.mesh.build(p.tex.map_or(white, |k| &self.textures[k])),
                     surface,
                     layer: p.layer,
                     turn: p.turn,
                     low,
-                }
-            })
-            .collect();
-        (built, living)
+                });
+            } else {
+                return true;
+            }
+        }
+        false
     }
 }
 
